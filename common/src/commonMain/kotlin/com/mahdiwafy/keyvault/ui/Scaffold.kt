@@ -9,6 +9,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkOut
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -450,6 +451,7 @@ fun FabScope.DefaultFab(
         )
         ExtendedFloatingActionButton(
             modifier = modifier,
+            shape = RoundedCornerShape(20.dp),
             expanded = expanded.value && enabled,
             icon = icon,
             text = text,

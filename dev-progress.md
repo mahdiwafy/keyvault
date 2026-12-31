@@ -140,3 +140,34 @@ vault where the local data will be stored" with an app-password field. Fixed:
   52992880239 Android 46m25s / Windows 46m15s. This run wrote the
   Gradle caches (android/desktop groups), so later iteration runs
   should be faster still; measure again on the next iteration.
+
+## Pill navbar + stronger Material 3 Expressive (2027-01-01)
+
+Owner verified the no-onboarding first run on the A51, then asked for a
+pill-shaped navbar and a more strongly felt Material 3 Expressive.
+
+Audit: the theme already used , but with default
+shapes/typography/motion tokens, and the bottom bar was a full-width
+transparent . The expressive setting (default on)
+only gated card rows/gutters.
+
+- [x] Floating pill bottom navigation (): the
+   now sits in a fully rounded 
+  (, 16dp side margins, 12dp bottom
+  margin above the gesture inset, , tonal 3dp +
+  shadow 6dp). Same destinations/badges/labels (labels 10sp -> 11sp);
+  selected destination gets a filled  capsule
+  indicator. The measured bar height includes the margins, so content
+  bottom padding stays correct. Desktop rail and Wear untouched.
+- [x] Expressive theme tokens (), gated by the
+  existing expressive setting: shape scale 8/12/18/28/36dp (was the
+  4/8/12/16/28 defaults, so cards/rows/dialogs/sheets read rounder
+  everywhere), emphasized typography (display/headline bold,
+  title/label semibold), explicit  springs
+  (standard scheme when expressive is off).
+- [x] Row surfaces: grouped-row inner corners 4dp -> 8dp
+  (), expressive row vertical padding 10dp -> 12dp
+  (), extended FAB corner 20dp ().
+- Login/onboarding flow untouched. No new tests: visual/token change,
+  no logic; local unit tests still blocked on the server by the missing
+   (see above), so CI compile is the verification.

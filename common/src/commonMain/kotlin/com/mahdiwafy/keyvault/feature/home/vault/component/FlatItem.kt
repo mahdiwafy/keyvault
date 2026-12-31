@@ -138,7 +138,7 @@ fun FlatItemLayoutExpressive(
     val innerHorizontalPadding: Dp = Dimens.contentPadding
     val innerVerticalPadding: Dp
     if (expressive) {
-        innerVerticalPadding = 10.dp
+        innerVerticalPadding = 12.dp
     } else {
         innerVerticalPadding = 8.dp
     }

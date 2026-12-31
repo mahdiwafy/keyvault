@@ -28,7 +28,7 @@ import com.mahdiwafy.keyvault.ui.theme.combineAlpha
 import kotlin.math.ln
 
 /** The corner between two rows of a group. */
-val expressiveInnerCornerSize = CornerSize(4.dp)
+val expressiveInnerCornerSize = CornerSize(8.dp)
 
 /** The color of a row. It depends on the surface below, see [LocalSurfaceElevation]. */
 @Composable

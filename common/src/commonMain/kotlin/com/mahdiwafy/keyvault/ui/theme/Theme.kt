@@ -7,6 +7,8 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -21,6 +23,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.mahdiwafy.keyvault.common.model.AppColors
@@ -350,14 +354,50 @@ fun KeyVaultTheme(
         getFont()
     }.collectAsState(null)
 
-    val typography = if (font.value == null) {
+    val baseTypography = if (font.value == null) {
         Typography()
     } else {
         Typography(fontFamily = sansFontFamily)
     }
+    // Material 3 Expressive pass: emphasized type hierarchy, a rounder
+    // shape scale and the expressive (spring) motion scheme, all gated by
+    // the existing expressive setting so turning it off restores the
+    // calmer standard tokens.
+    val typography = if (expressive) {
+        baseTypography.copy(
+            displayLarge = baseTypography.displayLarge.copy(fontWeight = FontWeight.Bold),
+            displayMedium = baseTypography.displayMedium.copy(fontWeight = FontWeight.Bold),
+            displaySmall = baseTypography.displaySmall.copy(fontWeight = FontWeight.SemiBold),
+            headlineLarge = baseTypography.headlineLarge.copy(fontWeight = FontWeight.Bold),
+            headlineMedium = baseTypography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
+            headlineSmall = baseTypography.headlineSmall.copy(fontWeight = FontWeight.SemiBold),
+            titleLarge = baseTypography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+            titleMedium = baseTypography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            labelLarge = baseTypography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+        )
+    } else {
+        baseTypography
+    }
+    val shapes = if (expressive) {
+        Shapes(
+            extraSmall = RoundedCornerShape(8.dp),
+            small = RoundedCornerShape(12.dp),
+            medium = RoundedCornerShape(18.dp),
+            large = RoundedCornerShape(28.dp),
+            extraLarge = RoundedCornerShape(36.dp),
+        )
+    } else {
+        Shapes()
+    }
     MaterialExpressiveTheme(
         colorScheme = scheme,
         typography = typography,
+        shapes = shapes,
+        motionScheme = if (expressive) {
+            MotionScheme.expressive()
+        } else {
+            MotionScheme.standard()
+        },
     ) {
         SystemUiThemeEffect()
 

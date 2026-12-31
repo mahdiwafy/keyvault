@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuOpen
 import androidx.compose.material.icons.filled.Menu
@@ -45,6 +46,7 @@ import androidx.compose.material3.NavigationItemIconPosition
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.ShortNavigationBarItemDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.WideNavigationRail
 import androidx.compose.material3.WideNavigationRailDefaults
@@ -579,6 +581,21 @@ fun HomeScreenContent(
                                 },
                             )
                         }
+                        // Floating pill navigation bar: fully rounded,
+                        // inset from the screen edges, tonal container
+                        // with a soft shadow. The measured height above
+                        // includes the margins, so content padding stays
+                        // correct and nothing hides behind the pill.
+                        Surface(
+                            modifier = Modifier
+                                .padding(horizontal = 16.dp)
+                                .padding(bottom = 12.dp),
+                            shape = RoundedCornerShape(percent = 50),
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            tonalElevation = 3.dp,
+                            shadowElevation = 6.dp,
+                        ) {
                         ShortNavigationBar(
                             modifier = Modifier
                                 .navigationBarFocusGroup(
@@ -610,7 +627,7 @@ fun HomeScreenContent(
                                                     textAlign = TextAlign.Center,
                                                     // Default style does not fit on devices with small
                                                     // screens.
-                                                    fontSize = 10.sp,
+                                                    fontSize = 11.sp,
                                                 )
                                             }
                                         } else {
@@ -631,7 +648,7 @@ fun HomeScreenContent(
                                                 text = stringResource(Res.string.options),
                                                 maxLines = 1,
                                                 textAlign = TextAlign.Center,
-                                                fontSize = 10.sp,
+                                                fontSize = 11.sp,
                                             )
                                         }
                                     } else {
@@ -639,6 +656,7 @@ fun HomeScreenContent(
                                     },
                                 )
                             }
+                        }
                         }
                     }
                 }
@@ -950,7 +968,15 @@ private fun navigationRailItemColors(): NavigationItemColors {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun navigationBarItemColors(): NavigationItemColors {
-    return ShortNavigationBarItemDefaults.colors()
+    // Expressive pill indicator: a filled primary-container capsule
+    // behind the selected destination.
+    return ShortNavigationBarItemDefaults.colors(
+        selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+        selectedIndicatorColor = MaterialTheme.colorScheme.primaryContainer,
+        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable
