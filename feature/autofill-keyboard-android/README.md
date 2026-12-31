@@ -1,6 +1,6 @@
 # Android autofill keyboard
 
-This module owns the Keyguard keyboard: an input method without letter keys that fills
+This module owns the KeyVault keyboard: an input method without letter keys that fills
 logins into the focused field of another app. It owns the input method service, its
 manifest entry and method XML, the Compose panel, and the adapter that maps `EditorInfo`
 and autofill's fill requests to the pure model.
@@ -12,11 +12,11 @@ presentation module. `AutofillKeyboardController` feeds them the editor, the fil
 from `AutofillFillContextStore`, the vault session and the settings, and sends the
 resulting effects back to the service, which runs them on the input connection.
 
-The service resolves its dependencies from the application graph through `keyguardKoin()`,
-as `KeyguardAutofillService` does. It hosts the panel in a `ComposeView` and owns its
+The service resolves its dependencies from the application graph through `keyvaultKoin()`,
+as `KeyVaultAutofillService` does. It hosts the panel in a `ComposeView` and owns its
 lifecycle, saved state and view model store.
 
-`AutofillKeyboardActivity` holds the screens the panel has no room for: Keyguard's picker,
+`AutofillKeyboardActivity` holds the screens the panel has no room for: KeyVault's picker,
 the unlock screen and the re-prompt verification. It writes the user's pick and re-prompt
 grants to `AutofillKeyboardSelectionStore`, which the controller observes. The store lives in
 the vault session scope, so it ends when the vault locks; its entries also expire after two
@@ -31,7 +31,7 @@ holds both: the controller and the activity update it, and it holds no vault dat
 
 Wear includes neither autofill keyboard module. `:wearApp:checkOptionalFeatureDependencies`
 rejects them on every production classpath, and `:wearApp:checkOptionalFeatureManifests`
-rejects components in `com.artemchep.keyguard.android.autofillkeyboard` and its subpackages.
+rejects components in `com.mahdiwafy.keyvault.android.autofillkeyboard` and its subpackages.
 
 Run the tests with:
 

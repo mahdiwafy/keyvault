@@ -1,0 +1,51 @@
+package com.mahdiwafy.keyvault.common.service.backup
+
+import com.mahdiwafy.keyvault.keyvault.test.RecordingLogRepository
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.test.runTest
+
+class BackupDiagnosticsTest {
+    @Test
+    fun `diagnostics does not emit messages when disabled`() = runTest {
+        val logRepository = RecordingLogRepository()
+        val diagnostics = BackupDiagnostics(
+            logRepository = logRepository,
+            enabled = false,
+        )
+
+        diagnostics.backupSkipped(
+            trigger = "manual",
+            reason = "backup_not_configured",
+        )
+
+        assertEquals(emptyList(), logRepository.entries)
+    }
+
+    @Test
+    fun `diagnostics redacts sensitive paths and urls from errors`() = runTest {
+        val logRepository = RecordingLogRepository()
+        val diagnostics = BackupDiagnostics(
+            logRepository = logRepository,
+            enabled = true,
+        )
+
+        diagnostics.backupRequestFailed(
+            trigger = "manual",
+            error = IllegalStateException(
+                "Failed to write /tmp/keyvault-backups/repo.zip from https://example.com/file " +
+                        "while opening file.txt",
+            ),
+        )
+
+        val message = logRepository.entries.single().message
+        assertTrue(message.contains("backup_request_failed"))
+        assertTrue(message.contains("<redacted-path>"))
+        assertTrue(message.contains("<redacted-url>"))
+        assertTrue(message.contains("<redacted-file>"))
+        assertTrue(!message.contains("/tmp/keyvault-backups"))
+        assertTrue(!message.contains("https://example.com/file"))
+        assertTrue(!message.contains("file.txt"))
+    }
+}

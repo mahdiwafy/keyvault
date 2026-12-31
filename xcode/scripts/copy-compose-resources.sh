@@ -10,7 +10,7 @@
 # Each AutoFill extension is its own process with its own bundle, so the extension
 # targets need this phase too — not just the apps.
 #
-# Shared by every target on both platforms (see xcode/keyguard-common.yml); the slice is
+# Shared by every target on both platforms (see xcode/keyvault-common.yml); the slice is
 # resolved from $SDK_NAME so one script covers macOS, device and simulator.
 set -eu
 
@@ -37,7 +37,7 @@ if [ -d "$SRC" ]; then
     echo "error: Apple license report not found at $LICENSES"
     exit 1
   fi
-  cp "$LICENSES" "$DEST/composeResources/com.artemchep.keyguard.res/files/licenses.json"
+  cp "$LICENSES" "$DEST/composeResources/com.mahdiwafy.keyvault.res/files/licenses.json"
 else
   echo "warning: Compose resources not found at $SRC"
 fi

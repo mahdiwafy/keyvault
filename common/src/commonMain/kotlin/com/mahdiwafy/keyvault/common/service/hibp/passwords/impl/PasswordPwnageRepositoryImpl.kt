@@ -1,0 +1,176 @@
+package com.mahdiwafy.keyvault.common.service.hibp.passwords.impl
+
+import arrow.core.Either
+import com.mahdiwafy.keyvault.common.io.IO
+import com.mahdiwafy.keyvault.common.io.attempt
+import com.mahdiwafy.keyvault.common.io.bind
+import com.mahdiwafy.keyvault.common.io.effectTap
+import com.mahdiwafy.keyvault.common.io.flatMap
+import com.mahdiwafy.keyvault.common.io.handleError
+import com.mahdiwafy.keyvault.common.io.handleErrorWith
+import com.mahdiwafy.keyvault.common.io.io
+import com.mahdiwafy.keyvault.common.io.ioEffect
+import com.mahdiwafy.keyvault.common.io.map
+import com.mahdiwafy.keyvault.common.io.measure
+import com.mahdiwafy.keyvault.common.io.parallel
+import com.mahdiwafy.keyvault.common.model.PasswordPwnage
+import com.mahdiwafy.keyvault.common.service.hibp.passwords.PasswordPwnageDataSourceLocal
+import com.mahdiwafy.keyvault.common.service.hibp.passwords.PasswordPwnageDataSourceRemote
+import com.mahdiwafy.keyvault.common.service.hibp.passwords.PasswordPwnageRepository
+import com.mahdiwafy.keyvault.common.service.logging.LogRepository
+import com.mahdiwafy.keyvault.common.service.logging.postDebug
+import com.mahdiwafy.keyvault.data.pwnage.PasswordBreach
+import kotlin.random.Random
+import kotlin.time.Clock
+import kotlin.time.Duration
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+
+class PasswordPwnageRepositoryImpl(
+    private val logRepository: LogRepository,
+    private val localDataSource: PasswordPwnageDataSourceLocal,
+    private val remoteDataSource: PasswordPwnageDataSourceRemote,
+) : PasswordPwnageRepository {
+    companion object {
+        private const val TAG = "PasswordPwnage"
+
+        /**
+         * After this duration, the app will try
+         * to fetch the items again.
+         */
+        private val CACHE_DURATION = with(Duration) { 21.days }
+    }
+
+    override fun checkOne(
+        password: String,
+        cache: Boolean,
+    ): IO<PasswordPwnage> = localDataSource
+        .getOne(password)
+        .handleError { null }
+        .flatMap { localPwnage ->
+            localPwnage?.let { entity ->
+                val localIo = io(entity)
+                    .map {
+                        PasswordPwnage(
+                            occurrences = it.count.toInt(),
+                        )
+                    }
+
+                if (entity.hasExpired()) {
+                    checkRemote(password, cache = cache)
+                        .handleErrorWith {
+                            localIo
+                        }
+                } else {
+                    localIo
+                }
+            }
+            // Otherwise check the remote data source and
+            // store the result in the local one.
+                ?: checkRemote(password, cache = cache)
+        }
+
+    override fun checkMany(
+        passwords: Set<String>,
+        cache: Boolean,
+    ): IO<Map<String, PasswordPwnage?>> = ioEffect {
+        // According to
+        // https://stackoverflow.com/a/49960506/1408535
+        // maximum number of query parameters is usually
+        // 999 per query. We do want to be safe, so we use a
+        // lower value.
+        val bucketSize = 100
+        val entities = passwords
+            .windowed(
+                size = bucketSize,
+                step = bucketSize,
+                partialWindows = true,
+            )
+            .flatMap { passwordsWindow ->
+                localDataSource
+                    .getMany(passwordsWindow)
+                    // On an error, fake a response with
+                    // no data returned.
+                    .handleError {
+                        passwordsWindow
+                            .associateWith { null }
+                    }
+                    .bind()
+                    .toList()
+            }
+            .toMap()
+
+        val out = mutableMapOf<String, PasswordPwnage?>()
+        val pending = mutableListOf<IO<Pair<String, Either<Throwable, PasswordPwnage>>>>()
+        entities.entries.forEach { (password, entity) ->
+            if (entity != null) {
+                val localPwnage = PasswordPwnage(
+                    occurrences = entity.count.toInt(),
+                )
+
+                if (entity.hasExpired()) {
+                    pending += checkRemote(password, cache = cache)
+                        .handleError {
+                            localPwnage
+                        }
+                        .attempt()
+                        .map { password to it }
+                } else {
+                    // No need to do any requests, just reuse the
+                    // cached report.
+                    out[password] = localPwnage
+                }
+            } else {
+                pending += checkRemote(password, cache = cache)
+                    .attempt()
+                    .map { password to it }
+            }
+        }
+
+        val q = out.size
+        val s = pending.size
+
+        val z = pending
+            .parallel(
+                context = Dispatchers.IO,
+                parallelism = 8,
+            )
+            .bind()
+        z.forEach { (password, result) ->
+            val pwnage = result.getOrNull()
+            out[password] = pwnage
+        }
+
+        out
+    }
+
+    /**
+     * We are making it fluctuate a bit so when the time comes a
+     * user doesn't have to query 100% of the passwords at the same
+     * time.
+     */
+    private fun PasswordBreach.hasExpired() = kotlin.run {
+        val age = Clock.System.now() - updatedAt
+        age > CACHE_DURATION.times(0.7 + Random.nextDouble(0.3))
+    }
+
+    private fun checkRemote(
+        password: String,
+        cache: Boolean = true,
+    ) = remoteDataSource
+        .check(password)
+        .effectTap { remotePwnage ->
+            if (cache) {
+                val now = Clock.System.now()
+                val count = remotePwnage.occurrences.toLong()
+                val entity = PasswordBreach(
+                    password = password,
+                    count = count,
+                    updatedAt = now,
+                )
+                localDataSource
+                    .put(entity)
+                    .bind()
+            }
+        }
+}

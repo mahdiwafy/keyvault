@@ -7,7 +7,7 @@ import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.UserNotAuthenticatedException
 import androidx.annotation.RequiresApi
 import androidx.datastore.core.CorruptionException
-import com.artemchep.keyguard.common.util.causeChain
+import com.mahdiwafy.keyvault.common.util.causeChain
 import db_key_value.encrypted.isMalformedTinkKeyset
 import kotlinx.coroutines.CancellationException
 import java.io.IOException

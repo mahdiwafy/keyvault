@@ -8,7 +8,7 @@ Write-Output "Windows integration target: $Target"
 Write-Output "OS: $([Environment]::OSVersion.VersionString)"
 $dll = Get-Item -LiteralPath "$env:SystemRoot/System32/webauthn.dll"
 Write-Output "System webauthn.dll: $($dll.VersionInfo.FileVersion)"
-$arguments = @('test', '-p', 'keyguard-windows-passkeys-core', '--lib', '--locked', '--offline', '--target', $Target, 'windows::integration_tests::')
+$arguments = @('test', '-p', 'keyvault-windows-passkeys-core', '--lib', '--locked', '--offline', '--target', $Target, 'windows::integration_tests::')
 $listing = & cargo @arguments -- --ignored --list
 if ($LASTEXITCODE -ne 0) { throw 'Could not list Windows integration tests' }
 $tests = @($listing | Where-Object { $_ -match '^windows::integration_tests::\w+: test$' })

@@ -1,0 +1,337 @@
+package com.mahdiwafy.keyvault.feature.changepassword
+
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.dp
+import com.mahdiwafy.keyvault.common.model.fold
+import com.mahdiwafy.keyvault.feature.navigation.NavigationIcon
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.res.*
+import com.mahdiwafy.keyvault.ui.AutofillButton
+import com.mahdiwafy.keyvault.ui.DefaultFab
+import com.mahdiwafy.keyvault.ui.FabScope
+import com.mahdiwafy.keyvault.ui.FabState
+import com.mahdiwafy.keyvault.ui.KeyVaultLoadingIndicator
+import com.mahdiwafy.keyvault.ui.MediumEmphasisAlpha
+import com.mahdiwafy.keyvault.ui.PasswordFlatTextField
+import com.mahdiwafy.keyvault.ui.ScaffoldLazyColumn
+import com.mahdiwafy.keyvault.ui.skeleton.SkeletonText
+import com.mahdiwafy.keyvault.ui.skeleton.SkeletonTextField
+import com.mahdiwafy.keyvault.ui.theme.Dimens
+import com.mahdiwafy.keyvault.ui.theme.combineAlpha
+import com.mahdiwafy.keyvault.ui.toolbar.LargeToolbar
+import com.mahdiwafy.keyvault.ui.toolbar.util.ToolbarBehavior
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun ChangePasswordScreen() {
+    val loadableState = changePasswordState()
+    loadableState.fold(
+        ifLoading = {
+            ChangePasswordScaffoldSkeleton()
+        },
+        ifOk = { state ->
+            ChangePasswordScreen(
+                state = state,
+            )
+        },
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ChangePasswordScaffoldSkeleton() {
+    val scrollBehavior = ToolbarBehavior.behavior()
+    ScaffoldLazyColumn(
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
+        topAppBarScrollBehavior = scrollBehavior,
+        topBar = {
+            LargeToolbar(
+                title = {
+                    Text(
+                        text = stringResource(Res.string.changepassword_header_title),
+                    )
+                },
+                navigationIcon = {
+                    NavigationIcon()
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+    ) {
+        ChangePasswordContentSkeleton()
+    }
+}
+
+private fun LazyListScope.ChangePasswordContentSkeleton() {
+    item("password.current.skeleton") {
+        SkeletonTextField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Dimens.horizontalPadding),
+        )
+    }
+    item("password.current.new.spacer.skeleton") {
+        Spacer(Modifier.height(8.dp))
+    }
+    item("password.new.skeleton") {
+        SkeletonTextField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Dimens.horizontalPadding),
+        )
+    }
+    item("biometric.disclaimer.spacer.skeleton") {
+        Spacer(
+            modifier = Modifier
+                .height(32.dp),
+        )
+    }
+    item("disclaimer.icon.spacer.skeleton") {
+        Spacer(
+            modifier = Modifier
+                .height(24.dp),
+        )
+    }
+    item("disclaimer.text.spacer.skeleton") {
+        Spacer(
+            modifier = Modifier
+                .height(16.dp),
+        )
+    }
+    item("disclaimer.local.skeleton") {
+        SkeletonText(
+            modifier = Modifier
+                .padding(horizontal = Dimens.textHorizontalPadding)
+                .fillMaxWidth(),
+            style = MaterialTheme.typography.bodyMedium,
+            emphasis = MediumEmphasisAlpha,
+        )
+    }
+    item("disclaimer.local.line2.skeleton") {
+        SkeletonText(
+            modifier = Modifier
+                .padding(horizontal = Dimens.textHorizontalPadding)
+                .fillMaxWidth(),
+            style = MaterialTheme.typography.bodyMedium,
+            emphasis = MediumEmphasisAlpha,
+        )
+    }
+    item("disclaimer.abuse.skeleton") {
+        SkeletonText(
+            modifier = Modifier
+                .padding(horizontal = Dimens.textHorizontalPadding)
+                .fillMaxWidth(0.6f),
+            style = MaterialTheme.typography.bodyMedium,
+            emphasis = MediumEmphasisAlpha,
+        )
+    }
+}
+
+@Composable
+private fun ChangePasswordCurrentPasswordItem(
+    state: ChangePasswordState,
+) {
+    PasswordFlatTextField(
+        modifier = Modifier
+            .padding(horizontal = Dimens.horizontalPadding),
+        value = state.password.current,
+        label = stringResource(Res.string.current_password),
+    )
+}
+
+@Composable
+private fun ChangePasswordNewPasswordItem(
+    state: ChangePasswordState,
+) {
+    PasswordFlatTextField(
+        modifier = Modifier
+            .padding(horizontal = Dimens.horizontalPadding),
+        value = state.password.new,
+        label = stringResource(Res.string.new_password),
+        trailing = {
+            AutofillButton(
+                key = "password",
+                password = true,
+                onValueChange = state.password.new.onSetText,
+            )
+        },
+    )
+}
+
+@Composable
+private fun ChangePasswordDisclaimerIconItem() {
+    Icon(
+        modifier = Modifier
+            .padding(horizontal = Dimens.textHorizontalPadding),
+        imageVector = Icons.Outlined.Info,
+        contentDescription = null,
+        tint = LocalContentColor.current
+            .combineAlpha(alpha = MediumEmphasisAlpha),
+    )
+}
+
+@Composable
+private fun ChangePasswordDisclaimerTextItem(
+    text: String,
+) {
+    Text(
+        modifier = Modifier
+            .padding(horizontal = Dimens.textHorizontalPadding),
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = LocalContentColor.current
+            .combineAlpha(MediumEmphasisAlpha),
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@Composable
+fun ChangePasswordScreen(
+    state: ChangePasswordState,
+) {
+    val scrollBehavior = ToolbarBehavior.behavior()
+    ScaffoldLazyColumn(
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
+        topAppBarScrollBehavior = scrollBehavior,
+        topBar = {
+            LargeToolbar(
+                title = {
+                    Text(
+                        text = stringResource(Res.string.changepassword_header_title),
+                    )
+                },
+                navigationIcon = {
+                    NavigationIcon()
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+        floatingActionState = rememberChangePasswordFabState(state),
+        floatingActionButton = {
+            ChangePasswordFab(
+                isLoading = state.isLoading,
+                text = stringResource(Res.string.changepassword_change_password_button),
+            )
+        },
+    ) {
+        ChangePasswordContent(
+            state = state,
+        )
+    }
+}
+
+@Composable
+fun rememberChangePasswordFabState(
+    state: ChangePasswordState,
+): State<FabState?> = rememberChangePasswordFabState(
+    onConfirm = state.onConfirm,
+)
+
+@Composable
+internal fun rememberChangePasswordFabState(
+    onConfirm: (() -> Unit)?,
+): State<FabState?> {
+    val fabState = if (onConfirm != null) {
+        FabState(
+            onClick = onConfirm,
+            model = null,
+        )
+    } else {
+        null
+    }
+    return rememberUpdatedState(newValue = fabState)
+}
+
+@Composable
+internal fun FabScope.ChangePasswordFab(
+    isLoading: Boolean,
+    text: String,
+) {
+    DefaultFab(
+        icon = {
+            Crossfade(
+                targetState = isLoading,
+            ) { isLoading ->
+                if (isLoading) {
+                    KeyVaultLoadingIndicator()
+                } else {
+                    Icon(
+                        imageVector = Icons.Outlined.Save,
+                        contentDescription = null,
+                    )
+                }
+            }
+        },
+        text = {
+            Text(
+                text = text,
+            )
+        },
+    )
+}
+
+private fun LazyListScope.ChangePasswordContent(
+    state: ChangePasswordState,
+) {
+    item("password.current") {
+        ChangePasswordCurrentPasswordItem(state = state)
+    }
+    item("password.current.new.spacer") {
+        Spacer(Modifier.height(8.dp))
+    }
+    item("password.new") {
+        ChangePasswordNewPasswordItem(state = state)
+    }
+    item("biometric.disclaimer.spacer") {
+        Spacer(
+            modifier = Modifier
+                .height(32.dp),
+        )
+    }
+    item("disclaimer.icon") {
+        ChangePasswordDisclaimerIconItem()
+    }
+    item("disclaimer.local.spacer") {
+        Spacer(
+            modifier = Modifier
+                .height(16.dp),
+        )
+    }
+    item("disclaimer.local") {
+        ChangePasswordDisclaimerTextItem(
+            text = stringResource(Res.string.changepassword_disclaimer_local_note),
+        )
+    }
+    item("disclaimer.abuse.spacer") {
+        Spacer(
+            modifier = Modifier
+                .height(16.dp),
+        )
+    }
+    item("disclaimer.abuse") {
+        ChangePasswordDisclaimerTextItem(
+            text = stringResource(Res.string.changepassword_disclaimer_abuse_note),
+        )
+    }
+}

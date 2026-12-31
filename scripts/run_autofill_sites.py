@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test Keyguard's Android autofill on live login pages in several browsers.
+"""Test KeyVault's Android autofill on live login pages in several browsers.
 
 The guide is integration/autofillSites/README.md.
 """

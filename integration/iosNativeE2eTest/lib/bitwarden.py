@@ -1,7 +1,7 @@
 """Independent Bitwarden client for the synthetic PBKDF2 accounts.
 
 Mirrors VaultwardenAccounts.kt in integration/bitwardenE2eTest. Uses Python's
-standard library and OpenSSL, never Keyguard's codecs, database or bridge.
+standard library and OpenSSL, never KeyVault's codecs, database or bridge.
 Requests go only to the account's loopback server, without proxies or
 redirects. Tokens and keys stay in memory; callers must not print them.
 Send recipient helpers perform real accesses, which increment access counts.
@@ -117,7 +117,7 @@ def encrypt(value, key):
 
 
 def _rsa_oaep_sha1(mode, der, data, key_flags):
-    with tempfile.TemporaryDirectory(prefix="keyguard-e2e-rsa-") as directory:
+    with tempfile.TemporaryDirectory(prefix="keyvault-e2e-rsa-") as directory:
         path = Path(directory) / "key.der"
         path.write_bytes(der)
         path.chmod(0o600)
@@ -335,7 +335,7 @@ def access_link(server, url, password=None):
     material = base64.urlsafe_b64decode(parts[3] + "=" * (-len(parts[3]) % 4))
     if len(material) != 16:
         raise ValueError("Unexpected Send key material")
-    form = {"grant_type": "send_access", "client_id": "keyguard-e2e", "send_id": parts[2]}
+    form = {"grant_type": "send_access", "client_id": "keyvault-e2e", "send_id": parts[2]}
     if password is not None:
         form["password_hash_b64"] = base64.b64encode(
             hashlib.pbkdf2_hmac("sha256", password.encode(), material, 100_000, 32)

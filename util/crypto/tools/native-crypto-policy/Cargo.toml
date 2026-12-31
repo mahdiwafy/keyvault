@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.94.0"
 license-file = "../../../../LICENSE"
-repository = "https://github.com/AChep/keyguard-app"
+repository = "https://github.com/mahdiwafy/keyvault"
 publish = false
 
 [workspace]

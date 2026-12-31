@@ -1,6 +1,6 @@
 # Import corpus
 
-Export files written by the real exporters of other apps, and by Keyguard
+Export files written by the real exporters of other apps, and by KeyVault
 itself, frozen so that `ImportCorpusTest` checks the importers against them
 without Docker, servers or accounts. Every value in them is synthetic. The
 passwords in `manifest.tsv` and the private keys in `pass-keys/` are public
@@ -17,7 +17,7 @@ test material and must never be reused.
 | `bitwarden/vault-account-encrypted.json` | Bitwarden CLI, `--format encrypted_json` | Locked to the account: the import must refuse it. |
 | `keepassxc/database.csv` | `keepassxc-cli export --format csv` | From `seed/keepassxc.xml`. |
 | `keepassxc/database.kdbx` | `keepassxc-cli import`, then `attachment-import` | The database the CSV comes from, with one attachment. |
-| `keyguard/export.zip` | Keyguard's exporter | Password-protected, with one attachment. |
+| `keyvault/export.zip` | KeyVault's exporter | Password-protected, with one attachment. |
 | `pass/pass-cli.zip` | `pass` 1.7.4 and GnuPG 2.5 | From `seed/pass.json`; `zip -r <out> . -x '.git/*'` inside the store. |
 | `pass/pass-cli-wrapped.zip` | the same store | `zip -r <out> .password-store`: keeps the folder and its `.git`. |
 | `pass/gopass.zip` | `gopass` 1.17 and GnuPG 2.4 | From `seed/gopass.json`; `zip -r <out> root -x 'root/.git/*'`. |
@@ -67,7 +67,7 @@ Behavior observed in these files that hand-written fixtures would not show:
   zipped without `.git/` still holds a dot file at its root.
 - The `zip` of macOS stores UTF-8 names without the UTF-8 flag or a Unicode
   path field. A reader that follows the ZIP spec decodes them as CP437:
-  `Persönlich/Bücherei.gpg` reads as `Pers├╢nlich/B├╝cherei.gpg`. Keyguard's
+  `Persönlich/Bücherei.gpg` reads as `Pers├╢nlich/B├╝cherei.gpg`. KeyVault's
   readers take such a name as UTF-8 when its bytes are valid UTF-8.
 - gopass writes the long key ID, `0x…`, to `.gpg-id`, even when given a
   fingerprint. It exports armored public keys to `.public-keys/`, and
@@ -96,10 +96,10 @@ dates, random salts), so review the diff, then commit the files, the
 provenance and the checksums together. The tests check what the files
 import as, not their bytes.
 
-1. Keyguard, with Gradle only:
+1. KeyVault, with Gradle only:
 
    ```bash
-   ./gradlew :common:importCorpusKeyguard
+   ./gradlew :common:importCorpusKeyVault
    ```
 
 2. Bitwarden and KeePassXC, with Docker only. The compose file pins
@@ -124,10 +124,10 @@ import as, not their bytes.
    git configuration, never the user's. pass prefers a `gpg2` on `PATH`,
    such as GPG Suite's GnuPG 2.2, so the generator points `gpg2` at the
    first `gpg`. `generate_pass.py keys` makes new keys; regenerate every
-   store after it. The image stays as `keyguard-import-corpus-pass` until
+   store after it. The image stays as `keyvault-import-corpus-pass` until
    `docker rmi` removes it.
 
-4. After regenerating only the Keyguard file, refresh the checksums; this
+4. After regenerating only the KeyVault file, refresh the checksums; this
    needs nothing but Python 3:
 
    ```bash

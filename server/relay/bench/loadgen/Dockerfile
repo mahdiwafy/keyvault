@@ -6,7 +6,7 @@ COPY loadgen/Cargo.toml loadgen/Cargo.lock ./
 COPY loadgen/src ./src
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,target=/src/target,sharing=locked \
-    cargo build --release --locked && cp target/release/keyguard-relay-loadgen /loadgen
+    cargo build --release --locked && cp target/release/keyvault-relay-loadgen /loadgen
 
 FROM debian:trixie-slim
 COPY --from=build /loadgen /usr/local/bin/loadgen

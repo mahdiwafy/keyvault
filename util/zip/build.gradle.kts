@@ -1,11 +1,11 @@
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedIosTest
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedIosTest
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.rust-apple-library")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.rust-apple-library")
 }
 
 kotlin {
@@ -39,7 +39,7 @@ kotlin {
 // Opt-in flag for `JvmCompatFixtureGenerator`; see its docs.
 tasks.withType<Test>().configureEach {
     systemProperty(
-        "keyguard.zip.writeFixtures",
-        providers.gradleProperty("keyguard.zip.writeFixtures").getOrElse("false"),
+        "keyvault.zip.writeFixtures",
+        providers.gradleProperty("keyvault.zip.writeFixtures").getOrElse("false"),
     )
 }

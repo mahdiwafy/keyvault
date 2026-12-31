@@ -1,9 +1,9 @@
 //! Windows named pipe SSH agent server.
 
-use crate::agent::{KeyProvider, KeyguardAgentFactory};
+use crate::agent::{KeyProvider, KeyVaultAgentFactory};
 use anyhow::{Context, Result};
 use async_trait::async_trait;
-use keyguard_agent_identity::windows::create_owner_only_pipe;
+use keyvault_agent_identity::windows::create_owner_only_pipe;
 use ssh_agent_lib::agent::ListeningSocket;
 use std::ffi::OsString;
 use std::io;
@@ -43,9 +43,9 @@ impl ListeningSocket for OwnerOnlyNamedPipeListener {
 
 /// Serves the SSH agent protocol over a Windows named pipe.
 ///
-/// The pipe name is expected to be in the format `\\.\pipe\keyguard-ssh-agent`.
+/// The pipe name is expected to be in the format `\\.\pipe\keyvault-ssh-agent`.
 pub async fn serve<K, F>(
-    agent: KeyguardAgentFactory<K>,
+    agent: KeyVaultAgentFactory<K>,
     pipe_path: &Path,
     parent_stdin_closed: oneshot::Receiver<()>,
     on_ready: F,
@@ -94,7 +94,7 @@ mod tests {
 
     fn unique_pipe_name() -> OsString {
         format!(
-            r"\\.\pipe\keyguard-ssh-agent-test-{}-{}",
+            r"\\.\pipe\keyvault-ssh-agent-test-{}-{}",
             std::process::id(),
             NEXT_PIPE_ID.fetch_add(1, Ordering::Relaxed)
         )

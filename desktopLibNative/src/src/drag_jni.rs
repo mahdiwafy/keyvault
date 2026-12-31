@@ -15,7 +15,7 @@ use jni::{
     sys::{jboolean, jbyte, jint},
     Env, JavaVM,
 };
-use keyguard_ffi::{java_string_within, jbytes_mut, PanicHook};
+use keyvault_ffi::{java_string_within, jbytes_mut, PanicHook};
 use zeroize::Zeroizing;
 
 /// Unit tests keep Rust's default hook so a caught assertion still reports
@@ -31,7 +31,7 @@ static ZEROS: [jbyte; BUFFER_SIZE] = [0; BUFFER_SIZE];
 
 /// Runs `body`, or returns `None` when it panics.
 pub(crate) fn contained<T>(body: impl FnOnce() -> T) -> Option<T> {
-    keyguard_ffi::contained(PANIC_HOOK, body).ok()
+    keyvault_ffi::contained(PANIC_HOOK, body).ok()
 }
 
 /// Copies the names of an offer's files, or returns `None` when the array is

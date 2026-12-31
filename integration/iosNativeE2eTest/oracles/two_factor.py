@@ -2,7 +2,7 @@
 """Print the current authenticator code of the 2fa account.
 
 An independent RFC 6238 generator (SHA-1, six digits, thirty seconds) using
-Python's standard library, never Keyguard code. The secret comes from
+Python's standard library, never KeyVault code. The secret comes from
 <session>/accounts/<account>-totp.json, which `e2e bootstrap` writes when it
 enables 2FA. Vaultwarden rejects a reused step, and the activation code already
 used the step it was made in: take a fresh code for each successful login.

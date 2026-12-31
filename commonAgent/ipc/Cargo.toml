@@ -1,9 +1,9 @@
 [package]
-name = "keyguard-agent-ipc"
+name = "keyvault-agent-ipc"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "The private channel of the Keyguard agents to the app: frames, connection, launch token, handshake and client"
+description = "The private channel of the KeyVault agents to the app: frames, connection, launch token, handshake and client"
 license-file.workspace = true
 repository.workspace = true
 publish = false
@@ -11,14 +11,14 @@ publish = false
 [features]
 default = ["proto"]
 # The protobuf handshake, errors and client. Without it the crate builds
-# without protoc, for the keyguard CLI.
-proto = ["dep:keyguard-agent-proto", "dep:prost"]
+# without protoc, for the keyvault CLI.
+proto = ["dep:keyvault-agent-proto", "dep:prost"]
 
 [dependencies]
 anyhow.workspace = true
 hex.workspace = true
-keyguard-agent-identity.workspace = true
-keyguard-agent-proto = { workspace = true, optional = true }
+keyvault-agent-identity.workspace = true
+keyvault-agent-proto = { workspace = true, optional = true }
 prost = { workspace = true, optional = true }
 tokio = { workspace = true, features = ["io-util", "net", "sync", "time"] }
 tracing.workspace = true

@@ -8,7 +8,7 @@ use crate::handshake::{authenticate_request, check_authenticate_response};
 use crate::launch::AuthToken;
 use crate::stream::{self, BoxStream, CONNECT_TIMEOUT};
 use anyhow::{Context, Result, anyhow, bail};
-use keyguard_agent_proto::{AuthenticateRequest, AuthenticateResponse, ErrorResponse};
+use keyvault_agent_proto::{AuthenticateRequest, AuthenticateResponse, ErrorResponse};
 use prost::Message;
 use std::future::Future;
 use std::marker::PhantomData;

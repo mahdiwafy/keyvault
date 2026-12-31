@@ -1,8 +1,8 @@
 package app.keemobile.kotpass.cryptography.format
 
-import com.artemchep.keyguard.nativecrypto.NativeArgon2Mode
-import com.artemchep.keyguard.nativecrypto.NativeArgon2Version
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeArgon2Mode
+import com.mahdiwafy.keyvault.nativecrypto.NativeArgon2Version
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
 
 internal object Argon2Kdf {
     fun transformKey(

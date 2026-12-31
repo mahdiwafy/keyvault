@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Place synthetic documents in the simulator's On My iPhone > Keyguard E2E folder.
+"""Place synthetic documents in the simulator's On My iPhone > KeyVault E2E folder.
 
 Writes the documents to the session's `fixtures/` folder, then copies them into
-the dedicated simulator's local Files provider. It never accesses the Keyguard
+the dedicated simulator's local Files provider. It never accesses the KeyVault
 app's containers.
 """
 
@@ -35,7 +35,7 @@ def prepare(device):
         ], check=True)
     key.chmod(0o600)
     (fixture_root / "e2e-invalid-key.txt").write_text("This is not a private key.\n")
-    (fixture_root / "e2e-attachment.txt").write_text("Keyguard iOS native E2E\nUnicode: українська 🔐\n")
+    (fixture_root / "e2e-attachment.txt").write_text("KeyVault iOS native E2E\nUnicode: українська 🔐\n")
     original = (fixture_root / "e2e-attachment.txt").read_bytes()
     (fixture_root / "e2e-attachment-tampered.txt").write_bytes(bytes([original[0] ^ 1]) + original[1:])
     (fixture_root / "e2e-json.json").write_text(json.dumps({
@@ -45,12 +45,12 @@ def prepare(device):
     (fixture_root / "e2e-appearance.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width">'
-        '<title>Keyguard appearance E2E</title><main>'
-        '<h1>Keyguard local browser fixture</h1>'
+        '<title>KeyVault appearance E2E</title><main>'
+        '<h1>KeyVault local browser fixture</h1>'
         '<p id="proof">Appearance link opened successfully.</p></main></html>\n'
     )
     (fixture_root / "e2e-environment.env").write_text(
-        '# Native iOS E2E\nAPI_URL=https://api.keyguard.test\nGREETING="hello world"\nEMPTY=\n'
+        '# Native iOS E2E\nAPI_URL=https://api.keyvault.test\nGREETING="hello world"\nEMPTY=\n'
     )
     (fixture_root / "e2e-invalid.env").write_text('INVALID="unterminated\n')
     icon = session.REPO / "iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon-iphone-60x60@2x.png"

@@ -4,5 +4,5 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const require = createRequire(resolve(process.cwd(), 'package.json'));
-const crypto = await import(pathToFileURL(require.resolve('keyguard-crypto-wasm')).href);
+const crypto = await import(pathToFileURL(require.resolve('keyvault-crypto-wasm')).href);
 await crypto.initialize();

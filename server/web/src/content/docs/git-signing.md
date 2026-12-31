@@ -1,6 +1,6 @@
 ---
 title: Sign Git commits
-description: "Sign Git commits with a GPG or SSH key from your vault, through Keyguard's GPG or SSH agent."
+description: "Sign Git commits with a GPG or SSH key from your vault, through KeyVault's GPG or SSH agent."
 section: developer
 type: how-to
 order: 40
@@ -14,7 +14,7 @@ hasn't changed since. GitHub and GitLab mark signed commits as **Verified** when
 the key is in your account.
 
 To sign Git commits with a key from your vault, configure Git to sign through
-Keyguard's GPG agent or SSH agent. The private key stays in your vault.
+KeyVault's GPG agent or SSH agent. The private key stays in your vault.
 
 ### Before you begin
 
@@ -52,7 +52,7 @@ Git invocation:
    printf '%s\n' "$GNUPGHOME"
    ```
 
-2. Save this script as `~/.local/bin/keyguard-gpg`, creating the directory
+2. Save this script as `~/.local/bin/keyvault-gpg`, creating the directory
    if needed. Replace both placeholders with the absolute paths above:
 
    ```sh
@@ -63,22 +63,22 @@ Git invocation:
 3. Make the wrapper executable:
 
    ```sh
-   chmod +x "$HOME/.local/bin/keyguard-gpg"
+   chmod +x "$HOME/.local/bin/keyvault-gpg"
    ```
 
 4. Point Git at the wrapper:
 
    ```sh
-   git config --local gpg.program "$HOME/.local/bin/keyguard-gpg"
+   git config --local gpg.program "$HOME/.local/bin/keyvault-gpg"
    ```
 
-`--no-autostart` prevents GnuPG from starting its own agent when Keyguard is
-unavailable. Setting an absolute `gpg.program` alone doesn't select Keyguard's
+`--no-autostart` prevents GnuPG from starting its own agent when KeyVault is
+unavailable. Setting an absolute `gpg.program` alone doesn't select KeyVault's
 home directory.
 :::
 
 :::platform{windows #windows}
-Git for Windows bundles its own `gpg`, which doesn't work with Keyguard. In
+Git for Windows bundles its own `gpg`, which doesn't work with KeyVault. In
 PowerShell, point Git at native GnuPG instead:
 
 ```powershell
@@ -128,13 +128,13 @@ git config --local gpg.ssh.program "$sshKeygen"
 
 ## Sign a commit
 
-1. Commit as usual, for example with `git commit`. Git asks Keyguard's agent
+1. Commit as usual, for example with `git commit`. Git asks KeyVault's agent
    for a signature.
-2. If the vault is locked, unlock it when Keyguard asks.
-3. In Keyguard's prompt, check the program and the key, then approve the
+2. If the vault is locked, unlock it when KeyVault asks.
+3. In KeyVault's prompt, check the program and the key, then approve the
    request. Git creates the signed commit.
 
-Keyguard remembers an approval for a while, so the next commits don't ask
+KeyVault remembers an approval for a while, so the next commits don't ask
 again. [Agent approvals](/docs/agent-approvals/) covers how long an approval
 lasts and which programs can reuse it. A prompt that you don't answer before
 it times out counts as denied, and Git doesn't create the commit.

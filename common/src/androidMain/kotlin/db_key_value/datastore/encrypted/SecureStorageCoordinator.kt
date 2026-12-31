@@ -1,8 +1,8 @@
 package db_key_value.datastore.encrypted
 
 import android.content.Context
-import com.artemchep.keyguard.common.service.logging.LogLevel
-import com.artemchep.keyguard.common.service.logging.LogRepository
+import com.mahdiwafy.keyvault.common.service.logging.LogLevel
+import com.mahdiwafy.keyvault.common.service.logging.LogRepository
 import db_key_value.datastore.encrypted.exception.SecureStorageColdStartRequiredException
 import db_key_value.datastore.encrypted.exception.SecureStorageInitializationException
 import db_key_value.datastore.encrypted.exception.WipeRequiredException

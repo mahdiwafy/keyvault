@@ -1,14 +1,14 @@
 # Linux app launcher
 
-The `bin/Keyguard` launcher of the Linux app image, rebuilt with the fix for
+The `bin/KeyVault` launcher of the Linux app image, rebuilt with the fix for
 [JDK-8380085](https://bugs.openjdk.org/browse/JDK-8380085).
 
 The launcher forks, and the child sends the launch config (mostly the
 classpath, ~15 KB) to the parent over a pipe. The parent reads it with a single
 `read()`. Once the user exceeds `fs.pipe-user-pages-soft`, new pipes hold only
 8 KB: the read comes back short and the launcher crashes in `setenv()`
-([#1475](https://github.com/AChep/keyguard-app/issues/1475),
-[#1694](https://github.com/AChep/keyguard-app/issues/1694)).
+([#1475](https://github.com/mahdiwafy/keyvault/issues/1475),
+[#1694](https://github.com/mahdiwafy/keyvault/issues/1694)).
 
 ## Origin
 
@@ -25,7 +25,7 @@ classpath, ~15 KB) to the parent over a pipe. The parent reads it with a single
 
 `build.sh <jdk-include-dir> <output-file>` builds it with the host `cc`
 (override with `CC`). `:desktopApp:compileLinuxLauncher` runs it, and the app
-image tasks copy the result over `bin/Keyguard`.
+image tasks copy the result over `bin/KeyVault`.
 
 ## License
 

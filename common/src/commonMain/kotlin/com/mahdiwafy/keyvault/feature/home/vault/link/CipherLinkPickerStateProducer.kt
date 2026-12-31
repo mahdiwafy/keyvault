@@ -1,0 +1,162 @@
+package com.mahdiwafy.keyvault.feature.home.vault.link
+
+import androidx.compose.runtime.Composable
+import com.mahdiwafy.keyvault.common.model.DSecret
+import com.mahdiwafy.keyvault.common.usecase.GetAppIcons
+import com.mahdiwafy.keyvault.common.usecase.GetCiphers
+import com.mahdiwafy.keyvault.common.usecase.GetWebsiteIcons
+import com.mahdiwafy.keyvault.feature.auth.common.TextFieldModel
+import com.mahdiwafy.keyvault.feature.auth.common.textFieldHandle
+import com.mahdiwafy.keyvault.feature.home.vault.screen.toVaultItemPresentation
+import com.mahdiwafy.keyvault.feature.navigation.RouteResultTransmitter
+import com.mahdiwafy.keyvault.feature.navigation.state.RememberStateFlowScope
+import com.mahdiwafy.keyvault.feature.navigation.state.navigatePopSelf
+import com.mahdiwafy.keyvault.feature.navigation.state.produceScreenState
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
+import org.koin.compose.currentKoinScope
+
+@Composable
+fun produceCipherLinkPickerState(
+    args: CipherLinkPickerRoute.Args,
+    transmitter: RouteResultTransmitter<CipherLinkPickerResult>,
+): CipherLinkPickerState = with(currentKoinScope()) {
+    produceCipherLinkPickerState(
+        args = args,
+        transmitter = transmitter,
+        getCiphers = get(),
+        getAppIcons = get(),
+        getWebsiteIcons = get(),
+    )
+}
+
+@Composable
+fun produceCipherLinkPickerState(
+    args: CipherLinkPickerRoute.Args,
+    transmitter: RouteResultTransmitter<CipherLinkPickerResult>,
+    getCiphers: GetCiphers,
+    getAppIcons: GetAppIcons,
+    getWebsiteIcons: GetWebsiteIcons,
+): CipherLinkPickerState = produceScreenState(
+    key = "cipher_link_picker",
+    initial = CipherLinkPickerState(),
+    args = arrayOf(args, getCiphers, getAppIcons, getWebsiteIcons),
+) {
+    cipherLinkPickerStateProducer(args, transmitter, getCiphers, getAppIcons, getWebsiteIcons)
+}
+
+suspend fun RememberStateFlowScope.cipherLinkPickerStateProducer(
+    args: CipherLinkPickerRoute.Args,
+    transmitter: RouteResultTransmitter<CipherLinkPickerResult>,
+    getCiphers: GetCiphers,
+    getAppIcons: GetAppIcons,
+    getWebsiteIcons: GetWebsiteIcons,
+): Flow<CipherLinkPickerState> {
+    val queryHandle = textFieldHandle(
+        key = "query",
+        initial = "",
+    )
+    val candidatesFlow = createCipherLinkPickerTargetsFlow(
+        ciphersFlow = getCiphers(),
+        accountId = args.accountId,
+        excludedCipherId = args.excludedCipherId,
+        sharingScope = screenScope,
+    )
+    return combine(
+        candidatesFlow,
+        queryHandle.sink,
+        getAppIcons(),
+        getWebsiteIcons(),
+    ) { candidates, queryCell, appIcons, websiteIcons ->
+        val items = filterCipherLinkPickerTargets(
+            targets = candidates,
+            query = queryCell.text,
+        )
+            .asSequence()
+            .map { target ->
+                target.cipher.toCipherLinkPickerItem(
+                    appIcons = appIcons,
+                    websiteIcons = websiteIcons,
+                    onClick = {
+                        transmitter(CipherLinkPickerResult.Confirm(target.link))
+                        navigatePopSelf()
+                    },
+                )
+            }
+            .toList()
+
+        CipherLinkPickerState(
+            query = TextFieldModel(
+                text = queryCell.text,
+                textRevision = queryCell.revision,
+                onChange = queryHandle::onChange,
+                onSetText = queryHandle::setText,
+            ),
+            items = items,
+            onDeny = {
+                transmitter(CipherLinkPickerResult.Deny)
+                navigatePopSelf()
+            },
+        )
+    }
+}
+
+internal fun DSecret.toCipherLinkPickerItem(
+    appIcons: Boolean,
+    websiteIcons: Boolean,
+    onClick: () -> Unit,
+) = CipherLinkPickerState.Item(
+    presentation = toVaultItemPresentation(
+        appIcons = appIcons,
+        websiteIcons = websiteIcons,
+    ),
+    onClick = onClick,
+)
+
+internal fun filterCipherLinkPickerTargets(
+    targets: Collection<CipherLinkTarget>,
+    query: String,
+): List<CipherLinkTarget> {
+    val normalizedQuery = query.trim()
+    return targets
+    .asSequence()
+    .filter { target ->
+        normalizedQuery.isEmpty() ||
+                target.cipher.matchesCipherLinkPickerQuery(normalizedQuery)
+    }
+    .sortedWith(
+        compareBy<CipherLinkTarget> { it.cipher.name.lowercase() }
+            .thenBy { it.cipher.id },
+    )
+    .toList()
+}
+
+internal fun createCipherLinkPickerTargetsFlow(
+    ciphersFlow: Flow<List<DSecret>>,
+    accountId: String,
+    excludedCipherId: String?,
+    sharingScope: CoroutineScope,
+): Flow<List<CipherLinkTarget>> = ciphersFlow
+    .map { ciphers ->
+        cipherLinkTargetsByRemoteId(
+            ciphers = ciphers,
+            accountId = accountId,
+            excludedCipherId = excludedCipherId,
+        ).values.toList()
+    }
+    .shareIn(
+        scope = sharingScope,
+        started = SharingStarted.WhileSubscribed(SHARING_STOP_TIMEOUT_MS),
+        replay = 1,
+    )
+
+internal fun DSecret.matchesCipherLinkPickerQuery(query: String): Boolean =
+    name.contains(query, ignoreCase = true) ||
+            login?.username?.contains(query, ignoreCase = true) == true ||
+            uris.any { it.uri.contains(query, ignoreCase = true) }
+
+private const val SHARING_STOP_TIMEOUT_MS = 5_000L

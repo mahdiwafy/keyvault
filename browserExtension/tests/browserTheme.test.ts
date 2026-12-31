@@ -305,7 +305,7 @@ describe("themeTokens", () => {
     const tokens = tokensOf(TOOLBAR_ONLY, false);
     expect(tokens.surface).toBe("#fff4e6");
     expect(tokens["on-surface"]).toBe("#4a2b0f");
-    // No menu border: a divider of Keyguard's contrast.
+    // No menu border: a divider of KeyVault's contrast.
     expect(contrast(tokens["outline-variant"], tokens.surface)).toBeGreaterThanOrEqual(1.5);
     expect(contrast(tokens["outline-variant"], tokens.surface)).toBeLessThanOrEqual(2.1);
   });
@@ -360,7 +360,7 @@ describe("themeTokens", () => {
     expect(hueDistance(hue(blue["primary-container"]), hue("#00b3f4"))).toBeLessThan(5);
   });
 
-  it("takes a colorful selection as the accent, and Keyguard's otherwise", () => {
+  it("takes a colorful selection as the accent, and KeyVault's otherwise", () => {
     const colors = { popup: "#ffffff", popup_text: "#15141a", popup_highlight_text: "#ffffff" };
     const selection = tokensOf({ colors: { ...colors, popup_highlight: "#0a84ff" } }, false);
     expect(hueDistance(hue(selection["primary-container"]), hue("#0a84ff"))).toBeLessThan(5);
@@ -394,7 +394,7 @@ describe("themeTokens", () => {
     expect(contrast(tokens["outline-variant"], tokens.surface)).toBeLessThanOrEqual(2.1);
   });
 
-  it("keeps Keyguard's error colors", () => {
+  it("keeps KeyVault's error colors", () => {
     const light = tokensOf({ colors: { popup: "#ffffff", popup_text: "#000000" } }, false);
     const dark = tokensOf({ colors: { popup: "#141616", popup_text: "#e6e0e9" } }, true);
     for (const token of ["error", "error-container", "on-error-container"] as const) {

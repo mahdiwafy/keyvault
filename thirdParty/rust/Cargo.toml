@@ -1,18 +1,18 @@
 [workspace]
 resolver = "2"
 members = [
-    "authenticator-0.5.0-keyguard",
-    "ocb3-0.1.0-keyguard",
-    "polyval-0.6.2-keyguard",
-    "ssh-cipher-0.2.0-keyguard",
-    "ssh-encoding-0.2.0-keyguard",
-    "ssh-key-0.6.7-keyguard",
+    "authenticator-0.5.0-keyvault",
+    "ocb3-0.1.0-keyvault",
+    "polyval-0.6.2-keyvault",
+    "ssh-cipher-0.2.0-keyvault",
+    "ssh-encoding-0.2.0-keyvault",
+    "ssh-key-0.6.7-keyvault",
 ]
 
 [patch.crates-io]
-authenticator = { path = "authenticator-0.5.0-keyguard" }
-ocb3 = { path = "ocb3-0.1.0-keyguard" }
-polyval = { path = "polyval-0.6.2-keyguard" }
-ssh-cipher = { path = "ssh-cipher-0.2.0-keyguard" }
-ssh-encoding = { path = "ssh-encoding-0.2.0-keyguard" }
-ssh-key = { path = "ssh-key-0.6.7-keyguard" }
+authenticator = { path = "authenticator-0.5.0-keyvault" }
+ocb3 = { path = "ocb3-0.1.0-keyvault" }
+polyval = { path = "polyval-0.6.2-keyvault" }
+ssh-cipher = { path = "ssh-cipher-0.2.0-keyvault" }
+ssh-encoding = { path = "ssh-encoding-0.2.0-keyvault" }
+ssh-key = { path = "ssh-key-0.6.7-keyvault" }

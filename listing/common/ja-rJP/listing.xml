@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">パスワードを管理</string>
     <string name="listing_summary_long">パスワードを簡単に管理</string>
-    <string name="listing_description_title">Keyguard は、安全で使いやすいパスワードマネージャーです。オフラインで利用でき、Bitwarden® や KeePass (KDBX) と同期できます。</string>
+    <string name="listing_description_title">KeyVault は、安全で使いやすいパスワードマネージャーです。オフラインで利用でき、Bitwarden® や KeePass (KDBX) と同期できます。</string>
     <string name="listing_description_disclaimer_bitwarden_legal">あらゆる Bitwarden® 環境で使用できます。本製品は Bitwarden プロジェクトおよび Bitwarden, Inc. とは関係ありません。Bitwarden® は Bitwarden Inc. の登録商標です。</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">基本機能</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">クイック検索: グローバルショートカットでどのアプリからでもアイテムを検索し、その値をコピーできます。</string>
     <string name="listing_description_highlight_watchtower">監視: 漏洩、使い回し、脆弱なパスワード、侵害されたアカウント、二要素認証の未設定、安全でないウェブサイト、重複や期限が近いアイテムを検出します。</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">ロック解除: アプリのパスワードや、生体認証、YubiKey、セキュリティキーなどの素早い方法で解除できます。</string>
     <string name="listing_description_highlight_ssh_agent">SSH エージェント: SSH キーを保管庫から出さずに、サーバーや Git ホストで認証できます。</string>
-    <string name="listing_description_highlight_gpg_agent">GPG エージェントとツール: GPG キーを保管庫から出さずに、他のアプリや Keyguard で署名と復号ができます。</string>
+    <string name="listing_description_highlight_gpg_agent">GPG エージェントとツール: GPG キーを保管庫から出さずに、他のアプリや KeyVault で署名と復号ができます。</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">環境（ベータ版）: API キーなどの環境変数を保管庫に保存し、ローカルツールやコーディングエージェントに渡せます。</string>
     <string name="listing_description_highlight_multiple_accounts">複数アカウント: 複数の Bitwarden や KeePass アカウントにサインインし、アイテムを一つの保管庫で表示できます。</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">インポート: ブラウザーや他のパスワードマネージャーからパスワードを移行できます。</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">認証情報の交換: 端末上の Keyguard と他のアプリとの間で、パスワードとパスキーを直接移行できます。</string>
+    <string name="listing_description_highlight_credential_exchange_android">認証情報の交換: 端末上の KeyVault と他のアプリとの間で、パスワードとパスキーを直接移行できます。</string>
     <string name="listing_description_highlight_export">エクスポート: アイテムと添付ファイルを、暗号化された ZIP アーカイブや KeePass データベースに保存できます。</string>
     <string name="listing_description_highlight_backup">バックアップ: 保管庫のスナップショットを世代別に、フォルダー、WebDAV サーバー、S3 互換ストレージに保存できます。</string>
     <string name="listing_description_highlight_attachment_preview">添付ファイル: 保管庫にファイルをアップロードし、画像、テキスト、ZIP アーカイブをディスクに保存せずにプレビューできます。</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">高度な機能: 一括操作、フィールドのプレースホルダー、URL の上書きに対応。</string>
     <string name="listing_description_highlight_design">インターフェース: ライト、ダーク、ブラックの各テーマに対応した Material You デザイン。</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard は Linux、macOS、Windows でも利用できます。</string>
+    <string name="listing_description_platforms_android">KeyVault は Linux、macOS、Windows でも利用できます。</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">ソースコード:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

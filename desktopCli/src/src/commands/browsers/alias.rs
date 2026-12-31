@@ -143,7 +143,7 @@ pub(crate) fn reparse_data(_: &Path) -> std::io::Result<Vec<u8>> {
 pub(crate) mod tests {
     use super::*;
 
-    const FAMILY: &str = "Keyguard_abcdefghjkmnp";
+    const FAMILY: &str = "KeyVault_abcdefghjkmnp";
 
     /// The reparse data of an alias, built by hand from the layout that
     /// [`parse`] describes.
@@ -165,7 +165,7 @@ pub(crate) mod tests {
     pub(crate) fn alias_of(family: &str, target: &Path) -> Vec<u8> {
         app_exec_link(&[
             family,
-            &format!("{family}!Keyguard"),
+            &format!("{family}!KeyVault"),
             target.to_str().unwrap(),
             "0",
         ])
@@ -175,7 +175,7 @@ pub(crate) mod tests {
     fn package_host(family: &str, version: &str) -> String {
         let (name, publisher) = family.split_once('_').unwrap();
         format!(
-            "C:\\Program Files\\WindowsApps\\{name}_{version}_x64__{publisher}\\app\\resources\\keyguard-browser-host.exe"
+            "C:\\Program Files\\WindowsApps\\{name}_{version}_x64__{publisher}\\app\\resources\\keyvault-browser-host.exe"
         )
     }
 
@@ -259,7 +259,7 @@ pub(crate) mod tests {
         // The other build's package, or no package identity.
         assert!(!is_owned(
             &alias,
-            Some("KeyguardSideload_abcdefghjkmnp"),
+            Some("KeyVaultSideload_abcdefghjkmnp"),
             bundled
         ));
         assert!(!is_owned(&alias, None, bundled));

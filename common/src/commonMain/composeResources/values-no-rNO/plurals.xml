@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> vedlegg</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Viser den første <xliff:g id="count" example="1">%1$d</xliff:g> påloggingen. Åpne Keyguard for å se resten.</item>
-        <item quantity="other">Viser de første <xliff:g id="count" example="50">%1$d</xliff:g> påloggingene. Åpne Keyguard for å se resten.</item>
+        <item quantity="one">Viser den første <xliff:g id="count" example="1">%1$d</xliff:g> påloggingen. Åpne KeyVault for å se resten.</item>
+        <item quantity="other">Viser de første <xliff:g id="count" example="50">%1$d</xliff:g> påloggingene. Åpne KeyVault for å se resten.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Viser den første <xliff:g id="count" example="1">%1$d</xliff:g> påloggingen. Skriv mer for å snevre inn søket.</item>
         <item quantity="other">Viser de første <xliff:g id="count" example="20">%1$d</xliff:g> påloggingene. Skriv mer for å snevre inn søket.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">I Keyguard-skrivebordsappen velger du Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Par deretter her innen <xliff:g id="count" example="1">%1$d</xliff:g> minutt.</item>
-        <item quantity="other">I Keyguard-skrivebordsappen velger du Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Par deretter her innen <xliff:g id="count" example="5">%1$d</xliff:g> minutter.</item>
+        <item quantity="one">I KeyVault-skrivebordsappen velger du Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Par deretter her innen <xliff:g id="count" example="1">%1$d</xliff:g> minutt.</item>
+        <item quantity="other">I KeyVault-skrivebordsappen velger du Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Par deretter her innen <xliff:g id="count" example="5">%1$d</xliff:g> minutter.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Lås opp Keyguard og velg Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Velg deretter Verifiser her innen <xliff:g id="count" example="1">%1$d</xliff:g> minutt.</item>
-        <item quantity="other">Lås opp Keyguard og velg Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Velg deretter Verifiser her innen <xliff:g id="count" example="5">%1$d</xliff:g> minutter.</item>
+        <item quantity="one">Lås opp KeyVault og velg Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Velg deretter Verifiser her innen <xliff:g id="count" example="1">%1$d</xliff:g> minutt.</item>
+        <item quantity="other">Lås opp KeyVault og velg Par over WebSocket i Innstillinger → Autofyll → Nettleserutvidelse. Velg deretter Verifiser her innen <xliff:g id="count" example="5">%1$d</xliff:g> minutter.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> paret nettleser</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> av <xliff:g id="total">%2$d</xliff:g> QR-koder skannet</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Hoppet over <xliff:g id="number" example="1">%1$d</xliff:g> konto: Keyguard kan ikke generere kodene for den.</item>
-        <item quantity="other">Hoppet over <xliff:g id="number">%1$d</xliff:g> kontoer: Keyguard kan ikke generere kodene for dem.</item>
+        <item quantity="one">Hoppet over <xliff:g id="number" example="1">%1$d</xliff:g> konto: KeyVault kan ikke generere kodene for den.</item>
+        <item quantity="other">Hoppet over <xliff:g id="number">%1$d</xliff:g> kontoer: KeyVault kan ikke generere kodene for dem.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Opprett <xliff:g id="number" example="1">%1$d</xliff:g> nytt element.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> avvist</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> avvist</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> venter på en nyere versjon</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> venter på en nyere versjon</item>

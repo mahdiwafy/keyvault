@@ -1,9 +1,9 @@
-import com.artemchep.keyguard.buildplugins.android.configureKeyguardApplication
+import com.mahdiwafy.keyvault.buildplugins.android.configureKeyVaultApplication
 
 plugins {
-    id("keyguard.application-root")
-    id("keyguard.crypto-dependency-check")
-    id("keyguard.android-application")
+    id("keyvault.application-root")
+    id("keyvault.crypto-dependency-check")
+    id("keyvault.android-application")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
     alias(libs.plugins.kotlin.plugin.parcelize)
@@ -24,12 +24,12 @@ fun googleDriveProperty(name: String): String {
 }
 
 android {
-    configureKeyguardApplication(project)
+    configureKeyVaultApplication(project)
 
     // The network proxy contract of the desktop tests, on the Android socket stack.
     sourceSets.getByName("androidTest").kotlin.directories.add("../common/src/networkProxyJvmTest/kotlin")
 
-    if (providers.gradleProperty("keyguard.mtlsTests").map(String::toBoolean).getOrElse(false)) {
+    if (providers.gradleProperty("keyvault.mtlsTests").map(String::toBoolean).getOrElse(false)) {
         sourceSets.getByName("androidTest").kotlin.directories.addAll(
             listOf("src/mtlsTest/kotlin", "../common/src/mtlsTest/kotlin", "../common/src/mtlsJvmTest/kotlin"),
         )

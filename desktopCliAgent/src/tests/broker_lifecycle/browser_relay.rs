@@ -59,14 +59,14 @@ const CLOSE_STREAM: &[u8] = b"close";
 fn browser_host_fixture() {
     use std::{net::Shutdown, os::unix::net::UnixStream};
     let (Ok(agent), Ok(test)) = (
-        std::env::var("KEYGUARD_BROWSER_TEST_AGENT"),
-        std::env::var("KEYGUARD_BROWSER_TEST_RELAY"),
+        std::env::var("KEYVAULT_BROWSER_TEST_AGENT"),
+        std::env::var("KEYVAULT_BROWSER_TEST_RELAY"),
     ) else {
         return;
     };
     // As a process in another PID namespace is to the agent.
     #[cfg(target_os = "linux")]
-    if std::env::var_os("KEYGUARD_BROWSER_TEST_HIDDEN").is_some() {
+    if std::env::var_os("KEYVAULT_BROWSER_TEST_HIDDEN").is_some() {
         // SAFETY: PR_SET_DUMPABLE takes a plain integer and changes only
         // who may inspect this process.
         assert_eq!(unsafe { libc::prctl(libc::PR_SET_DUMPABLE, 0) }, 0);
@@ -75,7 +75,7 @@ fn browser_host_fixture() {
     // connector reaches it.
     #[cfg(target_os = "linux")]
     let agent = {
-        let address = keyguard_cli_protocol::socket::ShortPath::new(Path::new(&agent)).unwrap();
+        let address = keyvault_cli_protocol::socket::ShortPath::new(Path::new(&agent)).unwrap();
         UnixStream::connect(address.path()).unwrap()
     };
     #[cfg(not(target_os = "linux"))]
@@ -113,9 +113,9 @@ impl Bundle {
         let app = App::new().await;
         let directory = app.directory.path().join("bundle");
         std::fs::create_dir(&directory).unwrap();
-        let agent = directory.join("keyguard-cli-agent");
-        std::fs::copy(env!("CARGO_BIN_EXE_keyguard-cli-agent"), &agent).unwrap();
-        let host = directory.join("keyguard-browser-host");
+        let agent = directory.join("keyvault-cli-agent");
+        std::fs::copy(env!("CARGO_BIN_EXE_keyvault-cli-agent"), &agent).unwrap();
+        let host = directory.join("keyvault-browser-host");
         if let Some(contents) = contents {
             std::fs::write(&host, contents).unwrap();
         } else {
@@ -142,12 +142,12 @@ impl Bundle {
     async fn connect_with(&self, host: &Path, socket: &Path, hidden: bool) -> (UnixStream, Child) {
         let mut command = Command::new(host);
         if hidden {
-            command.env("KEYGUARD_BROWSER_TEST_HIDDEN", "1");
+            command.env("KEYVAULT_BROWSER_TEST_HIDDEN", "1");
         }
         let host = command
             .args(["--exact", "browser_relay::browser_host_fixture"])
-            .env("KEYGUARD_BROWSER_TEST_AGENT", socket)
-            .env("KEYGUARD_BROWSER_TEST_RELAY", &self.relay_path)
+            .env("KEYVAULT_BROWSER_TEST_AGENT", socket)
+            .env("KEYVAULT_BROWSER_TEST_RELAY", &self.relay_path)
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -182,12 +182,12 @@ async fn open_stream(stream: &mut UnixStream) {
     assert_eq!(timeout(read_json(stream)).await, json!({"ok":true}));
 }
 
-/// Chrome's Flathub build in the agent's home: the folder where `keyguard
+/// Chrome's Flathub build in the agent's home: the folder where `keyvault
 /// browsers install` puts a copy of the connector, and the agent's socket
 /// next to it.
 #[cfg(target_os = "linux")]
 fn flatpak_chrome(app: &App) -> (PathBuf, PathBuf) {
-    use keyguard_cli_protocol::browser::{Channel, flatpak};
+    use keyvault_cli_protocol::browser::{Channel, flatpak};
     let folder = flatpak::CHROME.manifests(&app.home());
     let socket = folder.join(Channel::Production.host_socket());
     (folder, socket)
@@ -211,10 +211,10 @@ async fn wait_for_socket(path: &Path, present: bool) {
 async fn a_copy_in_a_flatpak_browser_streams_through_its_socket() {
     let bundle = Bundle::new().await;
     let mut agent = bundle.app.launch_agent(&bundle.agent).await;
-    // `keyguard browsers install` leaves a copy while the agent runs.
+    // `keyvault browsers install` leaves a copy while the agent runs.
     let (folder, socket) = flatpak_chrome(&bundle.app);
     std::fs::create_dir_all(&folder).unwrap();
-    let copy = folder.join("keyguard-browser-host");
+    let copy = folder.join("keyvault-browser-host");
     std::fs::copy(&bundle.host, &copy).unwrap();
     wait_for_socket(&socket, true).await;
     let mode = std::fs::metadata(&socket).unwrap().permissions().mode();
@@ -251,7 +251,7 @@ async fn a_copy_in_a_flatpak_browser_streams_through_its_socket() {
         json!({"ok":false,"error":"unverified_host"})
     );
 
-    // `keyguard browsers uninstall` removes the copy.
+    // `keyvault browsers uninstall` removes the copy.
     std::fs::remove_file(&copy).unwrap();
     wait_for_socket(&socket, false).await;
     drop(agent.stdin.take());
@@ -262,7 +262,7 @@ async fn a_copy_in_a_flatpak_browser_streams_through_its_socket() {
 /// long path.
 #[cfg(target_os = "linux")]
 async fn connect_long(socket: &Path) -> UnixStream {
-    let address = keyguard_cli_protocol::socket::ShortPath::new(socket).unwrap();
+    let address = keyvault_cli_protocol::socket::ShortPath::new(socket).unwrap();
     UnixStream::connect(address.path()).await.unwrap()
 }
 
@@ -274,7 +274,7 @@ async fn flatpak_chrome_agent() -> (Bundle, Child, PathBuf) {
     let bundle = Bundle::with_host(Some(b"connector")).await;
     let (folder, socket) = flatpak_chrome(&bundle.app);
     std::fs::create_dir_all(&folder).unwrap();
-    std::fs::write(folder.join("keyguard-browser-host"), b"connector").unwrap();
+    std::fs::write(folder.join("keyvault-browser-host"), b"connector").unwrap();
     let agent = bundle.app.launch_agent(&bundle.agent).await;
     wait_for_socket(&socket, true).await;
     (bundle, agent, socket)
@@ -285,7 +285,7 @@ async fn flatpak_chrome_agent() -> (Bundle, Child, PathBuf) {
 #[cfg(target_os = "linux")]
 #[tokio::test]
 async fn a_development_build_listens_next_to_its_own_copy() {
-    use keyguard_cli_protocol::browser::{Channel, DEV_BUILD_MARKER};
+    use keyvault_cli_protocol::browser::{Channel, DEV_BUILD_MARKER};
     let bundle = Bundle::with_host(Some(b"connector")).await;
     std::fs::write(bundle.agent.with_file_name(DEV_BUILD_MARKER), "").unwrap();
     let (folder, release) = flatpak_chrome(&bundle.app);
@@ -409,7 +409,7 @@ async fn the_app_refusing_the_stream_is_passed_on() {
     let (mut stream, _host) = bundle.connect().await;
     write_json(
         &mut stream,
-        json!({"type":"browser","origin":"keyguard@artemchep.com","hostRevision":1}),
+        json!({"type":"browser","origin":"keyvault@mahdiwafy.my.id","hostRevision":1}),
     )
     .await;
     assert_eq!(

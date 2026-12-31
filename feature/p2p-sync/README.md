@@ -1,6 +1,6 @@
 # feature/p2p-sync
 
-The device-to-device sync protocol of linked Keyguard apps, as pure Kotlin.
+The device-to-device sync protocol of linked KeyVault apps, as pure Kotlin.
 
 The module is sans-IO: every component takes inputs and returns values or a list of
 effects. It opens no sockets, reads no clock, touches no storage and does no real
@@ -110,7 +110,7 @@ admission covers the identity; the self-signature covers the whole record but it
 signatures. Every roster signature has the group id as context.
 
 The group id derives from the founder: the first 16 bytes of the SHA-256 of
-`keyguard-group/v1`, a line break and the canonical identity of the founder record, as a
+`keyvault-group/v1`, a line break and the canonical identity of the founder record, as a
 UUID. A roster whose founder does not derive the group id holds nothing, and a device that
 joins checks it.
 

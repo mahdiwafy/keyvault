@@ -1,0 +1,279 @@
+package com.mahdiwafy.keyvault.feature.generator.history
+
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ForwardToInbox
+import androidx.compose.material.icons.outlined.AlternateEmail
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Password
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import com.mahdiwafy.keyvault.common.model.Loadable
+import com.mahdiwafy.keyvault.common.model.fold
+import com.mahdiwafy.keyvault.common.model.getOrNull
+import com.mahdiwafy.keyvault.feature.EmptyView
+import com.mahdiwafy.keyvault.feature.home.vault.component.FlatDropdownSimpleExpressive
+import com.mahdiwafy.keyvault.feature.home.vault.component.Section
+import com.mahdiwafy.keyvault.feature.navigation.NavigationIcon
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.res.*
+import com.mahdiwafy.keyvault.ui.DefaultSelection
+import com.mahdiwafy.keyvault.ui.ExpandedIfNotEmptyForRow
+import com.mahdiwafy.keyvault.ui.FlatItemAction
+import com.mahdiwafy.keyvault.ui.OptionsButton
+import com.mahdiwafy.keyvault.ui.ScaffoldLazyColumn
+import com.mahdiwafy.keyvault.ui.colorizePassword
+import com.mahdiwafy.keyvault.ui.icons.IconBox
+import com.mahdiwafy.keyvault.ui.icons.KeyVaultGpgKey
+import com.mahdiwafy.keyvault.ui.icons.KeyVaultSshKey
+import com.mahdiwafy.keyvault.ui.icons.Stub
+import com.mahdiwafy.keyvault.ui.skeleton.SkeletonItem
+import com.mahdiwafy.keyvault.ui.skeleton.SkeletonSection
+import com.mahdiwafy.keyvault.ui.skeleton.skeletonItems
+import com.mahdiwafy.keyvault.ui.theme.monoFontFamily
+import com.mahdiwafy.keyvault.ui.toolbar.LargeToolbar
+import com.mahdiwafy.keyvault.ui.toolbar.util.ToolbarBehavior
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun GeneratorHistoryScreen() {
+    val loadableState = produceGeneratorHistoryState()
+    GeneratorHistoryScreenContent(
+        modifier = Modifier,
+        loadableState = loadableState,
+    )
+}
+
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalMaterialApi::class,
+)
+@Composable
+private fun GeneratorHistoryScreenContent(
+    modifier: Modifier,
+    loadableState: Loadable<GeneratorHistoryState>,
+) {
+    val scrollBehavior = ToolbarBehavior.behavior()
+    ScaffoldLazyColumn(
+        modifier = modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
+        expressive = true,
+        topAppBarScrollBehavior = scrollBehavior,
+        topBar = {
+            LargeToolbar(
+                title = {
+                    Text(stringResource(Res.string.generatorhistory_header_title))
+                },
+                navigationIcon = {
+                    NavigationIcon()
+                },
+                actions = {
+                    loadableState.fold(
+                        ifLoading = {
+                        },
+                        ifOk = { state ->
+                            val actions = state.options
+                            OptionsButton(actions)
+                        },
+                    )
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+        bottomBar = {
+            val selectionOrNull = loadableState.getOrNull()?.selection
+            DefaultSelection(
+                state = selectionOrNull,
+            )
+        },
+        provideContentUserScrollEnabled = {
+            loadableState !is Loadable.Loading
+        },
+    ) {
+        loadableState.fold(
+            ifLoading = {
+                populateGeneratorHistorySkeleton()
+            },
+            ifOk = { state ->
+                populateGeneratorHistoryContent(
+                    state = state,
+                )
+            },
+        )
+    }
+}
+
+private fun LazyListScope.populateGeneratorHistorySkeleton() {
+    item("skeleton.section") {
+        SkeletonSection()
+    }
+    skeletonItems(
+        count = 20,
+    )
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+private fun LazyListScope.populateGeneratorHistoryContent(
+    state: GeneratorHistoryState,
+) {
+    if (state.items.isEmpty()) {
+        item("empty") {
+            EmptyView()
+        }
+    }
+    items(state.items, key = { it.id }) { item ->
+        GeneratorHistoryItem(
+            modifier = Modifier
+                .animateItem(),
+            item = item,
+        )
+    }
+}
+
+@Composable
+fun GeneratorHistoryItem(
+    modifier: Modifier,
+    item: GeneratorHistoryItem,
+    shapeMaskOr: Int = 0,
+) = when (item) {
+    is GeneratorHistoryItem.Section -> GeneratorHistoryItem(
+        modifier = modifier,
+        item = item,
+    )
+
+    is GeneratorHistoryItem.Value -> GeneratorHistoryItem(
+        modifier = modifier,
+        item = item,
+        shapeMaskOr = shapeMaskOr,
+    )
+}
+
+@Composable
+private fun GeneratorHistoryItem(
+    modifier: Modifier,
+    item: GeneratorHistoryItem.Section,
+) {
+    Section(
+        modifier = modifier,
+        text = item.text,
+        caps = item.caps,
+    )
+}
+
+@Composable
+private fun GeneratorHistoryItem(
+    modifier: Modifier,
+    item: GeneratorHistoryItem.Value,
+    shapeMaskOr: Int,
+) {
+    val selectableState by item.selectableState.collectAsState()
+    val backgroundColor = when {
+        selectableState.selected -> MaterialTheme.colorScheme.primaryContainer
+        else -> Color.Unspecified
+    }
+    FlatDropdownSimpleExpressive(
+        modifier = modifier,
+        backgroundColor = backgroundColor,
+        shapeState = item.shapeState or shapeMaskOr,
+        leading = {
+            Crossfade(targetState = item.type) { type ->
+                val primaryIcon = when (type) {
+                    GeneratorHistoryItem.Value.Type.USERNAME -> Icons.Outlined.AlternateEmail
+                    GeneratorHistoryItem.Value.Type.EMAIL -> Icons.Outlined.Email
+                    GeneratorHistoryItem.Value.Type.EMAIL_RELAY -> Icons.AutoMirrored.Outlined.ForwardToInbox
+                    GeneratorHistoryItem.Value.Type.PASSWORD -> Icons.Outlined.Password
+                    GeneratorHistoryItem.Value.Type.SSH_KEY -> Icons.Outlined.Terminal
+                    GeneratorHistoryItem.Value.Type.GPG_KEY -> Icons.Outlined.KeyVaultGpgKey
+                    null -> Icons.Stub
+                }
+                val secondaryIcon = when (type) {
+                    GeneratorHistoryItem.Value.Type.SSH_KEY -> Icons.Outlined.KeyVaultSshKey
+                    else -> null
+                }
+                IconBox(
+                    main = primaryIcon,
+                    secondary = secondaryIcon,
+                )
+            }
+        },
+        title = {
+            when (item.type) {
+                GeneratorHistoryItem.Value.Type.USERNAME,
+                GeneratorHistoryItem.Value.Type.EMAIL,
+                GeneratorHistoryItem.Value.Type.EMAIL_RELAY,
+                ->
+                    Text(
+                        text = item.title,
+                        fontFamily = monoFontFamily,
+                    )
+
+                else ->
+                    Text(
+                        text = colorizePassword(item.title, LocalContentColor.current),
+                        fontFamily = monoFontFamily,
+                    )
+            }
+        },
+        text = if (item.text.isNotBlank()) {
+            // composable
+            {
+                Text(item.text)
+            }
+        } else {
+            null
+        },
+        dropdown = item.dropdown,
+        trailing = {
+            val onCopyAction = remember(item.dropdown) {
+                item.dropdown
+                    .firstNotNullOfOrNull {
+                        val action = it as? FlatItemAction
+                        action?.takeIf { it.type == FlatItemAction.Type.COPY }
+                    }
+            }
+            if (onCopyAction != null) {
+                val onCopy = onCopyAction.onClick
+                IconButton(
+                    enabled = onCopy != null,
+                    onClick = {
+                        onCopy?.invoke()
+                    },
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.ContentCopy,
+                        contentDescription = null,
+                    )
+                }
+            }
+            ExpandedIfNotEmptyForRow(
+                selectableState.selected.takeIf { selectableState.selecting },
+            ) { selected ->
+                Checkbox(
+                    checked = selected,
+                    onCheckedChange = null,
+                )
+            }
+        },
+        onClick = selectableState.onClick,
+        onLongClick = selectableState.onLongClick,
+        enabled = true,
+    )
+}

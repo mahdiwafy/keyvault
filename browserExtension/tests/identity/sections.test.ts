@@ -156,7 +156,7 @@ describe("identity sections", () => {
     "<input name=address1><input name=address2>",
     '<input placeholder="City"><input placeholder="ZIP">',
     "<input name=city><input name=zip><input name=zip>",
-    "<input name=city><input name=zip data-keyguard-ignore>",
+    "<input name=city><input name=zip data-keyvault-ignore>",
     '<input autocomplete="street-address"><input name=address1><input name=city>',
     '<input autocomplete="given-name"><input autocomplete="family-name">',
   ])("refuses an ambiguous or insufficient group %s", (html) => {
@@ -493,7 +493,7 @@ describe("identity context", () => {
       gap + gap,
       gap + "<h2>Billing</h2>",
       "<input name=county autocomplete=off>",
-      "<input name=county data-keyguard-ignore>",
+      "<input name=county data-keyvault-ignore>",
       "<input name=other>",
     ]) {
       expect(sections("<form>" + city + barrier + zip + "</form>")).toEqual([]);

@@ -1,0 +1,49 @@
+package com.mahdiwafy.keyvault.buildplugins.cargo
+
+import org.gradle.testfixtures.ProjectBuilder
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class CargoBuildTaskTest {
+    @Test
+    fun `offline flag precedes stable caller arguments when enabled`() {
+        val task = createTask().apply {
+            rustTarget.set("aarch64-apple-ios")
+            cargoPackage.set("keyvault-crypto-c")
+            cargoArguments.add("--locked")
+            offline.set(true)
+        }
+
+        assertEquals(
+            listOf(
+                "cargo",
+                "build",
+                "--release",
+                "--target",
+                "aarch64-apple-ios",
+                "--package",
+                "keyvault-crypto-c",
+                "--offline",
+                "--locked",
+            ),
+            task.cargoCommandLine(),
+        )
+    }
+
+    @Test
+    fun `offline helper builds cannot change the prefetched lockfile`() {
+        val task = createTask().apply {
+            rustTarget.set("aarch64-apple-darwin")
+            offline.set(true)
+        }
+
+        assertEquals(1, task.cargoCommandLine().count { it == "--locked" })
+        task.cargoArguments.add("--locked")
+        assertEquals(1, task.cargoCommandLine().count { it == "--locked" })
+    }
+
+    private fun createTask(): CargoBuildTask {
+        val project = ProjectBuilder.builder().build()
+        return project.tasks.register("cargoBuild", CargoBuildTask::class.java).get()
+    }
+}

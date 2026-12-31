@@ -1,0 +1,5 @@
+package com.mahdiwafy.keyvault.feature.home.settings.shortcuts
+
+import androidx.compose.ui.input.key.KeyEvent
+
+internal actual val KeyEvent.isAltGraphPressed: Boolean get() = false

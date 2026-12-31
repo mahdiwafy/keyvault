@@ -13,13 +13,13 @@ import tomllib
 from . import evidence
 from . import fixtures
 from . import keyboard
-from . import keyguard
+from . import keyvault
 from . import page as page_module
 from . import runner
 from . import ui
 from .cdp import CdpError
 from .device import AdbError, Device
-from .keyguard import KeyguardError
+from .keyvault import KeyVaultError
 from .page import PageError
 from .rdp import RdpError
 from .sites import load_sites, seed_entries
@@ -232,7 +232,7 @@ def cmd_run(device: Device, args: argparse.Namespace) -> None:
     print(f"run: {run_dir}")
     results = []
     serving = fixtures.serve(device) if fixtures.needs_fixtures([s.url for s in sites]) else nullcontext()
-    keyguard.verbose_autofill_log(device, args.evidence)
+    keyvault.verbose_autofill_log(device, args.evidence)
     try:
         with serving:
             for key in chosen:
@@ -241,7 +241,7 @@ def cmd_run(device: Device, args: argparse.Namespace) -> None:
                     for site in sites:
                         if args.fill_delay is not None:
                             # Set per case: the switch lives in the app's memory only.
-                            keyguard.set_fill_delay(device, args.app, args.fill_delay)
+                            keyvault.set_fill_delay(device, args.app, args.fill_delay)
                         name = site.id if args.repeat == 1 else f"{site.id}~{repeat:03}"
                         result = runner.run_case(
                             device, browser, site, browsers, run_dir / key / name,
@@ -251,20 +251,20 @@ def cmd_run(device: Device, args: argparse.Namespace) -> None:
                         results.append(result)
                         print(f"{key:8} {name:20} {result.verdict:16} {result.detail}"[:160], flush=True)
     finally:
-        keyguard.verbose_autofill_log(device, False)
+        keyvault.verbose_autofill_log(device, False)
         if args.fill_delay is not None:
-            keyguard.set_fill_delay(device, args.app, 0)
+            keyvault.set_fill_delay(device, args.app, 0)
         (run_dir / "results.json").write_text(json.dumps([asdict(r) for r in results], indent=1))
 
 
 def cmd_prepare(device: Device, args: argparse.Namespace) -> None:
     sites = load_sites(HARNESS_DIR / "sites.toml")
-    keyguard.keep_screen_on(device)
-    # The unlock screen needs a keyboard that types; Keyguard's only fills.
+    keyvault.keep_screen_on(device)
+    # The unlock screen needs a keyboard that types; KeyVault's only fills.
     keyboard.use(device, args.app, keyboard.GBOARD)
-    print(f"vault: {keyguard.ensure_unlocked(device, args.app)}")
-    keyguard.set_autofill_service(device, args.app)
-    print(keyguard.seed(device, args.app, seed_entries(sites)))
+    print(f"vault: {keyvault.ensure_unlocked(device, args.app)}")
+    keyvault.set_autofill_service(device, args.app)
+    print(keyvault.seed(device, args.app, seed_entries(sites)))
 
 
 def cmd_report(device: Device | None, args: argparse.Namespace) -> None:
@@ -295,7 +295,7 @@ def cmd_report(device: Device | None, args: argparse.Namespace) -> None:
 
 
 def _report_first_focus(results: list[dict]) -> None:
-    """How often Keyguard's suggestion missed the first focus, and how long Keyguard
+    """How often KeyVault's suggestion missed the first focus, and how long KeyVault
     took to answer in each group."""
     groups: dict[str, list[dict]] = {"shown": [], "missed": []}
     for r in results:
@@ -325,10 +325,10 @@ def _report_first_focus(results: list[dict]) -> None:
 
 def cmd_use_service(device: Device, args: argparse.Namespace) -> None:
     if args.service == "control":
-        keyguard.use_control_service(device)
+        keyvault.use_control_service(device)
     else:
-        keyguard.set_autofill_service(device, args.app)
-    print(f"autofill service: {keyguard.current_autofill_service(device)}")
+        keyvault.set_autofill_service(device, args.app)
+    print(f"autofill service: {keyvault.current_autofill_service(device)}")
 
 
 def cmd_use_keyboard(device: Device, args: argparse.Namespace) -> None:
@@ -347,10 +347,10 @@ def cmd_timeline(device: Device | None, args: argparse.Namespace) -> None:
 
 def cmd_probe(device: Device, args: argparse.Namespace) -> None:
     if args.clear:
-        keyguard.clear_log(device)
+        keyvault.clear_log(device)
         print("cleared")
         return
-    for record in keyguard.probe_lines(device):
+    for record in keyvault.probe_lines(device):
         print(json.dumps(record))
 
 
@@ -423,15 +423,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser(
         "prepare",
-        help="create or unlock the vault, add the sites' logins, make Keyguard the autofill service",
+        help="create or unlock the vault, add the sites' logins, make KeyVault the autofill service",
     )
-    p.add_argument("--app", default=keyguard.DEFAULT_PACKAGE)
+    p.add_argument("--app", default=keyvault.DEFAULT_PACKAGE)
     p.set_defaults(func=cmd_prepare)
 
     p = sub.add_parser("run", help="run the cases without an agent and print a verdict per case")
     p.add_argument("--browsers", help="comma-separated ids; default: every installed browser")
     p.add_argument("--sites", help="comma-separated ids; default: every site")
-    p.add_argument("--app", default=keyguard.DEFAULT_PACKAGE)
+    p.add_argument("--app", default=keyvault.DEFAULT_PACKAGE)
     p.add_argument("--repeat", type=int, default=1, help="run every case this many times")
     p.add_argument(
         "--evidence", action="store_true",
@@ -447,7 +447,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--keyboard", action="store_true",
-        help="fill with Keyguard's keyboard instead of the autofill suggestion",
+        help="fill with KeyVault's keyboard instead of the autofill suggestion",
     )
     p.set_defaults(func=cmd_run)
 
@@ -457,22 +457,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser(
         "use-service",
-        help="make Keyguard or the control service (integration/autofillControlService) the autofill service",
+        help="make KeyVault or the control service (integration/autofillControlService) the autofill service",
     )
-    p.add_argument("service", choices=["keyguard", "control"])
-    p.add_argument("--app", default=keyguard.DEFAULT_PACKAGE)
+    p.add_argument("service", choices=["keyvault", "control"])
+    p.add_argument("--app", default=keyvault.DEFAULT_PACKAGE)
     p.set_defaults(func=cmd_use_service)
 
-    p = sub.add_parser("use-keyboard", help="make Keyguard's keyboard or Gboard the current keyboard")
-    p.add_argument("keyboard", choices=[keyboard.KEYGUARD, keyboard.GBOARD])
-    p.add_argument("--app", default=keyguard.DEFAULT_PACKAGE)
+    p = sub.add_parser("use-keyboard", help="make KeyVault's keyboard or Gboard the current keyboard")
+    p.add_argument("keyboard", choices=[keyboard.KEYVAULT, keyboard.GBOARD])
+    p.add_argument("--app", default=keyvault.DEFAULT_PACKAGE)
     p.set_defaults(func=cmd_use_keyboard)
 
     p = sub.add_parser("timeline", help="the system's fill steps of an evidence case")
     p.add_argument("case", help="a case folder of a run with --evidence")
     p.set_defaults(func=cmd_timeline)
 
-    p = sub.add_parser("probe", help="Keyguard's fill decisions since the log was cleared")
+    p = sub.add_parser("probe", help="KeyVault's fill decisions since the log was cleared")
     p.add_argument("--clear", action="store_true", help="clear the log instead")
     p.set_defaults(func=cmd_probe)
 
@@ -490,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
     device = Device(args.device) if args.device else None
     try:
         args.func(device, args)
-    except (AdbError, CdpError, RdpError, PageError, KeyguardError) as e:
+    except (AdbError, CdpError, RdpError, PageError, KeyVaultError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     return 0

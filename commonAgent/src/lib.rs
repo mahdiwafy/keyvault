@@ -1,4 +1,4 @@
-//! Protocol-neutral caller identity and authorization primitives for Keyguard agents.
+//! Protocol-neutral caller identity and authorization primitives for KeyVault agents.
 //!
 //! Display metadata is collected alongside typed authorization evidence, but
 //! remains structurally separate so protocol adapters cannot accidentally use
@@ -46,7 +46,7 @@ pub const IPC_PROTOCOL_REVISION: u32 = 1;
 /// Exact stdout record an agent binary emits once its public endpoint is
 /// ready. Must stay byte-identical to the desktop app's expectation
 /// (`AGENT_STARTUP_READY_RECORD` on the Kotlin side).
-pub const STARTUP_READY_RECORD: &[u8] = b"KEYGUARD_AGENT_READY 1\n";
+pub const STARTUP_READY_RECORD: &[u8] = b"KEYVAULT_AGENT_READY 1\n";
 
 /// Writes [`STARTUP_READY_RECORD`] to `writer` and flushes it.
 ///
@@ -58,8 +58,8 @@ pub fn write_startup_ready_record_to(mut writer: impl std::io::Write) -> std::io
     writer.flush()
 }
 
-const SUBJECT_FINGERPRINT_DOMAIN: &[u8] = b"keyguard-agent-subject-v2\0";
-const CONTEXT_FINGERPRINT_DOMAIN: &[u8] = b"keyguard-agent-context-v2\0";
+const SUBJECT_FINGERPRINT_DOMAIN: &[u8] = b"keyvault-agent-subject-v2\0";
+const CONTEXT_FINGERPRINT_DOMAIN: &[u8] = b"keyvault-agent-context-v2\0";
 
 /// An opaque, fixed-size identifier used to scope an approval to one public
 /// agent connection.
@@ -300,7 +300,7 @@ mod tests {
         let mut output = Vec::new();
         write_startup_ready_record_to(&mut output).unwrap();
 
-        assert_eq!(output, b"KEYGUARD_AGENT_READY 1\n");
+        assert_eq!(output, b"KEYVAULT_AGENT_READY 1\n");
     }
 
     #[test]

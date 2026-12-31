@@ -1,6 +1,6 @@
 ---
 title: Environments
-description: Keep environment variables in your vault and pass them to local tools through local .env files, keyguard run or MCP.
+description: Keep environment variables in your vault and pass them to local tools through local .env files, keyvault run or MCP.
 section: developer
 type: feature
 order: 70
@@ -10,16 +10,16 @@ related: [coding-agents, cli, agent-approvals, item-extras, sync-and-conflicts]
 ---
 
 An **Environment** item holds the variables of a project, such as API keys and
-database URLs. Keyguard passes them to local tools on request, so no plaintext
+database URLs. KeyVault passes them to local tools on request, so no plaintext
 `.env` file sits on disk. You approve each request, and
-[Agent approvals](/docs/agent-approvals/) covers how long Keyguard remembers one.
+[Agent approvals](/docs/agent-approvals/) covers how long KeyVault remembers one.
 
 ## Delivery methods
 
 | Method | How a tool gets the values | Platforms |
 | --- | --- | --- |
 | Local .env file | Reads a named pipe at a path you choose. Each read gets the current values. | Linux, macOS |
-| `keyguard run` | Starts with the variables in its environment | Linux, macOS, Windows |
+| `keyvault run` | Starts with the variables in its environment | Linux, macOS, Windows |
 | MCP | Never. A coding agent creates and edits environments without seeing values. See [Connect a coding agent](/docs/coding-agents/). | Linux, macOS, Windows |
 
 ## Create an environment
@@ -46,13 +46,13 @@ The import replaces all variables of the environment. You can also drop a
 **Preview import** before **Replace variables**.
 
 :::caution
-Keyguard keeps the source file. Delete it, and rotate every secret that was
+KeyVault keeps the source file. Delete it, and rotate every secret that was
 committed or shared before.
 :::
 
 ## Find plaintext secrets
 
-On desktop Keyguard finds `.env` files and SSH
+On desktop KeyVault finds `.env` files and SSH
 private keys on disk and imports them.
 
 1. Open **Settings > Developer > Find plaintext .env files**, or **Find
@@ -74,7 +74,7 @@ macOS, `Documents`, `Desktop` and `Downloads`. To scan other folders, select
 
 :::platform[Native macOS app]{macos}
 Select **Create local .env file** in the editor, then choose the folder.
-Keyguard names the file `.env`.
+KeyVault names the file `.env`.
 :::
 
 To stop a file, open **Settings > Developer > Environments > Local .env files**,
@@ -87,10 +87,10 @@ shows the command for the path you enter.
 1. On the host, run:
 
    ```sh
-   flatpak override --user --filesystem='<FOLDER>' com.artemchep.keyguard
+   flatpak override --user --filesystem='<FOLDER>' com.mahdiwafy.keyvault
    ```
 
-2. Restart Keyguard.
+2. Restart KeyVault.
 3. Create the file in that folder.
 :::
 
@@ -102,7 +102,7 @@ shows the command for the path you enter.
    Linux, link the file.
 
    ```sh
-   ln -s "<CLI_PATH>" ~/.local/bin/keyguard
+   ln -s "<CLI_PATH>" ~/.local/bin/keyvault
    ```
 
    On AppImage, copy the file to a folder on `PATH` after each update.
@@ -113,15 +113,15 @@ shows the command for the path you enter.
    & "<CLI_PATH>" run --environment "<ENVIRONMENT_ID>" -- npm start
    ```
 
-   On macOS and Linux, use `keyguard`.
+   On macOS and Linux, use `keyvault`.
 
    ```sh
-   keyguard run --environment "<ENVIRONMENT_ID>" -- npm start
+   keyvault run --environment "<ENVIRONMENT_ID>" -- npm start
    ```
 
-5. In Keyguard, select **Approve**.
+5. In KeyVault, select **Approve**.
 
-The command gets the variables on top of the ones it inherits. Keyguard doesn't
+The command gets the variables on top of the ones it inherits. KeyVault doesn't
 write them to disk. [Command line](/docs/cli/) lists the flags, exit codes and
 errors.
 
@@ -134,10 +134,10 @@ variables:
 cat <PATH>
 ```
 
-To check `keyguard run`, print one variable:
+To check `keyvault run`, print one variable:
 
 ```sh
-keyguard run --environment <ENVIRONMENT_ID> -- printenv <NAME>
+keyvault run --environment <ENVIRONMENT_ID> -- printenv <NAME>
 ```
 
 :::platform{windows}
@@ -159,7 +159,7 @@ In PowerShell:
 - Names use ASCII letters, digits and underscores, and start with a letter or
   an underscore. They're case-sensitive, with at most 255 characters.
 - An environment holds up to 1,024 variables and 64 KiB of data.
-- Values are literal: Keyguard doesn't expand `$NAME` inside them. Turn off
+- Values are literal: KeyVault doesn't expand `$NAME` inside them. Turn off
   interpolation in tools that expand variables, such as `interpolate=False` in
   python-dotenv.
 
@@ -169,7 +169,7 @@ In PowerShell:
   synced, out of the trash, and not an environment.
 - It reads the login password, or a **Text**, **Text (concealed)** or
   **Boolean** custom field with a unique name.
-- Keyguard resolves it on every read, so it follows changes to the item.
+- KeyVault resolves it on every read, so it follows changes to the item.
 - Delivery fails if the item or field is gone, the field name repeats, or a
   collection hides the item's passwords.
 - Only a new environment without references can move to another account.
@@ -177,14 +177,14 @@ In PowerShell:
 
 ## Local .env files
 
-- The path must be unused. Keyguard never overwrites a file.
+- The path must be unused. KeyVault never overwrites a file.
 - The folder must belong to you, and other users can't write to it.
 - A path serves one environment. Up to 10 files can be enabled per device.
 - The file is a named pipe that only you can open. Use one reader at a time.
 - The filesystem must support atomic file exchange.
-- Keyguard removes the files when it quits, and creates them again when it
+- KeyVault removes the files when it quits, and creates them again when it
   starts. A read while the vault is locked waits until you unlock and approve.
-- A denied or failed read gets an empty file. Keyguard never writes an error
+- A denied or failed read gets an empty file. KeyVault never writes an error
   into it.
 - Each read appears in the [request log](/docs/cli/#request-log).
 
@@ -211,37 +211,37 @@ change.
 | Build or platform | Limitation |
 | --- | --- |
 | Windows | No local .env files |
-| Flatpak | No `keyguard run`. Local .env files need folder access first, as in [Create a local .env file](#create-a-local-env-file). |
-| Mac App Store | No `keyguard run` |
+| Flatpak | No `keyvault run`. Local .env files need folder access first, as in [Create a local .env file](#create-a-local-env-file). |
+| Mac App Store | No `keyvault run` |
 | AppImage | The command-line tool's path changes on every launch. Copy the tool, and point MCP clients at the copy. |
-| Android, iOS | No delivery: no local .env files, `keyguard run` or MCP. |
+| Android, iOS | No delivery: no local .env files, `keyvault run` or MCP. |
 
 ## Troubleshooting
 
 ### "Unavailable. Check that the path is free and its folder is writable"
 
-Keyguard can't serve the named pipe at that path. Something else took the
+KeyVault can't serve the named pipe at that path. Something else took the
 path, the folder isn't writable, or the filesystem lacks atomic file exchange.
 
 Disable the file, then create it again at an unused path in a folder you own,
 on a local disk.
 
-### keyguard reports "Keyguard is not running, or its CLI agent is stopped"
+### keyvault reports "KeyVault is not running, or its CLI agent is stopped"
 
-`keyguard` can't reach Keyguard. The CLI agent runs only while command-line
+`keyvault` can't reach KeyVault. The CLI agent runs only while command-line
 access, MCP or a local .env file is on.
 
-Start Keyguard and turn on **Enable command-line access**. On Linux over SSH
+Start KeyVault and turn on **Enable command-line access**. On Linux over SSH
 or `sudo`, `XDG_RUNTIME_DIR` can be unset, so pass the
 [Endpoints](/docs/cli/#endpoints) path with `--socket`.
 
-### keyguard reports "Some variables are unset or reference an item that is missing or hidden"
+### keyvault reports "Some variables are unset or reference an item that is missing or hidden"
 
 A variable can't be resolved. Set every **Unset** variable. Check that each
 referenced item exists, is out of the trash, and still has the field.
 
 ### A tool reads an empty .env file
 
-Keyguard refused the read: you denied it, the prompt timed out, or a variable
+KeyVault refused the read: you denied it, the prompt timed out, or a variable
 can't be resolved. Read the file again and approve the request.
 If it stays empty, check the variables as in the previous entry.

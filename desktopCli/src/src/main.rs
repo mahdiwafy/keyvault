@@ -1,4 +1,4 @@
-//! The `keyguard` command-line tool. Each command talks to Keyguard through
+//! The `keyvault` command-line tool. Each command talks to KeyVault through
 //! its CLI agent.
 use clap::{
     Arg, ArgAction, Args, Parser, Subcommand,
@@ -25,16 +25,16 @@ const HELP_TEMPLATE: &str = "\
 
 {all-args}{after-help}";
 
-const SOCKET_HELP: &str = "Connect to Keyguard at this socket. \
-    Can be set as the KEYGUARD_CLI_SOCKET environment variable";
+const SOCKET_HELP: &str = "Connect to KeyVault at this socket. \
+    Can be set as the KEYVAULT_CLI_SOCKET environment variable";
 
 #[derive(Parser)]
 #[command(
-    name = "keyguard",
+    name = "keyvault",
     version,
-    about = "Keyguard CLI delivers environment variables from your vault to local tools.",
-    override_usage = "keyguard [command] [flags]",
-    after_help = "Run 'keyguard [command] --help' for more information on a command.",
+    about = "KeyVault CLI delivers environment variables from your vault to local tools.",
+    override_usage = "keyvault [command] [flags]",
+    after_help = "Run 'keyvault [command] --help' for more information on a command.",
     help_template = HELP_TEMPLATE,
     next_help_heading = "Flags",
     arg_required_else_help = true,
@@ -52,14 +52,14 @@ const SOCKET_HELP: &str = "Connect to Keyguard at this socket. \
         .short('V')
         .long("version")
         .action(ArgAction::Version)
-        .help("Print the version of keyguard"),
+        .help("Print the version of keyvault"),
 )]
 struct Cli {
     #[command(subcommand)]
     command: Command,
 }
 
-/// How a command reaches Keyguard.
+/// How a command reaches KeyVault.
 #[derive(Args)]
 struct Connection {
     #[arg(long, value_name = "path", help = SOCKET_HELP)]
@@ -70,16 +70,16 @@ struct Connection {
 enum Command {
     /// Review, configure, verify, or undo SSH and GPG client setup.
     Agents(agents::Args),
-    /// Install, repair, or remove the connector of Keyguard's browser extension.
+    /// Install, repair, or remove the connector of KeyVault's browser extension.
     #[command(
-        override_usage = "keyguard browsers [command] [flags]",
+        override_usage = "keyvault browsers [command] [flags]",
         help_template = HELP_TEMPLATE,
         next_help_heading = "Flags"
     )]
     Browsers(browsers::Args),
     /// Get help for any command.
     #[command(
-        override_usage = "keyguard help [command]",
+        override_usage = "keyvault help [command]",
         help_template = HELP_TEMPLATE,
         next_help_heading = "Flags"
     )]
@@ -89,14 +89,14 @@ enum Command {
     },
     /// Run the environment management MCP server over stdio.
     #[command(
-        override_usage = "keyguard mcp [flags]",
+        override_usage = "keyvault mcp [flags]",
         help_template = HELP_TEMPLATE,
         next_help_heading = "Flags"
     )]
     Mcp(mcp::Args),
     /// Run a command with the variables of an environment.
     #[command(
-        override_usage = "keyguard run --environment <id> [flags] -- <command>...",
+        override_usage = "keyvault run --environment <id> [flags] -- <command>...",
         after_help = run_examples(),
         help_template = HELP_TEMPLATE,
         next_help_heading = "Flags"
@@ -113,15 +113,15 @@ fn run_examples() -> StyledStr {
 
 Run npm with the variables of an environment:
 
-    keyguard run --environment <id> -- npm start"
+    keyvault run --environment <id> -- npm start"
     );
     examples
 }
 
-/// Prints the same help as `keyguard [command] --help`, or the error for an
+/// Prints the same help as `keyvault [command] --help`, or the error for an
 /// unknown command.
 fn print_help(command: Option<String>) {
-    let args = ["keyguard"]
+    let args = ["keyvault"]
         .into_iter()
         .chain(command.as_deref())
         .chain(["--help"]);

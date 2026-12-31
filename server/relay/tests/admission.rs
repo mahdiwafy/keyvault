@@ -3,7 +3,7 @@
 mod common;
 
 use common::*;
-use keyguard_relay::Config;
+use keyvault_relay::Config;
 use serde_json::json;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
@@ -38,7 +38,7 @@ async fn malformed_upgrades_spend_admission_before_extraction() {
     assert_eq!(refused_status(relay.try_connect("", None).await), 429);
     assert_eq!(
         relay.metrics().await.metric(
-            "keyguard_relay_http_rate_limits_total{endpoint=\"websocket\",reason=\"per_address\"}"
+            "keyvault_relay_http_rate_limits_total{endpoint=\"websocket\",reason=\"per_address\"}"
         ),
         1.0
     );
@@ -99,7 +99,7 @@ async fn global_websocket_admission_bounds_rotating_addresses() {
     assert_eq!(refused_status(refused), 503);
     assert_eq!(
         relay.metrics().await.metric(
-            "keyguard_relay_http_rate_limits_total{endpoint=\"websocket\",reason=\"total\"}"
+            "keyvault_relay_http_rate_limits_total{endpoint=\"websocket\",reason=\"total\"}"
         ),
         1.0
     );
@@ -119,7 +119,7 @@ async fn ice_requests_are_limited_without_turn_and_independently_of_websockets()
     let _socket = relay.connect().await;
     assert_eq!(
         relay.metrics().await.metric(
-            "keyguard_relay_http_rate_limits_total{endpoint=\"ice\",reason=\"per_address\"}"
+            "keyvault_relay_http_rate_limits_total{endpoint=\"ice\",reason=\"per_address\"}"
         ),
         1.0
     );
@@ -152,7 +152,7 @@ async fn global_ice_admission_bounds_rotating_addresses() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_http_rate_limits_total{endpoint=\"ice\",reason=\"total\"}"),
+            .metric("keyvault_relay_http_rate_limits_total{endpoint=\"ice\",reason=\"total\"}"),
         1.0
     );
 }

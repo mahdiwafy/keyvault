@@ -1,7 +1,7 @@
 #![no_main]
 
 use base64ct::{Base64, Encoding};
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     PROTOCOL_VERSION,
     protocol::{NativeRequest, PemInspectRequest, native_request},
 };
@@ -47,6 +47,6 @@ fn inspect(data: Vec<u8>, max_blocks: u32) {
             max_blocks,
         })),
     };
-    let response = keyguard_crypto_core::call(&request.encode_to_vec());
-    assert!(response.len() <= keyguard_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
+    let response = keyvault_crypto_core::call(&request.encode_to_vec());
+    assert!(response.len() <= keyvault_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
 }

@@ -73,7 +73,7 @@ const VARIANTS: Variant[] = [
     deviceScaleFactor: 1,
     fit: false,
     transparent: false,
-    file: (_scene, index) => path.join(root, `../screenshots/chrome-web-store/keyguard-chrome-${index + 1}.png`),
+    file: (_scene, index) => path.join(root, `../screenshots/chrome-web-store/keyvault-chrome-${index + 1}.png`),
   },
   // As wide as the store's window, nothing cut off; sharp on dense screens.
   {

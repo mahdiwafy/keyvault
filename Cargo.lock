@@ -678,20 +678,20 @@ dependencies = [
 
 [[package]]
 name = "common-gpg-agent-rust"
-version = "4.0.0"
+version = "1.0.0"
 dependencies = [
- "keyguard-agent-identity",
- "keyguard-agent-proto",
+ "keyvault-agent-identity",
+ "keyvault-agent-proto",
  "prost",
  "prost-build",
 ]
 
 [[package]]
 name = "common-ssh-agent-rust"
-version = "4.0.0"
+version = "1.0.0"
 dependencies = [
- "keyguard-agent-identity",
- "keyguard-agent-proto",
+ "keyvault-agent-identity",
+ "keyvault-agent-proto",
  "prost",
  "prost-build",
 ]
@@ -1905,20 +1905,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-age-c"
-version = "4.0.0"
+name = "keyvault-age-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-age-core",
- "keyguard-ffi",
+ "keyvault-age-core",
+ "keyvault-ffi",
 ]
 
 [[package]]
-name = "keyguard-age-core"
-version = "4.0.0"
+name = "keyvault-age-core"
+version = "1.0.0"
 dependencies = [
  "age",
  "getrandom 0.4.3",
- "keyguard-ffi",
+ "keyvault-ffi",
  "self_cell",
  "tempfile",
  "zeroize",
@@ -1926,17 +1926,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-age-jni"
-version = "4.0.0"
+name = "keyvault-age-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-age-core",
- "keyguard-ffi",
+ "keyvault-age-core",
+ "keyvault-ffi",
 ]
 
 [[package]]
-name = "keyguard-agent-identity"
-version = "4.0.0"
+name = "keyvault-agent-identity"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "getrandom 0.4.3",
@@ -1951,15 +1951,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-agent-ipc"
-version = "4.0.0"
+name = "keyvault-agent-ipc"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "common-ssh-agent-rust",
  "getrandom 0.4.3",
  "hex",
- "keyguard-agent-identity",
- "keyguard-agent-proto",
+ "keyvault-agent-identity",
+ "keyvault-agent-proto",
  "prost",
  "tokio",
  "tracing",
@@ -1968,21 +1968,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-agent-ipc-c"
-version = "4.0.0"
+name = "keyvault-agent-ipc-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-agent-ipc-core",
- "keyguard-ffi",
+ "keyvault-agent-ipc-core",
+ "keyvault-ffi",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-agent-ipc-core"
-version = "4.0.0"
+name = "keyvault-agent-ipc-core"
+version = "1.0.0"
 dependencies = [
  "getrandom 0.4.3",
- "keyguard-agent-ipc",
- "keyguard-ffi",
+ "keyvault-agent-ipc",
+ "keyvault-ffi",
  "libc",
  "tempfile",
  "tokio",
@@ -1991,18 +1991,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-agent-ipc-jni"
-version = "4.0.0"
+name = "keyvault-agent-ipc-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-agent-ipc-core",
- "keyguard-ffi",
+ "keyvault-agent-ipc-core",
+ "keyvault-ffi",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-agent-proto"
-version = "4.0.0"
+name = "keyvault-agent-proto"
+version = "1.0.0"
 dependencies = [
  "hex",
  "prost",
@@ -2010,17 +2010,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-agent-proto-adapter"
-version = "4.0.0"
+name = "keyvault-agent-proto-adapter"
+version = "1.0.0"
 dependencies = [
- "keyguard-agent-identity",
- "keyguard-agent-proto",
+ "keyvault-agent-identity",
+ "keyvault-agent-proto",
  "tokio",
 ]
 
 [[package]]
-name = "keyguard-agent-setup"
-version = "4.0.0"
+name = "keyvault-agent-setup"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "dirs",
@@ -2033,15 +2033,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-android-agent-bridge"
-version = "4.0.0"
+name = "keyvault-android-agent-bridge"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
  "chacha20poly1305",
  "hkdf",
- "keyguard-agent-identity",
- "keyguard-agent-proto",
+ "keyvault-agent-identity",
+ "keyvault-agent-proto",
  "libc",
  "prost",
  "rand 0.8.8",
@@ -2051,16 +2051,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-android-gpg-agent"
-version = "4.0.0"
+name = "keyvault-android-gpg-agent"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "clap",
  "common-gpg-agent-rust",
- "keyguard-agent-identity",
- "keyguard-agent-setup",
- "keyguard-android-agent-bridge",
- "keyguard-gpg-agent-assuan",
+ "keyvault-agent-identity",
+ "keyvault-agent-setup",
+ "keyvault-android-agent-bridge",
+ "keyvault-gpg-agent-assuan",
  "libc",
  "prost",
  "tempfile",
@@ -2070,15 +2070,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-android-ssh-agent"
-version = "4.0.0"
+name = "keyvault-android-ssh-agent"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
  "clap",
  "common-ssh-agent-rust",
- "keyguard-agent-setup",
- "keyguard-android-agent-bridge",
+ "keyvault-agent-setup",
+ "keyvault-android-agent-bridge",
  "libc",
  "prost",
  "rand 0.8.8",
@@ -2086,12 +2086,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-browser-host"
-version = "4.0.0"
+name = "keyvault-browser-host"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
- "keyguard-cli-protocol",
+ "keyvault-cli-protocol",
  "serde",
  "serde_json",
  "tempfile",
@@ -2099,14 +2099,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-cli"
-version = "4.0.0"
+name = "keyvault-cli"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "clap",
  "dirs",
- "keyguard-agent-setup",
- "keyguard-cli-protocol",
+ "keyvault-agent-setup",
+ "keyvault-cli-protocol",
  "rmcp",
  "serde",
  "serde_json",
@@ -2117,8 +2117,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-cli-agent"
-version = "4.0.0"
+name = "keyvault-cli-agent"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "bytes",
@@ -2127,11 +2127,11 @@ dependencies = [
  "futures-util",
  "getrandom 0.4.3",
  "hex",
- "keyguard-agent-identity",
- "keyguard-agent-ipc",
- "keyguard-agent-proto",
- "keyguard-agent-proto-adapter",
- "keyguard-cli-protocol",
+ "keyvault-agent-identity",
+ "keyvault-agent-ipc",
+ "keyvault-agent-proto",
+ "keyvault-agent-proto-adapter",
+ "keyvault-cli-protocol",
  "libc",
  "prost",
  "prost-build",
@@ -2146,14 +2146,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-cli-protocol"
-version = "4.0.0"
+name = "keyvault-cli-protocol"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "dirs",
  "hex",
- "keyguard-agent-identity",
- "keyguard-agent-ipc",
+ "keyvault-agent-identity",
+ "keyvault-agent-ipc",
  "libc",
  "serde",
  "serde_json",
@@ -2165,56 +2165,56 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-ffi"
-version = "4.0.0"
+name = "keyvault-ffi"
+version = "1.0.0"
 dependencies = [
  "jni",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-fido2-c"
-version = "4.0.0"
+name = "keyvault-fido2-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
- "keyguard-fido2-core",
+ "keyvault-ffi",
+ "keyvault-fido2-core",
 ]
 
 [[package]]
-name = "keyguard-fido2-core"
-version = "4.0.0"
+name = "keyvault-fido2-core"
+version = "1.0.0"
 dependencies = [
  "authenticator",
  "base64 0.23.1",
  "hidapi",
- "keyguard-ffi",
+ "keyvault-ffi",
  "sha2 0.10.9",
  "windows-sys 0.61.2",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-fido2-jni"
-version = "4.0.0"
+name = "keyvault-fido2-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-fido2-core",
+ "keyvault-ffi",
+ "keyvault-fido2-core",
 ]
 
 [[package]]
-name = "keyguard-gpg-agent"
-version = "4.0.0"
+name = "keyvault-gpg-agent"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "clap",
  "common-gpg-agent-rust",
  "dirs",
  "getrandom 0.4.3",
- "keyguard-agent-identity",
- "keyguard-agent-ipc",
- "keyguard-agent-proto-adapter",
- "keyguard-gpg-agent-assuan",
+ "keyvault-agent-identity",
+ "keyvault-agent-ipc",
+ "keyvault-agent-proto-adapter",
+ "keyvault-gpg-agent-assuan",
  "libc",
  "prost",
  "tempfile",
@@ -2224,15 +2224,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-gpg-agent-assuan"
-version = "4.0.0"
+name = "keyvault-gpg-agent-assuan"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "common-gpg-agent-rust",
  "hex",
- "keyguard-agent-identity",
- "keyguard-agent-ipc",
- "keyguard-agent-proto-adapter",
+ "keyvault-agent-identity",
+ "keyvault-agent-ipc",
+ "keyvault-agent-proto-adapter",
  "prost",
  "tempfile",
  "tokio",
@@ -2241,76 +2241,76 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-instance-c"
-version = "4.0.0"
+name = "keyvault-instance-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-instance-core",
+ "keyvault-instance-core",
 ]
 
 [[package]]
-name = "keyguard-instance-core"
-version = "4.0.0"
+name = "keyvault-instance-core"
+version = "1.0.0"
 dependencies = [
  "getrandom 0.4.3",
- "keyguard-io-core",
+ "keyvault-io-core",
  "libc",
  "windows-sys 0.61.2",
 ]
 
 [[package]]
-name = "keyguard-instance-jni"
-version = "4.0.0"
+name = "keyvault-instance-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-instance-core",
+ "keyvault-ffi",
+ "keyvault-instance-core",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-io-c"
-version = "4.0.0"
+name = "keyvault-io-c"
+version = "1.0.0"
 dependencies = [
  "getrandom 0.4.3",
- "keyguard-ffi",
- "keyguard-io-core",
+ "keyvault-ffi",
+ "keyvault-io-core",
 ]
 
 [[package]]
-name = "keyguard-io-core"
-version = "4.0.0"
+name = "keyvault-io-core"
+version = "1.0.0"
 dependencies = [
  "getrandom 0.4.3",
- "keyguard-ffi",
+ "keyvault-ffi",
  "libc",
  "windows-sys 0.61.2",
 ]
 
 [[package]]
-name = "keyguard-io-jni"
-version = "4.0.0"
+name = "keyvault-io-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-io-core",
+ "keyvault-ffi",
+ "keyvault-io-core",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-launch-at-login-c"
-version = "4.0.0"
+name = "keyvault-launch-at-login-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
- "keyguard-launch-at-login-core",
+ "keyvault-ffi",
+ "keyvault-launch-at-login-core",
 ]
 
 [[package]]
-name = "keyguard-launch-at-login-core"
-version = "4.0.0"
+name = "keyvault-launch-at-login-core"
+version = "1.0.0"
 dependencies = [
  "cc",
  "futures",
- "keyguard-ffi",
+ "keyvault-ffi",
  "serde",
  "serde_json",
  "tempfile",
@@ -2320,21 +2320,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-launch-at-login-jni"
-version = "4.0.0"
+name = "keyvault-launch-at-login-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-launch-at-login-core",
+ "keyvault-ffi",
+ "keyvault-launch-at-login-core",
 ]
 
 [[package]]
-name = "keyguard-lib"
-version = "4.0.0"
+name = "keyvault-lib"
+version = "1.0.0"
 dependencies = [
  "cc",
  "jni",
- "keyguard-ffi",
+ "keyvault-ffi",
  "libc",
  "serde",
  "subtle",
@@ -2347,8 +2347,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-network-cost-core"
-version = "4.0.0"
+name = "keyvault-network-cost-core"
+version = "1.0.0"
 dependencies = [
  "cc",
  "futures-util",
@@ -2359,17 +2359,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-network-cost-jni"
-version = "4.0.0"
+name = "keyvault-network-cost-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-network-cost-core",
+ "keyvault-ffi",
+ "keyvault-network-cost-core",
 ]
 
 [[package]]
-name = "keyguard-ssh-agent"
-version = "4.0.0"
+name = "keyvault-ssh-agent"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2379,9 +2379,9 @@ dependencies = [
  "ed25519-dalek",
  "futures",
  "hex",
- "keyguard-agent-identity",
- "keyguard-agent-ipc",
- "keyguard-agent-proto-adapter",
+ "keyvault-agent-identity",
+ "keyvault-agent-ipc",
+ "keyvault-agent-proto-adapter",
  "libc",
  "ml-dsa",
  "prost",
@@ -2399,20 +2399,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-webrtc-c"
-version = "4.0.0"
+name = "keyvault-webrtc-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
- "keyguard-webrtc-core",
+ "keyvault-ffi",
+ "keyvault-webrtc-core",
 ]
 
 [[package]]
-name = "keyguard-webrtc-core"
-version = "4.0.0"
+name = "keyvault-webrtc-core"
+version = "1.0.0"
 dependencies = [
  "async-trait",
  "bytes",
- "keyguard-ffi",
+ "keyvault-ffi",
  "rtc",
  "serde",
  "serde_json",
@@ -2421,21 +2421,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-webrtc-jni"
-version = "4.0.0"
+name = "keyvault-webrtc-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-webrtc-core",
+ "keyvault-ffi",
+ "keyvault-webrtc-core",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-windows-passkeys-core"
-version = "4.0.0"
+name = "keyvault-windows-passkeys-core"
+version = "1.0.0"
 dependencies = [
  "ciborium",
- "keyguard-ffi",
+ "keyvault-ffi",
  "prost",
  "serde",
  "serde_json",
@@ -2445,56 +2445,56 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-windows-passkeys-jni"
-version = "4.0.0"
+name = "keyvault-windows-passkeys-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-windows-passkeys-core",
+ "keyvault-ffi",
+ "keyvault-windows-passkeys-core",
 ]
 
 [[package]]
-name = "keyguard-yubikey-c"
-version = "4.0.0"
+name = "keyvault-yubikey-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
- "keyguard-yubikey-core",
+ "keyvault-ffi",
+ "keyvault-yubikey-core",
 ]
 
 [[package]]
-name = "keyguard-yubikey-core"
-version = "4.0.0"
+name = "keyvault-yubikey-core"
+version = "1.0.0"
 dependencies = [
  "hidapi",
- "keyguard-ffi",
+ "keyvault-ffi",
  "libc",
  "tempfile",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-yubikey-jni"
-version = "4.0.0"
+name = "keyvault-yubikey-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-yubikey-core",
+ "keyvault-ffi",
+ "keyvault-yubikey-core",
 ]
 
 [[package]]
-name = "keyguard-zip-c"
-version = "4.0.0"
+name = "keyvault-zip-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
- "keyguard-zip-core",
+ "keyvault-ffi",
+ "keyvault-zip-core",
  "zip",
 ]
 
 [[package]]
-name = "keyguard-zip-core"
-version = "4.0.0"
+name = "keyvault-zip-core"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
+ "keyvault-ffi",
  "self_cell",
  "sha2 0.11.1",
  "zeroize",
@@ -2502,28 +2502,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-zxcvbn-c"
-version = "4.0.0"
+name = "keyvault-zxcvbn-c"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
- "keyguard-zxcvbn-core",
+ "keyvault-ffi",
+ "keyvault-zxcvbn-core",
 ]
 
 [[package]]
-name = "keyguard-zxcvbn-core"
-version = "4.0.0"
+name = "keyvault-zxcvbn-core"
+version = "1.0.0"
 dependencies = [
- "keyguard-ffi",
+ "keyvault-ffi",
  "zxcvbn",
 ]
 
 [[package]]
-name = "keyguard-zxcvbn-jni"
-version = "4.0.0"
+name = "keyvault-zxcvbn-jni"
+version = "1.0.0"
 dependencies = [
  "jni",
- "keyguard-ffi",
- "keyguard-zxcvbn-core",
+ "keyvault-ffi",
+ "keyvault-zxcvbn-core",
  "zeroize",
 ]
 

@@ -1270,16 +1270,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-crypto-c"
+name = "keyvault-crypto-c"
 version = "0.1.0"
 dependencies = [
- "keyguard-crypto-core",
+ "keyvault-crypto-core",
  "prost",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-crypto-core"
+name = "keyvault-crypto-core"
 version = "0.1.0"
 dependencies = [
  "aes",
@@ -1300,7 +1300,7 @@ dependencies = [
  "ed25519-dalek",
  "flate2",
  "k256",
- "keyguard-crypto-sensitive",
+ "keyvault-crypto-sensitive",
  "ocb3",
  "p256",
  "p384",
@@ -1327,28 +1327,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-crypto-fuzz"
+name = "keyvault-crypto-fuzz"
 version = "0.0.0"
 dependencies = [
  "base64ct",
- "keyguard-crypto-core",
- "keyguard-crypto-sensitive",
+ "keyvault-crypto-core",
+ "keyvault-crypto-sensitive",
  "libfuzzer-sys",
  "prost",
 ]
 
 [[package]]
-name = "keyguard-crypto-jni"
+name = "keyvault-crypto-jni"
 version = "0.1.0"
 dependencies = [
  "jni",
- "keyguard-crypto-core",
+ "keyvault-crypto-core",
  "prost",
  "zeroize",
 ]
 
 [[package]]
-name = "keyguard-crypto-sensitive"
+name = "keyvault-crypto-sensitive"
 version = "0.1.0"
 dependencies = [
  "aws-lc-sys",
@@ -2352,7 +2352,7 @@ dependencies = [
 name = "ssh-key"
 version = "0.6.7"
 dependencies = [
- "keyguard-crypto-sensitive",
+ "keyvault-crypto-sensitive",
  "p256",
  "p384",
  "p521",

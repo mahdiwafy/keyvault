@@ -1,4 +1,4 @@
-use keyguard_agent_setup::{
+use keyvault_agent_setup::{
     Agent, AgentKind, Environment, Override, Request, SetupError, Shell, apply, plan, undo,
 };
 use std::{
@@ -14,7 +14,7 @@ fn fixture(shell: Shell) -> (tempfile::TempDir, Environment, Request) {
     let env = support::environment(dir.path(), "PowerShell/profile.ps1");
     let request = Request {
         agent: Agent::Gpg {
-            home: env.home.join("Keyguard/gnupg"),
+            home: env.home.join("KeyVault/gnupg"),
         },
         shells: vec![shell],
         launcher: None,
@@ -46,8 +46,8 @@ fn manual_settings_before_the_block_are_kept_and_never_block() {
         "    . ~/.bash_aliases\n",
         "fi\n",
         "case \"${XDG_DATA_HOME:-}\" in\n",
-        "  /*) GNUPGHOME=\"$XDG_DATA_HOME/keyguard/gnupg\" ;;\n",
-        "  *) GNUPGHOME=\"$HOME/.local/share/keyguard/gnupg\" ;;\n",
+        "  /*) GNUPGHOME=\"$XDG_DATA_HOME/keyvault/gnupg\" ;;\n",
+        "  *) GNUPGHOME=\"$HOME/.local/share/keyvault/gnupg\" ;;\n",
         "esac\n",
         "GNUPGHOME=\"$(printf '%s' \"$GNUPGHOME\" | tr -s '/')\"\n",
         "export GNUPGHOME\n",
@@ -200,7 +200,7 @@ fn old_plan_requires_an_update_but_existing_journals_still_undo() {
         apply(&env, &old).unwrap_err().downcast_ref(),
         Some(&SetupError::UpdateRequired)
     );
-    assert!(!env.home.join(".keyguard").exists());
+    assert!(!env.home.join(".keyvault").exists());
     apply(&env, &reviewed).unwrap();
     apply(&env, &undo(&env, AgentKind::Gpg).unwrap()).unwrap();
     assert!(!env.home.join(".zshrc").exists());

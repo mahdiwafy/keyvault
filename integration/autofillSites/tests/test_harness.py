@@ -11,7 +11,7 @@ import unittest
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from harness import evidence, fixtures, keyboard, keyguard, runner, ui
+from harness import evidence, fixtures, keyboard, keyvault, runner, ui
 from harness.page import PageFields, ScreenMapping, field_on_screen, in_top_document, page_origin
 from harness.sites import Site, load_sites, seed_entries, totp
 
@@ -104,7 +104,7 @@ class JudgeTest(unittest.TestCase):
         fields = page(field(value=SITE.username), field(type="password"))
         self.assertEqual(runner.judge(SITE, fields, 0)[0], "PARTIAL")
 
-    def test_hidden_twins_the_page_filled_are_not_keyguards(self):
+    def test_hidden_twins_the_page_filled_are_not_keyvaults(self):
         fields = page(
             field(value=SITE.username), field(type="password", value=SITE.password),
             field(value=SITE.username, visible=False), field(type="password", value=SITE.password, visible=False),
@@ -123,7 +123,7 @@ class JudgeTest(unittest.TestCase):
         fields = page(field(value=SITE.username), {**field(type="password"), "covered": True})
         self.assertEqual(runner.judge(SITE, fields, 0, filled=1), ("PASS", ""))
 
-    def test_hidden_field_keyguard_filled(self):
+    def test_hidden_field_keyvault_filled(self):
         fields = page(field(value=SITE.username), field(type="password", value=SITE.password, visible=False))
         self.assertEqual(runner.judge(SITE, fields, 0, filled=2)[0], "WRONG_FIELD")
 
@@ -431,7 +431,7 @@ class ProbeTest(unittest.TestCase):
             def shell(self, command: str) -> str:
                 return '--------- beginning of main\n{"v": 1, "outcome": "response"}\nnot json {\n'
 
-        self.assertEqual(keyguard.probe_lines(FakeDevice()), [{"v": 1, "outcome": "response"}])
+        self.assertEqual(keyvault.probe_lines(FakeDevice()), [{"v": 1, "outcome": "response"}])
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
     <ID>CyclomaticComplexMethod:AddFormSnapshotBuilder.kt:AddFormSnapshotBuilder$private suspend fun itemSnapshot: AddItemSnapshot</ID>
     <ID>CyclomaticComplexMethod:DialogController.kt:DialogController$fun navigationInterceptor: (NavigationIntent) -&gt; Boolean</ID>
     <ID>CyclomaticComplexMethod:GeneratorController.kt:GeneratorController$private suspend fun buildGeneratorSnapshot: GeneratorSnapshot</ID>
-    <ID>CyclomaticComplexMethod:GpgToolsSession.kt:GpgToolsSession$fun observeGpgTools: KeyguardCancellable</ID>
+    <ID>CyclomaticComplexMethod:GpgToolsSession.kt:GpgToolsSession$fun observeGpgTools: KeyVaultCancellable</ID>
     <ID>CyclomaticComplexMethod:GpgToolsSession.kt:GpgToolsSession$fun prepareGpgToolsExport</ID>
     <ID>CyclomaticComplexMethod:ModelSnapshots.kt:internal suspend fun buildVaultItemSnapshots: List&lt;VaultItemSnapshot&gt;</ID>
     <ID>CyclomaticComplexMethod:NavigationStackController.kt:NavigationStackController$fun interceptor: (NavigationIntent) -&gt; Boolean</ID>
@@ -16,9 +16,9 @@
     <ID>LargeClass:DialogController.kt:DialogController</ID>
     <ID>LargeClass:NavigationStackController.kt:NavigationStackController</ID>
     <ID>LargeClass:WatchtowerController.kt:WatchtowerController</ID>
-    <ID>LongMethod:AppearanceController.kt:AppearanceController$fun observeAppearanceSettings: KeyguardCancellable</ID>
-    <ID>LongMethod:AuthController.kt:AuthController$fun observeUnlockOptions: KeyguardCancellable</ID>
-    <ID>LongMethod:BackupsController.kt:BackupsController$fun observeBackupSettings: KeyguardCancellable</ID>
+    <ID>LongMethod:AppearanceController.kt:AppearanceController$fun observeAppearanceSettings: KeyVaultCancellable</ID>
+    <ID>LongMethod:AuthController.kt:AuthController$fun observeUnlockOptions: KeyVaultCancellable</ID>
+    <ID>LongMethod:BackupsController.kt:BackupsController$fun observeBackupSettings: KeyVaultCancellable</ID>
     <ID>LongMethod:CipherDetailController.kt:CipherDetailController$private suspend fun vaultViewStateFlow: Flow&lt;VaultViewState&gt;</ID>
     <ID>LongMethod:CipherDetailController.kt:CipherDetailController$private suspend fun buildDetailSnapshot: VaultDetailSnapshot</ID>
     <ID>LongMethod:CipherFiltersController.kt:CipherFiltersController$@OptIn(ExperimentalCoroutinesApi::class) suspend fun produceFilterDetailInto</ID>
@@ -30,19 +30,19 @@
     <ID>LongMethod:GeneratorController.kt:GeneratorController$private suspend fun buildGeneratorSnapshot: GeneratorSnapshot</ID>
     <ID>LongMethod:GpgAgentController.kt:GpgAgentController$private suspend fun start</ID>
     <ID>LongMethod:GpgAgentSandboxProbeTest.kt:GpgAgentSandboxProbeTest$@Test fun externalGnuPgThroughProvisionedSandbox</ID>
-    <ID>LongMethod:GpgToolsSession.kt:GpgToolsSession$fun observeGpgTools: KeyguardCancellable</ID>
+    <ID>LongMethod:GpgToolsSession.kt:GpgToolsSession$fun observeGpgTools: KeyVaultCancellable</ID>
     <ID>LongMethod:GroupingControllers.kt:FoldersController$suspend fun produceFoldersInto</ID>
-    <ID>LongMethod:KeePassLoginSession.kt:KeePassLoginSession$@OptIn(ExperimentalCoroutinesApi::class) private fun observeLogin: KeyguardCancellable</ID>
-    <ID>LongMethod:BitwardenLoginSession.kt:BitwardenLoginSession$@OptIn(ExperimentalCoroutinesApi::class) private fun observeLogin: KeyguardCancellable</ID>
+    <ID>LongMethod:KeePassLoginSession.kt:KeePassLoginSession$@OptIn(ExperimentalCoroutinesApi::class) private fun observeLogin: KeyVaultCancellable</ID>
+    <ID>LongMethod:BitwardenLoginSession.kt:BitwardenLoginSession$@OptIn(ExperimentalCoroutinesApi::class) private fun observeLogin: KeyVaultCancellable</ID>
     <ID>LongMethod:BitwardenLoginSession.kt:BitwardenLoginSession$private suspend fun buildLoginSnapshot: LoginSnapshot</ID>
     <ID>LongMethod:BitwardenLoginSession.kt:BitwardenLoginSession$private suspend fun buildTwofaSnapshot: TwofaSnapshot</ID>
     <ID>LongMethod:MacosAppModule.kt:actual fun DI.Builder.installAppleAppModule</ID>
     <ID>LongMethod:ModelSnapshots.kt:internal suspend fun buildVaultItemSnapshots: List&lt;VaultItemSnapshot&gt;</ID>
     <ID>LongMethod:NavigationStackController.kt:NavigationStackController$private fun descriptorScreen: ScreenKind?</ID>
     <ID>LongMethod:NavigationStackController.kt:NavigationStackController$private fun startEntry</ID>
-    <ID>LongMethod:SecurityController.kt:SecurityController$fun observeSecuritySettings: KeyguardCancellable</ID>
+    <ID>LongMethod:SecurityController.kt:SecurityController$fun observeSecuritySettings: KeyVaultCancellable</ID>
     <ID>LongMethod:SendListController.kt:SendListController$private suspend fun buildSendListSnapshot: SendListSnapshot</ID>
-    <ID>LongMethod:ServiceDirectoryController.kt:ServiceDirectoryController$fun observeServiceDirectory: KeyguardCancellable</ID>
+    <ID>LongMethod:ServiceDirectoryController.kt:ServiceDirectoryController$fun observeServiceDirectory: KeyVaultCancellable</ID>
     <ID>LongMethod:WatchtowerController.kt:WatchtowerController$@OptIn(ExperimentalCoroutinesApi::class) fun makeSession: WatchtowerSession</ID>
     <ID>LongMethod:WatchtowerController.kt:WatchtowerController$private suspend fun buildWatchtowerSnapshot: WatchtowerSnapshot</ID>
     <ID>LoopWithTooManyJumpStatements:AuthSnapshots.kt:for</ID>
@@ -82,7 +82,7 @@
     <ID>TooManyFunctions:SshAgentController.kt:SshAgentController</ID>
     <ID>TooManyFunctions:SubscriptionsController.kt:SubscriptionsController</ID>
     <ID>TooManyFunctions:VaultListSession.kt:VaultListSession</ID>
-    <ID>TooManyFunctions:VaultSessionSnapshots.kt:com.artemchep.keyguard.apple.vault.VaultSessionSnapshots.kt</ID>
+    <ID>TooManyFunctions:VaultSessionSnapshots.kt:com.mahdiwafy.keyvault.apple.vault.VaultSessionSnapshots.kt</ID>
     <ID>TooManyFunctions:WatchtowerController.kt:WatchtowerController</ID>
     <ID>TooManyFunctions:WordlistController.kt:WordlistController</ID>
   </CurrentIssues>

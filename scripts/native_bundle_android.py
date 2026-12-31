@@ -39,7 +39,7 @@ SHT_DYNSYM = 11
 SHT_NOBITS = 8
 SHN_UNDEF = 0
 JNI_EXPORT_PREFIX = (
-    "Java_com_artemchep_keyguard_nativecrypto_NativeCryptoJni_"
+    "Java_com_mahdiwafy_keyvault_nativecrypto_NativeCryptoJni_"
 )
 MAX_LIBRARY_SIZE = 256 * 1024 * 1024
 

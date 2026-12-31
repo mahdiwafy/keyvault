@@ -3,16 +3,16 @@
 // IndexedDB of the extension's origin (../storage/indexedDb.ts). One static
 // key serves both transports; each transport has its own pinned app key, as
 // the app pairs per origin and so per transport.
-import type { NativeCryptoNoise, NoiseKeyPair } from "@keyguard/browser-shared/noise";
-import { KEY_SIZE } from "@keyguard/browser-shared/noise";
+import type { NativeCryptoNoise, NoiseKeyPair } from "@keyvault/browser-shared/noise";
+import { KEY_SIZE } from "@keyvault/browser-shared/noise";
 import { SUITES, XX, RETIRED_GENERATION, type BrowserSuites } from "../protocol/suites";
 import type { TransportKind } from "../transport/transport";
-import { bytesEqual, fromBase64, randomBytes, toBase64 } from "@keyguard/browser-shared/bytes";
+import { bytesEqual, fromBase64, randomBytes, toBase64 } from "@keyvault/browser-shared/bytes";
 import { isObject } from "../util/json";
 import { SerialQueue } from "../util/serial";
 import type { Pairing } from "./pin";
 
-const STORAGE_KEY = "keyguard";
+const STORAGE_KEY = "keyvault";
 
 /** The part of a `storage` area the store uses. */
 export interface StorageArea {

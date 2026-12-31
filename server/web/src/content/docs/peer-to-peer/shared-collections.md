@@ -24,7 +24,7 @@ collection and keep work logins in a separate collection.
   sees their collections there. Only the owner sees the card with the
   number of people.
 - If you have an invitation, go to [Join a shared vault](#join-a-shared-vault).
-- During the invitation, keep Keyguard open and unlocked on both devices.
+- During the invitation, keep KeyVault open and unlocked on both devices.
   The guest needs their app password. For the owner's options, see
   [Approve changes](/docs/peer-to-peer/vaults/#approve-changes).
 
@@ -39,7 +39,7 @@ Save your own code before inviting anyone or as soon as you join.
 5. Select **I have saved it**. The row shows the date you saved it.
 
 :::caution
-Keyguard can't show the code again after you select **I have saved it** or
+KeyVault can't show the code again after you select **I have saved it** or
 **Discard code**. You'll need it if you lose your last device.
 :::
 
@@ -73,7 +73,7 @@ to one collection and everyone with access can read it.
 4. Select **OK**.
 5. Select **Save**.
 
-If you can edit only one collection, Keyguard selects it for you. If you
+If you can edit only one collection, KeyVault selects it for you. If you
 can't save to any collection, **Collections** says why.
 
 ## Invite a person
@@ -141,7 +141,7 @@ of people. Select the guest, then **Give access**.
 2. Select the level next to the person's name, then choose another one.
 3. Check the old and new levels. Select **Continue**, then approve the change.
 
-Before you lower a level, Keyguard syncs to pick up the person's recent
+Before you lower a level, KeyVault syncs to pick up the person's recent
 edits. Edits that don't reach your device can disappear from the vault.
 
 You can also open a collection from the **People** screen. Select the guest,
@@ -151,7 +151,7 @@ then the collection.
 
 1. On the account screen, select the collection.
 2. Select the level next to the person's name, then **Revoke access**.
-   Keyguard syncs first to pick up their recent edits.
+   KeyVault syncs first to pick up their recent edits.
 3. Check the latest change from each device and who will still have access.
 4. Select **Continue**, then approve the change.
 
@@ -171,7 +171,7 @@ and select **Rename**.
 Only the owner can delete a collection. You can't undo this.
 
 1. On the collection's screen, open the menu and select **Delete**.
-   Keyguard syncs first to count the latest items.
+   KeyVault syncs first to count the latest items.
 2. Check the number of items and who may keep a read-only copy.
 3. Select **Continue**, then approve the change.
 
@@ -183,7 +183,7 @@ keeps a read-only copy.
 
 1. On the **People** screen, select the person.
 2. Select **Remove from the vault**.
-   Keyguard syncs first to pick up their recent edits.
+   KeyVault syncs first to pick up their recent edits.
 3. Read the summary, select **Continue**, then approve the removal.
 
 The person moves to **Removed people**. To bring them back, start a new

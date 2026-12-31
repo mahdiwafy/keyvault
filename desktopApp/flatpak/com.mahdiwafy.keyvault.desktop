@@ -1,0 +1,11 @@
+[Desktop Entry]
+Encoding=UTF-8
+Version=1.0
+Name=KeyVault
+Comment=Password manager
+Exec=KeyVault
+Terminal=false
+Type=Application
+Icon=com.mahdiwafy.keyvault
+Categories=Utility;
+StartupWMClass=com-mahdiwafy-keyvault-MainKt

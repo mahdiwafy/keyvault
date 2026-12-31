@@ -51,7 +51,7 @@ EOF
 
 "$openssl_bin" genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out ca-key.pem 2>/dev/null
 "$openssl_bin" x509 -new -key ca-key.pem -sha256 -out ca.pem \
-    -subj '/CN=Keyguard local mTLS test CA' \
+    -subj '/CN=KeyVault local mTLS test CA' \
     -not_before "$not_before" -not_after "$not_after" \
     -extfile extensions.cnf -extensions ca
 
@@ -67,17 +67,17 @@ issue() {
 }
 
 issue server localhost server
-issue client 'Keyguard test client' client
-issue client-replacement 'Keyguard replacement client' client
+issue client 'KeyVault test client' client
+issue client-replacement 'KeyVault replacement client' client
 for file in client client-replacement; do
     # 3DES/SHA-1 PKCS#12 encryption also imports into Apple's native keychain.
     "$openssl_bin" pkcs12 -export -inkey "$file-key.pem" -in "$file.pem" \
         -certfile ca.pem -name "$file" -out "$file.p12" \
         -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \
-        -passout pass:keyguard-test
+        -passout pass:keyvault-test
 done
 
 "$openssl_bin" verify -CAfile ca.pem -purpose sslserver server.pem
 "$openssl_bin" verify -CAfile ca.pem -purpose sslclient client.pem client-replacement.pem
 "$openssl_bin" x509 -in server.pem -noout -dates
-printf '\nFixtures: %s/fixtures\nPKCS#12 password: keyguard-test\n' "$script_dir"
+printf '\nFixtures: %s/fixtures\nPKCS#12 password: keyvault-test\n' "$script_dir"

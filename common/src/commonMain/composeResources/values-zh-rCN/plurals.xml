@@ -246,16 +246,16 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个附件</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="other">仅显示前 <xliff:g id="count" example="50">%1$d</xliff:g> 条登录。打开 Keyguard 查看其余内容。</item>
+        <item quantity="other">仅显示前 <xliff:g id="count" example="50">%1$d</xliff:g> 条登录。打开 KeyVault 查看其余内容。</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="other">仅显示前 <xliff:g id="count" example="20">%1$d</xliff:g> 条登录。输入更多内容以缩小搜索范围。</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="other">在 Keyguard 桌面应用中，依次打开 设置 → 自动填充 → 浏览器扩展，选择通过 WebSocket 配对。然后在 <xliff:g id="count" example="5">%1$d</xliff:g> 分钟内于此处完成配对。</item>
+        <item quantity="other">在 KeyVault 桌面应用中，依次打开 设置 → 自动填充 → 浏览器扩展，选择通过 WebSocket 配对。然后在 <xliff:g id="count" example="5">%1$d</xliff:g> 分钟内于此处完成配对。</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="other">解锁 Keyguard，并在「设置 → 自动填充 → 浏览器扩展」中选择通过 WebSocket 配对。然后在 <xliff:g id="count" example="5">%1$d</xliff:g> 分钟内于此处选择「验证」。</item>
+        <item quantity="other">解锁 KeyVault，并在「设置 → 自动填充 → 浏览器扩展」中选择通过 WebSocket 配对。然后在 <xliff:g id="count" example="5">%1$d</xliff:g> 分钟内于此处选择「验证」。</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个已配对的浏览器</item>
@@ -301,7 +301,7 @@
         <item quantity="other">已扫描 <xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> 个二维码</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="other">已跳过 <xliff:g id="number">%1$d</xliff:g> 个账户：Keyguard 无法生成其验证码。</item>
+        <item quantity="other">已跳过 <xliff:g id="number">%1$d</xliff:g> 个账户：KeyVault 无法生成其验证码。</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="other">新建 <xliff:g id="number">%1$d</xliff:g> 个条目</item>
@@ -384,7 +384,7 @@
     <plurals name="native_sync_mailbox_refused_plural">
         <item quantity="other">已拒绝 <xliff:g id="count" example="2">%1$d</xliff:g> 条</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 条留待更新版本处理</item>
     </plurals>

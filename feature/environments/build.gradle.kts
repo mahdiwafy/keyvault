@@ -1,7 +1,7 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.compose-free")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.compose-free")
     alias(libs.plugins.kotlin.plugin.serialization)
 }
 
@@ -14,10 +14,10 @@ val generatedHeader = "// Generated from feature/environments/build.gradle.kts. 
     "// Regenerate with ./gradlew :feature:environments:generateEnvironmentLimits.\n"
 val environmentLimitSources = mapOf(
     layout.projectDirectory.file(
-        "src/commonMain/kotlin/com/artemchep/keyguard/feature/environments/EnvironmentLimits.kt",
+        "src/commonMain/kotlin/com/mahdiwafy/keyvault/feature/environments/EnvironmentLimits.kt",
     ) to buildString {
         append(generatedHeader)
-        append("package com.artemchep.keyguard.feature.environments\n\n")
+        append("package com.mahdiwafy.keyvault.feature.environments\n\n")
         append("object EnvironmentLimits {\n")
         environmentLimits.forEach { (name, value) -> append("    const val $name: Int = $value\n") }
         append("}\n")

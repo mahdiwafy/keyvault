@@ -1,0 +1,468 @@
+//! Stable C ABI for KeyVault native filesystem primitives.
+//!
+//! Every function unmarshals its raw arguments, delegates to
+//! [`keyvault_io_core::bridge`], and returns ABI v1 wire values shared with
+//! the JNI adapter. Panics never cross the boundary.
+
+#![deny(unsafe_op_in_unsafe_fn)]
+
+use std::{mem::size_of, ptr};
+
+use keyvault_ffi::{
+    PanicHook, bytes_from_raw, bytes_from_raw_mut, flatten as unwrap, string_from_raw,
+};
+use keyvault_io_core::{abi, bridge};
+
+/// Unit tests keep Rust's default hook so a caught assertion still reports
+/// its payload and source location in CI logs.
+const PANIC_HOOK: PanicHook = if cfg!(test) {
+    PanicHook::Keep
+} else {
+    PanicHook::Redact
+};
+
+fn contained<R>(body: impl FnOnce() -> R) -> Result<R, i64> {
+    keyvault_ffi::contained(PANIC_HOOK, body)
+}
+
+/// # Safety
+///
+/// `options` must be non-null and valid for reading the size it declares.
+unsafe fn options_from_raw(
+    options: *const abi::TxnOptionsWire,
+) -> Result<abi::TxnOptionsWire, i64> {
+    if options.is_null() {
+        return Err(abi::pack_bridge_invalid_argument());
+    }
+    // SAFETY: Null was rejected and the caller guarantees at least the
+    // leading size field is readable for the duration of the call.
+    let available = unsafe { ptr::read_unaligned(options.cast::<u32>()) };
+    if available != size_of::<abi::TxnOptionsWire>() as u32 {
+        return Err(abi::pack_bridge_invalid_argument());
+    }
+    // SAFETY: The declared size covers the complete trivially-copyable wire
+    // record. An unaligned read accepts any caller storage alignment.
+    Ok(unsafe { ptr::read_unaligned(options) })
+}
+
+/// Returns the native function ABI version.
+#[unsafe(no_mangle)]
+pub extern "C" fn keyvault_io_abi_version() -> u32 {
+    contained(|| keyvault_io_core::ABI_VERSION).unwrap_or(0)
+}
+
+/// Opens an atomic-write transaction; returns a positive handle or a packed
+/// failure.
+///
+/// # Safety
+///
+/// `destination_ptr`/`destination_len` must describe readable UTF-8 bytes
+/// valid for the duration of the call. `options` must be non-null and valid
+/// for reading its declared byte size; the size must equal the ABI v1 options
+/// record size.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_txn_begin(
+    destination_ptr: *const u8,
+    destination_len: usize,
+    options: *const abi::TxnOptionsWire,
+) -> i64 {
+    unwrap(contained(|| {
+        // SAFETY: The caller contract is forwarded from this function's own.
+        let options = unsafe { options_from_raw(options) }?;
+        // SAFETY: The caller contract is forwarded from this function's own.
+        // The view does not outlive this call.
+        let destination = unsafe { string_from_raw(destination_ptr, destination_len) }?;
+        Ok(bridge::txn_begin(destination, options))
+    }))
+}
+
+/// Opens and retains an existing absolute directory.
+///
+/// # Safety
+///
+/// `directory_ptr`/`directory_len` must describe readable UTF-8 bytes valid
+/// for the duration of the call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_directory_open(
+    directory_ptr: *const u8,
+    directory_len: usize,
+) -> i64 {
+    unwrap(contained(|| {
+        // SAFETY: The caller contract is forwarded from this function's own.
+        // The view does not outlive this call.
+        let directory = unsafe { string_from_raw(directory_ptr, directory_len) }?;
+        Ok(bridge::directory_open(directory))
+    }))
+}
+
+/// Closes one retained-directory handle. Transactions already opened from it
+/// remain valid.
+#[unsafe(no_mangle)]
+pub extern "C" fn keyvault_io_directory_close(handle: u64) -> i64 {
+    unwrap(contained(|| Ok(bridge::directory_close(handle))))
+}
+
+/// Opens an atomic-write transaction beneath a retained directory.
+///
+/// # Safety
+///
+/// `relative_destination_ptr`/`relative_destination_len` must describe
+/// readable UTF-8 bytes valid for the duration of the call. `options` follows
+/// the same contract as [`keyvault_io_txn_begin`].
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_txn_begin_at_directory(
+    directory_handle: u64,
+    relative_destination_ptr: *const u8,
+    relative_destination_len: usize,
+    options: *const abi::TxnOptionsWire,
+) -> i64 {
+    unwrap(contained(|| {
+        // SAFETY: The caller contract is forwarded from this function's own.
+        let options = unsafe { options_from_raw(options) }?;
+        // SAFETY: The caller contract is forwarded from this function's own.
+        // The view does not outlive this call.
+        let destination =
+            unsafe { string_from_raw(relative_destination_ptr, relative_destination_len) }?;
+        Ok(bridge::txn_begin_at_directory(
+            directory_handle,
+            destination,
+            options,
+        ))
+    }))
+}
+
+/// Appends bytes to a transaction; returns the byte count or a packed
+/// failure.
+///
+/// A failed append permanently prevents publication. The handle remains valid
+/// for abort, and later writes return the original failure without replaying
+/// I/O. Commit consumes the handle, attempts cleanup only, and reports that
+/// original write failure.
+///
+/// # Safety
+///
+/// `input_ptr`/`input_len` must describe readable bytes valid for the
+/// duration of the call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_txn_write(
+    handle: u64,
+    input_ptr: *const u8,
+    input_len: usize,
+) -> i64 {
+    unwrap(contained(|| {
+        // SAFETY: The caller contract is forwarded from this function's own.
+        // The view does not outlive this call.
+        let bytes = unsafe { bytes_from_raw(input_ptr, input_len) }?;
+        Ok(bridge::txn_write(handle, bytes))
+    }))
+}
+
+/// Commits a transaction, consuming its handle; returns a packed commit
+/// report or failure.
+#[unsafe(no_mangle)]
+pub extern "C" fn keyvault_io_txn_commit(handle: u64) -> i64 {
+    unwrap(contained(|| Ok(bridge::txn_commit(handle))))
+}
+
+/// Aborts a transaction, consuming its handle; returns zero or a packed
+/// failure.
+#[unsafe(no_mangle)]
+pub extern "C" fn keyvault_io_txn_abort(handle: u64) -> i64 {
+    unwrap(contained(|| Ok(bridge::txn_abort(handle))))
+}
+
+/// Opens private scratch storage; returns a positive handle or a packed
+/// failure.
+///
+/// # Safety
+///
+/// `directory_ptr`/`directory_len` must describe readable UTF-8 bytes valid
+/// for the duration of the call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_scratch_open(
+    directory_ptr: *const u8,
+    directory_len: usize,
+) -> i64 {
+    unwrap(contained(|| {
+        // SAFETY: The caller contract is forwarded from this function's own.
+        // The view does not outlive this call.
+        let directory = unsafe { string_from_raw(directory_ptr, directory_len) }?;
+        Ok(bridge::scratch_open(directory))
+    }))
+}
+
+/// Appends bytes to scratch storage; returns the byte count or a packed
+/// failure.
+///
+/// # Safety
+///
+/// `input_ptr`/`input_len` must describe readable bytes valid for the
+/// duration of the call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_scratch_write(
+    handle: u64,
+    input_ptr: *const u8,
+    input_len: usize,
+) -> i64 {
+    unwrap(contained(|| {
+        // SAFETY: The caller contract is forwarded from this function's own.
+        // The view does not outlive this call.
+        let bytes = unsafe { bytes_from_raw(input_ptr, input_len) }?;
+        Ok(bridge::scratch_write(handle, bytes))
+    }))
+}
+
+/// Seals scratch storage for reading; returns zero or a packed failure.
+#[unsafe(no_mangle)]
+pub extern "C" fn keyvault_io_scratch_seal(handle: u64) -> i64 {
+    unwrap(contained(|| Ok(bridge::scratch_seal(handle))))
+}
+
+/// Returns the scratch length in bytes or a packed failure.
+#[unsafe(no_mangle)]
+pub extern "C" fn keyvault_io_scratch_length(handle: u64) -> i64 {
+    unwrap(contained(|| Ok(bridge::scratch_length(handle))))
+}
+
+/// Reads scratch bytes at a fixed position; returns the byte count, `-1` at
+/// end-of-file, or a packed failure.
+///
+/// # Safety
+///
+/// `output_ptr`/`output_len` must describe writable bytes valid for the
+/// duration of the call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_scratch_read_at(
+    handle: u64,
+    position: u64,
+    output_ptr: *mut u8,
+    output_len: usize,
+) -> i64 {
+    unwrap(contained(|| {
+        // SAFETY: Forwarded from this function's own contract. The view does
+        // not outlive this call.
+        let buffer = unsafe { bytes_from_raw_mut(output_ptr, output_len) }?;
+        Ok(bridge::scratch_read_at(handle, position, buffer))
+    }))
+}
+
+/// Closes scratch storage, consuming its handle; returns zero or a packed
+/// failure.
+#[unsafe(no_mangle)]
+pub extern "C" fn keyvault_io_scratch_close(handle: u64) -> i64 {
+    unwrap(contained(|| Ok(bridge::scratch_close(handle))))
+}
+
+/// Sweeps a directory for orphaned temporary artifacts.
+///
+/// # Safety
+///
+/// `directory_ptr`/`directory_len` must describe readable UTF-8 bytes valid
+/// for the duration of the call. `report` must point to writable
+/// [`abi::SweepReportWire`] storage whose `size` field was initialized to the
+/// available byte size.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn keyvault_io_sweep_orphans(
+    directory_ptr: *const u8,
+    directory_len: usize,
+    older_than_ms: u64,
+    role_mask: u32,
+    report: *mut abi::SweepReportWire,
+) -> i64 {
+    unwrap(contained(|| {
+        if report.is_null() {
+            return Err(abi::pack_bridge_invalid_argument());
+        }
+        // SAFETY: Null was rejected and the caller contract requires the
+        // leading size field to be initialized and readable. Read unaligned to
+        // match `options_from_raw`, which deliberately accepts any caller
+        // storage alignment — an aligned read here would be undefined behavior
+        // for a report staged in a `char[]` or a packed buffer, and neither the
+        // header nor this function's contract demands alignment.
+        let available = unsafe { ptr::read_unaligned(report.cast::<u32>()) };
+        if available < size_of::<abi::SweepReportWire>() as u32 {
+            return Err(abi::pack_bridge_invalid_argument());
+        }
+        if role_mask & !bridge::SWEEP_ROLE_MASK_ALL != 0 {
+            return Err(abi::pack_bridge_invalid_argument());
+        }
+        // SAFETY: The caller contract is forwarded from this function's own.
+        // The view does not outlive this call.
+        let directory = unsafe { string_from_raw(directory_ptr, directory_len) }?;
+        match bridge::sweep(directory, older_than_ms, role_mask) {
+            Ok(core_report) => {
+                // SAFETY: The caller declared enough writable storage for the
+                // complete v1 report and ownership does not cross the ABI. The
+                // write is unaligned for the same reason as the size read above.
+                unsafe {
+                    ptr::write_unaligned(report, abi::SweepReportWire::from_report(core_report));
+                }
+                Ok(0)
+            }
+            Err(packed_failure) => Ok(packed_failure),
+        }
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reports_abi_version_one() {
+        assert_eq!(keyvault_io_abi_version(), 1);
+    }
+
+    #[test]
+    fn null_options_are_rejected() {
+        // SAFETY: Null is deliberately rejected before dereference.
+        let packed = unsafe { keyvault_io_txn_begin(ptr::null(), 0, ptr::null()) };
+        assert_eq!(packed, abi::pack_bridge_invalid_argument());
+    }
+
+    #[test]
+    fn invalid_utf8_and_null_non_empty_buffers_are_rejected() {
+        // Absolute, so only its encoding can make it an invalid argument.
+        let directory = std::env::temp_dir();
+        let path = [directory.as_os_str().as_encoded_bytes(), b"/\xff"].concat();
+        let options = valid_options();
+        // SAFETY: The pointers refer to a live buffer of the given length and a
+        // live options record.
+        let packed = unsafe { keyvault_io_txn_begin(path.as_ptr(), path.len(), &options) };
+        assert_eq!(packed, abi::pack_bridge_invalid_argument());
+        // SAFETY: Null with a non-zero length is rejected before dereference.
+        let packed = unsafe { keyvault_io_txn_write(1, ptr::null(), 1) };
+        assert_eq!(packed, abi::pack_bridge_invalid_argument());
+    }
+
+    #[test]
+    fn sweep_requires_a_sized_output_report() {
+        // SAFETY: The null report is deliberately rejected before any write.
+        let packed =
+            unsafe { keyvault_io_sweep_orphans(ptr::null(), 0, u64::MAX, 0, ptr::null_mut()) };
+        assert_eq!(packed, abi::pack_bridge_invalid_argument());
+
+        let mut report = abi::SweepReportWire {
+            size: 0,
+            version: 0,
+            status: 0,
+            first_failure_kind: 0,
+            first_failure_domain: 0,
+            first_failure_raw_code: 0,
+            entries_seen: 0,
+            candidate_names: 0,
+            removed: 0,
+            skipped_young: 0,
+            skipped_busy: 0,
+            skipped_unsafe: 0,
+            skipped_changed: 0,
+            inspection_failed: 0,
+            removal_failed: 0,
+        };
+        // SAFETY: The output points to valid storage; its deliberately-small
+        // size is rejected before any filesystem access or write.
+        let packed = unsafe { keyvault_io_sweep_orphans(ptr::null(), 0, u64::MAX, 0, &mut report) };
+        assert_eq!(packed, abi::pack_bridge_invalid_argument());
+
+        report.size = size_of::<abi::SweepReportWire>() as u32;
+        // SAFETY: The output points to valid sized storage. The unknown role
+        // bit is rejected before the empty path can reach the filesystem.
+        let packed =
+            unsafe { keyvault_io_sweep_orphans(ptr::null(), 0, u64::MAX, 0x8, &mut report) };
+        assert_eq!(packed, abi::pack_bridge_invalid_argument());
+    }
+
+    fn test_directory(label: &str) -> std::path::PathBuf {
+        let mut nonce = [0_u8; 8];
+        getrandom::fill(&mut nonce).expect("test nonce generation must succeed");
+        let name = u64::from_be_bytes(nonce);
+        std::env::temp_dir().join(format!("keyvault-io-c-{label}-{name:016x}"))
+    }
+
+    #[test]
+    fn full_transaction_round_trip_through_the_c_abi() {
+        let directory = test_directory("test");
+        let destination = directory.join("vault.bin");
+        let destination_str = destination.to_str().expect("test path must be UTF-8");
+        let options = valid_options();
+
+        // SAFETY: The pointer refers to the live UTF-8 path buffer.
+        let handle = unsafe {
+            keyvault_io_txn_begin(destination_str.as_ptr(), destination_str.len(), &options)
+        };
+        assert!(handle > 0, "txn_begin failed: {handle:#x}");
+
+        let payload = b"c-abi payload";
+        // SAFETY: The pointer refers to the live payload buffer.
+        let written =
+            unsafe { keyvault_io_txn_write(handle as u64, payload.as_ptr(), payload.len()) };
+        assert_eq!(written, payload.len() as i64);
+
+        let report = keyvault_io_txn_commit(handle as u64);
+        assert!(report >= 0, "commit failed: {report:#x}");
+        assert_eq!(
+            std::fs::read(&destination).expect("destination must be readable"),
+            payload
+        );
+        let _ = std::fs::remove_dir_all(&directory);
+    }
+
+    #[test]
+    fn retained_directory_round_trip_matches_the_scalar_c_abi() {
+        let directory = test_directory("directory");
+        std::fs::create_dir_all(&directory).expect("test root must be created");
+        let directory_str = directory.to_str().expect("test path must be UTF-8");
+
+        // SAFETY: The pointer refers to the live UTF-8 path buffer.
+        let directory_handle =
+            unsafe { keyvault_io_directory_open(directory_str.as_ptr(), directory_str.len()) };
+        assert!(directory_handle > 0);
+        let relative = "nested/vault.bin";
+        let options = abi::TxnOptionsWire {
+            existing_parent_links: 0,
+            ..valid_options()
+        };
+        // SAFETY: Both input pointers refer to live initialized buffers.
+        let txn_handle = unsafe {
+            keyvault_io_txn_begin_at_directory(
+                directory_handle as u64,
+                relative.as_ptr(),
+                relative.len(),
+                &options,
+            )
+        };
+        assert!(txn_handle > 0, "relative begin failed: {txn_handle:#x}");
+        assert_eq!(keyvault_io_directory_close(directory_handle as u64), 0);
+
+        let payload = b"retained c payload";
+        // SAFETY: The pointer refers to the live payload buffer.
+        let written =
+            unsafe { keyvault_io_txn_write(txn_handle as u64, payload.as_ptr(), payload.len()) };
+        assert_eq!(written, payload.len() as i64);
+        assert!(keyvault_io_txn_commit(txn_handle as u64) >= 0);
+        assert_eq!(
+            std::fs::read(directory.join(relative)).expect("destination must be readable"),
+            payload
+        );
+        assert!(keyvault_io_directory_close(directory_handle as u64) < 0);
+
+        std::fs::remove_dir_all(directory).expect("test root must be removed");
+    }
+
+    fn valid_options() -> abi::TxnOptionsWire {
+        abi::TxnOptionsWire {
+            size: size_of::<abi::TxnOptionsWire>() as u32,
+            version: abi::TXN_OPTIONS_WIRE_VERSION,
+            publication: 0,
+            file_permissions: 0,
+            parent_creation: 1,
+            directory_permissions: 0,
+            existing_parent_links: 1,
+            preferred_sync_level: 2,
+            minimum_sync_level: 1,
+            sync_policy_mode: 1,
+            flags: 0,
+            reserved: [0; 5],
+        }
+    }
+}

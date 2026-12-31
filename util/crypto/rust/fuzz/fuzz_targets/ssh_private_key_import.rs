@@ -1,11 +1,11 @@
 #![no_main]
 
 use base64ct::{Base64, Encoding};
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     PROTOCOL_VERSION,
     protocol::{NativeRequest, SshPrivateKeyImportRequest, native_request},
 };
-use keyguard_crypto_sensitive::{DigestAlgorithm, HmacContext};
+use keyvault_crypto_sensitive::{DigestAlgorithm, HmacContext};
 use libfuzzer_sys::fuzz_target;
 use prost::Message;
 
@@ -68,6 +68,6 @@ fn import(content: Vec<u8>, passphrase_utf8: Option<Vec<u8>>) {
             },
         )),
     };
-    let response = keyguard_crypto_core::call(&request.encode_to_vec());
-    assert!(response.len() <= keyguard_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
+    let response = keyvault_crypto_core::call(&request.encode_to_vec());
+    assert!(response.len() <= keyvault_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
 }

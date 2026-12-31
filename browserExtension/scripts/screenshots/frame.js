@@ -26,7 +26,7 @@
     `<svg class="${className}" viewBox="0 0 24 24"><path d="${PATHS[name]}"/></svg>`;
 
   /**
-   * The tab strip and the toolbar, with Keyguard's button among the
+   * The tab strip and the toolbar, with KeyVault's button among the
    * extensions: [pressed] while its popup shows.
    */
   window.browserChrome = ({ tabs, host, path, pressed = false }) => {

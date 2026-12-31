@@ -37,8 +37,8 @@ runs:
       if: inputs.cache == 'true'
       uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
-        path: ~/.gradle/keyguard/emsdk
-        key: emsdk-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('buildPlugins/src/main/kotlin/com/artemchep/keyguard/buildplugins/cargo/RustWasmLibraryPlugin.kt') }}
+        path: ~/.gradle/keyvault/emsdk
+        key: emsdk-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('buildPlugins/src/main/kotlin/com/mahdiwafy/keyvault/buildplugins/cargo/RustWasmLibraryPlugin.kt') }}
     # Both consumers link the build with Noise and browser identity. Gradle
     # runs without the runner's Android SDK and NDK, as BUILDING.md promises.
     - name: "Build the Wasm crypto"

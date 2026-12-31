@@ -1,5 +1,5 @@
-//! keyguard-android-gpg-agent: gpg-agent for GnuPG in Termux, backed by the
-//! Keyguard Android app.
+//! keyvault-android-gpg-agent: gpg-agent for GnuPG in Termux, backed by the
+//! KeyVault Android app.
 
 mod daemon;
 mod home;
@@ -9,46 +9,46 @@ use anyhow::{Context, Result};
 use clap::Parser;
 use daemon::run_blocking;
 use home::{user_home, ManagedHome};
-use keyguard_android_agent_bridge::bridge::{BridgeConfig, DEFAULT_CONNECT_TIMEOUT_MS};
-use keyguard_android_agent_bridge::broadcast::BridgeContract;
-use keyguard_android_agent_bridge::process::{
+use keyvault_android_agent_bridge::bridge::{BridgeConfig, DEFAULT_CONNECT_TIMEOUT_MS};
+use keyvault_android_agent_bridge::broadcast::BridgeContract;
+use keyvault_android_agent_bridge::process::{
     exit_with, fork_daemon, prefers_csh, render_export, shell_quote,
 };
-use keyguard_android_agent_bridge::socket_guard::{EnsureSocket, SocketGuard};
-use keyguard_gpg_agent_assuan::gpgconf::{gpg_version, gpgconf_agent_socket_path};
-use keyguard_gpg_agent_assuan::version::resolve_gnupg_version;
-use keyguard_gpg_agent_assuan::AgentInfo;
+use keyvault_android_agent_bridge::socket_guard::{EnsureSocket, SocketGuard};
+use keyvault_gpg_agent_assuan::gpgconf::{gpg_version, gpgconf_agent_socket_path};
+use keyvault_gpg_agent_assuan::version::resolve_gnupg_version;
+use keyvault_gpg_agent_assuan::AgentInfo;
 use std::path::{Path, PathBuf};
 use tracing::level_filters::LevelFilter;
 
 const GNUPGHOME_ENV: &str = "GNUPGHOME";
 
 const DEFAULT_COMPONENT: &str =
-    "com.artemchep.keyguard/com.artemchep.keyguard.android.gpgagent.GpgAgentReceiver";
+    "com.mahdiwafy.keyvault/com.mahdiwafy.keyvault.android.gpgagent.GpgAgentReceiver";
 
-/// Must match `AgentBridge.GPG` in the Keyguard app.
+/// Must match `AgentBridge.GPG` in the KeyVault app.
 pub(crate) const GPG_AGENT_CONTRACT: BridgeContract = BridgeContract {
-    action: "com.artemchep.keyguard.action.RUN_ANDROID_GPG_AGENT",
-    extra_protocol_version: "com.artemchep.keyguard.extra.GPG_AGENT_PROTOCOL_VERSION",
-    extra_proxy_port: "com.artemchep.keyguard.extra.GPG_AGENT_PROXY_PORT",
-    extra_session_id: "com.artemchep.keyguard.extra.GPG_AGENT_SESSION_ID",
-    extra_session_secret: "com.artemchep.keyguard.extra.GPG_AGENT_SESSION_SECRET",
-    result_prefix: "keyguard.gpg-agent.broadcast.v1:",
+    action: "com.mahdiwafy.keyvault.action.RUN_ANDROID_GPG_AGENT",
+    extra_protocol_version: "com.mahdiwafy.keyvault.extra.GPG_AGENT_PROTOCOL_VERSION",
+    extra_proxy_port: "com.mahdiwafy.keyvault.extra.GPG_AGENT_PROXY_PORT",
+    extra_session_id: "com.mahdiwafy.keyvault.extra.GPG_AGENT_SESSION_ID",
+    extra_session_secret: "com.mahdiwafy.keyvault.extra.GPG_AGENT_SESSION_SECRET",
+    result_prefix: "keyvault.gpg-agent.broadcast.v1:",
 };
 
 /// Starts the agent for the managed GnuPG home unless it is already running,
 /// then prints the `GNUPGHOME` export for `eval`.
 #[derive(Parser, Debug)]
-#[command(name = "keyguard-android-gpg-agent", version, about)]
+#[command(name = "keyvault-android-gpg-agent", version, about)]
 struct Args {
     /// Review and configure startup for these Termux shells: bash,zsh,fish.
     #[arg(long, value_delimiter = ',', conflicts_with_all = ["undo_setup", "homedir", "foreground", "debug"])]
-    setup_shells: Vec<keyguard_agent_setup::Shell>,
+    setup_shells: Vec<keyvault_agent_setup::Shell>,
 
     /// Review removal of configuration created by --setup-shells.
     #[arg(long, conflicts_with_all = ["homedir", "foreground", "debug"])]
     undo_setup: bool,
-    /// GnuPG home to serve. Default: ~/.keyguard/gnupg.
+    /// GnuPG home to serve. Default: ~/.keyvault/gnupg.
     #[arg(long, value_name = "dir")]
     homedir: Option<PathBuf>,
 
@@ -82,13 +82,13 @@ fn main() {
 fn try_main() -> Result<i32> {
     let args = Args::parse();
     if args.undo_setup {
-        keyguard_agent_setup::termux::undo(keyguard_agent_setup::AgentKind::Gpg)?;
+        keyvault_agent_setup::termux::undo(keyvault_agent_setup::AgentKind::Gpg)?;
         return Ok(0);
     }
     if !args.setup_shells.is_empty() {
         let home = ManagedHome::default_for(&user_home()?).path;
-        keyguard_agent_setup::termux::setup(
-            keyguard_agent_setup::Agent::Gpg { home },
+        keyvault_agent_setup::termux::setup(
+            keyvault_agent_setup::Agent::Gpg { home },
             args.setup_shells,
         )?;
         return Ok(0);
@@ -163,12 +163,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn args_default_android_component_targets_keyguard_release_package() {
-        let args = Args::parse_from(["keyguard-android-gpg-agent"]);
+    fn args_default_android_component_targets_keyvault_release_package() {
+        let args = Args::parse_from(["keyvault-android-gpg-agent"]);
 
         assert_eq!(
             args.android_component,
-            "com.artemchep.keyguard/com.artemchep.keyguard.android.gpgagent.GpgAgentReceiver",
+            "com.mahdiwafy.keyvault/com.mahdiwafy.keyvault.android.gpgagent.GpgAgentReceiver",
         );
     }
 

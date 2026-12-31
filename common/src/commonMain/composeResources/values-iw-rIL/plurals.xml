@@ -408,9 +408,9 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> קבצים מצורפים</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">מוצגת רשומת הכניסה הראשונה (<xliff:g id="count" example="1">%1$d</xliff:g>). יש לפתוח את Keyguard כדי לראות את השאר.</item>
-        <item quantity="two">מוצגות <xliff:g id="count" example="50">%1$d</xliff:g> רשומות הכניסה הראשונות. יש לפתוח את Keyguard כדי לראות את השאר.</item>
-        <item quantity="other">מוצגות <xliff:g id="count" example="50">%1$d</xliff:g> רשומות הכניסה הראשונות. יש לפתוח את Keyguard כדי לראות את השאר.</item>
+        <item quantity="one">מוצגת רשומת הכניסה הראשונה (<xliff:g id="count" example="1">%1$d</xliff:g>). יש לפתוח את KeyVault כדי לראות את השאר.</item>
+        <item quantity="two">מוצגות <xliff:g id="count" example="50">%1$d</xliff:g> רשומות הכניסה הראשונות. יש לפתוח את KeyVault כדי לראות את השאר.</item>
+        <item quantity="other">מוצגות <xliff:g id="count" example="50">%1$d</xliff:g> רשומות הכניסה הראשונות. יש לפתוח את KeyVault כדי לראות את השאר.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">מוצגת רשומת הכניסה הראשונה (<xliff:g id="count" example="1">%1$d</xliff:g>). יש להקליד עוד כדי לצמצם את החיפוש.</item>
@@ -418,14 +418,14 @@
         <item quantity="other">מוצגות <xliff:g id="count" example="20">%1$d</xliff:g> רשומות הכניסה הראשונות. יש להקליד עוד כדי לצמצם את החיפוש.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">ביישום Keyguard השולחני, יש לבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבצע כאן צימוד תוך <xliff:g id="count" example="1">%1$d</xliff:g> דקה.</item>
-        <item quantity="two">ביישום Keyguard השולחני, יש לבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבצע כאן צימוד תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
-        <item quantity="other">ביישום Keyguard השולחני, יש לבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבצע כאן צימוד תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
+        <item quantity="one">ביישום KeyVault השולחני, יש לבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבצע כאן צימוד תוך <xliff:g id="count" example="1">%1$d</xliff:g> דקה.</item>
+        <item quantity="two">ביישום KeyVault השולחני, יש לבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבצע כאן צימוד תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
+        <item quantity="other">ביישום KeyVault השולחני, יש לבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבצע כאן צימוד תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">יש לפתוח את נעילת Keyguard ולבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבחור כאן באימות תוך <xliff:g id="count" example="1">%1$d</xliff:g> דקה.</item>
-        <item quantity="two">יש לפתוח את נעילת Keyguard ולבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבחור כאן באימות תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
-        <item quantity="other">יש לפתוח את נעילת Keyguard ולבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבחור כאן באימות תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
+        <item quantity="one">יש לפתוח את נעילת KeyVault ולבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבחור כאן באימות תוך <xliff:g id="count" example="1">%1$d</xliff:g> דקה.</item>
+        <item quantity="two">יש לפתוח את נעילת KeyVault ולבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבחור כאן באימות תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
+        <item quantity="other">יש לפתוח את נעילת KeyVault ולבחור בצימוד דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן. לאחר מכן יש לבחור כאן באימות תוך <xliff:g id="count" example="5">%1$d</xliff:g> דקות.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> דפדפן מצומד</item>
@@ -499,9 +499,9 @@
         <item quantity="other">קודי QR שנסרקו: <xliff:g id="scanned">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">מספר החשבונות שדולגו: <xliff:g id="number" example="1">%1$d</xliff:g>. אין באפשרות Keyguard ליצור קודים עבורם.</item>
-        <item quantity="two">מספר החשבונות שדולגו: <xliff:g id="number">%1$d</xliff:g>. אין באפשרות Keyguard ליצור קודים עבורם.</item>
-        <item quantity="other">דילוג על <xliff:g id="number">%1$d</xliff:g> חשבונות: Keyguard לא יכול ליצור את הקודים שלהם.</item>
+        <item quantity="one">מספר החשבונות שדולגו: <xliff:g id="number" example="1">%1$d</xliff:g>. אין באפשרות KeyVault ליצור קודים עבורם.</item>
+        <item quantity="two">מספר החשבונות שדולגו: <xliff:g id="number">%1$d</xliff:g>. אין באפשרות KeyVault ליצור קודים עבורם.</item>
+        <item quantity="other">דילוג על <xliff:g id="number">%1$d</xliff:g> חשבונות: KeyVault לא יכול ליצור את הקודים שלהם.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">מספר הפריטים החדשים שייווצרו: <xliff:g id="number" example="1">%1$d</xliff:g>.</item>
@@ -628,7 +628,7 @@
         <item quantity="two"><xliff:g id="count" example="2">%1$d</xliff:g> הודעות נדחו</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> הודעות נדחו</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> הודעה נשארה לגרסה חדשה יותר</item>
         <item quantity="two"><xliff:g id="count" example="2">%1$d</xliff:g> הודעות נשארו לגרסה חדשה יותר</item>

@@ -5,7 +5,7 @@ Read-only. Logs in as the import account with lib.bitwarden and compares the
 items added since --before with the expected values of CASE: the pinned
 repository corpus (bitwarden-json, bitwarden-protected-pbkdf2,
 bitwarden-protected-argon2id, bitwarden-csv, keepassxc-csv), a decrypted legacy
-Keyguard export (keyguard-zip, read from <session>/exports/legacy-keyguard-decrypted/),
+KeyVault export (keyvault-zip, read from <session>/exports/legacy-keyvault-decrypted/),
 or a case of the session manifests written by the import fixtures
 (browser-import-fixtures.json, manager-import-fixtures.json,
 archive-manager-import-fixtures.json). Prior items must stay unchanged.
@@ -14,7 +14,7 @@ Writes <session>/import-CASE-destination-raw.json, -destination-decrypted.json,
 -extended.json and -server-proof.json; feed the decrypted and extended captures
 to the next import as --before and --before-extended. Failed item checks are
 recorded in the proof and exit nonzero. Item timestamps are not compared:
-imports create new records. For keyguard-zip, the legacy attachment is
+imports create new records. For keyvault-zip, the legacy attachment is
 downloaded through the account's TLS proxy, authenticated and decrypted.
 """
 
@@ -52,14 +52,14 @@ def credentials(value):
 
 
 def expected(case):
-    if case in ("bitwarden-json", "bitwarden-protected-pbkdf2", "keyguard-zip"):
-        path = (session.path("exports/legacy-keyguard-decrypted/vault.json") if case == "keyguard-zip"
+    if case in ("bitwarden-json", "bitwarden-protected-pbkdf2", "keyvault-zip"):
+        path = (session.path("exports/legacy-keyvault-decrypted/vault.json") if case == "keyvault-zip"
                 else CORPUS / "bitwarden/vault.json")
         source = json.loads(path.read_text())
-        if case == "keyguard-zip":
+        if case == "keyvault-zip":
             for item in source["items"]:
                 item["fields"] = [field for field in item.get("fields") or []
-                                  if not field["name"].startswith("keyguard.link.")]
+                                  if not field["name"].startswith("keyvault.link.")]
                 item["fields"].extend(dict(name="Tag", value=tag, type=0)
                                       for tag in item.get("tags") or [])
         folders = {item["id"]: item["name"] for item in source["folders"]}
@@ -180,7 +180,7 @@ def verify_legacy_attachment(added_ids):
     plaintext = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-K", key[:32].hex(),
                                 "-iv", iv.hex()], input=content, capture_output=True, check=True).stdout
     expected_bytes = session.path(
-        "exports/legacy-keyguard-decrypted/attachments/attachment-manual/manual.txt").read_bytes()
+        "exports/legacy-keyvault-decrypted/attachments/attachment-manual/manual.txt").read_bytes()
     assert plaintext == expected_bytes
     return dict(bytes=len(plaintext), sha256=hashlib.sha256(plaintext).hexdigest(),
                 exactSourceBytes=True, authenticatedCiphertext=True)
@@ -250,7 +250,7 @@ def verify(case, before, before_extended=None, after_prefix=None):
                  allAddedItemChecksPassed=not failures, failures=failures, totalFolders=len(folders),
                  verifiedAddedItems=len(added) - len(failures), attachmentCount=sum(len(item["attachments"]) for item in items),
                  timestampPreservation="Not asserted: imports create new records")
-    if case == "keyguard-zip":
+    if case == "keyvault-zip":
         proof["attachment"] = verify_legacy_attachment({item["id"] for item in added})
     session.write_json(Path(str(prefix) + "-server-proof.json"), proof)
     print(json.dumps(proof))

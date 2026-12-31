@@ -16,7 +16,7 @@ import app.keemobile.kotpass.xml.isUnqualifiedElement
 import app.keemobile.kotpass.xml.readElementTextOrNull
 import app.keemobile.kotpass.xml.skipElement
 import app.keemobile.kotpass.xml.xmlReader
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 
 private const val DefaultVersion = "2.0"
 

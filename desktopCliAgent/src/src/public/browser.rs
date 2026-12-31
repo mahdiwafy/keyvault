@@ -1,5 +1,5 @@
 //! The stream of a browser extension. Over native messaging, the agent
-//! checks that the browser connector `keyguard-browser-host` connected; over
+//! checks that the browser connector `keyvault-browser-host` connected; over
 //! WebSocket, it checks the upgrade, see `browser_listener`. It then opens
 //! one private connection to the app for the stream, and relays opaque
 //! frames both ways: Noise messages that only the extension and the app can
@@ -13,7 +13,7 @@ use crate::{
 use anyhow::{Result, ensure};
 use bytes::{Buf, BytesMut};
 use futures_util::{SinkExt, StreamExt};
-use keyguard_cli_protocol::{
+use keyvault_cli_protocol::{
     browser::{BrowserRequest, Channel, Status, WebSocketPath, websocket_origin, websocket_path},
     errors::{INVALID_RESPONSE, UNAVAILABLE, UNVERIFIED_HOST, failure, stable_code},
     frame::BROWSER_MAX_FRAME,
@@ -528,8 +528,8 @@ impl<S: AsyncWrite + Unpin> AsyncWrite for HeadLimit<S> {
 mod tests {
     use super::*;
     use crate::protocol::{BrowserOpenResponse, CliResponse, ErrorResponse};
-    use keyguard_agent_ipc::launch::{AUTH_TOKEN_LEN, AuthToken};
-    use keyguard_cli_protocol::frame::{read_browser_frame, write_browser_frame};
+    use keyvault_agent_ipc::launch::{AUTH_TOKEN_LEN, AuthToken};
+    use keyvault_cli_protocol::frame::{read_browser_frame, write_browser_frame};
     use serde_json::Value;
     use tokio::{
         io::{DuplexStream, duplex},

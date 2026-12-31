@@ -33,7 +33,7 @@ SSH_CORPUS = HERE.parents[1] / "resources" / "ssh-import-corpus"
 PROVENANCE_HEADER = ["resource", "exporter", "exporter_version", "server", "generated"]
 # Exports live in one directory per exporter; the files next to them are
 # bookkeeping and are not checksummed.
-EXPORT_DIRECTORIES = ["bitwarden", "keepassxc", "keyguard", "pass"]
+EXPORT_DIRECTORIES = ["bitwarden", "keepassxc", "keyvault", "pass"]
 
 KEEPASSXC_DB_PASSWORD = "corpus-db-password"
 KEEPASSXC_ATTACHMENT = "Synthetic receipt of the import corpus.\n"
@@ -443,8 +443,8 @@ def write_certificates(directory):
     ca_key = ec.generate_private_key(ec.SECP256R1())
     ca = (
         x509.CertificateBuilder()
-        .subject_name(name("Keyguard import corpus CA"))
-        .issuer_name(name("Keyguard import corpus CA"))
+        .subject_name(name("KeyVault import corpus CA"))
+        .issuer_name(name("KeyVault import corpus CA"))
         .public_key(ca_key.public_key())
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - datetime.timedelta(days=1))

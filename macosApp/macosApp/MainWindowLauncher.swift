@@ -7,9 +7,9 @@ struct MainWindowLauncher: View {
 
     var body: some View {
         // The logo glyph is a template image, so the menu bar tints it.
-        Label("Keyguard", image: "KeyguardLogo")
+        Label("KeyVault", image: "KeyVaultLogo")
             .onAppear {
-                #if KEYGUARD_STARTUP_TESTING
+                #if KEYVAULT_STARTUP_TESTING
                 StartupTestSupport.record("opener-installed")
                 #endif
                 install { openWindow(id: "main") }

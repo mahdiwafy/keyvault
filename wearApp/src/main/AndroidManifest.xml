@@ -54,57 +54,57 @@
         android:localeConfig="@xml/locale_config"
         android:networkSecurityConfig="@xml/network_configuration"
         android:roundIcon="@mipmap/ic_launcher"
-        android:theme="@style/WearTheme.Keyguard"
+        android:theme="@style/WearTheme.KeyVault"
         tools:targetApi="tiramisu">
         <activity
-            android:name="com.artemchep.keyguard.android.MainActivity"
+            android:name="com.mahdiwafy.keyvault.android.MainActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.GeneratorActivity"
+            android:name="com.mahdiwafy.keyvault.android.GeneratorActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.CompanionAuthActivity"
+            android:name="com.mahdiwafy.keyvault.android.CompanionAuthActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.LargeTypeActivity"
+            android:name="com.mahdiwafy.keyvault.android.LargeTypeActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillSaveActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillSaveActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillFakeAuthActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillFakeAuthActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillVerifyActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillVerifyActivity"
             android:taskAffinity=""
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.PasskeyCreateActivity"
-            android:taskAffinity=""
-            tools:ignore="NewApi"
-            tools:node="remove" />
-        <activity
-            android:name="com.artemchep.keyguard.android.PasswordGetActivity"
+            android:name="com.mahdiwafy.keyvault.android.PasskeyCreateActivity"
             android:taskAffinity=""
             tools:ignore="NewApi"
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.PasskeyGetActivity"
+            android:name="com.mahdiwafy.keyvault.android.PasswordGetActivity"
             android:taskAffinity=""
             tools:ignore="NewApi"
             tools:node="remove" />
         <activity
-            android:name="com.artemchep.keyguard.android.CredentialGetUnlockActivity"
+            android:name="com.mahdiwafy.keyvault.android.PasskeyGetActivity"
+            android:taskAffinity=""
+            tools:ignore="NewApi"
+            tools:node="remove" />
+        <activity
+            android:name="com.mahdiwafy.keyvault.android.CredentialGetUnlockActivity"
             android:taskAffinity=""
             tools:ignore="NewApi"
             tools:node="remove" />
@@ -136,44 +136,44 @@
             android:windowSoftInputMode="adjustResize"
             tools:ignore="NewApi" />
         <activity
-            android:name="com.artemchep.keyguard.android.agentbridge.AgentRequestActivity"
+            android:name="com.mahdiwafy.keyvault.android.agentbridge.AgentRequestActivity"
             android:taskAffinity=""
             tools:node="remove" />
 
         <receiver
-            android:name="com.artemchep.keyguard.android.downloader.receiver.AttachmentDownloadActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.downloader.receiver.AttachmentDownloadActionReceiver"
             tools:node="remove" />
         <receiver
-            android:name="com.artemchep.keyguard.android.downloader.receiver.VaultExportActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.downloader.receiver.VaultExportActionReceiver"
             tools:node="remove" />
         <receiver
-            android:name="com.artemchep.keyguard.android.downloader.receiver.CopyActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.downloader.receiver.CopyActionReceiver"
             tools:node="remove" />
         <receiver
-            android:name="com.artemchep.keyguard.android.sshagent.SshAgentReceiver"
+            android:name="com.mahdiwafy.keyvault.android.sshagent.SshAgentReceiver"
             tools:node="remove" />
         <receiver
-            android:name="com.artemchep.keyguard.android.gpgagent.GpgAgentReceiver"
+            android:name="com.mahdiwafy.keyvault.android.gpgagent.GpgAgentReceiver"
             tools:node="remove" />
         <receiver
-            android:name="com.artemchep.keyguard.android.agentbridge.AgentRequestNotificationActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.agentbridge.AgentRequestNotificationActionReceiver"
             tools:node="remove" />
 
         <service
-            android:name="com.artemchep.keyguard.android.clipboard.KeyguardClipboardService"
+            android:name="com.mahdiwafy.keyvault.android.clipboard.KeyVaultClipboardService"
             tools:node="remove" />
         <service
-            android:name="com.artemchep.keyguard.android.agentbridge.AgentBridgeService"
+            android:name="com.mahdiwafy.keyvault.android.agentbridge.AgentBridgeService"
             tools:node="remove" />
         <service
-            android:name="com.artemchep.keyguard.android.autofill.KeyguardAutofillService"
+            android:name="com.mahdiwafy.keyvault.android.autofill.KeyVaultAutofillService"
             tools:node="remove" />
         <service
-            android:name="com.artemchep.keyguard.android.autofill.KeyguardCredentialService"
+            android:name="com.mahdiwafy.keyvault.android.autofill.KeyVaultCredentialService"
             tools:ignore="NewApi"
             tools:node="remove" />
         <service
-            android:name=".wear.WearKeyguardCredentialService"
+            android:name=".wear.WearKeyVaultCredentialService"
             android:enabled="true"
             android:exported="false"
             android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE"
@@ -186,7 +186,7 @@
                 android:resource="@xml/config_credential_service" />
         </service>
         <service
-            android:name="com.artemchep.keyguard.feature.auth.companion.CompanionAuthListenerService"
+            android:name="com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthListenerService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
@@ -198,13 +198,13 @@
             </intent-filter>
         </service>
         <service
-            android:name="com.artemchep.keyguard.android.shortcut.ShortcutTileService"
+            android:name="com.mahdiwafy.keyvault.android.shortcut.ShortcutTileService"
             tools:node="remove" />
         <service
-            android:name="com.artemchep.keyguard.android.shortcut.GeneratorTileService"
+            android:name="com.mahdiwafy.keyvault.android.shortcut.GeneratorTileService"
             tools:node="remove" />
         <service
-            android:name="com.artemchep.keyguard.android.shortcut.GeneratorStatelessTileService"
+            android:name="com.mahdiwafy.keyvault.android.shortcut.GeneratorStatelessTileService"
             tools:node="remove" />
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
@@ -214,8 +214,8 @@
             android:name=".wear.WearActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:taskAffinity=":keyguard"
-            android:theme="@style/WearTheme.Keyguard.Splash">
+            android:taskAffinity=":keyvault"
+            android:theme="@style/WearTheme.KeyVault.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

@@ -3,8 +3,8 @@ package db_key_value.datastore
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import com.artemchep.keyguard.common.io.IO
-import com.artemchep.keyguard.common.service.keyvalue.RealKeyValuePreference
+import com.mahdiwafy.keyvault.common.io.IO
+import com.mahdiwafy.keyvault.common.service.keyvalue.RealKeyValuePreference
 import db_key_value.datastore.encrypted.exception.SecureStorageInitializationException
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.catch

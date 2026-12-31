@@ -1,0 +1,196 @@
+package com.mahdiwafy.keyvault.feature.changekdf
+
+import androidx.compose.runtime.Composable
+import com.mahdiwafy.keyvault.common.model.Loadable
+import com.mahdiwafy.keyvault.common.model.MasterKdf
+import com.mahdiwafy.keyvault.common.model.VaultState
+import com.mahdiwafy.keyvault.common.usecase.MeasureMasterKdfUseCase
+import com.mahdiwafy.keyvault.common.usecase.UnlockUseCase
+import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
+import com.mahdiwafy.keyvault.feature.auth.common.TextFieldHandle
+import com.mahdiwafy.keyvault.feature.auth.common.TextFieldModel
+import com.mahdiwafy.keyvault.feature.auth.common.modelFlow
+import com.mahdiwafy.keyvault.feature.auth.common.textFieldHandle
+import com.mahdiwafy.keyvault.feature.auth.common.util.ValidationPassword
+import com.mahdiwafy.keyvault.feature.auth.common.util.validatePassword
+import com.mahdiwafy.keyvault.feature.auth.common.util.validatedPassword
+import com.mahdiwafy.keyvault.feature.changepassword.ChangePasswordAction
+import com.mahdiwafy.keyvault.feature.changepassword.createChangePasswordAction
+import com.mahdiwafy.keyvault.feature.masterkdf.MasterKdfFormHandle
+import com.mahdiwafy.keyvault.feature.masterkdf.MasterKdfFormState
+import com.mahdiwafy.keyvault.feature.masterkdf.masterKdfFormHandle
+import com.mahdiwafy.keyvault.feature.navigation.state.RememberStateFlowScope
+import com.mahdiwafy.keyvault.feature.navigation.state.produceScreenState
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.res.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
+import org.koin.compose.currentKoinScope
+
+private const val KEY_PASSWORD = "password"
+private const val KEY_KDF = "kdf"
+
+@Composable
+fun changeKdfState(): Loadable<ChangeKdfState> = with(currentKoinScope()) {
+    changeKdfState(
+        unlockUseCase = get(),
+        measureMasterKdf = get(),
+        // The change replaces the vault scope before recording success and closing this screen.
+        windowCoroutineScope = getKoin().get<WindowCoroutineScope>(),
+    )
+}
+
+@Composable
+fun changeKdfState(
+    unlockUseCase: UnlockUseCase,
+    measureMasterKdf: MeasureMasterKdfUseCase,
+    windowCoroutineScope: WindowCoroutineScope,
+): Loadable<ChangeKdfState> = produceScreenState(
+    key = "change_kdf",
+    initial = Loadable.Loading,
+    args = arrayOf(
+        unlockUseCase,
+    ),
+) {
+    changeKdfStateProducer(
+        unlockUseCase = unlockUseCase,
+        measureMasterKdf = measureMasterKdf,
+        windowCoroutineScope = windowCoroutineScope,
+    )
+}
+
+/**
+ * Produces the state of the screen that changes the key derivation of the
+ * vault. Suspends until the vault is open: the form starts from its key
+ * derivation.
+ */
+suspend fun RememberStateFlowScope.changeKdfStateProducer(
+    unlockUseCase: UnlockUseCase,
+    measureMasterKdf: MeasureMasterKdfUseCase,
+    windowCoroutineScope: WindowCoroutineScope,
+): Flow<Loadable<ChangeKdfState>> {
+    val passwordHandle = textFieldHandle(KEY_PASSWORD)
+
+    // A change runs one at a time.
+    val loadingSink = MutableStateFlow(false)
+
+    val vaultFlow = unlockUseCase()
+        .map { vaultState ->
+            (vaultState as? VaultState.Main)?.let { state ->
+                ChangeKdfVault(
+                    kdf = state.changePassword.kdf,
+                    change = createChangePasswordAction(
+                        state = state,
+                        windowCoroutineScope = windowCoroutineScope,
+                        loadingSink = loadingSink,
+                        successMessage = Res.string.changekdf_changed_successfully,
+                    ),
+                )
+            }
+        }
+        .shareIn(screenScope, SharingStarted.Lazily, replay = 1)
+
+    // The persisted fields keep the edits, so the form starts
+    // from the key derivation of the vault only once.
+    val initialKdf = vaultFlow
+        .filterNotNull()
+        .first()
+        .kdf
+    // Only one key derivation runs at a time: a test does not start
+    // while the key derivation changes, and the other way round.
+    val kdfForm = masterKdfFormHandle(
+        prefix = KEY_KDF,
+        // A legacy key derivation moves to the default one.
+        initial = initialKdf as? MasterKdf.Argon2id
+            ?: MasterKdf.Argon2id.DEFAULT,
+        measureMasterKdf = measureMasterKdf,
+        isBusyFlow = loadingSink,
+    )
+
+    val passwordFlow = passwordHandle.modelFlow { password ->
+        validatedPassword(password)
+    }
+
+    val stateFactory = ChangeKdfStateFactory(
+        passwordHandle = passwordHandle,
+        kdfForm = kdfForm,
+    )
+    return combine(
+        passwordFlow,
+        kdfForm.stateFlow,
+        vaultFlow,
+        loadingSink,
+        stateFactory::create,
+    )
+}
+
+private class ChangeKdfVault(
+    /** The current key derivation of the vault. */
+    val kdf: MasterKdf,
+    val change: ChangePasswordAction,
+)
+
+private class ChangeKdfStateFactory(
+    private val passwordHandle: TextFieldHandle,
+    private val kdfForm: MasterKdfFormHandle,
+) {
+    fun create(
+        password: TextFieldModel,
+        kdf: MasterKdfFormState,
+        vault: ChangeKdfVault?,
+        isLoading: Boolean,
+    ): Loadable<ChangeKdfState> {
+        val newKdf = kdf.kdf
+        val canConfirm = password.error == null &&
+                password.text.isNotEmpty() &&
+                newKdf != null &&
+                // A legacy key derivation always differs.
+                newKdf != vault?.kdf &&
+                !kdf.test.isRunning &&
+                !isLoading
+        val onConfirm = if (canConfirm && vault != null) {
+            changeKdfAction(
+                change = vault.change,
+                currentKdf = vault.kdf,
+                passwordHandle = passwordHandle,
+                kdfForm = kdfForm,
+            )
+        } else {
+            null
+        }
+        val state = ChangeKdfState(
+            password = password,
+            kdf = kdf,
+            isLoading = isLoading,
+            onConfirm = onConfirm,
+        )
+        return Loadable.Ok(state)
+    }
+}
+
+/**
+ * Changes the key derivation, reading the input when the user
+ * submits: the UI may still hold a callback of an older state.
+ */
+private fun changeKdfAction(
+    change: ChangePasswordAction,
+    currentKdf: MasterKdf,
+    passwordHandle: TextFieldHandle,
+    kdfForm: MasterKdfFormHandle,
+): () -> Unit = {
+    val password = passwordHandle.sink.value.text
+    val kdf = kdfForm.currentKdf()
+        ?.takeIf { it != currentKdf }
+    val canChange = validatePassword(password) == ValidationPassword.OK &&
+            // Only one key derivation runs at a time.
+            !kdfForm.isTestingFlow.value
+    if (kdf != null && canChange) {
+        change(password, VaultState.Main.ChangePassword.Change.Kdf(kdf))
+    }
+}

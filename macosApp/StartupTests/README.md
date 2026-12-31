@@ -1,10 +1,10 @@
 # Native startup regression tests
 
-`Keyguard Startup Tests` compiles the real `KeyguardMacApp` scenes and `AppDelegate`.
+`KeyVault Startup Tests` compiles the real `KeyVaultMacApp` scenes and `AppDelegate`.
 The test host replaces storage, core construction, and instance acquisition with
 fixtures. It has a separate bundle ID and no AppGroup entitlement. It cannot open
 a user vault or register a login item. Test commands and construction counters
-are compiled only into this host, under `KEYGUARD_STARTUP_TESTING`.
+are compiled only into this host, under `KEYVAULT_STARTUP_TESTING`.
 
 After building the shared XCFramework and generating Xcode projects, run:
 
@@ -29,15 +29,15 @@ The read-only evidence collector integrates with the session acceptance harness:
 
 ```sh
 python3 xcode/scripts/verify-macos-startup-package.py \
-  --app /Applications/Keyguard.app --case preflight --expected-os-major 14 \
+  --app /Applications/KeyVault.app --case preflight --expected-os-major 14 \
   --output evidence/native-preflight.json
 python3 xcode/scripts/verify-macos-startup-package.py \
-  --app /Applications/Keyguard.app --case quiet --expected-os-major 14 \
+  --app /Applications/KeyVault.app --case quiet --expected-os-major 14 \
   --output evidence/native-login.json
 ```
 
 Use `--case visible` after a user reopen. These commands do not launch, quit,
-register, or modify Keyguard. JSON distinguishes PASS, FAIL, and BLOCKED and
+register, or modify KeyVault. JSON distinguishes PASS, FAIL, and BLOCKED and
 records the main executable hash. An entitlement declaration is not proof of
 successful AppGroup access. Quiet visibility alone is not proof that a hidden
 main root was never constructed.

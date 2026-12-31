@@ -1,9 +1,9 @@
 package app.keemobile.kotpass.io
 
 import app.keemobile.kotpass.errors.FormatError
-import com.artemchep.keyguard.util.gzip.GzipError
-import com.artemchep.keyguard.util.gzip.GzipException
-import com.artemchep.keyguard.util.gzip.gunzip
+import com.mahdiwafy.keyvault.util.gzip.GzipError
+import com.mahdiwafy.keyvault.util.gzip.GzipException
+import com.mahdiwafy.keyvault.util.gzip.gunzip
 import okio.GzipSink
 import okio.GzipSource
 import okio.Sink

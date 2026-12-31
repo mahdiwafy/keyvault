@@ -1,0 +1,21 @@
+[package]
+name = "keyvault-agent-ipc-jni"
+description = "JNI adapter for the KeyVault agent IPC transport"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni.workspace = true
+keyvault-agent-ipc-core = { path = "../keyvault-agent-ipc-core" }
+keyvault-ffi = { workspace = true, features = ["jni"] }
+zeroize.workspace = true
+
+[lints]
+workspace = true

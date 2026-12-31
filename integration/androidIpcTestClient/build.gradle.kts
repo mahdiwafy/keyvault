@@ -1,8 +1,8 @@
 plugins {
-    id("keyguard.android-application")
+    id("keyvault.android-application")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
-    id("keyguard.detekt-custom-rules")
+    id("keyvault.detekt-custom-rules")
 }
 
 detektCustomRules {
@@ -10,10 +10,10 @@ detektCustomRules {
 }
 
 android {
-    namespace = "com.artemchep.keyguard.ipctestclient"
+    namespace = "com.mahdiwafy.keyvault.ipctestclient"
 
     defaultConfig {
-        applicationId = "com.artemchep.keyguard.ipctestclient"
+        applicationId = "com.mahdiwafy.keyvault.ipctestclient"
         versionCode = 1
         versionName = "1"
     }

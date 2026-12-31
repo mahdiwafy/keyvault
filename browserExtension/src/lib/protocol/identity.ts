@@ -1,6 +1,6 @@
-import { IDENTITY_KEY_SIZE, IDENTITY_SIGNATURE_SIZE, type NativeCryptoNoise } from "@keyguard/browser-shared/noise";
+import { IDENTITY_KEY_SIZE, IDENTITY_SIGNATURE_SIZE, type NativeCryptoNoise } from "@keyvault/browser-shared/noise";
 import type { TransportKind } from "../transport/transport";
-import { concatBytes, toBase64, utf8 } from "@keyguard/browser-shared/bytes";
+import { concatBytes, toBase64, utf8 } from "@keyvault/browser-shared/bytes";
 import { validOffer, type BrowserSuite } from "./suites";
 
 export type SigningMode = { kind: "enroll" } | { kind: "migrate" } | { kind: "resume"; pin: string };
@@ -42,7 +42,7 @@ export async function identityTranscript(
 ) {
   const originBytes = utf8(origin);
   return digest(
-    utf8("keyguard-browser-identity/v1\n"),
+    utf8("keyvault-browser-identity/v1\n"),
     Uint8Array.of(suite.id, 2, transport === "native" ? 0 : 1, originBytes.length >>> 8, originBytes.length),
     originBytes,
     h,
@@ -81,7 +81,7 @@ export async function checkIdentity(
   );
   if (!noise.verifyAppProof(peer, hash, frame.slice(-IDENTITY_SIGNATURE_SIZE))) throw new Error("Invalid app proof");
   const pin = toBase64(
-    await digest(utf8("keyguard-browser-keys/v1\n"), request.subarray(1, 1 + IDENTITY_KEY_SIZE), peer),
+    await digest(utf8("keyvault-browser-keys/v1\n"), request.subarray(1, 1 + IDENTITY_KEY_SIZE), peer),
   );
   if (identity.mode.kind === "resume" && pin !== identity.mode.pin) return null;
   const purpose = identity.mode.kind === "enroll" ? "enroll" : "migrate";

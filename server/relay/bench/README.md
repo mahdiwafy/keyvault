@@ -69,7 +69,7 @@ Confirm on the VPS itself, with the generator on a second machine in the same re
 2. Measure the disk's sync latency, which bounds queue PUTs:
 
    ```sh
-   docker run --rm -v keyguard-relay_mailbox:/d debian:trixie-slim \
+   docker run --rm -v keyvault-relay_mailbox:/d debian:trixie-slim \
      sh -c 'dd if=/dev/zero of=/d/.probe bs=4k count=500 oflag=dsync; rm /d/.probe'
    ```
 
@@ -83,11 +83,11 @@ Confirm on the VPS itself, with the generator on a second machine in the same re
 3. On the VPS, sample the relay while the tests run:
 
    ```sh
-   docker build -t keyguard-relay-loadgen:perf -f bench/loadgen/Dockerfile bench
+   docker build -t keyvault-relay-loadgen:perf -f bench/loadgen/Dockerfile bench
    docker run --rm --network host --pid host --cgroupns host \
      -v /sys/fs/cgroup:/sys/fs/cgroup:ro -v "$PWD/vps-samples:/out" \
-     keyguard-relay-loadgen:perf --metrics http://127.0.0.1:7401/metrics \
-     --pid "$(docker inspect -f '{{.State.Pid}}' keyguard-relay-relay-1)" --out /out \
+     keyvault-relay-loadgen:perf --metrics http://127.0.0.1:7401/metrics \
+     --pid "$(docker inspect -f '{{.State.Pid}}' keyvault-relay-relay-1)" --out /out \
      sample --secs 7200
    ```
 

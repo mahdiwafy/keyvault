@@ -137,7 +137,7 @@ describe("placement", () => {
   it("hosts the UI in a built-in element, which a page can't define first to reach the closed root", () => {
     // A page's custom element of the name would get the root through ElementInternals.
     class Squatter extends HTMLElement {}
-    customElements.define("keyguard-ui", Squatter);
+    customElements.define("keyvault-ui", Squatter);
     const { ui } = setup();
     expect(ui.host.localName).toBe("div");
     expect(ui.host).not.toBeInstanceOf(Squatter);
@@ -490,7 +490,7 @@ describe("frame color", () => {
     return getComputedStyle(shadow.querySelector<HTMLElement>(".popup.save-bar")!).backgroundColor;
   }
 
-  it("is Keyguard's surface container without a theme", () => {
+  it("is KeyVault's surface container without a theme", () => {
     // The pages' own, light then dark: the frame shows it until its page draws.
     const css = readFileSync("src/lib/ui/theme.css", "utf8");
     const [light, dark, ...others] = [...css.matchAll(/--surface-container:\s*(#[0-9a-f]{6});/g)].map((it) => it[1]!);

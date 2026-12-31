@@ -15,7 +15,7 @@ accepted = [
     "Zlib",
 ]
 
-# Cargo notices cover third-party dependencies. Keyguard's unpublished
+# Cargo notices cover third-party dependencies. KeyVault's unpublished
 # proprietary workspace crates are governed by the repository license.
 private = { ignore = true }
 

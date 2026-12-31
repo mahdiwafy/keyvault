@@ -1,13 +1,13 @@
-# Building the Keyguard browser extension
+# Building the KeyVault browser extension
 
-This directory is part of the [Keyguard repository](https://github.com/AChep/keyguard-app).
+This directory is part of the [KeyVault repository](https://github.com/mahdiwafy/keyvault).
 The build also reads, from outside it:
 
 - [The shared browser package](../browserShared/README.md) for the Noise client,
   protobuf bindings and third-party notices.
 - The root pnpm workspace and lockfile.
 - `../util/crypto`: the Rust crypto, compiled to WebAssembly with Emscripten.
-  The extension uses the build with Noise and browser identity. The `keyguard-crypto-wasm`
+  The extension uses the build with Noise and browser identity. The `keyvault-crypto-wasm`
   dependency links to its output, `../util/crypto/build/wasm/npm-noise`.
 - `../gradle/libs.versions.toml`: the extension's version, `appVersionName`.
 - The app's strings in `../common`, from which `pnpm generate` makes `_locales`.
@@ -23,7 +23,7 @@ So build from a full checkout or a tag's source archive.
 - libclang, for the bindings of AWS-LC: `libclang-dev` on Ubuntu.
 - A C compiler for the Rust build scripts: `build-essential` on Ubuntu.
 - Python 3.10 or newer, for Emscripten. Gradle installs Emscripten 4.0.23 into
-  `~/.gradle/keyguard/emsdk/` on the first build.
+  `~/.gradle/keyvault/emsdk/` on the first build.
 - Node.js and pnpm: the versions in `engines` and `packageManager` of
   the root `package.json`. `.nvmrc` pins the Node.js version of CI.
 - cargo-about 0.9.1, which lists the licenses of the Rust crates for
@@ -44,11 +44,11 @@ From the root of a clean checkout:
 (cd util/crypto && rustup target add wasm32-unknown-emscripten)
 ./gradlew :util:crypto:buildNativeCryptoWasmNoise
 
-pnpm --filter 'keyguard-browser-extension...' install --frozen-lockfile
+pnpm --filter 'keyvault-browser-extension...' install --frozen-lockfile
 cd browserExtension
 pnpm generate
-pnpm zip          # .output/keyguard-<version>-chrome.zip
-pnpm zip:firefox  # .output/keyguard-<version>-firefox.zip
+pnpm zip          # .output/keyvault-<version>-chrome.zip
+pnpm zip:firefox  # .output/keyvault-<version>-firefox.zip
 ```
 
 `pnpm build` and `pnpm build:firefox` write the unpacked extension to
@@ -58,7 +58,7 @@ the clipboard and the popover need the app extension below.
 
 All builds include [temporary phone access](protocol/temporary-vault-access.md).
 In a regular window, select **Use phone** in the toolbar popup or suggestions.
-Select **Show QR code** if prompted. In Keyguard on Android or iOS, choose
+Select **Show QR code** if prompted. In KeyVault on Android or iOS, choose
 **Scan QR code** in the vault. Use synthetic test logins. Desktop
 pairing is optional for this flow, including in Safari.
 
@@ -80,7 +80,7 @@ Both clients import the shared package through their own entry points.
 ### Safari
 
 `safari/` packages `.output/safari-mv3/` as an app extension,
-`KeyguardSafari.appex`: an XcodeGen project, the Swift handler of
+`KeyVaultSafari.appex`: an XcodeGen project, the Swift handler of
 `runtime.sendNativeMessage`, and a stub host app for runs from Xcode. It needs
 macOS, Xcode and XcodeGen (`brew install xcodegen`).
 
@@ -92,16 +92,16 @@ safari/build-appex.sh [--web-extension <dir>] <output dir> [<codesign identity>]
 Without an identity, the script signs the appex ad hoc. Safari loads it only
 with Develop > Developer Settings > Allow unsigned extensions. To run it from
 Xcode, run `../xcode/scripts/generate-projects.sh`, then the
-`KeyguardSafariHost` scheme of `safari/KeyguardSafari.xcodeproj`.
+`KeyVaultSafariHost` scheme of `safari/KeyVaultSafari.xcodeproj`.
 
 On macOS, the desktop app's packaging tasks, such as
 `./gradlew :desktopApp:createDistributable`, run `pnpm build:safari` and the
-script, and embed the appex in `Keyguard.app/Contents/PlugIns/`. A DEV build,
+script, and embed the appex in `KeyVault.app/Contents/PlugIns/`. A DEV build,
 without `buildkonfig.flavor=release`, packages the development build,
 `.output/safari-mv3-dev/`, which dials the DEV app's port. They sign it
 with the app's `cert_identity`, or ad hoc. The release ships it in the
 Developer ID-signed, notarized DMG: Safari 18.4 and newer run such extensions
-outside the App Store. `-Pkeyguard.safariExtension=false` skips the appex.
+outside the App Store. `-Pkeyvault.safariExtension=false` skips the appex.
 
 ## Release
 
@@ -154,7 +154,7 @@ release's tag, the GitHub release's "Source code (zip)".
 `deploy-firefox-add-ons` makes it with:
 
 ```sh
-git archive --format=zip -o keyguard-<tag>-source.zip <tag>
+git archive --format=zip -o keyvault-<tag>-source.zip <tag>
 ```
 
 AMO's reviewers build on Ubuntu 24.04 for ARM64, with Node.js 24.14 and npm.
@@ -173,10 +173,10 @@ From the root of the archive:
 (cd util/crypto && rustup target add wasm32-unknown-emscripten)
 ./gradlew :util:crypto:buildNativeCryptoWasmNoise
 
-pnpm --filter 'keyguard-browser-extension...' install --frozen-lockfile
+pnpm --filter 'keyvault-browser-extension...' install --frozen-lockfile
 cd browserExtension
 pnpm generate
-pnpm zip:firefox  # .output/keyguard-<version>-firefox.zip
+pnpm zip:firefox  # .output/keyvault-<version>-firefox.zip
 ```
 
 ### Chrome Web Store
@@ -308,7 +308,7 @@ pnpm render:screenshots
 ## Checks
 
 ```sh
-pnpm --filter @keyguard/browser-shared test
+pnpm --filter @keyvault/browser-shared test
 pnpm typecheck
 pnpm lint
 pnpm format:check

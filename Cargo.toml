@@ -43,28 +43,28 @@ exclude = [
 
 [workspace.package]
 # Generated from appVersionName; run ./gradlew generateAppVersions after a bump.
-version = "4.0.0"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.94.0"
 license-file = "LICENSE"
-repository = "https://github.com/AChep/keyguard-app"
+repository = "https://github.com/mahdiwafy/keyvault"
 
 # The versions of every external dependency. Declare features where a crate
 # uses the dependency, so one crate's features do not leak into the others.
 [workspace.dependencies]
 common-gpg-agent-rust = { path = "commonGpgAgent" }
 common-ssh-agent-rust = { path = "commonSshAgent" }
-keyguard-agent-identity = { path = "commonAgent" }
-keyguard-android-agent-bridge = { path = "commonAgent/android-bridge" }
-keyguard-agent-ipc = { path = "commonAgent/ipc", default-features = false }
-keyguard-agent-proto = { path = "commonAgent/proto" }
-keyguard-agent-proto-adapter = { path = "commonAgent/proto-adapter" }
-keyguard-agent-setup = { path = "commonAgent/setup" }
-keyguard-cli-protocol = { path = "commonCli" }
-keyguard-gpg-agent-assuan = { path = "commonGpgAgent/assuan" }
-keyguard-ffi = { path = "util/ffi/rust/crates/keyguard-ffi" }
-keyguard-fido2-core = { path = "util/fido2/rust/crates/keyguard-fido2-core" }
-keyguard-yubikey-core = { path = "util/yubikey/rust/crates/keyguard-yubikey-core" }
+keyvault-agent-identity = { path = "commonAgent" }
+keyvault-android-agent-bridge = { path = "commonAgent/android-bridge" }
+keyvault-agent-ipc = { path = "commonAgent/ipc", default-features = false }
+keyvault-agent-proto = { path = "commonAgent/proto" }
+keyvault-agent-proto-adapter = { path = "commonAgent/proto-adapter" }
+keyvault-agent-setup = { path = "commonAgent/setup" }
+keyvault-cli-protocol = { path = "commonCli" }
+keyvault-gpg-agent-assuan = { path = "commonGpgAgent/assuan" }
+keyvault-ffi = { path = "util/ffi/rust/crates/keyvault-ffi" }
+keyvault-fido2-core = { path = "util/fido2/rust/crates/keyvault-fido2-core" }
+keyvault-yubikey-core = { path = "util/yubikey/rust/crates/keyvault-yubikey-core" }
 
 anyhow = "1"
 age = { version = "=0.12.1", default-features = false }
@@ -146,16 +146,16 @@ undocumented_unsafe_blocks = "deny"
 # crates.io authenticator 0.5.0
 # (checksum bbd6f57365675990f2db272a6560b28945df74cf3749c70aafd9b1c7829edebc):
 # recover omitted CTAP2.0 credential IDs from the filtered request allow-list,
-# and discover hidraw keys inside Flatpak. See the fork's KEYGUARD-PROVENANCE.md.
-authenticator ={ path = "thirdParty/rust/authenticator-0.5.0-keyguard" }
+# and discover hidraw keys inside Flatpak. See the fork's KEYVAULT-PROVENANCE.md.
+authenticator ={ path = "thirdParty/rust/authenticator-0.5.0-keyvault" }
 # crates.io ssh-encoding 0.2.0
 # (checksum eb9242b9ef4108a78e8cd1a2c98e193ef372437f8c22be363075233321dd4a15):
 # backport the nested-length bounds check until the graph moves to ssh-encoding 0.3+.
-ssh-encoding = { path = "thirdParty/rust/ssh-encoding-0.2.0-keyguard" }
+ssh-encoding = { path = "thirdParty/rust/ssh-encoding-0.2.0-keyvault" }
 # crates.io ssh-key 0.6.7
 # (checksum 3b86f5297f0f04d08cabaa0f6bff7cb6aec4d9c3b49d87990d63da9d9156a8c3):
 # backport bounded opaque-key decoding from current RustCrypto SSH.
-ssh-key = { path = "thirdParty/rust/ssh-key-0.6.7-keyguard" }
+ssh-key = { path = "thirdParty/rust/ssh-key-0.6.7-keyvault" }
 
 # util/fido2 and util/yubikey disable LTO through CARGO_PROFILE_RELEASE_LTO in
 # their Gradle builds: several static Rust libraries end up in one Apple binary.

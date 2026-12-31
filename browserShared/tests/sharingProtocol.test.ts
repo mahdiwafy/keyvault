@@ -35,7 +35,7 @@ it("uses the same bounded QR extension encoding and handshake context as the sca
   const suffix = qrExtensions(new Map([[1, Uint8Array.of(42)]]));
   expect(suffix).toBe(":AQABKg==");
   expect(decodeText(prologue("B1", 1900000000000, "test", suffix))).toBe(
-    "keyguard-share/browser-fill/v1/4/phone-initiator/1900000000000/test:AQABKg==",
+    "keyvault-share/browser-fill/v1/4/phone-initiator/1900000000000/test:AQABKg==",
   );
   expect(() => qrExtensions(new Map([[128, Uint8Array.of(42)]]))).toThrow();
   expect(() => qrExtensions(new Map([[1, new Uint8Array(254)]]))).toThrow();

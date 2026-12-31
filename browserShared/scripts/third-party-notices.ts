@@ -98,7 +98,7 @@ export function bundleNotices(
       ),
     );
   }
-  const header = "The Keyguard " + product + " includes the third-party software below, under these licenses.";
+  const header = "The KeyVault " + product + " includes the third-party software below, under these licenses.";
   return [header, ...sections].join("\n\n") + "\n";
 }
 

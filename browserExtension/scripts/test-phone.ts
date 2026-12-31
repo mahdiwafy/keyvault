@@ -26,14 +26,14 @@ async function check(browser: Browser, build: string) {
     join(root, manifest.background.service_worker ?? manifest.background.scripts[0]),
     "utf8",
   );
-  assert(background.includes("wss://relay.keyguard.dev"), "Missing the phone relay in " + build);
+  assert(background.includes("wss://relay.keyvault.mahdiwafy.my.id"), "Missing the phone relay in " + build);
   const connect = csp
     .split(";")
     .map((d) => d.trim())
     .find((d) => d.startsWith("connect-src "));
   assert.deepEqual(
     connect?.split(/\s+/).slice(1).sort(),
-    ["'self'", "ws://127.0.0.1:" + (build.endsWith("-dev") ? "27585" : "27584"), "wss://relay.keyguard.dev"].sort(),
+    ["'self'", "ws://127.0.0.1:" + (build.endsWith("-dev") ? "27585" : "27584"), "wss://relay.keyvault.mahdiwafy.my.id"].sort(),
   );
   for (const entry of manifest.web_accessible_resources) {
     assert(
@@ -71,7 +71,7 @@ async function check(browser: Browser, build: string) {
 
     await page.goto(origin + "/phone.html#stub=phoneScan");
     await page.evaluate(async () => {
-      const response = await fetch("/keyguard_crypto.wasm");
+      const response = await fetch("/keyvault_crypto.wasm");
       await WebAssembly.compile(await response.arrayBuffer());
     });
     await page.locator("canvas").waitFor();

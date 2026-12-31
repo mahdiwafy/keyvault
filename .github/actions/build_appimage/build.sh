@@ -20,11 +20,11 @@ output_dir="$repo_dir/desktopApp/build/appimage"
 mkdir -p "$output_dir"
 work_dir=$(mktemp -d "$output_dir/work-$arch.XXXXXX")
 trap 'rm -rf -- "$work_dir"' EXIT
-app_dir="$work_dir/Keyguard.AppDir"
+app_dir="$work_dir/KeyVault.AppDir"
 mkdir -p "$app_dir/usr"
 tar -xzf "$tarball" -C "$app_dir/usr" --strip-components=1
 
-app_id=com.artemchep.keyguard
+app_id=com.mahdiwafy.keyvault
 test -s "$app_dir/usr/share/applications/$app_id.desktop"
 test -s "$app_dir/usr/share/metainfo/$app_id.metainfo.xml"
 test -s "$app_dir/usr/share/icons/hicolor/scalable/apps/$app_id.svg"
@@ -49,11 +49,11 @@ curl --fail --location --retry 3 --output "$runtime" \
 )
 chmod 755 "$tool"
 
-filename="Keyguard-$version-linux-$arch.AppImage"
+filename="KeyVault-$version-linux-$arch.AppImage"
 appimage="$work_dir/$filename"
 zsync="$appimage.zsync"
-repository=${GITHUB_REPOSITORY:-AChep/keyguard-app}
-update_information="gh-releases-zsync|${repository%/*}|${repository#*/}|latest|Keyguard-*-linux-$arch.AppImage.zsync"
+repository=${GITHUB_REPOSITORY:-mahdiwafy/keyvault}
+update_information="gh-releases-zsync|${repository%/*}|${repository#*/}|latest|KeyVault-*-linux-$arch.AppImage.zsync"
 (
   # zsyncmake writes its output in the current working directory.
   cd "$work_dir"

@@ -9,7 +9,7 @@ related: [items]
 ---
 
 Attach files such as a recovery code image or a key file to a vault item.
-Keyguard previews common file types in memory, without saving them to disk.
+KeyVault previews common file types in memory, without saving them to disk.
 
 ## Add an attachment
 
@@ -22,7 +22,7 @@ You can also drop files onto the edit screen to add them.
 
 On Bitwarden and KeePass, the attachment shows **Pending upload** until
 the next sync saves it to the account. [Private and shared vaults](/docs/peer-to-peer/vaults/)
-save the file on this device. To transfer it, keep Keyguard open and
+save the file on this device. To transfer it, keep KeyVault open and
 unlocked on both devices at the same time.
 
 By default, each device downloads files up to 4 MiB. To change this for a
@@ -38,7 +38,7 @@ you open files and use the offline settings below.
 2. Select **Download**.
 
 You can also drag a synced attachment from Item details into another app.
-Keyguard sends the file to the receiving app without a decrypted temporary copy.
+KeyVault sends the file to the receiving app without a decrypted temporary copy.
 The receiving app or the operating system may keep its own copy.
 
 The **Downloads** screen in the vault's menu lists your downloads. Select
@@ -46,20 +46,20 @@ The **Downloads** screen in the vault's menu lists your downloads. Select
 
 | Platform | Saves to | Download |
 | --- | --- | --- |
-| Android | Keyguard's app storage | Continues in the background, and retries if it fails |
-| Linux, macOS | `keyguard` in your Downloads folder | Runs while Keyguard is open |
-| Windows | `ArtemChepurnyi\keyguard` in your Downloads folder | Runs while Keyguard is open |
+| Android | KeyVault's app storage | Continues in the background, and retries if it fails |
+| Linux, macOS | `keyvault` in your Downloads folder | Runs while KeyVault is open |
+| Windows | `MahdiWafy\keyvault` in your Downloads folder | Runs while KeyVault is open |
 
-On desktop, Keyguard adds a unique ID to each filename on disk so attachments
+On desktop, KeyVault adds a unique ID to each filename on disk so attachments
 with the same name stay separate. The **Downloads** screen shows the original name.
 
-After you restart Keyguard on desktop, the list clears and the files stay on
+After you restart KeyVault on desktop, the list clears and the files stay on
 disk. Downloading the same attachment again creates another copy. Use your file
 manager to delete earlier copies.
 
 ## Keep an attachment available offline
 
-Keyguard can keep an encrypted copy of a synced attachment on this device.
+KeyVault can keep an encrypted copy of a synced attachment on this device.
 Previews, drags, downloads, exports and backups then use the copy, so they work
 without a network connection.
 
@@ -67,11 +67,11 @@ without a network connection.
 2. Select **Make available offline**. The attachment shows **Saving for offline
    use**, then **Available offline**.
 
-The key stays in your vault, so the copy opens only while Keyguard is
+The key stays in your vault, so the copy opens only while KeyVault is
 unlocked. Each device updates its copies after sync. The **Downloads**
 screen doesn't list them.
 
-Keyguard stops keeping an attachment offline when you select **Remove
+KeyVault stops keeping an attachment offline when you select **Remove
 offline copy** or delete the attachment.
 
 In private and shared vaults, offline access and sync use the same
@@ -88,7 +88,7 @@ To open a cleared file again, you need another device that still has it.
 If the attachment shows **Couldn't save for offline use**, select **Retry**.
 
 In **Settings > Other**, turn on **Make all attachments available offline** to
-keep synced attachments offline, including new ones. Keyguard skips
+keep synced attachments offline, including new ones. KeyVault skips
 attachments larger than **Maximum attachment size**, 8 MB by default.
 
 **Download over** sets the networks the setting downloads on. By default,
@@ -103,7 +103,7 @@ lowering the size, keeps attachments you made available offline by hand.
 ## Preview an attachment
 
 1. Open the item and select the attachment.
-2. Select **Preview**. Keyguard downloads the file into memory and shows it.
+2. Select **Preview**. KeyVault downloads the file into memory and shows it.
 
 **Preview** appears once the attachment is uploaded, for files up to 8 MB of
 the types below.
@@ -148,7 +148,7 @@ PEM blocks opens as text; binary data shows a decode error.
 
 ### Browse a ZIP archive
 
-1. On a ZIP archive attachment, select **Preview**. Keyguard lists the archive's
+1. On a ZIP archive attachment, select **Preview**. KeyVault lists the archive's
    files and folders.
 2. Select a folder to open it, or a file to preview it.
 3. To save a file, select **Save file** next to it, and choose where to save
@@ -156,7 +156,7 @@ PEM blocks opens as text; binary data shows a decode error.
 
 A file marked **Encrypted** asks for the **Archive password** first. Browsing
 and previews stay in memory. Saving passes the file through temporary storage,
-which Keyguard cleans up afterward.
+which KeyVault cleans up afterward.
 
 JAR, APK, EPUB and CBZ files open as archives. Select their files to preview
 supported images and text.

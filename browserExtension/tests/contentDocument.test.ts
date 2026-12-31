@@ -379,7 +379,7 @@ describe("a fill that writes nothing", () => {
     try {
       fillPrompt = async () => ({ username: "ann", password: "secret" });
       await expect(pages.fillTab(7, PAGE, "h1")).rejects.toMatchObject({ code: "unknown" });
-      expect(warn).toHaveBeenCalledWith("Keyguard: a fill failed", expect.any(Error));
+      expect(warn).toHaveBeenCalledWith("KeyVault: a fill failed", expect.any(Error));
     } finally {
       vi.restoreAllMocks();
     }

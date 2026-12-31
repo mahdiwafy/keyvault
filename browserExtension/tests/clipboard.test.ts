@@ -142,7 +142,7 @@ describe("ClipboardWriter", () => {
       },
     });
     await writer.write("secret");
-    expect(sent).toEqual([["com.artemchep.keyguard", { command: "copy", text: "secret" }]]);
+    expect(sent).toEqual([["com.mahdiwafy.keyvault", { command: "copy", text: "secret" }]]);
   });
 
   it.each([

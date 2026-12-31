@@ -1,18 +1,18 @@
-import com.artemchep.keyguard.buildplugins.android.enableCoreLibraryDesugaring
+import com.mahdiwafy.keyvault.buildplugins.android.enableCoreLibraryDesugaring
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.android-application")
+    id("keyvault.quality")
+    id("keyvault.android-application")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
 }
 
 android {
-    namespace = "com.artemchep.keyguard.integration.wearcredentialproviderapp"
+    namespace = "com.mahdiwafy.keyvault.integration.wearcredentialproviderapp"
     enableCoreLibraryDesugaring(project)
 
     defaultConfig {
-        applicationId = "com.artemchep.keyguard.integration.wearcredentialproviderapp"
+        applicationId = "com.mahdiwafy.keyvault.integration.wearcredentialproviderapp"
         minSdk = 30
 
         versionCode = 1

@@ -1,25 +1,25 @@
 [package]
-name = "keyguard-android-gpg-agent"
+name = "keyvault-android-gpg-agent"
 version.workspace = true
 edition = "2021"
 rust-version.workspace = true
-description = "Standalone Android GPG agent bridge for Keyguard"
+description = "Standalone Android GPG agent bridge for KeyVault"
 license-file.workspace = true
 repository.workspace = true
 publish = false
 
 [[bin]]
-name = "keyguard-android-gpg-agent"
+name = "keyvault-android-gpg-agent"
 path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
 clap = { workspace = true, features = ["derive"] }
 common-gpg-agent-rust.workspace = true
-keyguard-agent-identity.workspace = true
-keyguard-android-agent-bridge.workspace = true
-keyguard-agent-setup.workspace = true
-keyguard-gpg-agent-assuan.workspace = true
+keyvault-agent-identity.workspace = true
+keyvault-android-agent-bridge.workspace = true
+keyvault-agent-setup.workspace = true
+keyvault-gpg-agent-assuan.workspace = true
 libc.workspace = true
 prost.workspace = true
 tokio = { workspace = true, features = ["io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }

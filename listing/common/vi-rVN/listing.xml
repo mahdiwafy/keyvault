@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Quản lý mật khẩu</string>
     <string name="listing_summary_long">Quản lý mật khẩu dễ dàng</string>
-    <string name="listing_description_title">Keyguard là trình quản lý mật khẩu an toàn, dễ dùng. Ứng dụng hoạt động ngoại tuyến và đồng bộ với Bitwarden® và KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault là trình quản lý mật khẩu an toàn, dễ dùng. Ứng dụng hoạt động ngoại tuyến và đồng bộ với Bitwarden® và KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Có thể dùng với mọi bản cài đặt Bitwarden®. Sản phẩm này không liên quan đến dự án Bitwarden hay Bitwarden, Inc. Bitwarden® là nhãn hiệu đã đăng ký của Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Thiết yếu</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Tìm nhanh: Tìm mục từ mọi ứng dụng bằng phím tắt toàn cục và sao chép giá trị của mục.</string>
     <string name="listing_description_highlight_watchtower">Tháp canh: Phát hiện mật khẩu bị lộ, dùng lại hoặc yếu; tài khoản bị xâm phạm hoặc chưa bật xác thực hai yếu tố, trang web không an toàn, mục trùng hoặc sắp hết hạn.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Mở khóa: Dùng mật khẩu ứng dụng hoặc cách nhanh hơn như sinh trắc học, YubiKey hay khóa bảo mật.</string>
     <string name="listing_description_highlight_ssh_agent">SSH agent: Xác thực với máy chủ và dịch vụ lưu trữ Git bằng khóa SSH luôn nằm trong kho.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG agent và công cụ: Ký và giải mã từ ứng dụng khác hoặc trong Keyguard bằng khóa GPG luôn nằm trong kho.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG agent và công cụ: Ký và giải mã từ ứng dụng khác hoặc trong KeyVault bằng khóa GPG luôn nằm trong kho.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Môi trường (beta): Lưu biến môi trường như khóa API trong kho, rồi truyền cho công cụ cục bộ và tác nhân lập trình AI.</string>
     <string name="listing_description_highlight_multiple_accounts">Nhiều tài khoản: Đăng nhập nhiều tài khoản Bitwarden và KeePass, xem mục của chúng trong cùng một kho.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Nhập: Chuyển mật khẩu từ trình duyệt và trình quản lý mật khẩu khác.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Trao đổi thông tin xác thực: Chuyển trực tiếp mật khẩu và khóa truy cập giữa Keyguard và ứng dụng khác trên thiết bị.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Trao đổi thông tin xác thực: Chuyển trực tiếp mật khẩu và khóa truy cập giữa KeyVault và ứng dụng khác trên thiết bị.</string>
     <string name="listing_description_highlight_export">Xuất: Lưu mục và tệp đính kèm vào tệp ZIP mã hóa hoặc cơ sở dữ liệu KeePass.</string>
     <string name="listing_description_highlight_backup">Sao lưu: Lưu bản chụp kho theo phiên bản trong thư mục, trên máy chủ WebDAV hoặc bộ nhớ tương thích S3.</string>
     <string name="listing_description_highlight_attachment_preview">Tệp đính kèm: Tải tệp lên kho, xem trước ảnh, văn bản và tệp ZIP mà không lưu xuống đĩa.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Tính năng nâng cao: Thao tác hàng loạt, chỗ dành sẵn cho trường và ghi đè URL.</string>
     <string name="listing_description_highlight_design">Giao diện: Thiết kế Material You với chủ đề sáng, tối và đen.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard cũng có trên Linux, macOS và Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault cũng có trên Linux, macOS và Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Mã nguồn:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

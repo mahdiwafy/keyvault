@@ -1,7 +1,7 @@
-//! `keyguard run`: starts a command with the variables of an environment.
+//! `keyvault run`: starts a command with the variables of an environment.
 //! Values only reach the command's environment; they are never printed.
 use crate::{Connection, client, errors};
-use keyguard_cli_protocol::cli::RunRequest;
+use keyvault_cli_protocol::cli::RunRequest;
 use serde_json::Value;
 use std::{ffi::OsString, path::PathBuf};
 use zeroize::Zeroizing;
@@ -35,7 +35,7 @@ type Variables = Vec<(String, Zeroizing<String>)>;
 pub(crate) async fn main(args: Args) -> i32 {
     // Inside the sandbox, the command would run in the sandbox too.
     if std::env::var("container").as_deref() == Ok("flatpak") {
-        eprintln!("keyguard: run is not supported inside a Flatpak sandbox.");
+        eprintln!("keyvault: run is not supported inside a Flatpak sandbox.");
         return 1;
     }
     let variables = match request(
@@ -48,7 +48,7 @@ pub(crate) async fn main(args: Args) -> i32 {
     {
         Ok(variables) => variables,
         Err(code) => {
-            eprintln!("keyguard: {}", message(&code));
+            eprintln!("keyvault: {}", message(&code));
             return 1;
         }
     };
@@ -105,10 +105,10 @@ fn check_windows_limits(variables: &Variables) -> Result<(), String> {
 fn command_failure(command: &OsString, error: &std::io::Error) -> i32 {
     let name = command.to_string_lossy();
     if error.kind() == std::io::ErrorKind::NotFound {
-        eprintln!("keyguard: command not found: {name}");
+        eprintln!("keyvault: command not found: {name}");
         127
     } else {
-        eprintln!("keyguard: cannot run {name}: {error}");
+        eprintln!("keyvault: cannot run {name}: {error}");
         126
     }
 }
@@ -297,8 +297,8 @@ mod windows {
 
 fn message(code: &str) -> String {
     match code {
-        "unsupported_platform" => "This Keyguard build does not support keyguard run.",
-        "not_found" => "Environment not found. Use Copy ID in Keyguard to get its ID.",
+        "unsupported_platform" => "This KeyVault build does not support keyvault run.",
+        "not_found" => "Environment not found. Use Copy ID in KeyVault to get its ID.",
         "ambiguous_environment" => {
             "Environments in several accounts have this ID. Choose one with --account."
         }
@@ -307,7 +307,7 @@ fn message(code: &str) -> String {
         }
         "unsupported_environment" => "This environment contains unsupported data.",
         "invalid_environment" => {
-            "This environment exceeds the variable count or name length limit. Edit it in Keyguard."
+            "This environment exceeds the variable count or name length limit. Edit it in KeyVault."
         }
         "permission_denied" => "You don't have permission to read this environment.",
         "environment_too_large" => "The environment is too large.",
@@ -318,7 +318,7 @@ fn message(code: &str) -> String {
         "value_too_large" => "A variable is too large for Windows.",
         code => {
             return errors::message(code).map_or_else(
-                || format!("Keyguard could not provide the environment ({code})."),
+                || format!("KeyVault could not provide the environment ({code})."),
                 str::to_owned,
             );
         }

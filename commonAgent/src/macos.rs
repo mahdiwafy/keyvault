@@ -37,11 +37,11 @@ const K_SEC_CS_SIGNING_INFORMATION: u32 = 1 << 1;
 const K_CF_STRING_ENCODING_UTF8: u32 = 0x0800_0100;
 const K_CF_NUMBER_SINT32_TYPE: CfIndex = 3;
 
-const AUDIT_TOKEN_EVIDENCE_DOMAIN: &[u8] = b"keyguard.macos.audit-token-validated-code.v1";
-const APPLICATION_INSTANCE_EVIDENCE_DOMAIN: &[u8] = b"keyguard.macos.application-instance.v1";
+const AUDIT_TOKEN_EVIDENCE_DOMAIN: &[u8] = b"keyvault.macos.audit-token-validated-code.v1";
+const APPLICATION_INSTANCE_EVIDENCE_DOMAIN: &[u8] = b"keyvault.macos.application-instance.v1";
 const APPLICATION_CODE_SIGNING_EVIDENCE_DOMAIN: &[u8] =
-    b"keyguard.macos.application-code-signing.v1";
-const TERMINAL_SESSION_EVIDENCE_DOMAIN: &[u8] = b"keyguard.macos.terminal-session.v2";
+    b"keyvault.macos.application-code-signing.v1";
+const TERMINAL_SESSION_EVIDENCE_DOMAIN: &[u8] = b"keyvault.macos.terminal-session.v2";
 const MAX_ANCESTRY_DEPTH: usize = 16;
 const SYSTEM_LOGIN_PATH: &str = "/usr/bin/login";
 const SYSTEM_LOGIN_REQUIREMENT: &str = "identifier \"com.apple.login\" and anchor apple";
@@ -2427,7 +2427,7 @@ mod tests {
         let executable = std::env::current_exe().expect("test executable");
         let cdhash = static_code_directory_hash(&executable).expect("signed test executable");
         assert!((20..=MAX_CDHASH_BYTES).contains(&cdhash.len()));
-        assert!(static_code_directory_hash(std::path::Path::new("/nonexistent/keyguard")).is_err());
+        assert!(static_code_directory_hash(std::path::Path::new("/nonexistent/keyvault")).is_err());
     }
 
     use std::cell::{Cell, RefCell};
@@ -2658,7 +2658,7 @@ mod tests {
         );
     }
 
-    const BUNDLED_CLI: &str = "/Applications/Keyguard.app/Contents/Resources/keyguard";
+    const BUNDLED_CLI: &str = "/Applications/KeyVault.app/Contents/Resources/keyvault";
 
     /// Adds a CLI at `cli` that the terminal command (60) started.
     fn insert_relay(source: &FixtureSource, cli: &str) {
@@ -2688,8 +2688,8 @@ mod tests {
             // The bundled CLI is a tool of the bundle, not its application.
             (BUNDLED_CLI, "iTerm"),
             (
-                "/Applications/Keyguard.app/Contents/MacOS/keyguard",
-                "Keyguard",
+                "/Applications/KeyVault.app/Contents/MacOS/keyvault",
+                "KeyVault",
             ),
         ] {
             let source = FixtureSource::iterm();
@@ -2914,7 +2914,7 @@ mod tests {
         append_len_prefixed(&mut old_recipe, leader.executable_path.as_bytes()).expect("v1 recipe");
         assert_ne!(
             first_session.subject.fingerprint(),
-            SubjectFingerprint::derive(b"keyguard.macos.terminal-session.v1", &old_recipe)
+            SubjectFingerprint::derive(b"keyvault.macos.terminal-session.v1", &old_recipe)
                 .expect("v1 fingerprint")
         );
     }
@@ -3338,9 +3338,9 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires KEYGUARD_TEST_TERMINAL_PID naming an existing same-user login terminal"]
+    #[ignore = "requires KEYVAULT_TEST_TERMINAL_PID naming an existing same-user login terminal"]
     fn existing_terminal_has_live_joint_login_application_proof() {
-        let pid = std::env::var("KEYGUARD_TEST_TERMINAL_PID")
+        let pid = std::env::var("KEYVAULT_TEST_TERMINAL_PID")
             .expect("set the existing terminal shell PID")
             .parse::<u32>()
             .expect("numeric shell PID");

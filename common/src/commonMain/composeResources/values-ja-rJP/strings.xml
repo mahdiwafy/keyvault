@@ -6,12 +6,12 @@
     <string name="quit">終了</string>
     <string name="yes">はい</string>
     <string name="no">いいえ</string>
-    <!-- Main window title for the portable edition of Keyguard -->
-    <string name="portable_window_title">Keyguard Portable</string>
-    <!-- On click brings Keyguard app to the front -->
-    <string name="show_keyguard">Keyguard を表示</string>
-    <!-- On click closes the Keyguard app -->
-    <string name="quit_keyguard">Keyguard を終了</string>
+    <!-- Main window title for the portable edition of KeyVault -->
+    <string name="portable_window_title">KeyVault Portable</string>
+    <!-- On click brings KeyVault app to the front -->
+    <string name="show_keyvault">KeyVault を表示</string>
+    <!-- On click closes the KeyVault app -->
+    <string name="quit_keyvault">KeyVault を終了</string>
     <string name="loading">読み込み中…</string>
     <string name="select">選択</string>
     <string name="open_action">開く</string>
@@ -19,7 +19,7 @@
     <string name="more_actions">その他の操作</string>
     <string name="hide">隠す</string>
     <string name="actions">操作</string>
-    <string name="open_in_keyguard_action">Keyguard で開く</string>
+    <string name="open_in_keyvault_action">KeyVault で開く</string>
     <string name="more">その他</string>
     <string name="server">サーバー</string>
     <string name="confirm">確認</string>
@@ -32,13 +32,13 @@
     <string name="share">共有</string>
     <string name="attachment">添付ファイル</string>
     <string name="warning">警告</string>
-    <string name="instance_service_error_title">Keyguard のインスタンスサービスでエラーが発生しました</string>
-    <string name="instance_service_error_text">Keyguard のインスタンスサービスを起動できないか、サービスに接続できませんでした。Keyguard を再起動しても問題が続く場合は、以下の詳細を含めてバグを報告してください。</string>
-    <string name="instance_service_permission_text">Keyguard のインスタンスファイルに安全にアクセスできません。データディレクトリとランタイムディレクトリ、およびそれらの親ディレクトリの所有者とアクセス権を確認してください。</string>
-    <string name="instance_service_timeout_text">別の Keyguard プロセスが制限時間内に応答しませんでした。そのプロセスを終了してから再試行してください。</string>
-    <string name="instance_service_unavailable_text">ネイティブのインスタンスサービスを利用できません。Keyguard を再起動しても解決しない場合は、再インストールしてください。</string>
+    <string name="instance_service_error_title">KeyVault のインスタンスサービスでエラーが発生しました</string>
+    <string name="instance_service_error_text">KeyVault のインスタンスサービスを起動できないか、サービスに接続できませんでした。KeyVault を再起動しても問題が続く場合は、以下の詳細を含めてバグを報告してください。</string>
+    <string name="instance_service_permission_text">KeyVault のインスタンスファイルに安全にアクセスできません。データディレクトリとランタイムディレクトリ、およびそれらの親ディレクトリの所有者とアクセス権を確認してください。</string>
+    <string name="instance_service_timeout_text">別の KeyVault プロセスが制限時間内に応答しませんでした。そのプロセスを終了してから再試行してください。</string>
+    <string name="instance_service_unavailable_text">ネイティブのインスタンスサービスを利用できません。KeyVault を再起動しても解決しない場合は、再インストールしてください。</string>
     <string name="instance_service_configuration_text">インスタンスサービスの設定またはプロトコルが無効です。以下の詳細を含めてバグを報告してください。</string>
-    <string name="instance_service_stopped_text">インスタンスサービスが停止し、復旧できませんでした。編集中の内容を確定してから、Keyguard を終了して開き直してください。再起動するまでは、Keyguard を再度起動してもこのウィンドウをアクティブにできません。</string>
+    <string name="instance_service_stopped_text">インスタンスサービスが停止し、復旧できませんでした。編集中の内容を確定してから、KeyVault を終了して開き直してください。再起動するまでは、KeyVault を再度起動してもこのウィンドウをアクティブにできません。</string>
     <!-- A name of a thing, such as an account -->
     <string name="generic_name">名前</string>
     <!-- Two independent details shown on one line, for example a label and a short ID. -->
@@ -218,9 +218,9 @@
     <string name="expiring_soon">まもなく期限切れ</string>
     <string name="item_incomplete_title">不完全なデータ</string>
     <string name="item_incomplete_text">このアイテムは重要な情報の一部が欠けています。</string>
-    <string name="item_content_missing_text">サーバーからこのアイテムの内容が送られませんでした。Keyguard は現在のコピーを保持します。</string>
+    <string name="item_content_missing_text">サーバーからこのアイテムの内容が送られませんでした。KeyVault は現在のコピーを保持します。</string>
     <string name="item_totp_unsupported_title">非対応のワンタイムパスワード</string>
-    <string name="item_totp_unsupported_text">Keyguard はこのワンタイムパスワードからコードを生成できません。値はそのまま保持されます。</string>
+    <string name="item_totp_unsupported_text">KeyVault はこのワンタイムパスワードからコードを生成できません。値はそのまま保持されます。</string>
     <string name="item_totp_unsupported_badge">非対応</string>
     <string name="item">アイテム</string>
     <string name="items">アイテム</string>
@@ -308,7 +308,7 @@
     <string name="credential_login_create_header">ログイン情報を作成</string>
     <string name="credential_password_create_header">パスワードを作成</string>
     <string name="passkey_create_header">パスキーを作成する</string>
-    <string name="passkey_unlock_header">Keyguard のロック解除</string>
+    <string name="passkey_unlock_header">KeyVault のロック解除</string>
     <string name="passkey_auth_via_header">認証リクエストの確認…</string>
     <string name="passkeys">パスキー</string>
     <!--
@@ -454,12 +454,12 @@
     <string name="keepass_database_access">データベースへのアクセス</string>
     <string name="keepass_restore_access">アクセスを復元</string>
     <string name="keepass_access_busy">同期が完了するまで待ってから、もう一度お試しください。</string>
-    <string name="keepass_access_select"><xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g> をもう一度選択して、Keyguard に読み取りと書き込みのアクセス権を付与してください。</string>
-    <string name="keepass_access_folder">同期アプリがファイルを置き換える場合は、そのフォルダーを選択するとアクセスを維持できます。Keyguard はフォルダー内のすべてのファイルとサブフォルダーにアクセスできるようになります。</string>
+    <string name="keepass_access_select"><xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g> をもう一度選択して、KeyVault に読み取りと書き込みのアクセス権を付与してください。</string>
+    <string name="keepass_access_folder">同期アプリがファイルを置き換える場合は、そのフォルダーを選択するとアクセスを維持できます。KeyVault はフォルダー内のすべてのファイルとサブフォルダーにアクセスできるようになります。</string>
     <string name="keepass_access_wrong_file">元の場所にある元のデータベースを選択してください。</string>
     <string name="keepass_access_wrong_folder">データベースが直接入っているフォルダーを選択してください。</string>
-    <string name="keepass_access_read_only">Keyguard には、データベースへの永続的な読み取りと書き込みのアクセス権が必要です。</string>
-    <string name="keepass_access_invalid">Keyguard はこのデータベースを開けませんでした。ファイルを確認して、もう一度お試しください。</string>
+    <string name="keepass_access_read_only">KeyVault には、データベースへの永続的な読み取りと書き込みのアクセス権が必要です。</string>
+    <string name="keepass_access_invalid">KeyVault はこのデータベースを開けませんでした。ファイルを確認して、もう一度お試しください。</string>
     <!-- Shown when the user picks another database while restoring access. The storage account is the Google Drive account, WebDAV server or S3 bucket that holds the database. -->
     <string name="keepass_access_wrong_target">同じストレージアカウントの同じ場所にある、元のデータベースを使用してください。</string>
     <string name="keepass_access_unavailable">このデータベースを検証できませんでした。変更は保存されていません。</string>
@@ -485,10 +485,10 @@
     <string name="addaccount_method_phone_cancelled">スマートフォンでのログインがキャンセルされました</string>
     <string name="addaccount_method_phone_error_unreachable">スマートフォンに接続できません</string>
     <string name="addaccount_method_phone_error_multiple_phones">接続可能なスマートフォンが複数あります</string>
-    <string name="addaccount_method_phone_error_launch">スマートフォンで Keyguard を開けませんでした</string>
+    <string name="addaccount_method_phone_error_launch">スマートフォンで KeyVault を開けませんでした</string>
     <string name="addaccount_method_phone_error_timeout">スマートフォンでのログインがタイムアウトしました</string>
     <string name="addaccount_method_phone_error_too_large">ウォッチに転送するデータが多すぎます</string>
-    <string name="addaccount_method_phone_error_version">スマートフォンとウォッチの Keyguard のバージョンが一致しません。両方を更新してください。</string>
+    <string name="addaccount_method_phone_error_version">スマートフォンとウォッチの KeyVault のバージョンが一致しません。両方を更新してください。</string>
     <string name="addaccount_method_phone_error_verification">スマートフォンからの応答を確認できませんでした</string>
     <string name="addaccount_method_phone_error_on_phone">スマートフォンでのログインに失敗しました。詳細はスマートフォンで確認してください。</string>
     <string name="addaccount_method_phone_error_import">アカウントをウォッチに追加できませんでした</string>
@@ -532,7 +532,7 @@
     <string name="account_action_tfa_active_status">アクティブ</string>
     <string name="account_action_items_title">アイテム</string>
     <string name="account_action_log_out_title">ログアウト</string>
-    <string name="account_sign_in_error_no_verified_profile">Keyguard はこのアカウントを検証できません。ログアウトすると、同期されていない変更は削除されます。ログアウトしてアカウントを追加し直す前に、変更を保存してください。</string>
+    <string name="account_sign_in_error_no_verified_profile">KeyVault はこのアカウントを検証できません。ログアウトすると、同期されていない変更は削除されます。ログアウトしてアカウントを追加し直す前に、変更を保存してください。</string>
     <string name="account_changed_retry">アカウントが変更されました。開き直して、もう一度お試しください。</string>
     <string name="account_updated">アカウントを更新しました</string>
     <string name="account_updated_without_sync">アカウントを更新しました。変更を確認するには、手動で同期してください。</string>
@@ -564,7 +564,7 @@
     <string name="ciphers_copy_attachments_note">添付ファイルはコピーされません。</string>
     <string name="ciphers_copy_warning_links">コピー先では他のアイテムへのリンクは保持されません。</string>
     <string name="ciphers_copy_warning_environment_references">他のアイテムを参照する変数は、コピー先では未設定になります。</string>
-    <string name="ciphers_copy_error_unsupported_environment">一部の環境は、このバージョンの Keyguard では読み取れない形式を使用しています。別のアカウントにコピーするには、Keyguard を更新してください。</string>
+    <string name="ciphers_copy_error_unsupported_environment">一部の環境は、このバージョンの KeyVault では読み取れない形式を使用しています。別のアカウントにコピーするには、KeyVault を更新してください。</string>
     <string name="ciphers_action_export_title">エクスポート…</string>
     <string name="ciphers_action_change_folder_title">フォルダーへ移動</string>
     <string name="ciphers_action_change_name_title">名前の変更</string>
@@ -579,11 +579,11 @@
     <string name="ciphers_action_view_request_log_title">リクエストログを表示</string>
     <string name="ciphers_action_upload_gpg_public_key_title">GPG 公開鍵をアップロード</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_title">キーサーバーに公開鍵をアップロードしますか？</string>
-    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">Keyguard は、このアイテムの ASCII アーマー形式の GPG 公開鍵を、設定されたキーサーバーへ送信します。公開鍵には、フィンガープリント、名前やメールアドレスなどのユーザー ID、サブキー、日付、失効状態が含まれる場合があります。キーサーバーはこの公開データを保存し再配布することがあります。</string>
+    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">KeyVault は、このアイテムの ASCII アーマー形式の GPG 公開鍵を、設定されたキーサーバーへ送信します。公開鍵には、フィンガープリント、名前やメールアドレスなどのユーザー ID、サブキー、日付、失効状態が含まれる場合があります。キーサーバーはこの公開データを保存し再配布することがあります。</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_verify_text">キーサーバーからの確認メールを受信するメールアドレスを選択してください。アドレスの確認が完了するまで、そのアドレスでキーを検索することはできません。</string>
     <string name="ciphers_action_refresh_gpg_public_key_title">GPG 公開鍵を更新</string>
     <string name="ciphers_action_refresh_gpg_public_key_confirmation_title">キーサーバーから公開鍵を更新しますか？</string>
-    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">Keyguard は、このキーのフィンガープリントを使用して、設定された GPG キーサーバーに問い合わせます。一致する公開鍵が見つかった場合、このアイテムの保存済み公開鍵、キーのメタデータ、キーサーバーの状態を更新します。</string>
+    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">KeyVault は、このキーのフィンガープリントを使用して、設定された GPG キーサーバーに問い合わせます。一致する公開鍵が見つかった場合、このアイテムの保存済み公開鍵、キーのメタデータ、キーサーバーの状態を更新します。</string>
     <string name="ciphers_action_verify_gpg_public_key_title">GPG 公開鍵を検証</string>
     <string name="ciphers_action_change_gpg_key_expiry_title">GPG キーの有効期限を変更</string>
     <string name="ciphers_action_archive_title">アーカイブ</string>
@@ -697,7 +697,7 @@
     <string name="uri_action_launch_browser_title">ブラウザで開く</string>
     <string name="uri_action_launch_browser_main_page_title">メインページを開く</string>
     <string name="uri_action_launch_play_store_title">Play ストアで開く</string>
-    <string name="uri_action_launch_in_app_title"><xliff:g id="app" example="Keyguard">%1$s</xliff:g> で開く</string>
+    <string name="uri_action_launch_in_app_title"><xliff:g id="app" example="KeyVault">%1$s</xliff:g> で開く</string>
     <string name="uri_action_launch_in_smth_title">開く…</string>
     <string name="uri_action_how_to_delete_account_title">アカウントの削除方法</string>
     <string name="uri_action_get_my_data_account_title">データの取得方法</string>
@@ -781,7 +781,7 @@
     <string name="gpg_key_import_error_resource_limit">GPG キーが大きすぎるか複雑すぎるため、インポートできません。</string>
     <string name="gpg_key_import_error_reconcile">GPG キーを安全に統合できませんでした。</string>
     <string name="key_import_passphrase_hint"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> キーのパスフレーズを入力</string>
-    <string name="gpg_key_import_passphrase_dialog_message">この <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> 秘密鍵は暗号化されています。Keyguard はインポート後、キーのパスフレーズなしで保存します。</string>
+    <string name="gpg_key_import_passphrase_dialog_message">この <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> 秘密鍵は暗号化されています。KeyVault はインポート後、キーのパスフレーズなしで保存します。</string>
     <string name="gpg_key_import_component_passphrases_title">サブキーのパスフレーズを入力</string>
     <string name="gpg_key_import_component_passphrases_dialog_message">これらの鍵の構成要素には、入力したものとは異なるパスフレーズが設定されています。</string>
     <string name="gpg_key_import_component_primary_key">プライマリキー <xliff:g id="key_id" example="1A2B3C4D">%1$s</xliff:g></string>
@@ -920,54 +920,54 @@
     <string name="copied_otp_secret_code">認証アプリの設定キーをコピーしました</string>
     <string name="found_otp_code">ワンタイムパスワードが見つかりました</string>
     <string name="found_value">値が見つかりました</string>
-    <string name="autofill_unlock_keyguard">Keyguard のロック解除</string>
+    <string name="autofill_unlock_keyvault">KeyVault のロック解除</string>
     <string name="autofill_unlock_subtitle">選択したログイン情報を自動入力するには、アプリのパスワードを入力してください。</string>
     <!-- Shown in the iOS AutoFill extension when the key derivation of the vault needs more memory than iOS gives the extension -->
-    <string name="autofill_unlock_password_out_of_memory">自動入力でアプリのパスワードを使ってロックを解除するには、メモリが不足しています。Face ID または Touch ID でロックを解除するか、Keyguard を開いてください。</string>
-    <string name="autofill_open_keyguard">Keyguard を開く</string>
+    <string name="autofill_unlock_password_out_of_memory">自動入力でアプリのパスワードを使ってロックを解除するには、メモリが不足しています。Face ID または Touch ID でロックを解除するか、KeyVault を開いてください。</string>
+    <string name="autofill_open_keyvault">KeyVault を開く</string>
     <!--
         Shows up as an entry in the system credential picker when the app
         requesting passkeys (usually a browser) is not on the privileged apps
-        list. Tapping it opens Keyguard, which offers to grant the privilege -->
+        list. Tapping it opens KeyVault, which offers to grant the privilege -->
     <string name="autofill_authorize_app">このアプリを許可</string>
     <string name="autofill_no_matching_logins">一致するログイン情報がありません</string>
     <string name="autofill_passwords_section">パスワード</string>
     <string name="autofill_verification_codes_section">確認コード</string>
-    <string name="autofill_shared_storage_unavailable">自動入力で共有の保管庫にアクセスできません。Keyguard を開いて、もう一度お試しください。問題が解決しない場合は、サポートにお問い合わせください。</string>
-    <string name="autofill_setup_required">自動入力を使用する前に、Keyguard を開いて保管庫を設定または同期してください。</string>
-    <string name="autofill_request_failed">この認証情報は利用できなくなったか、読み取れませんでした。Keyguard を開いて保管庫を確認し、もう一度お試しください。</string>
+    <string name="autofill_shared_storage_unavailable">自動入力で共有の保管庫にアクセスできません。KeyVault を開いて、もう一度お試しください。問題が解決しない場合は、サポートにお問い合わせください。</string>
+    <string name="autofill_setup_required">自動入力を使用する前に、KeyVault を開いて保管庫を設定または同期してください。</string>
+    <string name="autofill_request_failed">この認証情報は利用できなくなったか、読み取れませんでした。KeyVault を開いて保管庫を確認し、もう一度お試しください。</string>
     <string name="autofill_choose_passkey">パスキーを選択</string>
-    <string name="autofill_unsupported_algorithm">このサイトは Keyguard が提供するパスキーのアルゴリズムに対応していません。</string>
+    <string name="autofill_unsupported_algorithm">このサイトは KeyVault が提供するパスキーのアルゴリズムに対応していません。</string>
     <string name="autofill_suggested">候補</string>
     <string name="autofill_other_logins">その他のログイン情報</string>
-    <string name="autofill_registration_failed">このパスキーを保存できませんでした。Keyguard を開いて、このログイン情報を編集できることを確認し、もう一度お試しください。</string>
-    <string name="autofill_empty">このリクエストに使用できる認証情報がありません。Keyguard でアイテムを追加または同期してください。</string>
-    <!-- Keyguard keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
+    <string name="autofill_registration_failed">このパスキーを保存できませんでした。KeyVault を開いて、このログイン情報を編集できることを確認し、もう一度お試しください。</string>
+    <string name="autofill_empty">このリクエストに使用できる認証情報がありません。KeyVault でアイテムを追加または同期してください。</string>
+    <!-- KeyVault keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
     <string name="autofill_keyboard_matched_by_website">Webサイトで照合</string>
     <string name="autofill_keyboard_matched_by_app">アプリで照合</string>
-    <!-- Keyguard keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in Keyguard -->
-    <string name="autofill_keyboard_picked_in_keyguard">Keyguard で選択</string>
-    <!-- Keyguard keyboard, in a browser: the open website is unknown, so no logins are suggested -->
+    <!-- KeyVault keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in KeyVault -->
+    <string name="autofill_keyboard_picked_in_keyvault">KeyVault で選択</string>
+    <!-- KeyVault keyboard, in a browser: the open website is unknown, so no logins are suggested -->
     <string name="autofill_keyboard_site_unknown">開いているWebサイトを判別できません</string>
-    <string name="autofill_keyboard_site_unknown_autofill_off">Keyguard の自動入力をオンにすると、Webサイトを検出できます</string>
+    <string name="autofill_keyboard_site_unknown_autofill_off">KeyVault の自動入力をオンにすると、Webサイトを検出できます</string>
     <string name="autofill_keyboard_blocked">ここでは自動入力がブロックされています</string>
-    <!-- Keyguard keyboard: shown in Keyguard's own fields and on the lock screen, where it can't help -->
+    <!-- KeyVault keyboard: shown in KeyVault's own fields and on the lock screen, where it can't help -->
     <string name="autofill_keyboard_switch_away">キーボードを切り替えてここに入力</string>
     <string name="autofill_keyboard_switch_action">切り替え</string>
-    <!-- Keyguard keyboard: describes the key that switches to the previous keyboard -->
+    <!-- KeyVault keyboard: describes the key that switches to the previous keyboard -->
     <string name="autofill_keyboard_switch_keyboard">キーボードを切り替える</string>
-    <!-- Keyguard keyboard: describes the long press of the switch key, which lists the keyboards -->
+    <!-- KeyVault keyboard: describes the long press of the switch key, which lists the keyboards -->
     <string name="autofill_keyboard_choose_keyboard">キーボードを選択</string>
-    <!-- Keyguard keyboard: labels of the key that runs the field's action -->
+    <!-- KeyVault keyboard: labels of the key that runs the field's action -->
     <string name="autofill_keyboard_action_go">移動</string>
     <string name="autofill_keyboard_action_next">次へ</string>
     <string name="autofill_keyboard_action_previous">前へ</string>
     <string name="autofill_keyboard_action_search">検索</string>
-    <!-- Keyguard keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
+    <!-- KeyVault keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
     <string name="autofill_keyboard_key_code">コード</string>
-    <!-- Keyguard keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
+    <!-- KeyVault keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
     <string name="autofill_keyboard_fields">フィールド</string>
-    <!-- Keyguard keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
+    <!-- KeyVault keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
     <string name="autofill_keyboard_field_code_digits">ワンタイムパスワードを一桁ずつ入力</string>
     <string name="january">1月</string>
     <string name="february">2月</string>
@@ -1046,14 +1046,14 @@
     <string name="error_s3_conditional_writes_unsupported">S3 サーバーが条件付き書き込みを無視しています</string>
     <string name="error_backup_destination_changed">バックアップリポジトリが変更されました。バックアップを再度設定する前に、保存先を確認してください。</string>
     <string name="error_backup_destination_missing">バックアップリポジトリが見つかりません。元の保存先に再接続して、もう一度お試しください。</string>
-    <string name="error_backup_destination_not_empty">空のフォルダーまたはプレフィックス、あるいは既存の Keyguard バックアップを選択してください。</string>
+    <string name="error_backup_destination_not_empty">空のフォルダーまたはプレフィックス、あるいは既存の KeyVault バックアップを選択してください。</string>
     <string name="error_backup_destination_upgrade">暗号化のアップグレードを開始したアプリでアップグレードを完了するか、別の保存先を選択してください。</string>
     <string name="error_backup_destination_verify">バックアップを検証できませんでした。接続、認証情報、バックアップのパスワードを確認してください。</string>
     <string name="error_backup_webdav_folder_missing">WebDAV フォルダーが見つかりませんでした。アドレスを確認するか、サーバー上にフォルダーを作成してください。</string>
     <string name="error_backup_storage_full">バックアップ先の空き容量が不足しています。容量を空けるか、別の保存先を選んでください。</string>
     <string name="error_google_drive_reauthorize">Google Drive へのアクセスが期限切れになったか、削除されました。Google Drive に再度ログインしてください。</string>
-    <string name="error_google_drive_unavailable">このビルドの Keyguard は Google Drive に対応していません</string>
-    <string name="error_google_drive_scope_denied">Keyguard が Google Drive 内に作成するファイルへのアクセス権限が必要です。もう一度ログインして許可してください。</string>
+    <string name="error_google_drive_unavailable">このビルドの KeyVault は Google Drive に対応していません</string>
+    <string name="error_google_drive_scope_denied">KeyVault が Google Drive 内に作成するファイルへのアクセス権限が必要です。もう一度ログインして許可してください。</string>
     <string name="error_google_drive_sign_in_failed">Google へのログインを完了できませんでした。もう一度お試しください。</string>
     <string name="error_google_drive_backup_folder_missing">バックアップフォルダーが Google Drive から見つからないか、ごみ箱に入っています。フォルダーを復元するか、別のフォルダーを選んでください。</string>
     <string name="error_google_drive_picker_failed">Google Drive でファイルピッカーを表示できませんでした。もう一度お試しください。</string>
@@ -1069,7 +1069,7 @@
     <string name="error_wordlist_no_new_words">これらの単語はすべてワードリストに追加済みです</string>
     <string name="error_wordlist_word_too_long">単語は <xliff:g id="length" example="512">%1$d</xliff:g> 文字以内にしてください</string>
     <string name="error_must_not_contain_line_breaks">改行は使用できません</string>
-    <string name="error_account_already_exists">このアカウントはすでに Keyguard に追加されています</string>
+    <string name="error_account_already_exists">このアカウントはすでに KeyVault に追加されています</string>
     <string name="error_failed_generate_kdf_hash_oom">メモリが不足しているためキーの作成に失敗しました。KDF サーバーの設定を確認してください。</string>
     <string name="error_master_kdf_out_of_memory">メモリが不足しているため、鍵を導出できません。鍵導出のメモリ設定を下げてください。</string>
     <string name="error_master_password_changed_meanwhile">アプリのパスワードが、その間に変更されました。もう一度お試しください。</string>
@@ -1086,13 +1086,13 @@
     <string name="error_failed_open_link">このリンクを開けませんでした</string>
     <string name="error_failed_unknown">何らかの問題が発生しました</string>
     <string name="error_failed_encrypt_biometric_key">生体認証キーの暗号化に失敗しました</string>
-    <string name="biometric_error_policy_not_installed">Keyguard は、システム認証に必要なシステム権限ルールをインストールできませんでした。</string>
+    <string name="biometric_error_policy_not_installed">KeyVault は、システム認証に必要なシステム権限ルールをインストールできませんでした。</string>
     <string name="biometric_error_policy_not_installed_flatpak">システム認証を使用するには、システム権限ルールを一度インストールする必要があります。ホスト側のターミナルで次のコマンドを実行してから、再試行してください:\n%1$s</string>
     <string name="error_failed_decrypt_biometric_key">生体認証キーの復号化に失敗しました</string>
     <string name="error_failed_agent_start"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> エージェントを起動できませんでした</string>
-    <string name="error_agent_ipc_unavailable">Keyguard の構成要素が見つかりません。Keyguard を再インストールしてください。</string>
+    <string name="error_agent_ipc_unavailable">KeyVault の構成要素が見つかりません。KeyVault を再インストールしてください。</string>
     <string name="error_agent_ipc_endpoint">エージェント専用の接続を作成できませんでした</string>
-    <string name="error_failed_power_lock_start">保管庫の自動ロックを有効にできませんでした。Keyguard を再起動して、もう一度お試しください。</string>
+    <string name="error_failed_power_lock_start">保管庫の自動ロックを有効にできませんでした。KeyVault を再起動して、もう一度お試しください。</string>
     <string name="error_quick_search_autotype_permission">アクセシビリティへのアクセスが必要です</string>
     <string name="error_quick_search_autotype_unavailable">入力先にフォーカスできませんでした</string>
     <string name="error_quick_search_autotype_invalid_text">この値は自動入力できません</string>
@@ -1118,16 +1118,16 @@
     <!-- Vault QR scanner. Check the source of the code before continuing a sharing session. -->
     <string name="scanqr_supported_title">スキャンできるもの</string>
     <string name="scanqr_passkey_text">近くのデバイスでログインするか、パスキーを作成します。</string>
-    <string name="scanqr_browser_text">Keyguard ブラウザー拡張機能でログイン情報を入力します。</string>
+    <string name="scanqr_browser_text">KeyVault ブラウザー拡張機能でログイン情報を入力します。</string>
     <string name="scanqr_web_text">選択したフィールドと添付ファイルをブラウザーに送信します。</string>
-    <string name="scanqr_link_text">Keyguard を実行している別のデバイスとアプリの設定を同期します。</string>
+    <string name="scanqr_link_text">KeyVault を実行している別のデバイスとアプリの設定を同期します。</string>
     <string name="scanqr_authenticator_text">新規または既存のログイン情報にワンタイムパスワードを追加します。</string>
     <string name="scanqr_migration_text">エクスポート用の QR コードからアカウントをインポートします。</string>
     <string name="scanqr_file_support_note">デバイスのリンク用コード、認証アプリの設定キー、Google Authenticator のエクスポートは画像から読み込むこともできます。</string>
     <string name="scanqr_unsupported_error">この QR コードは無効か期限切れ、またはここではサポートされていません。</string>
     <string name="scanqr_ios_passkey_camera_note">近くのデバイスでパスキーを使うには、iPhone のカメラ App でこのコードをスキャンしてください。</string>
-    <string name="scanqr_confirm_browser_text">信頼できるコンピューターの Keyguard 拡張機能でスマートフォン接続を開始した場合のみ、続行してください。</string>
-    <string name="scanqr_confirm_web_text">信頼できるコンピューターで <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> を開いた場合のみ、続行してください。</string>
+    <string name="scanqr_confirm_browser_text">信頼できるコンピューターの KeyVault 拡張機能でスマートフォン接続を開始した場合のみ、続行してください。</string>
+    <string name="scanqr_confirm_web_text">信頼できるコンピューターで <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> を開いた場合のみ、続行してください。</string>
     <!-- An authenticator key is the setup secret used to generate one-time passwords. -->
     <string name="scanqr_authenticator_title">認証アプリの設定キーを追加</string>
     <string name="scanqr_authenticator_suggested_logins">候補のログイン情報</string>
@@ -1137,7 +1137,7 @@
     <string name="scanqr_authenticator_error">認証アプリの設定キーを追加できませんでした。コード、ログイン情報、保管庫へのアクセスを確認してください。</string>
     <string name="scanqr_authenticator_partial_warning">このコードに含まれるアカウントのうち、サポートされているものだけが表示されています。追加のエクスポートコードは 1 つずつスキャンしてください。</string>
     <string name="post_notifications_permission_banner_title">通知が無効化されています</string>
-    <string name="post_notifications_permission_banner_text">通知の許可を付与することで Keyguard が自動入力時にワンタイムパスワードを表示するなどの機能を利用できるようにします。</string>
+    <string name="post_notifications_permission_banner_text">通知の許可を付与することで KeyVault が自動入力時にワンタイムパスワードを表示するなどの機能を利用できるようにします。</string>
     <string name="local_network_permission_banner_title">ローカルネットワークへのアクセスを許可</string>
     <string name="local_network_permission_banner_text">サーバーがローカルネットワーク上にある場合は、アクセスを許可してから接続を再試行してください。</string>
     <string name="local_network_permission_open_settings_action">アプリの設定を開く</string>
@@ -1213,7 +1213,7 @@
     <string name="passwordleak_occurrences_found_text">このパスワードは、既知のデータ漏洩で確認されています。オンラインセキュリティを保護するために、すぐにパスワードを変更してください。</string>
     <string name="passwordleak_occurrences_not_found_title">漏洩は見つかりませんでした</string>
     <string name="passwordleak_failed_to_load_status_text">データ漏洩のチェックに失敗しました。現在オフラインになっている可能性があります。</string>
-    <string name="password_memory_test_note">このパスワードを記憶を頼りに入力してください。Keyguard が、このデバイスに保存されているパスワードと照合します。</string>
+    <string name="password_memory_test_note">このパスワードを記憶を頼りに入力してください。KeyVault が、このデバイスに保存されているパスワードと照合します。</string>
     <string name="password_memory_test_success">パスワードが一致しました</string>
     <!-- Title of the 'Show in Large Type' dialog -->
     <string name="largetype_title">ラージタイプ</string>
@@ -1364,9 +1364,9 @@
     <string name="syncstatus_issue_sign_in_required_text">同期を再開するには、もう一度ログインしてください。</string>
     <string name="syncstatus_issue_sync_failed_title"><xliff:g id="account" example="me@example.com">%1$s</xliff:g> を同期できませんでした</string>
     <string name="syncstatus_issue_retry_text">もう一度同期してください。問題が解決しない場合は、アカウントの設定を確認してください。</string>
-    <string name="syncstatus_issue_unknown_text">Keyguard はこの同期の問題を認識できません。アップデートを確認してください。</string>
-    <string name="syncstatus_issue_untrusted_profile_text">Keyguard はアカウントの ID またはセキュリティ設定を検証できませんでした。もう一度試す前に、サーバーとアカウントを確認してください。</string>
-    <string name="syncstatus_issue_file_changed_text">Keyguard はデータベースのバージョンを検証できませんでした。ファイルが変更されていないか確認してください。</string>
+    <string name="syncstatus_issue_unknown_text">KeyVault はこの同期の問題を認識できません。アップデートを確認してください。</string>
+    <string name="syncstatus_issue_untrusted_profile_text">KeyVault はアカウントの ID またはセキュリティ設定を検証できませんでした。もう一度試す前に、サーバーとアカウントを確認してください。</string>
+    <string name="syncstatus_issue_file_changed_text">KeyVault はデータベースのバージョンを検証できませんでした。ファイルが変更されていないか確認してください。</string>
     <string name="syncstatus_issue_file_denied_text">アクセスを復元するには、元のデータベースをもう一度選択してください。</string>
     <string name="syncstatus_issue_file_missing_text">データベースが元の場所にあることを確認して、もう一度選択してください。</string>
     <string name="syncstatus_issue_wrong_file_text">元のデータベースが元の場所にあることを確認してください。</string>
@@ -1390,7 +1390,7 @@
     <string name="entry_icon_images">カスタムアイコン</string>
     <string name="entry_icon_image">カスタムアイコン %1$d</string>
     <string name="entry_icon_invalid_image">8 MiB 以下、1600 万画素以下の PNG、JPEG、WebP 画像を選択してください。</string>
-    <string name="entry_icon_conflict">カスタム画像を選択する前に、既存の keyguard.icon.png フィールドの名前を変更してください。</string>
+    <string name="entry_icon_conflict">カスタム画像を選択する前に、既存の keyvault.icon.png フィールドの名前を変更してください。</string>
     <string name="entry_icon_automatic">自動</string>
     <string name="entry_icon_category_accounts">アカウントとセキュリティ</string>
     <string name="entry_icon_category_internet">インターネットと通信</string>
@@ -1584,7 +1584,7 @@
     <string name="addnative_portable_copy_text">ポータブル版アプリは、データを専用のフォルダーに保存します。そのフォルダーのコピーは 1 台のデバイスとして扱われ、互いに同期されません。この保管庫を別のコンピューターで使用するには、そのコンピューターに新しいデバイスとして追加してください。</string>
     <string name="addnative_relay_storage_text">両方のデバイスでリレーストレージがオンの場合、リレーは暗号化された変更を最大 <xliff:g id="retention" example="7 days">%1$s</xliff:g> 保持できます。それ以外の場合、同期するには両方のデバイスがオンラインである必要があります。新しいデバイスはこの設定を引き継ぎます。</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses Keyguard’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
+    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
     <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">このアカウントを別のデバイスに追加</string>
     <string name="native_pair_join_title">別のデバイスから追加</string>
@@ -1611,8 +1611,8 @@
     <string name="native_pair_shared_history_over_limit_text">このデバイスのアカウント履歴が大きすぎるため、ペアリングや復旧の手伝いができません。履歴が少ない別のデバイスなら、まだ可能な場合があります。</string>
     <string name="native_pair_recovery_data_near_limit_text">このデバイスは復旧用データの送信上限に近づいています。まもなく復旧を手伝えなくなる可能性があります。</string>
     <string name="native_pair_recovery_data_over_limit_text">このデバイスは送信する復旧用データが多すぎます。暗号化されたキーの一致するコピーを持つ別のデバイスでお試しください。</string>
-    <string name="native_account_reader_required">この Keyguard のバージョンでは、このデバイスに保存されている保管庫の形式を読み取れません。開くには Keyguard を更新してください。</string>
-    <string name="native_account_too_old">この保管庫を編集するには Keyguard を更新してください。このデバイス上のデータは引き続き閲覧できます。</string>
+    <string name="native_account_reader_required">この KeyVault のバージョンでは、このデバイスに保存されている保管庫の形式を読み取れません。開くには KeyVault を更新してください。</string>
+    <string name="native_account_too_old">この保管庫を編集するには KeyVault を更新してください。このデバイス上のデータは引き続き閲覧できます。</string>
     <!-- Pairing errors -->
     <string name="native_pair_done_history_full">ペアリングが完了しました。このデバイスはアカウント履歴が多くなったため、これ以上デバイスをペアリングできません。同期は引き続き機能します。</string>
     <string name="native_pair_done_unconfirmed_history_full">このデバイスに追加しました。最初の同期で接続が確認されるまで、両方のデバイスをオンラインのままにしてください。このデバイスはアカウント履歴が多くなったため、これ以上デバイスをペアリングできません。</string>
@@ -1794,22 +1794,22 @@
     <string name="native_sync_in_sync">同期済み</string>
     <string name="native_sync_paused">同期は一時停止中</string>
     <string name="native_sync_connecting">接続中…</string>
-    <string name="native_sync_paused_text">Keyguard は、開いていてロックが解除されている間に同期します。</string>
+    <string name="native_sync_paused_text">KeyVault は、開いていてロックが解除されている間に同期します。</string>
     <string name="native_sync_removed">このデバイスは保管庫から削除されました</string>
     <string name="native_sync_read_only">このデバイスでは、保管庫は読み取り専用です。</string>
-    <string name="native_sync_too_old">この保管庫を同期するには Keyguard を更新してください</string>
-    <string name="native_sync_relay_error_network">接続を確認してください。Keyguard はリレーへの再接続を試みます。</string>
+    <string name="native_sync_too_old">この保管庫を同期するには KeyVault を更新してください</string>
+    <string name="native_sync_relay_error_network">接続を確認してください。KeyVault はリレーへの再接続を試みます。</string>
     <string name="native_sync_relay_error_refused">リレーが接続を拒否しました。</string>
     <string name="error_native_pair_relay_token">The relay requires a valid access token. Check this vault’s Relay server settings.</string>
     <string name="native_relay_token_prompt">Enter the access token for this relay only if you recognize its address.</string>
     <string name="native_relay_token_rejected">The relay rejected the access token. Check the address and try again.</string>
-    <string name="native_sync_relay_error_busy">リレーが混雑しています。Keyguard は再接続を試みます。</string>
-    <string name="native_sync_relay_error_other">リレーが接続を閉じました。Keyguard は再接続を試みます。</string>
+    <string name="native_sync_relay_error_busy">リレーが混雑しています。KeyVault は再接続を試みます。</string>
+    <string name="native_sync_relay_error_other">リレーが接続を閉じました。KeyVault は再接続を試みます。</string>
     <!-- The peer may be a device name or the name of another person. -->
     <string name="native_sync_peer_connected"><xliff:g id="peer" example="Pixel 9">%1$s</xliff:g> に接続済み</string>
     <string name="native_sync_last_exchange">最終データ交換: <xliff:g id="time" example="5m ago">%1$s</xliff:g></string>
     <string name="native_sync_last_exchange_just_now">最終データ交換: たった今</string>
-    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use Keyguard’s relay.</string>
+    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use KeyVault’s relay.</string>
     <string name="native_sync_relay_storage_text">両方のデバイスでリレーストレージがオンの場合、リレーは暗号化された変更を最大 <xliff:g id="retention" example="7 days">%1$s</xliff:g> 保持できます。両方のデバイスがオンラインのときだけ同期するには、オフにしてください。この設定はこのデバイスに適用されます。</string>
     <!-- Activity and waiting changes -->
     <string name="native_sync_activity_title">アクティビティ</string>
@@ -1819,16 +1819,16 @@
     <string name="native_sync_oldest">最も古い変更: <xliff:g id="time" example="3h ago">%1$s</xliff:g></string>
     <string name="native_sync_oldest_just_now">最も古い変更: たった今</string>
     <string name="native_sync_waiting_key_title">キーを待機中</string>
-    <string name="native_sync_waiting_key_text">キーが届くと、Keyguard は変更を適用できます。</string>
+    <string name="native_sync_waiting_key_text">キーが届くと、KeyVault は変更を適用できます。</string>
     <string name="native_sync_waiting_removal_title">アクセス権削除の記録を待機中</string>
     <string name="native_sync_waiting_removal_text">このデバイスは、アクセス権の削除に関する詳細をまだ受信していません。</string>
     <string name="native_sync_waiting_earlier_changes_title">以前の変更を待機中</string>
     <string name="native_sync_waiting_earlier_changes_text">先に以前の変更が届く必要があります。</string>
     <string name="native_sync_waiting_next_sync_title">次回の同期を待機中</string>
-    <string name="native_sync_waiting_next_sync_text">Keyguard は次回の同期時にもう一度確認します。</string>
+    <string name="native_sync_waiting_next_sync_text">KeyVault は次回の同期時にもう一度確認します。</string>
     <!-- Title of a row in the list of changes waiting on this device. The placeholder is a person or device name. -->
     <string name="native_sync_over_limit"><xliff:g id="sender" example="Ann">%1$s</xliff:g> からの変更が 1 日の上限に達しました</string>
-    <string name="native_sync_over_limit_text">Keyguard は残りの変更を明日処理します。</string>
+    <string name="native_sync_over_limit_text">KeyVault は残りの変更を明日処理します。</string>
     <string name="native_sync_how_sending_text">別のデバイスに届くのを待っている変更です。両方のデバイスでリレーストレージを使用している場合は、もう一方のデバイスがオンラインになるまで、リレーが暗号化された変更を保持できます。</string>
     <string name="native_sync_how_waiting_text">不足しているデータをこのデバイスが受信すると、これらの変更が表示されます。</string>
     <!-- Mailbox -->
@@ -1838,7 +1838,7 @@
     <!-- Result of the last mailbox check. -->
     <string name="native_sync_mailbox_retry">リレーから待機を求められました</string>
     <!-- Result of the last mailbox check. -->
-    <string name="native_sync_mailbox_ticket">Keyguard は再接続後にもう一度確認します</string>
+    <string name="native_sync_mailbox_ticket">KeyVault は再接続後にもう一度確認します</string>
     <string name="native_sync_mailbox_unsupported">このリレーはオフラインのデバイス向けの変更を保存しません</string>
     <string name="native_sync_mailbox_limited">一部のメッセージがこのリレーの受信ボックスのサイズ上限を超えています</string>
     <string name="native_sync_mailbox_incomplete">受信ボックスの確認が未完了</string>
@@ -1864,7 +1864,7 @@
     <string name="native_storage_cache_empty">No temporary files to clear</string>
     <string name="native_storage_cache_help">Only temporary downloads are removed.</string>
     <string name="native_storage_clear_text">Remove <xliff:g id="files_and_size" example="3 files · 15 MB">%1$s</xliff:g> from this device? The attachments stay listed in the vault. To open them again, you’ll need another device that still has the files.</string>
-    <string name="native_storage_skipped">Some files are in use or no longer eligible. Keyguard kept them.</string>
+    <string name="native_storage_skipped">Some files are in use or no longer eligible. KeyVault kept them.</string>
     <string name="native_storage_section_title">このデバイス上</string>
     <string name="native_attachment_download_title">添付ファイルを自動ダウンロード</string>
     <string name="native_attachment_download_on_demand">必要なときのみ</string>
@@ -1921,7 +1921,7 @@
     <string name="native_recovery_code_saved">保存しました</string>
     <string name="native_recovery_code_discard">コードを破棄</string>
     <string name="native_recovery_code_discard_title">リカバリーコードを破棄しますか？</string>
-    <string name="native_recovery_code_discard_text">Keyguard はこのコードを再表示できません。コードがないと、この保管庫へのアクセスを復旧できません。</string>
+    <string name="native_recovery_code_discard_text">KeyVault はこのコードを再表示できません。コードがないと、この保管庫へのアクセスを復旧できません。</string>
     <string name="error_native_recovery_code_unavailable">このデバイスには表示できるリカバリーコードがありません。</string>
     <string name="native_recovery_code_not_saved">未保存</string>
     <string name="native_recovery_code_saved_on">保存日: <xliff:g id="date" example="24 Nov 2026">%1$s</xliff:g></string>
@@ -1960,7 +1960,7 @@
     <string name="native_key_protection_hardware">アプリのパスワードとハードウェアのシークレットから導出したキーで暗号化</string>
     <!-- Row label. Its value is “App password” or “App password or biometrics”. -->
     <string name="native_key_protection_approval">変更の承認方法</string>
-    <string name="native_password_finishing">次回保管庫を開いたときに、Keyguard がキーの保護の更新を完了します。</string>
+    <string name="native_password_finishing">次回保管庫を開いたときに、KeyVault がキーの保護の更新を完了します。</string>
     <string name="native_password_repair">キーの保護を更新</string>
     <string name="native_password_earlier">以前のアプリのパスワード</string>
     <string name="native_key_protection_repair_signing_key_text">署名キーには、まだ以前のアプリのパスワードが使用されています。</string>
@@ -1984,7 +1984,7 @@
     <string name="error_native_refused_no_account">このアカウントはこのデバイス上にありません。</string>
     <string name="error_native_refused_not_enrolled">このデバイスは保管庫に追加されていません。</string>
     <string name="error_native_refused_stopped">このデバイスでは、保管庫を変更できなくなりました。</string>
-    <string name="error_native_refused_too_old">この Keyguard のバージョンは古すぎるため、このアカウントを変更できません。Keyguard を更新してください。</string>
+    <string name="error_native_refused_too_old">この KeyVault のバージョンは古すぎるため、このアカウントを変更できません。KeyVault を更新してください。</string>
     <string name="error_native_refused_no_edit">このコレクションは閲覧のみ可能です。</string>
     <string name="error_native_refused_no_key">このデバイスには、このコレクションのキーがありません。</string>
     <string name="error_native_refused_item_missing">このアイテムはもう存在しません。</string>
@@ -2019,7 +2019,7 @@
     <string name="yubikey_unlock_error_failed_text">YubiKey の操作を再試行するか、パスワードで保管庫のロックを解除してください。</string>
     <string name="yubikey_slot_picker_title">YubiKey のどのスロットを使用しますか？</string>
     <string name="yubikey_slot_label">スロット<xliff:g id="slot" example="2">%1$d</xliff:g></string>
-    <string name="yubikey_slot_picker_note">チャレンジレスポンスには、通常スロット<xliff:g id="slot" example="2">%1$d</xliff:g>を使用します。Keyguard は、設定を確定する前にスロットを確認します。</string>
+    <string name="yubikey_slot_picker_note">チャレンジレスポンスには、通常スロット<xliff:g id="slot" example="2">%1$d</xliff:g>を使用します。KeyVault は、設定を確定する前にスロットを確認します。</string>
     <string name="yubikey_slot_configured_warning">スロット %1$d はすでに設定されています</string>
     <string name="yubikey_slot_use_existing_action">既存の設定を使用</string>
     <string name="yubikey_slot_overwrite_action">スロットを上書き</string>
@@ -2046,7 +2046,7 @@
     <string name="send_type_text">テキスト</string>
     <string name="send_type_file">ファイル</string>
     <string name="send_type_item">アイテム</string>
-    <string name="send_item_content_unsupported">Keyguard ではこのアイテムの内容を表示できません</string>
+    <string name="send_item_content_unsupported">KeyVault ではこのアイテムの内容を表示できません</string>
     <string name="send_item_source_missing">元のアイテムが保管庫にありません。</string>
     <string name="send_item_changed_note">共有後にアイテムが変更されました。受信者には以前のバージョンが表示されます。</string>
     <string name="send_item_open_action">元のアイテムを開く</string>
@@ -2113,7 +2113,7 @@
     <string name="agent_history_response_failure">失敗</string>
     <string name="agent_history_response_vault_locked">保管庫がロックされています</string>
     <string name="agent_history_response_timed_out">タイムアウト</string>
-    <!-- The client left before Keyguard answered its request -->
+    <!-- The client left before KeyVault answered its request -->
     <string name="agent_history_response_cancelled">キャンセル済み</string>
     <string name="agent_history_unknown_caller">不明な呼び出し元</string>
     <string name="agent_history_unknown_key">不明なキー</string>
@@ -2126,9 +2126,9 @@
     <string name="agent_history_details_process_id">プロセス ID</string>
     <!-- The vault item with the key that a request used -->
     <string name="agent_history_details_key">鍵</string>
-    <!-- How a request reached Keyguard: the command-line tool, an MCP client or a local .env file -->
+    <!-- How a request reached KeyVault: the command-line tool, an MCP client or a local .env file -->
     <string name="agent_history_details_client">クライアント</string>
-    <!-- The name an MCP client reports for itself; Keyguard can not check it -->
+    <!-- The name an MCP client reports for itself; KeyVault can not check it -->
     <string name="agent_history_details_client_name">クライアント名 (未確認)</string>
     <string name="agent_history_details_working_directory">作業ディレクトリ</string>
     <string name="agent_history_details_error">エラー</string>
@@ -2143,21 +2143,21 @@
     <string name="cli_agent_history_clear_history_confirmation_title">リクエストログを削除しますか？</string>
     <string name="cli_agent_history_clear_history_confirmation_text">このログのすべてのリクエストを削除します。</string>
     <string name="agent_setup_title"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> クライアントのセットアップ</string>
-    <string name="ssh_agent_setup_intro">SSHクライアントをKeyguardのSSHエージェントに接続して設定すると、秘密鍵の情報を外部に公開することなく、承認済みキーで認証や署名を行うことができます。</string>
+    <string name="ssh_agent_setup_intro">SSHクライアントをKeyVaultのSSHエージェントに接続して設定すると、秘密鍵の情報を外部に公開することなく、承認済みキーで認証や署名を行うことができます。</string>
     <string name="ssh_agent_setup_intro_text">保管庫に保存した SSH キーで、Git や SSH クライアントの認証を行います。</string>
-    <string name="ssh_agent_setup_step_1_title">1. KeyguardでSSHエージェントを有効化</string>
+    <string name="ssh_agent_setup_step_1_title">1. KeyVaultでSSHエージェントを有効化</string>
     <string name="ssh_agent_setup_step_1_text">セキュリティ設定を開き、SSHエージェントを有効にします。</string>
     <string name="ssh_agent_setup_step_2_title">2. SSHクライアントの設定</string>
-    <string name="ssh_agent_setup_step_2_text">SSHクライアントにKeyguardのソケットパスを指定します。</string>
+    <string name="ssh_agent_setup_step_2_text">SSHクライアントにKeyVaultのソケットパスを指定します。</string>
     <string name="ssh_agent_setup_linux_socket_fallback_note">代替パス: セッションでXDG_RUNTIME_DIRが利用できない場合に使用してください。</string>
     <string name="ssh_agent_setup_option_env_tab">環境変数</string>
     <string name="ssh_agent_setup_option_identityagent_tab">設定ファイル</string>
-    <string name="ssh_agent_setup_option_env_label">SSH_AUTH_SOCKをKeyguardのソケットパスに設定します。</string>
+    <string name="ssh_agent_setup_option_env_label">SSH_AUTH_SOCKをKeyVaultのソケットパスに設定します。</string>
     <string name="ssh_agent_setup_option_identityagent_label">SSH設定ファイルでIdentityAgentを設定します。</string>
     <string name="ssh_agent_setup_step_3_title">3. 確認</string>
     <string name="ssh_agent_setup_step_3_text">エージェントを設定したのと同じシェルセッションで、以下のコマンドを実行します。</string>
-    <string name="ssh_agent_setup_windows_text">Keyguard は Windows の名前付きパイプで待ち受けます。Windows の OpenSSH がこのパイプを使うように設定してください。</string>
-    <string name="ssh_agent_setup_android_termux_text">Android では、Keyguard は専用のヘルパーパッケージを通じて SSH エージェントを提供します。Keyguard で SSH エージェントを有効にし、パッケージをインストールして設定してください。SSH クライアントの接続時にリクエストを承認します。</string>
+    <string name="ssh_agent_setup_windows_text">KeyVault は Windows の名前付きパイプで待ち受けます。Windows の OpenSSH がこのパイプを使うように設定してください。</string>
+    <string name="ssh_agent_setup_android_termux_text">Android では、KeyVault は専用のヘルパーパッケージを通じて SSH エージェントを提供します。KeyVault で SSH エージェントを有効にし、パッケージをインストールして設定してください。SSH クライアントの接続時にリクエストを承認します。</string>
     <string name="ssh_agent_setup_android_termux_step_1_title">Termux のインストール</string>
     <string name="ssh_agent_setup_android_termux_step_1_text">Termux は、Android 向けのターミナルアプリ兼 Linux 環境です。</string>
     <string name="ssh_agent_setup_android_termux_step_2_title">パッケージのインストール</string>
@@ -2168,17 +2168,17 @@
     <string name="ssh_agent_setup_android_termux_step_4_title">確認</string>
     <string name="ssh_agent_setup_android_termux_step_4_text">エージェントを設定したのと同じシェルセッションで、以下のコマンドを実行します。</string>
     <string name="ssh_agent_setup_android_how_does_it_work_title">動作の仕組み</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_1">SSH エージェントは SSH ツールからリクエストを受け取り、機密情報を扱う操作を自身で実行する代わりに、Keyguard アプリに転送します。</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_2">通信は二段階で行われます。まずエージェントがアプリにセッションの開始を通知し、次に双方がローカル TCP チャネルで接続して暗号化されたメッセージをやり取りします。SSH エージェントは中継役となり、実際の操作は Keyguard アプリが実行します。</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_1">SSH エージェントは SSH ツールからリクエストを受け取り、機密情報を扱う操作を自身で実行する代わりに、KeyVault アプリに転送します。</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_2">通信は二段階で行われます。まずエージェントがアプリにセッションの開始を通知し、次に双方がローカル TCP チャネルで接続して暗号化されたメッセージをやり取りします。SSH エージェントは中継役となり、実際の操作は KeyVault アプリが実行します。</string>
     <string name="ssh_agent_setup_client_socket_note">SSH クライアントの接続先をこのエージェントに設定してください：</string>
     <string name="ssh_agent_setup_environment_variable_title">環境変数</string>
     <string name="ssh_agent_setup_ssh_config_title">SSH 設定</string>
-    <string name="ssh_agent_setup_enable_step_text">設定 ▸ 開発者向けで SSH エージェントを有効にしてください。Keyguard がこのソケットを通じてキーを提供します：</string>
+    <string name="ssh_agent_setup_enable_step_text">設定 ▸ 開発者向けで SSH エージェントを有効にしてください。KeyVault がこのソケットを通じてキーを提供します：</string>
     <string name="ssh_agent_setup_shell_profile_hint">シェルの設定ファイル（例：~/.zshrc）に追加してください：</string>
     <string name="ssh_agent_setup_ssh_config_hint">または、すべてのホストで ssh がこのエージェントを使うように設定してください：</string>
     <string name="ssh_agent_setup_test_connection_hint">提供されるキーを一覧表示してから、SSH 接続を試してください：</string>
     <string name="agent_request_approval_sign_title"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 署名リクエスト</string>
-    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g> が以下の <xliff:g id="protocol" example="SSH">%2$s</xliff:g> キーを使ってデータに署名しようとしています。</string>
+    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g> が以下の <xliff:g id="protocol" example="SSH">%2$s</xliff:g> キーを使ってデータに署名しようとしています。</string>
     <string name="agent_request_approval_sign_message_unknown_app">アプリケーションが以下の <xliff:g id="protocol" example="SSH">%1$s</xliff:g> キーを使ってデータに署名しようとしています。</string>
     <string name="ssh_agent_approval_sign_text">アプリが SSH キーのいずれかを使って署名しようとしています。</string>
     <string name="ssh_agent_approval_approve_hint">このキーで SSH リクエストに署名します</string>
@@ -2202,13 +2202,13 @@
     <string name="connected_crypto_apps_last_used">最終使用日時</string>
     <string name="connected_crypto_apps_revoke">登録を取り消す</string>
     <string name="connected_crypto_apps_revoke_title">%1$s の登録を取り消しますか？</string>
-    <string name="connected_crypto_apps_revoke_message">このアプリが Keyguard をプロバイダーとして使用するには、再登録が必要です。</string>
+    <string name="connected_crypto_apps_revoke_message">このアプリが KeyVault をプロバイダーとして使用するには、再登録が必要です。</string>
     <string name="connected_crypto_apps_unknown">不明</string>
     <string name="ipc_approval_title">外部アプリからのリクエスト</string>
     <string name="ipc_approval_auth_reason">外部アプリからの暗号処理リクエストを承認</string>
     <string name="ipc_approval_unavailable">この承認リクエストは有効期限が切れたか、利用できなくなりました。</string>
     <string name="ipc_approval_message"><xliff:g id="app" example="Termux">%1$s</xliff:g> が <xliff:g id="protocol" example="GPG agent">%2$s</xliff:g>を使って次の操作を行おうとしています：<xliff:g id="operation" example="encrypt a message">%3$s</xliff:g>。</string>
-    <string name="ipc_approval_registration_note">このアプリからの初めてのリクエストです。承認すると、Keyguard にアプリが登録されます。</string>
+    <string name="ipc_approval_registration_note">このアプリからの初めてのリクエストです。承認すると、KeyVault にアプリが登録されます。</string>
     <string name="ipc_approval_no_keys">使用できるキーがありません。</string>
     <string name="ipc_approval_no_keys_continue">使用できるキーがありません。続行して、署名者のキーの有無を確認できます。</string>
     <string name="ipc_approval_deny">拒否</string>
@@ -2317,7 +2317,7 @@
     <string name="vault_view_navigate_action">ルート</string>
     <string name="vault_view_open_in_browser_action">ブラウザで開く</string>
     <string name="vault_status_no_vault_title">保管庫がまだありません</string>
-    <string name="vault_setup_open_keyguard_hint">Keyguard を開いて保管庫を作成してください。</string>
+    <string name="vault_setup_open_keyvault_hint">KeyVault を開いて保管庫を作成してください。</string>
     <string name="vault_recents_title">最近のアイテム</string>
     <string name="vault_recents_description">最近開いたアイテムやよく開くアイテム</string>
     <string name="vault_view_no_item_selected_title">アイテムが選択されていません</string>
@@ -2457,7 +2457,7 @@
     <string name="watchtower_item_inactive_2fa_title">非アクティブな 2 段階認証</string>
     <string name="watchtower_item_inactive_2fa_text">2 段階認証が利用できるサイトですが、まだ設定していません。</string>
     <string name="watchtower_item_unusable_2fa_title">使用できない 2段階認証</string>
-    <string name="watchtower_item_unusable_2fa_text">Keyguard がコードを生成できないワンタイムパスワードを持つアイテム。</string>
+    <string name="watchtower_item_unusable_2fa_text">KeyVault がコードを生成できないワンタイムパスワードを持つアイテム。</string>
     <string name="watchtower_item_inactive_passkey_title">パスキーが利用可能</string>
     <string name="watchtower_item_inactive_passkey_text">パスキーを設定可能なサイトですが、まだ設定していません。パスキーはパスワードよりも簡単で安全です。</string>
     <string name="watchtower_item_incomplete_items_title">不完全なアイテム</string>
@@ -2479,7 +2479,7 @@
     <string name="watchtower_notification_new_alerts_title">監視塔の新しいアラート</string>
     <string name="update_available_title">アップデートがあります</string>
     <!-- Describes a new release of the app: the text of the notification and of the "Update available" item at the top of Settings. The placeholder is the version, e.g. 3.8.2. -->
-    <string name="update_available_version_text">Keyguard %1$s</string>
+    <string name="update_available_version_text">KeyVault %1$s</string>
     <string name="notification_app_update_channel_name">アプリのアップデート</string>
     <string name="watchtower_alerts_header_title">新しい監視塔の警告</string>
     <string name="watchtower_alerts_new_title">新しいアラート</string>
@@ -2509,7 +2509,7 @@
     <string name="exportaccount_format_title">形式</string>
     <string name="exportaccount_format_zip">ZIP アーカイブ</string>
     <string name="exportaccount_format_zip_age">ZIP アーカイブ + age</string>
-    <string name="exportaccount_format_zip_age_note">保管庫を age で暗号化した ZIP アーカイブとしてエクスポートします。Keyguard にインポートするか、age で復号して ZIP を展開してください。</string>
+    <string name="exportaccount_format_zip_age_note">保管庫を age で暗号化した ZIP アーカイブとしてエクスポートします。KeyVault にインポートするか、age で復号して ZIP を展開してください。</string>
     <string name="exportaccount_format_kdbx">KeePass データベース（KDBX）</string>
     <string name="exportaccount_kdbx_password_label">データベースのパスワード</string>
     <string name="exportaccount_format_kdbx_note">保管庫を KeePass データベースとしてエクスポートします。フォルダーはグループに変換されます。組織とコレクションはエクスポートされません。</string>
@@ -2524,7 +2524,7 @@
     <string name="exportaccount_wizard_items_title">アイテムを選択</string>
     <string name="exportaccount_wizard_items_detail">フィルターを使って、エクスポートするアイテムを選択してください。</string>
     <string name="exportaccount_wizard_password_title">ファイルを保護</string>
-    <string name="exportaccount_wizard_password_detail">Keyguard はこのパスワードでファイルを暗号化します。ファイルを開く際に必要になります。</string>
+    <string name="exportaccount_wizard_password_detail">KeyVault はこのパスワードでファイルを暗号化します。ファイルを開く際に必要になります。</string>
     <string name="exportaccount_wizard_review_title">エクスポート内容を確認</string>
     <string name="exportaccount_wizard_review_detail">選択内容を確認してから、ファイルをエクスポートしてください。</string>
     <string name="exportaccount_review_attachments_enabled">有効：<xliff:g id="size" example="12 MB">%1$s</xliff:g></string>
@@ -2564,12 +2564,12 @@
     <string name="credential_exchange_import_error_parse">受信したデータを読み取れませんでした。</string>
     <string name="credential_exchange_import_error_unknown">アイテムのインポート中にエラーが発生しました。</string>
     <string name="import_error_review_item">確認リストの <xliff:g id="position" example="12">%1$d</xliff:g> 番目のアイテム</string>
-    <string name="import_error_prepare_item">Keyguard はこのアイテムを準備できませんでした。何もインポートされていません。このアイテムの選択を解除して、もう一度お試しください。</string>
+    <string name="import_error_prepare_item">KeyVault はこのアイテムを準備できませんでした。何もインポートされていません。このアイテムの選択を解除して、もう一度お試しください。</string>
     <string name="import_error_start">インポートを開始できませんでした。アカウントに戻って、もう一度お試しください。</string>
-    <string name="import_error_destination">Keyguard はインポート先のアカウントを確認できませんでした。何もインポートされていません。アカウントを編集できることを確認して、もう一度お試しください。</string>
-    <string name="import_error_prepare">Keyguard は選択したアイテムを準備できませんでした。何もインポートされていません。一度にインポートするアイテムの数を減らしてお試しください。</string>
-    <string name="import_error_folders">Keyguard はフォルダーの作成を完了できませんでした。アイテムは保存されていません。もう一度試す前に、インポート先のアカウントに新しいフォルダーがないか確認してください。</string>
-    <string name="import_error_save_unconfirmed">Keyguard はインポートが保存されたことを確認できませんでした。重複を避けるため、もう一度試す前にインポート先のアカウントを確認してください。</string>
+    <string name="import_error_destination">KeyVault はインポート先のアカウントを確認できませんでした。何もインポートされていません。アカウントを編集できることを確認して、もう一度お試しください。</string>
+    <string name="import_error_prepare">KeyVault は選択したアイテムを準備できませんでした。何もインポートされていません。一度にインポートするアイテムの数を減らしてお試しください。</string>
+    <string name="import_error_folders">KeyVault はフォルダーの作成を完了できませんでした。アイテムは保存されていません。もう一度試す前に、インポート先のアカウントに新しいフォルダーがないか確認してください。</string>
+    <string name="import_error_save_unconfirmed">KeyVault はインポートが保存されたことを確認できませんでした。重複を避けるため、もう一度試す前にインポート先のアカウントを確認してください。</string>
     <string name="import_success_title">インポートが完了しました</string>
     <string name="untitled">無題</string>
     <string name="import_header_text">他のパスワードマネージャーからアイテムを移行します。アイテムを確認してインポートを確定するまで、何も保存されません。</string>
@@ -2581,24 +2581,24 @@
     <string name="import_error_parse">このファイルは <xliff:g id="format" example="Chrome">%1$s</xliff:g> のエクスポートではありません。</string>
     <string name="import_error_too_large">ファイルが大きすぎるためインポートできません。</string>
     <string name="import_error_attachment_too_large">添付ファイルが大きすぎるためインポートできません。</string>
-    <string name="import_error_attachment_unreadable">Keyguard は添付ファイルを読み取れなかったか、保存できませんでした。何もインポートされていません。インポート元と空き容量を確認するか、アイテムの選択を解除して、もう一度お試しください。</string>
+    <string name="import_error_attachment_unreadable">KeyVault は添付ファイルを読み取れなかったか、保存できませんでした。何もインポートされていません。インポート元と空き容量を確認するか、アイテムの選択を解除して、もう一度お試しください。</string>
     <string name="import_error_unreadable">ファイルを読み取れませんでした。</string>
-    <string name="import_error_premium">アイテムをインポートするには Keyguard Premium が必要です。</string>
+    <string name="import_error_premium">アイテムをインポートするには KeyVault Premium が必要です。</string>
     <string name="import_error_wrong_password">パスワードが正しくありません</string>
-    <string name="import_error_unsupported_encryption">Keyguard はこのファイルの暗号化に対応していません。暗号化なし、または対応しているパスワード保護形式でもう一度エクスポートしてください。</string>
+    <string name="import_error_unsupported_encryption">KeyVault はこのファイルの暗号化に対応していません。暗号化なし、または対応しているパスワード保護形式でもう一度エクスポートしてください。</string>
     <string name="import_error_gpg_key_required">この保管庫内のどの GPG キーでも、このパスワードストアを復号できません。受信者の秘密鍵を GPG キーのアイテムとして追加してから、もう一度お試しください。</string>
     <string name="import_error_gpg_key_required_recipients">この保管庫内のどの GPG キーでも、このパスワードストアを復号できません。受信者の秘密鍵を GPG キーのアイテムとして追加してから、もう一度お試しください。このパスワードストアの暗号化先: <xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
     <string name="import_password_text"><xliff:g id="format" example="Bitwarden">%1$s</xliff:g> のエクスポートはパスワードで保護されています。エクスポート時に設定したパスワードを入力してください。</string>
-    <string name="import_source_backup_section">Keyguard バックアップ</string>
+    <string name="import_source_backup_section">KeyVault バックアップ</string>
     <string name="import_key_file_password_text"><xliff:g id="format" example="KeePass">%1$s</xliff:g> データベースはロックされています。パスワードを入力するか、キーファイルを選択するか、その両方を使用してください。</string>
     <string name="import_error_wrong_password_or_key_file">パスワードまたはキーファイルが正しくありません</string>
     <string name="import_backup_password_text">バックアップは暗号化されています。バックアップのパスワードを入力してください。</string>
     <string name="import_backup_snapshots_text">インポートするスナップショットを選択してください。</string>
     <string name="import_backup_empty_label">スナップショットにインポートできるアイテムがありません。</string>
-    <string name="import_backup_error_not_found">この保存先には Keyguard のバックアップがありません。</string>
+    <string name="import_backup_error_not_found">この保存先には KeyVault のバックアップがありません。</string>
     <string name="import_backup_error_access_denied">保存先で認証情報が受け付けられなかったか、アクセスが拒否されました。</string>
     <string name="import_backup_error_unreachable">保存先に接続できませんでした。</string>
-    <string name="import_backup_error_unreadable">バックアップを読み取れませんでした。破損しているか、より新しいバージョンの Keyguard で作成された可能性があります。</string>
+    <string name="import_backup_error_unreadable">バックアップを読み取れませんでした。破損しているか、より新しいバージョンの KeyVault で作成された可能性があります。</string>
     <string name="import_backup_error_empty">バックアップにスナップショットがありません。</string>
     <string name="import_source_authenticator_section">認証アプリ</string>
     <string name="import_source_google_authenticator_text">エクスポートで作成された QR コードをスキャンします。</string>
@@ -2627,7 +2627,7 @@
     <string name="account_not_found_title">アカウントが見つかりません</string>
     <string name="account_actions_title">アカウントの操作</string>
     <string name="team_header_title">アプリの開発チーム</string>
-    <string name="team_artem_whoami_text">私はウクライナ出身のソフトウェアエンジニアです。アプリの設計と開発を専門としています。</string>
+    <string name="team_wafy_whoami_text">Indie developer building KeyVault.</string>
     <string name="team_follow_me_section">ソーシャルメディア</string>
     <string name="settingssearch_header_title">検索</string>
     <string name="settingssearch_header_subtitle">設定</string>
@@ -2663,7 +2663,7 @@
     <string name="settings_other_header_title">その他</string>
     <string name="settings_permissions_header_title">権限</string>
     <string name="settings_security_header_title">セキュリティ</string>
-    <string name="settings_subscriptions_header_title">Keyguard Premium</string>
+    <string name="settings_subscriptions_header_title">KeyVault Premium</string>
     <string name="settings_developer_header_title">開発者向け</string>
     <string name="settings_watchtower_header_title">監視</string>
     <string name="settings_automatic_backups_header_title">バックアップ</string>
@@ -2686,7 +2686,7 @@
     <string name="menu_bar_status_unlocked">ロック解除済み</string>
     <string name="menu_bar_status_locked">ロック中</string>
     <string name="menu_bar_status_set_up">セットアップ</string>
-    <string name="menu_bar_unlock_vault_hint">Keyguard を開いて保管庫のロックを解除してください。</string>
+    <string name="menu_bar_unlock_vault_hint">KeyVault を開いて保管庫のロックを解除してください。</string>
     <string name="menu_bar_search_hint">入力してログイン情報を検索し、パスワードをコピーできます。</string>
     <string name="menu_bar_search_no_matches_text">「%s」に一致する項目はありません。</string>
     <string name="menu_bar_generate_password_hint">強力なパスワードを生成してコピー</string>
@@ -2701,7 +2701,7 @@
     <string name="pref_item_security_text">生体認証、パスワードの変更、保管庫のタイムアウト</string>
     <string name="pref_item_developer_title">開発者向け</string>
     <string name="pref_item_developer_text">SSH エージェント</string>
-    <string name="pref_item_subscription_title">Keyguard Premium</string>
+    <string name="pref_item_subscription_title">KeyVault Premium</string>
     <string name="pref_item_subscription_text">機能をアンロックして開発をサポート</string>
     <string name="pref_item_watchtower_title">監視</string>
     <string name="pref_item_watchtower_text">侵害されたサービス、脆弱なパスワード</string>
@@ -2717,7 +2717,7 @@
     <string name="pref_item_behavior_desktop_text">起動、ウィンドウ、ショートカット</string>
     <string name="pref_item_behavior_mobile_text">リンクと画面</string>
     <string name="pref_item_behavior_portable_text">コピー時に最小化、キーボードショートカット、自動タイプ</string>
-    <string name="pref_item_appearance_restart_note">Keyguard の再起動後に反映されます。</string>
+    <string name="pref_item_appearance_restart_note">KeyVault の再起動後に反映されます。</string>
     <string name="pref_item_dev_title">開発</string>
     <string name="pref_item_dev_text">開発用テスト設定</string>
     <string name="pref_item_debug_premium_title">プレミアムを強制的に有効化</string>
@@ -2748,7 +2748,7 @@
     <string name="pref_item_automatic_backups_status_upgrade_pending_text">バックアップ暗号化のアップグレードが中断されました。もう一度実行して完了してください。</string>
     <string name="pref_item_automatic_backups_status_skipped_title">前回のバックアップをスキップしました</string>
     <string name="pref_item_automatic_backups_status_skipped_text">%1$s</string>
-    <string name="pref_item_automatic_backups_status_first_pending">最初のバックアップは保留中です。完了するまで、Keyguard を開いてロックを解除したままにしてください。</string>
+    <string name="pref_item_automatic_backups_status_first_pending">最初のバックアップは保留中です。完了するまで、KeyVault を開いてロックを解除したままにしてください。</string>
     <string name="pref_item_automatic_backups_status_never_title">バックアップはまだありません</string>
     <string name="pref_item_automatic_backups_status_never_text">自動バックアップを設定し、最初のバックアップを手動で実行するか、保管庫が変更されるまでお待ちください。</string>
     <string name="pref_item_automatic_backups_status_reason_vault_locked">保管庫がロックされていました。</string>
@@ -2776,7 +2776,7 @@
     <string name="pref_item_automatic_backups_unsupported_title">未対応のプラットフォーム</string>
     <string name="pref_item_automatic_backups_unsupported_text">自動バックアップはAndroid、デスクトップ、macOS、iOSで利用できます。</string>
     <string name="pref_item_automatic_backups_enable_button">バックアップを有効にする</string>
-    <string name="pref_item_automatic_backups_setup_intro">バックアップでは、保管庫のスナップショットを指定した場所に保存します。Keyguardは保管庫に変更があるとスナップショットを作成します。手動でもいつでも作成できます。</string>
+    <string name="pref_item_automatic_backups_setup_intro">バックアップでは、保管庫のスナップショットを指定した場所に保存します。KeyVaultは保管庫に変更があるとスナップショットを作成します。手動でもいつでも作成できます。</string>
     <string name="pref_item_automatic_backups_details_321_title">バックアップの3-2-1ルール</string>
     <string name="pref_item_automatic_backups_details_321_text">保管庫のデータは、使用中の保管庫と二つのバックアップを合わせて、少なくとも三つのコピーを保持してください。少なくとも二つの独立した場所または二種類のストレージに保存し、そのうち一つはこの端末以外、または離れた場所に保管してください。同期フォルダーは便利ですが、削除、破損、意図しない変更も同期されるため、唯一のバックアップとして使わないでください。</string>
     <string name="pref_item_automatic_backups_details_321_three">使用中の保管庫と二つのバックアップ</string>
@@ -2785,7 +2785,7 @@
     <string name="pref_item_automatic_backups_details_repository_structure_title">リポジトリの構造</string>
     <string name="pref_item_automatic_backups_details_repository_structure_text">暗号化されたリポジトリでは、メタデータとインデックスにage、スナップショットとブロブにZIP AES-256を使用します。任意のageツールで、バックアップのパスワードを使ってrepo.zip.ageを復号し、展開してください。repo.jsonにはインデックスキーがkeys.indexとして保存されています。このキーで、最新のindexes/*.zip.ageを復号してください。インデックスは各snapshots/*.zipおよびblobs/**/*.zipアーカイブを参照し、それぞれのZIPパスワードをencryption.keyBase64として保存しています。repo.zipはキーを含まないマーカーです。古いリポジトリでは、すべてにZIP AES-256を使用します。バックアップのパスワードでrepo.zipとindexes/*.zipを開いてください。バックアップのパスワードを設定していない場合、これらのファイルは通常のZIPアーカイブです。</string>
     <string name="pref_item_automatic_backups_details_retention_title">スナップショットの保持</string>
-    <string name="pref_item_automatic_backups_details_retention_text">各バックアップでは、作成したスナップショットが保持されます。デバイスの時計が戻った場合も同様です。そのうえで Keyguard は、設定した保持数の範囲内で、過去 1 か月の週ごとのスナップショット、過去 1 週間の日ごとのスナップショット、そして収まる限りの最新のスナップショットを保持します。</string>
+    <string name="pref_item_automatic_backups_details_retention_text">各バックアップでは、作成したスナップショットが保持されます。デバイスの時計が戻った場合も同様です。そのうえで KeyVault は、設定した保持数の範囲内で、過去 1 か月の週ごとのスナップショット、過去 1 週間の日ごとのスナップショット、そして収まる限りの最新のスナップショットを保持します。</string>
     <string name="pref_item_automatic_backups_details_sync_title">クラウド同期</string>
     <string name="pref_item_automatic_backups_details_sync_text">バックアップフォルダー全体を同期してください。暗号化されたアーカイブを読み取るすべての端末で、同じバックアップのパスワードを使用してください。</string>
     <string name="pref_item_automatic_backups_location_title">バックアップ先</string>
@@ -2805,10 +2805,10 @@
     <string name="pref_item_automatic_backups_retention_label">保持数</string>
     <string name="pref_item_automatic_backups_retention_prune_note">この数を超える古いスナップショットは削除されます。0 にするとすべて保持します。</string>
     <string name="pref_item_automatic_backups_disable_title">自動バックアップを無効にする</string>
-    <string name="pref_item_automatic_backups_disable_message">今後の自動バックアップを停止します。この端末のKeyguardに保存されたフォルダー、パスワード、添付ファイルの設定を消去します。既存のバックアップリポジトリと、そのフォルダー内のファイルは削除されません。</string>
+    <string name="pref_item_automatic_backups_disable_message">今後の自動バックアップを停止します。この端末のKeyVaultに保存されたフォルダー、パスワード、添付ファイルの設定を消去します。既存のバックアップリポジトリと、そのフォルダー内のファイルは削除されません。</string>
     <string name="pref_item_automatic_backups_disable_action">無効にする…</string>
     <string name="pref_item_automatic_backups_upgrade_title">バックアップ暗号化をアップグレード</string>
-    <string name="pref_item_automatic_backups_upgrade_message">他のデバイスでのバックアップを停止し、すべてのデバイスで先に Keyguard を更新してください。古いバージョンでは、アップグレードしたリポジトリを開けません。リポジトリのメタデータと今後のインデックスが age 暗号化に切り替わります。既存のインデックス、スナップショット、添付ファイルは保持されます。古いインデックスの保護は弱いままのため、それらを通じてバックアップのパスワードを解読されると、新しいアーカイブも復号される可能性があります。中断した場合は、もう一度アップグレードを実行してください。</string>
+    <string name="pref_item_automatic_backups_upgrade_message">他のデバイスでのバックアップを停止し、すべてのデバイスで先に KeyVault を更新してください。古いバージョンでは、アップグレードしたリポジトリを開けません。リポジトリのメタデータと今後のインデックスが age 暗号化に切り替わります。既存のインデックス、スナップショット、添付ファイルは保持されます。古いインデックスの保護は弱いままのため、それらを通じてバックアップのパスワードを解読されると、新しいアーカイブも復号される可能性があります。中断した場合は、もう一度アップグレードを実行してください。</string>
     <string name="pref_item_nav_items_title">ナビゲーションアイテム</string>
     <string name="pref_item_nav_label_title">ナビゲーションのラベル表示</string>
     <string name="pref_item_nav_label_short_title">ナビゲーションのラベルを表示</string>
@@ -2858,7 +2858,7 @@
     <string name="pref_item_open_links_in_external_browser_title">外部ブラウザでリンクを開く</string>
     <string name="pref_item_close_to_tray_title">システムトレイに閉じる</string>
     <!-- Shown under Close to system tray while it is off, above the list of services that are turned on -->
-    <string name="pref_item_close_to_tray_services_text">ウィンドウを閉じると Keyguard が終了し、再び開くまでこれらのサービスが停止します。</string>
+    <string name="pref_item_close_to_tray_services_text">ウィンドウを閉じると KeyVault が終了し、再び開くまでこれらのサービスが停止します。</string>
     <string name="pref_item_close_to_menu_bar_title">閉じたときにメニューバーに格納</string>
     <string name="pref_item_minimize_on_copy_title">コピー時に最小化</string>
     <string name="pref_item_ui_scale_title">インターフェースの拡大率</string>
@@ -2988,7 +2988,7 @@
     <string name="pref_item_agent_status_failed">失敗</string>
     <string name="pref_item_agent_approval_window_title">キーの使用承認を記憶</string>
     <string name="pref_item_agent_local_storage_title">ローカルストレージ</string>
-    <string name="pref_item_agent_local_storage_text"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> エージェントが有効な間、Keyguard は公開鍵の暗号化されていないコピーをディスクに保存します。これにより、保管庫がロックされていてもクライアントはキーを一覧表示できます。秘密鍵が外部に公開されることはありません。対応するオプションを有効にした場合に限り、キー名も保存されます。</string>
+    <string name="pref_item_agent_local_storage_text"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> エージェントが有効な間、KeyVault は公開鍵の暗号化されていないコピーをディスクに保存します。これにより、保管庫がロックされていてもクライアントはキーを一覧表示できます。秘密鍵が外部に公開されることはありません。対応するオプションを有効にした場合に限り、キー名も保存されます。</string>
     <string name="pref_item_agent_display_key_names_title">保管庫のロック解除前にキー名を表示</string>
     <string name="pref_item_agent_display_key_names_note">アイテム名の暗号化されていないコピーがローカルに保存されます</string>
     <string name="pref_item_ssh_agent_bookmarks_config_title">ブックマークしたホスト用の SSH 設定を生成</string>
@@ -3013,7 +3013,7 @@
     <string name="pref_item_agent_history_retention_title">リクエストログを削除するまでの期間</string>
     <string name="pref_item_agent_history_retention_note">SSH エージェント、GPG エージェント、コマンドラインのリクエストログに適用されます。</string>
     <string name="pref_item_ssh_agent_enable_title">SSH エージェントを有効にする</string>
-    <string name="pref_item_ssh_agent_description">Keyguard は保管庫の SSH キーを ssh/git に提供します。署名のたびに承認が必要です。</string>
+    <string name="pref_item_ssh_agent_description">KeyVault は保管庫の SSH キーを ssh/git に提供します。署名のたびに承認が必要です。</string>
     <string name="pref_item_license_key_title">既存の利用権コードをリンク</string>
     <string name="pref_item_license_key_field_label">利用権コード</string>
     <string name="pref_item_license_key_message_redeemed">利用権コードをリンクしました</string>
@@ -3053,7 +3053,7 @@
     <string name="pref_item_auto_unlock_method_title">自動的に求める方法</string>
     <string name="pref_item_auto_unlock_method_text">ロック解除画面を開いたときに求める方法を選びます。「なし」を選ぶと手動でロック解除します。</string>
     <string name="pref_item_auto_unlock_fallback_title">生体認証のロック解除にフォールバック</string>
-    <string name="pref_item_auto_unlock_fallback_text">選択した方法に対応する USB キーを Keyguard がちょうど一つだけ検出できない場合は、生体認証を求めます。</string>
+    <string name="pref_item_auto_unlock_fallback_text">選択した方法に対応する USB キーを KeyVault がちょうど一つだけ検出できない場合は、生体認証を求めます。</string>
     <string name="pref_item_yubikey_unlock_title">YubiKey ロック解除</string>
     <string name="pref_item_yubikey_unlock_text_on_slot_n">スロット <xliff:g id="slot_number" example="1">%1$s</xliff:g> に設定済み</string>
     <string name="pref_item_yubikey_unlock_provision_slot_title">スロットの設定</string>
@@ -3061,7 +3061,7 @@
     <string name="pref_item_yubikey_unlock_confirm_title">YubiKeyスロットを設定しますか？</string>
     <string name="pref_item_yubikey_unlock_confirm_message_empty">保管庫のロック解除用にスロット <xliff:g id="slot_number" example="1">%1$s</xliff:g> を設定しますか？</string>
     <string name="pref_item_yubikey_unlock_confirm_message_configured">スロット <xliff:g id="slot_number" example="1">%1$s</xliff:g> はすでに設定されています。再設定すると、現在のスロット設定は上書きされます。</string>
-    <string name="pref_item_yubikey_unlock_note">HMAC-SHA1 チャレンジ・レスポンスを設定した YubiKey に触れると、保管庫のロックを解除できます。Keyguard で空のスロットを設定することも、YubiKey Manager で設定済みのスロットを使用することもできます。</string>
+    <string name="pref_item_yubikey_unlock_note">HMAC-SHA1 チャレンジ・レスポンスを設定した YubiKey に触れると、保管庫のロックを解除できます。KeyVault で空のスロットを設定することも、YubiKey Manager で設定済みのスロットを使用することもできます。</string>
     <!--
         A title of the system popup that asks a user to use his biometric to later
         be able to use it to unlock the vault. -->
@@ -3073,15 +3073,15 @@
     <string name="pref_item_autofill_service_text">Android 自動入力フレームワークを使用して、デバイス上の他のアプリにログイン情報を入力します。</string>
     <string name="pref_item_autofill_service_xiaomi_permission_note">一部の Xiaomi デバイスでは、「バックグラウンドで実行中にポップアップウィンドウを表示する」権限を手動で許可する必要があります。 設定を開き、許可されていることを確認してください。</string>
     <string name="pref_item_autofill_service_browser_autofill_v2_title">ブラウザーのサードパーティ自動入力サービス</string>
-    <string name="pref_item_autofill_service_browser_autofill_v2_text">Keyguard でログイン情報を自動入力するには、一覧にある各ブラウザーでサードパーティによる自動入力を有効にしてください。</string>
+    <string name="pref_item_autofill_service_browser_autofill_v2_text">KeyVault でログイン情報を自動入力するには、一覧にある各ブラウザーでサードパーティによる自動入力を有効にしてください。</string>
     <string name="pref_item_autofill_service_browser_autofill_settings_error">ブラウザーの自動入力設定を開けませんでした</string>
     <string name="pref_item_autofill_service_enable_action">自動入力を有効にする</string>
-    <string name="pref_item_autofill_service_enabled_text">Keyguard の自動入力が有効です。</string>
-    <string name="pref_item_autofill_service_disabled_text">Keyguard を有効にすると、他のアプリでパスワード、パスキー、確認コードを自動入力できます。</string>
+    <string name="pref_item_autofill_service_enabled_text">KeyVault の自動入力が有効です。</string>
+    <string name="pref_item_autofill_service_disabled_text">KeyVault を有効にすると、他のアプリでパスワード、パスキー、確認コードを自動入力できます。</string>
     <string name="pref_item_autofill_service_updating_text">自動入力の候補を更新中…</string>
     <string name="pref_item_autofill_service_current_text">自動入力の候補は最新です。</string>
-    <string name="pref_item_autofill_service_index_failed_text">自動入力の候補を更新できませんでした。Keyguard のロックを解除して、もう一度お試しください。</string>
-    <string name="pref_item_autofill_service_locked_text">自動入力の候補を更新するには、Keyguard のロックを解除してください。</string>
+    <string name="pref_item_autofill_service_index_failed_text">自動入力の候補を更新できませんでした。KeyVault のロックを解除して、もう一度お試しください。</string>
+    <string name="pref_item_autofill_service_locked_text">自動入力の候補を更新するには、KeyVault のロックを解除してください。</string>
     <string name="pref_item_autofill_service_refresh_action">候補を更新</string>
     <string name="pref_item_autofill_service_open_settings_action">自動入力の設定を開く</string>
     <string name="pref_item_autofill_auto_copy_otp_title">ワンタイムパスワードの自動コピー</string>
@@ -3091,10 +3091,10 @@
     <string name="pref_item_autofill_locked_suggestions_text">ログインアイテムの名前、一部を伏せたユーザー名、お気に入り登録の有無、およびアプリやウェブサイトとの照合に使うデータを、このデバイス上で保管庫の外に保存します。自動入力するには保管庫のロックを解除してください。</string>
     <string name="pref_item_autofill_inline_suggestions_title">インライン自動入力の候補</string>
     <string name="pref_item_autofill_inline_suggestions_text">互換性のあるキーボードに自動入力の候補を表示します。</string>
-    <!-- Keyguard keyboard, Android: the name of Keyguard's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
-    <string name="pref_item_autofill_keyboard_title">Keyguard キーボード</string>
+    <!-- KeyVault keyboard, Android: the name of KeyVault's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
+    <string name="pref_item_autofill_keyboard_title">KeyVault キーボード</string>
     <string name="pref_item_autofill_keyboard_move_to_next_field_title">入力後に次のフィールドへ移動</string>
-    <!-- Keyguard keyboard: "Next" is the action key of the field, as on a regular keyboard -->
+    <!-- KeyVault keyboard: "Next" is the action key of the field, as on a regular keyboard -->
     <string name="pref_item_autofill_keyboard_move_to_next_field_text">「次へ」キーがある入力欄に自動入力した後、次の入力欄に移動します</string>
     <string name="pref_item_autofill_keyboard_switch_back_title">パスワード入力後に元のキーボードへ戻る</string>
     <string name="pref_item_autofill_keyboard_switch_back_text">パスワードの入力後にキーボードを元に戻します。アイテムにワンタイムパスワードがある場合は戻しません</string>
@@ -3121,21 +3121,21 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">ワンタイムパスワードを含むログインアイテムを自動入力すると、認証コードの通知が指定された時間表示されます。</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">なし</string>
     <string name="pref_item_clipboard_notification_settings_title">ワンタイムパスワード通知の設定</string>
-    <string name="pref_item_premium_membership_title">Keyguard メンバーシップについて</string>
+    <string name="pref_item_premium_membership_title">KeyVault メンバーシップについて</string>
     <string name="pref_item_premium_membership_text">プレミアムプランは、追加の機能をアンロックして、アプリの開発を支援します。ご支援いただきありがとうございます！❤️</string>
     <string name="pref_item_premium_membership_section_subscriptions_title">サブスクリプション</string>
     <string name="pref_item_premium_membership_section_subscriptions_note">サブスクリプションは、有効期限の 24 時間前に更新され、その時点で Google Play アカウントに自動的に請求されます。自動更新を有効または無効にすることができます。Google Play でいつでもサブスクリプションをキャンセルすることも可能です。初めてサブスクリプションを利用する場合、無料トライアルの対象となる場合があります。無料トライアルの終了前にキャンセルを行えば料金は発生しません。</string>
     <string name="pref_item_premium_membership_section_products_title">プロダクト</string>
     <string name="pref_item_premium_membership_failed_to_load_subscriptions">サブスクリプションのリストの読み込みに失敗しました</string>
     <string name="pref_item_premium_membership_failed_to_load_products">プロダクトのリストの読み込みに失敗しました</string>
-    <string name="pref_item_premium_membership_active_title">Keyguard Premium をご利用中です</string>
+    <string name="pref_item_premium_membership_active_title">KeyVault Premium をご利用中です</string>
     <string name="pref_item_premium_membership_benefit_create_edit_items">保管庫のアイテムを作成・編集</string>
     <string name="pref_item_premium_membership_benefit_multiple_accounts">複数のアカウントを利用</string>
     <string name="pref_item_premium_membership_benefit_support_development">独立したアプリ開発を支援</string>
     <string name="pref_item_premium_membership_footer">サブスクリプションまたは買い切りの購入で、すべての機能を利用できます。永久ライセンスのお支払いは一度のみです。</string>
     <string name="pref_item_premium_membership_direct_note">このビルドには、すべてのプレミアム機能が含まれています。</string>
     <string name="pref_item_premium_membership_included_note">これまでの経緯により、このビルドには一部のプレミアム機能が含まれています。</string>
-    <string name="pref_item_premium_membership_relay_note">保管庫の編集と複数アカウントが含まれます。Keyguard のリレー経由でデバイスをリンクするには、ライセンスを購入するか、既存の利用権コードをリンクしてください。</string>
+    <string name="pref_item_premium_membership_relay_note">保管庫の編集と複数アカウントが含まれます。KeyVault のリレー経由でデバイスをリンクするには、ライセンスを購入するか、既存の利用権コードをリンクしてください。</string>
     <string name="pref_item_premium_membership_buy_license_title">ライセンスを購入</string>
     <string name="pref_item_premium_status_active">アクティブ</string>
     <string name="pref_item_premium_status_free_trial_n"><xliff:g id="period" example="1 month">%1$s</xliff:g> の無料トライアル</string>
@@ -3148,7 +3148,7 @@
     <string name="premium_purchase_product_unavailable_text">一部の商品を購入できません。しばらくしてからもう一度お試しください。</string>
     <string name="premium_purchase_unverified_text">購入を確認できませんでした。購入の復元をお試しください。</string>
     <string name="premium_purchase_failed_text">操作を完了できませんでした。もう一度お試しください。</string>
-    <string name="premium_purchase_success_text">Keyguard Premium が有効になりました。</string>
+    <string name="premium_purchase_success_text">KeyVault Premium が有効になりました。</string>
     <string name="premium_purchase_pending_text">購入は承認待ちです。承認されるとプレミアム機能が有効になります。</string>
     <string name="premium_purchase_restore_empty_text">この Apple Account に有効な購入が見つかりませんでした。</string>
     <string name="premium_purchase_restore_success_text">購入を復元しました。</string>
@@ -3174,7 +3174,7 @@
     <string name="pref_item_gpg_keyserver_url_text">公開 GPG キーの検索と更新に使用するサーバー</string>
     <string name="pref_item_gpg_keyserver_protocol_title">キーサーバープロトコル</string>
     <string name="pref_item_gpg_keyserver_auto_refresh_title">公開鍵を自動更新</string>
-    <string name="pref_item_gpg_keyserver_auto_refresh_note">アプリがアクティブで保管庫のロックが解除されている間、Keyguard は、公開鍵のみを含む各 GPG アイテムのフィンガープリントを使用して、選択した間隔で設定された GPG キーサーバーに問い合わせます。一致する公開鍵が見つかった場合、保存済みの公開鍵、キーのメタデータ、キーサーバーの状態を更新します。</string>
+    <string name="pref_item_gpg_keyserver_auto_refresh_note">アプリがアクティブで保管庫のロックが解除されている間、KeyVault は、公開鍵のみを含む各 GPG アイテムのフィンガープリントを使用して、選択した間隔で設定された GPG キーサーバーに問い合わせます。一致する公開鍵が見つかった場合、保存済みの公開鍵、キーのメタデータ、キーサーバーの状態を更新します。</string>
     <string name="pref_item_gpg_keyserver_refresh_interval_title">更新間隔</string>
     <string name="theme_dark">ダーク</string>
     <string name="theme_light">ライト</string>
@@ -3183,7 +3183,7 @@
     <string name="nav_animation_crossfade">クロスフェード</string>
     <string name="font_atkinson_hyperlegible_text">視覚障害者の可読性を高め、理解を向上させるために、特別に開発されました。</string>
     <string name="feat_header_title">機能の概要</string>
-    <string name="feat_keyguard_premium_label">Keyguard Premium</string>
+    <string name="feat_keyvault_premium_label">KeyVault Premium</string>
     <string name="feat_item_multiple_accounts_title">複数アカウント</string>
     <string name="feat_item_multiple_accounts_text">複数のアカウントに同時にログインできます。</string>
     <string name="feat_item_two_way_sync_title">双方向同期</string>
@@ -3225,7 +3225,7 @@
     <string name="feat_item_export_text">添付ファイルを含む保管庫のデータをエクスポートします。</string>
     <string name="datasafety_header_title">データセーフティ</string>
     <string name="datasafety_local_section">ローカルデータ</string>
-    <string name="datasafety_local_text">ローカルデータは、ダウンロード、ユーザー設定、保管庫で構成されています。これらはデバイスの内部ストレージに保存されており、Android システムまたは Keyguard からのみアクセスできます。</string>
+    <string name="datasafety_local_text">ローカルデータは、ダウンロード、ユーザー設定、保管庫で構成されています。これらはデバイスの内部ストレージに保存されており、Android システムまたは KeyVault からのみアクセスできます。</string>
     <string name="datasafety_local_downloads_section">ダウンロード</string>
     <string name="datasafety_local_settings_section">ユーザー設定</string>
     <string name="datasafety_local_settings_note">ユーザー設定はデバイス固有のキーを使用して暗号化されます。</string>
@@ -3271,23 +3271,23 @@
     <string name="s3_settings_path_style_text">バケット名をホスト名ではなく URL のパスに含めます。ほとんどのセルフホスト型サーバーで必要です。</string>
     <string name="s3_picker_header_title">S3 バケットを参照</string>
     <string name="google_drive_settings_header_title">Google Drive</string>
-    <string name="google_drive_settings_note">Keyguard が参照できるのは、Google Drive 内で自身が作成したファイルとフォルダー、およびユーザーが選択したファイルだけです。</string>
+    <string name="google_drive_settings_note">KeyVault が参照できるのは、Google Drive 内で自身が作成したファイルとフォルダー、およびユーザーが選択したファイルだけです。</string>
     <string name="google_drive_settings_sign_in">Google Drive にログイン</string>
     <string name="google_drive_settings_switch_account">アカウントを切り替え</string>
-    <string name="google_drive_settings_folder_note">フォルダーがない場合、Keyguard はマイドライブ直下に作成します。</string>
+    <string name="google_drive_settings_folder_note">フォルダーがない場合、KeyVault はマイドライブ直下に作成します。</string>
     <string name="google_drive_settings_folder_required">フォルダー名を入力してください。</string>
-    <string name="google_drive_settings_folder_default_backups">Keyguard バックアップ</string>
-    <string name="google_drive_settings_folder_default_databases">Keyguard</string>
-    <string name="google_drive_settings_folders_title">Keyguard が作成したフォルダー</string>
-    <string name="google_drive_settings_folders_empty">Keyguard が作成したフォルダーはまだありません。</string>
-    <string name="google_drive_settings_databases_title">Keyguard が開けるデータベース</string>
+    <string name="google_drive_settings_folder_default_backups">KeyVault バックアップ</string>
+    <string name="google_drive_settings_folder_default_databases">KeyVault</string>
+    <string name="google_drive_settings_folders_title">KeyVault が作成したフォルダー</string>
+    <string name="google_drive_settings_folders_empty">KeyVault が作成したフォルダーはまだありません。</string>
+    <string name="google_drive_settings_databases_title">KeyVault が開けるデータベース</string>
     <string name="google_drive_settings_databases_empty">ここにはまだデータベースがありません。Google Drive から選択するか、新しく作成してください。</string>
     <string name="google_drive_settings_pick_file">Google Drive から選択</string>
     <string name="google_drive_settings_pick_file_text">他のアプリが作成したデータベースを開く</string>
     <string name="google_drive_settings_picker_waiting">ブラウザーで続行してください</string>
     <string name="google_drive_picker_title">KeePass データベースを選択</string>
     <string name="google_drive_picker_loading">Google Drive を開いています…</string>
-    <string name="google_drive_picker_failed">Google Drive でファイルピッカーを表示できませんでした。Keyguard に戻って、もう一度お試しください。</string>
+    <string name="google_drive_picker_failed">Google Drive でファイルピッカーを表示できませんでした。KeyVault に戻って、もう一度お試しください。</string>
     <string name="s3_location_summary">%2$s 上の %1$s</string>
     <string name="google_drive_location_summary">%2$s の Google Drive 内の %1$s</string>
     <!-- Title of the 'Localization contributors' screen -->
@@ -3303,30 +3303,30 @@
     <string name="logs_empty_note">メモリ内へのログ記録が無効になっている可能性があります。</string>
     <string name="gpg_client_request">GPGクライアントリクエスト</string>
     <string name="gpg_agent_request_approval_decrypt_title">GPG 復号リクエスト</string>
-    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g> が以下の GPG キーを使用してデータの復号を行おうとしています：</string>
+    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g> が以下の GPG キーを使用してデータの復号を行おうとしています：</string>
     <string name="gpg_agent_request_approval_decrypt_message_unknown_app">あるアプリケーションが以下の GPG キーを使用してデータの復号を行おうとしています：</string>
-    <string name="gpg_agent_setup_intro">GnuPG を設定して Keyguard の GPGエージェントを使用すると、秘密鍵の情報を外部に公開することなく、署名や復号を行うことができます。</string>
-    <string name="gpg_agent_setup_unsupported_text">GPGエージェントはデスクトップ版の Keyguard でのみ利用できます。</string>
-    <string name="gpg_agent_setup_step_1_title">1. Keyguard で GPGエージェントを有効化</string>
+    <string name="gpg_agent_setup_intro">GnuPG を設定して KeyVault の GPGエージェントを使用すると、秘密鍵の情報を外部に公開することなく、署名や復号を行うことができます。</string>
+    <string name="gpg_agent_setup_unsupported_text">GPGエージェントはデスクトップ版の KeyVault でのみ利用できます。</string>
+    <string name="gpg_agent_setup_step_1_title">1. KeyVault で GPGエージェントを有効化</string>
     <string name="gpg_agent_setup_step_1_text">GPG 設定を開いて GPGエージェントを有効にし、エージェントが使用を許可された GPG キーが保管庫に含まれていることを確認します。</string>
     <string name="gpg_agent_setup_step_2_title">2. GNUPGHOME を設定</string>
-    <string name="gpg_agent_setup_step_2_text">Keyguard のエージェントホームを指すシェルから GnuPG コマンドを実行します。Keyguard は、このホームに対して GnuPG が解決するエージェントソケットで待ち受けます。</string>
+    <string name="gpg_agent_setup_step_2_text">KeyVault のエージェントホームを指すシェルから GnuPG コマンドを実行します。KeyVault は、このホームに対して GnuPG が解決するエージェントソケットで待ち受けます。</string>
     <string name="gpg_agent_setup_step_3_title">3. 公開鍵をインポート</string>
-    <string name="gpg_agent_setup_step_3_text">Keyguard の GPG キーアイテムから公開鍵をエクスポートし、この GnuPG ホームにインポートします。これにより公開鍵の情報のみが公開されます。</string>
+    <string name="gpg_agent_setup_step_3_text">KeyVault の GPG キーアイテムから公開鍵をエクスポートし、この GnuPG ホームにインポートします。これにより公開鍵の情報のみが公開されます。</string>
     <string name="gpg_agent_setup_step_4_title">4. 確認</string>
-    <string name="gpg_agent_setup_step_4_text">Keyguard で参照可能なキーを一覧表示し、短いメッセージに署名します。YOUR_KEY_FINGERPRINT は、インポートしたキーのフィンガープリントに置き換えてください。</string>
+    <string name="gpg_agent_setup_step_4_text">KeyVault で参照可能なキーを一覧表示し、短いメッセージに署名します。YOUR_KEY_FINGERPRINT は、インポートしたキーのフィンガープリントに置き換えてください。</string>
     <string name="gpg_agent_setup_step_5_title">5. Git コミットに署名</string>
     <string name="gpg_agent_setup_step_5_text">Git がコミットに署名する際も同じ GNUPGHOME を使用します。設定は 1 つのリポジトリにローカルなまま保つか、--local を --global に変更してください。</string>
     <string name="gpg_agent_setup_windows_native_gnupg_note">Windows では個別の GnuPG インストールが必要です。Git for Windows に同梱される GPG は、このセットアップとは互換性がありません。</string>
-    <string name="gpg_agent_setup_macos_step_2_text">Keyguard の起動中に、これらのコマンドをターミナルで実行してください。コマンドによって <xliff:g id="path" example="~/.keyguard/gnupg">%1$s</xliff:g> を準備し、インストール済みの GnuPG を Keyguard に接続します。その後、キーのインポートや署名を行う前に、同じシェルで GNUPGHOME を設定してください。</string>
-    <string name="gpg_agent_setup_android_termux_text">Android では、Keyguard は専用のヘルパーパッケージを通じて GPG エージェントを提供します。Keyguard で GPG エージェントを有効にし、パッケージをインストールして設定してください。GnuPG の接続時にリクエストを承認します。</string>
+    <string name="gpg_agent_setup_macos_step_2_text">KeyVault の起動中に、これらのコマンドをターミナルで実行してください。コマンドによって <xliff:g id="path" example="~/.keyvault/gnupg">%1$s</xliff:g> を準備し、インストール済みの GnuPG を KeyVault に接続します。その後、キーのインポートや署名を行う前に、同じシェルで GNUPGHOME を設定してください。</string>
+    <string name="gpg_agent_setup_android_termux_text">Android では、KeyVault は専用のヘルパーパッケージを通じて GPG エージェントを提供します。KeyVault で GPG エージェントを有効にし、パッケージをインストールして設定してください。GnuPG の接続時にリクエストを承認します。</string>
     <string name="gpg_agent_setup_android_termux_step_3_title">GnuPG を設定</string>
     <string name="gpg_agent_setup_android_termux_step_3_shell_current">パッケージを起動し、現在のシェルに GNUPGHOME をエクスポートします：</string>
     <string name="gpg_agent_setup_android_termux_import_title">公開鍵をインポート</string>
-    <string name="gpg_agent_setup_android_termux_import_text">Keyguard の GPG キーアイテムから公開鍵をエクスポートします。公開鍵はダウンロードフォルダーに保存されます。Termux に共有ストレージへのアクセスを一度許可してから、キーをインポートしてください。この操作で外部に公開されるのは公開鍵の情報だけです。</string>
+    <string name="gpg_agent_setup_android_termux_import_text">KeyVault の GPG キーアイテムから公開鍵をエクスポートします。公開鍵はダウンロードフォルダーに保存されます。Termux に共有ストレージへのアクセスを一度許可してから、キーをインポートしてください。この操作で外部に公開されるのは公開鍵の情報だけです。</string>
     <string name="gpg_agent_setup_android_termux_git_title">Git コミットに署名</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_1">GPG エージェントは GnuPG からリクエストを受信し、機密性の高い操作を自ら処理せずに Keyguard アプリへ転送します。</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_2">通信は二段階で行われます。まずエージェントがアプリにセッションの開始を通知し、次に両者がローカル TCP チャネルで接続して暗号化されたメッセージを交換します。GPG エージェントは中継役となり、実際の操作は Keyguard アプリが実行します。</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_1">GPG エージェントは GnuPG からリクエストを受信し、機密性の高い操作を自ら処理せずに KeyVault アプリへ転送します。</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_2">通信は二段階で行われます。まずエージェントがアプリにセッションの開始を通知し、次に両者がローカル TCP チャネルで接続して暗号化されたメッセージを交換します。GPG エージェントは中継役となり、実際の操作は KeyVault アプリが実行します。</string>
     <string name="gpg_keys_capability_sign">署名</string>
     <string name="gpg_key_status">GPG キーの状態</string>
     <string name="gpg_key_status_revoked_text">この GPG キーは失効しているため、使用しないでください。</string>
@@ -3461,19 +3461,19 @@
     <string name="pref_item_automatic_backups_webdav_keep_password">保存済みのパスワードを使い続けるには、パスワードを空欄にしてください。</string>
     <string name="pref_item_automatic_backups_s3_keep_secret">保存済みのキーを使い続けるには、シークレットアクセスキーを空欄にしてください。</string>
     <string name="pref_item_start_in_background_title">ログイン時にバックグラウンドで起動</string>
-    <string name="pref_item_start_in_background_text">ログイン時に Keyguard を起動しても、メインウィンドウは閉じたままにします。ランチャーまたはシステムトレイから Keyguard を開いてください。</string>
+    <string name="pref_item_start_in_background_text">ログイン時に KeyVault を起動しても、メインウィンドウは閉じたままにします。ランチャーまたはシステムトレイから KeyVault を開いてください。</string>
     <string name="pref_item_launch_at_login_failed_text">ログイン時の起動設定を更新できませんでした。もう一度お試しください。</string>
     <string name="pref_item_launch_at_login_disabled_text">システム設定で無効になっています。ログイン時に起動するには、そこで有効にしてください。</string>
     <string name="pref_item_launch_at_login_policy_text">システムポリシーによって管理されています。</string>
     <string name="pref_item_launch_at_login_stale_text">スタートアップ項目が存在しないアプリを指しています。もう一度有効にして項目を更新してください。</string>
-    <string name="pref_item_launch_at_login_state_unknown_text">Keyguard はスタートアップの状態を読み取れません。</string>
+    <string name="pref_item_launch_at_login_state_unknown_text">KeyVault はスタートアップの状態を読み取れません。</string>
     <string name="pref_item_launch_at_login_open_settings">スタートアップ設定を開く</string>
-    <string name="pref_item_launch_at_login_reason">ログイン時に Keyguard を起動して、デスクトップ連携を利用できるようにします。</string>
-    <string name="pref_item_launch_at_login_title">ログイン時に Keyguard を起動</string>
+    <string name="pref_item_launch_at_login_reason">ログイン時に KeyVault を起動して、デスクトップ連携を利用できるようにします。</string>
+    <string name="pref_item_launch_at_login_title">ログイン時に KeyVault を起動</string>
     <string name="pref_item_launch_at_login_approval_note">システム設定 ▸ ログイン項目で承認が必要です。</string>
     <string name="pref_item_launch_at_login_unavailable_text">このビルドではログイン時の起動を利用できません。</string>
     <string name="pref_item_menu_bar_only_title">メニューバーにのみ表示</string>
-    <string name="pref_item_menu_bar_only_text">Dock アイコンとメインウィンドウを非表示にします。Keyguard はメニューバーのアイコンから引き続き利用できます。</string>
+    <string name="pref_item_menu_bar_only_text">Dock アイコンとメインウィンドウを非表示にします。KeyVault はメニューバーのアイコンから引き続き利用できます。</string>
     <string name="pref_item_vault_lock_timeout_never_title">保管庫のロック解除状態を維持</string>
     <string name="pref_item_vault_lock_timeout_title">自動ロックまでの時間</string>
     <string name="pref_item_render_markdown_title">Markdown を整形して表示</string>
@@ -3505,7 +3505,7 @@
     <string name="pref_item_automatic_backups_wizard_contents_detail">添付ファイルを含めるかどうかと、保持するスナップショット数を選択します。</string>
     <string name="pref_item_automatic_backups_wizard_shared_retention">複数のデバイスでバックアップ先を共有している場合、各デバイスは自身の保持数に従って、他のデバイスの古いスナップショットを削除することがあります。</string>
     <string name="pref_item_automatic_backups_wizard_review_title">設定内容を確認</string>
-    <string name="pref_item_automatic_backups_wizard_review_detail">Keyguard は設定を保存する前に、保存先でファイルの読み書きができるか確認します。</string>
+    <string name="pref_item_automatic_backups_wizard_review_detail">KeyVault は設定を保存する前に、保存先でファイルの読み書きができるか確認します。</string>
     <string name="pref_item_automatic_backups_wizard_exclusions">Send とアップロード待ちの添付ファイルは、バックアップに含まれません。</string>
     <string name="pref_item_automatic_backups_wizard_step_label">ステップ %1$d / %2$d</string>
     <string name="pref_item_automatic_backups_wizard_folder_detail">このデバイス、または接続されたストレージプロバイダーのフォルダを選択してください。</string>
@@ -3524,32 +3524,32 @@
     <string name="pref_item_automatic_backups_wizard_ready_detail">スナップショットの保存先を選択し、パスワードで保護して、保持する内容を指定します。</string>
     <string name="yubikey_error_title">YubiKey の使用に失敗しました</string>
     <string name="yubikey_inspect_title">YubiKey のスロット<xliff:g id="slot" example="2">%1$d</xliff:g>を確認しています</string>
-    <string name="yubikey_inspect_note">YubiKey を USB で接続してください。Keyguard がスロットの設定状況を確認します。</string>
+    <string name="yubikey_inspect_note">YubiKey を USB で接続してください。KeyVault がスロットの設定状況を確認します。</string>
     <string name="yubikey_touch_note">YubiKey を USB で接続し、点滅したらタッチしてください。</string>
     <string name="yubikey_error_inspect">YubiKey のスロットを読み取れませんでした</string>
     <string name="yubikey_error_provision">YubiKey の設定を完了できませんでした</string>
     <string name="yubikey_error_challenge">YubiKey を検証できませんでした</string>
-    <string name="yubikey_error_permission">Keyguard には、YubiKey の OTP インターフェースにアクセスする権限がありません。</string>
+    <string name="yubikey_error_permission">KeyVault には、YubiKey の OTP インターフェースにアクセスする権限がありません。</string>
     <string name="yubikey_error_permission_linux">Linux が YubiKey の OTP インターフェースへのアクセスを拒否しました。ホスト上の YubiKey の udev ルールを確認してから、キーを接続し直してください。</string>
-    <string name="yubikey_error_open">Keyguard が YubiKey を開けませんでした。接続し直して、もう一度お試しください。</string>
-    <string name="yubikey_error_io">Keyguard が YubiKey と通信できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="yubikey_error_open">KeyVault が YubiKey を開けませんでした。接続し直して、もう一度お試しください。</string>
+    <string name="yubikey_error_io">KeyVault が YubiKey と通信できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="yubikey_error_timeout">YubiKey が時間内に応答しませんでした。キーを接続し直して、もう一度お試しください。</string>
-    <string name="yubikey_error_protocol">Keyguard が YubiKey から予期しない応答を受信しました。接続し直して、もう一度お試しください。</string>
-    <string name="yubikey_error_internal">内部エラーのため、Keyguard は YubiKey を使用できませんでした。Keyguard を再起動して、もう一度お試しください。</string>
+    <string name="yubikey_error_protocol">KeyVault が YubiKey から予期しない応答を受信しました。接続し直して、もう一度お試しください。</string>
+    <string name="yubikey_error_internal">内部エラーのため、KeyVault は YubiKey を使用できませんでした。KeyVault を再起動して、もう一度お試しください。</string>
     <string name="yubikey_error_unconfigured">このスロットはチャレンジレスポンス用に設定されていません。選択したキーとスロットが正しいか確認してください。</string>
     <string name="yubikey_error_confirmation">このスロットはすでに設定されています。上書きを確定する前に、内容を確認してください。</string>
     <string name="yubikey_error_rejected">YubiKey がリクエストを拒否しました。スロットが HMAC-SHA1 チャレンジレスポンスに対応していることを確認してください。</string>
     <string name="yubikey_error_provision_rejected">YubiKey が設定または検証を拒否しました。スロットはすでに変更されている可能性があります。もう一度試す前に、同じスロットを確認してください。</string>
     <string name="yubikey_error_save">YubiKey によるロック解除を保存できませんでした</string>
-    <string name="yubikey_error_save_text">Keyguard は YubiKey を検証しましたが、ロック解除の設定を保存できませんでした。同じキーでもう一度試すと、このスロットを上書きせずに使用できます。</string>
-    <string name="yubikey_error_save_after_write">スロットは設定されましたが、Keyguard はロック解除の設定を保存できませんでした。同じキーでもう一度試すと、このスロットを上書きせずに使用できます。</string>
+    <string name="yubikey_error_save_text">KeyVault は YubiKey を検証しましたが、ロック解除の設定を保存できませんでした。同じキーでもう一度試すと、このスロットを上書きせずに使用できます。</string>
+    <string name="yubikey_error_save_after_write">スロットは設定されましたが、KeyVault はロック解除の設定を保存できませんでした。同じキーでもう一度試すと、このスロットを上書きせずに使用できます。</string>
     <string name="yubikey_unlock_error_unconfigured">保存されているスロットがチャレンジレスポンス用に設定されていません。元の YubiKey を試すか、アプリのパスワードでロックを解除してから、YubiKey によるロック解除をもう一度設定してください。</string>
-    <string name="yubikey_provision_warning">Keyguard は検証の前にスロットへ書き込みます。キャンセルしたり検証に失敗したりしても、この変更は元に戻りません。</string>
+    <string name="yubikey_provision_warning">KeyVault は検証の前にスロットへ書き込みます。キャンセルしたり検証に失敗したりしても、この変更は元に戻りません。</string>
     <string name="yubikey_copy_details">詳細をコピー</string>
     <string name="yubikey_error_no_device">OTP インターフェースが有効な YubiKey を接続して、もう一度お試しください。</string>
     <string name="yubikey_error_multiple_devices">使用する YubiKey のみを接続して、もう一度お試しください。</string>
     <string name="yubikey_error_busy">別の操作が YubiKey を使用中です。完了を待ってから、もう一度お試しください。</string>
-    <string name="error_flatpak_device_access">セキュリティキーを使用するには、Keyguard にデバイスへのアクセス権限が必要です。ホストのターミナルで次のコマンドを実行し、Keyguard を再起動してください：\n%1$s</string>
+    <string name="error_flatpak_device_access">セキュリティキーを使用するには、KeyVault にデバイスへのアクセス権限が必要です。ホストのターミナルで次のコマンドを実行し、KeyVault を再起動してください：\n%1$s</string>
     <string name="fido2_unlock_title">セキュリティキー (FIDO2)</string>
     <string name="fido2_unlock_description">PRF 対応の USB セキュリティキーでロックを解除します。復旧用にアプリのパスワードも引き続き使用できます。</string>
     <string name="fido2_touch_prompt">セキュリティキーを接続し、点滅したらタッチしてください。</string>
@@ -3561,36 +3561,36 @@
     <string name="fido2_error_title">セキュリティキーを使用できませんでした</string>
     <string name="fido2_error_unsupported">このキーまたはプラットフォームは、本人確認を伴う FIDO2 PRF に対応していません。</string>
     <string name="fido2_error_pin_not_set">キーのメーカーのアプリで FIDO2 PIN を設定してから、もう一度お試しください。</string>
-    <string name="fido2_error_pin_blocked">セキュリティキーの PIN 認証がブロックされました。接続し直し、キーの管理アプリで状態を確認してください。アプリのパスワードで Keyguard のロックを解除することもできます。</string>
+    <string name="fido2_error_pin_blocked">セキュリティキーの PIN 認証がブロックされました。接続し直し、キーの管理アプリで状態を確認してください。アプリのパスワードで KeyVault のロックを解除することもできます。</string>
     <string name="fido2_error_invalid_pin">PIN が正しくありません。もう一度試す前に PIN を確認してください。失敗を繰り返すとキーがブロックされることがあります。</string>
     <string name="fido2_error_timeout">セキュリティキーが制限時間内に応答しませんでした。接続し直して、もう一度お試しください。</string>
     <string name="fido2_error_retry">登録済みのセキュリティキーでもう一度試すか、アプリのパスワードでロックを解除してください。</string>
     <string name="storage_error_title">ストレージを利用できません</string>
     <string name="storage_missing_configuration">このビルドには共有ストレージの設定がありません。続けるには、正しく設定されたビルドをインストールしてください。</string>
-    <string name="storage_unavailable">Keyguard がストレージコンテナにアクセスできません。もう一度お試しください。問題が続く場合は、アプリの署名と App Group の設定を確認してください。</string>
-    <string name="storage_unwritable">Keyguard がストレージコンテナに書き込めません。空き容量とストレージへのアクセス権を確認し、もう一度お試しください。</string>
-    <string name="portable_data_error_text">Keyguard はポータブル版のデータフォルダーを開けません。ファイルの権限に対応したローカルドライブ上の、書き込み可能なフォルダーからアプリを実行してください。データフォルダーがすでに存在する場合は、それを作成したユーザーアカウントを使用してください。</string>
+    <string name="storage_unavailable">KeyVault がストレージコンテナにアクセスできません。もう一度お試しください。問題が続く場合は、アプリの署名と App Group の設定を確認してください。</string>
+    <string name="storage_unwritable">KeyVault がストレージコンテナに書き込めません。空き容量とストレージへのアクセス権を確認し、もう一度お試しください。</string>
+    <string name="portable_data_error_text">KeyVault はポータブル版のデータフォルダーを開けません。ファイルの権限に対応したローカルドライブ上の、書き込み可能なフォルダーからアプリを実行してください。データフォルダーがすでに存在する場合は、それを作成したユーザーアカウントを使用してください。</string>
     <string name="sso_login">SSO でログイン</string>
     <string name="sso_unlock">続ける</string>
     <string name="sso_unlock_note">アカウントを復号するには、Bitwarden のマスターパスワードを入力してください。</string>
-    <string name="sso_browser_note">ブラウザでログインを完了してから、Keyguard に戻ってください。</string>
-    <string name="sso_browser_success">このページを閉じて、Keyguard に戻れます。</string>
+    <string name="sso_browser_note">ブラウザでログインを完了してから、KeyVault に戻ってください。</string>
+    <string name="sso_browser_success">このページを閉じて、KeyVault に戻れます。</string>
     <string name="sso_error_callback">SSO の応答が今回のログイン操作と一致しません。もう一度お試しください。</string>
     <string name="sso_error_authentication">SSO でのログインを完了できませんでした。もう一度お試しください。</string>
-    <string name="sso_error_unsupported">このアカウントでは、Keyguard が対応していない復号方法またはアカウント設定が必要です。続けるには、ウェブ保管庫を開いてください。</string>
+    <string name="sso_error_unsupported">このアカウントでは、KeyVault が対応していない復号方法またはアカウント設定が必要です。続けるには、ウェブ保管庫を開いてください。</string>
     <string name="sso_error_password">この Bitwarden アカウントのマスターパスワードが正しくありません。もう一度お試しください。</string>
     <string name="sso_error_key_connector">Key Connector から復号鍵を取得できませんでした。もう一度お試しください。</string>
-    <string name="sso_error_account">SSO から別のアカウントが返されました。Keyguard で選択したメールアドレスとサーバーでログインしてください。</string>
+    <string name="sso_error_account">SSO から別のアカウントが返されました。KeyVault で選択したメールアドレスとサーバーでログインしてください。</string>
     <string name="sso_error_ports">ローカルの SSO コールバックポートが使用中です。他のログイン処理を終了してから、もう一度お試しください。</string>
-    <string name="passkey_provider_consent">Keyguard がロックされている間もパスキーを候補として表示できるよう、システムがパスキーのウェブサイトとアカウント名を保存します。秘密鍵は暗号化された保管庫内に保持されます。</string>
-    <string name="passkey_provider_unsupported">Keyguard をパスキープロバイダーとして使用するには、オペレーティングシステムを更新してください。</string>
-    <string name="passkey_provider_unpackaged">パスキーを使用するには、Microsoft Store または MSIX パッケージから Keyguard をインストールしてください。</string>
-    <string name="passkey_provider_unregistered">アプリやブラウザーでパスキーを保存・使用するには、Keyguard を登録してください。</string>
-    <string name="passkey_provider_disabled">登録済みです。システムのパスキー設定で Keyguard を有効にしてください。</string>
-    <string name="passkey_provider_enabled">Keyguard でパスキーを保存・使用できます。</string>
+    <string name="passkey_provider_consent">KeyVault がロックされている間もパスキーを候補として表示できるよう、システムがパスキーのウェブサイトとアカウント名を保存します。秘密鍵は暗号化された保管庫内に保持されます。</string>
+    <string name="passkey_provider_unsupported">KeyVault をパスキープロバイダーとして使用するには、オペレーティングシステムを更新してください。</string>
+    <string name="passkey_provider_unpackaged">パスキーを使用するには、Microsoft Store または MSIX パッケージから KeyVault をインストールしてください。</string>
+    <string name="passkey_provider_unregistered">アプリやブラウザーでパスキーを保存・使用するには、KeyVault を登録してください。</string>
+    <string name="passkey_provider_disabled">登録済みです。システムのパスキー設定で KeyVault を有効にしてください。</string>
+    <string name="passkey_provider_enabled">KeyVault でパスキーを保存・使用できます。</string>
     <string name="passkey_provider_error">パスキーのリクエストを完了できませんでした</string>
-    <string name="passkey_provider_unavailable">パスキープロバイダーを利用できません。Keyguard を再起動して、もう一度お試しください。</string>
-    <string name="passkey_provider_cache_error">パスキーの候補を更新できませんでした。保管庫のロックが解除されている間に Keyguard が再試行します。</string>
+    <string name="passkey_provider_unavailable">パスキープロバイダーを利用できません。KeyVault を再起動して、もう一度お試しください。</string>
+    <string name="passkey_provider_cache_error">パスキーの候補を更新できませんでした。保管庫のロックが解除されている間に KeyVault が再試行します。</string>
     <string name="passkey_provider_open_settings">パスキー設定を開く</string>
     <string name="attachment_archive_empty">このフォルダーは空です。</string>
     <string name="attachment_archive_encrypted">暗号化済み</string>
@@ -3638,7 +3638,7 @@
     <string name="environments_create">新しい環境</string>
     <string name="environments_search">環境を検索</string>
     <string name="environments_empty">環境がありません</string>
-    <string name="environments_locked">環境を管理するには Keyguard のロックを解除してください。</string>
+    <string name="environments_locked">環境を管理するには KeyVault のロックを解除してください。</string>
     <string name="environments_name">環境名</string>
     <string name="environments_variables">変数</string>
     <string name="environments_add_variable">変数を追加</string>
@@ -3652,11 +3652,11 @@
     <string name="environments_unset">未設定</string>
     <string name="environments_variable_unsupported">サポートされていない値</string>
     <string name="environments_read_only">この環境は表示できますが、編集できません。</string>
-    <string name="environments_error_unsupported_format">このバージョンの Keyguard では、この環境の一部のデータを読み取れないため、読み取り専用になっています。Keyguard を更新するか、最後に変更したアプリで編集してください。</string>
+    <string name="environments_error_unsupported_format">このバージョンの KeyVault では、この環境の一部のデータを読み取れないため、読み取り専用になっています。KeyVault を更新するか、最後に変更したアプリで編集してください。</string>
     <string name="environments_error_limits_exceeded">変数が多すぎるか、名前が長すぎます。変数をいくつか削除するか、名前を短くしてください。</string>
     <string name="environments_import">.env をインポート</string>
     <string name="environments_import_drop_here">.env ファイルをドロップして環境変数をインポート</string>
-    <string name="environments_import_note">インポートすると、この環境の環境変数が置き換えられます。Keyguard は元のファイルを削除しません。</string>
+    <string name="environments_import_note">インポートすると、この環境の環境変数が置き換えられます。KeyVault は元のファイルを削除しません。</string>
     <string name="environments_import_text">.env の内容を貼り付け</string>
     <string name="environments_import_file">.env ファイルを選択</string>
     <string name="environments_import_error_parse">.env の内容が正しくありません</string>
@@ -3668,12 +3668,12 @@
     <string name="environments_mount_note">各ファイルは名前付きパイプなので、読み取るたびに現在の値が返されます。読み取りは一度に一つのプロセスから行ってください。承認は MCP の承認保持期間中有効ですが、環境が変更されると失効します。</string>
     <string name="environments_mount_create">ローカルの .env ファイルを作成</string>
     <string name="environments_mount_path">新しい .env ファイルの絶対パス</string>
-    <string name="environments_flatpak_note">このフォルダーを使用するには、Keyguard に Flatpak の権限を付与する必要があります。ホスト側でこのコマンドを実行し、Keyguard を再起動してください。フォルダーは書き込み可能である必要があります。</string>
+    <string name="environments_flatpak_note">このフォルダーを使用するには、KeyVault に Flatpak の権限を付与する必要があります。ホスト側でこのコマンドを実行し、KeyVault を再起動してください。フォルダーは書き込み可能である必要があります。</string>
     <string name="environments_mount_status_error">利用できません。このパスがほかで使われていないことと、フォルダーが書き込み可能であることを確認してください。</string>
     <string name="environments_mount_disable">ローカルの .env ファイルを無効化</string>
     <string name="environments_mount_open_environment">環境を開く</string>
     <string name="environments_mount_unsupported">このプラットフォームでは、ローカルの .env ファイルはサポートされていません。</string>
-    <string name="environments_mounts_error_unavailable">ローカルの .env ファイルを利用できません。Keyguard を再起動してから、もう一度お試しください。</string>
+    <string name="environments_mounts_error_unavailable">ローカルの .env ファイルを利用できません。KeyVault を再起動してから、もう一度お試しください。</string>
     <string name="environments_mcp_enable">MCP アクセスを有効化</string>
     <string name="environments_mcp_setup">MCP クライアントの設定</string>
     <string name="environments_mcp_note">MCP クライアントは環境を作成・編集できます。変数の値や保管庫内の他のアイテムを見ることはできません。クライアントごとに許可する操作を承認します。</string>
@@ -3682,7 +3682,7 @@
     <string name="environments_approval_message_unknown_app">ローカルプロセスが環境へのアクセスを求めています：</string>
     <string name="environments_local_process">ローカルプロセス</string>
     <string name="environments_approval_client">クライアント名（未検証）：<xliff:g id="client" example="Claude Code">%1$s</xliff:g></string>
-    <string name="environments_capability_authenticate">Keyguard に接続</string>
+    <string name="environments_capability_authenticate">KeyVault に接続</string>
     <string name="environments_capability_list">環境を一覧表示</string>
     <string name="environments_capability_create">環境を作成</string>
     <string name="environments_capability_rename">環境の名前を変更</string>
@@ -3693,11 +3693,11 @@
     <string name="environments_capability_read">このローカルの .env ファイルを読み取り</string>
     <string name="environments_grant_directory">アクセスを許可するには、リクエストされたファイルがあるフォルダーを選択してください。</string>
     <string name="environments_grant_error_wrong_folder">フォルダーが違います。このリクエストに表示されているフォルダーを選択してください。</string>
-    <string name="environments_approval_note">Keyguard はこの承認を MCP の承認保持期間が終わるか、保管庫がロックされるまで記憶します。</string>
+    <string name="environments_approval_note">KeyVault はこの承認を MCP の承認保持期間が終わるか、保管庫がロックされるまで記憶します。</string>
     <string name="environments_approval_local_file_note">承認が有効な間、同じユーザーアカウントで実行されるすべてのプロセスがこのファイルを読み取れます。</string>
     <string name="cli_title">コマンドライン</string>
     <string name="cli_enable">コマンドラインアクセスを有効化</string>
-    <string name="cli_note">ターミナルから Keyguard を使って、環境変数を渡してコマンドを実行するなどの操作ができます。Keyguard は操作の前に承認を求めます。</string>
+    <string name="cli_note">ターミナルから KeyVault を使って、環境変数を渡してコマンドを実行するなどの操作ができます。KeyVault は操作の前に承認を求めます。</string>
     <string name="cli_usage">使い方</string>
     <string name="cli_path">コマンドラインツールの場所</string>
     <string name="cli_capability_run">この環境でコマンドを実行</string>
@@ -3718,11 +3718,11 @@
     <string name="keyboard_shortcuts_error_unavailable">このショートカットは使用できません。別のアプリが使用している可能性があります。</string>
     <string name="keyboard_shortcuts_error_registration">ショートカットを登録できませんでした。もう一度お試しください。</string>
     <string name="keyboard_shortcuts_error_persistence">ショートカットを保存できませんでした。もう一度お試しください。</string>
-    <string name="keyboard_shortcuts_error_persistence_restoration">ショートカットの保存も、変更を元に戻すこともできませんでした。Keyguard を再起動して、ショートカットを確認してください。</string>
+    <string name="keyboard_shortcuts_error_persistence_restoration">ショートカットの保存も、変更を元に戻すこともできませんでした。KeyVault を再起動して、ショートカットを確認してください。</string>
     <string name="agent_auto_setup_title">自動設定</string>
-    <string name="agent_auto_setup_intro">ターミナルを Keyguard に接続します。設定を選び、変更内容を確認してから、接続を確認してください。</string>
-    <string name="agent_auto_setup_unavailable">自動設定には、同梱の Keyguard CLI が必要です。利用できない場合は、手動設定の手順に従ってください。</string>
-    <string name="agent_auto_setup_unavailable_flatpak">Flatpak では、ホスト側のターミナルや SSH の設定を編集できません。以下のコマンドをホスト側のターミナルで実行してください。別途インストールした Keyguard CLI でも、<xliff:g id="command" example="keyguard agents setup">%1$s</xliff:g> で設定の確認と適用ができます。</string>
+    <string name="agent_auto_setup_intro">ターミナルを KeyVault に接続します。設定を選び、変更内容を確認してから、接続を確認してください。</string>
+    <string name="agent_auto_setup_unavailable">自動設定には、同梱の KeyVault CLI が必要です。利用できない場合は、手動設定の手順に従ってください。</string>
+    <string name="agent_auto_setup_unavailable_flatpak">Flatpak では、ホスト側のターミナルや SSH の設定を編集できません。以下のコマンドをホスト側のターミナルで実行してください。別途インストールした KeyVault CLI でも、<xliff:g id="command" example="keyvault agents setup">%1$s</xliff:g> で設定の確認と適用ができます。</string>
     <string name="agent_auto_setup_enable_required">自動設定を行う前に、設定で <xliff:g id="protocol" example="SSH">%1$s</xliff:g> エージェントを有効にしてください。</string>
     <string name="agent_auto_setup_configure_action">自動で設定</string>
     <string name="agent_auto_setup_undo_action">設定を元に戻す</string>
@@ -3732,12 +3732,12 @@
     <string name="agent_auto_setup_discard_message">選択内容は破棄されます。</string>
     <string name="agent_auto_setup_discard_action">破棄</string>
     <string name="agent_auto_setup_step_settings_title">設定を選択</string>
-    <string name="agent_auto_setup_step_settings_detail">Keyguard を使用する接続先とターミナルを選択してください。</string>
+    <string name="agent_auto_setup_step_settings_detail">KeyVault を使用する接続先とターミナルを選択してください。</string>
     <string name="agent_auto_setup_step_review_title">変更内容を確認</string>
     <string name="agent_auto_setup_step_review_detail">適用する前に、以下のファイルを確認してください。</string>
     <string name="agent_auto_setup_step_review_no_changes_detail">ファイルの変更は必要ありません。続行するには、エージェントとの接続を確認してください。</string>
     <string name="agent_auto_setup_step_undo_title">削除内容を確認</string>
-    <string name="agent_auto_setup_step_undo_detail">Keyguard が記録した設定を削除します。続行する前にファイルを確認してください。</string>
+    <string name="agent_auto_setup_step_undo_detail">KeyVault が記録した設定を削除します。続行する前にファイルを確認してください。</string>
     <string name="agent_auto_setup_step_run_title">セットアップを実行</string>
     <string name="agent_auto_setup_step_run_detail">ターミナルでコマンドを実行してください。ヘルパーが変更内容を表示し、適用する前に確認を求めます。</string>
     <string name="agent_auto_setup_step_check_title">接続を確認</string>
@@ -3761,20 +3761,20 @@
     <string name="agent_auto_setup_file_update_label">ファイルを更新</string>
     <string name="agent_auto_setup_file_remove_label">ファイルを削除</string>
     <string name="agent_auto_setup_ssh_note">SSH 設定は OpenSSH クライアントに適用されます。他のクライアントや ssh-add を使用するには、前の手順でシェルを選択する必要がある場合もあります。</string>
-    <string name="agent_auto_setup_gpg_note">選択したターミナルでは、Keyguard 専用の GnuPG ホームが使用されます。既存の公開鍵と信頼設定はコピーされません。使用する各キーの公開証明書をインポートしてください。</string>
+    <string name="agent_auto_setup_gpg_note">選択したターミナルでは、KeyVault 専用の GnuPG ホームが使用されます。既存の公開鍵と信頼設定はコピーされません。使用する各キーの公開証明書をインポートしてください。</string>
     <string name="agent_auto_setup_overrides_title">これらの行を確認</string>
-    <string name="agent_auto_setup_overrides_note">これらの行は同じ設定項目を指定しており、Keyguard の設定より優先される場合があります。別のエージェントを指定していないか確認してください。設定を取り消しても、これらの行は残ります。</string>
+    <string name="agent_auto_setup_overrides_note">これらの行は同じ設定項目を指定しており、KeyVault の設定より優先される場合があります。別のエージェントを指定していないか確認してください。設定を取り消しても、これらの行は残ります。</string>
     <string name="agent_auto_setup_conflicts_title">対応が必要です</string>
     <string name="agent_auto_setup_conflict_zdotdir"><xliff:g id="path" example="~/.zshenv">%1$s</xliff:g> で ZDOTDIR が設定されているため、Zsh が別の .zshrc を読み込む場合があります。Zsh を手動で設定するか、選択を解除してください。</string>
     <string name="agent_auto_setup_conflict_compiled_startup"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> には更新日時が未来のコンパイル済みコピーがあり、Zsh はそちらを読み込みます。そのコピーを削除または再コンパイルするか、Zsh の選択を解除してください。</string>
-    <string name="agent_auto_setup_conflict_changed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 内の Keyguard の設定が編集されています。手動で削除するか、記録された設定に戻してください。</string>
-    <string name="agent_auto_setup_conflict_unrecorded_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> にある Keyguard の設定には、元に戻すための記録がありません。手動で削除してください。</string>
+    <string name="agent_auto_setup_conflict_changed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 内の KeyVault の設定が編集されています。手動で削除するか、記録された設定に戻してください。</string>
+    <string name="agent_auto_setup_conflict_unrecorded_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> にある KeyVault の設定には、元に戻すための記録がありません。手動で削除してください。</string>
     <string name="agent_auto_setup_error_files_changed">変更内容の確認後にファイルが変更されました。変更内容を再確認してください。</string>
     <string name="agent_auto_setup_error_busy">別のエージェントのセットアップが実行中です。完了後にもう一度お試しください。</string>
-    <string name="agent_auto_setup_error_unsafe_file">Keyguard では <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> を安全に編集できません。詳細を確認し、ファイルを修正するか、手動で設定してください。</string>
-    <string name="agent_auto_setup_error_managed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> にある Keyguard の設定が記録と一致しません。手動で修正または削除してから、変更内容を再確認してください。</string>
+    <string name="agent_auto_setup_error_unsafe_file">KeyVault では <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> を安全に編集できません。詳細を確認し、ファイルを修正するか、手動で設定してください。</string>
+    <string name="agent_auto_setup_error_managed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> にある KeyVault の設定が記録と一致しません。手動で修正または削除してから、変更内容を再確認してください。</string>
     <string name="agent_auto_setup_error_no_powershell">PowerShell のプロファイルが見つかりませんでした。PowerShell をインストールするか、選択を解除してください。</string>
-    <string name="agent_auto_setup_error_update_required">Keyguard CLI とアプリのバージョンが異なります。Keyguard を更新してから、もう一度お試しください。</string>
+    <string name="agent_auto_setup_error_update_required">KeyVault CLI とアプリのバージョンが異なります。KeyVault を更新してから、もう一度お試しください。</string>
     <string name="agent_auto_setup_error_failed">エージェントのセットアップに失敗しました。詳細を確認してください。</string>
     <string name="agent_auto_setup_error_details_title">詳細</string>
     <string name="agent_auto_setup_no_changes">ファイルの変更は不要です。</string>
@@ -3782,13 +3782,13 @@
     <string name="agent_auto_setup_macos_shell_note">Bash または Zsh のターミナルでこれらのコマンドを実行してください。</string>
     <string name="agent_auto_setup_macos_gpg_prepare_title">GnuPG のホームディレクトリを準備</string>
     <string name="agent_auto_setup_macos_gpg_prepare_detail">GPG エージェントが有効な状態で、まずこのコマンドを実行し、その後に下のセットアップコマンドを実行してください。</string>
-    <string name="agent_auto_setup_external_unverified_note">Keyguard では、別のターミナルで実行されたコマンドを確認できません。続行しても、設定の成功が確認されたことにはなりません。</string>
+    <string name="agent_auto_setup_external_unverified_note">KeyVault では、別のターミナルで実行されたコマンドを確認できません。続行しても、設定の成功が確認されたことにはなりません。</string>
     <string name="agent_auto_setup_external_check_text">ヘルパーでセットアップの完了を確認したら、新しいターミナルを開いてこのコマンドを実行し、接続を確認してください。</string>
     <string name="agent_auto_setup_applied">設定を適用しました。</string>
     <string name="agent_auto_setup_undone">記録された設定を削除しました。新しいターミナルを開いてください。</string>
     <string name="agent_auto_setup_checking_status">エージェントへの接続を確認中…</string>
     <string name="agent_auto_setup_check_succeeded">エージェントへの接続を確認しました。</string>
-    <string name="agent_auto_setup_check_failed">設定は保存されましたが、エージェントから応答がありませんでした。エージェントが有効で、Keyguard のロックが解除されていることを確認してから、もう一度お試しください。</string>
+    <string name="agent_auto_setup_check_failed">設定は保存されましたが、エージェントから応答がありませんでした。エージェントが有効で、KeyVault のロックが解除されていることを確認してから、もう一度お試しください。</string>
     <string name="agent_auto_setup_check_retry_action">接続の確認を再試行</string>
     <string name="agent_auto_setup_diagnostics_title">接続の詳細</string>
     <string name="text_diff_title">ファイルの変更内容</string>
@@ -3816,7 +3816,7 @@
     <string name="client_certificate_remove">証明書を外す</string>
     <string name="client_certificate_remove_title">このアカウントからクライアント証明書を外しますか？</string>
     <string name="client_certificate_remove_note">サーバーがクライアント証明書を必要とする場合、このアカウントは同期できなくなる可能性があります。</string>
-    <string name="client_certificate_note">Keyguard は、このサーバーへの接続時にこの証明書を提示します。秘密鍵は暗号化された保管庫に保存されます。</string>
+    <string name="client_certificate_note">KeyVault は、このサーバーへの接続時にこの証明書を提示します。秘密鍵は暗号化された保管庫に保存されます。</string>
     <string name="client_certificate_saved">クライアント証明書を保存しました</string>
     <string name="client_certificate_removed">アカウントからクライアント証明書を外しました</string>
     <string name="client_certificate_conflict">証明書が別の場所で変更されました。この画面を開き直して、最新の証明書を編集してください。</string>
@@ -3837,7 +3837,7 @@
     <!-- Opens the certificate chooser of the operating system. -->
     <string name="client_certificate_system_choose">デバイスから選択</string>
     <string name="client_certificate_system_choose_text">このデバイスにインストールされている証明書</string>
-    <string name="client_certificate_system_note">Keyguard は、このサーバーへの接続時にこの証明書を提示します。秘密鍵はこのデバイスの証明書ストアに残ります。</string>
+    <string name="client_certificate_system_note">KeyVault は、このサーバーへの接続時にこの証明書を提示します。秘密鍵はこのデバイスの証明書ストアに残ります。</string>
     <!-- Status of a certificate that was removed from the operating system. -->
     <string name="client_certificate_system_missing">このデバイスでは利用できません</string>
     <string name="client_certificate_system_missing_note">この証明書はこのデバイスで利用できなくなりました。もう一度選択してください。</string>
@@ -3846,7 +3846,7 @@
     <!-- Compact counts. %1$s is an already localized number with at most one decimal place. -->
     <string name="passkey_hybrid_title">別のデバイスでパスキーを使用</string>
     <string name="passkey_hybrid_intro_title">近くのコンピューターでログイン</string>
-    <string name="passkey_hybrid_intro_text">別のデバイスのブラウザーでログインするか、パスキーを作成します。そのデバイスに Keyguard をインストールする必要はありません。</string>
+    <string name="passkey_hybrid_intro_text">別のデバイスのブラウザーでログインするか、パスキーを作成します。そのデバイスに KeyVault をインストールする必要はありません。</string>
     <string name="passkey_hybrid_step_1_title">別のデバイスを選択</string>
     <string name="passkey_hybrid_step_1_text">コンピューターのパスキー画面で「別のデバイスを使用」を選択します。</string>
     <string name="passkey_hybrid_step_2_title">QR コードをスキャン</string>
@@ -3893,7 +3893,7 @@
     <string name="passkey_hybrid_error_connection_title">接続が終了しました</string>
     <string name="passkey_hybrid_error_connection">両方のデバイスでインターネット接続と Bluetooth を確認してから、新しい QR コードをスキャンしてください。</string>
     <string name="app_link_hero_title">デバイス間で同期</string>
-    <string name="app_link_hero_text">デバイスに Keyguard をリンクすると、メール転送やワードリストなどのアプリ設定をデバイス間で同期できます。</string>
+    <string name="app_link_hero_text">デバイスに KeyVault をリンクすると、メール転送やワードリストなどのアプリ設定をデバイス間で同期できます。</string>
     <string name="app_link_premium_note">デバイスをリンクするには、Premium を購入するか、リレーサーバーを自分でホストしてください。</string>
     <string name="app_link_link_device_title">デバイスをリンク</string>
     <string name="app_link_link_device_text">ここにコードを表示するか、他のデバイスのコードをスキャンします。</string>
@@ -3933,7 +3933,7 @@
     <string name="app_link_removed_relink_text">このデバイスは削除されました。再接続するには、このデバイスのリンクを解除してから、もう一度リンクしてください。</string>
     <string name="app_link_authority_password_title">アプリのパスワードを入力</string>
     <string name="app_link_connection_title">リレーサーバー</string>
-    <string name="app_link_connection_default_relay">Keyguard リレー</string>
+    <string name="app_link_connection_default_relay">KeyVault リレー</string>
     <string name="app_link_connection_lan_off">ローカルネットワークはオフ</string>
     <string name="app_link_connection_relay_url_label">リレー URL</string>
     <string name="app_link_connection_relay_url_hint">デフォルトのリレーを使うには、リレー URL を空のままにします。カスタム URL は wss:// または https:// で始まります。</string>
@@ -3952,7 +3952,7 @@
     <string name="app_link_status_relay_connecting">リレーに接続中</string>
     <string name="app_link_status_relay_connected">リレーに接続済み</string>
     <string name="app_link_status_relay_failed">リレーに接続できません</string>
-    <string name="app_link_status_relay_incompatible">このリレーは、この Keyguard のバージョンに対応していません</string>
+    <string name="app_link_status_relay_incompatible">このリレーは、この KeyVault のバージョンに対応していません</string>
     <string name="app_link_status_relay_storage_active">リレーストレージはオンです</string>
     <string name="app_link_status_relay_storage_unsupported">このリレーはリレーストレージに対応していません</string>
     <string name="app_link_status_relay_storage_starting">リレーストレージをオンにしています…</string>
@@ -3962,7 +3962,7 @@
     <string name="app_link_how_pair_title">ペアリング</string>
     <string name="app_link_how_pair_text">一方のデバイスにコードを表示し、もう一方でスキャンします。その後、両方に同じ 6 桁の数字が表示されていることを確認します。</string>
     <string name="app_link_how_sync_title">同期</string>
-    <string name="app_link_how_sync_text">デバイスは、両方で Keyguard が開いてロック解除されている間、またはリレーストレージ経由で同期します。同期する内容はデバイスごとに選べ、オフにした項目はそのデバイスにのみ残ります。</string>
+    <string name="app_link_how_sync_text">デバイスは、両方で KeyVault が開いてロック解除されている間、またはリレーストレージ経由で同期します。同期する内容はデバイスごとに選べ、オフにした項目はそのデバイスにのみ残ります。</string>
     <string name="app_link_how_privacy_title">プライバシー</string>
     <string name="app_link_how_privacy_text">すべてエンドツーエンドで暗号化されるため、読み取れるのはあなたのデバイスだけです。</string>
     <string name="app_link_how_security_title">セキュリティ</string>
@@ -3971,7 +3971,7 @@
     <string name="app_link_pairing_method_scan_text">カメラを使うか、コードをテキストとして貼り付けます。</string>
     <string name="app_link_pairing_method_show_title">コードを表示</string>
     <string name="app_link_pairing_method_show_text">もう一方のデバイスがカメラでスキャンします。</string>
-    <string name="app_link_pairing_as"><xliff:g id="relay" example="Keyguard relay">%2$s</xliff:g> 経由で <xliff:g id="device" example="Pixel 9">%1$s</xliff:g> としてペアリング中</string>
+    <string name="app_link_pairing_as"><xliff:g id="relay" example="KeyVault relay">%2$s</xliff:g> 経由で <xliff:g id="device" example="Pixel 9">%1$s</xliff:g> としてペアリング中</string>
     <string name="app_link_pairing_starting_text">準備中…</string>
     <string name="app_link_pairing_show_code_text">このコードをもう一方のデバイスでスキャンするか、そちらにコピーしてください。</string>
     <string name="app_link_pairing_code_sensitive_note">このコードは、ご自身のデバイスにのみ表示してください。デバイスが参加する前に、毎回承認します。</string>
@@ -3998,11 +3998,11 @@
     <string name="app_link_pairing_error_expired">コードの有効期限が切れました。</string>
     <string name="app_link_pairing_error_rejected">もう一方のデバイスがペアリングを拒否しました。</string>
     <string name="app_link_pairing_error_mismatch">数字が一致しませんでした。何も共有されていません。</string>
-    <string name="app_link_pairing_error_update_required">このデバイスの Keyguard を更新してから、もう一度ペアリングしてください。</string>
-    <string name="app_link_pairing_error_peer_update_required">もう一方のデバイスの Keyguard を更新してから、もう一度ペアリングしてください。</string>
+    <string name="app_link_pairing_error_update_required">このデバイスの KeyVault を更新してから、もう一度ペアリングしてください。</string>
+    <string name="app_link_pairing_error_peer_update_required">もう一方のデバイスの KeyVault を更新してから、もう一度ペアリングしてください。</string>
     <string name="app_link_pairing_error_network">デバイス同士が接続できませんでした。</string>
     <string name="app_link_pairing_error_cancelled">ペアリングはキャンセルされました。</string>
-    <string name="app_link_pairing_error_invalid_code">Keyguard のペアリングコードではありません。</string>
+    <string name="app_link_pairing_error_invalid_code">KeyVault のペアリングコードではありません。</string>
     <string name="app_link_pairing_error_wrong_kind">このコードは別の種類のペアリング用です。両方のデバイスで同じオプションを使用してください。</string>
     <string name="app_link_pairing_error_already_linked">両方のデバイスがすでに別のデバイスとリンクされています。どちらか一方のリンクを先に解除してください。</string>
     <string name="app_link_pairing_error_linked_together">これらのデバイスはすでにリンクされています。</string>
@@ -4018,30 +4018,30 @@
     <string name="app_link_alert_removed_with_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> は、追加したデバイスとともに削除されました。</string>
     <string name="app_link_alert_left_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> がリンクから抜けました。</string>
     <!-- Temporary browser access and one-time web transfers. The phone displays the digits. -->
-    <string name="vault_share_password_safety_note">アプリのパスワードは、このデバイスの Keyguard 以外には入力しないでください。</string>
+    <string name="vault_share_password_safety_note">アプリのパスワードは、このデバイスの KeyVault 以外には入力しないでください。</string>
     <string name="vault_share_confirm_button">はい、続行</string>
     <string name="vault_share_cancel_button">いいえ、キャンセル</string>
     <string name="vault_share_time_remaining">残り <xliff:g id="time" example="2:59">%1$s</xliff:g></string>
     <string name="vault_share_encryption_title">エンドツーエンド暗号化</string>
     <string name="vault_share_verify_step_title">接続を確認</string>
-    <string name="vault_share_relay_note">Keyguard リレー経由で接続します</string>
+    <string name="vault_share_relay_note">KeyVault リレー経由で接続します</string>
     <!-- Share with a browser. The phone reviews each login request, even during timed access. -->
     <string name="phone_share_title">ブラウザーと共有</string>
     <string name="phone_share_scan_title">スマートフォンからログイン情報を入力</string>
-    <string name="phone_share_intro_text">Keyguard 拡張機能を一時的に接続します。入力のたびにスマートフォンで承認します。</string>
-    <string name="phone_share_scan_step_title">Keyguard 拡張機能を開く</string>
+    <string name="phone_share_intro_text">KeyVault 拡張機能を一時的に接続します。入力のたびにスマートフォンで承認します。</string>
+    <string name="phone_share_scan_step_title">KeyVault 拡張機能を開く</string>
     <string name="phone_share_scan_text">信頼できるコンピューターで「<xliff:g id="action" example="Use phone">%1$s</xliff:g>」を選択し、求められた場合は「<xliff:g id="show" example="Show QR code">%2$s</xliff:g>」を選択してください。</string>
     <string name="phone_share_check_step_title">QR コードを確認</string>
     <string name="phone_share_verify_step_text">QR コードをスキャンし、6 桁の数字を拡張機能に入力してから、スマートフォンで確認してください。</string>
     <string name="phone_share_scanned_verify_step_text">6 桁の数字を拡張機能に入力してから、スマートフォンで確認してください。</string>
     <string name="phone_share_fill_step_text">ログインページで入力をリクエストします。アドレスを確認して、スマートフォンでログイン情報を選択してください。</string>
-    <string name="phone_share_encryption_text">Keyguard リレーはログイン情報を読み取れません。アクセスの終了後も、ブラウザーにパスワードが残る場合があります。</string>
-    <string name="phone_share_scan_warning">Keyguard 拡張機能のコードだけをスキャンしてください。ウェブサイトやメッセージのコードは絶対に使用しないでください。</string>
-    <string name="phone_share_code_title">この数字を Keyguard 拡張機能に入力してください。</string>
+    <string name="phone_share_encryption_text">KeyVault リレーはログイン情報を読み取れません。アクセスの終了後も、ブラウザーにパスワードが残る場合があります。</string>
+    <string name="phone_share_scan_warning">KeyVault 拡張機能のコードだけをスキャンしてください。ウェブサイトやメッセージのコードは絶対に使用しないでください。</string>
+    <string name="phone_share_code_title">この数字を KeyVault 拡張機能に入力してください。</string>
     <string name="phone_share_confirm_title">入力したコードは拡張機能で受け入れられましたか？</string>
     <string name="phone_share_ready_title">リクエストの受付準備完了</string>
-    <string name="phone_share_ready_text">この画面を開いたままにしてください。ログインページで、スマートフォンからの入力を Keyguard 拡張機能に依頼してください。</string>
-    <string name="phone_share_ready_background_text">ログインページで、スマートフォンからの入力を Keyguard 拡張機能に依頼してください。各リクエストは通知をタップして確認します。保管庫をロックするとアクセスは終了します。</string>
+    <string name="phone_share_ready_text">この画面を開いたままにしてください。ログインページで、スマートフォンからの入力を KeyVault 拡張機能に依頼してください。</string>
+    <string name="phone_share_ready_background_text">ログインページで、スマートフォンからの入力を KeyVault 拡張機能に依頼してください。各リクエストは通知をタップして確認します。保管庫をロックするとアクセスは終了します。</string>
     <string name="phone_share_fill">スマートフォンから入力</string>
     <string name="phone_share_origin_warning">ブラウザーのアドレスバーでアドレスを確認してください。拡張機能が報告したアドレスは、スマートフォンでは検証できません。</string>
     <string name="phone_share_choose_login_title">ログイン情報を選択</string>
@@ -4059,7 +4059,7 @@
     <!-- Send to web. Send is a one-time action here, separate from Bitwarden Send. -->
     <string name="web_share_title">ウェブに送信</string>
     <string name="web_share_scan_title">アイテムをブラウザーに送信</string>
-    <string name="web_share_intro_text">選択したフィールドと添付ファイルのコピーを 1 回だけ共有します。コンピューターに Keyguard をインストールする必要はありません。</string>
+    <string name="web_share_intro_text">選択したフィールドと添付ファイルのコピーを 1 回だけ共有します。コンピューターに KeyVault をインストールする必要はありません。</string>
     <string name="web_share_scan_step_title">受信ページを開く</string>
     <string name="web_share_address_step_title">アドレスを確認</string>
     <string name="web_share_verify_step_text">QR コードをスキャンし、スマートフォンに表示された 6 桁の数字をページに入力してから、スマートフォンで確認してください。</string>
@@ -4067,10 +4067,10 @@
     <string name="web_share_send_step_title">確認して送信</string>
     <string name="web_share_send_step_text">アイテムを 1 つ選択し、共有するフィールドと添付ファイルを確認してから、「1 回だけ送信」をタップしてください。</string>
     <string name="web_share_selected_step_text">選択内容を確認して、「1 回だけ送信」をタップしてください。</string>
-    <string name="web_share_encryption_text">選択内容はスマートフォンで暗号化され、ブラウザーのタブで復号されます。Keyguard リレーはその内容を読み取れません。</string>
-    <string name="web_share_scan_text">信頼できるコンピューターで <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> を開き、QR コードを表示してください。</string>
-    <string name="web_share_code_title"><xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> でこの 6 桁の数字を入力してください。</string>
-    <string name="web_share_confirm_title"><xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> のページはコードを受け入れましたか？</string>
+    <string name="web_share_encryption_text">選択内容はスマートフォンで暗号化され、ブラウザーのタブで復号されます。KeyVault リレーはその内容を読み取れません。</string>
+    <string name="web_share_scan_text">信頼できるコンピューターで <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> を開き、QR コードを表示してください。</string>
+    <string name="web_share_code_title"><xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> でこの 6 桁の数字を入力してください。</string>
+    <string name="web_share_confirm_title"><xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> のページはコードを受け入れましたか？</string>
     <string name="web_share_pick_text">アイテムを 1 つ選択してください。送信するフィールドと添付ファイルは次に選択します。</string>
     <string name="web_share_search_placeholder">アイテムを検索</string>
     <string name="web_share_unlock_text">このアイテムから共有する内容を選択するには、本人確認を行ってください。</string>
@@ -4085,9 +4085,9 @@
     <string name="web_share_empty_note">フィールドまたは添付ファイルを 1 つ以上選択してください。</string>
     <string name="web_share_selection_summary"><xliff:g id="fields" example="2 fields">%1$s</xliff:g> · <xliff:g id="attachments" example="1 attachment">%2$s</xliff:g></string>
     <string name="web_share_size_estimate">推定ファイルサイズ · <xliff:g id="size" example="2.5 MiB">%1$s</xliff:g></string>
-    <string name="web_share_size_warning">ファイルが <xliff:g id="size" example="10 MiB">%1$s</xliff:g> を超える可能性があります。Keyguard は送信前に実際のサイズを確認します。</string>
+    <string name="web_share_size_warning">ファイルが <xliff:g id="size" example="10 MiB">%1$s</xliff:g> を超える可能性があります。KeyVault は送信前に実際のサイズを確認します。</string>
     <string name="web_share_review_title">選択内容を確認</string>
-    <string name="web_share_review_warning">アドレスバーに <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> と表示されていることを確認してください。</string>
+    <string name="web_share_review_warning">アドレスバーに <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> と表示されていることを確認してください。</string>
     <string name="web_share_copy_note">送信したものはすべて、ブラウザーにコピーが残る場合があります。</string>
     <string name="web_share_send_button">1 回だけ送信</string>
     <string name="web_share_background_button">バックグラウンドで続行</string>
@@ -4106,23 +4106,23 @@
     <string name="web_share_uncertain_text">アイテムは届いている可能性があります。再試行する前にブラウザーを確認してください。</string>
     <!-- Browser extension: the name and description in the browser's extension list -->
     <!-- Only the desktop app can fill one-time passwords and payment cards. -->
-    <string name="browser_extension_description">Keyguard デスクトップアプリから、ログイン情報、ワンタイムパスワード、支払いカードを入力します。</string>
+    <string name="browser_extension_description">KeyVault デスクトップアプリから、ログイン情報、ワンタイムパスワード、支払いカードを入力します。</string>
     <!-- Browser extension. The toolbar popup, form suggestions and setup tab connect to a phone temporarily. -->
-    <string name="browser_extension_phone_setup_title">このブラウザーで Keyguard を使用</string>
-    <string name="browser_extension_phone_setup_text">デスクトップアプリとペアリングするか、Keyguard リレー経由でスマートフォンを一時的に接続します。</string>
+    <string name="browser_extension_phone_setup_title">このブラウザーで KeyVault を使用</string>
+    <string name="browser_extension_phone_setup_text">デスクトップアプリとペアリングするか、KeyVault リレー経由でスマートフォンを一時的に接続します。</string>
     <string name="browser_extension_phone_use_button">スマートフォンを使用</string>
     <string name="browser_extension_phone_show_qr_button">QR コードを表示</string>
-    <string name="browser_extension_phone_inline_setup_text">Keyguard のタブが開きます。スマートフォンでその QR コードをスキャンしてから、このページに戻ってください。</string>
+    <string name="browser_extension_phone_inline_setup_text">KeyVault のタブが開きます。スマートフォンでその QR コードをスキャンしてから、このページに戻ってください。</string>
     <string name="browser_extension_phone_connecting_title">スマートフォンに接続中…</string>
     <string name="browser_extension_phone_scan_title">スマートフォンでスキャン</string>
-    <string name="browser_extension_phone_scan_text">スマートフォンの Keyguard で保管庫の QR スキャナーを開き、このコードをスキャンしてください。</string>
-    <string name="browser_extension_phone_scan_warning">Keyguard 拡張機能は、信頼できるコンピューターでのみ使用してください。ウェブサイトやメッセージのコードは絶対にスキャンしないでください。アクセスの終了後も、ブラウザーにパスワードが残る場合があります。</string>
+    <string name="browser_extension_phone_scan_text">スマートフォンの KeyVault で保管庫の QR スキャナーを開き、このコードをスキャンしてください。</string>
+    <string name="browser_extension_phone_scan_warning">KeyVault 拡張機能は、信頼できるコンピューターでのみ使用してください。ウェブサイトやメッセージのコードは絶対にスキャンしないでください。アクセスの終了後も、ブラウザーにパスワードが残る場合があります。</string>
     <string name="browser_extension_phone_code_title">スマートフォンに表示された 6 桁の数字を入力してください。</string>
     <string name="browser_extension_phone_confirm_title">スマートフォンで接続を確認してください。</string>
-    <string name="browser_extension_phone_confirm_text">コードが受け入れられました。スマートフォンの Keyguard で接続を確認してください。</string>
+    <string name="browser_extension_phone_confirm_text">コードが受け入れられました。スマートフォンの KeyVault で接続を確認してください。</string>
     <string name="browser_extension_phone_connected_title">スマートフォンに接続しました</string>
-    <string name="browser_extension_phone_connected_text">ログインページに戻ってください。候補または Keyguard のツールバーポップアップで、スマートフォンからの入力を選択してください。</string>
-    <string name="browser_extension_phone_close_tab_note">スマートフォンで Keyguard を開いたままにしてください。このタブを閉じても接続は維持されます。</string>
+    <string name="browser_extension_phone_connected_text">ログインページに戻ってください。候補または KeyVault のツールバーポップアップで、スマートフォンからの入力を選択してください。</string>
+    <string name="browser_extension_phone_close_tab_note">スマートフォンで KeyVault を開いたままにしてください。このタブを閉じても接続は維持されます。</string>
     <string name="browser_extension_phone_close_tab_button">タブを閉じる</string>
     <string name="browser_extension_phone_url_note">入力をリクエストすると、ページの完全なアドレスがスマートフォンに送信されます。</string>
     <string name="browser_extension_phone_fill_site_text"><xliff:g id="site" example="https://example.com">%1$s</xliff:g> でログイン情報を入力</string>
@@ -4134,7 +4134,7 @@
     <string name="browser_extension_phone_filled_title">ログイン情報を入力しました</string>
     <string name="browser_extension_phone_fill_error">このページに入力できませんでした。</string>
     <string name="browser_extension_phone_failed_title">接続に失敗しました</string>
-    <string name="browser_extension_phone_disconnected_text">再接続するには、ブラウザーのツールバーから Keyguard 拡張機能を開き、もう一度スマートフォンの使用を選択してください。</string>
+    <string name="browser_extension_phone_disconnected_text">再接続するには、ブラウザーのツールバーから KeyVault 拡張機能を開き、もう一度スマートフォンの使用を選択してください。</string>
     <string name="browser_extension_phone_new_code_button">新しいコード</string>
     <!-- These countdowns describe different deadlines. The time is formatted as minutes and seconds. -->
     <string name="browser_extension_phone_code_timer">コードの有効期限まであと <xliff:g id="time" example="1:30">%1$s</xliff:g></string>
@@ -4142,66 +4142,66 @@
     <string name="browser_extension_phone_review_timer"><xliff:g id="time" example="1:30">%1$s</xliff:g> 以内に確認してください</string>
     <string name="browser_extension_phone_access_timer">アクセス終了まであと <xliff:g id="time" example="1:30">%1$s</xliff:g></string>
     <string name="browser_extension_connector_missing_title">コネクターが未インストール</string>
-    <string name="browser_extension_connector_missing_text">Keyguard デスクトップアプリで、設定 → 自動入力 → ブラウザー拡張機能 をオンにしてください。</string>
-    <string name="browser_extension_app_unavailable_title">Keyguard が起動していません</string>
-    <string name="browser_extension_app_unavailable_text">Keyguard デスクトップアプリを開いてください。</string>
+    <string name="browser_extension_connector_missing_text">KeyVault デスクトップアプリで、設定 → 自動入力 → ブラウザー拡張機能 をオンにしてください。</string>
+    <string name="browser_extension_app_unavailable_title">KeyVault が起動していません</string>
+    <string name="browser_extension_app_unavailable_text">KeyVault デスクトップアプリを開いてください。</string>
     <string name="browser_extension_integration_disabled_title">ブラウザー拡張機能がオフです</string>
-    <string name="browser_extension_integration_disabled_text">Keyguard アプリで、設定 → 自動入力 → ブラウザー拡張機能 をオンにしてください。</string>
+    <string name="browser_extension_integration_disabled_text">KeyVault アプリで、設定 → 自動入力 → ブラウザー拡張機能 をオンにしてください。</string>
     <string name="browser_extension_update_required_title">コネクターの更新が必要です</string>
-    <string name="browser_extension_update_required_text">Keyguard アプリを更新してから、開いてください。</string>
-    <string name="browser_extension_extension_update_required_title">Keyguard 拡張機能を更新してください</string>
-    <string name="browser_extension_extension_update_required_text">この拡張機能のバージョンは、Keyguard アプリでサポートされなくなりました。拡張機能を更新してください。</string>
-    <string name="browser_extension_app_update_required_title">Keyguard アプリを更新してください</string>
+    <string name="browser_extension_update_required_text">KeyVault アプリを更新してから、開いてください。</string>
+    <string name="browser_extension_extension_update_required_title">KeyVault 拡張機能を更新してください</string>
+    <string name="browser_extension_extension_update_required_text">この拡張機能のバージョンは、KeyVault アプリでサポートされなくなりました。拡張機能を更新してください。</string>
+    <string name="browser_extension_app_update_required_title">KeyVault アプリを更新してください</string>
     <string name="browser_extension_app_update_required_text">デスクトップアプリがブラウザーのペアリングを読み取れません。アプリを更新してから再試行すると、既存のペアリングを使えます。</string>
     <string name="browser_extension_unverified_host_title">コネクターが未検証です</string>
-    <string name="browser_extension_unverified_host_text">Keyguard がブラウザーコネクターを拒否しました。アプリに同梱されているものではありません。Keyguard アプリを開いて修復してください。</string>
+    <string name="browser_extension_unverified_host_text">KeyVault がブラウザーコネクターを拒否しました。アプリに同梱されているものではありません。KeyVault アプリを開いて修復してください。</string>
     <string name="browser_extension_too_many_sessions_title">接続中のブラウザーが多すぎます</string>
-    <string name="browser_extension_too_many_sessions_text">別のブラウザーで Keyguard を閉じてから、もう一度お試しください。</string>
+    <string name="browser_extension_too_many_sessions_text">別のブラウザーで KeyVault を閉じてから、もう一度お試しください。</string>
     <string name="browser_extension_wasm_unavailable_title">WebAssembly がブロックされています</string>
-    <string name="browser_extension_wasm_unavailable_text">Keyguard は暗号化に WebAssembly を必要とします。ブラウザーの設定でこの拡張機能に対して許可してから、ブラウザーを再起動してください。</string>
-    <string name="browser_extension_websocket_unavailable_title">Keyguard に接続できません</string>
-    <string name="browser_extension_websocket_unavailable_text">Keyguard デスクトップアプリを開き、設定 → 自動入力 → ブラウザー拡張機能 で「WebSocket で接続」をオンにしてください。</string>
-    <string name="browser_extension_not_paired_title">Keyguard とペアリング</string>
+    <string name="browser_extension_wasm_unavailable_text">KeyVault は暗号化に WebAssembly を必要とします。ブラウザーの設定でこの拡張機能に対して許可してから、ブラウザーを再起動してください。</string>
+    <string name="browser_extension_websocket_unavailable_title">KeyVault に接続できません</string>
+    <string name="browser_extension_websocket_unavailable_text">KeyVault デスクトップアプリを開き、設定 → 自動入力 → ブラウザー拡張機能 で「WebSocket で接続」をオンにしてください。</string>
+    <string name="browser_extension_not_paired_title">KeyVault とペアリング</string>
     <string name="browser_extension_verify_pairing_title">ブラウザーのペアリングを検証</string>
-    <string name="browser_extension_verify_pairing_code">このブラウザーに対して Keyguard に同じコードが表示されていますか？</string>
+    <string name="browser_extension_verify_pairing_code">このブラウザーに対して KeyVault に同じコードが表示されていますか？</string>
     <string name="browser_extension_verify_pairing_mismatch">コードが一致しませんでした。検証を中止しました。</string>
-    <string name="browser_extension_not_paired_text">ログイン情報を入力するには、このブラウザーを Keyguard デスクトップアプリとペアリングしてください。</string>
+    <string name="browser_extension_not_paired_text">ログイン情報を入力するには、このブラウザーを KeyVault デスクトップアプリとペアリングしてください。</string>
     <string name="browser_extension_pair_button">ペアリング</string>
     <string name="browser_extension_pairing_code_title">コードを比較</string>
-    <string name="browser_extension_pairing_code_text">Keyguard にペアリングリクエストが表示されています。同じコードが表示されている場合のみ承認してください。</string>
-    <string name="browser_extension_pairing_code_websocket_text">Keyguard にペアリングリクエストが表示されています。同じコードが表示されていますか？</string>
-    <string name="browser_extension_pairing_code_match_button">Keyguard にこのコードが表示されている</string>
+    <string name="browser_extension_pairing_code_text">KeyVault にペアリングリクエストが表示されています。同じコードが表示されている場合のみ承認してください。</string>
+    <string name="browser_extension_pairing_code_websocket_text">KeyVault にペアリングリクエストが表示されています。同じコードが表示されていますか？</string>
+    <string name="browser_extension_pairing_code_match_button">KeyVault にこのコードが表示されている</string>
     <string name="browser_extension_pairing_code_mismatch_button">一致しない</string>
     <string name="browser_extension_error_pairing_mismatch">コードが一致しませんでした。このブラウザーはペアリングされていません。</string>
-    <string name="browser_extension_key_mismatch_title">Keyguard のキーが変更されました</string>
-    <string name="browser_extension_provisional_key_mismatch_text">接続中に Keyguard のキーが変更されました。再試行する前に、正しいアプリが実行されていることを確認してください。</string>
-    <string name="browser_extension_key_mismatch_text">応答したアプリは、このブラウザーがペアリングしたものではありません。Keyguard を再インストールしておらず、このブラウザーをそこから削除してもいない場合、接続が傍受されている可能性があります。</string>
+    <string name="browser_extension_key_mismatch_title">KeyVault のキーが変更されました</string>
+    <string name="browser_extension_provisional_key_mismatch_text">接続中に KeyVault のキーが変更されました。再試行する前に、正しいアプリが実行されていることを確認してください。</string>
+    <string name="browser_extension_key_mismatch_text">応答したアプリは、このブラウザーがペアリングしたものではありません。KeyVault を再インストールしておらず、このブラウザーをそこから削除してもいない場合、接続が傍受されている可能性があります。</string>
     <string name="browser_extension_pair_again_button">再ペアリング</string>
     <string name="browser_extension_locked_text">保管庫がロックされています。ログイン情報を入力するにはロックを解除してください。</string>
-    <string name="browser_extension_unlock_pending_text">Keyguard アプリで保管庫のロックを解除してください。</string>
-    <string name="browser_extension_page_unsupported_text">Keyguard はこのページでは入力できません。</string>
-    <string name="browser_extension_site_blocked_text">このサイトはブロックした URI に一致します。Keyguard はここでは入力しません。</string>
+    <string name="browser_extension_unlock_pending_text">KeyVault アプリで保管庫のロックを解除してください。</string>
+    <string name="browser_extension_page_unsupported_text">KeyVault はこのページでは入力できません。</string>
+    <string name="browser_extension_site_blocked_text">このサイトはブロックした URI に一致します。KeyVault はここでは入力しません。</string>
     <string name="browser_extension_fill_button">入力</string>
     <string name="browser_extension_open_new_tab">新しいタブで開く</string>
     <string name="browser_extension_more_links">さらに表示</string>
-    <string name="browser_extension_no_favorites">Keyguard でウェブアドレスのあるログイン情報をお気に入りにすると、ここに表示されます。</string>
+    <string name="browser_extension_no_favorites">KeyVault でウェブアドレスのあるログイン情報をお気に入りにすると、ここに表示されます。</string>
     <!-- Browser extension: goes back from an item's details to the list in a narrow popup -->
     <string name="browser_extension_back">戻る</string>
-    <string name="browser_extension_error_user_denied">Keyguard で拒否されました。</string>
-    <string name="browser_extension_error_approval_timeout">Keyguard でリクエストがタイムアウトしました。</string>
+    <string name="browser_extension_error_user_denied">KeyVault で拒否されました。</string>
+    <string name="browser_extension_error_approval_timeout">KeyVault でリクエストがタイムアウトしました。</string>
     <string name="browser_extension_error_vault_locked">保管庫がロックされています。</string>
-    <string name="browser_extension_error_not_supported">このバージョンの Keyguard ではサポートされていません。</string>
-    <string name="browser_extension_error_not_allowed">Keyguard がリクエストを拒否しました。</string>
-    <string name="browser_extension_error_busy">Keyguard はビジー状態です。もう一度お試しください。</string>
+    <string name="browser_extension_error_not_supported">このバージョンの KeyVault ではサポートされていません。</string>
+    <string name="browser_extension_error_not_allowed">KeyVault がリクエストを拒否しました。</string>
+    <string name="browser_extension_error_busy">KeyVault はビジー状態です。もう一度お試しください。</string>
     <string name="browser_extension_key_exchange">接続のセキュリティ · %1$s</string>
-    <string name="browser_extension_suite_error_text">暗号化方式で合意できませんでした。Keyguard と拡張機能の両方が最新であることを確認してから、再試行してください。</string>
-    <string name="browser_extension_error_disconnected">Keyguard との接続が切断されました。</string>
-    <string name="browser_extension_pair_locked_text">アプリで Keyguard のロックを解除してから、ペアリングしてください。</string>
+    <string name="browser_extension_suite_error_text">暗号化方式で合意できませんでした。KeyVault と拡張機能の両方が最新であることを確認してから、再試行してください。</string>
+    <string name="browser_extension_error_disconnected">KeyVault との接続が切断されました。</string>
+    <string name="browser_extension_pair_locked_text">アプリで KeyVault のロックを解除してから、ペアリングしてください。</string>
     <string name="browser_extension_unconfirmed_title">このブラウザーを確認</string>
-    <string name="browser_extension_unconfirmed_text">Keyguard は起動するたびに、このブラウザーの確認を求めます。</string>
+    <string name="browser_extension_unconfirmed_text">KeyVault は起動するたびに、このブラウザーの確認を求めます。</string>
     <string name="browser_extension_confirm_button">確認</string>
-    <string name="browser_extension_confirm_code_text">Keyguard に確認リクエストが表示されています。同じコードが表示されている場合のみ承認してください。</string>
-    <string name="browser_extension_error_unauthorized">先に Keyguard のポップアップでこのブラウザーを確認してください。</string>
+    <string name="browser_extension_confirm_code_text">KeyVault に確認リクエストが表示されています。同じコードが表示されている場合のみ承認してください。</string>
+    <string name="browser_extension_error_unauthorized">先に KeyVault のポップアップでこのブラウザーを確認してください。</string>
     <!-- Browser extension: the description of the keyboard shortcut in the browser's shortcut settings -->
     <string name="browser_extension_command_fill_login">ログイン情報を入力</string>
     <string name="browser_extension_alias_create">メールエイリアスを作成</string>
@@ -4211,16 +4211,16 @@
     <string name="browser_extension_alias_recent">最近のメールエイリアス</string>
     <string name="browser_extension_alias_providers">メールエイリアスプロバイダー</string>
     <string name="browser_extension_alias_empty">メールエイリアスプロバイダーが追加されていません</string>
-    <string name="browser_extension_alias_setup">Keyguard で「パス生成」メニューを開き、エイリアスプロバイダーの連携を追加してください。</string>
+    <string name="browser_extension_alias_setup">KeyVault で「パス生成」メニューを開き、エイリアスプロバイダーの連携を追加してください。</string>
     <string name="browser_extension_alias_private">プライベートウィンドウを閉じても、メールエイリアスは有効なままです。</string>
     <string name="browser_extension_alias_failure">作成を確認できませんでした。別のエイリアスを作成する前に、エイリアスプロバイダーを確認してください。</string>
     <string name="browser_extension_alias_copy">メールエイリアスを作成してコピー</string>
     <string name="browser_extension_alias_creating">メールエイリアスを作成中…</string>
     <string name="browser_extension_menu_generate_password">パスワードを生成</string>
     <string name="browser_extension_show_all_items">すべてのアイテムを表示</string>
-    <string name="browser_extension_filtered_logins_truncated">読み込み済みの候補のみが絞り込まれます。すべてのログイン情報を検索するには Keyguard を開いてください。</string>
-    <string name="browser_extension_suggestions_shown">Keyguard の候補が表示されています。下矢印キーを押して閲覧します。</string>
-    <string name="browser_extension_menu_available">Keyguard の自動入力が利用できます。下矢印キーを押してメニューを開きます。</string>
+    <string name="browser_extension_filtered_logins_truncated">読み込み済みの候補のみが絞り込まれます。すべてのログイン情報を検索するには KeyVault を開いてください。</string>
+    <string name="browser_extension_suggestions_shown">KeyVault の候補が表示されています。下矢印キーを押して閲覧します。</string>
+    <string name="browser_extension_menu_available">KeyVault の自動入力が利用できます。下矢印キーを押してメニューを開きます。</string>
     <string name="browser_extension_menu_fill_totp">ワンタイムパスワードを入力</string>
     <string name="browser_extension_menu_no_totp">一致するワンタイムパスワードがありません</string>
     <!-- Browser extension: the popup button and the inline menu row that open the app's window with a new login for the page -->
@@ -4229,13 +4229,13 @@
     <string name="browser_extension_last_used">最終使用</string>
     <!-- Browser extension: the popup searches the whole vault -->
     <string name="browser_extension_search_empty">ログイン情報が見つかりません</string>
-    <!-- Browser extension: marks a search result whose URIs don’t match the page; Keyguard asks before it fills it -->
+    <!-- Browser extension: marks a search result whose URIs don’t match the page; KeyVault asks before it fills it -->
     <string name="browser_extension_search_unmatched">このサイトには保存されていません</string>
-    <string name="browser_extension_save_title">このログイン情報を Keyguard に保存しますか？</string>
+    <string name="browser_extension_save_title">このログイン情報を KeyVault に保存しますか？</string>
     <string name="browser_extension_save_not_now">今はしない</string>
     <string name="browser_extension_save_never">このサイトでは保存しない</string>
     <!-- Browser extension options: the menu that the extension shows next to login and payment fields -->
-    <string name="browser_extension_options_inline_menu_title">フォーム欄に Keyguard アイコンを表示</string>
+    <string name="browser_extension_options_inline_menu_title">フォーム欄に KeyVault アイコンを表示</string>
     <string name="browser_extension_options_auto_menu_title">フォーム欄にフォーカスしたとき自動入力の候補を表示</string>
     <string name="browser_extension_options_filter_menu_title">入力に合わせて候補を絞り込む</string>
     <!-- Browser extension options: a sign-in that asks for the username on one page and for the password on the next -->
@@ -4252,16 +4252,16 @@
     <string name="browser_extension_options_favorites_row_text">ツールバーポップアップのログイン情報の上に、お気に入りサイトの行を表示します。</string>
     <string name="browser_extension_identity_missing_title">ブラウザー ID を利用できません</string>
     <string name="browser_extension_identity_bad_pin">このペアリングは読み取れません。「再ペアリング」を選択して消去してください。もう一方の接続方法には影響しません。</string>
-    <string name="browser_extension_identity_bad_key">この拡張機能の共有キーが読み取れません。リセットすると、そのすべてのペアリングが削除されます。Keyguard でもそれらのペアリングを削除してから、各ブラウザーを再ペアリングしてください。</string>
-    <string name="browser_extension_identity_missing_text">キーをリセットすると、この拡張機能のポスト量子ペアリングが両方の接続方法で削除されます。影響を受けるペアリングを Keyguard でも削除してから、もう一度コードを比較してください。</string>
+    <string name="browser_extension_identity_bad_key">この拡張機能の共有キーが読み取れません。リセットすると、そのすべてのペアリングが削除されます。KeyVault でもそれらのペアリングを削除してから、各ブラウザーを再ペアリングしてください。</string>
+    <string name="browser_extension_identity_missing_text">キーをリセットすると、この拡張機能のポスト量子ペアリングが両方の接続方法で削除されます。影響を受けるペアリングを KeyVault でも削除してから、もう一度コードを比較してください。</string>
     <string name="browser_extension_identity_conflict_title">ブラウザーのペアリングの競合</string>
-    <string name="browser_extension_identity_conflict_text">正しい Keyguard が実行されていることを確認してください。Keyguard でこの接続方法のこのブラウザーのペアリングを削除し、再試行してからもう一度コードを比較してください。</string>
-    <string name="browser_extension_identity_interrupted">ブラウザーの検証中に接続が閉じられました。Keyguard が実行中で最新であることを確認してください。繰り返し発生する場合は、Keyguard でブラウザーのペアリングを確認してください。</string>
+    <string name="browser_extension_identity_conflict_text">正しい KeyVault が実行されていることを確認してください。KeyVault でこの接続方法のこのブラウザーのペアリングを削除し、再試行してからもう一度コードを比較してください。</string>
+    <string name="browser_extension_identity_interrupted">ブラウザーの検証中に接続が閉じられました。KeyVault が実行中で最新であることを確認してください。繰り返し発生する場合は、KeyVault でブラウザーのペアリングを確認してください。</string>
     <string name="browser_extension_identity_other_native">ブラウザーコネクターのペアリングが読み取れません。再ペアリングすると、そのペアリングのみ消去されます。WebSocket には影響しません。</string>
     <string name="browser_extension_identity_other_websocket">WebSocket のペアリングが読み取れません。再ペアリングすると、そのペアリングのみ消去されます。ブラウザーコネクターには影響しません。</string>
     <string name="browser_extension_identity_reset">キーをリセットしてペアリングを削除</string>
-    <string name="browser_extension_identity_migrate">Keyguard のロックを解除し、新しいコードを比較してこのブラウザー接続を検証してください。</string>
-    <!-- Browser extension options: how the extension reaches the Keyguard app, a choice between the browser connector and WebSocket -->
+    <string name="browser_extension_identity_migrate">KeyVault のロックを解除し、新しいコードを比較してこのブラウザー接続を検証してください。</string>
+    <!-- Browser extension options: how the extension reaches the KeyVault app, a choice between the browser connector and WebSocket -->
     <string name="browser_extension_options_connection_title">接続</string>
     <string name="browser_extension_options_connection_native">ブラウザーコネクター</string>
     <string name="browser_extension_options_connection_native_text">推奨。ブラウザーのネイティブメッセージングと検証済みコネクターを使用します。</string>
@@ -4280,23 +4280,23 @@
     <string name="browser_extension_site_access_missing_text">許可したウェブサイトに限定されています。それ以外ではインラインメニューや保存プロンプトは表示されません。</string>
     <string name="browser_extension_site_access_popup_text">このウェブサイトへのアクセスなし</string>
     <!-- Browser extension popup: the hint of "No access to this website", why the access matters -->
-    <string name="browser_extension_site_access_popup_hint">Keyguard がログイン欄にインラインメニューを表示し、新しいログイン情報の保存を提案するには、ウェブサイトへのアクセスが必要です。ブラウザーがこのウェブサイトへのアクセスを許可していません。このポップアップからの入力は引き続き使えます。</string>
+    <string name="browser_extension_site_access_popup_hint">KeyVault がログイン欄にインラインメニューを表示し、新しいログイン情報の保存を提案するには、ウェブサイトへのアクセスが必要です。ブラウザーがこのウェブサイトへのアクセスを許可していません。このポップアップからの入力は引き続き使えます。</string>
     <string name="browser_extension_site_access_allow_all_button">すべてのウェブサイトで許可</string>
     <string name="browser_extension_site_access_allow_site_button">このウェブサイトのみ</string>
     <!-- Browser extension options: how to allow one website instead of all -->
-    <string name="browser_extension_site_access_guide">1つのウェブサイトだけを許可するには、そのサイトを開き、ブラウザーの拡張機能メニューで Keyguard を選択してください。</string>
-    <string name="browser_extension_error_no_form">Keyguard はこのページでログインフォームを見つけられませんでした。</string>
+    <string name="browser_extension_site_access_guide">1つのウェブサイトだけを許可するには、そのサイトを開き、ブラウザーの拡張機能メニューで KeyVault を選択してください。</string>
+    <string name="browser_extension_error_no_form">KeyVault はこのページでログインフォームを見つけられませんでした。</string>
     <string name="browser_extension_error_nothing_to_fill">このログイン情報には、このフォームに入力できるものがありません。</string>
-    <string name="browser_extension_error_no_otp_field">Keyguard はこのページでワンタイムコード欄を見つけられませんでした。</string>
-    <string name="browser_extension_error_not_editable">欄が読み取り専用のため、Keyguard は入力しませんでした。</string>
+    <string name="browser_extension_error_no_otp_field">KeyVault はこのページでワンタイムコード欄を見つけられませんでした。</string>
+    <string name="browser_extension_error_not_editable">欄が読み取り専用のため、KeyVault は入力しませんでした。</string>
     <string name="browser_extension_error_field_opted_out">このページは、パスワードマネージャーによるこの欄への入力を許可していません。</string>
-    <string name="browser_extension_error_field_hidden">ページが欄を非表示にしているため、Keyguard は入力しませんでした。</string>
+    <string name="browser_extension_error_field_hidden">ページが欄を非表示にしているため、KeyVault は入力しませんでした。</string>
     <string name="browser_extension_error_field_off_screen">欄が画面外にあります。そこまでスクロールしてから、もう一度お試しください。</string>
-    <string name="browser_extension_error_field_covered">ページ上の何かが欄を覆っているため、Keyguard は入力しませんでした。</string>
-    <string name="browser_extension_error_popup_covered">ページが Keyguard を覆っています。ページ上で開いているものを閉じてから、もう一度お試しください。</string>
-    <string name="browser_extension_error_popup_unavailable">ブラウザーのツールバーまたは拡張機能メニューから Keyguard を開いてください。</string>
+    <string name="browser_extension_error_field_covered">ページ上の何かが欄を覆っているため、KeyVault は入力しませんでした。</string>
+    <string name="browser_extension_error_popup_covered">ページが KeyVault を覆っています。ページ上で開いているものを閉じてから、もう一度お試しください。</string>
+    <string name="browser_extension_error_popup_unavailable">ブラウザーのツールバーまたは拡張機能メニューから KeyVault を開いてください。</string>
     <string name="browser_extension_error_frame_hidden">ページが、この欄のあるフレームを非表示にしているか、覆っています。</string>
-    <string name="browser_extension_error_frame_unchecked">Keyguard はこのフレーム周辺のページを確認できなかったため、入力しませんでした。</string>
+    <string name="browser_extension_error_frame_unchecked">KeyVault はこのフレーム周辺のページを確認できなかったため、入力しませんでした。</string>
     <string name="browser_extension_error_page_changed">ページが変更されました。もう一度お試しください。</string>
     <!-- Browser extension: the integration in the app's settings and request log -->
     <string name="browser_extension_title">ブラウザー拡張機能</string>
@@ -4324,18 +4324,18 @@
     <string name="browser_extension_pairing_conflict">保存されているブラウザー ID が一致しません。このペアリングを削除してから、もう一度コードを比較してください。</string>
     <string name="browser_extension_pairing_pending">検証が完了していません。同じブラウザーでもう一度コードを比較してください。キーをリセットした場合は、先にこのペアリングを削除してください。</string>
     <string name="browser_extension_approval_pair_title">ブラウザーをペアリング</string>
-    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g> が Keyguard とのペアリングを求めています。</string>
-    <string name="browser_extension_approval_pair_message_unknown_app">ブラウザーが Keyguard とのペアリングを求めています。</string>
+    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g> が KeyVault とのペアリングを求めています。</string>
+    <string name="browser_extension_approval_pair_message_unknown_app">ブラウザーが KeyVault とのペアリングを求めています。</string>
     <string name="browser_extension_approval_pair_code_note">ブラウザーに同じコードが表示されている場合のみ承認してください。</string>
     <string name="browser_extension_approval_pair_name_label">ブラウザー名</string>
     <string name="browser_extension_approval_authorize_title">ブラウザーを確認</string>
-    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g> が再び起動し、Keyguard を使用しようとしています。</string>
-    <string name="browser_extension_approval_authorize_message_unknown_app">ペアリング済みのブラウザーが再び起動し、Keyguard を使用しようとしています。</string>
-    <string name="browser_extension_approval_unverified">未検証のコネクター: Keyguard は接続したプログラムを確認できませんでした。</string>
+    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g> が再び起動し、KeyVault を使用しようとしています。</string>
+    <string name="browser_extension_approval_authorize_message_unknown_app">ペアリング済みのブラウザーが再び起動し、KeyVault を使用しようとしています。</string>
+    <string name="browser_extension_approval_unverified">未検証のコネクター: KeyVault は接続したプログラムを確認できませんでした。</string>
     <!-- Browser extension: the prompt line for an extension that connected over WebSocket, without the browser connector -->
-    <string name="browser_extension_approval_websocket">WebSocket 経由で接続されています。Keyguard はブラウザーを検証できません。</string>
+    <string name="browser_extension_approval_websocket">WebSocket 経由で接続されています。KeyVault はブラウザーを検証できません。</string>
     <!-- Browser extension: Firefox gives each extension a random origin over WebSocket, and Safari one origin for all extensions, so the origin names no extension -->
-    <string name="browser_extension_approval_unidentified_extension">Keyguard は拡張機能を識別できません。</string>
+    <string name="browser_extension_approval_unidentified_extension">KeyVault は拡張機能を識別できません。</string>
     <string name="browser_extension_approval_origin">拡張機能: <xliff:g id="origin" example="chrome-extension://abcdefghijklmnop/">%1$s</xliff:g></string>
     <string name="browser_extension_approval_fill_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> が <xliff:g id="site" example="https://example.com">%2$s</xliff:g> のログイン情報を入力しようとしています:</string>
     <string name="browser_extension_approval_identity_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> wants to fill an identity on <xliff:g id="site" example="https://example.com">%2$s</xliff:g>.</string>
@@ -4349,7 +4349,7 @@
     <string name="browser_extension_more_cards">さらにカードを表示</string>
     <string name="browser_extension_vault_search_empty">一致するアイテムがありません</string>
     <string name="browser_extension_identities">Identities</string>
-    <string name="browser_extension_identities_text">HTTPS ページで氏名、連絡先、住所を入力します。入力のたびに Keyguard で承認します。</string>
+    <string name="browser_extension_identities_text">HTTPS ページで氏名、連絡先、住所を入力します。入力のたびに KeyVault で承認します。</string>
     <string name="browser_extension_identities_empty">No identities available for this form.</string>
     <string name="browser_extension_more_identities">Show more identities</string>
     <string name="browser_extension_identity_focus">入力したい住所または連絡先セクションの欄にフォーカスしてください。</string>
@@ -4360,8 +4360,8 @@
     <string name="browser_extension_gpg_keys_empty">使える GPG キーがありません。</string>
     <string name="browser_extension_card_incomplete">一部の支払い欄に入力できませんでした。支払う前にフォームを確認してください。</string>
     <string name="browser_extension_approval_totp_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> が <xliff:g id="site" example="https://example.com">%2$s</xliff:g> のワンタイムパスワードを求めています:</string>
-    <string name="browser_extension_approval_remember_note">Keyguard はこのアイテムとサイトに対するこの承認を記憶します: <xliff:g id="duration" example="1 hour">%1$s</xliff:g>。</string>
-    <string name="browser_extension_approval_always_ask_note">Keyguard は毎回確認します。</string>
+    <string name="browser_extension_approval_remember_note">KeyVault はこのアイテムとサイトに対するこの承認を記憶します: <xliff:g id="duration" example="1 hour">%1$s</xliff:g>。</string>
+    <string name="browser_extension_approval_always_ask_note">KeyVault は毎回確認します。</string>
     <string name="browser_extension_approval_reprompt_note">このアイテムを使うには、毎回本人確認が必要です。</string>
     <string name="browser_extension_approval_top_site_note">このサイトは <xliff:g id="site" example="https://example.net">%1$s</xliff:g> のページに埋め込まれています。</string>
     <!-- Browser extension: the page that asks, when its host isn't the site that the prompt names -->
@@ -4383,8 +4383,8 @@
     <!-- Browser extension: the time left to pair over WebSocket, such as 4:59 or 42 (seconds) -->
     <string name="browser_extension_websocket_pair_open_text">ペアリングを受け付け中。残り時間: <xliff:g id="time" example="4:59">%1$s</xliff:g></string>
     <string name="browser_extension_connectors_title">ブラウザーコネクター</string>
-    <string name="browser_extension_connectors_note">Keyguard は見つかった各ブラウザーにコネクターをインストールします。ブラウザーをオフにすると、そのコネクターが削除されます。</string>
-    <string name="browser_extension_connectors_flatpak_note">Snap としてインストールされたブラウザーはサポートされていません。Flatpak 内では、Keyguard はネイティブメッセージングフォルダーが見えるブラウザーごとにコネクターをインストールします。</string>
+    <string name="browser_extension_connectors_note">KeyVault は見つかった各ブラウザーにコネクターをインストールします。ブラウザーをオフにすると、そのコネクターが削除されます。</string>
+    <string name="browser_extension_connectors_flatpak_note">Snap としてインストールされたブラウザーはサポートされていません。Flatpak 内では、KeyVault はネイティブメッセージングフォルダーが見えるブラウザーごとにコネクターをインストールします。</string>
     <string name="browser_extension_connectors_windows_note">Windows では、ブラウザー同士でコネクターを共有するため、スイッチ1つですべてに適用されます。</string>
     <string name="browser_extension_connector_all_browsers">すべてのブラウザー</string>
     <string name="browser_extension_connector_installed">インストール済み</string>
@@ -4392,23 +4392,23 @@
     <string name="browser_extension_connector_needs_repair">修復が必要</string>
     <!-- Browser extension: a note after the list of browser connectors, on macOS. "Connect over WebSocket" is the name of the switch below the list; Safari → Settings → Extensions is a path in Safari -->
     <string name="browser_extension_safari_note">Safari にコネクターは不要です。拡張機能が WebSocket で接続します。下の「WebSocket で接続」をオンにし、Safari → 設定 → 拡張機能 で拡張機能をオンにしてください。</string>
-    <string name="browser_extension_connector_error_host_missing">この Keyguard にはブラウザーコネクターが含まれていません。Keyguard を再インストールしてください。</string>
-    <!-- Windows doesn't start Keyguard's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
-    <string name="browser_extension_connector_error_host_alias">Windows が Keyguard のブラウザーコネクターを起動しません。Windows の設定でアプリ実行エイリアスを開き、Keyguard の <xliff:g id="alias" example="keyguard-browser-host.exe">%1$s</xliff:g> をオンにしてから、もう一度お試しください。</string>
-    <string name="browser_extension_connector_error_browser_absent">Keyguard はブラウザーを見つけられませんでした。一度ブラウザーを開いてから、もう一度お試しください。</string>
-    <string name="browser_extension_connector_error_foreign_file">Keyguard は <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json">%1$s</xliff:g> を書き込んでいないため、そのファイルには触れていません。ファイルを削除してから、もう一度お試しください。</string>
-    <string name="browser_extension_connector_error_unsupported">このビルドの Keyguard はブラウザーコネクターをインストールできません。</string>
-    <string name="browser_extension_connector_error_unsafe_file">Keyguard は <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g> を変更しませんでした: リンクである、別のユーザーのものである、または他のユーザーが変更できる状態です。</string>
-    <string name="browser_extension_connector_error_update_required">コマンドラインツールが、このバージョンの Keyguard と一致しません。Keyguard を再インストールしてください。</string>
-    <string name="browser_extension_connector_error_failed">Keyguard がブラウザーコネクターを変更できませんでした: <xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
+    <string name="browser_extension_connector_error_host_missing">この KeyVault にはブラウザーコネクターが含まれていません。KeyVault を再インストールしてください。</string>
+    <!-- Windows doesn't start KeyVault's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
+    <string name="browser_extension_connector_error_host_alias">Windows が KeyVault のブラウザーコネクターを起動しません。Windows の設定でアプリ実行エイリアスを開き、KeyVault の <xliff:g id="alias" example="keyvault-browser-host.exe">%1$s</xliff:g> をオンにしてから、もう一度お試しください。</string>
+    <string name="browser_extension_connector_error_browser_absent">KeyVault はブラウザーを見つけられませんでした。一度ブラウザーを開いてから、もう一度お試しください。</string>
+    <string name="browser_extension_connector_error_foreign_file">KeyVault は <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json">%1$s</xliff:g> を書き込んでいないため、そのファイルには触れていません。ファイルを削除してから、もう一度お試しください。</string>
+    <string name="browser_extension_connector_error_unsupported">このビルドの KeyVault はブラウザーコネクターをインストールできません。</string>
+    <string name="browser_extension_connector_error_unsafe_file">KeyVault は <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g> を変更しませんでした: リンクである、別のユーザーのものである、または他のユーザーが変更できる状態です。</string>
+    <string name="browser_extension_connector_error_update_required">コマンドラインツールが、このバージョンの KeyVault と一致しません。KeyVault を再インストールしてください。</string>
+    <string name="browser_extension_connector_error_failed">KeyVault がブラウザーコネクターを変更できませんでした: <xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
     <string name="browser_extension_pairings_title">ペアリング済みブラウザー</string>
-    <string name="browser_extension_pairings_error">Keyguard がペアリング済みブラウザーを変更できませんでした。</string>
+    <string name="browser_extension_pairings_error">KeyVault がペアリング済みブラウザーを変更できませんでした。</string>
     <string name="browser_extension_pairing_paired_at">ペアリング日時: <xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_last_used_at">最終使用: <xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_connected">接続中</string>
     <string name="browser_extension_pairing_remove_title">ペアリング済みブラウザーを削除しますか？</string>
     <string name="browser_extension_autofill_windows_text">ブラウザー拡張機能とパスキー</string>
-    <string name="browser_extension_pairing_remove_text"><xliff:g id="name" example="Work laptop">%1$s</xliff:g> は、再びペアリングするまで Keyguard を使えません。開いている接続は終了します。</string>
+    <string name="browser_extension_pairing_remove_text"><xliff:g id="name" example="Work laptop">%1$s</xliff:g> は、再びペアリングするまで KeyVault を使えません。開いている接続は終了します。</string>
     <!-- The Flathub build of a browser, on Linux -->
     <string name="browser_name_flatpak"><xliff:g id="browser" example="Google Chrome">%1$s</xliff:g> (Flatpak)</string>
     <!-- Browser extension: the passkeys that the desktop app serves to the browser -->
@@ -4419,7 +4419,7 @@
     <string name="browser_extension_passkey_rp_id">Relying Party: <xliff:g id="rp_id" example="example.com">%1$s</xliff:g></string>
     <string name="browser_extension_approval_passkey_get_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> が <xliff:g id="site" example="https://example.com">%2$s</xliff:g> にパスキーでログインしようとしています:</string>
     <string name="browser_extension_approval_passkey_create_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> が <xliff:g id="site" example="https://example.com">%2$s</xliff:g> のパスキーを次に保存しようとしています:</string>
-    <string name="browser_extension_approval_user_verification_note">サイトが、本人確認を Keyguard に求めています。</string>
+    <string name="browser_extension_approval_user_verification_note">サイトが、本人確認を KeyVault に求めています。</string>
     <!-- Browser extension: the relying party of the passkey, when it is of another site than the page -->
     <string name="browser_extension_approval_rp_id_note">このパスキーは <xliff:g id="rp_id" example="example.org">%1$s</xliff:g> のものです。</string>
     <string name="cli_agent_history_request_browser_passkey_get">パスキーでログイン</string>
@@ -4445,7 +4445,7 @@
     <string name="secret_scan_chip_in_vault">保管庫に追加済み</string>
     <string name="secret_scan_empty_title">平文のシークレットは見つかりませんでした</string>
     <string name="secret_scan_scanned_folders">スキャンしたフォルダー：</string>
-    <string name="secret_scan_flatpak_note">ここでは Keyguard からホームフォルダーを参照できません。「フォルダーを追加」で検索する場所を選択してください。</string>
+    <string name="secret_scan_flatpak_note">ここでは KeyVault からホームフォルダーを参照できません。「フォルダーを追加」で検索する場所を選択してください。</string>
     <string name="secret_scan_import_account_title">インポート先</string>
     <string name="secret_scan_passphrase_message"><xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> は暗号化されています。キャンセルすると、このキーをスキップします。</string>
     <string name="secret_scan_passphrase_wrong_message"><xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> のパスフレーズが正しくありません。キャンセルすると、このキーをスキップします。</string>

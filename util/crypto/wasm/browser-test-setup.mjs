@@ -1,4 +1,4 @@
-import { initialize } from 'keyguard-crypto-wasm';
+import { initialize } from 'keyvault-crypto-wasm';
 
 // Register a Mocha root hook in the same webpack bundle as the Kotlin tests,
 // so they all use the initialized instance of the npm backend.

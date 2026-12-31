@@ -1,4 +1,4 @@
-//! The private channel of the Keyguard agents to the app that launched them,
+//! The private channel of the KeyVault agents to the app that launched them,
 //! shared by the SSH, GPG and CLI agents: its frames, the connection to the
 //! app's server, the launch token, the protobuf handshake, and a persistent
 //! client of the SSH and GPG agents.

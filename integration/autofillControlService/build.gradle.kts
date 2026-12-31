@@ -1,12 +1,12 @@
 plugins {
-    id("keyguard.android-application")
+    id("keyvault.android-application")
 }
 
 android {
-    namespace = "com.artemchep.keyguard.autofillcontrol"
+    namespace = "com.mahdiwafy.keyvault.autofillcontrol"
 
     defaultConfig {
-        applicationId = "com.artemchep.keyguard.autofillcontrol"
+        applicationId = "com.mahdiwafy.keyvault.autofillcontrol"
         // Presentations and Field, the current dataset API, start at 33.
         minSdk = 33
         versionCode = 1

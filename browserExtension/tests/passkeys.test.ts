@@ -8,8 +8,8 @@ import { BackgroundController } from "../src/lib/background/controller";
 import type { FrameRef, MessageSenderLike } from "../src/lib/background/frames";
 import type { AppAccess, PagePort } from "../src/lib/background/pages";
 import { PasskeyController, rpIdOf } from "../src/lib/background/passkeys";
-import type { NativeCryptoNoise } from "@keyguard/browser-shared/noise";
-import { loadNoise } from "@keyguard/browser-shared/wasm";
+import type { NativeCryptoNoise } from "@keyvault/browser-shared/noise";
+import { loadNoise } from "@keyvault/browser-shared/wasm";
 import { OptionsStore, transportOf, type ExtensionOptions, type OptionsArea } from "../src/lib/options/store";
 import type { JsonObject } from "../src/lib/protocol/framing";
 import { ProtocolError, SessionClosed } from "../src/lib/protocol/session";
@@ -248,7 +248,7 @@ describe("passkey requests", () => {
     expect(requests).toEqual([]);
   });
 
-  it("lets the browser handle requests Keyguard doesn't serve", async () => {
+  it("lets the browser handle requests KeyVault doesn't serve", async () => {
     const cases: [string, (context: ReturnType<typeof setup>) => Promise<void> | void, Record<string, unknown>?][] = [
       ["the passkeys option is off", async (context) => void (await context.options.setOptions({ passkeys: false }))],
       [
@@ -290,7 +290,7 @@ describe("passkey requests", () => {
     });
   });
 
-  it("lets the browser create on a cross-platform authenticator: Keyguard reports platform", async () => {
+  it("lets the browser create on a cross-platform authenticator: KeyVault reports platform", async () => {
     const context = setup();
     const selection = (authenticatorAttachment: string) =>
       createRequest({
@@ -348,7 +348,7 @@ describe("passkey requests", () => {
       // Only after the page aborted, whose port is gone; an abort all the same.
       [new ProtocolError("cancelled"), { kind: "error", name: "AbortError" }],
       [new ProtocolError("something_new"), { kind: "error", name: "NotAllowedError" }],
-      // The session ended: Keyguard is gone, the browser takes over.
+      // The session ended: KeyVault is gone, the browser takes over.
       [new SessionClosed({ reason: "closed" }), { kind: "fallback" }],
       // A credential for another origin is a bug that mustn't reach the page.
       [
@@ -386,7 +386,7 @@ describe("passkey requests", () => {
     expect(port.posted).toEqual([]);
   });
 
-  it("says whether Keyguard answers passkey requests", async () => {
+  it("says whether KeyVault answers passkey requests", async () => {
     const context = setup({ status: { kind: "locked", unlocking: false } });
     expect((await context.send({ kind: "available" })).posted).toEqual([{ kind: "available", available: true }]);
     await context.options.setOptions({ passkeys: false });

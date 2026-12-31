@@ -72,7 +72,7 @@ pub(crate) fn configure(env: &Environment, plan: &mut Plan, shell: Shell) -> Res
     let id = plan.request.agent.id();
     let ignore_case = matches!(shell, Shell::Powershell | Shell::WindowsPowershell);
     let targets = paths(env, shell)?;
-    // The last assignment wins. Keyguard's block runs after the lines before
+    // The last assignment wins. KeyVault's block runs after the lines before
     // it, so only lines after it and later startup files can replace it.
     for path in targets.clone() {
         let before = observe(env, plan, shell, &path)?;
@@ -232,7 +232,7 @@ fn paths(env: &Environment, shell: Shell) -> Result<Vec<PathBuf>> {
             vec![env.home.join(".bashrc"), login]
         }
         Shell::Zsh => vec![env.zdotdir.join(".zshrc")],
-        Shell::Fish => vec![env.config_home.join("fish/conf.d/keyguard-agents.fish")],
+        Shell::Fish => vec![env.config_home.join("fish/conf.d/keyvault-agents.fish")],
         Shell::Powershell | Shell::WindowsPowershell => {
             let path = match &env.powershell_profile {
                 Some(path) => path.clone(),

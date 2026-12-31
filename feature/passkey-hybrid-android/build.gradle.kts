@@ -1,13 +1,13 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.android-library")
-    id("keyguard.native-crypto-consumer")
+    id("keyvault.quality")
+    id("keyvault.android-library")
+    id("keyvault.native-crypto-consumer")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
 }
 
 android {
-    namespace = "com.artemchep.keyguard.feature.passkey.hybrid"
+    namespace = "com.mahdiwafy.keyvault.feature.passkey.hybrid"
 }
 
 composeCompiler {

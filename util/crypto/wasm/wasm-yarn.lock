@@ -2,5 +2,5 @@
 # yarn lockfile v1
 
 
-"keyguard-crypto-wasm@file:../../util/crypto/build/wasm/npm":
+"keyvault-crypto-wasm@file:../../util/crypto/build/wasm/npm":
   version "0.1.0"

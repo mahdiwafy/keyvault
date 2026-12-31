@@ -2,7 +2,7 @@ use super::*;
 use crate::commands::browsers::{
     alias::tests::alias_of, error_json, locations::Os, registry::Memory,
 };
-use keyguard_cli_protocol::browser::{CHROMIUM_ORIGINS, DEV_EXTENSION_ORIGIN, flatpak};
+use keyvault_cli_protocol::browser::{CHROMIUM_ORIGINS, DEV_EXTENSION_ORIGIN, flatpak};
 use std::{collections::BTreeMap, ffi::OsString, time::Duration};
 
 struct Fixture {
@@ -38,7 +38,7 @@ fn fixture(os: Os, env: &[(&str, &str)]) -> Fixture {
     let context = Context::new(
         os,
         home.clone(),
-        &app.join("keyguard"),
+        &app.join("keyvault"),
         &lookup,
         false,
         &app,
@@ -176,8 +176,8 @@ fn install_reports_repairs_and_uninstalls() {
     assert_eq!(
         fixture.read_manifest(Browser::Chrome),
         serde_json::json!({
-            "name": "com.artemchep.keyguard",
-            "description": "Keyguard browser extension connector",
+            "name": "com.mahdiwafy.keyvault",
+            "description": "KeyVault browser extension connector",
             "path": host,
             "type": "stdio",
             "allowed_origins": chromium_origins(),
@@ -185,18 +185,18 @@ fn install_reports_repairs_and_uninstalls() {
     );
     let text = fs::read_to_string(fixture.manifest(Browser::Chrome)).unwrap();
     assert!(
-        text.starts_with("{\n  \"name\": \"com.artemchep.keyguard\",\n"),
+        text.starts_with("{\n  \"name\": \"com.mahdiwafy.keyvault\",\n"),
         "{text}"
     );
 
     // A manifest that starts another connector, e.g. of a moved app.
     let manifest = fixture.manifest(Browser::Chrome);
-    fixture.edit_manifest(Browser::Chrome, host, "/opt/old/keyguard-browser-host");
+    fixture.edit_manifest(Browser::Chrome, host, "/opt/old/keyvault-browser-host");
     let report = fixture.status();
     assert_eq!(state(&report, Browser::Chrome), State::Stale);
     assert_eq!(
         entry(&report, Browser::Chrome).host.as_deref(),
-        Some("/opt/old/keyguard-browser-host")
+        Some("/opt/old/keyvault-browser-host")
     );
     // Content that differs only in its format is stale too.
     fs::write(&manifest, text.replace('\n', "")).unwrap();
@@ -280,14 +280,14 @@ fn each_channel_allows_only_its_own_extensions() {
     // Firefox's development build has the same ID: the host's name keeps
     // the channels apart.
     let firefox = fixture.read_manifest(Browser::Firefox);
-    assert_eq!(firefox["name"], "com.artemchep.keyguard.dev");
+    assert_eq!(firefox["name"], "com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id");
     assert_eq!(
         firefox["allowed_extensions"],
-        serde_json::json!(["browser@keyguard.dev"])
+        serde_json::json!(["keyvault@mahdiwafy.my.id"])
     );
     assert_eq!(
         fixture.read_manifest(Browser::Chrome)["name"],
-        "com.artemchep.keyguard.dev"
+        "com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id"
     );
     // The store listing in the dev manifest needs repair.
     fixture.allow(Browser::Chrome, CHROMIUM_ORIGINS[0]);
@@ -326,7 +326,7 @@ fn release_and_dev_registrations_leave_each_other_alone() {
     let mut fixture = fixture(
         Os::Linux,
         &[
-            ("APPIMAGE", "{home}/Keyguard.AppImage"),
+            ("APPIMAGE", "{home}/KeyVault.AppImage"),
             ("APPDIR", "{app}"),
             ("XDG_DATA_HOME", "{home}/data"),
         ],
@@ -354,7 +354,7 @@ fn release_and_dev_registrations_leave_each_other_alone() {
     let dev_copy = fixture.context.host_copy().unwrap();
     assert_eq!(
         dev_copy,
-        release_copy.with_file_name("keyguard-browser-host-dev")
+        release_copy.with_file_name("keyvault-browser-host-dev")
     );
     for browser in browsers {
         assert_eq!(state(&report, browser), State::Installed, "{browser:?}");
@@ -406,7 +406,7 @@ fn windows_registers_each_channel_under_its_own_key() {
     fixture.install(&[Browser::Chrome]).unwrap();
     let dev = fixture.manifest(Browser::Chrome);
     assert_ne!(release, dev);
-    let key = "Software\\Google\\Chrome\\NativeMessagingHosts\\com.artemchep.keyguard";
+    let key = "Software\\Google\\Chrome\\NativeMessagingHosts\\com.mahdiwafy.keyvault";
     assert_eq!(
         fixture.registry.0,
         [
@@ -559,12 +559,12 @@ fn firefox_reads_manifests_from_dot_mozilla() {
         fixture.manifest(Browser::Firefox),
         fixture
             .home
-            .join(".mozilla/native-messaging-hosts/com.artemchep.keyguard.json")
+            .join(".mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json")
     );
     let manifest = fixture.read_manifest(Browser::Firefox);
     assert_eq!(
         manifest["allowed_extensions"],
-        serde_json::json!(["browser@keyguard.dev"])
+        serde_json::json!(["keyvault@mahdiwafy.my.id"])
     );
     assert!(manifest.get("allowed_origins").is_none());
     // Firefox's legacy layout is chosen by ~/.mozilla/firefox, not ~/.mozilla.
@@ -598,7 +598,7 @@ fn a_firefox_fork_alone_gets_firefoxs_manifest() {
 
 #[test]
 fn flatpak_builds_never_find_firefox_forks() {
-    let mut fixture = fixture(Os::Linux, &[("FLATPAK_ID", "com.artemchep.keyguard")]);
+    let mut fixture = fixture(Os::Linux, &[("FLATPAK_ID", "com.mahdiwafy.keyvault")]);
     // Firefox's directory of manifests, which the sandbox sees, and
     // LibreWolf's profiles, which it doesn't.
     fixture.use_browser(Browser::Firefox);
@@ -623,10 +623,10 @@ fn flatpak_manifests_start_a_wrapper() {
     let mut fixture = fixture(
         Os::Linux,
         &[
-            ("FLATPAK_ID", "com.artemchep.keyguard"),
+            ("FLATPAK_ID", "com.mahdiwafy.keyvault"),
             (
                 "XDG_CONFIG_HOME",
-                "{home}/.var/app/com.artemchep.keyguard/config",
+                "{home}/.var/app/com.mahdiwafy.keyvault/config",
             ),
         ],
     );
@@ -654,12 +654,12 @@ fn flatpak_manifests_start_a_wrapper() {
             assert!(!fixture.context.location(browser).directory().exists());
         }
     }
-    let wrapper = directory.join("com.artemchep.keyguard-host.sh");
+    let wrapper = directory.join("com.mahdiwafy.keyvault-host.sh");
     let host = fixture.context.bundled_host.to_str().unwrap().to_owned();
     let script = format!(
         "#!/bin/sh\n\
-         # Written by Keyguard: starts its browser extension connector in the Flatpak sandbox.\n\
-         exec flatpak run --command='{host}' 'com.artemchep.keyguard' \"$@\"\n"
+         # Written by KeyVault: starts its browser extension connector in the Flatpak sandbox.\n\
+         exec flatpak run --command='{host}' 'com.mahdiwafy.keyvault' \"$@\"\n"
     );
     assert_eq!(fs::read_to_string(&wrapper).unwrap(), script);
     #[cfg(unix)]
@@ -668,7 +668,7 @@ fn flatpak_manifests_start_a_wrapper() {
 
     fs::write(
         &wrapper,
-        script.replace("com.artemchep.keyguard'", "other'"),
+        script.replace("com.mahdiwafy.keyvault'", "other'"),
     )
     .unwrap();
     assert_eq!(state(&fixture.status(), Browser::Chrome), State::Stale);
@@ -703,7 +703,7 @@ fn appimage_manifests_start_a_copy() {
     let mut fixture = fixture(
         Os::Linux,
         &[
-            ("APPIMAGE", "{home}/Keyguard.AppImage"),
+            ("APPIMAGE", "{home}/KeyVault.AppImage"),
             ("APPDIR", "{app}"),
             ("XDG_DATA_HOME", "{home}/data"),
         ],
@@ -713,9 +713,9 @@ fn appimage_manifests_start_a_copy() {
     let copy = fixture
         .home
         .join("data")
-        .join("keyguard")
+        .join("keyvault")
         .join("browser-host")
-        .join("keyguard-browser-host");
+        .join("keyvault-browser-host");
 
     let report = fixture.install(&[]).unwrap();
     assert_eq!(report.packaging, "appimage");
@@ -754,7 +754,7 @@ fn appimage_installs_need_their_data_folder() {
     let mut fixture = fixture(
         Os::Linux,
         &[
-            ("APPIMAGE", "{home}/Keyguard.AppImage"),
+            ("APPIMAGE", "{home}/KeyVault.AppImage"),
             ("APPDIR", "{app}"),
         ],
     );
@@ -778,7 +778,7 @@ fn installs_and_uninstalls_wait_for_each_other() {
     let lock_file = fixture.context.lock_file();
     // Another process, such as the app, runs a command.
     let lock = || {
-        keyguard_agent_setup::wait_for_lock(&lock_file, Duration::ZERO)
+        keyvault_agent_setup::wait_for_lock(&lock_file, Duration::ZERO)
             .unwrap()
             .unwrap()
     };
@@ -802,8 +802,8 @@ fn installs_and_uninstalls_wait_for_each_other() {
         uninstall.join().unwrap().unwrap();
     });
     assert!(!manifest.exists());
-    // Only Keyguard's own folder holds the lock.
-    assert_eq!(lock_file, fixture.home.join(".keyguard/browsers.lock"));
+    // Only KeyVault's own folder holds the lock.
+    assert_eq!(lock_file, fixture.home.join(".keyvault/browsers.lock"));
 }
 
 #[cfg(unix)]
@@ -811,7 +811,7 @@ fn appimage_fixture() -> (Fixture, PathBuf) {
     let mut fixture = fixture(
         Os::Linux,
         &[
-            ("APPIMAGE", "{home}/Keyguard.AppImage"),
+            ("APPIMAGE", "{home}/KeyVault.AppImage"),
             ("APPDIR", "{app}"),
             ("XDG_DATA_HOME", "{home}/data"),
         ],
@@ -861,7 +861,7 @@ fn flatpak_browsers_start_a_copy_in_their_folder() {
         .iter()
         .collect::<PathBuf>(),
     );
-    let copy = directory.join("keyguard-browser-host");
+    let copy = directory.join("keyvault-browser-host");
     let report = fixture.status();
     assert_eq!(state(&report, Browser::ChromeFlatpak), State::Missing);
     assert_eq!(state(&report, Browser::Chrome), State::BrowserAbsent);
@@ -870,7 +870,7 @@ fn flatpak_browsers_start_a_copy_in_their_folder() {
     assert_eq!(state(&report, Browser::ChromeFlatpak), State::Installed);
     assert_eq!(
         fixture.manifest(Browser::ChromeFlatpak),
-        directory.join("com.artemchep.keyguard.json")
+        directory.join("com.mahdiwafy.keyvault.json")
     );
     assert_eq!(fixture.manifest_host(Browser::ChromeFlatpak), copy);
     assert_eq!(
@@ -886,7 +886,7 @@ fn flatpak_browsers_start_a_copy_in_their_folder() {
     assert_eq!(mode(&copy), 0o755);
     assert!(!fixture.home.join(".config/google-chrome").exists());
 
-    // An updated Keyguard bundles another connector.
+    // An updated KeyVault bundles another connector.
     fs::write(&fixture.context.bundled_host, b"connector v2").unwrap();
     assert_eq!(
         state(&fixture.status(), Browser::ChromeFlatpak),
@@ -930,7 +930,7 @@ fn each_build_of_a_browser_has_its_own_manifest() {
     assert_eq!(
         fixture.manifest(Browser::FirefoxFlatpak),
         fixture.home.join(
-            ".var/app/org.mozilla.firefox/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json"
+            ".var/app/org.mozilla.firefox/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json"
         )
     );
     assert_eq!(
@@ -956,7 +956,7 @@ fn appimage_copies_the_connector_into_flatpak_browsers() {
     let mut fixture = fixture(
         Os::Linux,
         &[
-            ("APPIMAGE", "{home}/Keyguard.AppImage"),
+            ("APPIMAGE", "{home}/KeyVault.AppImage"),
             ("APPDIR", "{app}"),
             ("XDG_DATA_HOME", "{home}/data"),
         ],
@@ -990,10 +990,10 @@ fn flatpak_builds_set_up_the_flatpak_browsers_they_see() {
     let mut fixture = fixture(
         Os::Linux,
         &[
-            ("FLATPAK_ID", "com.artemchep.keyguard"),
+            ("FLATPAK_ID", "com.mahdiwafy.keyvault"),
             (
                 "XDG_CONFIG_HOME",
-                "{home}/.var/app/com.artemchep.keyguard/config",
+                "{home}/.var/app/com.mahdiwafy.keyvault/config",
             ),
         ],
     );
@@ -1010,10 +1010,10 @@ fn flatpak_builds_set_up_the_flatpak_browsers_they_see() {
     assert_eq!(state(&report, Browser::BraveFlatpak), State::Installed);
     assert!(fixture.context.roots().contains(&directory));
     // The browser's sandbox can't run `flatpak run`, so no wrapper.
-    let copy = directory.join("keyguard-browser-host");
+    let copy = directory.join("keyvault-browser-host");
     assert_eq!(fixture.manifest_host(Browser::BraveFlatpak), copy);
     assert_eq!(fs::read(&copy).unwrap(), b"connector v1");
-    assert!(!directory.join("com.artemchep.keyguard-host.sh").exists());
+    assert!(!directory.join("com.mahdiwafy.keyvault-host.sh").exists());
 
     let report = fixture.uninstall(&[]).unwrap();
     assert_eq!(state(&report, Browser::BraveFlatpak), State::Missing);
@@ -1075,7 +1075,7 @@ fn only_linux_lists_flatpak_browsers() {
         // Nor are they removed, as from a home that Linux shares.
         let manifest = fixture.manifest(Browser::FirefoxFlatpak);
         fs::create_dir_all(manifest.parent().unwrap()).unwrap();
-        fs::write(&manifest, "{\"name\":\"com.artemchep.keyguard\"}").unwrap();
+        fs::write(&manifest, "{\"name\":\"com.mahdiwafy.keyvault\"}").unwrap();
         let error = fixture
             .uninstall(&[Browser::Firefox, Browser::FirefoxFlatpak])
             .unwrap_err();
@@ -1087,7 +1087,7 @@ fn only_linux_lists_flatpak_browsers() {
 }
 
 /// A file with the name of the connector in a Flatpak browser's folder that
-/// Keyguard didn't put there.
+/// KeyVault didn't put there.
 fn foreign_copy(fixture: &Fixture, browser: Browser) -> PathBuf {
     let copy = fixture.context.location(browser).host_copy.unwrap();
     fs::create_dir_all(copy.parent().unwrap()).unwrap();
@@ -1096,7 +1096,7 @@ fn foreign_copy(fixture: &Fixture, browser: Browser) -> PathBuf {
 }
 
 #[test]
-fn a_copy_that_keyguard_did_not_write_is_left_alone() {
+fn a_copy_that_keyvault_did_not_write_is_left_alone() {
     let mut fixture = fixture(Os::Linux, &[]);
     fixture.use_browser(Browser::EdgeFlatpak);
     let copy = foreign_copy(&fixture, Browser::EdgeFlatpak);
@@ -1108,7 +1108,7 @@ fn a_copy_that_keyguard_did_not_write_is_left_alone() {
     assert_eq!(fs::read(&copy).unwrap(), b"#!/bin/sh\nexec my-own-host\n");
     assert!(!fixture.manifest(Browser::EdgeFlatpak).exists());
 
-    // A copy that Keyguard's manifest starts is Keyguard's, even an older
+    // A copy that KeyVault's manifest starts is KeyVault's, even an older
     // one, and one of the bundled connector is too.
     fs::remove_file(&copy).unwrap();
     fixture.install(&[]).unwrap();
@@ -1154,11 +1154,11 @@ fn reports_follow_no_link_in_a_flatpak_browser() {
     fixture.use_browser(Browser::FirefoxFlatpak);
     fixture.install(&[]).unwrap();
     // The browser swaps its folder of manifests for a link to a folder of
-    // the user's that holds Keyguard's files.
+    // the user's that holds KeyVault's files.
     let location = fixture.context.location(Browser::FirefoxFlatpak);
     let elsewhere = fixture.home.join("elsewhere");
     fs::create_dir(&elsewhere).unwrap();
-    for name in ["com.artemchep.keyguard.json", "keyguard-browser-host"] {
+    for name in ["com.mahdiwafy.keyvault.json", "keyvault-browser-host"] {
         fs::copy(location.directory().join(name), elsewhere.join(name)).unwrap();
     }
     let folder = location.directory().to_owned();
@@ -1186,8 +1186,8 @@ fn windows_registers_each_manifest() {
     for browser in [Browser::Chrome, Browser::Brave, Browser::Firefox] {
         fixture.use_browser(browser);
     }
-    let chrome_key = "Software\\Google\\Chrome\\NativeMessagingHosts\\com.artemchep.keyguard";
-    let firefox_key = "Software\\Mozilla\\NativeMessagingHosts\\com.artemchep.keyguard";
+    let chrome_key = "Software\\Google\\Chrome\\NativeMessagingHosts\\com.mahdiwafy.keyvault";
+    let firefox_key = "Software\\Mozilla\\NativeMessagingHosts\\com.mahdiwafy.keyvault";
 
     let report = fixture
         .install(&[Browser::Brave, Browser::Firefox])
@@ -1260,7 +1260,7 @@ fn windows_registers_each_manifest() {
 
     // Without the browser, such a key is missing too, and uninstall removes
     // it.
-    let edge_key = "Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.artemchep.keyguard";
+    let edge_key = "Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.mahdiwafy.keyvault";
     fixture
         .registry
         .0
@@ -1290,7 +1290,7 @@ fn windows_installs_browsers_it_did_not_find() {
     }
 
     // E.g. a standalone Vivaldi, whose data is in its own folder.
-    let chrome_key = "Software\\Google\\Chrome\\NativeMessagingHosts\\com.artemchep.keyguard";
+    let chrome_key = "Software\\Google\\Chrome\\NativeMessagingHosts\\com.mahdiwafy.keyvault";
     let report = fixture.install(&[Browser::Vivaldi]).unwrap();
     assert_eq!(state(&report, Browser::Vivaldi), State::Installed);
     assert!(fixture.manifest(Browser::Chrome).is_file());
@@ -1317,10 +1317,10 @@ fn windows_installs_browsers_it_did_not_find() {
     assert_eq!(
         keys,
         [
-            "Software\\Chromium\\NativeMessagingHosts\\com.artemchep.keyguard",
+            "Software\\Chromium\\NativeMessagingHosts\\com.mahdiwafy.keyvault",
             chrome_key,
-            "Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.artemchep.keyguard",
-            "Software\\Mozilla\\NativeMessagingHosts\\com.artemchep.keyguard",
+            "Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.mahdiwafy.keyvault",
+            "Software\\Mozilla\\NativeMessagingHosts\\com.mahdiwafy.keyvault",
         ]
     );
     for browser in [
@@ -1388,7 +1388,7 @@ fn msix_fixture() -> (Fixture, PathBuf) {
     (fixture, alias)
 }
 
-const PACKAGE_FAMILY: &str = "Keyguard_abcdefghjkmnp";
+const PACKAGE_FAMILY: &str = "KeyVault_abcdefghjkmnp";
 
 #[test]
 fn msix_manifests_start_the_execution_alias() {
@@ -1397,7 +1397,7 @@ fn msix_manifests_start_the_execution_alias() {
         alias,
         fixture
             .home
-            .join("AppData/Local/Microsoft/WindowsApps/keyguard-browser-host.exe")
+            .join("AppData/Local/Microsoft/WindowsApps/keyvault-browser-host.exe")
     );
     fixture.use_browser(Browser::Edge);
     let report = fixture.install(&[]).unwrap();
@@ -1412,7 +1412,7 @@ fn msix_manifests_start_the_execution_alias() {
         entry(&report, Browser::Edge).host.as_deref(),
         alias.to_str()
     );
-    let key = "Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.artemchep.keyguard";
+    let key = "Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.mahdiwafy.keyvault";
     assert_eq!(
         fixture.registry.0.get(key).map(String::as_str),
         fixture.manifest(Browser::Edge).to_str()
@@ -1447,7 +1447,7 @@ fn msix_manifests_need_the_execution_alias() {
     let error = fixture.install(&[]).unwrap_err();
     assert_eq!(code(&error), "host_missing");
     assert_eq!(error_json(&error)["path"], alias.to_str().unwrap());
-    assert_eq!(error_json(&error)["alias"], "keyguard-browser-host.exe");
+    assert_eq!(error_json(&error)["alias"], "keyvault-browser-host.exe");
     assert_eq!(
         fs::read_to_string(fixture.manifest(Browser::Firefox)).unwrap(),
         manifest
@@ -1474,9 +1474,9 @@ fn msix_manifests_need_this_packages_alias() {
     let host = &fixture.context.bundled_host;
     let older = fixture
         .home
-        .join("WindowsApps/Keyguard_1.0.0.0_x64__abcdefghjkmnp/host.exe");
+        .join("WindowsApps/KeyVault_1.0.0.0_x64__abcdefghjkmnp/host.exe");
     for other in [
-        alias_of("KeyguardSideload_abcdefghjkmnp", host),
+        alias_of("KeyVaultSideload_abcdefghjkmnp", host),
         b"MZ".to_vec(),
         alias_of(PACKAGE_FAMILY, &older),
     ] {
@@ -1493,12 +1493,12 @@ fn another_build_repairs_the_manifests_of_a_removed_package() {
     let (mut fixture, alias) = msix_fixture();
     fixture.use_browser(Browser::Chrome);
     fixture.install(&[]).unwrap();
-    // Removing the package runs no code of Keyguard: its alias goes, its
+    // Removing the package runs no code of KeyVault: its alias goes, its
     // manifests and keys stay.
     fs::remove_file(&alias).unwrap();
     fixture.context.packaging = Packaging::Native;
     let report = fixture.status();
-    // The app repairs a stale manifest that Keyguard wrote.
+    // The app repairs a stale manifest that KeyVault wrote.
     let chrome = entry(&report, Browser::Chrome);
     assert_eq!(chrome.status, State::Stale);
     assert_eq!(chrome.host.as_deref(), alias.to_str());

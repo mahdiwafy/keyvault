@@ -1,5 +1,5 @@
-//! The wire contract between the `keyguard` CLI, its MCP adapter, the
-//! browser extension's connector, and Keyguard's CLI agent, and the client
+//! The wire contract between the `keyvault` CLI, its MCP adapter, the
+//! browser extension's connector, and KeyVault's CLI agent, and the client
 //! side of their transport.
 //!
 //! Public management and secret delivery are deliberately separate

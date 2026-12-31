@@ -1,5 +1,5 @@
 //! The public socket. Private resolution is never reachable from here: each
-//! frame is one of the operations that `keyguard_cli_protocol` defines.
+//! frame is one of the operations that `keyvault_cli_protocol` defines.
 use crate::{
     app_client::AppClient,
     mounts::Mounts,
@@ -7,8 +7,8 @@ use crate::{
     transport::{Accepted, Endpoint},
 };
 use anyhow::{Context, Result};
-use keyguard_agent_identity::ConnectionPrincipal;
-use keyguard_cli_protocol::{
+use keyvault_agent_identity::ConnectionPrincipal;
+use keyvault_cli_protocol::{
     errors::{UNAVAILABLE, UNSUPPORTED_COMMAND, failure},
     frame::{read_frame, write_frame},
     public::{ParsedFrame, PublicFrame, parse_public_frame},

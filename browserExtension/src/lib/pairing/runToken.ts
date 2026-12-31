@@ -7,7 +7,7 @@
 import { isRunToken } from "../protocol/messages";
 import type { StorageArea } from "./store";
 import type { TransportKind } from "../transport/transport";
-import { toBase64 } from "@keyguard/browser-shared/bytes";
+import { toBase64 } from "@keyvault/browser-shared/bytes";
 import { isObject } from "../util/json";
 import { SerialQueue } from "../util/serial";
 
@@ -17,7 +17,7 @@ export interface SessionArea extends StorageArea {
 }
 
 /** One token per transport: the app pairs per origin, so per transport. */
-const KEYS = { native: "keyguardRun", websocket: "keyguardRunWebSocket" } as const satisfies Record<
+const KEYS = { native: "keyvaultRun", websocket: "keyvaultRunWebSocket" } as const satisfies Record<
   TransportKind,
   string
 >;
@@ -81,7 +81,7 @@ export class RunTokenStore {
       try {
         await area.set({ [KEYS[transport]]: stored });
       } catch (error) {
-        console.warn("Keyguard: failed to keep the run token for this browser session", describe(error));
+        console.warn("KeyVault: failed to keep the run token for this browser session", describe(error));
       }
     });
   }
@@ -97,7 +97,7 @@ export class RunTokenStore {
     try {
       return parseStored((await area.get(KEYS[transport]))[KEYS[transport]]);
     } catch (error) {
-      console.warn("Keyguard: failed to read the run token of this browser session", describe(error));
+      console.warn("KeyVault: failed to read the run token of this browser session", describe(error));
       return null;
     }
   }
@@ -109,7 +109,7 @@ export class RunTokenStore {
     try {
       await area.remove(KEYS[transport]);
     } catch (error) {
-      console.warn("Keyguard: failed to forget the run token of this browser session", describe(error));
+      console.warn("KeyVault: failed to forget the run token of this browser session", describe(error));
     }
   }
 }

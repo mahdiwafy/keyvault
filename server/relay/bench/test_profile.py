@@ -65,7 +65,7 @@ if [[ $CASE == interrupt || $CASE == early ]]; then
   echo "$!" > child.pid
 fi
 echo "$$" > runner.pid
-[[ $RELAY_IMAGE == keyguard-relay:perf-prof && $NO_BUILD == 1 && $* == 'sample smoke' ]]
+[[ $RELAY_IMAGE == keyvault-relay:perf-prof && $NO_BUILD == 1 && $* == 'sample smoke' ]]
 case "$CASE" in
   early) exit 43 ;;
   runner)

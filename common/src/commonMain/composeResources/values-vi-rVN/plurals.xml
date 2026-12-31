@@ -246,16 +246,16 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> tệp đính kèm</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="other">Hiển thị <xliff:g id="count" example="50">%1$d</xliff:g> thông tin đăng nhập đầu tiên. Mở Keyguard để xem phần còn lại.</item>
+        <item quantity="other">Hiển thị <xliff:g id="count" example="50">%1$d</xliff:g> thông tin đăng nhập đầu tiên. Mở KeyVault để xem phần còn lại.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="other">Hiển thị <xliff:g id="count" example="20">%1$d</xliff:g> thông tin đăng nhập đầu tiên. Nhập thêm để thu hẹp kết quả tìm kiếm.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="other">Trong ứng dụng máy tính Keyguard, chọn Ghép nối qua WebSocket trong Thiết đặt → Tự động điền → Tiện ích mở rộng trình duyệt. Sau đó ghép nối tại đây trong vòng <xliff:g id="count" example="5">%1$d</xliff:g> phút.</item>
+        <item quantity="other">Trong ứng dụng máy tính KeyVault, chọn Ghép nối qua WebSocket trong Thiết đặt → Tự động điền → Tiện ích mở rộng trình duyệt. Sau đó ghép nối tại đây trong vòng <xliff:g id="count" example="5">%1$d</xliff:g> phút.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="other">Mở khóa Keyguard và chọn Ghép nối qua WebSocket trong Thiết đặt → Tự động điền → Tiện ích mở rộng trình duyệt. Sau đó chọn Xác minh tại đây trong vòng <xliff:g id="count" example="5">%1$d</xliff:g> phút.</item>
+        <item quantity="other">Mở khóa KeyVault và chọn Ghép nối qua WebSocket trong Thiết đặt → Tự động điền → Tiện ích mở rộng trình duyệt. Sau đó chọn Xác minh tại đây trong vòng <xliff:g id="count" example="5">%1$d</xliff:g> phút.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> trình duyệt đã ghép nối</item>
@@ -301,7 +301,7 @@
         <item quantity="other">Đã quét <xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> mã QR</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="other">Đã bỏ qua <xliff:g id="number">%1$d</xliff:g> tài khoản: Keyguard không thể tạo mã của chúng.</item>
+        <item quantity="other">Đã bỏ qua <xliff:g id="number">%1$d</xliff:g> tài khoản: KeyVault không thể tạo mã của chúng.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="other">Tạo <xliff:g id="number">%1$d</xliff:g> mục mới.</item>
@@ -384,7 +384,7 @@
     <plurals name="native_sync_mailbox_refused_plural">
         <item quantity="other">đã từ chối <xliff:g id="count" example="2">%1$d</xliff:g></item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="other">để lại <xliff:g id="count" example="2">%1$d</xliff:g> cho phiên bản mới hơn</item>
     </plurals>

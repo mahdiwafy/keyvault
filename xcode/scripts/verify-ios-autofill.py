@@ -34,16 +34,16 @@ def signed_entitlements(bundle):
 
 def verify(app, *, unsigned=False, distribution=False, entitlements_reader=signed_entitlements):
     require(not (unsigned and distribution), "Distribution validation requires signatures")
-    appex = app / "PlugIns/KeyguardAutofill.appex"
+    appex = app / "PlugIns/KeyVaultAutofill.appex"
     parent = read_plist(app / "Info.plist")
     extension = read_plist(appex / "Info.plist")
     require(extension["CFBundleIdentifier"].startswith(parent["CFBundleIdentifier"] + "."),
             "Extension bundle identifier must be a child of the containing app")
     for key in ("CFBundleShortVersionString", "CFBundleVersion"):
         require(parent.get(key) == extension.get(key), f"App and extension differ in {key}")
-    group = parent.get("KeyguardAppGroupIdentifier")
+    group = parent.get("KeyVaultAppGroupIdentifier")
     require(isinstance(group, str) and group and "$" not in group, "App Group identifier is unresolved")
-    require(group == extension.get("KeyguardAppGroupIdentifier"), "App Group identifiers differ")
+    require(group == extension.get("KeyVaultAppGroupIdentifier"), "App Group identifiers differ")
     contract = extension.get("NSExtension", {})
     require(contract.get("NSExtensionPointIdentifier") == "com.apple.authentication-services-credential-provider-ui",
             "AutoFill extension point is missing")

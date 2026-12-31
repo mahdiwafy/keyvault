@@ -3,12 +3,12 @@
 mod common;
 
 use common::*;
-use keyguard_relay::Config;
-use keyguard_relay::config::TurnConfig;
-use keyguard_relay::ice::{turn_credential, turn_username};
+use keyvault_relay::Config;
+use keyvault_relay::config::TurnConfig;
+use keyvault_relay::ice::{turn_credential, turn_username};
 use serde_json::json;
 
-const SECRET: &str = "keyguard-relay-test-secret";
+const SECRET: &str = "keyvault-relay-test-secret";
 
 #[test]
 fn credential_is_base64_hmac_sha1() {
@@ -18,7 +18,7 @@ fn credential_is_base64_hmac_sha1() {
         "7/zfauXrL6LSdBbV8YTfnCWafHk="
     );
     // `printf '%s' '1767225600:0123456789abcdef' | openssl dgst -sha1 -hmac \
-    //   'keyguard-relay-test-secret' -binary | base64`, which is what coturn checks.
+    //   'keyvault-relay-test-secret' -binary | base64`, which is what coturn checks.
     let username = turn_username(1_767_225_600, "0123456789abcdef");
     assert_eq!(username, "1767225600:0123456789abcdef");
     assert_eq!(

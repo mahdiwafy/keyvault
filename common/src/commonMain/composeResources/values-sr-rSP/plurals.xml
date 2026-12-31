@@ -408,9 +408,9 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> прилога</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Приказана је прва <xliff:g id="count" example="1">%1$d</xliff:g> пријава. Отворите Keyguard да видите остале.</item>
-        <item quantity="few">Приказане су прве <xliff:g id="count" example="50">%1$d</xliff:g> пријаве. Отворите Keyguard да видите остале.</item>
-        <item quantity="other">Приказано је првих <xliff:g id="count" example="50">%1$d</xliff:g> пријава. Отворите Keyguard да видите остале.</item>
+        <item quantity="one">Приказана је прва <xliff:g id="count" example="1">%1$d</xliff:g> пријава. Отворите KeyVault да видите остале.</item>
+        <item quantity="few">Приказане су прве <xliff:g id="count" example="50">%1$d</xliff:g> пријаве. Отворите KeyVault да видите остале.</item>
+        <item quantity="other">Приказано је првих <xliff:g id="count" example="50">%1$d</xliff:g> пријава. Отворите KeyVault да видите остале.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Приказана је прва <xliff:g id="count" example="1">%1$d</xliff:g> пријава. Унесите још знакова да сузите претрагу.</item>
@@ -418,14 +418,14 @@
         <item quantity="other">Приказано је првих <xliff:g id="count" example="20">%1$d</xliff:g> пријава. Унесите још знакова да сузите претрагу.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">У Keyguard апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
-        <item quantity="few">У Keyguard апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
-        <item quantity="other">У Keyguard апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+        <item quantity="one">У KeyVault апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
+        <item quantity="few">У KeyVault апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+        <item quantity="other">У KeyVault апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Откључајте Keyguard и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
-        <item quantity="few">Откључајте Keyguard и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
-        <item quantity="other">Откључајте Keyguard и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+        <item quantity="one">Откључајте KeyVault и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
+        <item quantity="few">Откључајте KeyVault и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+        <item quantity="other">Откључајте KeyVault и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> упарен прегледач</item>
@@ -499,9 +499,9 @@
         <item quantity="other">Скенирано QR кодова: <xliff:g id="scanned">%1$d</xliff:g> од <xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Прескочен је <xliff:g id="number" example="1">%1$d</xliff:g> налог: Keyguard не може да генерише његове кодове.</item>
-        <item quantity="few">Прескочена су <xliff:g id="number">%1$d</xliff:g> налога: Keyguard не може да генерише њихове кодове.</item>
-        <item quantity="other">Прескочено је <xliff:g id="number">%1$d</xliff:g> налога: Keyguard не може да генерише њихове кодове.</item>
+        <item quantity="one">Прескочен је <xliff:g id="number" example="1">%1$d</xliff:g> налог: KeyVault не може да генерише његове кодове.</item>
+        <item quantity="few">Прескочена су <xliff:g id="number">%1$d</xliff:g> налога: KeyVault не може да генерише њихове кодове.</item>
+        <item quantity="other">Прескочено је <xliff:g id="number">%1$d</xliff:g> налога: KeyVault не може да генерише њихове кодове.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Направи <xliff:g id="number" example="1">%1$d</xliff:g> нову ставку.</item>
@@ -628,11 +628,11 @@
         <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> поруке одбијене</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> порука одбијено</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
-        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> порука остављена за новију верзију апликације Keyguard</item>
-        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> поруке остављене за новију верзију апликације Keyguard</item>
-        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> порука остављено за новију верзију апликације Keyguard</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> порука остављена за новију верзију апликације KeyVault</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> поруке остављене за новију верзију апликације KeyVault</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> порука остављено за новију верзију апликације KeyVault</item>
     </plurals>
     <!-- Storage -->
     <plurals name="native_storage_elsewhere_plural">

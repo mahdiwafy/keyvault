@@ -4,12 +4,12 @@ import { resolve, sep } from "node:path";
 import { connect } from "node:net";
 
 // Optional local test with the built page. Neither the host nor the relay sees real traffic.
-const ui = process.env.KEYGUARD_TEST_RECEIVER_UI;
+const ui = process.env.KEYVAULT_TEST_RECEIVER_UI;
 const engine = ui === "1" ? "chromium" : ui;
 if (engine !== "chromium" && engine !== "firefox" && engine !== "webkit") throw new Error("Unknown receiver browser");
-const port = Number(process.env.KEYGUARD_TEST_RELAY_PORT);
+const port = Number(process.env.KEYVAULT_TEST_RELAY_PORT);
 async function verificationCode(invitation: string) {
-  const control = connect(Number(process.env.KEYGUARD_TEST_DRIVER_PORT), "127.0.0.1");
+  const control = connect(Number(process.env.KEYVAULT_TEST_DRIVER_PORT), "127.0.0.1");
   control.setTimeout(15_000, () => control.destroy(new Error("Verification code timed out")));
   try {
     control.write(invitation + "\n");
@@ -34,7 +34,7 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
-    if (url.origin !== "https://keyguard.dev") return route.abort();
+    if (url.origin !== "https://keyvault.mahdiwafy.my.id") return route.abort();
     const path = resolve(root, "." + url.pathname + (url.pathname.endsWith("/") ? "index.html" : ""));
     if (!path.startsWith(root + sep)) return route.abort();
     await route.fulfill({ path });
@@ -47,7 +47,7 @@ try {
     client.onClose(() => socket.close());
     socket.onclose = () => void client.close();
   });
-  await page.goto("https://keyguard.dev/receive/");
+  await page.goto("https://keyvault.mahdiwafy.my.id/receive/");
   await page.getByRole("button", { name: "Show QR code" }).click();
   const canvas = page.locator("#qr");
   await canvas.waitFor();

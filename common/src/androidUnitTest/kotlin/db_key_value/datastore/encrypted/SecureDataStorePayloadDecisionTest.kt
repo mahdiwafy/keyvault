@@ -1,7 +1,7 @@
 package db_key_value.datastore.encrypted
 
 import androidx.datastore.core.CorruptionException
-import com.artemchep.keyguard.test.withTempDirectory
+import com.mahdiwafy.keyvault.keyvault.test.withTempDirectory
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertFailsWith

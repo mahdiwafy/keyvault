@@ -319,7 +319,7 @@ mod tests {
     #[test]
     fn accepts_real_external_tracking_issue() {
         let result = validate(
-            &exception_file(Some("https://github.com/AChep/keyguard-app/issues/123")),
+            &exception_file(Some("https://github.com/mahdiwafy/keyvault/issues/123")),
             &deny_file("RUSTSEC-2023-0071"),
             parse_date("2026-07-15").expect("valid test date"),
             true,

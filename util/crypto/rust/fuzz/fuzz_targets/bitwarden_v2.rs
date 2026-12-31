@@ -1,6 +1,6 @@
 #![cfg_attr(not(test), no_main)]
 
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     MAX_CONTROL_ENVELOPE_BYTES, PROTOCOL_VERSION,
     fuzzing::{
         MAX_ENCODED_KEY_BYTES, bitwarden_account_state_requests, encoded_key,
@@ -166,7 +166,7 @@ fn call(operation: Operation) -> Option<Vec<u8>> {
     if request.len() > MAX_CONTROL_ENVELOPE_BYTES {
         return None;
     }
-    let response = keyguard_crypto_core::call(&request);
+    let response = keyvault_crypto_core::call(&request);
     assert!(response.len() <= MAX_CONTROL_ENVELOPE_BYTES);
     let response = NativeResponse::decode(response.as_slice()).expect("response must decode");
     let code = response.status.expect("response must carry a status").code;

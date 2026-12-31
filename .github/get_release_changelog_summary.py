@@ -96,10 +96,10 @@ BULLET_REGEX = re.compile(r"^[*-]\s+")
 BULLET_PREFIX_REGEX = re.compile(r"^- (?P<prefix>[^:]+):")
 
 FULL_PROMPT_TEMPLATE = """
-You write the GitHub release notes for Keyguard from the commits of one release. The reader is a technical Keyguard user who wants to know what changed for them, not how it was implemented.
+You write the GitHub release notes for KeyVault from the commits of one release. The reader is a technical KeyVault user who wants to know what changed for them, not how it was implemented.
 
-**About Keyguard**
-Keyguard is a multi-platform password manager for Bitwarden and KeePass (KDBX) vaults. It runs on Android, Wear OS, and desktop: Windows, macOS, and Linux. Native iOS and macOS apps are experimental; commits scoped `Apple` or `iOS` are about them. The browser extension for Chromium browsers and Firefox works with the desktop app; commits scoped `Browser` are about it.
+**About KeyVault**
+KeyVault is a multi-platform password manager for Bitwarden and KeePass (KDBX) vaults. It runs on Android, Wear OS, and desktop: Windows, macOS, and Linux. Native iOS and macOS apps are experimental; commits scoped `Apple` or `iOS` are about them. The browser extension for Chromium browsers and Firefox works with the desktop app; commits scoped `Browser` are about it.
 Feature areas: vault items (logins, cards, identities, notes, SSH keys, GPG keys, passkeys), Watchtower security reports, password and passphrase generator, autofill, auto-type, browser extension, SSH and GPG agents, Send, attachments, backups, multi-account and offline access.
 
 **Input**
@@ -119,7 +119,7 @@ The reporter wrote the issue title: it names the symptom they saw or the feature
 
 **Content rules**
 - Say only what the commits and issue titles say. Do not add purpose, benefit, or consequence.
-- Be literal about distribution: "Build MSIX for Microsoft Store" means an MSIX package was added, not that Keyguard is in the Microsoft Store.
+- Be literal about distribution: "Build MSIX for Microsoft Store" means an MSIX package was added, not that KeyVault is in the Microsoft Store.
 - Keep acronyms and terms as written (GPG, KDBX, VKS, URI, S3). Do not expand or explain them.
 - Describe behavior, not code: no class, function, library, or build-tool names.
 - When a fix names only internals and neither the commit nor its issue states a symptom, name the affected feature: "macOS: Fixed copying." Omit the item when even the feature is unclear.
@@ -169,7 +169,7 @@ Rules for this shape:
 """
 
 SUMMARY_PROMPT_TEMPLATE = """
-You are an expert app-store release-note editor for Keyguard. Compress the supplied full GitHub release notes into a concise app-store summary. The full notes are authoritative: preserve their facts and priorities, and do not introduce claims that are not present there.
+You are an expert app-store release-note editor for KeyVault. Compress the supplied full GitHub release notes into a concise app-store summary. The full notes are authoritative: preserve their facts and priorities, and do not introduce claims that are not present there.
 {target}
 **Prioritization:**
 1. Lead with the most important new user-facing capability.
@@ -192,7 +192,7 @@ You are an expert app-store release-note editor for Keyguard. Compress the suppl
 """
 
 SUMMARY_TARGET_TEMPLATE = """
-**Target:** The summary appears in the store listing of Keyguard for {platform}. Every item in the notes applies to {platform}; do not name {platform} in the summary.
+**Target:** The summary appears in the store listing of KeyVault for {platform}. Every item in the notes applies to {platform}; do not name {platform} in the summary.
 """
 
 logging.basicConfig(level=logging.INFO, format=LOG_FORMAT, datefmt="%H:%M:%S")

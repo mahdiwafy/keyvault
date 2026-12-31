@@ -1,6 +1,6 @@
 """
 Converts versions.json to XML format to be used in the Flatpak metadata.
-https://github.com/AChep/keyguard-version/blob/master/versions.json
+https://github.com/mahdiwafy/keyvault-version/blob/master/versions.json
 """
 
 import argparse

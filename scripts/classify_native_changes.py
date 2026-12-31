@@ -281,7 +281,7 @@ def classify(paths, *, full=False, all_checks=False):
                 if name == "io":
                     enable("desktop_regressions")
             continue
-        if path.startswith("thirdParty/rust/authenticator-0.5.0-keyguard/"):
+        if path.startswith("thirdParty/rust/authenticator-0.5.0-keyvault/"):
             enable("desktop", "desktop_regressions", "apple", "apple_regressions", "native_quality")
             continue
         if path in {"thirdParty/rust/Cargo.toml", "thirdParty/rust/Cargo.lock"}:
@@ -379,7 +379,7 @@ def classify(paths, *, full=False, all_checks=False):
             enable("desktop")
         if (
             re.match(r"(androidApp|wearApp)/(build\.gradle\.kts|.*\.pro|src/[^/]+/AndroidManifest\.xml)$", path)
-            or path in {"common/build.gradle.kts", "common/proguard-rules.pro", "common/src/androidMain/kotlin/com/artemchep/keyguard/android/BaseApp.kt"}
+            or path in {"common/build.gradle.kts", "common/proguard-rules.pro", "common/src/androidMain/kotlin/com/mahdiwafy/keyvault/android/BaseApp.kt"}
             or re.match(r"(androidApp|wearApp)/src/main/(java|kotlin)/.+/Main\.kt$", path)
             or path.startswith((".github/actions/setup_android_ndk/", ".github/actions/prepare_kvm/", ".github/actions/prepare_disk_space/", ".github/actions/build_android_licenses/", ".github/actions/build_wearos_licenses/", ".github/actions/build_android_baseline_profiles/"))
             or path in {".github/workflows/new_apk.yaml", ".github/workflows/new_daily_tag_play_store_internal_track.yaml"}

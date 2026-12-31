@@ -1,9 +1,9 @@
-import com.artemchep.keyguard.buildplugins.apple.appleDeploymentConfigContent
-import com.artemchep.keyguard.buildplugins.apple.updateSwiftPackageVersions
-import com.artemchep.keyguard.buildplugins.apple.updateXcodeSqlCipherVersion
-import com.artemchep.keyguard.buildplugins.cargo.cargoWorkspaceVersionUpdates
-import com.artemchep.keyguard.buildplugins.cargo.writeCargoWorkspaceVersionUpdates
-import com.artemchep.keyguard.buildplugins.version.requireAppVersionName
+import com.mahdiwafy.keyvault.buildplugins.apple.appleDeploymentConfigContent
+import com.mahdiwafy.keyvault.buildplugins.apple.updateSwiftPackageVersions
+import com.mahdiwafy.keyvault.buildplugins.apple.updateXcodeSqlCipherVersion
+import com.mahdiwafy.keyvault.buildplugins.cargo.cargoWorkspaceVersionUpdates
+import com.mahdiwafy.keyvault.buildplugins.cargo.writeCargoWorkspaceVersionUpdates
+import com.mahdiwafy.keyvault.buildplugins.version.requireAppVersionName
 import org.gradle.buildconfiguration.tasks.UpdateDaemonJvm
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.gradle.jvm.toolchain.JvmVendorSpec
@@ -32,8 +32,8 @@ plugins {
     alias(libs.plugins.license.check) apply false
     alias(libs.plugins.versions) apply true
     alias(libs.plugins.version.catalog.update) apply true
-    id("keyguard.ktlint")
-    id("keyguard.crypto-dependency-policy")
+    id("keyvault.ktlint")
+    id("keyvault.crypto-dependency-policy")
 }
 
 tasks.named<UpdateDaemonJvm>("updateDaemonJvm") {

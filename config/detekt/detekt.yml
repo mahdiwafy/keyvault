@@ -28,11 +28,11 @@ style:
     # common/io/RunCatchingGuards.kt before adding a file here.
     forbiddenImports:
       - reason: 'Only an import document boundary may absorb StackOverflowError/OutOfMemoryError.'
-        value: 'com.artemchep.keyguard.common.io.runCatchingUntrustedInput'
+        value: 'com.mahdiwafy.keyvault.common.io.runCatchingUntrustedInput'
     excludes:
       - '**/credentialexchange/impl/CxfImportServiceImpl.kt'
       - '**/common/service/imports/impl/ImportServiceImpl.kt'
-      - '**/common/service/imports/impl/keyguardbackup/BackupImportServiceImpl.kt'
+      - '**/common/service/imports/impl/keyvaultbackup/BackupImportServiceImpl.kt'
   MagicNumber:
     excludes:
       - '**/test/**'
@@ -47,7 +47,7 @@ style:
       - 'java.util.*'
       # Generated Compose resource accessors; a screen references dozens of the string
       # resources, so we usually collapse those to the wildcard.
-      - 'com.artemchep.keyguard.res.*'
+      - 'com.mahdiwafy.keyvault.res.*'
 
 Compose:
   active: true
@@ -102,7 +102,7 @@ Compose:
   ViewModelForwarding: { active: false }
   ViewModelInjection: { active: false }
 
-keyguard:
+keyvault:
   # Kotlin/Native rejects names such as a test name with a comma. Only the source sets that
   # compile for native are included; JVM and Android ones may use those names.
   NativeIdentifierName:

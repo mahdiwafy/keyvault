@@ -23,7 +23,7 @@ const PM_NOREMOVE: Uint = 0x0000;
 const MOD_NOREPEAT: Uint = 0x4000;
 const WM_APP: Uint = 0x8000;
 const WM_HOTKEY: Uint = 0x0312;
-const WM_KEYGUARD_HOTKEY: Uint = WM_APP + 1;
+const WM_KEYVAULT_HOTKEY: Uint = WM_APP + 1;
 // RegisterHotKey accepts application ids in 0x0000..=0xBFFF. Native ids are
 // reused once released; the registry id handed to the JVM never is.
 const MAX_NATIVE_ID: i32 = 0xBFFF;
@@ -157,14 +157,14 @@ impl HotKeyThread {
     fn start() -> Result<Self, i32> {
         let commands = Arc::new(Mutex::new(PendingQueue::new()));
         let commands_worker = Arc::clone(&commands);
-        let callback_dispatcher = CallbackDispatcher::start("keyguard-hotkey-windows-callback")
+        let callback_dispatcher = CallbackDispatcher::start("keyvault-hotkey-windows-callback")
             .ok_or(REGISTER_STATUS_INTERNAL_ERROR)?;
         let generation = Generation::new(callback_dispatcher);
         let worker_generation = generation.clone();
         let (ready_tx, ready_rx) = mpsc::sync_channel(1);
 
         thread::Builder::new()
-            .name("keyguard-hotkey-windows".to_owned())
+            .name("keyvault-hotkey-windows".to_owned())
             .spawn(move || {
                 let mut msg = Msg::default();
                 // SAFETY: msg is valid, aligned writable storage for MSG. A
@@ -201,7 +201,7 @@ impl HotKeyThread {
                             }
                         }
 
-                        WM_KEYGUARD_HOTKEY => {
+                        WM_KEYVAULT_HOTKEY => {
                             drain_commands(
                                 &commands_worker,
                                 &mut registrations,
@@ -275,7 +275,7 @@ impl HotKeyThread {
         // SAFETY: thread_id was obtained from the live worker itself after its
         // message queue was initialized. The custom message carries only zero
         // scalar payloads and does not borrow Rust-managed memory.
-        let ok = unsafe { PostThreadMessageW(self.thread_id, WM_KEYGUARD_HOTKEY, 0, 0) != 0 };
+        let ok = unsafe { PostThreadMessageW(self.thread_id, WM_KEYVAULT_HOTKEY, 0, 0) != 0 };
         if !ok {
             let _ = commands.remove(token);
         }

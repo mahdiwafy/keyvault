@@ -9,7 +9,7 @@
             package name as a custom scheme.
             -->
         <activity
-            android:name="com.artemchep.keyguard.android.GoogleOAuthRedirectActivity"
+            android:name="com.mahdiwafy.keyvault.android.GoogleOAuthRedirectActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"

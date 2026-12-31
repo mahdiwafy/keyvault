@@ -177,7 +177,7 @@ class SignaturesTest(unittest.TestCase):
         self.assertEqual(cla.SignatureStore(api).merge(records), {10})
         method, path, data = api.request.call_args.args
         self.assertEqual(method, "PUT")
-        self.assertIn("AChep/keyguard-cla/contents/version1/cla.json", path)
+        self.assertIn("mahdiwafy/keyvault-cla/contents/version1/cla.json", path)
         self.assertEqual(data["branch"], "master")
         self.assertNotIn("sha", data)
         self.assertEqual(json.loads(base64.b64decode(data["content"])), {"signedContributors": records})
@@ -267,7 +267,7 @@ class ClaCheckTest(unittest.TestCase):
         if store is None:
             store = Mock()
             store.merge.return_value = set()
-        cla.ClaCheck(api, store, "https://github.com/AChep/keyguard-app/actions/runs/1").run(123, 42, action)
+        cla.ClaCheck(api, store, "https://github.com/mahdiwafy/keyvault/actions/runs/1").run(123, 42, action)
         return store
 
     def test_unsigned_contributor_produces_a_failing_status_and_instructions(self):

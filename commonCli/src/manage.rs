@@ -37,7 +37,7 @@ pub enum ToolEffect {
 pub const TOOL_SPECS: &[ToolSpec] = &[
     ToolSpec {
         name: "authenticate",
-        description: "Request access in Keyguard and return permitted account metadata. Approve the request in Keyguard.",
+        description: "Request access in KeyVault and return permitted account metadata. Approve the request in KeyVault.",
         required: &[],
         optional: &[],
         effect: ToolEffect::ReadOnly,
@@ -61,7 +61,7 @@ pub const TOOL_SPECS: &[ToolSpec] = &[
     },
     ToolSpec {
         name: "rename_environment",
-        description: "Rename an environment after approval in Keyguard.",
+        description: "Rename an environment after approval in KeyVault.",
         required: &["environment_id", "name"],
         optional: &["account_id"],
         effect: ToolEffect::Write {
@@ -71,14 +71,14 @@ pub const TOOL_SPECS: &[ToolSpec] = &[
     },
     ToolSpec {
         name: "list_variables",
-        description: "List variable names, whether a value is set, and its source: a value, a reference to another Keyguard item, or unset. Values and referenced items are never returned.",
+        description: "List variable names, whether a value is set, and its source: a value, a reference to another KeyVault item, or unset. Values and referenced items are never returned.",
         required: &["environment_id"],
         optional: &["account_id"],
         effect: ToolEffect::ReadOnly,
     },
     ToolSpec {
         name: "append_variables",
-        description: "Append or update variables atomically after approval. Omit value to preserve an existing value or create an unset variable. An empty string is a set value. Variables that reference another Keyguard item can not be overwritten. Values are never returned.",
+        description: "Append or update variables atomically after approval. Omit value to preserve an existing value or create an unset variable. An empty string is a set value. Variables that reference another KeyVault item can not be overwritten. Values are never returned.",
         required: &["environment_id", "variables"],
         optional: &["account_id"],
         effect: ToolEffect::Write {
@@ -88,7 +88,7 @@ pub const TOOL_SPECS: &[ToolSpec] = &[
     },
     ToolSpec {
         name: "create_local_env_file",
-        description: "Register a local .env FIFO for an environment on macOS or Linux, with approval in Keyguard. Existing paths are never overwritten. Reading this path can reveal secrets to the reader; MCP never returns them.",
+        description: "Register a local .env FIFO for an environment on macOS or Linux, with approval in KeyVault. Existing paths are never overwritten. Reading this path can reveal secrets to the reader; MCP never returns them.",
         required: &["environment_id", "path"],
         optional: &["account_id"],
         effect: ToolEffect::Write {
@@ -233,7 +233,7 @@ pub fn validate_public_request(request: &PublicRequest) -> Result<(), InvalidReq
         return Err(InvalidRequest::MissingArgument(name));
     }
     // Walks the spec rather than the request, so that errors name arguments
-    // that Keyguard defines.
+    // that KeyVault defines.
     for name in accepted() {
         match (name, request.arguments.get(name)) {
             (_, None) => {}

@@ -72,7 +72,7 @@ export function webUrl(href: string | undefined): URL | null {
 }
 
 /**
- * The frame of a content script's message, or `null` when Keyguard doesn't
+ * The frame of a content script's message, or `null` when KeyVault doesn't
  * serve it:
  * - not our extension's content script (no tab, another extension);
  * - a document that isn't active (prerendered, in the back/forward cache);

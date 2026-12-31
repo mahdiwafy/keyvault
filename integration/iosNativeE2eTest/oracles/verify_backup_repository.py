@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Decrypt and validate a synthetic Keyguard backup repository with age and 7-Zip.
+"""Decrypt and validate a synthetic KeyVault backup repository with age and 7-Zip.
 
-Reads only a dedicated fixture repository: a path containing a `Keyguard E2E`
+Reads only a dedicated fixture repository: a path containing a `KeyVault E2E`
 folder (the simulator's test Files folder), or inside the session folder
 (for example WebDAV or S3 storage there).
 Uses the age CLI (on PATH, or build/ios-native-e2e/tools/age) for age metadata and indexes
 (and checks that a wrong password fails), 7-Zip for AES-256 ZIP archives, and
-never Keyguard code. For every indexed snapshot it checks the manifest, item
+never KeyVault code. For every indexed snapshot it checks the manifest, item
 and attachment counts and the authenticated attachment bytes against the
 recorded sizes. Writes index.json, SNAPSHOT-vault.json, SNAPSHOT-manifest.json
 and proof.json to --output; exits nonzero when attachment size metadata differs
@@ -73,14 +73,14 @@ def archive_entry(path, entry, password=None):
 
 def inspect(repository, password, output):
     repository = repository.resolve()
-    assert "Keyguard E2E" in repository.parts or any(
+    assert "KeyVault E2E" in repository.parts or any(
         repository.is_relative_to(root.resolve())
         for root in (session.directory(),)
     ), "Use only a dedicated fixture directory"
     output.mkdir(parents=True, exist_ok=True)
     encrypted = (repository / "repo.zip.age").exists()
     proof = dict(repository=str(repository), encryptedMetadata=encrypted)
-    with tempfile.TemporaryDirectory(prefix="keyguard-backup-oracle-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="keyvault-backup-oracle-") as temporary:
         temporary = Path(temporary)
         if encrypted:
             assert password

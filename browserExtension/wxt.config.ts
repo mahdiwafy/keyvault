@@ -11,7 +11,7 @@ import { PHONE_RELAY_ORIGIN, webSocketCspSource } from "./src/lib/transport/endp
 import { toolbarIconPaths } from "./src/lib/ui/toolbarIcons";
 
 // The add-on ID on Firefox, which is also the origin the app sees.
-const GECKO_ID = "browser@keyguard.dev";
+const GECKO_ID = "keyvault@mahdiwafy.my.id";
 
 // Safari 18.4 runs Developer ID-signed web extensions outside the App Store.
 const SAFARI_MIN_VERSION = "18.4";
@@ -28,7 +28,7 @@ const DEV_KEY =
 
 // The Wasm binary of util/crypto, copied next to the background script. The
 // loader asks for it by this name, see src/lib/crypto/wasm.ts.
-const CRYPTO_WASM_FILE = "keyguard_crypto.wasm";
+const CRYPTO_WASM_FILE = "keyvault_crypto.wasm";
 
 /**
  * The extension's version is the app's: `appVersionName` of the Gradle version
@@ -45,11 +45,11 @@ function appVersionName(): string {
 
 function cryptoWasmPath(): string {
   const require = createRequire(import.meta.url);
-  return join(dirname(require.resolve("keyguard-crypto-wasm")), CRYPTO_WASM_FILE);
+  return join(dirname(require.resolve("keyvault-crypto-wasm")), CRYPTO_WASM_FILE);
 }
 
 /**
- * Emscripten's loader names its Wasm as `new URL("keyguard_crypto.wasm",
+ * Emscripten's loader names its Wasm as `new URL("keyvault_crypto.wasm",
  * import.meta.url)`. Vite builds the background in library mode, which inlines
  * such an asset as Base64, so the binary would ship twice. The extension
  * always passes `locateFile`, which the loader asks first, so the fallback URL
@@ -58,13 +58,13 @@ function cryptoWasmPath(): string {
 function cryptoWasmUrl(): Plugin {
   const fallback = `new URL("${CRYPTO_WASM_FILE}",import.meta.url).href`;
   return {
-    name: "keyguard:crypto-wasm-url",
+    name: "keyvault:crypto-wasm-url",
     enforce: "pre",
     // Tests in Node load the Wasm next to the module, without `locateFile`.
     apply: "build",
     transform(code, id) {
-      if (!id.endsWith("/keyguard_crypto.mjs")) return null;
-      if (!code.includes(fallback)) this.error(`keyguard_crypto.mjs no longer contains ${fallback}`);
+      if (!id.endsWith("/keyvault_crypto.mjs")) return null;
+      if (!code.includes(fallback)) this.error(`keyvault_crypto.mjs no longer contains ${fallback}`);
       return code.replace(fallback, JSON.stringify(CRYPTO_WASM_FILE));
     },
   };
@@ -116,7 +116,7 @@ export default defineConfig({
   manifestVersion: 3,
   zip: {
     // The extension's version is the app's, not package.json's.
-    artifactTemplate: "keyguard-{{version}}-{{browser}}.zip",
+    artifactTemplate: "keyvault-{{version}}-{{browser}}.zip",
     // This directory alone doesn't build: AMO gets the source archive of the
     // release's tag instead, see BUILDING.md.
     zipSources: false,
@@ -218,7 +218,7 @@ export default defineConfig({
         ? {
             // `use_dynamic_url` (130; older versions ignore it, so pages could
             // probe for the inline menu and the save bar), `action.openPopup()`
-            // outside of policy installs (127) for "Open Keyguard" and the fill
+            // outside of policy installs (127) for "Open KeyVault" and the fill
             // shortcut, and popovers (114), which put the inline UI in the top
             // layer over the page; 111 has the main-world content script,
             // color-mix() and the syntax of Vite's build target. The rest is

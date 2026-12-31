@@ -5,7 +5,7 @@ import { POPUP_PAGE } from "./api";
 import { isOwnPage, type FrameRef } from "./frames";
 import type { MenuPhoneStatus } from "../page/messages";
 import type { PageController } from "./pages";
-import { PhoneSession } from "@keyguard/browser-shared/fill";
+import { PhoneSession } from "@keyvault/browser-shared/fill";
 
 type Port = Browser.runtime.Port;
 const PAGE = "/phone.html";

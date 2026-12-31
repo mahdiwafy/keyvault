@@ -1,11 +1,11 @@
-//! SSH agent implementation backed by the Keyguard IPC client.
+//! SSH agent implementation backed by the KeyVault IPC client.
 //!
 //! This module implements the `ssh-agent-lib` `Session` trait, handling SSH agent
-//! protocol requests by delegating to the Keyguard desktop app via IPC.
+//! protocol requests by delegating to the KeyVault desktop app via IPC.
 
 use anyhow::Result;
-use keyguard_agent_identity::caller_guard::CallerGuard;
-use keyguard_agent_identity::AuthorizationContextFingerprint;
+use keyvault_agent_identity::caller_guard::CallerGuard;
+use keyvault_agent_identity::AuthorizationContextFingerprint;
 use ssh_agent_lib::agent::Session;
 use ssh_agent_lib::error::AgentError;
 use ssh_agent_lib::proto::Extension;
@@ -28,14 +28,14 @@ use session_binding::{
 };
 
 /// Trait abstracting the key-listing and signing operations that
-/// `KeyguardAgent` needs. This allows replacing the real `IpcClient`
+/// `KeyVaultAgent` needs. This allows replacing the real `IpcClient`
 /// with a test fake.
 #[ssh_agent_lib::async_trait]
 pub trait KeyProvider: Clone + Send + Sync + Unpin + 'static {
-    /// Returns the list of SSH keys available in the Keyguard vault.
+    /// Returns the list of SSH keys available in the KeyVault vault.
     async fn list_keys(&self, caller: Option<CallerIdentity>) -> Result<ListKeysResponse>;
 
-    /// Requests Keyguard to sign data with the specified key.
+    /// Requests KeyVault to sign data with the specified key.
     async fn sign_data(
         &self,
         public_key: &str,
@@ -51,7 +51,7 @@ pub trait KeyProvider: Clone + Send + Sync + Unpin + 'static {
 /// `ssh-agent-lib` will automatically provide an `Agent` impl
 /// that clones this for each new connection.
 #[derive(Clone)]
-pub struct KeyguardAgent<K: KeyProvider> {
+pub struct KeyVaultAgent<K: KeyProvider> {
     key_provider: K,
     caller: Option<CallerIdentity>,
     session_bindings: SessionBindingState,
@@ -60,7 +60,7 @@ pub struct KeyguardAgent<K: KeyProvider> {
     windows_caller_guard: Option<std::sync::Arc<crate::windows_identity::WindowsCallerIdentity>>,
 }
 
-impl<K: KeyProvider> KeyguardAgent<K> {
+impl<K: KeyProvider> KeyVaultAgent<K> {
     #[cfg(test)]
     pub fn new(key_provider: K) -> Self {
         Self::with_caller(key_provider, None)
@@ -190,7 +190,7 @@ impl<K: KeyProvider> KeyguardAgent<K> {
 }
 
 #[ssh_agent_lib::async_trait]
-impl<K: KeyProvider> Session for KeyguardAgent<K> {
+impl<K: KeyProvider> Session for KeyVaultAgent<K> {
     async fn request_identities(&mut self) -> Result<Vec<Identity>, AgentError> {
         debug!("Handling RequestIdentities");
 
@@ -202,7 +202,7 @@ impl<K: KeyProvider> Session for KeyguardAgent<K> {
             .await
             .map_err(|_| {
                 // Backend error messages may contain vault data; keep only the operation.
-                warn!("Failed to list keys from Keyguard");
+                warn!("Failed to list keys from KeyVault");
                 AgentError::Failure
             })?;
 
@@ -241,7 +241,7 @@ impl<K: KeyProvider> Session for KeyguardAgent<K> {
                 AgentError::Failure
             })?;
 
-        // A certificate matches only itself; Keyguard signs with the key it
+        // A certificate matches only itself; KeyVault signs with the key it
         // certifies. OpenSSH 10.3+ sends the certificate, older clients the key.
         let matching_key = keys_response.keys.iter().find(|key| {
             parse_openssh_credential(&key.public_key)
@@ -253,9 +253,9 @@ impl<K: KeyProvider> Session for KeyguardAgent<K> {
             return Err(AgentError::Failure);
         };
 
-        debug!("Requesting signature from Keyguard");
+        debug!("Requesting signature from KeyVault");
 
-        // Request signing from Keyguard (may prompt user for approval).
+        // Request signing from KeyVault (may prompt user for approval).
         self.ensure_caller_valid().await?;
         let sign_caller = self.caller_for_sign(&request);
         let sign_response = self
@@ -342,11 +342,11 @@ fn credentials_match(listed: &PublicCredential, requested: &PublicCredential) ->
 
 /// SSH agent session factory that captures per-connection socket metadata.
 #[derive(Clone)]
-pub struct KeyguardAgentFactory<K: KeyProvider> {
+pub struct KeyVaultAgentFactory<K: KeyProvider> {
     key_provider: K,
 }
 
-impl<K: KeyProvider> KeyguardAgentFactory<K> {
+impl<K: KeyProvider> KeyVaultAgentFactory<K> {
     pub fn new(key_provider: K) -> Self {
         Self { key_provider }
     }
@@ -354,16 +354,16 @@ impl<K: KeyProvider> KeyguardAgentFactory<K> {
 
 #[cfg(unix)]
 impl<K: KeyProvider> ssh_agent_lib::agent::Agent<tokio::net::UnixListener>
-    for KeyguardAgentFactory<K>
+    for KeyVaultAgentFactory<K>
 {
     fn new_session(&mut self, socket: &tokio::net::UnixStream) -> impl Session {
-        let (caller, guard) = keyguard_agent_proto_adapter::caller_from_unix_stream(socket);
-        KeyguardAgent::with_caller_guard(self.key_provider.clone(), caller, guard)
+        let (caller, guard) = keyvault_agent_proto_adapter::caller_from_unix_stream(socket);
+        KeyVaultAgent::with_caller_guard(self.key_provider.clone(), caller, guard)
     }
 }
 
 #[cfg(windows)]
-impl<K, L> ssh_agent_lib::agent::Agent<L> for KeyguardAgentFactory<K>
+impl<K, L> ssh_agent_lib::agent::Agent<L> for KeyVaultAgentFactory<K>
 where
     K: KeyProvider,
     L: ssh_agent_lib::agent::ListeningSocket<
@@ -379,13 +379,13 @@ where
         let guard = crate::windows_identity::WindowsCallerIdentity::from_pipe(socket)
             .map_err(|error| debug!(%error, "Windows caller unavailable; using connection scope"))
             .ok();
-        KeyguardAgent::with_windows_caller(self.key_provider.clone(), caller, guard)
+        KeyVaultAgent::with_windows_caller(self.key_provider.clone(), caller, guard)
     }
 }
 
 #[cfg(windows)]
 fn windows_connection_caller() -> Option<CallerIdentity> {
-    use keyguard_agent_identity::ConnectionFingerprint;
+    use keyvault_agent_identity::ConnectionFingerprint;
 
     // Always retain the independent connection scope, including when process
     // discovery is unavailable or the user explicitly chooses Per connection.
@@ -403,7 +403,7 @@ fn windows_connection_caller() -> Option<CallerIdentity> {
 
 #[cfg(windows)]
 fn connection_only_authorization(
-    connection: keyguard_agent_identity::ConnectionFingerprint,
+    connection: keyvault_agent_identity::ConnectionFingerprint,
 ) -> CallerAuthorization {
     CallerAuthorization {
         connection_fingerprint: connection.into_bytes().to_vec(),

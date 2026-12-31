@@ -18,15 +18,15 @@ ENV RUSTFLAGS="-C linker=rust-lld -C target-feature=+crt-static"
 # lock is outside the mount: lock the caches, so they take turns.
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,target=/src/target,sharing=locked \
-    cargo build --release --locked --bin keyguard-relay --target "$(cat /target)" \
- && cp "target/$(cat /target)/release/keyguard-relay" /keyguard-relay
+    cargo build --release --locked --bin keyvault-relay --target "$(cat /target)" \
+ && cp "target/$(cat /target)/release/keyvault-relay" /keyvault-relay
 # The final image has no shell: make the data directory here.
 RUN mkdir /data
 
 FROM gcr.io/distroless/static-debian13:nonroot@sha256:18f4cc26c9ffa7f20a359298be7deadac5c607c8e03a02b8119f1a5fc2f82c99
-COPY --from=build /keyguard-relay /usr/local/bin/keyguard-relay
+COPY --from=build /keyvault-relay /usr/local/bin/keyvault-relay
 # For RELAY_MAILBOX_DIR=/data. A new named volume copies the owner from here.
 COPY --from=build --chown=nonroot:nonroot /data /data
 USER nonroot:nonroot
 EXPOSE 7400
-ENTRYPOINT ["/usr/local/bin/keyguard-relay"]
+ENTRYPOINT ["/usr/local/bin/keyvault-relay"]

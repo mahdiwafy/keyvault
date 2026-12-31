@@ -1,16 +1,16 @@
-//! Authenticated protobuf IPC connection to the Keyguard desktop app, over the
+//! Authenticated protobuf IPC connection to the KeyVault desktop app, over the
 //! shared reconnecting [`Client`].
 
 use anyhow::Result;
 use common_gpg_agent_rust::messages::{ipc_request, ipc_response};
-use keyguard_agent_ipc::client::{AppEndpoint, Client, Connect};
-use keyguard_agent_ipc::launch::AuthToken;
-use keyguard_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
+use keyvault_agent_ipc::client::{AppEndpoint, Client, Connect};
+use keyvault_agent_ipc::launch::AuthToken;
+use keyvault_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
 use std::path::Path;
 
-pub use keyguard_gpg_agent_assuan::ipc::IpcClient;
+pub use keyvault_gpg_agent_assuan::ipc::IpcClient;
 
-keyguard_agent_ipc::envelope_protocol! {
+keyvault_agent_ipc::envelope_protocol! {
     /// The GPG agent's messages, as the shared client sends them.
     struct GpgIpc;
     messages = common_gpg_agent_rust::messages;
@@ -22,7 +22,7 @@ keyguard_agent_ipc::envelope_protocol! {
 
 /// The Assuan layer's transport over the shared client, which numbers the
 /// requests on the wire. An error that the app answers with is an
-/// [`keyguard_agent_ipc::error::IpcError`].
+/// [`keyvault_agent_ipc::error::IpcError`].
 struct AppTransport(Client<GpgIpc>);
 
 impl IpcTransport for AppTransport {
@@ -34,7 +34,7 @@ impl IpcTransport for AppTransport {
     }
 }
 
-/// Connects to the Keyguard app and authenticates with `auth_token`, which
+/// Connects to the KeyVault app and authenticates with `auth_token`, which
 /// the client keeps to authenticate again after a reconnect.
 pub async fn connect(
     socket_path: &Path,

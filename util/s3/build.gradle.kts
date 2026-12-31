@@ -1,10 +1,10 @@
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
 
 plugins {
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.native-crypto-consumer")
-    id("keyguard.detekt-custom-rules")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.native-crypto-consumer")
+    id("keyvault.detekt-custom-rules")
 }
 
 detektCustomRules {

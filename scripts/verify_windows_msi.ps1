@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $packages = @(Get-ChildItem -LiteralPath $Directory -Filter '*.msi' -File)
 $suffix = if ($Architecture -eq 'aarch64') { '-aarch64' } else { '' }
-$expectedName = "Keyguard-$Version$suffix.msi"
+$expectedName = "KeyVault-$Version$suffix.msi"
 if ($packages.Count -ne 1 -or $packages[0].Name -cne $expectedName) {
     throw "Expected exactly one MSI named $expectedName in $Directory."
 }

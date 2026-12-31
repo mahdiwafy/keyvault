@@ -9,7 +9,7 @@ premium: true
 related: [peer-to-peer/vaults, bitwarden/self-hosted, keepass, sync-and-conflicts, premium]
 ---
 
-Keyguard shows items from [private and shared vaults](/docs/peer-to-peer/vaults/),
+KeyVault shows items from [private and shared vaults](/docs/peer-to-peer/vaults/),
 Bitwarden accounts and KeePass databases in one vault.
 
 ## The merged vault
@@ -32,10 +32,10 @@ The color identifies the account when it has no image.
 For a private or shared vault, select **Change icon** from the same menu.
 Under **My icon**, choose an image, check the preview and select **Save**.
 
-Keyguard syncs a small PNG copy only to your devices in that vault.
+KeyVault syncs a small PNG copy only to your devices in that vault.
 The original file stays on your device.
 
-The vault owner can set or remove the **Shared vault icon**. Keyguard
+The vault owner can set or remove the **Shared vault icon**. KeyVault
 asks the owner to approve the change. Everyone in the vault can see the
 shared icon, including people without access to any collection. If the
 image doesn't fit in a relay message, it syncs when your device connects

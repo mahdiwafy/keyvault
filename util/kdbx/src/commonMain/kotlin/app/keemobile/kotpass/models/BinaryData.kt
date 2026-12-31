@@ -6,8 +6,8 @@ import app.keemobile.kotpass.errors.FormatError
 import app.keemobile.kotpass.io.KotlinxSourceAdapter
 import app.keemobile.kotpass.io.STREAM_BUFFER_SIZE
 import app.keemobile.kotpass.io.gunzipWithinLimit
-import com.artemchep.keyguard.util.foundation.crypto.createSha256
-import com.artemchep.keyguard.util.gzip.gzip
+import com.mahdiwafy.keyvault.util.foundation.crypto.createSha256
+import com.mahdiwafy.keyvault.util.gzip.gzip
 import kotlinx.io.Buffer
 import kotlinx.io.RawSink
 import kotlinx.io.Sink

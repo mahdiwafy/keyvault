@@ -3,7 +3,7 @@
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use anyhow::{Context, Result};
 #[cfg(any(target_os = "linux", target_os = "macos"))]
-use keyguard_gpg_agent_assuan::gpgconf::gpgconf_agent_socket_path;
+use keyvault_gpg_agent_assuan::gpgconf::gpgconf_agent_socket_path;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::path::{Path, PathBuf};
 
@@ -14,7 +14,7 @@ pub(crate) fn linux_fallback_gpg_agent_socket_path(uid: libc::uid_t) -> PathBuf 
 
 /// Single source of truth for the socket file name inside a managed GnuPG
 /// home. The socket-serving layer re-derives this path to decide whether a
-/// configured socket lives in a Keyguard-managed directory.
+/// configured socket lives in a KeyVault-managed directory.
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) fn managed_gpg_agent_socket_path(gpg_home: &Path) -> PathBuf {
     gpg_home.join("S.gpg-agent")
@@ -22,7 +22,7 @@ pub(crate) fn managed_gpg_agent_socket_path(gpg_home: &Path) -> PathBuf {
 
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 fn linux_fallback_gpg_home_path(uid: libc::uid_t) -> PathBuf {
-    PathBuf::from(format!("/tmp/keyguard-{uid}/gnupg"))
+    PathBuf::from(format!("/tmp/keyvault-{uid}/gnupg"))
 }
 
 #[cfg(target_os = "macos")]
@@ -32,11 +32,11 @@ pub(crate) fn macos_managed_gpg_home_path(home: &Path) -> PathBuf {
     // macOS 27 blocks other developers' container access by default, without prompting.
     // Apple, System Integrity Protection (161835690):
     // https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes
-    home.join(".keyguard").join("gnupg")
+    home.join(".keyvault").join("gnupg")
 }
 
 #[cfg(target_os = "linux")]
-const FLATPAK_APP_ID_FALLBACK: &str = "com.artemchep.keyguard";
+const FLATPAK_APP_ID_FALLBACK: &str = "com.mahdiwafy.keyvault";
 
 #[cfg(target_os = "linux")]
 pub(crate) fn linux_managed_gpg_home_path() -> Result<PathBuf> {
@@ -65,7 +65,7 @@ fn linux_persistent_gpg_home_path(home: &Path, xdg_data_home: Option<&Path>) -> 
         .filter(|directory| directory.is_absolute())
         .map(Path::to_path_buf)
         .unwrap_or_else(|| home.join(".local").join("share"))
-        .join("keyguard")
+        .join("keyvault")
         .join("gnupg");
 
     // Match JVM Path and the Linux setup command without resolving symlinks
@@ -139,7 +139,7 @@ pub fn default_gpg_agent_socket_path() -> Result<PathBuf> {
 #[cfg(all(test, unix))]
 mod tests {
     use super::*;
-    use keyguard_gpg_agent_assuan::gpgconf::gpgconf_agent_socket_path_with;
+    use keyvault_gpg_agent_assuan::gpgconf::gpgconf_agent_socket_path_with;
     use std::ffi::OsStr;
     use std::os::unix::ffi::OsStrExt;
     use std::os::unix::process::ExitStatusExt;
@@ -147,7 +147,7 @@ mod tests {
 
     #[test]
     fn linux_default_policy_propagates_gpgconf_failure_without_fallback() {
-        let gpg_home = PathBuf::from("/home/alice/.local/share/keyguard/gnupg");
+        let gpg_home = PathBuf::from("/home/alice/.local/share/keyvault/gnupg");
 
         let error = resolve_default_gpg_agent_socket_path(gpg_home.clone(), |_| {
             anyhow::bail!("gpgconf executable is unavailable")
@@ -172,10 +172,10 @@ mod tests {
 
     #[cfg(target_os = "macos")]
     #[test]
-    fn macos_managed_home_uses_keyguard_directory() {
+    fn macos_managed_home_uses_keyvault_directory() {
         let home = Path::new("/Users/alice");
         let gpg_home = macos_managed_gpg_home_path(home);
-        assert_eq!(gpg_home, PathBuf::from("/Users/alice/.keyguard/gnupg"));
+        assert_eq!(gpg_home, PathBuf::from("/Users/alice/.keyvault/gnupg"));
     }
 
     #[cfg(target_os = "macos")]
@@ -186,30 +186,30 @@ mod tests {
         let uid = unsafe { libc::getuid() };
         assert_eq!(
             linux_fallback_gpg_agent_socket_path(uid),
-            PathBuf::from(format!("/tmp/keyguard-{uid}/gnupg/S.gpg-agent"))
+            PathBuf::from(format!("/tmp/keyvault-{uid}/gnupg/S.gpg-agent"))
         );
     }
 
     #[test]
     fn linux_path_uses_absolute_xdg_data_directory() {
         for (directory, expected) in [
-            ("/data", "/data/keyguard/gnupg"),
-            ("/data/", "/data/keyguard/gnupg"),
-            ("/data///", "/data/keyguard/gnupg"),
+            ("/data", "/data/keyvault/gnupg"),
+            ("/data/", "/data/keyvault/gnupg"),
+            ("/data///", "/data/keyvault/gnupg"),
             (
                 "/data//space dir/ключі///",
-                "/data/space dir/ключі/keyguard/gnupg",
+                "/data/space dir/ключі/keyvault/gnupg",
             ),
             (
                 "/data//./linked/../directory/",
-                "/data/./linked/../directory/keyguard/gnupg",
+                "/data/./linked/../directory/keyvault/gnupg",
             ),
             (
                 r"///data//bookkeeper\\keys///",
-                r"/data/bookkeeper\\keys/keyguard/gnupg",
+                r"/data/bookkeeper\\keys/keyvault/gnupg",
             ),
-            ("/", "/keyguard/gnupg"),
-            ("//", "/keyguard/gnupg"),
+            ("/", "/keyvault/gnupg"),
+            ("//", "/keyvault/gnupg"),
         ] {
             let path = linux_persistent_gpg_home_path(
                 Path::new("/home/alice"),
@@ -241,7 +241,7 @@ mod tests {
                     directory.map(Path::new)
                 )
                 .as_os_str(),
-                OsStr::new("/home/alice/.local/share/keyguard/gnupg")
+                OsStr::new("/home/alice/.local/share/keyvault/gnupg")
             );
         }
     }
@@ -255,7 +255,7 @@ mod tests {
 
         assert_eq!(
             path.as_os_str().as_bytes(),
-            b"/data/\xff/keys/keyguard/gnupg"
+            b"/data/\xff/keys/keyvault/gnupg"
         );
     }
 
@@ -270,7 +270,7 @@ mod tests {
             gpgconf_agent_socket_path_with(home, |home, args| {
                 assert_eq!(
                     home.as_os_str(),
-                    OsStr::new("/data/./linked/../directory/keyguard/gnupg"),
+                    OsStr::new("/data/./linked/../directory/keyvault/gnupg"),
                 );
                 invocations.push(args.iter().map(|arg| arg.to_string()).collect::<Vec<_>>());
                 Ok(command_output(
@@ -298,11 +298,11 @@ mod tests {
         let path = flatpak_gpg_home_path(
             None,
             Path::new("/home/alice"),
-            Some("com.artemchep.keyguard"),
+            Some("com.mahdiwafy.keyvault"),
         );
         assert_eq!(
             path,
-            PathBuf::from("/home/alice/.var/app/com.artemchep.keyguard/data/gnupg")
+            PathBuf::from("/home/alice/.var/app/com.mahdiwafy.keyvault/data/gnupg")
         );
     }
 
@@ -310,13 +310,13 @@ mod tests {
     #[test]
     fn flatpak_path_prefers_xdg_data_home() {
         let path = flatpak_gpg_home_path(
-            Some("/home/alice/.var/app/com.artemchep.keyguard/data"),
+            Some("/home/alice/.var/app/com.mahdiwafy.keyvault/data"),
             Path::new("/home/alice"),
             Some("com.example.Other"),
         );
         assert_eq!(
             path,
-            PathBuf::from("/home/alice/.var/app/com.artemchep.keyguard/data/gnupg")
+            PathBuf::from("/home/alice/.var/app/com.mahdiwafy.keyvault/data/gnupg")
         );
     }
 }

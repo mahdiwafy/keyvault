@@ -59,7 +59,7 @@ pub(crate) type SlotKey = [u8; 32];
 /// The slot key of the slot named `name`.
 pub(crate) fn slot_key(name: &[u8; 32]) -> SlotKey {
     Sha256::new()
-        .chain_update(b"keyguard-relay queue slot\0")
+        .chain_update(b"keyvault-relay queue slot\0")
         .chain_update(name)
         .finalize()
         .into()
@@ -2603,7 +2603,7 @@ mod tests {
         };
         let raw = header.encode_queue(&place);
         // Files on disk have this layout. The slot key is the SHA-256 of
-        // "keyguard-relay queue slot\0" and the slot's name.
+        // "keyvault-relay queue slot\0" and the slot's name.
         assert_eq!(
             encode_hex(&raw),
             concat!(

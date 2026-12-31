@@ -705,7 +705,7 @@
             </div>
           {/key}
         {:else}
-          <!-- EmptyKeyguardBox of the app's two-pane layouts. -->
+          <!-- EmptyKeyVaultBox of the app's two-pane layouts. -->
           <div class="watermark" aria-hidden="true">
             <Icon name="lock" size={48} />
             <Wordmark class="watermark-text" />

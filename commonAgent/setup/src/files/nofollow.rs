@@ -254,7 +254,7 @@ impl<'a> Parent<'a> {
             let random = std::collections::hash_map::RandomState::new()
                 .build_hasher()
                 .finish();
-            let name = CString::new(format!(".keyguard-{random:016x}.tmp"))?;
+            let name = CString::new(format!(".keyvault-{random:016x}.tmp"))?;
             let flags = libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL;
             match open_at(&self.folder, &name, flags, 0o600) {
                 Ok(file) => return Ok((file, name)),

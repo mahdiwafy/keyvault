@@ -1,4 +1,4 @@
-# Keyguard icons
+# KeyVault icons
 
 Open [preview.html](preview.html) to inspect
 the retained drawings on light and dark backgrounds at 12, 16, 20, and 24 px.
@@ -11,14 +11,14 @@ transparent key cutout.
 
 ## Edit and regenerate
 
-Edit the `keyguard-*.svg` sources, then run from the repository root:
+Edit the `keyvault-*.svg` sources, then run from the repository root:
 
 ```sh
-python3 scripts/generate_keyguard_icons.py
-python3 scripts/generate_keyguard_icons.py --check
+python3 scripts/generate_keyvault_icons.py
+python3 scripts/generate_keyvault_icons.py --check
 ```
 
-The generator writes cached `ImageVector`s to `KeyguardVectors.kt` and rebuilds
+The generator writes cached `ImageVector`s to `KeyVaultVectors.kt` and rebuilds
 the standalone preview. It validates the SVG grid, monochrome paths, and matching
 custom aliases in `Icons.kt`. Legacy aliases continue to use their original
 Material, Feather, or existing custom icons. There is no runtime SVG dependency.

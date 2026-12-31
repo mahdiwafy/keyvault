@@ -8,7 +8,7 @@ mod fixtures;
 // Not every generated helper is used by the agent.
 #[allow(dead_code)]
 mod generated {
-    include!(concat!(env!("OUT_DIR"), "/keyguard.cliagent.rs"));
+    include!(concat!(env!("OUT_DIR"), "/keyvault.cliagent.rs"));
 }
 
 pub(crate) use generated::*;

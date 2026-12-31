@@ -8,38 +8,38 @@ platforms: [wear-os]
 related: [totp, platform-support]
 ---
 
-Keyguard has a Wear OS app. The watch keeps its own vault, with its own app
+KeyVault has a Wear OS app. The watch keeps its own vault, with its own app
 password, so you can read items and one-time passwords without your phone.
 
 ### Before you begin
 
 - A watch with Wear OS 3 or later.
-- To add an account from your phone: Keyguard installed on the paired Android
+- To add an account from your phone: KeyVault installed on the paired Android
   phone and compatible Google Play services on the watch.
 
-## Set up Keyguard on the watch
+## Set up KeyVault on the watch
 
-1. Install Keyguard on your phone and on your watch.
-2. On the watch, open Keyguard.
+1. Install KeyVault on your phone and on your watch.
+2. On the watch, open KeyVault.
 3. Enter an app password.
 4. Select **Create a vault**.
 5. In **Settings**, select **Add account**.
 6. Select **Bitwarden** or **KeePass**.
-7. Select **Sign in on phone**. Keyguard opens **Watch setup** on your phone.
+7. Select **Sign in on phone**. KeyVault opens **Watch setup** on your phone.
 8. On the phone, sign in to Bitwarden, or open your KeePass database. The
    account appears on the watch, but not in the phone's vault.
 
 For a Bitwarden account, you can select **Manual login** instead and enter your
 credentials on the watch.
 
-## Use Keyguard as a credential provider
+## Use KeyVault as a credential provider
 
-Apps on the watch can sign in with passwords and passkeys from Keyguard. This
+Apps on the watch can sign in with passwords and passkeys from KeyVault. This
 needs Wear OS 5 (Android 14) or later.
 
 1. On the watch, in **Settings > Autofill**, select **Credential provider**.
    The watch's system settings open.
-2. Select Keyguard.
+2. Select KeyVault.
 
 ## Accounts on the watch
 
@@ -75,7 +75,7 @@ needs Wear OS 5 (Android 14) or later.
 
 ### "No paired Android phone found"
 
-The watch can't reach a phone with Keyguard installed. Install Keyguard on the
+The watch can't reach a phone with KeyVault installed. Install KeyVault on the
 paired phone, check that the watch is connected to it, then select
 **Sign in on phone** again.
 

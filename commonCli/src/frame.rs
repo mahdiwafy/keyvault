@@ -1,6 +1,6 @@
 //! Frames of both sockets: a big-endian `u32` length, then the bytes.
 use anyhow::Result;
-use keyguard_agent_ipc::frame::{self, InvalidFrameSize};
+use keyvault_agent_ipc::frame::{self, InvalidFrameSize};
 use tokio::io::{AsyncRead, AsyncWrite};
 use zeroize::Zeroizing;
 

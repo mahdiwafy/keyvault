@@ -2,13 +2,13 @@
 set -euo pipefail
 
 MODE="${1:-run}"
-APP_NAME="Keyguard"
-BUNDLE_ID="com.artemchep.keyguard.mac"
-SCHEME="Keyguard"
+APP_NAME="KeyVault"
+BUNDLE_ID="com.mahdiwafy.keyvault.mac"
+SCHEME="KeyVault"
 CONFIGURATION="Debug"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT_FILE="$ROOT_DIR/macosApp/Keyguard.xcodeproj"
+PROJECT_FILE="$ROOT_DIR/macosApp/KeyVault.xcodeproj"
 DERIVED_DATA_DIR="$ROOT_DIR/build/xcode/macosApp"
 PRODUCTS_DIR="$DERIVED_DATA_DIR/Build/Products"
 APP_BUNDLE="$PRODUCTS_DIR/$CONFIGURATION/$APP_NAME.app"
@@ -34,7 +34,7 @@ kill_existing() {
 
 build_app() {
   local signing_args
-  if [ "${KEYGUARD_MACOS_UNSIGNED:-0}" = "1" ]; then
+  if [ "${KEYVAULT_MACOS_UNSIGNED:-0}" = "1" ]; then
     signing_args=(
       CODE_SIGNING_ALLOWED=NO
       CODE_SIGNING_REQUIRED=NO

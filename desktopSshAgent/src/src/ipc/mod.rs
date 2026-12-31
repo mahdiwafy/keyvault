@@ -1,4 +1,4 @@
-//! IPC module for communicating with the Keyguard desktop application.
+//! IPC module for communicating with the KeyVault desktop application.
 
 pub mod client;
 

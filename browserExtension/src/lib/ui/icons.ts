@@ -5,8 +5,8 @@
 // Copyright Google LLC, Apache License 2.0,
 // https://github.com/google/material-design-icons/blob/master/LICENSE
 //
-// `two_fa` is the app's KeyguardTwoFa
-// (common/src/commonMain/kotlin/com/artemchep/keyguard/ui/icons/custom/TwoFactorAuthentication.kt),
+// `two_fa` is the app's KeyVaultTwoFa
+// (common/src/commonMain/kotlin/com/mahdiwafy/keyvault/ui/icons/custom/TwoFactorAuthentication.kt),
 // `passkey` the inline menu's earlier passkey mark.
 
 export const ICONS = {

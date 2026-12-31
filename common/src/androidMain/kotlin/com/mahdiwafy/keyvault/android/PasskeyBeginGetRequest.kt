@@ -1,0 +1,522 @@
+package com.mahdiwafy.keyvault.android
+
+import android.annotation.SuppressLint
+import android.app.Application
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.credentials.exceptions.domerrors.EncodingError
+import androidx.credentials.exceptions.domerrors.NotAllowedError
+import androidx.credentials.exceptions.publickeycredential.GetPublicKeyCredentialDomException
+import androidx.credentials.provider.BeginGetCredentialOption
+import androidx.credentials.provider.BeginGetCredentialRequest
+import androidx.credentials.provider.BeginGetCredentialResponse
+import androidx.credentials.provider.BeginGetPasswordOption
+import androidx.credentials.provider.BeginGetPublicKeyCredentialOption
+import androidx.credentials.provider.CallingAppInfo
+import androidx.credentials.provider.CredentialEntry
+import androidx.credentials.provider.PasswordCredentialEntry
+import androidx.credentials.provider.PublicKeyCredentialEntry
+import arrow.optics.Getter
+import com.mahdiwafy.keyvault.android.downloader.journal.CipherHistoryOpenedRepository
+import com.mahdiwafy.keyvault.common.exception.credential.CallingAppNotPrivilegedException
+import com.mahdiwafy.keyvault.common.io.attempt
+import com.mahdiwafy.keyvault.common.io.bind
+import com.mahdiwafy.keyvault.common.io.toIO
+import com.mahdiwafy.keyvault.common.model.AutofillHint
+import com.mahdiwafy.keyvault.common.model.AutofillTarget
+import com.mahdiwafy.keyvault.common.model.DPrivilegedApp
+import com.mahdiwafy.keyvault.common.model.DSecret
+import com.mahdiwafy.keyvault.common.model.EquivalentDomainsBuilderFactory
+import com.mahdiwafy.keyvault.common.model.LinkInfoPlatform
+import com.mahdiwafy.keyvault.common.service.gpmprivapps.PrivilegedAppsService
+import com.mahdiwafy.keyvault.common.service.passkey.availablePasskeys
+import com.mahdiwafy.keyvault.common.usecase.GetAutofillPasskeysEnabled
+import com.mahdiwafy.keyvault.common.usecase.GetAutofillPasswordsEnabled
+import com.mahdiwafy.keyvault.common.usecase.GetSuggestions
+import com.mahdiwafy.keyvault.common.usecase.PasskeyTarget
+import com.mahdiwafy.keyvault.common.usecase.PasskeyTargetCheck
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.res.passkey_unknown_username
+import com.mahdiwafy.keyvault.util.webauthn.PasskeyBase64
+import com.mahdiwafy.keyvault.util.webauthn.WebAuthnEncodingException
+import com.mahdiwafy.keyvault.util.webauthn.WebAuthnNotAllowedException
+import com.mahdiwafy.keyvault.util.webauthn.entity.GetPasskey
+import com.mahdiwafy.keyvault.util.webauthn.parseWebAuthnAllowedCredentialDescriptors
+import io.ktor.http.Url
+import kotlinx.serialization.json.Json
+import kotlin.time.Instant
+import kotlin.time.toJavaInstant
+import org.jetbrains.compose.resources.getString as getComposeString
+
+@SuppressLint("RestrictedApi")
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+class PasskeyBeginGetRequest(
+    private val context: Context,
+    private val json: Json,
+    private val getAutofillPasskeysEnabled: GetAutofillPasskeysEnabled,
+    private val getAutofillPasswordsEnabled: GetAutofillPasswordsEnabled,
+    private val passkeyTargetCheck: PasskeyTargetCheck,
+    private val privilegedAppsService: PrivilegedAppsService,
+    private val credentialProviderPlatformConfig: CredentialProviderPlatformConfig,
+    private val passkeyUtils: PasskeyUtils,
+) {
+    /**
+     * Builds the credential entries for a begin-get request.
+     *
+     * @throws CallingAppNotPrivilegedException if a passkey is requested on behalf
+     * of an origin, but the calling app is not on the privileged apps list. A caller
+     * should offer a user to grant the privilege and retry the request.
+     */
+    suspend fun processGetCredentialsRequest(
+        cipherHistoryOpenedRepository: CipherHistoryOpenedRepository,
+        getSuggestions: GetSuggestions<Any?>,
+        equivalentDomainsBuilderFactory: EquivalentDomainsBuilderFactory,
+        request: BeginGetCredentialRequest,
+        ciphers: List<DSecret>,
+        privilegedApps: List<DPrivilegedApp>,
+        userVerified: Boolean = false,
+    ): BeginGetCredentialResponse {
+        val passkeysEnabled = getAutofillPasskeysEnabled().toIO().bind()
+        val passwordsEnabled = getAutofillPasswordsEnabled().toIO().bind()
+        val credentialEntries = filterCredentialProviderBeginGetOptions(
+            options = request.beginGetCredentialOptions,
+            passkeysEnabled = passkeysEnabled,
+            passwordsEnabled = passwordsEnabled,
+        )
+            .flatMap { option ->
+                when (option) {
+                    is BeginGetPasswordOption -> populatePasswordData(
+                        callingAppInfo = request.callingAppInfo,
+                        option = option,
+                        ciphers = ciphers,
+                        getSuggestions = getSuggestions,
+                        equivalentDomainsBuilderFactory = equivalentDomainsBuilderFactory,
+                        userVerified = userVerified,
+                    )
+
+                    is BeginGetPublicKeyCredentialOption -> populatePasskeyData(
+                        cipherHistoryOpenedRepository = cipherHistoryOpenedRepository,
+                        callingAppInfo = request.callingAppInfo,
+                        option = option,
+                        ciphers = ciphers,
+                        privilegedApps = privilegedApps,
+                        userVerified = userVerified,
+                    )
+
+                    else -> {
+                        emptyList()
+                    }
+                }
+            }
+        return BeginGetCredentialResponse(credentialEntries)
+    }
+
+    private suspend fun populatePasswordData(
+        callingAppInfo: CallingAppInfo?,
+        option: BeginGetPasswordOption,
+        ciphers: List<DSecret>,
+        getSuggestions: GetSuggestions<Any?>,
+        equivalentDomainsBuilderFactory: EquivalentDomainsBuilderFactory,
+        userVerified: Boolean,
+    ): List<CredentialEntry> {
+        return findCredentialProviderPasswordCiphers(
+            callingAppInfo = callingAppInfo,
+            option = option,
+            ciphers = ciphers,
+            provideTrustedOrigin = { appInfo ->
+                getCredentialProviderTrustedOriginOrNull(
+                    appInfo = appInfo,
+                    privilegedAppsService = privilegedAppsService,
+                )
+            },
+            getSuggestions = { target, passwordCiphers ->
+                getSuggestions(
+                    passwordCiphers,
+                    Getter { it as DSecret },
+                    target,
+                    equivalentDomainsBuilderFactory,
+                )
+                    .bind()
+                    .mapNotNull { it as? DSecret }
+            },
+        )
+            .map { cipher ->
+                val login = requireNotNull(cipher.login)
+                val username = requireNotNull(login.username)
+                val requiresUserVerification = cipher.reprompt
+                PasswordCredentialEntry.Builder(
+                    context = context,
+                    username = username,
+                    pendingIntent = createGetPasswordPendingIntent(
+                        args = PasswordProviderGetActivityArgs(
+                            accountId = cipher.accountId,
+                            cipherId = cipher.id,
+                            id = username,
+                            requiresUserVerification = requiresUserVerification,
+                            userVerified = userVerified,
+                        ),
+                    ),
+                    beginGetPasswordOption = option,
+                )
+                    .setDisplayName(cipher.name)
+                    .build()
+            }
+    }
+
+    /**
+     * @throws CallingAppNotPrivilegedException if the calling app populates
+     * an origin, but is not on the privileged apps list.
+     */
+    private suspend fun populatePasskeyData(
+        cipherHistoryOpenedRepository: CipherHistoryOpenedRepository,
+        callingAppInfo: CallingAppInfo?,
+        option: BeginGetPublicKeyCredentialOption,
+        ciphers: List<DSecret>,
+        privilegedApps: List<DPrivilegedApp>,
+        userVerified: Boolean,
+    ): List<CredentialEntry> {
+        val requestOptions: GetPasskey =
+            json.decodeFromString(option.requestJson)
+        // WebAuthn L3 get() sets a missing `pkOptions.rpId` to the caller
+        // origin's effective domain before finding matching credentials.
+        // Explicit RP IDs are also validated against the caller origin at this
+        // stage so unauthorized callers do not see credential entries.
+        // See https://www.w3.org/TR/webauthn-3/#sctn-discover-from-external-source
+        val rpId = resolveCredentialProviderBeginGetRpId(
+            requestRpId = requestOptions.rpId,
+            callingAppInfo = callingAppInfo,
+            privilegedApps = privilegedApps,
+            passkeyUtils = passkeyUtils,
+        ) ?: return emptyList()
+        val allowCredentialDescriptors = parseCredentialProviderBeginGetAllowedCredentialDescriptors(
+            requestJson = option.requestJson,
+            json = json,
+        )
+        // WebAuthn descriptor matching is based on both descriptor ID
+        // and type. Unknown descriptor types are ignored in the shared
+        // parser; if every supplied descriptor has an unknown type, the
+        // parser raises NotAllowedError instead of using discoverable
+        // credential fallback.
+        // Spec: https://www.w3.org/TR/webauthn-3/#dictdef-publickeycredentialdescriptor
+        val target = PasskeyTarget(
+            rpId = rpId,
+            allowed = allowCredentialDescriptors,
+        )
+        return ciphers
+            .availablePasskeys()
+            .mapNotNull { (cipher, credential) ->
+                // Lists exactly the passkeys the authenticator can then sign with.
+                val valid = passkeyTargetCheck(
+                    credential,
+                    target,
+                ).attempt().bind().isRight { it }
+                if (!valid) {
+                    return@mapNotNull null
+                }
+
+                // Load last used time, this time might be used to sort the items
+                // on the system user interface.
+                val lastUsedTime = getCredentialLastUsedTimeOrNull(
+                    cipherHistoryOpenedRepository = cipherHistoryOpenedRepository,
+                    cipherId = cipher.id,
+                    credentialId = credential.credentialId,
+                )
+                val requiresUserVerification = cipher.reprompt ||
+                    requestOptions.userVerification == GetPasskey.UserVerification.PREFERRED ||
+                    requestOptions.userVerification == GetPasskey.UserVerification.REQUIRED
+
+                val username = sequenceOf(
+                    credential.userName,
+                    credential.userDisplayName,
+                    cipher.login?.username,
+                    cipher.name,
+                )
+                    .filterNotNull()
+                    .map(String::trim)
+                    .firstOrNull { it.isNotEmpty() }
+                    ?: getComposeString(Res.string.passkey_unknown_username)
+                PublicKeyCredentialEntry.Builder(
+                    context = context,
+                    username = username,
+                    pendingIntent = createGetPasskeyPendingIntent(
+                        args = PasskeyProviderGetActivityArgs(
+                            accountId = cipher.accountId,
+                            cipherId = cipher.id,
+                            credId = credential.credentialId,
+                            cipherName = cipher.name,
+                            credRpId = credential.rpId,
+                            credUserDisplayName = username,
+                            requiresUserVerification = requiresUserVerification,
+                            userVerified = userVerified,
+                        ),
+                    ),
+                    beginGetPublicKeyCredentialOption = option,
+                )
+                    .setLastUsedTime(lastUsedTime?.toJavaInstant())
+                    .setAutoSelectAllowed(lastUsedTime != null)
+                    .setDisplayName(cipher.name)
+                    .build()
+            }
+    }
+
+    private suspend fun getCredentialLastUsedTimeOrNull(
+        cipherHistoryOpenedRepository: CipherHistoryOpenedRepository,
+        cipherId: String,
+        credentialId: String,
+    ): Instant? = cipherHistoryOpenedRepository
+        .getCredentialLastUsed(
+            cipherId = cipherId,
+            credentialId = credentialId,
+        )
+        .toIO()
+        .attempt()
+        .bind()
+        .getOrNull()
+
+    //
+    // Pending intent
+    //
+
+    private fun createGetPasskeyPendingIntent(
+        args: PasskeyProviderGetActivityArgs,
+    ): PendingIntent {
+        val intent = Intent(
+            context,
+            credentialProviderPlatformConfig.getPasskeyActivityClass,
+        ).apply {
+            putExtra(
+                PasskeyGetActivity.KEY_ARGUMENTS,
+                args,
+            )
+        }
+        return createCredentialProviderPendingIntent(
+            context = context,
+            intent = intent,
+        )
+    }
+
+    private fun createGetPasswordPendingIntent(
+        args: PasswordProviderGetActivityArgs,
+    ): PendingIntent {
+        val intent = Intent(
+            context,
+            credentialProviderPlatformConfig.getPasswordActivityClass,
+        ).apply {
+            putExtra(
+                PasswordGetActivity.KEY_ARGUMENTS,
+                args,
+            )
+        }
+        return createCredentialProviderPendingIntent(
+            context = context,
+            intent = intent,
+        )
+    }
+}
+
+@RequiresApi(Build.VERSION_CODES.P)
+internal suspend fun resolveCredentialProviderBeginGetRpId(
+    requestRpId: String?,
+    callingAppInfo: CallingAppInfo?,
+    privilegedApps: List<DPrivilegedApp>,
+    passkeyUtils: PasskeyUtils,
+): String? {
+    val appInfo = callingAppInfo
+        ?: return null
+    val origin = resolveCredentialProviderBeginGetOriginOrNull {
+        passkeyUtils.callingAppOrigin(
+            appInfo = appInfo,
+            privilegedApps = privilegedApps,
+        )
+    } ?: return null
+    return resolveCredentialProviderBeginGetRpId(
+        requestRpId = requestRpId,
+        origin = origin,
+        packageName = appInfo.packageName,
+        passkeyUtils = passkeyUtils,
+    )
+}
+
+/**
+ * Resolves the origin of a begin-get request's calling app.
+ *
+ * Returns `null` if the origin can not be resolved: the caller must not
+ * see any credential entries. Propagates [CallingAppNotPrivilegedException]
+ * so a user can be offered to add the calling app to the privileged apps
+ * and retry the request.
+ */
+internal inline fun resolveCredentialProviderBeginGetOriginOrNull(
+    block: () -> String,
+): String? = runCatching { block() }
+    .getOrElse { e ->
+        if (e is CallingAppNotPrivilegedException) {
+            throw e
+        }
+        null
+    }
+
+internal suspend fun resolveCredentialProviderBeginGetRpId(
+    requestRpId: String?,
+    origin: String,
+    packageName: String,
+    passkeyUtils: PasskeyUtils,
+): String? = runCatching {
+    passkeyUtils.resolveAndValidateRpId(
+        rpId = requestRpId,
+        origin = origin,
+        packageName = packageName,
+    )
+}.getOrNull()
+
+internal fun parseCredentialProviderBeginGetAllowedCredentialDescriptors(
+    requestJson: String,
+    json: Json,
+    decodeCredentialId: (String) -> ByteArray = PasskeyBase64::decode,
+) = mapCredentialProviderBeginGetWebAuthnExceptions {
+    parseWebAuthnAllowedCredentialDescriptors(
+        requestJson = requestJson,
+        json = json,
+        decodeCredentialId = decodeCredentialId,
+    )
+}
+
+private inline fun <T> mapCredentialProviderBeginGetWebAuthnExceptions(
+    block: () -> T,
+): T {
+    try {
+        return block()
+    } catch (e: WebAuthnEncodingException) {
+        throw GetPublicKeyCredentialDomException(
+            domError = EncodingError(),
+            errorMessage = e.message.orEmpty(),
+        ).apply {
+            initCause(e)
+        }
+    } catch (e: WebAuthnNotAllowedException) {
+        throw GetPublicKeyCredentialDomException(
+            domError = NotAllowedError(),
+            errorMessage = e.message.orEmpty(),
+        ).apply {
+            initCause(e)
+        }
+    }
+}
+
+internal fun filterCredentialProviderBeginGetOptions(
+    options: List<BeginGetCredentialOption>,
+    passkeysEnabled: Boolean,
+    passwordsEnabled: Boolean,
+): List<BeginGetCredentialOption> = options.filter { option ->
+    when (option) {
+        is BeginGetPublicKeyCredentialOption -> passkeysEnabled
+        is BeginGetPasswordOption -> passwordsEnabled
+        else -> false
+    }
+}
+
+internal suspend fun findCredentialProviderPasswordCiphers(
+    callingAppInfo: CallingAppInfo?,
+    option: BeginGetPasswordOption,
+    ciphers: List<DSecret>,
+    provideTrustedOrigin: suspend (CallingAppInfo) -> String?,
+    getSuggestions: suspend (AutofillTarget, List<DSecret>) -> List<DSecret>,
+): List<DSecret> {
+    val passwordCiphers = ciphers.filter { cipher ->
+        if (
+            cipher.archived ||
+            cipher.deleted ||
+            cipher.type != DSecret.Type.Login
+        ) {
+            return@filter false
+        }
+
+        val login = cipher.login ?: return@filter false
+        if (
+            login.username == null ||
+            login.password == null
+        ) {
+            return@filter false
+        }
+
+        option.allowedUserIds.isEmpty() || login.username in option.allowedUserIds
+    }
+    if (passwordCiphers.isEmpty()) {
+        return emptyList()
+    }
+
+    val target = createCredentialProviderAutofillTarget(
+        callingAppInfo = callingAppInfo,
+        trustedOrigin = if (callingAppInfo != null) {
+            provideTrustedOrigin(callingAppInfo)
+        } else {
+            null
+        },
+        option = option,
+    ) ?: return passwordCiphers
+
+    return getSuggestions(target, passwordCiphers)
+}
+
+internal fun createCredentialProviderAutofillTarget(
+    callingAppInfo: CallingAppInfo?,
+    trustedOrigin: String?,
+    option: BeginGetPasswordOption,
+): AutofillTarget? {
+    val links = buildList {
+        callingAppInfo?.packageName?.let { packageName ->
+            add(
+                LinkInfoPlatform.Android(
+                    packageName = packageName,
+                ),
+            )
+        }
+        trustedOrigin
+            ?.takeIf { origin ->
+                origin.startsWith("https://", ignoreCase = true) ||
+                    origin.startsWith("http://", ignoreCase = true)
+            }
+            ?.let { origin ->
+                runCatching {
+                    Url(origin)
+                }.getOrNull()
+            }
+            ?.let { url ->
+                add(
+                    LinkInfoPlatform.Web(
+                        url = url,
+                        frontPageUrl = url,
+                    ),
+                )
+            }
+    }
+    if (links.isEmpty() && option.allowedUserIds.isEmpty()) {
+        return null
+    }
+
+    return AutofillTarget(
+        username = option.allowedUserIds.singleOrNull(),
+        links = links,
+        hints = listOf(
+            AutofillHint.EMAIL_ADDRESS,
+            AutofillHint.USERNAME,
+            AutofillHint.PASSWORD,
+        ),
+    )
+}
+
+internal suspend fun getCredentialProviderTrustedOriginOrNull(
+    appInfo: CallingAppInfo,
+    privilegedAppsService: PrivilegedAppsService,
+): String? {
+    if (!appInfo.isOriginPopulated()) {
+        return null
+    }
+
+    return runCatching {
+        val privilegedAllowlist = privilegedAppsService.get().bind()
+        appInfo.getOrigin(privilegedAllowlist)
+    }.getOrNull()
+}

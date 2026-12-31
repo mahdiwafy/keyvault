@@ -3,7 +3,7 @@
 //! and the status of its connection to the app.
 use anyhow::{Context, Result, ensure};
 use base64::{Engine, engine::general_purpose::STANDARD};
-use keyguard_cli_protocol::{browser::Status, frame::BROWSER_MAX_FRAME};
+use keyvault_cli_protocol::{browser::Status, frame::BROWSER_MAX_FRAME};
 use serde::Serialize;
 use serde_json::Value;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};

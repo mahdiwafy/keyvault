@@ -13,7 +13,7 @@ class StagingTest(unittest.TestCase):
             root = Path(directory)
             binary = root / "binary"
             binary.write_bytes(b"fixture")
-            identity = "com.artemchep.keyguard.startuptest." + "a" * 32
+            identity = "com.mahdiwafy.keyvault.startuptest." + "a" * 32
             bundle = stage("macos", root / "staged", identity, binary, binary)
             info = plistlib.loads((bundle / "Contents/Info.plist").read_bytes())
             self.assertEqual(info["CFBundleIdentifier"], identity)
@@ -24,7 +24,7 @@ class StagingTest(unittest.TestCase):
             root = Path(directory)
             binary = root / "binary"
             binary.write_bytes(b"fixture")
-            identity = "Keyguard.Test." + "b" * 32
+            identity = "KeyVault.Test." + "b" * 32
             package = stage("msix", root / "staged", identity, binary, binary, "CN=Startup Fixture", "arm64")
             manifest = ET.parse(package / "AppxManifest.xml")
             ns = {"f": "http://schemas.microsoft.com/appx/manifest/foundation/windows10", "u5": "http://schemas.microsoft.com/appx/manifest/uap/windows10/5"}
@@ -36,15 +36,15 @@ class StagingTest(unittest.TestCase):
             extension = manifest.find(".//u5:Extension", ns)
             self.assertEqual(extension.get("{http://schemas.microsoft.com/appx/manifest/uap/windows10/10}Parameters"), "--launch-at-login")
             self.assertEqual(extension.find("u5:StartupTask", ns).get("Enabled"), "false")
-            self.assertEqual(extension.find("u5:StartupTask", ns).get("TaskId"), "KeyguardStartup")
+            self.assertEqual(extension.find("u5:StartupTask", ns).get("TaskId"), "KeyVaultStartup")
 
     def test_refuses_production_identity_existing_output_and_missing_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             binary = root / "binary"
             binary.write_bytes(b"fixture")
-            identity = "com.artemchep.keyguard.startuptest." + "c" * 32
-            for target, name, helper in ((root / "new", "com.artemchep.keyguard", binary), (root, identity, binary), (root / "new", identity, root / "absent")):
+            identity = "com.mahdiwafy.keyvault.startuptest." + "c" * 32
+            for target, name, helper in ((root / "new", "com.mahdiwafy.keyvault", binary), (root, identity, binary), (root / "new", identity, root / "absent")):
                 with self.assertRaises(ValueError):
                     stage("macos", target, name, helper, binary)
             self.assertFalse((root / "new").exists())

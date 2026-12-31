@@ -1,4 +1,4 @@
-//! Load generator for the Keyguard relay. Speaks the relay's wire protocol, simulates
+//! Load generator for the KeyVault relay. Speaks the relay's wire protocol, simulates
 //! many client addresses through `X-Forwarded-For`, records latency from the intended
 //! send time, and samples the relay's memory, CPU and metrics while it runs.
 
@@ -21,7 +21,7 @@ use crate::stats::Stats;
 use crate::wire::Target;
 
 #[derive(Parser)]
-#[command(about = "Load generator for the Keyguard relay")]
+#[command(about = "Load generator for the KeyVault relay")]
 struct Cli {
     #[command(flatten)]
     common: Common,

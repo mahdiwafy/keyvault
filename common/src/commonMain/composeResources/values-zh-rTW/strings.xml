@@ -6,12 +6,12 @@
     <string name="quit">退出</string>
     <string name="yes">是</string>
     <string name="no">否</string>
-    <!-- Main window title for the portable edition of Keyguard -->
-    <string name="portable_window_title">Keyguard Portable</string>
-    <!-- On click brings Keyguard app to the front -->
-    <string name="show_keyguard">回到 Keyguard</string>
-    <!-- On click closes the Keyguard app -->
-    <string name="quit_keyguard">退出 Keyguard</string>
+    <!-- Main window title for the portable edition of KeyVault -->
+    <string name="portable_window_title">KeyVault Portable</string>
+    <!-- On click brings KeyVault app to the front -->
+    <string name="show_keyvault">回到 KeyVault</string>
+    <!-- On click closes the KeyVault app -->
+    <string name="quit_keyvault">退出 KeyVault</string>
     <string name="loading">載入中…</string>
     <string name="select">選擇</string>
     <string name="open_action">開啟</string>
@@ -19,7 +19,7 @@
     <string name="more_actions">更多操作</string>
     <string name="hide">隱藏</string>
     <string name="actions">操作</string>
-    <string name="open_in_keyguard_action">在 Keyguard 中開啟</string>
+    <string name="open_in_keyvault_action">在 KeyVault 中開啟</string>
     <string name="more">更多</string>
     <string name="server">伺服器</string>
     <string name="confirm">確認</string>
@@ -32,13 +32,13 @@
     <string name="share">分享</string>
     <string name="attachment">附件</string>
     <string name="warning">警告</string>
-    <string name="instance_service_error_title">Keyguard 執行個體服務發生錯誤</string>
-    <string name="instance_service_error_text">Keyguard 無法啟動或連線至其執行個體服務。如果重新啟動 Keyguard 後問題仍持續，請在錯誤回報中附上以下詳細資訊。</string>
-    <string name="instance_service_permission_text">Keyguard 無法安全地存取其執行個體檔案。請檢查資料目錄、執行階段目錄及其上層目錄的擁有者和權限。</string>
-    <string name="instance_service_timeout_text">另一個 Keyguard 處理程序未及時回應。請關閉該處理程序後再試一次。</string>
-    <string name="instance_service_unavailable_text">原生執行個體服務無法使用。如果重新啟動 Keyguard 沒有幫助，請重新安裝。</string>
+    <string name="instance_service_error_title">KeyVault 執行個體服務發生錯誤</string>
+    <string name="instance_service_error_text">KeyVault 無法啟動或連線至其執行個體服務。如果重新啟動 KeyVault 後問題仍持續，請在錯誤回報中附上以下詳細資訊。</string>
+    <string name="instance_service_permission_text">KeyVault 無法安全地存取其執行個體檔案。請檢查資料目錄、執行階段目錄及其上層目錄的擁有者和權限。</string>
+    <string name="instance_service_timeout_text">另一個 KeyVault 處理程序未及時回應。請關閉該處理程序後再試一次。</string>
+    <string name="instance_service_unavailable_text">原生執行個體服務無法使用。如果重新啟動 KeyVault 沒有幫助，請重新安裝。</string>
     <string name="instance_service_configuration_text">執行個體服務的設定或通訊協定無效。請在錯誤回報中附上以下詳細資訊。</string>
-    <string name="instance_service_stopped_text">執行個體服務已停止，且無法復原。請完成編輯後，結束並重新開啟 Keyguard。重新啟動前，再次啟動應用程式將無法啟用此視窗。</string>
+    <string name="instance_service_stopped_text">執行個體服務已停止，且無法復原。請完成編輯後，結束並重新開啟 KeyVault。重新啟動前，再次啟動應用程式將無法啟用此視窗。</string>
     <!-- A name of a thing, such as an account -->
     <string name="generic_name">名稱</string>
     <!-- Two independent details shown on one line, for example a label and a short ID. -->
@@ -218,9 +218,9 @@
     <string name="expiring_soon">即將過期</string>
     <string name="item_incomplete_title">不完整的資料</string>
     <string name="item_incomplete_text">此條目缺少一些重要資訊。</string>
-    <string name="item_content_missing_text">伺服器傳送此項目時未附內容。Keyguard 會保留現有副本。</string>
+    <string name="item_content_missing_text">伺服器傳送此項目時未附內容。KeyVault 會保留現有副本。</string>
     <string name="item_totp_unsupported_title">不支援的一次性密碼</string>
-    <string name="item_totp_unsupported_text">Keyguard 無法從此一次性密碼產生驗證碼。此值將維持原樣。</string>
+    <string name="item_totp_unsupported_text">KeyVault 無法從此一次性密碼產生驗證碼。此值將維持原樣。</string>
     <string name="item_totp_unsupported_badge">不支援</string>
     <string name="item">條目</string>
     <string name="items">條目</string>
@@ -308,7 +308,7 @@
     <string name="credential_login_create_header">建立登入資料</string>
     <string name="credential_password_create_header">建立密碼</string>
     <string name="passkey_create_header">建立通行金鑰</string>
-    <string name="passkey_unlock_header">解鎖 Keyguard</string>
+    <string name="passkey_unlock_header">解鎖 KeyVault</string>
     <string name="passkey_auth_via_header">正在確認認證請求…</string>
     <string name="passkeys">通行金鑰</string>
     <!--
@@ -454,12 +454,12 @@
     <string name="keepass_database_access">資料庫存取權</string>
     <string name="keepass_restore_access">恢復存取權</string>
     <string name="keepass_access_busy">請等同步完成後再試一次。</string>
-    <string name="keepass_access_select">請重新選取 <xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g>，以授予 Keyguard 讀取和寫入權限。</string>
-    <string name="keepass_access_folder">如果同步應用程式會取代檔案，請選擇該檔案所在的資料夾，以保留存取權。Keyguard 將能存取該資料夾中的所有檔案和子資料夾。</string>
+    <string name="keepass_access_select">請重新選取 <xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g>，以授予 KeyVault 讀取和寫入權限。</string>
+    <string name="keepass_access_folder">如果同步應用程式會取代檔案，請選擇該檔案所在的資料夾，以保留存取權。KeyVault 將能存取該資料夾中的所有檔案和子資料夾。</string>
     <string name="keepass_access_wrong_file">請在原本的位置選取原先使用的資料庫。</string>
     <string name="keepass_access_wrong_folder">請選擇直接存放資料庫的資料夾。</string>
-    <string name="keepass_access_read_only">Keyguard 需要資料庫的永久讀取和寫入權限。</string>
-    <string name="keepass_access_invalid">Keyguard 無法開啟此資料庫。請檢查檔案後再試一次。</string>
+    <string name="keepass_access_read_only">KeyVault 需要資料庫的永久讀取和寫入權限。</string>
+    <string name="keepass_access_invalid">KeyVault 無法開啟此資料庫。請檢查檔案後再試一次。</string>
     <!-- Shown when the user picks another database while restoring access. The storage account is the Google Drive account, WebDAV server or S3 bucket that holds the database. -->
     <string name="keepass_access_wrong_target">請使用原本的資料庫，並確保它位於相同的儲存服務帳號和位置。</string>
     <string name="keepass_access_unavailable">無法驗證此資料庫。未儲存任何變更。</string>
@@ -485,10 +485,10 @@
     <string name="addaccount_method_phone_cancelled">已在手機上取消登入</string>
     <string name="addaccount_method_phone_error_unreachable">無法連線到手機</string>
     <string name="addaccount_method_phone_error_multiple_phones">偵測到多支可連線的手機</string>
-    <string name="addaccount_method_phone_error_launch">無法在手機上開啟 Keyguard</string>
+    <string name="addaccount_method_phone_error_launch">無法在手機上開啟 KeyVault</string>
     <string name="addaccount_method_phone_error_timeout">手機登入逾時</string>
     <string name="addaccount_method_phone_error_too_large">要傳輸到手錶的資料過多</string>
-    <string name="addaccount_method_phone_error_version">手機與手錶上的 Keyguard 版本不相符。請將兩者都更新。</string>
+    <string name="addaccount_method_phone_error_version">手機與手錶上的 KeyVault 版本不相符。請將兩者都更新。</string>
     <string name="addaccount_method_phone_error_verification">無法驗證手機的回應</string>
     <string name="addaccount_method_phone_error_on_phone">手機上登入失敗。請在手機上查看詳細資料。</string>
     <string name="addaccount_method_phone_error_import">無法將帳戶新增至手錶</string>
@@ -532,7 +532,7 @@
     <string name="account_action_tfa_active_status">啟用</string>
     <string name="account_action_items_title">條目</string>
     <string name="account_action_log_out_title">退出</string>
-    <string name="account_sign_in_error_no_verified_profile">Keyguard 無法驗證此帳號。登出會刪除尚未同步的變更。請先儲存這些變更，再登出並重新新增帳號。</string>
+    <string name="account_sign_in_error_no_verified_profile">KeyVault 無法驗證此帳號。登出會刪除尚未同步的變更。請先儲存這些變更，再登出並重新新增帳號。</string>
     <string name="account_changed_retry">帳號已變更。請重新開啟帳號後再試一次。</string>
     <string name="account_updated">帳號已更新</string>
     <string name="account_updated_without_sync">帳號已更新。請手動同步以確認變更。</string>
@@ -564,7 +564,7 @@
     <string name="ciphers_copy_attachments_note">附件不會複製。</string>
     <string name="ciphers_copy_warning_links">複本不會保留與其他條目的連結。</string>
     <string name="ciphers_copy_warning_environment_references">在複本中，參照其他條目的變數將變為未設定。</string>
-    <string name="ciphers_copy_error_unsupported_environment">部分環境使用此版本的 Keyguard 無法讀取的格式。請更新 Keyguard，以便將這些環境複製到其他帳號。</string>
+    <string name="ciphers_copy_error_unsupported_environment">部分環境使用此版本的 KeyVault 無法讀取的格式。請更新 KeyVault，以便將這些環境複製到其他帳號。</string>
     <string name="ciphers_action_export_title">匯出…</string>
     <string name="ciphers_action_change_folder_title">移動至資料夾</string>
     <string name="ciphers_action_change_name_title">修改名稱</string>
@@ -579,11 +579,11 @@
     <string name="ciphers_action_view_request_log_title">檢視要求記錄</string>
     <string name="ciphers_action_upload_gpg_public_key_title">上傳 GPG 公鑰</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_title">要將公鑰上傳至金鑰伺服器嗎？</string>
-    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">Keyguard 會將此條目的 ASCII armor 格式 GPG 公鑰傳送至您設定的金鑰伺服器。公鑰可能包含指紋、姓名與電子郵件地址等使用者 ID、子金鑰、日期及撤銷狀態。金鑰伺服器可能會儲存並重新散布這些公開資料。</string>
+    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">KeyVault 會將此條目的 ASCII armor 格式 GPG 公鑰傳送至您設定的金鑰伺服器。公鑰可能包含指紋、姓名與電子郵件地址等使用者 ID、子金鑰、日期及撤銷狀態。金鑰伺服器可能會儲存並重新散布這些公開資料。</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_verify_text">請選擇要接收金鑰伺服器驗證電子郵件的電子郵件地址。地址通過驗證後，才能透過該地址找到此金鑰。</string>
     <string name="ciphers_action_refresh_gpg_public_key_title">重新整理 GPG 公鑰</string>
     <string name="ciphers_action_refresh_gpg_public_key_confirmation_title">要從金鑰伺服器重新整理公鑰嗎？</string>
-    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">Keyguard 會將此金鑰的指紋傳送至您設定的 GPG 金鑰伺服器。如果找到相符的公鑰，Keyguard 會更新此條目儲存的公鑰、金鑰中繼資料和金鑰伺服器狀態。</string>
+    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">KeyVault 會將此金鑰的指紋傳送至您設定的 GPG 金鑰伺服器。如果找到相符的公鑰，KeyVault 會更新此條目儲存的公鑰、金鑰中繼資料和金鑰伺服器狀態。</string>
     <string name="ciphers_action_verify_gpg_public_key_title">驗證 GPG 公鑰</string>
     <string name="ciphers_action_change_gpg_key_expiry_title">變更 GPG 金鑰到期日期</string>
     <string name="ciphers_action_archive_title">封存</string>
@@ -697,7 +697,7 @@
     <string name="uri_action_launch_browser_title">啟動瀏覽器</string>
     <string name="uri_action_launch_browser_main_page_title">開啟主頁</string>
     <string name="uri_action_launch_play_store_title">啟動 Play 商店</string>
-    <string name="uri_action_launch_in_app_title">啟動 <xliff:g id="app" example="Keyguard">%1$s</xliff:g></string>
+    <string name="uri_action_launch_in_app_title">啟動 <xliff:g id="app" example="KeyVault">%1$s</xliff:g></string>
     <string name="uri_action_launch_in_smth_title">使用…啟動</string>
     <string name="uri_action_how_to_delete_account_title">如何刪除帳號？</string>
     <string name="uri_action_get_my_data_account_title">如何獲取我的資料？</string>
@@ -781,7 +781,7 @@
     <string name="gpg_key_import_error_resource_limit">GPG 金鑰過大或過於複雜，無法匯入。</string>
     <string name="gpg_key_import_error_reconcile">無法安全地合併 GPG 金鑰。</string>
     <string name="key_import_passphrase_hint">輸入 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 金鑰的密碼短語</string>
-    <string name="gpg_key_import_passphrase_dialog_message">此 <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> 私鑰已加密。匯入後，Keyguard 會移除金鑰密語保護並儲存私鑰。</string>
+    <string name="gpg_key_import_passphrase_dialog_message">此 <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> 私鑰已加密。匯入後，KeyVault 會移除金鑰密語保護並儲存私鑰。</string>
     <string name="gpg_key_import_component_passphrases_title">輸入子金鑰密碼短語</string>
     <string name="gpg_key_import_component_passphrases_dialog_message">這些金鑰部分使用的密碼短語與您輸入的不同。</string>
     <string name="gpg_key_import_component_primary_key">主金鑰 <xliff:g id="key_id" example="1A2B3C4D">%1$s</xliff:g></string>
@@ -920,54 +920,54 @@
     <string name="copied_otp_secret_code">已複製驗證器金鑰</string>
     <string name="found_otp_code">找到一次性密碼</string>
     <string name="found_value">找到值</string>
-    <string name="autofill_unlock_keyguard">解鎖 Keyguard</string>
+    <string name="autofill_unlock_keyvault">解鎖 KeyVault</string>
     <string name="autofill_unlock_subtitle">請輸入應用程式密碼，以填入所選的登入資料。</string>
     <!-- Shown in the iOS AutoFill extension when the key derivation of the vault needs more memory than iOS gives the extension -->
-    <string name="autofill_unlock_password_out_of_memory">自動填入功能的可用記憶體不足，無法使用應用程式密碼解鎖。請改用 Face ID 或 Touch ID 解鎖，或開啟 Keyguard。</string>
-    <string name="autofill_open_keyguard">開啟 Keyguard</string>
+    <string name="autofill_unlock_password_out_of_memory">自動填入功能的可用記憶體不足，無法使用應用程式密碼解鎖。請改用 Face ID 或 Touch ID 解鎖，或開啟 KeyVault。</string>
+    <string name="autofill_open_keyvault">開啟 KeyVault</string>
     <!--
         Shows up as an entry in the system credential picker when the app
         requesting passkeys (usually a browser) is not on the privileged apps
-        list. Tapping it opens Keyguard, which offers to grant the privilege -->
+        list. Tapping it opens KeyVault, which offers to grant the privilege -->
     <string name="autofill_authorize_app">授權此應用程式</string>
     <string name="autofill_no_matching_logins">沒有相符的登入資料</string>
     <string name="autofill_passwords_section">密碼</string>
     <string name="autofill_verification_codes_section">驗證碼</string>
-    <string name="autofill_shared_storage_unavailable">自動填充無法存取共用密碼庫。請開啟 Keyguard 後再試一次。如果問題持續發生，請聯絡支援人員。</string>
-    <string name="autofill_setup_required">使用自動填充前，請先開啟 Keyguard 並設定或同步密碼庫。</string>
-    <string name="autofill_request_failed">此憑證已無法使用或無法讀取。請開啟 Keyguard 檢查密碼庫，然後再試一次。</string>
+    <string name="autofill_shared_storage_unavailable">自動填充無法存取共用密碼庫。請開啟 KeyVault 後再試一次。如果問題持續發生，請聯絡支援人員。</string>
+    <string name="autofill_setup_required">使用自動填充前，請先開啟 KeyVault 並設定或同步密碼庫。</string>
+    <string name="autofill_request_failed">此憑證已無法使用或無法讀取。請開啟 KeyVault 檢查密碼庫，然後再試一次。</string>
     <string name="autofill_choose_passkey">選擇通行金鑰</string>
-    <string name="autofill_unsupported_algorithm">此網站不支援 Keyguard 提供的通行金鑰演算法。</string>
+    <string name="autofill_unsupported_algorithm">此網站不支援 KeyVault 提供的通行金鑰演算法。</string>
     <string name="autofill_suggested">建議</string>
     <string name="autofill_other_logins">其他登入資料</string>
-    <string name="autofill_registration_failed">無法儲存此通行金鑰。請開啟 Keyguard，確認您可以編輯此登入資料後再試一次。</string>
-    <string name="autofill_empty">此要求沒有可用的憑證。請在 Keyguard 中新增或同步條目。</string>
-    <!-- Keyguard keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
+    <string name="autofill_registration_failed">無法儲存此通行金鑰。請開啟 KeyVault，確認您可以編輯此登入資料後再試一次。</string>
+    <string name="autofill_empty">此要求沒有可用的憑證。請在 KeyVault 中新增或同步條目。</string>
+    <!-- KeyVault keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
     <string name="autofill_keyboard_matched_by_website">依網站比對</string>
     <string name="autofill_keyboard_matched_by_app">依應用程式比對</string>
-    <!-- Keyguard keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in Keyguard -->
-    <string name="autofill_keyboard_picked_in_keyguard">在 Keyguard 中選擇</string>
-    <!-- Keyguard keyboard, in a browser: the open website is unknown, so no logins are suggested -->
+    <!-- KeyVault keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in KeyVault -->
+    <string name="autofill_keyboard_picked_in_keyvault">在 KeyVault 中選擇</string>
+    <!-- KeyVault keyboard, in a browser: the open website is unknown, so no logins are suggested -->
     <string name="autofill_keyboard_site_unknown">無法判斷目前開啟的網站</string>
-    <string name="autofill_keyboard_site_unknown_autofill_off">開啟 Keyguard 自動填入服務以偵測網站</string>
+    <string name="autofill_keyboard_site_unknown_autofill_off">開啟 KeyVault 自動填入服務以偵測網站</string>
     <string name="autofill_keyboard_blocked">此處已封鎖自動填入</string>
-    <!-- Keyguard keyboard: shown in Keyguard's own fields and on the lock screen, where it can't help -->
+    <!-- KeyVault keyboard: shown in KeyVault's own fields and on the lock screen, where it can't help -->
     <string name="autofill_keyboard_switch_away">切換到您的鍵盤以在此輸入</string>
     <string name="autofill_keyboard_switch_action">切換</string>
-    <!-- Keyguard keyboard: describes the key that switches to the previous keyboard -->
+    <!-- KeyVault keyboard: describes the key that switches to the previous keyboard -->
     <string name="autofill_keyboard_switch_keyboard">切換鍵盤</string>
-    <!-- Keyguard keyboard: describes the long press of the switch key, which lists the keyboards -->
+    <!-- KeyVault keyboard: describes the long press of the switch key, which lists the keyboards -->
     <string name="autofill_keyboard_choose_keyboard">選擇鍵盤</string>
-    <!-- Keyguard keyboard: labels of the key that runs the field's action -->
+    <!-- KeyVault keyboard: labels of the key that runs the field's action -->
     <string name="autofill_keyboard_action_go">前往</string>
     <string name="autofill_keyboard_action_next">下一步</string>
     <string name="autofill_keyboard_action_previous">上一步</string>
     <string name="autofill_keyboard_action_search">搜尋</string>
-    <!-- Keyguard keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
+    <!-- KeyVault keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
     <string name="autofill_keyboard_key_code">驗證碼</string>
-    <!-- Keyguard keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
+    <!-- KeyVault keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
     <string name="autofill_keyboard_fields">欄位</string>
-    <!-- Keyguard keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
+    <!-- KeyVault keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
     <string name="autofill_keyboard_field_code_digits">一次性密碼，逐位輸入</string>
     <string name="january">一月</string>
     <string name="february">二月</string>
@@ -1046,14 +1046,14 @@
     <string name="error_s3_conditional_writes_unsupported">S3 伺服器會忽略條件式寫入</string>
     <string name="error_backup_destination_changed">備份儲存庫已變更。請先檢查備份位置，再重新設定備份。</string>
     <string name="error_backup_destination_missing">找不到備份儲存庫。請重新連線原本的備份位置，然後再試一次。</string>
-    <string name="error_backup_destination_not_empty">請選擇空的資料夾或前綴，或是現有的 Keyguard 備份。</string>
+    <string name="error_backup_destination_not_empty">請選擇空的資料夾或前綴，或是現有的 KeyVault 備份。</string>
     <string name="error_backup_destination_upgrade">請在開始加密升級的應用程式中完成升級，或選擇其他備份位置。</string>
     <string name="error_backup_destination_verify">無法驗證備份。請檢查網路連線、憑證和備份密碼。</string>
     <string name="error_backup_webdav_folder_missing">找不到 WebDAV 資料夾。請檢查網址，或在伺服器上建立該資料夾。</string>
     <string name="error_backup_storage_full">備份位置空間不足。請釋出空間，或選擇其他位置。</string>
     <string name="error_google_drive_reauthorize">對 Google Drive 的存取權已過期或遭移除。請重新登入 Google Drive。</string>
-    <string name="error_google_drive_unavailable">此版本的 Keyguard 不支援 Google Drive</string>
-    <string name="error_google_drive_scope_denied">Keyguard 需要存取其在 Google Drive 中建立的檔案。請重新登入並允許存取。</string>
+    <string name="error_google_drive_unavailable">此版本的 KeyVault 不支援 Google Drive</string>
+    <string name="error_google_drive_scope_denied">KeyVault 需要存取其在 Google Drive 中建立的檔案。請重新登入並允許存取。</string>
     <string name="error_google_drive_sign_in_failed">無法完成 Google 登入，請再試一次。</string>
     <string name="error_google_drive_backup_folder_missing">備份資料夾已從 Google Drive 中消失，或已在垃圾桶中。請還原該資料夾，或選擇其他資料夾。</string>
     <string name="error_google_drive_picker_failed">Google Drive 無法顯示檔案選擇器，請再試一次。</string>
@@ -1069,7 +1069,7 @@
     <string name="error_wordlist_no_new_words">這些詞彙都已在詞彙表中</string>
     <string name="error_wordlist_word_too_long">詞彙不得超過 <xliff:g id="length" example="512">%1$d</xliff:g> 個字元</string>
     <string name="error_must_not_contain_line_breaks">不得包含換行字元</string>
-    <string name="error_account_already_exists">此帳號已新增至 Keyguard</string>
+    <string name="error_account_already_exists">此帳號已新增至 KeyVault</string>
     <string name="error_failed_generate_kdf_hash_oom">建立金鑰失敗，記憶體不足。請檢查您的 KDF 伺服器設定。</string>
     <string name="error_master_kdf_out_of_memory">記憶體不足，無法衍生金鑰。請降低金鑰衍生的記憶體用量。</string>
     <string name="error_master_password_changed_meanwhile">應用程式密碼在此期間已變更，請再試一次。</string>
@@ -1086,13 +1086,13 @@
     <string name="error_failed_open_link">無法開啟此連結</string>
     <string name="error_failed_unknown">出錯了</string>
     <string name="error_failed_encrypt_biometric_key">加密生物辨識金鑰失敗</string>
-    <string name="biometric_error_policy_not_installed">Keyguard 無法安裝系統驗證所需的系統權限規則。</string>
-    <string name="biometric_error_policy_not_installed_flatpak">Keyguard 需要設定一次系統權限規則，才能使用系統驗證。請在主機上的終端機中執行此指令，然後再試一次：\n%1$s</string>
+    <string name="biometric_error_policy_not_installed">KeyVault 無法安裝系統驗證所需的系統權限規則。</string>
+    <string name="biometric_error_policy_not_installed_flatpak">KeyVault 需要設定一次系統權限規則，才能使用系統驗證。請在主機上的終端機中執行此指令，然後再試一次：\n%1$s</string>
     <string name="error_failed_decrypt_biometric_key">解密生物辨識金鑰失敗</string>
     <string name="error_failed_agent_start">無法啟動 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 代理程式</string>
-    <string name="error_agent_ipc_unavailable">Keyguard 缺少元件。請重新安裝 Keyguard。</string>
+    <string name="error_agent_ipc_unavailable">KeyVault 缺少元件。請重新安裝 KeyVault。</string>
     <string name="error_agent_ipc_endpoint">無法建立代理程式的私有連線</string>
-    <string name="error_failed_power_lock_start">無法啟用自動鎖定密碼庫功能。請重新啟動 Keyguard 再試一次。</string>
+    <string name="error_failed_power_lock_start">無法啟用自動鎖定密碼庫功能。請重新啟動 KeyVault 再試一次。</string>
     <string name="error_quick_search_autotype_permission">需要「輔助使用」權限</string>
     <string name="error_quick_search_autotype_unavailable">無法將焦點移至目標視窗</string>
     <string name="error_quick_search_autotype_invalid_text">無法自動輸入此值</string>
@@ -1118,16 +1118,16 @@
     <!-- Vault QR scanner. Check the source of the code before continuing a sharing session. -->
     <string name="scanqr_supported_title">可掃描的內容</string>
     <string name="scanqr_passkey_text">在附近的裝置上登入或建立密碼金鑰。</string>
-    <string name="scanqr_browser_text">在 Keyguard 瀏覽器擴充功能中填入登入資料。</string>
+    <string name="scanqr_browser_text">在 KeyVault 瀏覽器擴充功能中填入登入資料。</string>
     <string name="scanqr_web_text">將所選欄位和附件傳送到瀏覽器。</string>
-    <string name="scanqr_link_text">與另一部執行 Keyguard 的裝置同步應用程式設定。</string>
+    <string name="scanqr_link_text">與另一部執行 KeyVault 的裝置同步應用程式設定。</string>
     <string name="scanqr_authenticator_text">將一次性密碼新增至新的或現有的登入資料。</string>
     <string name="scanqr_migration_text">從匯出用的 QR 碼匯入帳戶。</string>
     <string name="scanqr_file_support_note">您也可以從圖片載入裝置連結、驗證器金鑰和 Google Authenticator 匯出資料。</string>
     <string name="scanqr_unsupported_error">此 QR 碼無效、已過期，或無法在此處使用。</string>
     <string name="scanqr_ios_passkey_camera_note">使用 iPhone「相機」App 掃描此代碼，即可使用附近的密碼金鑰。</string>
-    <string name="scanqr_confirm_browser_text">請僅在您已於信任的電腦上，從 Keyguard 擴充功能啟動手機連線時才繼續。</string>
-    <string name="scanqr_confirm_web_text">請僅在您已於信任的電腦上開啟 <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 時才繼續。</string>
+    <string name="scanqr_confirm_browser_text">請僅在您已於信任的電腦上，從 KeyVault 擴充功能啟動手機連線時才繼續。</string>
+    <string name="scanqr_confirm_web_text">請僅在您已於信任的電腦上開啟 <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 時才繼續。</string>
     <!-- An authenticator key is the setup secret used to generate one-time passwords. -->
     <string name="scanqr_authenticator_title">新增驗證器金鑰</string>
     <string name="scanqr_authenticator_suggested_logins">建議的登入資料</string>
@@ -1137,7 +1137,7 @@
     <string name="scanqr_authenticator_error">無法新增驗證器金鑰。請檢查代碼、登入資料以及您對密碼庫的存取權。</string>
     <string name="scanqr_authenticator_partial_warning">僅顯示此代碼中支援的帳戶。請分別掃描其他每個匯出代碼。</string>
     <string name="post_notifications_permission_banner_title">通知已禁用</string>
-    <string name="post_notifications_permission_banner_text">授予通知權限，允許 Keyguard 在自動填寫時顯示一次性密碼等。&amp; 更多...</string>
+    <string name="post_notifications_permission_banner_text">授予通知權限，允許 KeyVault 在自動填寫時顯示一次性密碼等。&amp; 更多...</string>
     <string name="local_network_permission_banner_title">允許存取區域網路</string>
     <string name="local_network_permission_banner_text">如果您的伺服器位於區域網路中，請允許存取並重新連線。</string>
     <string name="local_network_permission_open_settings_action">開啟應用程式設定</string>
@@ -1213,7 +1213,7 @@
     <string name="passwordleak_occurrences_found_text">密碼存在於已知的資料洩露中，請立即更改以保護你的網路安全</string>
     <string name="passwordleak_occurrences_not_found_title">未發現數據洩露</string>
     <string name="passwordleak_failed_to_load_status_text">無法檢查資料洩露情況，網際網路連線可能有誤</string>
-    <string name="password_memory_test_note">請憑記憶輸入此密碼。Keyguard 會將其與此裝置上儲存的密碼比對。</string>
+    <string name="password_memory_test_note">請憑記憶輸入此密碼。KeyVault 會將其與此裝置上儲存的密碼比對。</string>
     <string name="password_memory_test_success">密碼相符</string>
     <!-- Title of the 'Show in Large Type' dialog -->
     <string name="largetype_title">大號字型</string>
@@ -1364,9 +1364,9 @@
     <string name="syncstatus_issue_sign_in_required_text">請重新登入以繼續同步。</string>
     <string name="syncstatus_issue_sync_failed_title">無法同步 <xliff:g id="account" example="me@example.com">%1$s</xliff:g></string>
     <string name="syncstatus_issue_retry_text">請再次嘗試同步。如果問題仍然存在，請檢查帳號設定。</string>
-    <string name="syncstatus_issue_unknown_text">Keyguard 無法辨識此同步問題。請檢查是否有可用的更新。</string>
-    <string name="syncstatus_issue_untrusted_profile_text">Keyguard 無法驗證帳號身分或安全性設定。請先檢查伺服器和帳號，再試一次。</string>
-    <string name="syncstatus_issue_file_changed_text">Keyguard 無法驗證資料庫版本。請檢查檔案是否有變更。</string>
+    <string name="syncstatus_issue_unknown_text">KeyVault 無法辨識此同步問題。請檢查是否有可用的更新。</string>
+    <string name="syncstatus_issue_untrusted_profile_text">KeyVault 無法驗證帳號身分或安全性設定。請先檢查伺服器和帳號，再試一次。</string>
+    <string name="syncstatus_issue_file_changed_text">KeyVault 無法驗證資料庫版本。請檢查檔案是否有變更。</string>
     <string name="syncstatus_issue_file_denied_text">請重新選取原本的資料庫，以恢復存取權。</string>
     <string name="syncstatus_issue_file_missing_text">請確認資料庫仍在原本的位置，然後重新選取。</string>
     <string name="syncstatus_issue_wrong_file_text">請確認原本的資料庫仍在原來的位置。</string>
@@ -1390,7 +1390,7 @@
     <string name="entry_icon_images">自訂圖示</string>
     <string name="entry_icon_image">自訂圖示 %1$d</string>
     <string name="entry_icon_invalid_image">請選擇 PNG、JPEG 或 WebP 圖片，檔案大小不得超過 8 MiB，且像素總數不得超過 1,600 萬。</string>
-    <string name="entry_icon_conflict">請先將現有的 keyguard.icon.png 欄位重新命名，再選擇自訂圖片。</string>
+    <string name="entry_icon_conflict">請先將現有的 keyvault.icon.png 欄位重新命名，再選擇自訂圖片。</string>
     <string name="entry_icon_automatic">自動</string>
     <string name="entry_icon_category_accounts">帳戶與安全性</string>
     <string name="entry_icon_category_internet">網際網路與通訊</string>
@@ -1584,7 +1584,7 @@
     <string name="addnative_portable_copy_text">可攜版應用程式會將資料存放在自己的資料夾中。該資料夾的副本會被視為同一部裝置，彼此之間不會同步。若要在另一部電腦上使用此密碼庫，請在該電腦上將它新增為新裝置。</string>
     <string name="addnative_relay_storage_text">兩部裝置都開啟中繼儲存空間時，中繼可保留加密的變更，最長 <xliff:g id="retention" example="7 days">%1$s</xliff:g>。否則，兩部裝置必須同時上線才能同步。新裝置會沿用此設定。</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses Keyguard’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
+    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
     <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">將此帳號新增到另一部裝置</string>
     <string name="native_pair_join_title">從另一部裝置新增</string>
@@ -1611,8 +1611,8 @@
     <string name="native_pair_shared_history_over_limit_text">此裝置上的帳號歷史記錄過大，無法配對或協助復原。歷史記錄較少的另一部裝置或許仍可使用。</string>
     <string name="native_pair_recovery_data_near_limit_text">此裝置即將達到傳送復原資料的上限，可能很快就無法協助復原。</string>
     <string name="native_pair_recovery_data_over_limit_text">此裝置的復原資料過多，無法傳送。請改用另一部持有相符加密金鑰副本的裝置。</string>
-    <string name="native_account_reader_required">此版本的 Keyguard 無法讀取此裝置上儲存的密碼庫格式。請更新 Keyguard 以開啟它。</string>
-    <string name="native_account_too_old">請更新 Keyguard 以編輯此密碼庫。您仍可在此裝置上檢視資料。</string>
+    <string name="native_account_reader_required">此版本的 KeyVault 無法讀取此裝置上儲存的密碼庫格式。請更新 KeyVault 以開啟它。</string>
+    <string name="native_account_too_old">請更新 KeyVault 以編輯此密碼庫。您仍可在此裝置上檢視資料。</string>
     <!-- Pairing errors -->
     <string name="native_pair_done_history_full">配對成功。此裝置現在的帳號歷史記錄過多，無法再配對其他裝置。同步仍可正常運作。</string>
     <string name="native_pair_done_unconfirmed_history_full">已在此裝置上新增。請讓兩部裝置保持上線，直到首次同步確認連線。此裝置現在的帳號歷史記錄過多，無法再配對其他裝置。</string>
@@ -1794,22 +1794,22 @@
     <string name="native_sync_in_sync">已同步</string>
     <string name="native_sync_paused">同步已暫停</string>
     <string name="native_sync_connecting">正在連線…</string>
-    <string name="native_sync_paused_text">Keyguard 只會在開啟並解鎖時同步。</string>
+    <string name="native_sync_paused_text">KeyVault 只會在開啟並解鎖時同步。</string>
     <string name="native_sync_removed">此裝置已被移除</string>
     <string name="native_sync_read_only">此密碼庫在此裝置上為唯讀。</string>
-    <string name="native_sync_too_old">更新 Keyguard 以同步此密碼庫</string>
-    <string name="native_sync_relay_error_network">請檢查網路連線。Keyguard 會嘗試重新連線到中繼。</string>
+    <string name="native_sync_too_old">更新 KeyVault 以同步此密碼庫</string>
+    <string name="native_sync_relay_error_network">請檢查網路連線。KeyVault 會嘗試重新連線到中繼。</string>
     <string name="native_sync_relay_error_refused">中繼拒絕了連線。</string>
     <string name="error_native_pair_relay_token">The relay requires a valid access token. Check this vault’s Relay server settings.</string>
     <string name="native_relay_token_prompt">Enter the access token for this relay only if you recognize its address.</string>
     <string name="native_relay_token_rejected">The relay rejected the access token. Check the address and try again.</string>
-    <string name="native_sync_relay_error_busy">中繼忙碌中。Keyguard 會嘗試重新連線。</string>
-    <string name="native_sync_relay_error_other">中繼已關閉連線。Keyguard 會嘗試重新連線。</string>
+    <string name="native_sync_relay_error_busy">中繼忙碌中。KeyVault 會嘗試重新連線。</string>
+    <string name="native_sync_relay_error_other">中繼已關閉連線。KeyVault 會嘗試重新連線。</string>
     <!-- The peer may be a device name or the name of another person. -->
     <string name="native_sync_peer_connected">已連線到 <xliff:g id="peer" example="Pixel 9">%1$s</xliff:g></string>
     <string name="native_sync_last_exchange">上次資料交換：<xliff:g id="time" example="5m ago">%1$s</xliff:g></string>
     <string name="native_sync_last_exchange_just_now">上次資料交換：剛剛</string>
-    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use Keyguard’s relay.</string>
+    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use KeyVault’s relay.</string>
     <string name="native_sync_relay_storage_text">兩部裝置都開啟中繼儲存空間時，中繼可保留加密的變更，最長 <xliff:g id="retention" example="7 days">%1$s</xliff:g>。關閉後，只會在兩部裝置同時上線時同步。此設定僅套用於此裝置。</string>
     <!-- Activity and waiting changes -->
     <string name="native_sync_activity_title">活動</string>
@@ -1819,16 +1819,16 @@
     <string name="native_sync_oldest">最早的變更：<xliff:g id="time" example="3h ago">%1$s</xliff:g></string>
     <string name="native_sync_oldest_just_now">最早的變更：剛剛</string>
     <string name="native_sync_waiting_key_title">等待金鑰</string>
-    <string name="native_sync_waiting_key_text">金鑰送達後，Keyguard 即可套用變更。</string>
+    <string name="native_sync_waiting_key_text">金鑰送達後，KeyVault 即可套用變更。</string>
     <string name="native_sync_waiting_removal_title">等待接收移除記錄</string>
     <string name="native_sync_waiting_removal_text">此裝置尚未收到相關的移除記錄。</string>
     <string name="native_sync_waiting_earlier_changes_title">等待較早的變更</string>
     <string name="native_sync_waiting_earlier_changes_text">需要先收到較早的變更。</string>
     <string name="native_sync_waiting_next_sync_title">等待下次同步</string>
-    <string name="native_sync_waiting_next_sync_text">Keyguard 會在下次同步時再次檢查。</string>
+    <string name="native_sync_waiting_next_sync_text">KeyVault 會在下次同步時再次檢查。</string>
     <!-- Title of a row in the list of changes waiting on this device. The placeholder is a person or device name. -->
     <string name="native_sync_over_limit">來自 <xliff:g id="sender" example="Ann">%1$s</xliff:g> 的變更已達每日上限</string>
-    <string name="native_sync_over_limit_text">Keyguard 會在明天處理其餘的變更。</string>
+    <string name="native_sync_over_limit_text">KeyVault 會在明天處理其餘的變更。</string>
     <string name="native_sync_how_sending_text">等待送達另一部裝置的變更。如果兩部裝置都使用中繼儲存空間，中繼可以保留加密的變更，直到另一部裝置上線。</string>
     <string name="native_sync_how_waiting_text">此裝置收到缺少的資料後，這些變更就會出現。</string>
     <!-- Mailbox -->
@@ -1836,9 +1836,9 @@
     <string name="native_sync_mailbox_section_title">上次收件匣檢查</string>
     <string name="native_sync_mailbox_nothing">沒有新內容</string>
     <!-- Result of the last mailbox check. -->
-    <string name="native_sync_mailbox_retry">中繼要求 Keyguard 稍候</string>
+    <string name="native_sync_mailbox_retry">中繼要求 KeyVault 稍候</string>
     <!-- Result of the last mailbox check. -->
-    <string name="native_sync_mailbox_ticket">Keyguard 會在重新連線後再次檢查</string>
+    <string name="native_sync_mailbox_ticket">KeyVault 會在重新連線後再次檢查</string>
     <string name="native_sync_mailbox_unsupported">此中繼不會為離線裝置保留變更</string>
     <string name="native_sync_mailbox_limited">部分訊息超出此中繼的收件匣大小上限</string>
     <string name="native_sync_mailbox_incomplete">收件匣檢查未完成</string>
@@ -1864,7 +1864,7 @@
     <string name="native_storage_cache_empty">No temporary files to clear</string>
     <string name="native_storage_cache_help">Only temporary downloads are removed.</string>
     <string name="native_storage_clear_text">Remove <xliff:g id="files_and_size" example="3 files · 15 MB">%1$s</xliff:g> from this device? The attachments stay listed in the vault. To open them again, you’ll need another device that still has the files.</string>
-    <string name="native_storage_skipped">Some files are in use or no longer eligible. Keyguard kept them.</string>
+    <string name="native_storage_skipped">Some files are in use or no longer eligible. KeyVault kept them.</string>
     <string name="native_storage_section_title">在此裝置上</string>
     <string name="native_attachment_download_title">自動下載附件</string>
     <string name="native_attachment_download_on_demand">僅在需要時下載</string>
@@ -1921,7 +1921,7 @@
     <string name="native_recovery_code_saved">我已儲存</string>
     <string name="native_recovery_code_discard">捨棄復原碼</string>
     <string name="native_recovery_code_discard_title">要捨棄復原碼嗎？</string>
-    <string name="native_recovery_code_discard_text">Keyguard 無法再次顯示此復原碼。沒有它，您將無法恢復此密碼庫的存取權。</string>
+    <string name="native_recovery_code_discard_text">KeyVault 無法再次顯示此復原碼。沒有它，您將無法恢復此密碼庫的存取權。</string>
     <string name="error_native_recovery_code_unavailable">此裝置上沒有可顯示的復原碼。</string>
     <string name="native_recovery_code_not_saved">尚未儲存</string>
     <string name="native_recovery_code_saved_on">儲存於 <xliff:g id="date" example="24 Nov 2026">%1$s</xliff:g></string>
@@ -1960,7 +1960,7 @@
     <string name="native_key_protection_hardware">使用從應用程式密碼和硬體機密衍生的金鑰加密</string>
     <!-- Row label. Its value is “App password” or “App password or biometrics”. -->
     <string name="native_key_protection_approval">核准變更的方式</string>
-    <string name="native_password_finishing">Keyguard 會在您下次開啟密碼庫時完成金鑰保護的更新。</string>
+    <string name="native_password_finishing">KeyVault 會在您下次開啟密碼庫時完成金鑰保護的更新。</string>
     <string name="native_password_repair">更新金鑰保護</string>
     <string name="native_password_earlier">先前的應用程式密碼</string>
     <string name="native_key_protection_repair_signing_key_text">您的簽署金鑰仍在使用先前的應用程式密碼。</string>
@@ -1984,7 +1984,7 @@
     <string name="error_native_refused_no_account">此裝置上沒有該帳號。</string>
     <string name="error_native_refused_not_enrolled">此裝置尚未新增到密碼庫。</string>
     <string name="error_native_refused_stopped">此裝置已無法再變更密碼庫。</string>
-    <string name="error_native_refused_too_old">此版本的 Keyguard 過舊，無法變更此帳號。請更新 Keyguard。</string>
+    <string name="error_native_refused_too_old">此版本的 KeyVault 過舊，無法變更此帳號。請更新 KeyVault。</string>
     <string name="error_native_refused_no_edit">您只能檢視此集合。</string>
     <string name="error_native_refused_no_key">此裝置沒有該集合的金鑰。</string>
     <string name="error_native_refused_item_missing">該條目已不存在。</string>
@@ -2019,7 +2019,7 @@
     <string name="yubikey_unlock_error_failed_text">請重試 YubiKey，或使用密碼解鎖密碼庫。</string>
     <string name="yubikey_slot_picker_title">您要使用哪個 YubiKey 插槽？</string>
     <string name="yubikey_slot_label">插槽 <xliff:g id="slot" example="2">%1$d</xliff:g></string>
-    <string name="yubikey_slot_picker_note">大多數金鑰會使用插槽 <xliff:g id="slot" example="2">%1$d</xliff:g> 進行挑戰回應。Keyguard 會在您確認設定前檢查該插槽。</string>
+    <string name="yubikey_slot_picker_note">大多數金鑰會使用插槽 <xliff:g id="slot" example="2">%1$d</xliff:g> 進行挑戰回應。KeyVault 會在您確認設定前檢查該插槽。</string>
     <string name="yubikey_slot_configured_warning">插槽 %1$d 已有設定</string>
     <string name="yubikey_slot_use_existing_action">使用現有設定</string>
     <string name="yubikey_slot_overwrite_action">覆寫插槽</string>
@@ -2046,7 +2046,7 @@
     <string name="send_type_text">文字</string>
     <string name="send_type_file">檔案</string>
     <string name="send_type_item">項目</string>
-    <string name="send_item_content_unsupported">Keyguard 無法顯示此項目的內容</string>
+    <string name="send_item_content_unsupported">KeyVault 無法顯示此項目的內容</string>
     <string name="send_item_source_missing">原始項目不在您的密碼庫中。</string>
     <string name="send_item_changed_note">項目在傳送後已變更。收件者看到的是較早的版本。</string>
     <string name="send_item_open_action">開啟原始項目</string>
@@ -2113,7 +2113,7 @@
     <string name="agent_history_response_failure">失敗</string>
     <string name="agent_history_response_vault_locked">密碼庫已鎖定</string>
     <string name="agent_history_response_timed_out">已逾時</string>
-    <!-- The client left before Keyguard answered its request -->
+    <!-- The client left before KeyVault answered its request -->
     <string name="agent_history_response_cancelled">已取消</string>
     <string name="agent_history_unknown_caller">未知的呼叫端</string>
     <string name="agent_history_unknown_key">未知的金鑰</string>
@@ -2126,9 +2126,9 @@
     <string name="agent_history_details_process_id">處理程序 ID</string>
     <!-- The vault item with the key that a request used -->
     <string name="agent_history_details_key">金鑰</string>
-    <!-- How a request reached Keyguard: the command-line tool, an MCP client or a local .env file -->
+    <!-- How a request reached KeyVault: the command-line tool, an MCP client or a local .env file -->
     <string name="agent_history_details_client">用戶端</string>
-    <!-- The name an MCP client reports for itself; Keyguard can not check it -->
+    <!-- The name an MCP client reports for itself; KeyVault can not check it -->
     <string name="agent_history_details_client_name">用戶端名稱 (未驗證)</string>
     <string name="agent_history_details_working_directory">工作目錄</string>
     <string name="agent_history_details_error">錯誤</string>
@@ -2143,21 +2143,21 @@
     <string name="cli_agent_history_clear_history_confirmation_title">清除要求記錄？</string>
     <string name="cli_agent_history_clear_history_confirmation_text">這會移除此記錄中的所有要求。</string>
     <string name="agent_setup_title">設定 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 用戶端</string>
-    <string name="ssh_agent_setup_intro">設定 SSH 用戶端以連線至 Keyguard 的 SSH 代理程式，讓代理程式使用您核准的金鑰進行驗證或簽署，而不洩露私鑰資料。</string>
+    <string name="ssh_agent_setup_intro">設定 SSH 用戶端以連線至 KeyVault 的 SSH 代理程式，讓代理程式使用您核准的金鑰進行驗證或簽署，而不洩露私鑰資料。</string>
     <string name="ssh_agent_setup_intro_text">使用密碼庫中儲存的 SSH 金鑰，為您的 Git 和 SSH 用戶端進行身分驗證。</string>
-    <string name="ssh_agent_setup_step_1_title">1. 在 Keyguard 中啟用 SSH 代理程式</string>
+    <string name="ssh_agent_setup_step_1_title">1. 在 KeyVault 中啟用 SSH 代理程式</string>
     <string name="ssh_agent_setup_step_1_text">開啟「開發者」設定並啟用 SSH 代理程式。</string>
     <string name="ssh_agent_setup_step_2_title">2. 設定 SSH 用戶端</string>
-    <string name="ssh_agent_setup_step_2_text">將 SSH 用戶端的通訊端路徑設為 Keyguard 的通訊端路徑。</string>
+    <string name="ssh_agent_setup_step_2_text">將 SSH 用戶端的通訊端路徑設為 KeyVault 的通訊端路徑。</string>
     <string name="ssh_agent_setup_linux_socket_fallback_note">備用路徑：工作階段中無法使用 XDG_RUNTIME_DIR 時，請使用此路徑。</string>
     <string name="ssh_agent_setup_option_env_tab">環境變數</string>
     <string name="ssh_agent_setup_option_identityagent_tab">設定檔</string>
-    <string name="ssh_agent_setup_option_env_label">將 SSH_AUTH_SOCK 設為 Keyguard 的通訊端路徑。</string>
+    <string name="ssh_agent_setup_option_env_label">將 SSH_AUTH_SOCK 設為 KeyVault 的通訊端路徑。</string>
     <string name="ssh_agent_setup_option_identityagent_label">在 SSH 設定檔中設定 IdentityAgent。</string>
     <string name="ssh_agent_setup_step_3_title">3. 驗證</string>
     <string name="ssh_agent_setup_step_3_text">請在設定代理程式的同一個 shell 工作階段中執行這些指令。</string>
-    <string name="ssh_agent_setup_windows_text">Keyguard 會接聽 Windows 具名管道。請將 Windows OpenSSH 設定為使用此管道。</string>
-    <string name="ssh_agent_setup_android_termux_text">在 Android 上，Keyguard 透過專用輔助套件提供 SSH 代理程式。請在 Keyguard 中啟用 SSH 代理程式，安裝並設定套件，並在 SSH 用戶端連線時核准請求。</string>
+    <string name="ssh_agent_setup_windows_text">KeyVault 會接聽 Windows 具名管道。請將 Windows OpenSSH 設定為使用此管道。</string>
+    <string name="ssh_agent_setup_android_termux_text">在 Android 上，KeyVault 透過專用輔助套件提供 SSH 代理程式。請在 KeyVault 中啟用 SSH 代理程式，安裝並設定套件，並在 SSH 用戶端連線時核准請求。</string>
     <string name="ssh_agent_setup_android_termux_step_1_title">安裝 Termux</string>
     <string name="ssh_agent_setup_android_termux_step_1_text">Termux 是 Android 終端機應用程式與 Linux 環境。</string>
     <string name="ssh_agent_setup_android_termux_step_2_title">安裝套件</string>
@@ -2168,17 +2168,17 @@
     <string name="ssh_agent_setup_android_termux_step_4_title">驗證</string>
     <string name="ssh_agent_setup_android_termux_step_4_text">請在設定代理程式時使用的同一個 shell 工作階段中執行這些指令。</string>
     <string name="ssh_agent_setup_android_how_does_it_work_title">運作方式</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_1">SSH 代理程式會接收 SSH 工具的請求，再轉送至 Keyguard 應用程式，由應用程式處理敏感操作。</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_2">通訊分為兩個步驟：首先，代理程式會通知應用程式啟動工作階段，接著雙方透過本機 TCP 通道連線並交換加密訊息。SSH 代理程式負責轉送訊息，實際操作則由 Keyguard 應用程式執行。</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_1">SSH 代理程式會接收 SSH 工具的請求，再轉送至 KeyVault 應用程式，由應用程式處理敏感操作。</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_2">通訊分為兩個步驟：首先，代理程式會通知應用程式啟動工作階段，接著雙方透過本機 TCP 通道連線並交換加密訊息。SSH 代理程式負責轉送訊息，實際操作則由 KeyVault 應用程式執行。</string>
     <string name="ssh_agent_setup_client_socket_note">將 SSH 用戶端設定為使用此代理程式：</string>
     <string name="ssh_agent_setup_environment_variable_title">環境變數</string>
     <string name="ssh_agent_setup_ssh_config_title">SSH 設定</string>
-    <string name="ssh_agent_setup_enable_step_text">在「設定 ▸ 開發者」中啟用 SSH 代理程式。Keyguard 隨即會透過下列通訊端提供您的金鑰：</string>
+    <string name="ssh_agent_setup_enable_step_text">在「設定 ▸ 開發者」中啟用 SSH 代理程式。KeyVault 隨即會透過下列通訊端提供您的金鑰：</string>
     <string name="ssh_agent_setup_shell_profile_hint">將以下內容加入 shell 設定檔（例如 ~/.zshrc）：</string>
     <string name="ssh_agent_setup_ssh_config_hint">或設定 ssh，讓所有主機都使用此代理程式：</string>
     <string name="ssh_agent_setup_test_connection_hint">列出代理程式提供的金鑰，然後嘗試建立 SSH 連線：</string>
     <string name="agent_request_approval_sign_title"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 簽署要求</string>
-    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g> 想使用下列 <xliff:g id="protocol" example="SSH">%2$s</xliff:g> 金鑰簽署資料：</string>
+    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g> 想使用下列 <xliff:g id="protocol" example="SSH">%2$s</xliff:g> 金鑰簽署資料：</string>
     <string name="agent_request_approval_sign_message_unknown_app">有應用程式想使用下列 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 金鑰簽署資料：</string>
     <string name="ssh_agent_approval_sign_text">有應用程式要求使用您的一把 SSH 金鑰進行簽署。</string>
     <string name="ssh_agent_approval_approve_hint">使用此金鑰簽署 SSH 要求</string>
@@ -2202,13 +2202,13 @@
     <string name="connected_crypto_apps_last_used">上次使用時間</string>
     <string name="connected_crypto_apps_revoke">撤銷</string>
     <string name="connected_crypto_apps_revoke_title">要撤銷 %1$s 的存取權嗎？</string>
-    <string name="connected_crypto_apps_revoke_message">此應用程式必須重新註冊，才能使用 Keyguard 作為提供者。</string>
+    <string name="connected_crypto_apps_revoke_message">此應用程式必須重新註冊，才能使用 KeyVault 作為提供者。</string>
     <string name="connected_crypto_apps_unknown">未知</string>
     <string name="ipc_approval_title">外部應用程式要求</string>
     <string name="ipc_approval_auth_reason">核准外部密碼運算要求</string>
     <string name="ipc_approval_unavailable">此核准要求已過期或不再有效。</string>
     <string name="ipc_approval_message"><xliff:g id="app" example="Termux">%1$s</xliff:g> 想使用 <xliff:g id="protocol" example="GPG agent">%2$s</xliff:g> 來 <xliff:g id="operation" example="encrypt a message">%3$s</xliff:g>。</string>
-    <string name="ipc_approval_registration_note">這是此應用程式首次提出要求。核准後，Keyguard 會將其註冊。</string>
+    <string name="ipc_approval_registration_note">這是此應用程式首次提出要求。核准後，KeyVault 會將其註冊。</string>
     <string name="ipc_approval_no_keys">沒有符合條件的可用金鑰。</string>
     <string name="ipc_approval_no_keys_continue">沒有符合條件的可用金鑰。您可以繼續檢查是否缺少簽署者。</string>
     <string name="ipc_approval_deny">拒絕</string>
@@ -2317,7 +2317,7 @@
     <string name="vault_view_navigate_action">導航</string>
     <string name="vault_view_open_in_browser_action">在瀏覽器中開啟</string>
     <string name="vault_status_no_vault_title">尚無密碼庫</string>
-    <string name="vault_setup_open_keyguard_hint">開啟 Keyguard 以建立您的密碼庫。</string>
+    <string name="vault_setup_open_keyvault_hint">開啟 KeyVault 以建立您的密碼庫。</string>
     <string name="vault_recents_title">最近使用</string>
     <string name="vault_recents_description">最近及經常開啟的條目</string>
     <string name="vault_view_no_item_selected_title">尚未選取條目</string>
@@ -2457,7 +2457,7 @@
     <string name="watchtower_item_inactive_2fa_title">未啟用雙因素身份認證</string>
     <string name="watchtower_item_inactive_2fa_text">站點可用 2FA，但您沒有啟用它</string>
     <string name="watchtower_item_unusable_2fa_title">無法使用的雙重驗證</string>
-    <string name="watchtower_item_unusable_2fa_text">含有 Keyguard 無法產生驗證碼之一次性密碼的條目。</string>
+    <string name="watchtower_item_unusable_2fa_text">含有 KeyVault 無法產生驗證碼之一次性密碼的條目。</string>
     <string name="watchtower_item_inactive_passkey_title">可用通行金鑰</string>
     <string name="watchtower_item_inactive_passkey_text">有可用通行金鑰但並未設定的站點，它比密碼更簡單、更安全。</string>
     <string name="watchtower_item_incomplete_items_title">不完整的專案</string>
@@ -2479,7 +2479,7 @@
     <string name="watchtower_notification_new_alerts_title">新的概況提醒</string>
     <string name="update_available_title">有可用的更新</string>
     <!-- Describes a new release of the app: the text of the notification and of the "Update available" item at the top of Settings. The placeholder is the version, e.g. 3.8.2. -->
-    <string name="update_available_version_text">Keyguard %1$s</string>
+    <string name="update_available_version_text">KeyVault %1$s</string>
     <string name="notification_app_update_channel_name">應用程式更新</string>
     <string name="watchtower_alerts_header_title">新的概況提醒</string>
     <string name="watchtower_alerts_new_title">新提醒</string>
@@ -2509,7 +2509,7 @@
     <string name="exportaccount_format_title">格式</string>
     <string name="exportaccount_format_zip">ZIP 封存檔</string>
     <string name="exportaccount_format_zip_age">ZIP 封存檔 + age</string>
-    <string name="exportaccount_format_zip_age_note">將密碼庫匯出為以 age 加密的 ZIP 封存檔。可匯入 Keyguard，或用 age 解密後解壓縮 ZIP。</string>
+    <string name="exportaccount_format_zip_age_note">將密碼庫匯出為以 age 加密的 ZIP 封存檔。可匯入 KeyVault，或用 age 解密後解壓縮 ZIP。</string>
     <string name="exportaccount_format_kdbx">KeePass 資料庫（KDBX）</string>
     <string name="exportaccount_kdbx_password_label">資料庫密碼</string>
     <string name="exportaccount_format_kdbx_note">將密碼庫匯出為 KeePass 資料庫。資料夾會轉換為群組。組織和收藏不會匯出。</string>
@@ -2526,7 +2526,7 @@
     <string name="exportaccount_wizard_items_title">選擇條目</string>
     <string name="exportaccount_wizard_items_detail">使用篩選器選擇要匯出的條目。</string>
     <string name="exportaccount_wizard_password_title">保護檔案</string>
-    <string name="exportaccount_wizard_password_detail">Keyguard 會使用此密碼加密檔案。開啟檔案時需要此密碼。</string>
+    <string name="exportaccount_wizard_password_detail">KeyVault 會使用此密碼加密檔案。開啟檔案時需要此密碼。</string>
     <string name="exportaccount_wizard_review_title">確認匯出內容</string>
     <string name="exportaccount_wizard_review_detail">確認您的選擇後，再匯出檔案。</string>
     <string name="exportaccount_review_attachments_enabled">已啟用，<xliff:g id="size" example="12 MB">%1$s</xliff:g></string>
@@ -2566,12 +2566,12 @@
     <string name="credential_exchange_import_error_parse">無法讀取收到的資料。</string>
     <string name="credential_exchange_import_error_unknown">匯入條目時發生錯誤。</string>
     <string name="import_error_review_item">檢閱清單中的第 <xliff:g id="position" example="12">%1$d</xliff:g> 個條目</string>
-    <string name="import_error_prepare_item">Keyguard 無法準備此條目。未匯入任何內容。請取消選取該條目後再試一次。</string>
+    <string name="import_error_prepare_item">KeyVault 無法準備此條目。未匯入任何內容。請取消選取該條目後再試一次。</string>
     <string name="import_error_start">匯入未開始。請返回帳號後再試一次。</string>
-    <string name="import_error_destination">Keyguard 無法檢查目標帳號。未匯入任何內容。請確認您可以編輯該帳號，然後再試一次。</string>
-    <string name="import_error_prepare">Keyguard 無法準備所選條目。未匯入任何內容。請嘗試每次匯入較少的條目。</string>
-    <string name="import_error_folders">Keyguard 無法完成資料夾的建立。未儲存任何條目。再試一次前，請檢查目標帳號中是否有新建立的資料夾。</string>
-    <string name="import_error_save_unconfirmed">Keyguard 無法確認匯入內容是否已儲存。為避免重複，請先檢查目標帳號再試一次。</string>
+    <string name="import_error_destination">KeyVault 無法檢查目標帳號。未匯入任何內容。請確認您可以編輯該帳號，然後再試一次。</string>
+    <string name="import_error_prepare">KeyVault 無法準備所選條目。未匯入任何內容。請嘗試每次匯入較少的條目。</string>
+    <string name="import_error_folders">KeyVault 無法完成資料夾的建立。未儲存任何條目。再試一次前，請檢查目標帳號中是否有新建立的資料夾。</string>
+    <string name="import_error_save_unconfirmed">KeyVault 無法確認匯入內容是否已儲存。為避免重複，請先檢查目標帳號再試一次。</string>
     <string name="import_success_title">匯入完成</string>
     <string name="untitled">未命名</string>
     <string name="import_header_text">從其他密碼管理器移轉項目。在您檢閱項目並確認匯入之前，不會儲存任何內容。</string>
@@ -2583,24 +2583,24 @@
     <string name="import_error_parse">此檔案不是 <xliff:g id="format" example="Chrome">%1$s</xliff:g> 匯出檔。</string>
     <string name="import_error_too_large">檔案過大，無法匯入。</string>
     <string name="import_error_attachment_too_large">附件過大，無法匯入。</string>
-    <string name="import_error_attachment_unreadable">Keyguard 無法讀取或儲存某個附件。未匯入任何內容。請檢查來源和可用儲存空間，或取消選取該條目後再試一次。</string>
+    <string name="import_error_attachment_unreadable">KeyVault 無法讀取或儲存某個附件。未匯入任何內容。請檢查來源和可用儲存空間，或取消選取該條目後再試一次。</string>
     <string name="import_error_unreadable">無法讀取檔案。</string>
-    <string name="import_error_premium">匯入項目需要 Keyguard Premium。</string>
+    <string name="import_error_premium">匯入項目需要 KeyVault Premium。</string>
     <string name="import_error_wrong_password">密碼錯誤</string>
-    <string name="import_error_unsupported_encryption">Keyguard 不支援此檔案的加密方式。請以不加密或支援的密碼保護格式重新匯出。</string>
+    <string name="import_error_unsupported_encryption">KeyVault 不支援此檔案的加密方式。請以不加密或支援的密碼保護格式重新匯出。</string>
     <string name="import_error_gpg_key_required">密碼庫中沒有可解密此儲存區的 GPG 金鑰。請將收件者的私密金鑰新增為 GPG 金鑰項目，然後再試一次。</string>
     <string name="import_error_gpg_key_required_recipients">密碼庫中沒有可解密此儲存區的 GPG 金鑰。請將收件者的私密金鑰新增為 GPG 金鑰項目，然後再試一次。此儲存區的收件者為：<xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
     <string name="import_password_text"><xliff:g id="format" example="Bitwarden">%1$s</xliff:g> 匯出檔受密碼保護。請輸入匯出時設定的密碼。</string>
-    <string name="import_source_backup_section">Keyguard 備份</string>
+    <string name="import_source_backup_section">KeyVault 備份</string>
     <string name="import_key_file_password_text"><xliff:g id="format" example="KeePass">%1$s</xliff:g> 資料庫已鎖定。請輸入密碼、選取金鑰檔案，或兩者都使用。</string>
     <string name="import_error_wrong_password_or_key_file">密碼或金鑰檔案錯誤</string>
     <string name="import_backup_password_text">備份已加密。請輸入備份密碼。</string>
     <string name="import_backup_snapshots_text">選擇要匯入的快照。</string>
     <string name="import_backup_empty_label">快照中沒有可匯入的項目。</string>
-    <string name="import_backup_error_not_found">此儲存位置沒有 Keyguard 備份。</string>
+    <string name="import_backup_error_not_found">此儲存位置沒有 KeyVault 備份。</string>
     <string name="import_backup_error_access_denied">儲存位置未接受憑證或拒絕存取。</string>
     <string name="import_backup_error_unreachable">無法連線至此儲存位置。</string>
-    <string name="import_backup_error_unreadable">無法讀取備份。備份可能已損毀，或由較新版本的 Keyguard 建立。</string>
+    <string name="import_backup_error_unreadable">無法讀取備份。備份可能已損毀，或由較新版本的 KeyVault 建立。</string>
     <string name="import_backup_error_empty">備份中沒有快照。</string>
     <string name="import_source_authenticator_section">驗證器應用程式</string>
     <string name="import_source_google_authenticator_text">掃描匯出內容中的 QR 碼。</string>
@@ -2629,7 +2629,7 @@
     <string name="account_not_found_title">找不到帳號</string>
     <string name="account_actions_title">帳號操作</string>
     <string name="team_header_title">開發團隊</string>
-    <string name="team_artem_whoami_text">我是來自烏克蘭的軟體工程師，專門負責應用的設計和開發。</string>
+    <string name="team_wafy_whoami_text">Indie developer building KeyVault.</string>
     <string name="team_follow_me_section">關注我</string>
     <string name="settingssearch_header_title">搜尋</string>
     <string name="settingssearch_header_subtitle">設定</string>
@@ -2665,7 +2665,7 @@
     <string name="settings_other_header_title">其它</string>
     <string name="settings_permissions_header_title">權限</string>
     <string name="settings_security_header_title">安全</string>
-    <string name="settings_subscriptions_header_title">Keyguard 高階版</string>
+    <string name="settings_subscriptions_header_title">KeyVault 高階版</string>
     <string name="settings_developer_header_title">開發者</string>
     <string name="settings_watchtower_header_title">概況</string>
     <string name="settings_automatic_backups_header_title">備份</string>
@@ -2688,7 +2688,7 @@
     <string name="menu_bar_status_unlocked">已解鎖</string>
     <string name="menu_bar_status_locked">已鎖定</string>
     <string name="menu_bar_status_set_up">待設定</string>
-    <string name="menu_bar_unlock_vault_hint">開啟 Keyguard 以解鎖密碼庫。</string>
+    <string name="menu_bar_unlock_vault_hint">開啟 KeyVault 以解鎖密碼庫。</string>
     <string name="menu_bar_search_hint">輸入文字尋找登入條目，再複製其密碼。</string>
     <string name="menu_bar_search_no_matches_text">沒有符合「%s」的結果。</string>
     <string name="menu_bar_generate_password_hint">產生高強度密碼並複製</string>
@@ -2703,7 +2703,7 @@
     <string name="pref_item_security_text">生物識別、修改密碼、密碼庫超時時間</string>
     <string name="pref_item_developer_title">開發者</string>
     <string name="pref_item_developer_text">SSH 代理程式</string>
-    <string name="pref_item_subscription_title">Keyguard 高階版</string>
+    <string name="pref_item_subscription_title">KeyVault 高階版</string>
     <string name="pref_item_subscription_text">解鎖功能並支援後續開發</string>
     <string name="pref_item_watchtower_title">概況</string>
     <string name="pref_item_watchtower_text">洩露的和不安全的密碼</string>
@@ -2719,7 +2719,7 @@
     <string name="pref_item_behavior_desktop_text">啟動、視窗與快速鍵</string>
     <string name="pref_item_behavior_mobile_text">連結與螢幕</string>
     <string name="pref_item_behavior_portable_text">複製時最小化、快速鍵與自動輸入</string>
-    <string name="pref_item_appearance_restart_note">重新啟動 Keyguard 後生效。</string>
+    <string name="pref_item_appearance_restart_note">重新啟動 KeyVault 後生效。</string>
     <string name="pref_item_dev_title">開發</string>
     <string name="pref_item_dev_text">開發測試設定</string>
     <string name="pref_item_debug_premium_title">強制啟用高階版狀態</string>
@@ -2750,7 +2750,7 @@
     <string name="pref_item_automatic_backups_status_upgrade_pending_text">備份加密升級已中斷。請再次執行升級以完成。</string>
     <string name="pref_item_automatic_backups_status_skipped_title">已略過上次備份</string>
     <string name="pref_item_automatic_backups_status_skipped_text">%1$s</string>
-    <string name="pref_item_automatic_backups_status_first_pending">首次備份待執行。請讓 Keyguard 保持開啟並解鎖，直到備份完成。</string>
+    <string name="pref_item_automatic_backups_status_first_pending">首次備份待執行。請讓 KeyVault 保持開啟並解鎖，直到備份完成。</string>
     <string name="pref_item_automatic_backups_status_never_title">尚無備份</string>
     <string name="pref_item_automatic_backups_status_never_text">設定自動備份後，可手動執行首次備份，或等待密碼庫變更。</string>
     <string name="pref_item_automatic_backups_status_reason_vault_locked">密碼庫當時已鎖定。</string>
@@ -2778,7 +2778,7 @@
     <string name="pref_item_automatic_backups_unsupported_title">不支援的平台</string>
     <string name="pref_item_automatic_backups_unsupported_text">Android、桌面版、macOS 及 iOS 均支援自動備份。</string>
     <string name="pref_item_automatic_backups_enable_button">啟用備份</string>
-    <string name="pref_item_automatic_backups_setup_intro">備份會將密碼庫快照儲存到您選擇的位置。Keyguard 會在密碼庫變更時建立快照，您也可以隨時手動建立。</string>
+    <string name="pref_item_automatic_backups_setup_intro">備份會將密碼庫快照儲存到您選擇的位置。KeyVault 會在密碼庫變更時建立快照，您也可以隨時手動建立。</string>
     <string name="pref_item_automatic_backups_details_321_title">3-2-1 備份規則</string>
     <string name="pref_item_automatic_backups_details_321_text">請至少保留三份密碼庫資料：使用中的密碼庫及兩份備份。將這些資料存放在至少兩個獨立位置或不同類型的儲存媒體上，並將其中一份存放在此裝置以外或異地。同步資料夾很實用，但不應是唯一的備份，因為刪除、損毀及非預期的變更也可能一併同步。</string>
     <string name="pref_item_automatic_backups_details_321_three">使用中的密碼庫及兩份備份</string>
@@ -2787,7 +2787,7 @@
     <string name="pref_item_automatic_backups_details_repository_structure_title">儲存庫結構</string>
     <string name="pref_item_automatic_backups_details_repository_structure_text">加密儲存庫以 age 加密中繼資料和索引，並以 ZIP AES-256 加密快照和 blob。請使用任何 age 工具，以備份密碼解密 repo.zip.age，再解壓縮；repo.json 會以 keys.index 儲存索引金鑰。請用該金鑰解密最新的 indexes/*.zip.age。索引會指向各個 snapshots/*.zip 及 blobs/**/*.zip 封存檔，並以 encryption.keyBase64 儲存其 ZIP 密碼。repo.zip 只是不含任何金鑰的標記檔。舊版儲存庫全程使用 ZIP AES-256：請以備份密碼開啟 repo.zip 和 indexes/*.zip。若未設定備份密碼，這些檔案就是一般的 ZIP 封存檔。</string>
     <string name="pref_item_automatic_backups_details_retention_title">快照保留方式</string>
-    <string name="pref_item_automatic_backups_details_retention_text">每次備份都會保留它所建立的快照，即使裝置時鐘往回調整也一樣。在您設定的上限內，Keyguard 接著會保留過去一個月的每週快照、過去一週的每日快照，並以剩餘名額保留盡可能多的最新快照。</string>
+    <string name="pref_item_automatic_backups_details_retention_text">每次備份都會保留它所建立的快照，即使裝置時鐘往回調整也一樣。在您設定的上限內，KeyVault 接著會保留過去一個月的每週快照、過去一週的每日快照，並以剩餘名額保留盡可能多的最新快照。</string>
     <string name="pref_item_automatic_backups_details_sync_title">雲端同步</string>
     <string name="pref_item_automatic_backups_details_sync_text">請同步整個備份資料夾。所有需要讀取加密封存檔的裝置都必須使用相同的備份密碼。</string>
     <string name="pref_item_automatic_backups_location_title">備份位置</string>
@@ -2807,10 +2807,10 @@
     <string name="pref_item_automatic_backups_retention_label">保留政策</string>
     <string name="pref_item_automatic_backups_retention_prune_note">超過此數量的舊快照會被刪除。設為零可保留所有快照。</string>
     <string name="pref_item_automatic_backups_disable_title">關閉自動備份</string>
-    <string name="pref_item_automatic_backups_disable_message">這只會關閉之後的自動備份，並清除 Keyguard 中儲存的本地資料夾位置、密碼及附件設定。現有的備份儲存庫及該資料夾中的檔案都不會被刪除。</string>
+    <string name="pref_item_automatic_backups_disable_message">這只會關閉之後的自動備份，並清除 KeyVault 中儲存的本地資料夾位置、密碼及附件設定。現有的備份儲存庫及該資料夾中的檔案都不會被刪除。</string>
     <string name="pref_item_automatic_backups_disable_action">停用……</string>
     <string name="pref_item_automatic_backups_upgrade_title">升級備份加密</string>
-    <string name="pref_item_automatic_backups_upgrade_message">請先停止其他裝置上的備份，並在所有裝置上更新 Keyguard。舊版本無法開啟已升級的備份儲存庫。此升級會將儲存庫中繼資料和之後的索引切換為 age 加密；既有的索引、快照和附件都會保留。舊索引仍維持較弱的保護，因此任何人透過這些索引破解備份密碼，也能解密新的封存檔。若升級中斷，請再次執行升級。</string>
+    <string name="pref_item_automatic_backups_upgrade_message">請先停止其他裝置上的備份，並在所有裝置上更新 KeyVault。舊版本無法開啟已升級的備份儲存庫。此升級會將儲存庫中繼資料和之後的索引切換為 age 加密；既有的索引、快照和附件都會保留。舊索引仍維持較弱的保護，因此任何人透過這些索引破解備份密碼，也能解密新的封存檔。若升級中斷，請再次執行升級。</string>
     <string name="pref_item_nav_items_title">導航項目</string>
     <string name="pref_item_nav_label_title">在導航按鈕上顯示標籤</string>
     <string name="pref_item_nav_label_short_title">顯示導航標籤</string>
@@ -2860,7 +2860,7 @@
     <string name="pref_item_open_links_in_external_browser_title">在外部瀏覽器中開啟連結</string>
     <string name="pref_item_close_to_tray_title">關閉至系統托盤</string>
     <!-- Shown under Close to system tray while it is off, above the list of services that are turned on -->
-    <string name="pref_item_close_to_tray_services_text">關閉視窗會結束 Keyguard，並停止這些服務，直到您再次開啟為止。</string>
+    <string name="pref_item_close_to_tray_services_text">關閉視窗會結束 KeyVault，並停止這些服務，直到您再次開啟為止。</string>
     <string name="pref_item_close_to_menu_bar_title">關閉視窗後留在選單列</string>
     <string name="pref_item_minimize_on_copy_title">複製時最小化</string>
     <string name="pref_item_ui_scale_title">介面縮放比例</string>
@@ -2990,7 +2990,7 @@
     <string name="pref_item_agent_status_failed">失敗</string>
     <string name="pref_item_agent_approval_window_title">記住金鑰核准</string>
     <string name="pref_item_agent_local_storage_title">本機儲存</string>
-    <string name="pref_item_agent_local_storage_text">啟用 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 代理程式時，Keyguard 會將未加密的公鑰副本儲存在磁碟上，讓用戶端在密碼庫鎖定時仍可列出金鑰。私鑰不會外露；只有啟用對應選項時，才會儲存金鑰名稱。</string>
+    <string name="pref_item_agent_local_storage_text">啟用 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 代理程式時，KeyVault 會將未加密的公鑰副本儲存在磁碟上，讓用戶端在密碼庫鎖定時仍可列出金鑰。私鑰不會外露；只有啟用對應選項時，才會儲存金鑰名稱。</string>
     <string name="pref_item_agent_display_key_names_title">解鎖密碼庫前顯示金鑰名稱</string>
     <string name="pref_item_agent_display_key_names_note">金鑰項目的標題副本會以未加密形式儲存在本機</string>
     <string name="pref_item_ssh_agent_bookmarks_config_title">為已加書籤的主機產生 SSH 設定</string>
@@ -3015,7 +3015,7 @@
     <string name="pref_item_agent_history_retention_title">在此時間後刪除要求記錄</string>
     <string name="pref_item_agent_history_retention_note">適用於 SSH 代理程式、GPG 代理程式和命令列的要求記錄。</string>
     <string name="pref_item_ssh_agent_enable_title">啟用 SSH 代理程式</string>
-    <string name="pref_item_ssh_agent_description">Keyguard 會將密碼庫中的 SSH 金鑰提供給 ssh/git 使用。每次簽署都需要您核准。</string>
+    <string name="pref_item_ssh_agent_description">KeyVault 會將密碼庫中的 SSH 金鑰提供給 ssh/git 使用。每次簽署都需要您核准。</string>
     <string name="pref_item_license_key_title">連結現有的授權權杖</string>
     <string name="pref_item_license_key_field_label">授權權杖</string>
     <string name="pref_item_license_key_message_redeemed">已成功連結授權權杖</string>
@@ -3055,7 +3055,7 @@
     <string name="pref_item_auto_unlock_method_title">自動提示</string>
     <string name="pref_item_auto_unlock_method_text">選擇解鎖畫面開啟時要提示的方式。選擇「無」可手動解鎖。</string>
     <string name="pref_item_auto_unlock_fallback_title">後備使用生物辨識解鎖</string>
-    <string name="pref_item_auto_unlock_fallback_text">若 Keyguard 偵測不到所選方式對應的單一 USB 金鑰，則提示使用生物辨識。</string>
+    <string name="pref_item_auto_unlock_fallback_text">若 KeyVault 偵測不到所選方式對應的單一 USB 金鑰，則提示使用生物辨識。</string>
     <string name="pref_item_yubikey_unlock_title">YubiKey 解鎖</string>
     <string name="pref_item_yubikey_unlock_text_on_slot_n">已設定為使用插槽 <xliff:g id="slot_number" example="1">%1$s</xliff:g></string>
     <string name="pref_item_yubikey_unlock_provision_slot_title">設定插槽</string>
@@ -3063,7 +3063,7 @@
     <string name="pref_item_yubikey_unlock_confirm_title">要設定 YubiKey 插槽嗎？</string>
     <string name="pref_item_yubikey_unlock_confirm_message_empty">要設定插槽 <xliff:g id="slot_number" example="1">%1$s</xliff:g> 以解鎖密碼庫嗎？</string>
     <string name="pref_item_yubikey_unlock_confirm_message_configured">插槽 <xliff:g id="slot_number" example="1">%1$s</xliff:g> 已有設定。重新設定會覆寫目前的插槽設定。</string>
-    <string name="pref_item_yubikey_unlock_note">觸碰已設定 HMAC-SHA1 挑戰回應的 YubiKey，即可解鎖密碼庫。Keyguard 可以為您設定空白插槽，也可以使用您透過 YubiKey Manager 設定的插槽。</string>
+    <string name="pref_item_yubikey_unlock_note">觸碰已設定 HMAC-SHA1 挑戰回應的 YubiKey，即可解鎖密碼庫。KeyVault 可以為您設定空白插槽，也可以使用您透過 YubiKey Manager 設定的插槽。</string>
     <!--
         A title of the system popup that asks a user to use his biometric to later
         be able to use it to unlock the vault. -->
@@ -3075,15 +3075,15 @@
     <string name="pref_item_autofill_service_text">使用 Android 自動填充框架幫助將登入資訊填寫到裝置上的其他應用</string>
     <string name="pref_item_autofill_service_xiaomi_permission_note">一些 Xiaomi 裝置要求您手動允許「在後臺執行時顯示彈出視窗」權限。 請開啟設定並確認它已被授予。</string>
     <string name="pref_item_autofill_service_browser_autofill_v2_title">瀏覽器第三方自動填充服務</string>
-    <string name="pref_item_autofill_service_browser_autofill_v2_text">請在列出的各個瀏覽器中啟用第三方自動填充，讓 Keyguard 能在其中填入登入資訊。</string>
+    <string name="pref_item_autofill_service_browser_autofill_v2_text">請在列出的各個瀏覽器中啟用第三方自動填充，讓 KeyVault 能在其中填入登入資訊。</string>
     <string name="pref_item_autofill_service_browser_autofill_settings_error">無法開啟瀏覽器自動填充設定</string>
     <string name="pref_item_autofill_service_enable_action">啟用自動填充</string>
-    <string name="pref_item_autofill_service_enabled_text">已啟用 Keyguard 自動填充。</string>
-    <string name="pref_item_autofill_service_disabled_text">啟用 Keyguard，即可在其他應用程式中填入密碼、通行金鑰和驗證碼。</string>
+    <string name="pref_item_autofill_service_enabled_text">已啟用 KeyVault 自動填充。</string>
+    <string name="pref_item_autofill_service_disabled_text">啟用 KeyVault，即可在其他應用程式中填入密碼、通行金鑰和驗證碼。</string>
     <string name="pref_item_autofill_service_updating_text">正在更新自動填充建議…</string>
     <string name="pref_item_autofill_service_current_text">自動填充建議已是最新狀態。</string>
-    <string name="pref_item_autofill_service_index_failed_text">無法更新自動填充建議。請解鎖 Keyguard 後再試一次。</string>
-    <string name="pref_item_autofill_service_locked_text">請解鎖 Keyguard 以更新自動填充建議。</string>
+    <string name="pref_item_autofill_service_index_failed_text">無法更新自動填充建議。請解鎖 KeyVault 後再試一次。</string>
+    <string name="pref_item_autofill_service_locked_text">請解鎖 KeyVault 以更新自動填充建議。</string>
     <string name="pref_item_autofill_service_refresh_action">重新整理建議</string>
     <string name="pref_item_autofill_service_open_settings_action">開啟自動填充設定</string>
     <string name="pref_item_autofill_auto_copy_otp_title">自動複製一次性密碼</string>
@@ -3093,10 +3093,10 @@
     <string name="pref_item_autofill_locked_suggestions_text">在此裝置的密碼庫之外儲存登入資料名稱、遮蔽後的使用者名稱、我的最愛狀態，以及應用程式或網站比對資料。解鎖後才能填入。</string>
     <string name="pref_item_autofill_inline_suggestions_title">填充建議</string>
     <string name="pref_item_autofill_inline_suggestions_text">在支援的鍵盤中嵌入填充建議</string>
-    <!-- Keyguard keyboard, Android: the name of Keyguard's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
-    <string name="pref_item_autofill_keyboard_title">Keyguard 鍵盤</string>
+    <!-- KeyVault keyboard, Android: the name of KeyVault's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
+    <string name="pref_item_autofill_keyboard_title">KeyVault 鍵盤</string>
     <string name="pref_item_autofill_keyboard_move_to_next_field_title">填入後移至下一個欄位</string>
-    <!-- Keyguard keyboard: "Next" is the action key of the field, as on a regular keyboard -->
+    <!-- KeyVault keyboard: "Next" is the action key of the field, as on a regular keyboard -->
     <string name="pref_item_autofill_keyboard_move_to_next_field_text">填入具有「下一步」動作的欄位後，移至下一個欄位</string>
     <string name="pref_item_autofill_keyboard_switch_back_title">填入密碼後切換回去</string>
     <string name="pref_item_autofill_keyboard_switch_back_text">填入密碼後返回原本的鍵盤，除非項目含有一次性密碼</string>
@@ -3123,21 +3123,21 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">自動填充具有一次性密碼的登入專案時，會彈出帶有驗證碼的通知，持續時間至少為所定義的持續時間</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">從不</string>
     <string name="pref_item_clipboard_notification_settings_title">一次性密碼通知設定</string>
-    <string name="pref_item_premium_membership_title">關於 Keyguard 高階會員</string>
+    <string name="pref_item_premium_membership_title">關於 KeyVault 高階會員</string>
     <string name="pref_item_premium_membership_text">高階版可解鎖額外功能並支援應用程式的開發。感謝您的支援！❤️</string>
     <string name="pref_item_premium_membership_section_subscriptions_title">訂閱</string>
     <string name="pref_item_premium_membership_section_subscriptions_note">您的訂閱將在到期前 24 小時續訂，屆時您的 Google Play 帳號將自動扣款。 您可以開啟或關閉自動續訂功能，也可以隨時在 Google Play 上取消訂閱。 如果你從未訂閱過，你可能有資格獲得免費試用。 如果您在免費試用期結束前取消，將不會向您收取費用。</string>
     <string name="pref_item_premium_membership_section_products_title">產品</string>
     <string name="pref_item_premium_membership_failed_to_load_subscriptions">無法載入訂閱列表</string>
     <string name="pref_item_premium_membership_failed_to_load_products">無法載入產品列表</string>
-    <string name="pref_item_premium_membership_active_title">您已擁有 Keyguard 高階版</string>
+    <string name="pref_item_premium_membership_active_title">您已擁有 KeyVault 高階版</string>
     <string name="pref_item_premium_membership_benefit_create_edit_items">建立及編輯密碼庫條目</string>
     <string name="pref_item_premium_membership_benefit_multiple_accounts">使用多個帳號</string>
     <string name="pref_item_premium_membership_benefit_support_development">支援獨立開發</string>
     <string name="pref_item_premium_membership_footer">訂閱或一次性購買即可解鎖完整功能。終身版只需付款一次。</string>
     <string name="pref_item_premium_membership_direct_note">此版本包含所有高階版功能。</string>
     <string name="pref_item_premium_membership_included_note">基於歷史原因，此版本包含部分高階功能。</string>
-    <string name="pref_item_premium_membership_relay_note">包含密碼庫編輯和多個帳號。若要透過 Keyguard 的中繼伺服器連結裝置，請購買授權，或連結現有的授權權杖。</string>
+    <string name="pref_item_premium_membership_relay_note">包含密碼庫編輯和多個帳號。若要透過 KeyVault 的中繼伺服器連結裝置，請購買授權，或連結現有的授權權杖。</string>
     <string name="pref_item_premium_membership_buy_license_title">購買授權</string>
     <string name="pref_item_premium_status_active">已啟用</string>
     <string name="pref_item_premium_status_free_trial_n">免費 <xliff:g id="period" example="1 month">%1$s</xliff:g> 試用版</string>
@@ -3150,7 +3150,7 @@
     <string name="premium_purchase_product_unavailable_text">部分產品目前無法購買。請稍後再試。</string>
     <string name="premium_purchase_unverified_text">無法驗證購買項目。請嘗試回復購買項目。</string>
     <string name="premium_purchase_failed_text">無法完成此操作。請再試一次。</string>
-    <string name="premium_purchase_success_text">Keyguard 高階版已啟用。</string>
+    <string name="premium_purchase_success_text">KeyVault 高階版已啟用。</string>
     <string name="premium_purchase_pending_text">購買申請正在等待核准。核准後即會啟用高階版。</string>
     <string name="premium_purchase_restore_empty_text">此 Apple 帳號沒有有效的購買項目。</string>
     <string name="premium_purchase_restore_success_text">已回復您的購買項目。</string>
@@ -3176,7 +3176,7 @@
     <string name="pref_item_gpg_keyserver_url_text">用於查詢與重新整理 GPG 公鑰的伺服器</string>
     <string name="pref_item_gpg_keyserver_protocol_title">金鑰伺服器通訊協定</string>
     <string name="pref_item_gpg_keyserver_auto_refresh_title">自動重新整理公鑰</string>
-    <string name="pref_item_gpg_keyserver_auto_refresh_note">當應用程式正在執行且密碼庫已解鎖時，Keyguard 會依照所選間隔，使用每個僅含公鑰的 GPG 條目的指紋，聯絡您設定的 GPG 金鑰伺服器。如果找到相符的公鑰，Keyguard 會更新儲存的公鑰、金鑰中繼資料和金鑰伺服器狀態。</string>
+    <string name="pref_item_gpg_keyserver_auto_refresh_note">當應用程式正在執行且密碼庫已解鎖時，KeyVault 會依照所選間隔，使用每個僅含公鑰的 GPG 條目的指紋，聯絡您設定的 GPG 金鑰伺服器。如果找到相符的公鑰，KeyVault 會更新儲存的公鑰、金鑰中繼資料和金鑰伺服器狀態。</string>
     <string name="pref_item_gpg_keyserver_refresh_interval_title">重新整理間隔</string>
     <string name="theme_dark">暗色模式</string>
     <string name="theme_light">亮色模式</string>
@@ -3185,7 +3185,7 @@
     <string name="nav_animation_crossfade">淡入淡出</string>
     <string name="font_atkinson_hyperlegible_text">專為弱視群體開發，以提高易讀性和理解力</string>
     <string name="feat_header_title">功能概述</string>
-    <string name="feat_keyguard_premium_label">Keyguard 高階版</string>
+    <string name="feat_keyvault_premium_label">KeyVault 高階版</string>
     <string name="feat_item_multiple_accounts_title">多個帳號</string>
     <string name="feat_item_multiple_accounts_text">同時登入到多個帳號。</string>
     <string name="feat_item_two_way_sync_title">雙向同步</string>
@@ -3227,7 +3227,7 @@
     <string name="feat_item_export_text">匯出密碼庫資料，包括附件。</string>
     <string name="datasafety_header_title">資料安全</string>
     <string name="datasafety_local_section">本地資料</string>
-    <string name="datasafety_local_text">本地資料包括下載檔案、使用者設定和密碼庫。它們儲存在裝置的內部儲存器中，只能由 Android 系統或 Keyguard 應用訪問。</string>
+    <string name="datasafety_local_text">本地資料包括下載檔案、使用者設定和密碼庫。它們儲存在裝置的內部儲存器中，只能由 Android 系統或 KeyVault 應用訪問。</string>
     <string name="datasafety_local_downloads_section">下載</string>
     <string name="datasafety_local_settings_section">使用者設定</string>
     <string name="datasafety_local_settings_note">使用者設定使用裝置金鑰加密。</string>
@@ -3273,23 +3273,23 @@
     <string name="s3_settings_path_style_text">將儲存貯體放在 URL 路徑中，而非主機名稱中。大多數自行架設的伺服器都需要此設定。</string>
     <string name="s3_picker_header_title">瀏覽 S3 儲存貯體</string>
     <string name="google_drive_settings_header_title">Google Drive</string>
-    <string name="google_drive_settings_note">Keyguard 只能看到它在您的 Google Drive 中建立的檔案和資料夾，以及您選擇的檔案。</string>
+    <string name="google_drive_settings_note">KeyVault 只能看到它在您的 Google Drive 中建立的檔案和資料夾，以及您選擇的檔案。</string>
     <string name="google_drive_settings_sign_in">登入 Google Drive</string>
     <string name="google_drive_settings_switch_account">切換帳戶</string>
-    <string name="google_drive_settings_folder_note">若資料夾不存在，Keyguard 會在「我的雲端硬碟」根目錄建立。</string>
+    <string name="google_drive_settings_folder_note">若資料夾不存在，KeyVault 會在「我的雲端硬碟」根目錄建立。</string>
     <string name="google_drive_settings_folder_required">請輸入資料夾名稱。</string>
-    <string name="google_drive_settings_folder_default_backups">Keyguard 備份</string>
-    <string name="google_drive_settings_folder_default_databases">Keyguard</string>
-    <string name="google_drive_settings_folders_title">由 Keyguard 建立的資料夾</string>
-    <string name="google_drive_settings_folders_empty">Keyguard 尚未建立任何資料夾。</string>
-    <string name="google_drive_settings_databases_title">Keyguard 可以開啟的資料庫</string>
+    <string name="google_drive_settings_folder_default_backups">KeyVault 備份</string>
+    <string name="google_drive_settings_folder_default_databases">KeyVault</string>
+    <string name="google_drive_settings_folders_title">由 KeyVault 建立的資料夾</string>
+    <string name="google_drive_settings_folders_empty">KeyVault 尚未建立任何資料夾。</string>
+    <string name="google_drive_settings_databases_title">KeyVault 可以開啟的資料庫</string>
     <string name="google_drive_settings_databases_empty">這裡還沒有資料庫。請從 Google Drive 選擇一個，或建立新的。</string>
     <string name="google_drive_settings_pick_file">從 Google Drive 選擇</string>
     <string name="google_drive_settings_pick_file_text">開啟由其他應用程式建立的資料庫</string>
     <string name="google_drive_settings_picker_waiting">請在瀏覽器中繼續</string>
     <string name="google_drive_picker_title">選擇 KeePass 資料庫</string>
     <string name="google_drive_picker_loading">正在開啟 Google Drive……</string>
-    <string name="google_drive_picker_failed">Google Drive 無法顯示其檔案選擇器。請返回 Keyguard 後再試一次。</string>
+    <string name="google_drive_picker_failed">Google Drive 無法顯示其檔案選擇器。請返回 KeyVault 後再試一次。</string>
     <string name="s3_location_summary">%1$s 位於 %2$s</string>
     <string name="google_drive_location_summary">%1$s 位於 %2$s 的 Google Drive 中</string>
     <!-- Title of the 'Localization contributors' screen -->
@@ -3305,30 +3305,30 @@
     <string name="logs_empty_note">記憶體內的日誌記錄功能可能已停用。</string>
     <string name="gpg_client_request">GPG 用戶端請求</string>
     <string name="gpg_agent_request_approval_decrypt_title">GPG 解密請求</string>
-    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g> 想要使用下列 GPG 金鑰解密資料：</string>
+    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g> 想要使用下列 GPG 金鑰解密資料：</string>
     <string name="gpg_agent_request_approval_decrypt_message_unknown_app">某個應用程式想要使用下列 GPG 金鑰解密資料：</string>
-    <string name="gpg_agent_setup_intro">設定 GnuPG，使用 Keyguard 的 GPG 代理程式進行簽署及解密，無須暴露私鑰資料。</string>
+    <string name="gpg_agent_setup_intro">設定 GnuPG，使用 KeyVault 的 GPG 代理程式進行簽署及解密，無須暴露私鑰資料。</string>
     <string name="gpg_agent_setup_unsupported_text">此裝置無法使用 GPG 代理程式。</string>
-    <string name="gpg_agent_setup_step_1_title">1. 在 Keyguard 中啟用 GPG 代理程式</string>
+    <string name="gpg_agent_setup_step_1_title">1. 在 KeyVault 中啟用 GPG 代理程式</string>
     <string name="gpg_agent_setup_step_1_text">開啟 GPG 設定並啟用 GPG 代理程式，確認密碼庫中有允許代理程式使用的 GPG 金鑰。</string>
     <string name="gpg_agent_setup_step_2_title">2. 設定 GNUPGHOME</string>
-    <string name="gpg_agent_setup_step_2_text">請在指向 Keyguard 代理程式主目錄的 shell 中執行 GnuPG 指令。Keyguard 會在 GnuPG 為此主目錄決定的代理程式通訊端上接聽。</string>
+    <string name="gpg_agent_setup_step_2_text">請在指向 KeyVault 代理程式主目錄的 shell 中執行 GnuPG 指令。KeyVault 會在 GnuPG 為此主目錄決定的代理程式通訊端上接聽。</string>
     <string name="gpg_agent_setup_step_3_title">3. 匯入公鑰</string>
-    <string name="gpg_agent_setup_step_3_text">從 Keyguard 的 GPG 金鑰條目匯出公鑰，再匯入此 GnuPG 主目錄。這只會公開公鑰資料。</string>
+    <string name="gpg_agent_setup_step_3_text">從 KeyVault 的 GPG 金鑰條目匯出公鑰，再匯入此 GnuPG 主目錄。這只會公開公鑰資料。</string>
     <string name="gpg_agent_setup_step_4_title">4. 驗證</string>
-    <string name="gpg_agent_setup_step_4_text">列出 Keyguard 可見的金鑰，再簽署一則簡短訊息。請將 YOUR_KEY_FINGERPRINT 替換為匯入金鑰的指紋。</string>
+    <string name="gpg_agent_setup_step_4_text">列出 KeyVault 可見的金鑰，再簽署一則簡短訊息。請將 YOUR_KEY_FINGERPRINT 替換為匯入金鑰的指紋。</string>
     <string name="gpg_agent_setup_step_5_title">5. 簽署 Git 提交</string>
     <string name="gpg_agent_setup_step_5_text">Git 簽署提交時，請使用相同的 GNUPGHOME。設定可僅套用於單一儲存庫，或將 --local 改為 --global。</string>
     <string name="gpg_agent_setup_windows_native_gnupg_note">Windows 需要安裝原生 GnuPG。Git for Windows 隨附的 GPG 與此設定不相容。</string>
-    <string name="gpg_agent_setup_macos_step_2_text">Keyguard 執行期間，請在「終端機」執行這些指令。指令會準備 <xliff:g id="path" example="~/.keyguard/gnupg">%1$s</xliff:g>，並將已安裝的 GnuPG 連線至 Keyguard。接著，請在同一個 shell 中設定 GNUPGHOME，再匯入金鑰或簽署資料。</string>
-    <string name="gpg_agent_setup_android_termux_text">在 Android 上，Keyguard 透過專用輔助套件提供 GPG 代理程式。請在 Keyguard 中啟用 GPG 代理程式，安裝並設定此套件，然後在 GnuPG 連線時核准請求。</string>
+    <string name="gpg_agent_setup_macos_step_2_text">KeyVault 執行期間，請在「終端機」執行這些指令。指令會準備 <xliff:g id="path" example="~/.keyvault/gnupg">%1$s</xliff:g>，並將已安裝的 GnuPG 連線至 KeyVault。接著，請在同一個 shell 中設定 GNUPGHOME，再匯入金鑰或簽署資料。</string>
+    <string name="gpg_agent_setup_android_termux_text">在 Android 上，KeyVault 透過專用輔助套件提供 GPG 代理程式。請在 KeyVault 中啟用 GPG 代理程式，安裝並設定此套件，然後在 GnuPG 連線時核准請求。</string>
     <string name="gpg_agent_setup_android_termux_step_3_title">設定 GnuPG</string>
     <string name="gpg_agent_setup_android_termux_step_3_shell_current">啟動套件，並將 GNUPGHOME 匯出至目前的 shell：</string>
     <string name="gpg_agent_setup_android_termux_import_title">匯入公鑰</string>
-    <string name="gpg_agent_setup_android_termux_import_text">從 Keyguard 的 GPG 金鑰條目匯出公鑰。Keyguard 會將公鑰儲存至「下載」資料夾。請先授予 Termux 存取共用儲存空間的權限，再匯入金鑰；此授權只需進行一次。這只會公開公鑰資料。</string>
+    <string name="gpg_agent_setup_android_termux_import_text">從 KeyVault 的 GPG 金鑰條目匯出公鑰。KeyVault 會將公鑰儲存至「下載」資料夾。請先授予 Termux 存取共用儲存空間的權限，再匯入金鑰；此授權只需進行一次。這只會公開公鑰資料。</string>
     <string name="gpg_agent_setup_android_termux_git_title">簽署 Git 提交</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_1">GPG 代理程式收到 GnuPG 的請求後，會將請求轉送至 Keyguard 應用程式，敏感操作由 Keyguard 處理。</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_2">通訊分為兩個步驟：首先，代理程式通知應用程式啟動工作階段，接著雙方透過本機 TCP 通道連線並交換加密訊息。GPG 代理程式負責轉送，實際操作則由 Keyguard 應用程式執行。</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_1">GPG 代理程式收到 GnuPG 的請求後，會將請求轉送至 KeyVault 應用程式，敏感操作由 KeyVault 處理。</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_2">通訊分為兩個步驟：首先，代理程式通知應用程式啟動工作階段，接著雙方透過本機 TCP 通道連線並交換加密訊息。GPG 代理程式負責轉送，實際操作則由 KeyVault 應用程式執行。</string>
     <string name="gpg_keys_capability_sign">簽署</string>
     <string name="gpg_key_status">GPG 金鑰狀態</string>
     <string name="gpg_key_status_revoked_text">此 GPG 金鑰已撤銷，不應再使用。</string>
@@ -3463,19 +3463,19 @@
     <string name="pref_item_automatic_backups_webdav_keep_password">將密碼欄位留空，即可保留已儲存的密碼。</string>
     <string name="pref_item_automatic_backups_s3_keep_secret">將秘密存取金鑰留空，即可保留已儲存的金鑰。</string>
     <string name="pref_item_start_in_background_title">登入時在背景啟動</string>
-    <string name="pref_item_start_in_background_text">在登入時啟動 Keyguard 後，保持主視窗關閉。請從啟動器或系統匣開啟 Keyguard。</string>
+    <string name="pref_item_start_in_background_text">在登入時啟動 KeyVault 後，保持主視窗關閉。請從啟動器或系統匣開啟 KeyVault。</string>
     <string name="pref_item_launch_at_login_failed_text">無法更新登入時啟動的設定。請再試一次。</string>
     <string name="pref_item_launch_at_login_disabled_text">已在系統設定中停用。請在該處啟用，以便登入時啟動。</string>
     <string name="pref_item_launch_at_login_policy_text">由系統原則管理。</string>
     <string name="pref_item_launch_at_login_stale_text">啟動項目指向不存在的應用程式。請重新啟用以更新項目。</string>
-    <string name="pref_item_launch_at_login_state_unknown_text">Keyguard 無法讀取啟動狀態。</string>
+    <string name="pref_item_launch_at_login_state_unknown_text">KeyVault 無法讀取啟動狀態。</string>
     <string name="pref_item_launch_at_login_open_settings">開啟啟動設定</string>
-    <string name="pref_item_launch_at_login_reason">在登入時啟動 Keyguard，以使用其桌面整合功能。</string>
-    <string name="pref_item_launch_at_login_title">登入時啟動 Keyguard</string>
+    <string name="pref_item_launch_at_login_reason">在登入時啟動 KeyVault，以使用其桌面整合功能。</string>
+    <string name="pref_item_launch_at_login_title">登入時啟動 KeyVault</string>
     <string name="pref_item_launch_at_login_approval_note">需要在「系統設定」▸「登入項目」中核准。</string>
     <string name="pref_item_launch_at_login_unavailable_text">此版本不支援登入時啟動。</string>
     <string name="pref_item_menu_bar_only_title">僅在選單列顯示</string>
-    <string name="pref_item_menu_bar_only_text">隱藏 Dock 圖示和主視窗；仍可透過選單列圖示使用 Keyguard。</string>
+    <string name="pref_item_menu_bar_only_text">隱藏 Dock 圖示和主視窗；仍可透過選單列圖示使用 KeyVault。</string>
     <string name="pref_item_vault_lock_timeout_never_title">保持密碼庫解鎖</string>
     <string name="pref_item_vault_lock_timeout_title">自動鎖定等待時間</string>
     <string name="pref_item_render_markdown_title">呈現 Markdown</string>
@@ -3507,7 +3507,7 @@
     <string name="pref_item_automatic_backups_wizard_contents_detail">包含附件，並選擇要保留多少份快照。</string>
     <string name="pref_item_automatic_backups_wizard_shared_retention">如果多部裝置共用一個備份位置，每部裝置都可能依照自己的上限刪除其他裝置的較舊快照。</string>
     <string name="pref_item_automatic_backups_wizard_review_title">檢查您的設定</string>
-    <string name="pref_item_automatic_backups_wizard_review_detail">Keyguard 會先確認可在備份位置讀寫檔案，再儲存此設定。</string>
+    <string name="pref_item_automatic_backups_wizard_review_detail">KeyVault 會先確認可在備份位置讀寫檔案，再儲存此設定。</string>
     <string name="pref_item_automatic_backups_wizard_exclusions">備份不包含傳送項目和等待上傳的附件。</string>
     <string name="pref_item_automatic_backups_wizard_step_label">第 %1$d 步，共 %2$d 步</string>
     <string name="pref_item_automatic_backups_wizard_folder_detail">選擇此裝置上或已連接儲存服務中的資料夾。</string>
@@ -3526,32 +3526,32 @@
     <string name="pref_item_automatic_backups_wizard_ready_detail">選擇快照的儲存位置、設定密碼加以保護，並決定要保留的內容。</string>
     <string name="yubikey_error_title">無法使用 YubiKey</string>
     <string name="yubikey_inspect_title">正在檢查 YubiKey 插槽 <xliff:g id="slot" example="2">%1$d</xliff:g></string>
-    <string name="yubikey_inspect_note">透過 USB 連接 YubiKey。Keyguard 會檢查該插槽是否已設定。</string>
+    <string name="yubikey_inspect_note">透過 USB 連接 YubiKey。KeyVault 會檢查該插槽是否已設定。</string>
     <string name="yubikey_touch_note">透過 USB 連接 YubiKey，並在它閃爍時觸碰。</string>
     <string name="yubikey_error_inspect">無法讀取 YubiKey 插槽</string>
     <string name="yubikey_error_provision">無法完成 YubiKey 設定</string>
     <string name="yubikey_error_challenge">無法驗證 YubiKey</string>
-    <string name="yubikey_error_permission">Keyguard 沒有存取 YubiKey OTP 介面的權限。</string>
+    <string name="yubikey_error_permission">KeyVault 沒有存取 YubiKey OTP 介面的權限。</string>
     <string name="yubikey_error_permission_linux">Linux 拒絕存取 YubiKey 的 OTP 介面。請檢查主機上的 YubiKey udev 規則，然後重新連接金鑰。</string>
-    <string name="yubikey_error_open">Keyguard 無法開啟 YubiKey。請重新連接後再試一次。</string>
-    <string name="yubikey_error_io">Keyguard 無法與 YubiKey 通訊。請檢查連線後再試一次。</string>
+    <string name="yubikey_error_open">KeyVault 無法開啟 YubiKey。請重新連接後再試一次。</string>
+    <string name="yubikey_error_io">KeyVault 無法與 YubiKey 通訊。請檢查連線後再試一次。</string>
     <string name="yubikey_error_timeout">YubiKey 未在時限內回應。請重新連接金鑰後再試一次。</string>
-    <string name="yubikey_error_protocol">Keyguard 收到 YubiKey 傳回的非預期回應。請重新連接後再試一次。</string>
-    <string name="yubikey_error_internal">發生內部錯誤，Keyguard 無法使用 YubiKey。請重新啟動 Keyguard 後再試一次。</string>
+    <string name="yubikey_error_protocol">KeyVault 收到 YubiKey 傳回的非預期回應。請重新連接後再試一次。</string>
+    <string name="yubikey_error_internal">發生內部錯誤，KeyVault 無法使用 YubiKey。請重新啟動 KeyVault 後再試一次。</string>
     <string name="yubikey_error_unconfigured">此插槽尚未設定為挑戰回應。請確認您選擇的金鑰和插槽是否正確。</string>
     <string name="yubikey_error_confirmation">此插槽已有設定。確認覆寫前，請先檢查其內容。</string>
     <string name="yubikey_error_rejected">YubiKey 拒絕了此要求。請確認該插槽支援 HMAC-SHA1 挑戰回應。</string>
     <string name="yubikey_error_provision_rejected">YubiKey 拒絕了設定或驗證，插槽可能已經變更。請先檢查同一個插槽，再重試。</string>
     <string name="yubikey_error_save">無法儲存 YubiKey 解鎖設定</string>
-    <string name="yubikey_error_save_text">Keyguard 已驗證 YubiKey，但無法儲存解鎖設定。請使用同一把金鑰重試，即可沿用此插槽而不覆寫。</string>
-    <string name="yubikey_error_save_after_write">插槽已完成設定，但 Keyguard 無法儲存解鎖設定。請使用同一把金鑰重試，即可沿用此插槽而不覆寫。</string>
+    <string name="yubikey_error_save_text">KeyVault 已驗證 YubiKey，但無法儲存解鎖設定。請使用同一把金鑰重試，即可沿用此插槽而不覆寫。</string>
+    <string name="yubikey_error_save_after_write">插槽已完成設定，但 KeyVault 無法儲存解鎖設定。請使用同一把金鑰重試，即可沿用此插槽而不覆寫。</string>
     <string name="yubikey_unlock_error_unconfigured">已儲存的插槽尚未設定為挑戰回應。請嘗試原本的 YubiKey，或使用應用程式密碼解鎖後重新設定 YubiKey 解鎖。</string>
-    <string name="yubikey_provision_warning">Keyguard 會在驗證前寫入插槽。取消或驗證失敗都不會還原這項變更。</string>
+    <string name="yubikey_provision_warning">KeyVault 會在驗證前寫入插槽。取消或驗證失敗都不會還原這項變更。</string>
     <string name="yubikey_copy_details">複製詳細資料</string>
     <string name="yubikey_error_no_device">請連接已啟用 OTP 介面的 YubiKey，然後再試一次。</string>
     <string name="yubikey_error_multiple_devices">請只連接您要使用的 YubiKey，然後再試一次。</string>
     <string name="yubikey_error_busy">另一項操作正在使用 YubiKey。請等候操作完成後再試一次。</string>
-    <string name="error_flatpak_device_access">Keyguard 需要裝置存取權限才能使用安全金鑰。請在主機的終端機中執行此指令，然後重新啟動 Keyguard：\n%1$s</string>
+    <string name="error_flatpak_device_access">KeyVault 需要裝置存取權限才能使用安全金鑰。請在主機的終端機中執行此指令，然後重新啟動 KeyVault：\n%1$s</string>
     <string name="fido2_unlock_title">安全金鑰（FIDO2）</string>
     <string name="fido2_unlock_description">使用支援 PRF 的 USB 安全金鑰解鎖。您仍可使用應用程式密碼復原存取權。</string>
     <string name="fido2_touch_prompt">請連接您的安全金鑰，並在金鑰閃爍時觸碰它。</string>
@@ -3563,36 +3563,36 @@
     <string name="fido2_error_title">無法使用安全金鑰</string>
     <string name="fido2_error_unsupported">此金鑰或平台不支援搭配使用者驗證的 FIDO2 PRF。</string>
     <string name="fido2_error_pin_not_set">請使用金鑰製造商的應用程式設定 FIDO2 PIN 碼，然後再試一次。</string>
-    <string name="fido2_error_pin_blocked">金鑰已封鎖 PIN 碼驗證。請重新連接金鑰，並使用其管理應用程式檢查狀態。您仍可使用應用程式密碼解鎖 Keyguard。</string>
+    <string name="fido2_error_pin_blocked">金鑰已封鎖 PIN 碼驗證。請重新連接金鑰，並使用其管理應用程式檢查狀態。您仍可使用應用程式密碼解鎖 KeyVault。</string>
     <string name="fido2_error_invalid_pin">PIN 碼不正確。請確認 PIN 碼後再試一次；多次失敗可能導致金鑰鎖定。</string>
     <string name="fido2_error_timeout">安全金鑰未及時回應。請重新連接後再試一次。</string>
     <string name="fido2_error_retry">請使用已註冊的安全金鑰再試一次，或使用應用程式密碼解鎖。</string>
     <string name="storage_error_title">無法使用儲存空間</string>
     <string name="storage_missing_configuration">此版本缺少共用儲存空間設定。請安裝設定正確的版本以繼續。</string>
-    <string name="storage_unavailable">Keyguard 無法存取其儲存容器。請再試一次。如果問題持續發生，請檢查應用程式的簽署和 App Group 設定。</string>
-    <string name="storage_unwritable">Keyguard 無法寫入其儲存容器。請檢查可用空間和儲存存取權限，然後再試一次。</string>
-    <string name="portable_data_error_text">Keyguard 無法開啟其可攜版資料目錄。請從本機磁碟上支援檔案權限的可寫入資料夾執行此應用程式。如果資料目錄已存在，請使用建立該目錄的使用者帳戶。</string>
+    <string name="storage_unavailable">KeyVault 無法存取其儲存容器。請再試一次。如果問題持續發生，請檢查應用程式的簽署和 App Group 設定。</string>
+    <string name="storage_unwritable">KeyVault 無法寫入其儲存容器。請檢查可用空間和儲存存取權限，然後再試一次。</string>
+    <string name="portable_data_error_text">KeyVault 無法開啟其可攜版資料目錄。請從本機磁碟上支援檔案權限的可寫入資料夾執行此應用程式。如果資料目錄已存在，請使用建立該目錄的使用者帳戶。</string>
     <string name="sso_login">使用 SSO 登入</string>
     <string name="sso_unlock">繼續</string>
     <string name="sso_unlock_note">請輸入您的 Bitwarden 主密碼以解密帳號。</string>
-    <string name="sso_browser_note">請在瀏覽器中完成登入，然後返回 Keyguard。</string>
-    <string name="sso_browser_success">您可以關閉此頁面並返回 Keyguard。</string>
+    <string name="sso_browser_note">請在瀏覽器中完成登入，然後返回 KeyVault。</string>
+    <string name="sso_browser_success">您可以關閉此頁面並返回 KeyVault。</string>
     <string name="sso_error_callback">SSO 回應與此次登入嘗試不符。請再試一次。</string>
     <string name="sso_error_authentication">無法完成 SSO 登入。請再試一次。</string>
-    <string name="sso_error_unsupported">此帳號需要 Keyguard 不支援的解密方式或帳號設定。請開啟網頁密碼庫以繼續。</string>
+    <string name="sso_error_unsupported">此帳號需要 KeyVault 不支援的解密方式或帳號設定。請開啟網頁密碼庫以繼續。</string>
     <string name="sso_error_password">此 Bitwarden 帳號的主密碼不正確。請再試一次。</string>
     <string name="sso_error_key_connector">無法從 Key Connector 取得解密金鑰。請再試一次。</string>
-    <string name="sso_error_account">SSO 傳回了不同的帳號。請使用 Keyguard 中選定的電子郵件和伺服器登入。</string>
+    <string name="sso_error_account">SSO 傳回了不同的帳號。請使用 KeyVault 中選定的電子郵件和伺服器登入。</string>
     <string name="sso_error_ports">本機 SSO 回呼連接埠使用中。請關閉其他登入嘗試，然後再試一次。</string>
-    <string name="passkey_provider_consent">系統會儲存通行金鑰的網站和帳號名稱，以便在 Keyguard 鎖定時提供建議。私鑰會保留在加密的密碼庫中。</string>
-    <string name="passkey_provider_unsupported">請更新作業系統，以使用 Keyguard 作為通行金鑰提供者。</string>
-    <string name="passkey_provider_unpackaged">請從 Microsoft Store 或透過 MSIX 套件安裝 Keyguard，以使用通行金鑰。</string>
-    <string name="passkey_provider_unregistered">請註冊 Keyguard，以在應用程式和瀏覽器中儲存及使用通行金鑰。</string>
-    <string name="passkey_provider_disabled">已註冊。請在系統的通行金鑰設定中啟用 Keyguard。</string>
-    <string name="passkey_provider_enabled">Keyguard 可以儲存及使用通行金鑰。</string>
+    <string name="passkey_provider_consent">系統會儲存通行金鑰的網站和帳號名稱，以便在 KeyVault 鎖定時提供建議。私鑰會保留在加密的密碼庫中。</string>
+    <string name="passkey_provider_unsupported">請更新作業系統，以使用 KeyVault 作為通行金鑰提供者。</string>
+    <string name="passkey_provider_unpackaged">請從 Microsoft Store 或透過 MSIX 套件安裝 KeyVault，以使用通行金鑰。</string>
+    <string name="passkey_provider_unregistered">請註冊 KeyVault，以在應用程式和瀏覽器中儲存及使用通行金鑰。</string>
+    <string name="passkey_provider_disabled">已註冊。請在系統的通行金鑰設定中啟用 KeyVault。</string>
+    <string name="passkey_provider_enabled">KeyVault 可以儲存及使用通行金鑰。</string>
     <string name="passkey_provider_error">無法完成通行金鑰請求</string>
-    <string name="passkey_provider_unavailable">通行金鑰提供者無法使用。請重新啟動 Keyguard，然後再試一次。</string>
-    <string name="passkey_provider_cache_error">無法更新通行金鑰建議。Keyguard 會在密碼庫解鎖時重試。</string>
+    <string name="passkey_provider_unavailable">通行金鑰提供者無法使用。請重新啟動 KeyVault，然後再試一次。</string>
+    <string name="passkey_provider_cache_error">無法更新通行金鑰建議。KeyVault 會在密碼庫解鎖時重試。</string>
     <string name="passkey_provider_open_settings">開啟通行金鑰設定</string>
     <string name="attachment_archive_empty">此資料夾是空的。</string>
     <string name="attachment_archive_encrypted">已加密</string>
@@ -3640,7 +3640,7 @@
     <string name="environments_create">新增環境</string>
     <string name="environments_search">搜尋環境</string>
     <string name="environments_empty">沒有環境</string>
-    <string name="environments_locked">解鎖 Keyguard 以管理環境。</string>
+    <string name="environments_locked">解鎖 KeyVault 以管理環境。</string>
     <string name="environments_name">環境名稱</string>
     <string name="environments_variables">變數</string>
     <string name="environments_add_variable">新增變數</string>
@@ -3654,11 +3654,11 @@
     <string name="environments_unset">未設定</string>
     <string name="environments_variable_unsupported">不支援的值</string>
     <string name="environments_read_only">您可以檢視此環境，但無法編輯。</string>
-    <string name="environments_error_unsupported_format">此版本的 Keyguard 無法讀取此環境的部分資料，因此僅供讀取。請更新 Keyguard，或使用上次修改此環境的應用程式進行編輯。</string>
+    <string name="environments_error_unsupported_format">此版本的 KeyVault 無法讀取此環境的部分資料，因此僅供讀取。請更新 KeyVault，或使用上次修改此環境的應用程式進行編輯。</string>
     <string name="environments_error_limits_exceeded">變數過多，或名稱過長。請移除部分變數或縮短名稱。</string>
     <string name="environments_import">匯入 .env</string>
     <string name="environments_import_drop_here">將 .env 檔案拖放至此以匯入變數</string>
-    <string name="environments_import_note">匯入會取代此環境的變數。Keyguard 不會刪除來源檔案。</string>
+    <string name="environments_import_note">匯入會取代此環境的變數。KeyVault 不會刪除來源檔案。</string>
     <string name="environments_import_text">貼上 .env 內容</string>
     <string name="environments_import_file">選擇 .env 檔案</string>
     <string name="environments_import_error_parse">這不是有效的 .env 內容</string>
@@ -3670,12 +3670,12 @@
     <string name="environments_mount_note">每個檔案都是具名管道，因此每次讀取都會傳回目前的值。同一時間僅限一個處理程序讀取。核准會在 MCP 核准有效期間內持續有效，並在環境變更時失效。</string>
     <string name="environments_mount_create">建立本地 .env 檔案</string>
     <string name="environments_mount_path">新 .env 檔案的絕對路徑</string>
-    <string name="environments_flatpak_note">Keyguard 需要 Flatpak 權限才能使用此資料夾。請在主機上執行此指令，然後重新啟動 Keyguard。此資料夾必須可寫入。</string>
+    <string name="environments_flatpak_note">KeyVault 需要 Flatpak 權限才能使用此資料夾。請在主機上執行此指令，然後重新啟動 KeyVault。此資料夾必須可寫入。</string>
     <string name="environments_mount_status_error">無法使用。請確認此路徑未被其他項目占用，且其資料夾可寫入。</string>
     <string name="environments_mount_disable">停用本地 .env 檔案</string>
     <string name="environments_mount_open_environment">開啟環境</string>
     <string name="environments_mount_unsupported">此平台不支援本地 .env 檔案。</string>
-    <string name="environments_mounts_error_unavailable">本地 .env 檔案無法使用。請重新啟動 Keyguard 後再試一次。</string>
+    <string name="environments_mounts_error_unavailable">本地 .env 檔案無法使用。請重新啟動 KeyVault 後再試一次。</string>
     <string name="environments_mcp_enable">啟用 MCP 存取</string>
     <string name="environments_mcp_setup">MCP 用戶端設定</string>
     <string name="environments_mcp_note">MCP 用戶端可建立及編輯環境，但無法查看變數值或其他密碼庫條目。各用戶端可執行的操作都須經您核准。</string>
@@ -3684,7 +3684,7 @@
     <string name="environments_approval_message_unknown_app">本機上的處理程序想要存取您的環境：</string>
     <string name="environments_local_process">本機處理程序</string>
     <string name="environments_approval_client">用戶端名稱（未驗證）：<xliff:g id="client" example="Claude Code">%1$s</xliff:g></string>
-    <string name="environments_capability_authenticate">連線至 Keyguard</string>
+    <string name="environments_capability_authenticate">連線至 KeyVault</string>
     <string name="environments_capability_list">列出環境</string>
     <string name="environments_capability_create">建立環境</string>
     <string name="environments_capability_rename">重新命名環境</string>
@@ -3695,11 +3695,11 @@
     <string name="environments_capability_read">讀取此本地 .env 檔案</string>
     <string name="environments_grant_directory">若要允許存取，請選擇包含所請求檔案的資料夾。</string>
     <string name="environments_grant_error_wrong_folder">資料夾錯誤。請選擇此請求中顯示的資料夾。</string>
-    <string name="environments_approval_note">Keyguard 會記住此次核准，直到 MCP 核准有效期間結束或密碼庫鎖定為止。</string>
+    <string name="environments_approval_note">KeyVault 會記住此次核准，直到 MCP 核准有效期間結束或密碼庫鎖定為止。</string>
     <string name="environments_approval_local_file_note">核准有效期間內，在您帳號下執行的任何處理程序都能讀取此檔案。</string>
     <string name="cli_title">指令列</string>
     <string name="cli_enable">啟用指令列存取</string>
-    <string name="cli_note">從終端機使用 Keyguard，例如使用環境中的變數執行指令。Keyguard 會先請您核准。</string>
+    <string name="cli_note">從終端機使用 KeyVault，例如使用環境中的變數執行指令。KeyVault 會先請您核准。</string>
     <string name="cli_usage">使用方式</string>
     <string name="cli_path">指令列工具的位置</string>
     <string name="cli_capability_run">使用此環境執行指令</string>
@@ -3720,11 +3720,11 @@
     <string name="keyboard_shortcuts_error_unavailable">此快速鍵無法使用，可能正由其他應用程式使用。</string>
     <string name="keyboard_shortcuts_error_registration">無法註冊快速鍵，請再試一次。</string>
     <string name="keyboard_shortcuts_error_persistence">無法儲存快速鍵，請再試一次。</string>
-    <string name="keyboard_shortcuts_error_persistence_restoration">無法儲存快速鍵或復原變更。請重新啟動 Keyguard，再檢查快速鍵設定。</string>
+    <string name="keyboard_shortcuts_error_persistence_restoration">無法儲存快速鍵或復原變更。請重新啟動 KeyVault，再檢查快速鍵設定。</string>
     <string name="agent_auto_setup_title">自動設定</string>
-    <string name="agent_auto_setup_intro">將終端機連接至 Keyguard。選擇設定、檢視變更，再檢查連線。</string>
-    <string name="agent_auto_setup_unavailable">自動設定需要隨附的 Keyguard CLI。若無法使用，請依照手動設定說明操作。</string>
-    <string name="agent_auto_setup_unavailable_flatpak">Flatpak 無法編輯主機的終端機或 SSH 設定。請在主機的終端機中執行下列指令。您也可以使用另外安裝的 Keyguard CLI，透過 <xliff:g id="command" example="keyguard agents setup">%1$s</xliff:g> 檢視並套用設定。</string>
+    <string name="agent_auto_setup_intro">將終端機連接至 KeyVault。選擇設定、檢視變更，再檢查連線。</string>
+    <string name="agent_auto_setup_unavailable">自動設定需要隨附的 KeyVault CLI。若無法使用，請依照手動設定說明操作。</string>
+    <string name="agent_auto_setup_unavailable_flatpak">Flatpak 無法編輯主機的終端機或 SSH 設定。請在主機的終端機中執行下列指令。您也可以使用另外安裝的 KeyVault CLI，透過 <xliff:g id="command" example="keyvault agents setup">%1$s</xliff:g> 檢視並套用設定。</string>
     <string name="agent_auto_setup_enable_required">自動設定前，請先在「設定」中啟用 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 代理程式。</string>
     <string name="agent_auto_setup_configure_action">自動設定</string>
     <string name="agent_auto_setup_undo_action">復原設定</string>
@@ -3734,12 +3734,12 @@
     <string name="agent_auto_setup_discard_message">您選擇的設定將被捨棄。</string>
     <string name="agent_auto_setup_discard_action">放棄</string>
     <string name="agent_auto_setup_step_settings_title">選擇設定</string>
-    <string name="agent_auto_setup_step_settings_detail">選擇要使用 Keyguard 的連線與終端機。</string>
+    <string name="agent_auto_setup_step_settings_detail">選擇要使用 KeyVault 的連線與終端機。</string>
     <string name="agent_auto_setup_step_review_title">檢視變更</string>
     <string name="agent_auto_setup_step_review_detail">套用前，請先檢查下列檔案。</string>
     <string name="agent_auto_setup_step_review_no_changes_detail">不需要變更檔案。請檢查代理程式連線以繼續。</string>
     <string name="agent_auto_setup_step_undo_title">檢視移除內容</string>
-    <string name="agent_auto_setup_step_undo_detail">移除 Keyguard 記錄的設定。繼續前請先檢視檔案。</string>
+    <string name="agent_auto_setup_step_undo_detail">移除 KeyVault 記錄的設定。繼續前請先檢視檔案。</string>
     <string name="agent_auto_setup_step_run_title">執行設定</string>
     <string name="agent_auto_setup_step_run_detail">請在終端機中執行指令。輔助程式會顯示變更，並在套用前徵求確認。</string>
     <string name="agent_auto_setup_step_check_title">檢查連線</string>
@@ -3763,20 +3763,20 @@
     <string name="agent_auto_setup_file_update_label">更新檔案</string>
     <string name="agent_auto_setup_file_remove_label">移除檔案</string>
     <string name="agent_auto_setup_ssh_note">SSH 設定適用於 OpenSSH 用戶端。其他用戶端和 ssh-add 可能也需要在上一步選擇 shell。</string>
-    <string name="agent_auto_setup_gpg_note">所選的終端機將使用 Keyguard 獨立的 GnuPG 主目錄。現有的公鑰和信任設定不會複製過去。請匯入您要使用的每個金鑰的公開憑證。</string>
+    <string name="agent_auto_setup_gpg_note">所選的終端機將使用 KeyVault 獨立的 GnuPG 主目錄。現有的公鑰和信任設定不會複製過去。請匯入您要使用的每個金鑰的公開憑證。</string>
     <string name="agent_auto_setup_overrides_title">檢查這些行</string>
-    <string name="agent_auto_setup_overrides_note">這些行指定了相同的設定，且可能優先於 Keyguard 的設定。請確認這些行並未選用其他代理程式。復原時會保留這些行。</string>
+    <string name="agent_auto_setup_overrides_note">這些行指定了相同的設定，且可能優先於 KeyVault 的設定。請確認這些行並未選用其他代理程式。復原時會保留這些行。</string>
     <string name="agent_auto_setup_conflicts_title">需要處理</string>
     <string name="agent_auto_setup_conflict_zdotdir"><xliff:g id="path" example="~/.zshenv">%1$s</xliff:g> 設定了 ZDOTDIR，因此 Zsh 可能會讀取其他 .zshrc。請手動設定 Zsh，或取消選取 Zsh。</string>
     <string name="agent_auto_setup_conflict_compiled_startup"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 有一份日期在未來的已編譯副本，Zsh 會改為載入該副本。請刪除或重新編譯該副本，或取消選取 Zsh。</string>
-    <string name="agent_auto_setup_conflict_changed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 中 Keyguard 的設定已遭修改。請手動移除這些設定，或還原已記錄的設定。</string>
-    <string name="agent_auto_setup_conflict_unrecorded_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 中的 Keyguard 設定沒有復原記錄，請手動移除。</string>
+    <string name="agent_auto_setup_conflict_changed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 中 KeyVault 的設定已遭修改。請手動移除這些設定，或還原已記錄的設定。</string>
+    <string name="agent_auto_setup_conflict_unrecorded_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 中的 KeyVault 設定沒有復原記錄，請手動移除。</string>
     <string name="agent_auto_setup_error_files_changed">檢視後檔案已有變更，請重新整理檢視內容。</string>
     <string name="agent_auto_setup_error_busy">另一項代理程式設定作業正在執行，請等候完成後再試一次。</string>
-    <string name="agent_auto_setup_error_unsafe_file">Keyguard 無法安全地編輯 <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>。請查看詳情，再修正檔案或手動設定。</string>
-    <string name="agent_auto_setup_error_managed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 中的 Keyguard 設定與記錄不符。請手動修正或移除，再重新整理檢視內容。</string>
+    <string name="agent_auto_setup_error_unsafe_file">KeyVault 無法安全地編輯 <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>。請查看詳情，再修正檔案或手動設定。</string>
+    <string name="agent_auto_setup_error_managed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 中的 KeyVault 設定與記錄不符。請手動修正或移除，再重新整理檢視內容。</string>
     <string name="agent_auto_setup_error_no_powershell">找不到 PowerShell 設定檔。請安裝 PowerShell，或取消選取。</string>
-    <string name="agent_auto_setup_error_update_required">Keyguard CLI 與應用程式的版本不同。請更新 Keyguard 後再試一次。</string>
+    <string name="agent_auto_setup_error_update_required">KeyVault CLI 與應用程式的版本不同。請更新 KeyVault 後再試一次。</string>
     <string name="agent_auto_setup_error_failed">代理程式設定失敗，請查看詳情。</string>
     <string name="agent_auto_setup_error_details_title">詳情</string>
     <string name="agent_auto_setup_no_changes">無須變更檔案。</string>
@@ -3784,13 +3784,13 @@
     <string name="agent_auto_setup_macos_shell_note">請在 Bash 或 Zsh 終端機中執行這些指令。</string>
     <string name="agent_auto_setup_macos_gpg_prepare_title">準備 GnuPG 主目錄</string>
     <string name="agent_auto_setup_macos_gpg_prepare_detail">請在 GPG 代理程式啟用時先執行此指令，再執行下方的設定指令。</string>
-    <string name="agent_auto_setup_external_unverified_note">Keyguard 無法檢查在其他終端機中執行的指令。繼續操作並不代表設定已成功。</string>
+    <string name="agent_auto_setup_external_unverified_note">KeyVault 無法檢查在其他終端機中執行的指令。繼續操作並不代表設定已成功。</string>
     <string name="agent_auto_setup_external_check_text">輔助程式確認設定完成後，請開啟新的終端機，並執行此指令來檢查連線。</string>
     <string name="agent_auto_setup_applied">已套用設定。</string>
     <string name="agent_auto_setup_undone">已移除有記錄的設定。請開啟新的終端機。</string>
     <string name="agent_auto_setup_checking_status">正在檢查代理程式連線…</string>
     <string name="agent_auto_setup_check_succeeded">已驗證代理程式連線。</string>
-    <string name="agent_auto_setup_check_failed">設定已儲存，但代理程式沒有回應。請確認已啟用代理程式且 Keyguard 已解鎖，再試一次。</string>
+    <string name="agent_auto_setup_check_failed">設定已儲存，但代理程式沒有回應。請確認已啟用代理程式且 KeyVault 已解鎖，再試一次。</string>
     <string name="agent_auto_setup_check_retry_action">重新檢查連線</string>
     <string name="agent_auto_setup_diagnostics_title">連線詳情</string>
     <string name="text_diff_title">檔案變更</string>
@@ -3818,7 +3818,7 @@
     <string name="client_certificate_remove">移除憑證</string>
     <string name="client_certificate_remove_title">要移除用戶端憑證嗎？</string>
     <string name="client_certificate_remove_note">如果伺服器需要用戶端憑證，此帳戶可能無法繼續同步。</string>
-    <string name="client_certificate_note">Keyguard 連線到此伺服器時會出示此憑證。其私密金鑰儲存在您的加密密碼庫中。</string>
+    <string name="client_certificate_note">KeyVault 連線到此伺服器時會出示此憑證。其私密金鑰儲存在您的加密密碼庫中。</string>
     <string name="client_certificate_saved">已儲存用戶端憑證</string>
     <string name="client_certificate_removed">已移除用戶端憑證</string>
     <string name="client_certificate_conflict">憑證已在其他地方變更。請重新開啟此畫面，以編輯最新的憑證。</string>
@@ -3839,7 +3839,7 @@
     <!-- Opens the certificate chooser of the operating system. -->
     <string name="client_certificate_system_choose">從裝置選擇</string>
     <string name="client_certificate_system_choose_text">已安裝在此裝置上的憑證</string>
-    <string name="client_certificate_system_note">Keyguard 連線到此伺服器時會出示此憑證。其私密金鑰保留在此裝置的憑證存放區中。</string>
+    <string name="client_certificate_system_note">KeyVault 連線到此伺服器時會出示此憑證。其私密金鑰保留在此裝置的憑證存放區中。</string>
     <!-- Status of a certificate that was removed from the operating system. -->
     <string name="client_certificate_system_missing">此裝置上無法使用</string>
     <string name="client_certificate_system_missing_note">此憑證已無法在此裝置上使用。請重新選擇。</string>
@@ -3848,7 +3848,7 @@
     <!-- Compact counts. %1$s is an already localized number with at most one decimal place. -->
     <string name="passkey_hybrid_title">在其他裝置上使用密碼金鑰</string>
     <string name="passkey_hybrid_intro_title">在附近的電腦上登入</string>
-    <string name="passkey_hybrid_intro_text">在另一部裝置的瀏覽器中登入或建立密碼金鑰。該裝置不需要安裝 Keyguard。</string>
+    <string name="passkey_hybrid_intro_text">在另一部裝置的瀏覽器中登入或建立密碼金鑰。該裝置不需要安裝 KeyVault。</string>
     <string name="passkey_hybrid_step_1_title">選擇其他裝置</string>
     <string name="passkey_hybrid_step_1_text">在電腦的密碼金鑰提示中，選擇「使用其他裝置」。</string>
     <string name="passkey_hybrid_step_2_title">掃描 QR 碼</string>
@@ -3895,7 +3895,7 @@
     <string name="passkey_hybrid_error_connection_title">連線已結束</string>
     <string name="passkey_hybrid_error_connection">請檢查兩部裝置的網際網路連線與 Bluetooth，然後掃描新的 QR 碼。</string>
     <string name="app_link_hero_title">在您的裝置之間同步</string>
-    <string name="app_link_hero_text">在各裝置上連結 Keyguard，即可在裝置之間同步應用程式設定，例如電子郵件轉寄服務和詞彙表。</string>
+    <string name="app_link_hero_text">在各裝置上連結 KeyVault，即可在裝置之間同步應用程式設定，例如電子郵件轉寄服務和詞彙表。</string>
     <string name="app_link_premium_note">若要連結裝置，請購買高階版或自行架設中繼伺服器。</string>
     <string name="app_link_link_device_title">連結裝置</string>
     <string name="app_link_link_device_text">在此顯示配對碼，或掃描另一部裝置的配對碼。</string>
@@ -3935,7 +3935,7 @@
     <string name="app_link_removed_relink_text">此裝置已被移除。若要重新連線，請取消連結此裝置，然後再次連結。</string>
     <string name="app_link_authority_password_title">輸入您的應用程式密碼</string>
     <string name="app_link_connection_title">中繼伺服器</string>
-    <string name="app_link_connection_default_relay">Keyguard 中繼</string>
+    <string name="app_link_connection_default_relay">KeyVault 中繼</string>
     <string name="app_link_connection_lan_off">區域網路已關閉</string>
     <string name="app_link_connection_relay_url_label">中繼 URL</string>
     <string name="app_link_connection_relay_url_hint">將中繼 URL 留空即使用預設中繼。自訂 URL 須以 wss:// 或 https:// 開頭。</string>
@@ -3954,7 +3954,7 @@
     <string name="app_link_status_relay_connecting">正在連線到中繼</string>
     <string name="app_link_status_relay_connected">已連線到中繼</string>
     <string name="app_link_status_relay_failed">無法連線到中繼</string>
-    <string name="app_link_status_relay_incompatible">中繼不支援此版本的 Keyguard</string>
+    <string name="app_link_status_relay_incompatible">中繼不支援此版本的 KeyVault</string>
     <string name="app_link_status_relay_storage_active">中繼儲存空間已開啟</string>
     <string name="app_link_status_relay_storage_unsupported">中繼不支援中繼儲存空間</string>
     <string name="app_link_status_relay_storage_starting">正在開啟中繼儲存空間…</string>
@@ -3964,7 +3964,7 @@
     <string name="app_link_how_pair_title">配對</string>
     <string name="app_link_how_pair_text">在一部裝置上顯示 QR 碼，並用另一部裝置掃描。接著確認兩部裝置顯示相同的 6 位數字。</string>
     <string name="app_link_how_sync_title">同步</string>
-    <string name="app_link_how_sync_text">當兩部裝置都開啟並解鎖 Keyguard，或透過中繼儲存空間時，裝置便會同步。每部裝置各自選擇要同步的項目，未開啟的項目只會留在該裝置上。</string>
+    <string name="app_link_how_sync_text">當兩部裝置都開啟並解鎖 KeyVault，或透過中繼儲存空間時，裝置便會同步。每部裝置各自選擇要同步的項目，未開啟的項目只會留在該裝置上。</string>
     <string name="app_link_how_privacy_title">隱私</string>
     <string name="app_link_how_privacy_text">所有內容皆經過端對端加密，只有您的裝置能讀取。</string>
     <string name="app_link_how_security_title">安全性</string>
@@ -3973,7 +3973,7 @@
     <string name="app_link_pairing_method_scan_text">使用相機，或以文字貼上配對碼。</string>
     <string name="app_link_pairing_method_show_title">顯示配對碼</string>
     <string name="app_link_pairing_method_show_text">另一部裝置會用相機掃描。</string>
-    <string name="app_link_pairing_as">以 <xliff:g id="device" example="Pixel 9">%1$s</xliff:g> 的身分透過 <xliff:g id="relay" example="Keyguard relay">%2$s</xliff:g> 配對</string>
+    <string name="app_link_pairing_as">以 <xliff:g id="device" example="Pixel 9">%1$s</xliff:g> 的身分透過 <xliff:g id="relay" example="KeyVault relay">%2$s</xliff:g> 配對</string>
     <string name="app_link_pairing_starting_text">正在準備…</string>
     <string name="app_link_pairing_show_code_text">請用另一部裝置掃描此配對碼，或將配對碼複製到該裝置。</string>
     <string name="app_link_pairing_code_sensitive_note">請僅向您自己的裝置顯示此配對碼。每部裝置加入前都需經過您的核准。</string>
@@ -4000,11 +4000,11 @@
     <string name="app_link_pairing_error_expired">配對碼已過期。</string>
     <string name="app_link_pairing_error_rejected">另一部裝置拒絕了配對。</string>
     <string name="app_link_pairing_error_mismatch">數字不相符，未分享任何內容。</string>
-    <string name="app_link_pairing_error_update_required">請更新此裝置上的 Keyguard，然後重新配對。</string>
-    <string name="app_link_pairing_error_peer_update_required">請更新另一部裝置上的 Keyguard，然後重新配對。</string>
+    <string name="app_link_pairing_error_update_required">請更新此裝置上的 KeyVault，然後重新配對。</string>
+    <string name="app_link_pairing_error_peer_update_required">請更新另一部裝置上的 KeyVault，然後重新配對。</string>
     <string name="app_link_pairing_error_network">裝置之間無法互相連線。</string>
     <string name="app_link_pairing_error_cancelled">配對已取消。</string>
-    <string name="app_link_pairing_error_invalid_code">這不是 Keyguard 配對碼。</string>
+    <string name="app_link_pairing_error_invalid_code">這不是 KeyVault 配對碼。</string>
     <string name="app_link_pairing_error_wrong_kind">此配對碼屬於另一種配對方式。請在兩部裝置上使用相同的選項。</string>
     <string name="app_link_pairing_error_already_linked">兩部裝置都已連結到其他裝置。請先取消其中一部的連結。</string>
     <string name="app_link_pairing_error_linked_together">這些裝置已經連結在一起。</string>
@@ -4020,30 +4020,30 @@
     <string name="app_link_alert_removed_with_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> 已隨新增它的裝置一併移除。</string>
     <string name="app_link_alert_left_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> 已離開。</string>
     <!-- Temporary browser access and one-time web transfers. The phone displays the digits. -->
-    <string name="vault_share_password_safety_note">請只在此裝置上的 Keyguard 中輸入您的應用程式密碼。</string>
+    <string name="vault_share_password_safety_note">請只在此裝置上的 KeyVault 中輸入您的應用程式密碼。</string>
     <string name="vault_share_confirm_button">是，繼續</string>
     <string name="vault_share_cancel_button">否，取消</string>
     <string name="vault_share_time_remaining">剩餘 <xliff:g id="time" example="2:59">%1$s</xliff:g></string>
     <string name="vault_share_encryption_title">端對端加密</string>
     <string name="vault_share_verify_step_title">驗證連線</string>
-    <string name="vault_share_relay_note">透過 Keyguard 中繼連線</string>
+    <string name="vault_share_relay_note">透過 KeyVault 中繼連線</string>
     <!-- Share with a browser. The phone reviews each login request, even during timed access. -->
     <string name="phone_share_title">與瀏覽器分享</string>
     <string name="phone_share_scan_title">從手機填入登入資料</string>
-    <string name="phone_share_intro_text">暫時連線 Keyguard 擴充功能。每次填入都由您在手機上核准。</string>
-    <string name="phone_share_scan_step_title">開啟 Keyguard 擴充功能</string>
+    <string name="phone_share_intro_text">暫時連線 KeyVault 擴充功能。每次填入都由您在手機上核准。</string>
+    <string name="phone_share_scan_step_title">開啟 KeyVault 擴充功能</string>
     <string name="phone_share_scan_text">在您信任的電腦上選擇「<xliff:g id="action" example="Use phone">%1$s</xliff:g>」，如有提示，再選擇「<xliff:g id="show" example="Show QR code">%2$s</xliff:g>」。</string>
     <string name="phone_share_check_step_title">檢查 QR 碼</string>
     <string name="phone_share_verify_step_text">掃描 QR 碼，在擴充功能中輸入這六位數字，然後在手機上確認。</string>
     <string name="phone_share_scanned_verify_step_text">在擴充功能中輸入這六位數字，然後在手機上確認。</string>
     <string name="phone_share_fill_step_text">在登入頁面上要求填入。在手機上檢查網址並選擇登入資料。</string>
-    <string name="phone_share_encryption_text">Keyguard 中繼無法讀取您的登入資料。存取結束後，瀏覽器仍可能保留您的密碼。</string>
-    <string name="phone_share_scan_warning">只掃描來自 Keyguard 擴充功能的代碼。切勿使用來自網站或訊息的代碼。</string>
-    <string name="phone_share_code_title">請在 Keyguard 擴充功能中輸入這些數字。</string>
+    <string name="phone_share_encryption_text">KeyVault 中繼無法讀取您的登入資料。存取結束後，瀏覽器仍可能保留您的密碼。</string>
+    <string name="phone_share_scan_warning">只掃描來自 KeyVault 擴充功能的代碼。切勿使用來自網站或訊息的代碼。</string>
+    <string name="phone_share_code_title">請在 KeyVault 擴充功能中輸入這些數字。</string>
     <string name="phone_share_confirm_title">擴充功能是否接受了您輸入的代碼？</string>
     <string name="phone_share_ready_title">已準備好接收要求</string>
-    <string name="phone_share_ready_text">請保持此畫面開啟。在登入頁面上，讓 Keyguard 擴充功能從手機填入。</string>
-    <string name="phone_share_ready_background_text">在登入頁面上，讓 Keyguard 擴充功能從手機填入。點選通知即可審核每個要求。鎖定密碼庫會結束存取。</string>
+    <string name="phone_share_ready_text">請保持此畫面開啟。在登入頁面上，讓 KeyVault 擴充功能從手機填入。</string>
+    <string name="phone_share_ready_background_text">在登入頁面上，讓 KeyVault 擴充功能從手機填入。點選通知即可審核每個要求。鎖定密碼庫會結束存取。</string>
     <string name="phone_share_fill">從手機填入</string>
     <string name="phone_share_origin_warning">請檢查瀏覽器網址列中的網址。您的手機無法驗證擴充功能回報的網址。</string>
     <string name="phone_share_choose_login_title">選擇登入資料</string>
@@ -4061,7 +4061,7 @@
     <!-- Send to web. Send is a one-time action here, separate from Bitwarden Send. -->
     <string name="web_share_title">傳送到網頁</string>
     <string name="web_share_scan_title">將項目傳送到您的瀏覽器</string>
-    <string name="web_share_intro_text">分享所選欄位和附件的一次性副本。電腦上不需要安裝 Keyguard。</string>
+    <string name="web_share_intro_text">分享所選欄位和附件的一次性副本。電腦上不需要安裝 KeyVault。</string>
     <string name="web_share_scan_step_title">開啟接收頁面</string>
     <string name="web_share_address_step_title">檢查網址</string>
     <string name="web_share_verify_step_text">掃描 QR 碼，在頁面上輸入手機顯示的六位數字，然後在手機上確認。</string>
@@ -4069,10 +4069,10 @@
     <string name="web_share_send_step_title">檢查並傳送</string>
     <string name="web_share_send_step_text">選擇一個項目，檢查要分享的欄位和附件，然後點選「傳送一次」。</string>
     <string name="web_share_selected_step_text">檢查您選擇的內容，然後點選「傳送一次」。</string>
-    <string name="web_share_encryption_text">您的手機會加密所選內容，並由瀏覽器分頁解密。Keyguard 中繼無法讀取。</string>
-    <string name="web_share_scan_text">在您信任的電腦上開啟 <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 並顯示 QR 碼。</string>
-    <string name="web_share_code_title">請在 <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 輸入這六位數字。</string>
-    <string name="web_share_confirm_title"><xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 上的頁面是否接受了您的代碼？</string>
+    <string name="web_share_encryption_text">您的手機會加密所選內容，並由瀏覽器分頁解密。KeyVault 中繼無法讀取。</string>
+    <string name="web_share_scan_text">在您信任的電腦上開啟 <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 並顯示 QR 碼。</string>
+    <string name="web_share_code_title">請在 <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 輸入這六位數字。</string>
+    <string name="web_share_confirm_title"><xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 上的頁面是否接受了您的代碼？</string>
     <string name="web_share_pick_text">選擇一個項目。接下來您將決定要傳送哪些欄位和附件。</string>
     <string name="web_share_search_placeholder">搜尋項目</string>
     <string name="web_share_unlock_text">請確認您的身分，以選擇要從此項目分享的內容。</string>
@@ -4087,9 +4087,9 @@
     <string name="web_share_empty_note">請至少選取一個欄位或附件。</string>
     <string name="web_share_selection_summary"><xliff:g id="fields" example="2 fields">%1$s</xliff:g> · <xliff:g id="attachments" example="1 attachment">%2$s</xliff:g></string>
     <string name="web_share_size_estimate">預估檔案大小 · <xliff:g id="size" example="2.5 MiB">%1$s</xliff:g></string>
-    <string name="web_share_size_warning">檔案可能超過 <xliff:g id="size" example="10 MiB">%1$s</xliff:g>。Keyguard 會在傳送前檢查實際大小。</string>
+    <string name="web_share_size_warning">檔案可能超過 <xliff:g id="size" example="10 MiB">%1$s</xliff:g>。KeyVault 會在傳送前檢查實際大小。</string>
     <string name="web_share_review_title">檢查所選內容</string>
-    <string name="web_share_review_warning">請確認網址列顯示的是 <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g>。</string>
+    <string name="web_share_review_warning">請確認網址列顯示的是 <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g>。</string>
     <string name="web_share_copy_note">瀏覽器可能保留您傳送的所有內容的副本。</string>
     <string name="web_share_send_button">傳送一次</string>
     <string name="web_share_background_button">在背景繼續</string>
@@ -4108,23 +4108,23 @@
     <string name="web_share_uncertain_text">項目可能已送達。重試前請先檢查瀏覽器。</string>
     <!-- Browser extension: the name and description in the browser's extension list -->
     <!-- Only the desktop app can fill one-time passwords and payment cards. -->
-    <string name="browser_extension_description">從 Keyguard 桌面應用程式填入登入資料、一次性密碼和付款卡。</string>
+    <string name="browser_extension_description">從 KeyVault 桌面應用程式填入登入資料、一次性密碼和付款卡。</string>
     <!-- Browser extension. The toolbar popup, form suggestions and setup tab connect to a phone temporarily. -->
-    <string name="browser_extension_phone_setup_title">在此瀏覽器中使用 Keyguard</string>
-    <string name="browser_extension_phone_setup_text">與桌面應用程式配對，或透過 Keyguard 中繼暫時連線您的手機。</string>
+    <string name="browser_extension_phone_setup_title">在此瀏覽器中使用 KeyVault</string>
+    <string name="browser_extension_phone_setup_text">與桌面應用程式配對，或透過 KeyVault 中繼暫時連線您的手機。</string>
     <string name="browser_extension_phone_use_button">使用手機</string>
     <string name="browser_extension_phone_show_qr_button">顯示 QR 碼</string>
-    <string name="browser_extension_phone_inline_setup_text">將開啟一個 Keyguard 分頁。請用手機掃描其中的 QR 碼，然後返回此頁面。</string>
+    <string name="browser_extension_phone_inline_setup_text">將開啟一個 KeyVault 分頁。請用手機掃描其中的 QR 碼，然後返回此頁面。</string>
     <string name="browser_extension_phone_connecting_title">正在連線到您的手機…</string>
     <string name="browser_extension_phone_scan_title">使用手機掃描</string>
-    <string name="browser_extension_phone_scan_text">在手機上的 Keyguard 中，開啟密碼庫中的 QR 碼掃描器並掃描此代碼。</string>
-    <string name="browser_extension_phone_scan_warning">請只在您信任的電腦上使用 Keyguard 擴充功能。切勿掃描來自網站或訊息的代碼。存取結束後，瀏覽器仍可能保留您的密碼。</string>
+    <string name="browser_extension_phone_scan_text">在手機上的 KeyVault 中，開啟密碼庫中的 QR 碼掃描器並掃描此代碼。</string>
+    <string name="browser_extension_phone_scan_warning">請只在您信任的電腦上使用 KeyVault 擴充功能。切勿掃描來自網站或訊息的代碼。存取結束後，瀏覽器仍可能保留您的密碼。</string>
     <string name="browser_extension_phone_code_title">請輸入手機上顯示的六位數字。</string>
     <string name="browser_extension_phone_confirm_title">請在手機上確認連線。</string>
-    <string name="browser_extension_phone_confirm_text">已接受代碼。請在手機上的 Keyguard 中確認連線。</string>
+    <string name="browser_extension_phone_confirm_text">已接受代碼。請在手機上的 KeyVault 中確認連線。</string>
     <string name="browser_extension_phone_connected_title">手機已連線</string>
-    <string name="browser_extension_phone_connected_text">返回登入頁面。在建議或 Keyguard 工具列彈出視窗中選擇從手機填入。</string>
-    <string name="browser_extension_phone_close_tab_note">請在手機上保持 Keyguard 開啟。關閉此分頁不會中斷連線。</string>
+    <string name="browser_extension_phone_connected_text">返回登入頁面。在建議或 KeyVault 工具列彈出視窗中選擇從手機填入。</string>
+    <string name="browser_extension_phone_close_tab_note">請在手機上保持 KeyVault 開啟。關閉此分頁不會中斷連線。</string>
     <string name="browser_extension_phone_close_tab_button">關閉分頁</string>
     <string name="browser_extension_phone_url_note">當您要求填入時，您的手機會收到完整的頁面網址。</string>
     <string name="browser_extension_phone_fill_site_text">在 <xliff:g id="site" example="https://example.com">%1$s</xliff:g> 上填入登入資料</string>
@@ -4136,7 +4136,7 @@
     <string name="browser_extension_phone_filled_title">已填入登入資料</string>
     <string name="browser_extension_phone_fill_error">無法填入此頁面。</string>
     <string name="browser_extension_phone_failed_title">連線失敗</string>
-    <string name="browser_extension_phone_disconnected_text">若要重新連線，請從瀏覽器工具列開啟 Keyguard 擴充功能，然後再次選擇使用手機。</string>
+    <string name="browser_extension_phone_disconnected_text">若要重新連線，請從瀏覽器工具列開啟 KeyVault 擴充功能，然後再次選擇使用手機。</string>
     <string name="browser_extension_phone_new_code_button">新代碼</string>
     <!-- These countdowns describe different deadlines. The time is formatted as minutes and seconds. -->
     <string name="browser_extension_phone_code_timer">代碼將於 <xliff:g id="time" example="1:30">%1$s</xliff:g> 後到期</string>
@@ -4144,66 +4144,66 @@
     <string name="browser_extension_phone_review_timer">請在 <xliff:g id="time" example="1:30">%1$s</xliff:g> 內完成審核</string>
     <string name="browser_extension_phone_access_timer">存取將於 <xliff:g id="time" example="1:30">%1$s</xliff:g> 後結束</string>
     <string name="browser_extension_connector_missing_title">未安裝連接器</string>
-    <string name="browser_extension_connector_missing_text">在 Keyguard 桌面應用程式中開啟「設定 → 自動填充 → 瀏覽器擴充功能」。</string>
-    <string name="browser_extension_app_unavailable_title">Keyguard 未在執行</string>
-    <string name="browser_extension_app_unavailable_text">請開啟 Keyguard 桌面應用程式。</string>
+    <string name="browser_extension_connector_missing_text">在 KeyVault 桌面應用程式中開啟「設定 → 自動填充 → 瀏覽器擴充功能」。</string>
+    <string name="browser_extension_app_unavailable_title">KeyVault 未在執行</string>
+    <string name="browser_extension_app_unavailable_text">請開啟 KeyVault 桌面應用程式。</string>
     <string name="browser_extension_integration_disabled_title">瀏覽器擴充功能已關閉</string>
-    <string name="browser_extension_integration_disabled_text">請在 Keyguard 應用程式中開啟：設定 → 自動填充 → 瀏覽器擴充功能。</string>
+    <string name="browser_extension_integration_disabled_text">請在 KeyVault 應用程式中開啟：設定 → 自動填充 → 瀏覽器擴充功能。</string>
     <string name="browser_extension_update_required_title">連接器需要更新</string>
-    <string name="browser_extension_update_required_text">請更新 Keyguard 應用程式，然後開啟它。</string>
-    <string name="browser_extension_extension_update_required_title">更新 Keyguard 擴充功能</string>
-    <string name="browser_extension_extension_update_required_text">Keyguard 應用程式已不再支援此版本的擴充功能。請更新擴充功能。</string>
-    <string name="browser_extension_app_update_required_title">更新 Keyguard 應用程式</string>
+    <string name="browser_extension_update_required_text">請更新 KeyVault 應用程式，然後開啟它。</string>
+    <string name="browser_extension_extension_update_required_title">更新 KeyVault 擴充功能</string>
+    <string name="browser_extension_extension_update_required_text">KeyVault 應用程式已不再支援此版本的擴充功能。請更新擴充功能。</string>
+    <string name="browser_extension_app_update_required_title">更新 KeyVault 應用程式</string>
     <string name="browser_extension_app_update_required_text">桌面應用程式無法讀取其瀏覽器配對。請更新應用程式，然後重試，即可使用現有配對。</string>
     <string name="browser_extension_unverified_host_title">連接器未驗證</string>
-    <string name="browser_extension_unverified_host_text">Keyguard 拒絕了此瀏覽器連接器：它不是應用程式隨附的連接器。請開啟 Keyguard 應用程式進行修復。</string>
+    <string name="browser_extension_unverified_host_text">KeyVault 拒絕了此瀏覽器連接器：它不是應用程式隨附的連接器。請開啟 KeyVault 應用程式進行修復。</string>
     <string name="browser_extension_too_many_sessions_title">已連線的瀏覽器過多</string>
-    <string name="browser_extension_too_many_sessions_text">請在其他瀏覽器中關閉 Keyguard，然後再試一次。</string>
+    <string name="browser_extension_too_many_sessions_text">請在其他瀏覽器中關閉 KeyVault，然後再試一次。</string>
     <string name="browser_extension_wasm_unavailable_title">WebAssembly 已被封鎖</string>
-    <string name="browser_extension_wasm_unavailable_text">Keyguard 需要 WebAssembly 才能進行加密。請在瀏覽器設定中允許此擴充功能使用它，然後重新啟動瀏覽器。</string>
-    <string name="browser_extension_websocket_unavailable_title">無法連線至 Keyguard</string>
-    <string name="browser_extension_websocket_unavailable_text">請開啟 Keyguard 桌面應用程式，並在「設定 → 自動填充 → 瀏覽器擴充功能」中開啟「透過 WebSocket 連線」。</string>
-    <string name="browser_extension_not_paired_title">與 Keyguard 配對</string>
+    <string name="browser_extension_wasm_unavailable_text">KeyVault 需要 WebAssembly 才能進行加密。請在瀏覽器設定中允許此擴充功能使用它，然後重新啟動瀏覽器。</string>
+    <string name="browser_extension_websocket_unavailable_title">無法連線至 KeyVault</string>
+    <string name="browser_extension_websocket_unavailable_text">請開啟 KeyVault 桌面應用程式，並在「設定 → 自動填充 → 瀏覽器擴充功能」中開啟「透過 WebSocket 連線」。</string>
+    <string name="browser_extension_not_paired_title">與 KeyVault 配對</string>
     <string name="browser_extension_verify_pairing_title">驗證瀏覽器配對</string>
-    <string name="browser_extension_verify_pairing_code">Keyguard 是否為此瀏覽器顯示相同的驗證碼？</string>
+    <string name="browser_extension_verify_pairing_code">KeyVault 是否為此瀏覽器顯示相同的驗證碼？</string>
     <string name="browser_extension_verify_pairing_mismatch">驗證碼不相符。已停止驗證。</string>
-    <string name="browser_extension_not_paired_text">將此瀏覽器與 Keyguard 桌面應用程式配對，即可填入登入資料。</string>
+    <string name="browser_extension_not_paired_text">將此瀏覽器與 KeyVault 桌面應用程式配對，即可填入登入資料。</string>
     <string name="browser_extension_pair_button">配對</string>
     <string name="browser_extension_pairing_code_title">比對驗證碼</string>
-    <string name="browser_extension_pairing_code_text">Keyguard 顯示了配對要求。僅在其顯示相同的驗證碼時才確認。</string>
-    <string name="browser_extension_pairing_code_websocket_text">Keyguard 顯示了配對要求。是否顯示相同的驗證碼？</string>
-    <string name="browser_extension_pairing_code_match_button">Keyguard 顯示此驗證碼</string>
+    <string name="browser_extension_pairing_code_text">KeyVault 顯示了配對要求。僅在其顯示相同的驗證碼時才確認。</string>
+    <string name="browser_extension_pairing_code_websocket_text">KeyVault 顯示了配對要求。是否顯示相同的驗證碼？</string>
+    <string name="browser_extension_pairing_code_match_button">KeyVault 顯示此驗證碼</string>
     <string name="browser_extension_pairing_code_mismatch_button">不相符</string>
     <string name="browser_extension_error_pairing_mismatch">驗證碼不相符。此瀏覽器未配對。</string>
-    <string name="browser_extension_key_mismatch_title">Keyguard 的金鑰已變更</string>
-    <string name="browser_extension_provisional_key_mismatch_text">連線時 Keyguard 的金鑰已變更。重試前，請確認執行的是正確的應用程式。</string>
-    <string name="browser_extension_key_mismatch_text">回應的應用程式不是此瀏覽器先前配對的應用程式。如果您沒有重新安裝 Keyguard，也沒有從中移除此瀏覽器，可能有人正在攔截連線。</string>
+    <string name="browser_extension_key_mismatch_title">KeyVault 的金鑰已變更</string>
+    <string name="browser_extension_provisional_key_mismatch_text">連線時 KeyVault 的金鑰已變更。重試前，請確認執行的是正確的應用程式。</string>
+    <string name="browser_extension_key_mismatch_text">回應的應用程式不是此瀏覽器先前配對的應用程式。如果您沒有重新安裝 KeyVault，也沒有從中移除此瀏覽器，可能有人正在攔截連線。</string>
     <string name="browser_extension_pair_again_button">重新配對</string>
     <string name="browser_extension_locked_text">密碼庫已鎖定。請解鎖後再填入登入資料。</string>
-    <string name="browser_extension_unlock_pending_text">請在 Keyguard 應用程式中解鎖密碼庫。</string>
-    <string name="browser_extension_page_unsupported_text">Keyguard 無法在此頁面填入。</string>
-    <string name="browser_extension_site_blocked_text">此網站符合已封鎖的 URI。Keyguard 不會在此填入。</string>
+    <string name="browser_extension_unlock_pending_text">請在 KeyVault 應用程式中解鎖密碼庫。</string>
+    <string name="browser_extension_page_unsupported_text">KeyVault 無法在此頁面填入。</string>
+    <string name="browser_extension_site_blocked_text">此網站符合已封鎖的 URI。KeyVault 不會在此填入。</string>
     <string name="browser_extension_fill_button">填入</string>
     <string name="browser_extension_open_new_tab">在新分頁中開啟</string>
     <string name="browser_extension_more_links">顯示更多</string>
-    <string name="browser_extension_no_favorites">在 Keyguard 中將含有網址的登入資料標為我的最愛，即可在此處看到。</string>
+    <string name="browser_extension_no_favorites">在 KeyVault 中將含有網址的登入資料標為我的最愛，即可在此處看到。</string>
     <!-- Browser extension: goes back from an item's details to the list in a narrow popup -->
     <string name="browser_extension_back">返回</string>
-    <string name="browser_extension_error_user_denied">已在 Keyguard 中拒絕。</string>
-    <string name="browser_extension_error_approval_timeout">Keyguard 中的要求已逾時。</string>
+    <string name="browser_extension_error_user_denied">已在 KeyVault 中拒絕。</string>
+    <string name="browser_extension_error_approval_timeout">KeyVault 中的要求已逾時。</string>
     <string name="browser_extension_error_vault_locked">密碼庫已鎖定。</string>
-    <string name="browser_extension_error_not_supported">此版本的 Keyguard 不支援此功能。</string>
-    <string name="browser_extension_error_not_allowed">Keyguard 拒絕了此要求。</string>
-    <string name="browser_extension_error_busy">Keyguard 忙碌中。請再試一次。</string>
+    <string name="browser_extension_error_not_supported">此版本的 KeyVault 不支援此功能。</string>
+    <string name="browser_extension_error_not_allowed">KeyVault 拒絕了此要求。</string>
+    <string name="browser_extension_error_busy">KeyVault 忙碌中。請再試一次。</string>
     <string name="browser_extension_key_exchange">連線安全性 · %1$s</string>
-    <string name="browser_extension_suite_error_text">無法協商出加密方式。請確認 Keyguard 和擴充功能都是最新版本，然後重試。</string>
-    <string name="browser_extension_error_disconnected">與 Keyguard 的連線已中斷。</string>
-    <string name="browser_extension_pair_locked_text">請在應用程式中解鎖 Keyguard，然後再配對。</string>
+    <string name="browser_extension_suite_error_text">無法協商出加密方式。請確認 KeyVault 和擴充功能都是最新版本，然後重試。</string>
+    <string name="browser_extension_error_disconnected">與 KeyVault 的連線已中斷。</string>
+    <string name="browser_extension_pair_locked_text">請在應用程式中解鎖 KeyVault，然後再配對。</string>
     <string name="browser_extension_unconfirmed_title">確認此瀏覽器</string>
-    <string name="browser_extension_unconfirmed_text">Keyguard 每次啟動時都會要求確認此瀏覽器。</string>
+    <string name="browser_extension_unconfirmed_text">KeyVault 每次啟動時都會要求確認此瀏覽器。</string>
     <string name="browser_extension_confirm_button">確認</string>
-    <string name="browser_extension_confirm_code_text">Keyguard 顯示了確認要求。僅在其顯示相同的驗證碼時才核准。</string>
-    <string name="browser_extension_error_unauthorized">請先在 Keyguard 彈出視窗中確認此瀏覽器。</string>
+    <string name="browser_extension_confirm_code_text">KeyVault 顯示了確認要求。僅在其顯示相同的驗證碼時才核准。</string>
+    <string name="browser_extension_error_unauthorized">請先在 KeyVault 彈出視窗中確認此瀏覽器。</string>
     <!-- Browser extension: the description of the keyboard shortcut in the browser's shortcut settings -->
     <string name="browser_extension_command_fill_login">填入登入資料</string>
     <string name="browser_extension_alias_create">建立電子郵件別名</string>
@@ -4213,16 +4213,16 @@
     <string name="browser_extension_alias_recent">最近的電子郵件別名</string>
     <string name="browser_extension_alias_providers">電子郵件別名提供者</string>
     <string name="browser_extension_alias_empty">尚未新增電子郵件別名提供者</string>
-    <string name="browser_extension_alias_setup">在 Keyguard 中，開啟「生成器」選單，並為您的別名提供者新增整合。</string>
+    <string name="browser_extension_alias_setup">在 KeyVault 中，開啟「生成器」選單，並為您的別名提供者新增整合。</string>
     <string name="browser_extension_alias_private">關閉無痕視窗後，電子郵件別名仍會保持有效。</string>
     <string name="browser_extension_alias_failure">無法確認是否已建立。建立另一個別名前，請先檢查您的別名提供者。</string>
     <string name="browser_extension_alias_copy">建立並複製電子郵件別名</string>
     <string name="browser_extension_alias_creating">正在建立電子郵件別名…</string>
     <string name="browser_extension_menu_generate_password">生成密碼</string>
     <string name="browser_extension_show_all_items">顯示所有項目</string>
-    <string name="browser_extension_filtered_logins_truncated">僅篩選已載入的建議。開啟 Keyguard 以搜尋所有登入資料。</string>
-    <string name="browser_extension_suggestions_shown">已顯示 Keyguard 建議。按向下鍵瀏覽。</string>
-    <string name="browser_extension_menu_available">Keyguard 自動填入可用。按向下鍵開啟選單。</string>
+    <string name="browser_extension_filtered_logins_truncated">僅篩選已載入的建議。開啟 KeyVault 以搜尋所有登入資料。</string>
+    <string name="browser_extension_suggestions_shown">已顯示 KeyVault 建議。按向下鍵瀏覽。</string>
+    <string name="browser_extension_menu_available">KeyVault 自動填入可用。按向下鍵開啟選單。</string>
     <string name="browser_extension_menu_fill_totp">填入一次性密碼</string>
     <string name="browser_extension_menu_no_totp">沒有相符的一次性密碼</string>
     <!-- Browser extension: the popup button and the inline menu row that open the app's window with a new login for the page -->
@@ -4231,13 +4231,13 @@
     <string name="browser_extension_last_used">上次使用</string>
     <!-- Browser extension: the popup searches the whole vault -->
     <string name="browser_extension_search_empty">找不到登入資料</string>
-    <!-- Browser extension: marks a search result whose URIs don’t match the page; Keyguard asks before it fills it -->
+    <!-- Browser extension: marks a search result whose URIs don’t match the page; KeyVault asks before it fills it -->
     <string name="browser_extension_search_unmatched">未儲存於此網站</string>
-    <string name="browser_extension_save_title">要在 Keyguard 中儲存此登入資料嗎？</string>
+    <string name="browser_extension_save_title">要在 KeyVault 中儲存此登入資料嗎？</string>
     <string name="browser_extension_save_not_now">暫時不要</string>
     <string name="browser_extension_save_never">不再針對此網站</string>
     <!-- Browser extension options: the menu that the extension shows next to login and payment fields -->
-    <string name="browser_extension_options_inline_menu_title">在表單欄位中顯示 Keyguard 圖示</string>
+    <string name="browser_extension_options_inline_menu_title">在表單欄位中顯示 KeyVault 圖示</string>
     <string name="browser_extension_options_auto_menu_title">表單欄位取得焦點時顯示自動填入建議</string>
     <string name="browser_extension_options_filter_menu_title">輸入時篩選建議</string>
     <!-- Browser extension options: a sign-in that asks for the username on one page and for the password on the next -->
@@ -4254,16 +4254,16 @@
     <string name="browser_extension_options_favorites_row_text">在工具列彈出視窗的登入資料上方顯示我的最愛網站列。</string>
     <string name="browser_extension_identity_missing_title">瀏覽器身分識別無法使用</string>
     <string name="browser_extension_identity_bad_pin">此配對無法讀取。請選取「重新配對」以清除。另一種連線方式不受影響。</string>
-    <string name="browser_extension_identity_bad_key">此擴充功能的共用金鑰無法讀取。重設會移除其所有配對。請同時在 Keyguard 中移除這些配對，然後重新配對每個瀏覽器。</string>
-    <string name="browser_extension_identity_missing_text">重設金鑰會移除此擴充功能在兩種連線方式下的後量子配對。請同時在 Keyguard 中移除受影響的配對，然後再次比對驗證碼。</string>
+    <string name="browser_extension_identity_bad_key">此擴充功能的共用金鑰無法讀取。重設會移除其所有配對。請同時在 KeyVault 中移除這些配對，然後重新配對每個瀏覽器。</string>
+    <string name="browser_extension_identity_missing_text">重設金鑰會移除此擴充功能在兩種連線方式下的後量子配對。請同時在 KeyVault 中移除受影響的配對，然後再次比對驗證碼。</string>
     <string name="browser_extension_identity_conflict_title">瀏覽器配對衝突</string>
-    <string name="browser_extension_identity_conflict_text">請確認執行的是正確的 Keyguard 副本。在 Keyguard 中移除此瀏覽器在此連線方式下的配對，然後重試並再次比對驗證碼。</string>
-    <string name="browser_extension_identity_interrupted">瀏覽器驗證期間連線已中斷。請確認 Keyguard 正在執行且為最新版本。如果持續發生，請檢查 Keyguard 中的瀏覽器配對。</string>
+    <string name="browser_extension_identity_conflict_text">請確認執行的是正確的 KeyVault 副本。在 KeyVault 中移除此瀏覽器在此連線方式下的配對，然後重試並再次比對驗證碼。</string>
+    <string name="browser_extension_identity_interrupted">瀏覽器驗證期間連線已中斷。請確認 KeyVault 正在執行且為最新版本。如果持續發生，請檢查 KeyVault 中的瀏覽器配對。</string>
     <string name="browser_extension_identity_other_native">瀏覽器連接器配對無法讀取。重新配對只會清除該配對。WebSocket 不受影響。</string>
     <string name="browser_extension_identity_other_websocket">WebSocket 配對無法讀取。重新配對只會清除該配對。瀏覽器連接器不受影響。</string>
     <string name="browser_extension_identity_reset">重設金鑰並移除配對</string>
-    <string name="browser_extension_identity_migrate">解鎖 Keyguard 並比對新的驗證碼，以驗證此瀏覽器連線。</string>
-    <!-- Browser extension options: how the extension reaches the Keyguard app, a choice between the browser connector and WebSocket -->
+    <string name="browser_extension_identity_migrate">解鎖 KeyVault 並比對新的驗證碼，以驗證此瀏覽器連線。</string>
+    <!-- Browser extension options: how the extension reaches the KeyVault app, a choice between the browser connector and WebSocket -->
     <string name="browser_extension_options_connection_title">連線</string>
     <string name="browser_extension_options_connection_native">瀏覽器連接器</string>
     <string name="browser_extension_options_connection_native_text">建議使用。透過瀏覽器的原生訊息傳遞與已驗證的連接器連線。</string>
@@ -4282,23 +4282,23 @@
     <string name="browser_extension_site_access_missing_text">僅限您允許的網站。其他網站不會顯示內嵌選單或儲存提示。</string>
     <string name="browser_extension_site_access_popup_text">無法存取此網站</string>
     <!-- Browser extension popup: the hint of "No access to this website", why the access matters -->
-    <string name="browser_extension_site_access_popup_hint">Keyguard 需要網站存取權，才能在登入欄位中顯示內嵌選單，並提示儲存新的登入資料。您的瀏覽器尚未授予此網站的存取權。仍可從此彈出視窗填入。</string>
+    <string name="browser_extension_site_access_popup_hint">KeyVault 需要網站存取權，才能在登入欄位中顯示內嵌選單，並提示儲存新的登入資料。您的瀏覽器尚未授予此網站的存取權。仍可從此彈出視窗填入。</string>
     <string name="browser_extension_site_access_allow_all_button">允許在所有網站上使用</string>
     <string name="browser_extension_site_access_allow_site_button">僅限此網站</string>
     <!-- Browser extension options: how to allow one website instead of all -->
-    <string name="browser_extension_site_access_guide">若要僅允許單一網站，請開啟該網站，並在瀏覽器的擴充功能選單中選擇 Keyguard。</string>
-    <string name="browser_extension_error_no_form">Keyguard 在此頁面上找不到登入表單。</string>
+    <string name="browser_extension_site_access_guide">若要僅允許單一網站，請開啟該網站，並在瀏覽器的擴充功能選單中選擇 KeyVault。</string>
+    <string name="browser_extension_error_no_form">KeyVault 在此頁面上找不到登入表單。</string>
     <string name="browser_extension_error_nothing_to_fill">此登入資料沒有可填入此表單的內容。</string>
-    <string name="browser_extension_error_no_otp_field">Keyguard 在此頁面上找不到一次性驗證碼欄位。</string>
-    <string name="browser_extension_error_not_editable">此欄位為唯讀，因此 Keyguard 未填入。</string>
+    <string name="browser_extension_error_no_otp_field">KeyVault 在此頁面上找不到一次性驗證碼欄位。</string>
+    <string name="browser_extension_error_not_editable">此欄位為唯讀，因此 KeyVault 未填入。</string>
     <string name="browser_extension_error_field_opted_out">此頁面要求密碼管理工具不要填入此欄位。</string>
-    <string name="browser_extension_error_field_hidden">此頁面隱藏了該欄位，因此 Keyguard 未填入。</string>
+    <string name="browser_extension_error_field_hidden">此頁面隱藏了該欄位，因此 KeyVault 未填入。</string>
     <string name="browser_extension_error_field_off_screen">該欄位在畫面之外。請捲動到該欄位，然後再試一次。</string>
-    <string name="browser_extension_error_field_covered">頁面上有內容遮住了該欄位，因此 Keyguard 未填入。</string>
-    <string name="browser_extension_error_popup_covered">頁面遮住了 Keyguard。請關閉頁面上已開啟的內容，然後再試一次。</string>
-    <string name="browser_extension_error_popup_unavailable">請從瀏覽器工具列或擴充功能選單開啟 Keyguard。</string>
+    <string name="browser_extension_error_field_covered">頁面上有內容遮住了該欄位，因此 KeyVault 未填入。</string>
+    <string name="browser_extension_error_popup_covered">頁面遮住了 KeyVault。請關閉頁面上已開啟的內容，然後再試一次。</string>
+    <string name="browser_extension_error_popup_unavailable">請從瀏覽器工具列或擴充功能選單開啟 KeyVault。</string>
     <string name="browser_extension_error_frame_hidden">頁面隱藏或遮住了包含此欄位的框架。</string>
-    <string name="browser_extension_error_frame_unchecked">Keyguard 無法檢查此框架周圍的頁面，因此未填入。</string>
+    <string name="browser_extension_error_frame_unchecked">KeyVault 無法檢查此框架周圍的頁面，因此未填入。</string>
     <string name="browser_extension_error_page_changed">頁面已變更。請再試一次。</string>
     <!-- Browser extension: the integration in the app's settings and request log -->
     <string name="browser_extension_title">瀏覽器擴充功能</string>
@@ -4326,18 +4326,18 @@
     <string name="browser_extension_pairing_conflict">已儲存的瀏覽器身分識別不一致。請移除此配對，然後再次比對驗證碼。</string>
     <string name="browser_extension_pairing_pending">驗證尚未完成。請在同一個瀏覽器中再次比對驗證碼。如果您已重設其金鑰，請先移除此配對。</string>
     <string name="browser_extension_approval_pair_title">配對瀏覽器</string>
-    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g> 想要與 Keyguard 配對。</string>
-    <string name="browser_extension_approval_pair_message_unknown_app">有瀏覽器想要與 Keyguard 配對。</string>
+    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g> 想要與 KeyVault 配對。</string>
+    <string name="browser_extension_approval_pair_message_unknown_app">有瀏覽器想要與 KeyVault 配對。</string>
     <string name="browser_extension_approval_pair_code_note">僅在瀏覽器顯示相同的驗證碼時才核准。</string>
     <string name="browser_extension_approval_pair_name_label">瀏覽器名稱</string>
     <string name="browser_extension_approval_authorize_title">確認瀏覽器</string>
-    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g> 已重新啟動，並想要使用 Keyguard。</string>
-    <string name="browser_extension_approval_authorize_message_unknown_app">已配對的瀏覽器已重新啟動，並想要使用 Keyguard。</string>
-    <string name="browser_extension_approval_unverified">未驗證的連接器：Keyguard 無法檢查已連線的程式。</string>
+    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g> 已重新啟動，並想要使用 KeyVault。</string>
+    <string name="browser_extension_approval_authorize_message_unknown_app">已配對的瀏覽器已重新啟動，並想要使用 KeyVault。</string>
+    <string name="browser_extension_approval_unverified">未驗證的連接器：KeyVault 無法檢查已連線的程式。</string>
     <!-- Browser extension: the prompt line for an extension that connected over WebSocket, without the browser connector -->
-    <string name="browser_extension_approval_websocket">已透過 WebSocket 連線。Keyguard 無法驗證此瀏覽器。</string>
+    <string name="browser_extension_approval_websocket">已透過 WebSocket 連線。KeyVault 無法驗證此瀏覽器。</string>
     <!-- Browser extension: Firefox gives each extension a random origin over WebSocket, and Safari one origin for all extensions, so the origin names no extension -->
-    <string name="browser_extension_approval_unidentified_extension">Keyguard 無法識別此擴充功能。</string>
+    <string name="browser_extension_approval_unidentified_extension">KeyVault 無法識別此擴充功能。</string>
     <string name="browser_extension_approval_origin">擴充功能：<xliff:g id="origin" example="chrome-extension://abcdefghijklmnop/">%1$s</xliff:g></string>
     <string name="browser_extension_approval_fill_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> 想要在 <xliff:g id="site" example="https://example.com">%2$s</xliff:g> 上填入登入資料：</string>
     <string name="browser_extension_approval_identity_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> 想要在 <xliff:g id="site" example="https://example.com">%2$s</xliff:g> 上填入身份。</string>
@@ -4351,7 +4351,7 @@
     <string name="browser_extension_more_cards">顯示更多付款卡</string>
     <string name="browser_extension_vault_search_empty">找不到相符的項目</string>
     <string name="browser_extension_identities">身份</string>
-    <string name="browser_extension_identities_text">在 HTTPS 頁面上填入姓名、聯絡資訊和地址。每次填入都需在 Keyguard 中核准。</string>
+    <string name="browser_extension_identities_text">在 HTTPS 頁面上填入姓名、聯絡資訊和地址。每次填入都需在 KeyVault 中核准。</string>
     <string name="browser_extension_identities_empty">沒有可用於此表單的身份。</string>
     <string name="browser_extension_more_identities">顯示更多身份</string>
     <string name="browser_extension_identity_focus">請將焦點移至您要填入的地址或聯絡資訊區段中的欄位。</string>
@@ -4362,8 +4362,8 @@
     <string name="browser_extension_gpg_keys_empty">沒有可用的 GPG 金鑰。</string>
     <string name="browser_extension_card_incomplete">部分付款欄位無法填入。付款前請檢查表單。</string>
     <string name="browser_extension_approval_totp_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> 想要取得 <xliff:g id="site" example="https://example.com">%2$s</xliff:g> 的一次性密碼：</string>
-    <string name="browser_extension_approval_remember_note">Keyguard 會記住此項目在此網站的這項核准：<xliff:g id="duration" example="1 hour">%1$s</xliff:g>。</string>
-    <string name="browser_extension_approval_always_ask_note">Keyguard 每次都會詢問。</string>
+    <string name="browser_extension_approval_remember_note">KeyVault 會記住此項目在此網站的這項核准：<xliff:g id="duration" example="1 hour">%1$s</xliff:g>。</string>
+    <string name="browser_extension_approval_always_ask_note">KeyVault 每次都會詢問。</string>
     <string name="browser_extension_approval_reprompt_note">此項目每次都要求您驗證身分。</string>
     <string name="browser_extension_approval_top_site_note">此網站嵌入在 <xliff:g id="site" example="https://example.net">%1$s</xliff:g> 的頁面中。</string>
     <!-- Browser extension: the page that asks, when its host isn't the site that the prompt names -->
@@ -4385,8 +4385,8 @@
     <!-- Browser extension: the time left to pair over WebSocket, such as 4:59 or 42 (seconds) -->
     <string name="browser_extension_websocket_pair_open_text">已開放配對。剩餘時間：<xliff:g id="time" example="4:59">%1$s</xliff:g></string>
     <string name="browser_extension_connectors_title">瀏覽器連接器</string>
-    <string name="browser_extension_connectors_note">Keyguard 會為找到的每個瀏覽器安裝連接器。關閉瀏覽器即可移除其連接器。</string>
-    <string name="browser_extension_connectors_flatpak_note">不支援以 Snap 安裝的瀏覽器。在 Flatpak 中，Keyguard 會為其能看到原生訊息傳遞資料夾的每個瀏覽器安裝連接器。</string>
+    <string name="browser_extension_connectors_note">KeyVault 會為找到的每個瀏覽器安裝連接器。關閉瀏覽器即可移除其連接器。</string>
+    <string name="browser_extension_connectors_flatpak_note">不支援以 Snap 安裝的瀏覽器。在 Flatpak 中，KeyVault 會為其能看到原生訊息傳遞資料夾的每個瀏覽器安裝連接器。</string>
     <string name="browser_extension_connectors_windows_note">在 Windows 上，各瀏覽器共用連接器，因此一個開關即可控制全部瀏覽器。</string>
     <string name="browser_extension_connector_all_browsers">所有瀏覽器</string>
     <string name="browser_extension_connector_installed">已安裝</string>
@@ -4394,23 +4394,23 @@
     <string name="browser_extension_connector_needs_repair">需要修復</string>
     <!-- Browser extension: a note after the list of browser connectors, on macOS. "Connect over WebSocket" is the name of the switch below the list; Safari → Settings → Extensions is a path in Safari -->
     <string name="browser_extension_safari_note">Safari 不需要連接器：其擴充功能透過 WebSocket 連線。請在下方開啟「透過 WebSocket 連線」，並在 Safari → 設定 → 擴充功能中開啟此擴充功能。</string>
-    <string name="browser_extension_connector_error_host_missing">此 Keyguard 副本沒有瀏覽器連接器。請重新安裝 Keyguard。</string>
-    <!-- Windows doesn't start Keyguard's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
-    <string name="browser_extension_connector_error_host_alias">Windows 不會啟動 Keyguard 的瀏覽器連接器。請在 Windows 設定中開啟「應用程式執行別名」，為 Keyguard 開啟 <xliff:g id="alias" example="keyguard-browser-host.exe">%1$s</xliff:g>，然後再試一次。</string>
-    <string name="browser_extension_connector_error_browser_absent">Keyguard 找不到此瀏覽器。請先開啟一次瀏覽器，然後再試一次。</string>
-    <string name="browser_extension_connector_error_foreign_file">檔案 <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json">%1$s</xliff:g> 不是由 Keyguard 寫入的，因此未變動。請移除該檔案，然後再試一次。</string>
-    <string name="browser_extension_connector_error_unsupported">此版本的 Keyguard 無法安裝瀏覽器連接器。</string>
-    <string name="browser_extension_connector_error_unsafe_file">Keyguard 未變更 <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g>：它是連結、屬於其他使用者，或其他使用者可以變更它。</string>
-    <string name="browser_extension_connector_error_update_required">命令列工具與此版本的 Keyguard 不相符。請重新安裝 Keyguard。</string>
-    <string name="browser_extension_connector_error_failed">Keyguard 無法變更瀏覽器連接器：<xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
+    <string name="browser_extension_connector_error_host_missing">此 KeyVault 副本沒有瀏覽器連接器。請重新安裝 KeyVault。</string>
+    <!-- Windows doesn't start KeyVault's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
+    <string name="browser_extension_connector_error_host_alias">Windows 不會啟動 KeyVault 的瀏覽器連接器。請在 Windows 設定中開啟「應用程式執行別名」，為 KeyVault 開啟 <xliff:g id="alias" example="keyvault-browser-host.exe">%1$s</xliff:g>，然後再試一次。</string>
+    <string name="browser_extension_connector_error_browser_absent">KeyVault 找不到此瀏覽器。請先開啟一次瀏覽器，然後再試一次。</string>
+    <string name="browser_extension_connector_error_foreign_file">檔案 <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json">%1$s</xliff:g> 不是由 KeyVault 寫入的，因此未變動。請移除該檔案，然後再試一次。</string>
+    <string name="browser_extension_connector_error_unsupported">此版本的 KeyVault 無法安裝瀏覽器連接器。</string>
+    <string name="browser_extension_connector_error_unsafe_file">KeyVault 未變更 <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g>：它是連結、屬於其他使用者，或其他使用者可以變更它。</string>
+    <string name="browser_extension_connector_error_update_required">命令列工具與此版本的 KeyVault 不相符。請重新安裝 KeyVault。</string>
+    <string name="browser_extension_connector_error_failed">KeyVault 無法變更瀏覽器連接器：<xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
     <string name="browser_extension_pairings_title">已配對的瀏覽器</string>
-    <string name="browser_extension_pairings_error">Keyguard 無法變更已配對的瀏覽器。</string>
+    <string name="browser_extension_pairings_error">KeyVault 無法變更已配對的瀏覽器。</string>
     <string name="browser_extension_pairing_paired_at">配對時間：<xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_last_used_at">上次使用：<xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_connected">已連線</string>
     <string name="browser_extension_pairing_remove_title">要移除已配對的瀏覽器嗎？</string>
     <string name="browser_extension_autofill_windows_text">瀏覽器擴充功能與密碼金鑰</string>
-    <string name="browser_extension_pairing_remove_text">在您重新配對之前，<xliff:g id="name" example="Work laptop">%1$s</xliff:g> 無法使用 Keyguard。其開啟中的連線將會結束。</string>
+    <string name="browser_extension_pairing_remove_text">在您重新配對之前，<xliff:g id="name" example="Work laptop">%1$s</xliff:g> 無法使用 KeyVault。其開啟中的連線將會結束。</string>
     <!-- The Flathub build of a browser, on Linux -->
     <string name="browser_name_flatpak"><xliff:g id="browser" example="Google Chrome">%1$s</xliff:g> (Flatpak)</string>
     <!-- Browser extension: the passkeys that the desktop app serves to the browser -->
@@ -4421,7 +4421,7 @@
     <string name="browser_extension_passkey_rp_id">依賴方：<xliff:g id="rp_id" example="example.com">%1$s</xliff:g></string>
     <string name="browser_extension_approval_passkey_get_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> 想要使用密碼金鑰登入 <xliff:g id="site" example="https://example.com">%2$s</xliff:g>：</string>
     <string name="browser_extension_approval_passkey_create_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> 想要將 <xliff:g id="site" example="https://example.com">%2$s</xliff:g> 的密碼金鑰儲存至：</string>
-    <string name="browser_extension_approval_user_verification_note">此網站要求 Keyguard 驗證是您本人。</string>
+    <string name="browser_extension_approval_user_verification_note">此網站要求 KeyVault 驗證是您本人。</string>
     <!-- Browser extension: the relying party of the passkey, when it is of another site than the page -->
     <string name="browser_extension_approval_rp_id_note">此密碼金鑰屬於 <xliff:g id="rp_id" example="example.org">%1$s</xliff:g>。</string>
     <string name="cli_agent_history_request_browser_passkey_get">使用密碼金鑰登入</string>
@@ -4447,7 +4447,7 @@
     <string name="secret_scan_chip_in_vault">已在密碼庫中</string>
     <string name="secret_scan_empty_title">找不到純文字機密</string>
     <string name="secret_scan_scanned_folders">已掃描的資料夾：</string>
-    <string name="secret_scan_flatpak_note">Keyguard 在此處無法存取您的主目錄。請使用「新增資料夾」選擇要搜尋的位置。</string>
+    <string name="secret_scan_flatpak_note">KeyVault 在此處無法存取您的主目錄。請使用「新增資料夾」選擇要搜尋的位置。</string>
     <string name="secret_scan_import_account_title">匯入至</string>
     <string name="secret_scan_passphrase_message"><xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> 已加密。取消即可略過此金鑰。</string>
     <string name="secret_scan_passphrase_wrong_message"><xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> 的密碼短語不正確。取消即可略過此金鑰。</string>

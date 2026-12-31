@@ -1,12 +1,12 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.android-library")
+    id("keyvault.quality")
+    id("keyvault.android-library")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
 }
 
 android {
-    namespace = "com.artemchep.keyguard.feature.qr.scanner"
+    namespace = "com.mahdiwafy.keyvault.feature.qr.scanner"
 }
 
 dependencies {

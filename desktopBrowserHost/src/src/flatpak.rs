@@ -1,9 +1,9 @@
 //! The connector in the Flatpak sandbox of a browser, which usually reaches
 //! the agent only through the socket next to itself.
-use keyguard_cli_protocol::browser::Channel;
+use keyvault_cli_protocol::browser::Channel;
 use std::path::{Path, PathBuf};
 
-/// Where Flatpak mounts the app that a sandbox runs. Keyguard's own Flatpak
+/// Where Flatpak mounts the app that a sandbox runs. KeyVault's own Flatpak
 /// starts its bundled connector from there, for the browsers outside of
 /// sandboxes, and a browser's sandbox never has a copy there.
 const FLATPAK_APP: &str = "/app";
@@ -13,7 +13,7 @@ const FLATPAK_APP: &str = "/app";
 /// socket of that channel next to it, as the copy's file name tells. The
 /// sandbox sees only some of the user's files, so the agent listens next to
 /// each copy it serves. Elsewhere, and for the bundled connector in
-/// Keyguard's own sandbox, the connector finds the agent as the CLI does.
+/// KeyVault's own sandbox, the connector finds the agent as the CLI does.
 ///
 /// The browser's app ID does not matter: whatever can write to the folder of
 /// the copy can replace the copy too, and the extension reaches the app end
@@ -38,7 +38,7 @@ pub(crate) fn current_flatpak_browser_socket() -> Option<(PathBuf, Channel)> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use keyguard_cli_protocol::browser::flatpak;
+    use keyvault_cli_protocol::browser::flatpak;
 
     /// The release channel's copy, and its socket.
     const COPY: &str = Channel::Production.host_copy();
@@ -54,12 +54,12 @@ mod tests {
         );
         // The copy of a development build finds its own agent.
         assert_eq!(
-            flatpak_browser_socket(&firefox.join("keyguard-browser-host-dev"), true),
-            Some((firefox.join("keyguard-browser-host-dev.sock"), Channel::Dev))
+            flatpak_browser_socket(&firefox.join("keyvault-browser-host-dev"), true),
+            Some((firefox.join("keyvault-browser-host-dev.sock"), Channel::Dev))
         );
         // Whichever folder the copy is in, and whichever browser runs it:
         // a fork of Firefox that reads Firefox's folder, or a browser that
-        // Keyguard has no folder for.
+        // KeyVault has no folder for.
         for folder in [
             flatpak::CHROME.manifests(home),
             home.join(".var/app/app.zen_browser.zen/.mozilla/native-messaging-hosts"),
@@ -78,13 +78,13 @@ mod tests {
             // Outside a sandbox, such as the AppImage's copy.
             (firefox.join(COPY), false),
             (
-                PathBuf::from("/home/me/.local/share/keyguard").join(COPY),
+                PathBuf::from("/home/me/.local/share/keyvault").join(COPY),
                 false,
             ),
-            // The bundled connector in Keyguard's own sandbox, which has the
+            // The bundled connector in KeyVault's own sandbox, which has the
             // file name of the release channel's copy.
             (PathBuf::from("/app/bin").join(COPY), true),
-            (PathBuf::from("/app/bin/keyguard-browser-host-dev"), true),
+            (PathBuf::from("/app/bin/keyvault-browser-host-dev"), true),
             // Not a copy.
             (firefox.join("other-host"), true),
             (firefox.join(SOCKET), true),

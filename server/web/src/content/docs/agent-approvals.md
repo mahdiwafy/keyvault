@@ -1,6 +1,6 @@
 ---
 title: Agent approvals
-description: "How long Keyguard remembers an approval for the SSH and GPG agents, the command line, MCP and the browser extension, and who can reuse it."
+description: "How long KeyVault remembers an approval for the SSH and GPG agents, the command line, MCP and the browser extension, and who can reuse it."
 section: developer
 type: concept
 order: 30
@@ -9,12 +9,12 @@ related: [ssh-agent, gpg-agent, environments, cli, coding-agents, browser-extens
 ---
 
 An approval lets a caller use a key or environment from your vault. The window
-sets how long Keyguard remembers an approval, and the scope sets which callers
+sets how long KeyVault remembers an approval, and the scope sets which callers
 can reuse it.
 
 ## Approval prompt
 
-When a caller asks to use a key, Keyguard shows which app wants which key. A
+When a caller asks to use a key, KeyVault shows which app wants which key. A
 request for an environment shows **Environment access request**, the caller,
 and what it asks for. For MCP, the client's name is marked as unverified,
 because the client reports it itself.
@@ -63,7 +63,7 @@ approval. The default is **Per application, isolated by terminal session**.
 A new command usually opens a new process and connection, so the first two
 scopes ask again, even in the same tab.
 
-The terminal columns apply to Linux and macOS. If Keyguard can't verify the
+The terminal columns apply to Linux and macOS. If KeyVault can't verify the
 caller, an approval covers only the current connection, for both agents.
 
 Except with **Never ask**, some [SSH agent](/docs/ssh-agent/) requests, mostly
@@ -71,7 +71,7 @@ forwarded, always ask.
 
 ## Command-line approvals
 
-A `keyguard run` approval covers one environment in one terminal tab or pane.
+A `keyvault run` approval covers one environment in one terminal tab or pane.
 Any later command in that tab gets the environment without a prompt, including
 a coding agent started there. Each tmux pane and split pane counts as its own
 tab.
@@ -81,14 +81,14 @@ hours at most. Locking or unlocking the vault ends it, as does turning
 command-line access, MCP or a local .env file on or off. Changing the
 environment or an item it references also ends it.
 
-Unless the window is **Never ask**, Keyguard asks for every run on Windows,
+Unless the window is **Never ask**, KeyVault asks for every run on Windows,
 outside a terminal, such as an IDE task, and on Linux kernels older than
 6.5. These can't identify a terminal tab.
 
 ## MCP and local .env file approvals
 
-Each running `keyguard mcp` process is one client. It first needs the
-**Connect to Keyguard** approval, which also lets it list environments. Then
+Each running `keyvault mcp` process is one client. It first needs the
+**Connect to KeyVault** approval, which also lets it list environments. Then
 each kind of request needs its own approval, for one environment or path.
 Creating environments is approved per account. A new process asks again.
 
@@ -106,7 +106,7 @@ after its environment or a referenced item changes.
 | --- | --- | --- |
 | Linux, macOS | All four scopes | All four scopes |
 | Windows | Three scopes, without the terminal-isolated one. **Per application** is the default, and its approvals last while the detected app runs. | No **Approval scope** setting. An approval covers one connection. |
-| Android, Termux helper | No **Approval scope** setting. An approval covers the verified app, or the current connection if Keyguard can't verify the app. | Same as the SSH agent |
+| Android, Termux helper | No **Approval scope** setting. An approval covers the verified app, or the current connection if KeyVault can't verify the app. | Same as the SSH agent |
 | Android, other apps | Approval windows and scopes don't apply | Same as the SSH agent |
 
 The native macOS app lacks the command-line and MCP **Remember approvals** and

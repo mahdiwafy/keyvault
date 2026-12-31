@@ -12,8 +12,8 @@ use std::time::Duration;
 
 use common::*;
 use common::{peer_id as tag, room_id as slot_id};
-use keyguard_relay::config::{FreeInodes, FreeSpace, MailboxConfig, Timeouts};
-use keyguard_relay::{
+use keyvault_relay::config::{FreeInodes, FreeSpace, MailboxConfig, Timeouts};
+use keyvault_relay::{
     Config, MAILBOX_BATCH_ITEMS, MAILBOX_BATCH_SLOTS, MAILBOX_MAX_QUEUE_BYTES,
     MAILBOX_QUEUE_SLOT_BYTES, MAILBOX_QUEUE_SLOT_ITEMS,
 };
@@ -40,7 +40,7 @@ impl Fixture {
     async fn start(config: Config) -> Self {
         let relay = Relay::start(config).await;
         relay
-            .wait_for_metric("keyguard_relay_mailbox_available", 1.0)
+            .wait_for_metric("keyvault_relay_mailbox_available", 1.0)
             .await;
         let client = relay.connect().await;
         let ticket = client.welcome["ticket"]
@@ -75,8 +75,8 @@ impl Fixture {
     ) -> HttpResponse {
         let item = slot_id(item);
         let mut all = vec![
-            ("X-Keyguard-Ticket", self.ticket.as_str()),
-            ("X-Keyguard-Item", item.as_str()),
+            ("X-KeyVault-Ticket", self.ticket.as_str()),
+            ("X-KeyVault-Item", item.as_str()),
         ];
         all.extend_from_slice(headers);
         self.relay
@@ -99,7 +99,7 @@ impl Fixture {
                 "POST",
                 &format!("/v1/mailbox/queue/{path}"),
                 &[
-                    ("X-Keyguard-Ticket", self.ticket.as_str()),
+                    ("X-KeyVault-Ticket", self.ticket.as_str()),
                     ("Content-Type", "application/json"),
                 ],
                 &body.to_string(),
@@ -118,7 +118,7 @@ impl Fixture {
         let answer = self.put(slot, body).await;
         assert_eq!(answer.status, 204, "{}", answer.body);
         assert_eq!(
-            answer.header("x-keyguard-entry"),
+            answer.header("x-keyvault-entry"),
             Some(entry_of(body).as_str())
         );
     }
@@ -157,7 +157,7 @@ impl Fixture {
     fn raw_put(&self, slot: u8, extra: &str) -> String {
         format!(
             "PUT /v1/mailbox/queue HTTP/1.1\r\nHost: relay\r\nConnection: close\r\n\
-             X-Keyguard-Ticket: {}\r\nX-Keyguard-Item: {}\r\n{extra}\r\n",
+             X-KeyVault-Ticket: {}\r\nX-KeyVault-Item: {}\r\n{extra}\r\n",
             self.ticket,
             slot_id(slot),
         )
@@ -263,21 +263,21 @@ async fn items_are_added_listed_fetched_and_deleted() {
     let put = relay.put(1, "first").await;
     assert_eq!(put.status, 204, "{}", put.body);
     assert_eq!(
-        put.header("x-keyguard-entry"),
+        put.header("x-keyvault-entry"),
         Some(entry_of("first").as_str())
     );
     assert_eq!(
-        put.header("x-keyguard-expires"),
+        put.header("x-keyvault-expires"),
         Some(week.to_string().as_str())
     );
     assert_eq!(put.header("cache-control"), Some("no-store"));
     let short = relay
-        .put_with(1, "second", &[("X-Keyguard-Ttl", "600")])
+        .put_with(1, "second", &[("X-KeyVault-Ttl", "600")])
         .await;
     assert_eq!(short.status, 204);
     let hour = clock.now() + 600;
     assert_eq!(
-        short.header("x-keyguard-expires"),
+        short.header("x-keyvault-expires"),
         Some(hour.to_string().as_str())
     );
     // All in the same second: the order is the order they came in.
@@ -301,7 +301,7 @@ async fn items_are_added_listed_fetched_and_deleted() {
     );
     assert_eq!(fetched.header("content-length"), Some("6"));
     assert_eq!(
-        fetched.header("x-keyguard-expires"),
+        fetched.header("x-keyvault-expires"),
         Some(hour.to_string().as_str())
     );
     assert_eq!(fetched.header("cache-control"), Some("no-store"));
@@ -322,11 +322,11 @@ async fn items_are_added_listed_fetched_and_deleted() {
     let again = relay.put(1, "first").await;
     assert_eq!(again.status, 204);
     assert_eq!(
-        again.header("x-keyguard-entry"),
+        again.header("x-keyvault-entry"),
         Some(entry_of("first").as_str())
     );
     assert_eq!(
-        again.header("x-keyguard-expires"),
+        again.header("x-keyvault-expires"),
         Some(week.to_string().as_str())
     );
     // Another body is another item, listed last.
@@ -390,7 +390,7 @@ async fn a_slot_holds_64_items_and_4_mib() {
     assert_eq!(relay.list(4).await, []);
     assert_eq!(
         relay
-            .metric("keyguard_relay_mailbox_requests_total{op=\"put\",result=\"slot_full\"}")
+            .metric("keyvault_relay_mailbox_requests_total{op=\"put\",result=\"slot_full\"}")
             .await,
         3.0
     );
@@ -414,7 +414,7 @@ async fn slots_and_kinds_do_not_see_each_other() {
 
     // State and blob items under the same 32 bytes as the slots.
     let tag = tag(1);
-    let headers = [("X-Keyguard-Tag", tag.as_str())];
+    let headers = [("X-KeyVault-Tag", tag.as_str())];
     for (kind, item) in [("state", 1), ("blob", 2)] {
         let put = relay.request("PUT", kind, item, &headers, kind).await;
         assert_eq!(put.status, 204, "{}", put.body);
@@ -452,7 +452,7 @@ async fn expired_items_are_not_listed_or_fetched_and_free_their_room() {
     let clock = TestClock::install(&mut config);
     let relay = Fixture::start(config).await;
     let short = relay
-        .put_with(1, "short", &[("X-Keyguard-Ttl", "60")])
+        .put_with(1, "short", &[("X-KeyVault-Ttl", "60")])
         .await;
     assert_eq!(short.status, 204);
     for n in 0..63 {
@@ -471,13 +471,13 @@ async fn expired_items_are_not_listed_or_fetched_and_free_their_room() {
     relay
         .relay
         .wait_for_metric(
-            "keyguard_relay_mailbox_evictions_total{reason=\"expired\"}",
+            "keyvault_relay_mailbox_evictions_total{reason=\"expired\"}",
             1.0,
         )
         .await;
     relay
         .relay
-        .wait_for_metric("keyguard_relay_mailbox_items{kind=\"queue\"}", 64.0)
+        .wait_for_metric("keyvault_relay_mailbox_items{kind=\"queue\"}", 64.0)
         .await;
     // The expired file goes in a blocking job, maybe after the metrics.
     wait_for_files(&dir.path().join("queue"), 64).await;
@@ -501,7 +501,7 @@ async fn a_connection_in_no_room_uses_the_queue_with_its_welcome_ticket() {
     relay.add(1, "from no room").await;
     // State and blob still need a room.
     let tag = tag(1);
-    let state = [("X-Keyguard-Tag", tag.as_str())];
+    let state = [("X-KeyVault-Tag", tag.as_str())];
     let put_state = async |relay: &Fixture| relay.request("PUT", "state", 2, &state, "state").await;
     expect_refusal(&put_state(&relay).await, 403, "ticket_required");
 
@@ -524,8 +524,8 @@ async fn a_connection_in_no_room_uses_the_queue_with_its_welcome_ticket() {
     server.wait_for_metrics(0, 0).await;
     let slot = slot_id(1);
     let headers = [
-        ("X-Keyguard-Ticket", ticket.as_str()),
-        ("X-Keyguard-Item", slot.as_str()),
+        ("X-KeyVault-Ticket", ticket.as_str()),
+        ("X-KeyVault-Item", slot.as_str()),
     ];
     let answer = server.http("GET", "/v1/mailbox/queue", &headers).await;
     expect_refusal(&answer, 403, "ticket_required");
@@ -539,8 +539,8 @@ async fn a_connection_in_no_room_uses_the_queue_with_its_welcome_ticket() {
     let ticket = other.welcome["ticket"].as_str().unwrap();
     assert_ne!(ticket, headers[0].1);
     let headers = [
-        ("X-Keyguard-Ticket", ticket),
-        ("X-Keyguard-Item", slot.as_str()),
+        ("X-KeyVault-Ticket", ticket),
+        ("X-KeyVault-Item", slot.as_str()),
     ];
     let answer = server.http("GET", "/v1/mailbox/queue", &headers).await;
     assert_eq!(answer.status, 200);
@@ -568,7 +568,7 @@ async fn trimming_under_pressure_keeps_queue_items() {
     let tag = tag(1);
     for (kind, item) in [("blob", 1), ("state", 2), ("blob", 3)] {
         let put = relay
-            .request("PUT", kind, item, &[("X-Keyguard-Tag", &tag)], &kilobyte)
+            .request("PUT", kind, item, &[("X-KeyVault-Tag", &tag)], &kilobyte)
             .await;
         assert_eq!(put.status, 204, "{}", put.body);
     }
@@ -583,7 +583,7 @@ async fn trimming_under_pressure_keeps_queue_items() {
     relay
         .relay
         .wait_for_metric(
-            "keyguard_relay_mailbox_evictions_total{reason=\"pressure\"}",
+            "keyvault_relay_mailbox_evictions_total{reason=\"pressure\"}",
             3.0,
         )
         .await;
@@ -598,13 +598,13 @@ async fn trimming_under_pressure_keeps_queue_items() {
     }
     assert_eq!(
         relay
-            .metric("keyguard_relay_mailbox_items{kind=\"queue\"}")
+            .metric("keyvault_relay_mailbox_items{kind=\"queue\"}")
             .await,
         2.0
     );
     assert_eq!(
         relay
-            .metric("keyguard_relay_mailbox_bytes{kind=\"queue\"}")
+            .metric("keyvault_relay_mailbox_bytes{kind=\"queue\"}")
             .await,
         2_000.0
     );
@@ -633,7 +633,7 @@ fn network(n: u8) -> String {
 async fn put_state(relay: &Fixture, item: u8, body: &str) -> HttpResponse {
     let tag = tag(1);
     relay
-        .request("PUT", "state", item, &[("X-Keyguard-Tag", &tag)], body)
+        .request("PUT", "state", item, &[("X-KeyVault-Tag", &tag)], body)
         .await
 }
 
@@ -725,7 +725,7 @@ async fn a_restart_finds_every_slot_in_the_same_order() {
     );
     assert_eq!(
         relay
-            .metric("keyguard_relay_mailbox_items{kind=\"queue\"}")
+            .metric("keyvault_relay_mailbox_items{kind=\"queue\"}")
             .await,
         5.0
     );
@@ -742,7 +742,7 @@ async fn requests_need_the_token_a_ticket_a_slot_and_well_formed_headers() {
     })
     .await;
     relay
-        .wait_for_metric("keyguard_relay_mailbox_available", 1.0)
+        .wait_for_metric("keyvault_relay_mailbox_available", 1.0)
         .await;
     let client = Client::welcomed(relay.try_connect("", Some(token)).await.unwrap()).await;
     let ticket = client.welcome["ticket"].as_str().unwrap().to_owned();
@@ -763,16 +763,16 @@ async fn requests_need_the_token_a_ticket_a_slot_and_well_formed_headers() {
     };
     let valid = vec![
         ("Authorization", bearer.clone()),
-        ("X-Keyguard-Ticket", ticket.clone()),
-        ("X-Keyguard-Item", slot.clone()),
+        ("X-KeyVault-Ticket", ticket.clone()),
+        ("X-KeyVault-Item", slot.clone()),
     ];
 
     let answer = request(
         "GET",
         "queue".to_owned(),
         vec![
-            ("X-Keyguard-Ticket", ticket.clone()),
-            ("X-Keyguard-Item", slot.clone()),
+            ("X-KeyVault-Ticket", ticket.clone()),
+            ("X-KeyVault-Item", slot.clone()),
         ],
     )
     .await;
@@ -780,9 +780,9 @@ async fn requests_need_the_token_a_ticket_a_slot_and_well_formed_headers() {
     for ticket in [None, Some(format!("{ticket}0")), Some(peer_id(9))] {
         let mut headers = vec![
             ("Authorization", bearer.clone()),
-            ("X-Keyguard-Item", slot.clone()),
+            ("X-KeyVault-Item", slot.clone()),
         ];
-        headers.extend(ticket.map(|ticket| ("X-Keyguard-Ticket", ticket)));
+        headers.extend(ticket.map(|ticket| ("X-KeyVault-Ticket", ticket)));
         expect_refusal(
             &request("PUT", "queue".to_owned(), headers).await,
             403,
@@ -796,9 +796,9 @@ async fn requests_need_the_token_a_ticket_a_slot_and_well_formed_headers() {
     ] {
         let mut headers = vec![
             ("Authorization", bearer.clone()),
-            ("X-Keyguard-Ticket", ticket.clone()),
+            ("X-KeyVault-Ticket", ticket.clone()),
         ];
-        headers.extend(item.map(|item| ("X-Keyguard-Item", item)));
+        headers.extend(item.map(|item| ("X-KeyVault-Item", item)));
         for (method, path) in [
             ("PUT", "queue".to_owned()),
             ("GET", format!("queue/{entry}")),
@@ -824,8 +824,8 @@ async fn requests_need_the_token_a_ticket_a_slot_and_well_formed_headers() {
     // An upload names no tag, and has a decimal lifetime.
     let tag = tag(1);
     for extra in [
-        ("X-Keyguard-Tag", tag),
-        ("X-Keyguard-Ttl", "soon".to_owned()),
+        ("X-KeyVault-Tag", tag),
+        ("X-KeyVault-Ttl", "soon".to_owned()),
     ] {
         let mut headers = valid.clone();
         headers.push(extra);
@@ -836,7 +836,7 @@ async fn requests_need_the_token_a_ticket_a_slot_and_well_formed_headers() {
     let raw = |extra: &str| {
         format!(
             "PUT /v1/mailbox/queue HTTP/1.1\r\nHost: relay\r\nConnection: close\r\n\
-             Authorization: {bearer}\r\nX-Keyguard-Ticket: {ticket}\r\nX-Keyguard-Item: {slot}\r\n\
+             Authorization: {bearer}\r\nX-KeyVault-Ticket: {ticket}\r\nX-KeyVault-Item: {slot}\r\n\
              {extra}\r\n"
         )
     };
@@ -887,27 +887,27 @@ async fn metrics_count_the_kind_and_its_requests_without_ids() {
     assert_eq!(relay.delete(1, &entry_of("first")).await.status, 204);
     let metrics = relay.relay.metrics().await;
     for (name, value) in [
-        ("keyguard_relay_mailbox_items{kind=\"queue\"}", 1.0),
-        ("keyguard_relay_mailbox_bytes{kind=\"queue\"}", 6.0),
-        ("keyguard_relay_mailbox_items{kind=\"state\"}", 0.0),
+        ("keyvault_relay_mailbox_items{kind=\"queue\"}", 1.0),
+        ("keyvault_relay_mailbox_bytes{kind=\"queue\"}", 6.0),
+        ("keyvault_relay_mailbox_items{kind=\"state\"}", 0.0),
         (
-            "keyguard_relay_mailbox_requests_total{op=\"put\",result=\"ok\"}",
+            "keyvault_relay_mailbox_requests_total{op=\"put\",result=\"ok\"}",
             2.0,
         ),
         (
-            "keyguard_relay_mailbox_requests_total{op=\"list\",result=\"ok\"}",
+            "keyvault_relay_mailbox_requests_total{op=\"list\",result=\"ok\"}",
             1.0,
         ),
         (
-            "keyguard_relay_mailbox_requests_total{op=\"get\",result=\"ok\"}",
+            "keyvault_relay_mailbox_requests_total{op=\"get\",result=\"ok\"}",
             1.0,
         ),
         (
-            "keyguard_relay_mailbox_requests_total{op=\"get\",result=\"not_found\"}",
+            "keyvault_relay_mailbox_requests_total{op=\"get\",result=\"not_found\"}",
             1.0,
         ),
         (
-            "keyguard_relay_mailbox_requests_total{op=\"delete\",result=\"ok\"}",
+            "keyvault_relay_mailbox_requests_total{op=\"delete\",result=\"ok\"}",
             1.0,
         ),
     ] {
@@ -1015,14 +1015,14 @@ async fn a_failed_storage_probe_keeps_queue_items() {
     relay.add(1, "kept").await;
     let tag = tag(1);
     let blob = relay
-        .request("PUT", "blob", 2, &[("X-Keyguard-Tag", &tag)], "blob")
+        .request("PUT", "blob", 2, &[("X-KeyVault-Tag", &tag)], "blob")
         .await;
     assert_eq!(blob.status, 204);
 
     failing.store(true, Ordering::Relaxed);
     relay
         .relay
-        .wait_for_metric("keyguard_relay_mailbox_available", 0.0)
+        .wait_for_metric("keyvault_relay_mailbox_available", 0.0)
         .await;
     let answer = relay.request("GET", "queue", 1, &[], "").await;
     expect_refusal(&answer, 503, "storage_unavailable");
@@ -1035,7 +1035,7 @@ async fn a_failed_storage_probe_keeps_queue_items() {
     failing.store(false, Ordering::Relaxed);
     relay
         .relay
-        .wait_for_metric("keyguard_relay_mailbox_available", 1.0)
+        .wait_for_metric("keyvault_relay_mailbox_available", 1.0)
         .await;
     assert_eq!(relay.list(1).await.len(), 1);
     let fetched = relay.fetch(1, &entry_of("kept")).await;
@@ -1069,19 +1069,19 @@ async fn a_queue_item_that_cannot_be_read_keeps_the_store_unavailable() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_mailbox_available"),
+            .metric("keyvault_relay_mailbox_available"),
         0.0
     );
     assert!(item.exists());
 
     set_mode(&item, 0o644);
     relay
-        .wait_for_metric("keyguard_relay_mailbox_available", 1.0)
+        .wait_for_metric("keyvault_relay_mailbox_available", 1.0)
         .await;
     let client = relay.connect().await;
     let ticket = client.welcome["ticket"].as_str().unwrap();
     let slot = slot_id(1);
-    let headers = [("X-Keyguard-Ticket", ticket), ("X-Keyguard-Item", &slot)];
+    let headers = [("X-KeyVault-Ticket", ticket), ("X-KeyVault-Item", &slot)];
     let path = format!("/v1/mailbox/queue/{}", entry_of("unreadable for a while"));
     let fetched = relay.http("GET", &path, &headers).await;
     assert_eq!(fetched.status, 200, "{}", fetched.body);
@@ -1097,7 +1097,7 @@ async fn the_previous_version_finds_no_queue_items_where_it_reads() {
     let tag = tag(1);
     for (kind, item) in [("state", 1), ("blob", 2)] {
         let put = relay
-            .request("PUT", kind, item, &[("X-Keyguard-Tag", &tag)], kind)
+            .request("PUT", kind, item, &[("X-KeyVault-Tag", &tag)], kind)
             .await;
         assert_eq!(put.status, 204, "{}", put.body);
     }
@@ -1157,7 +1157,7 @@ async fn a_delete_that_cannot_remove_the_file_answers_503() {
     assert_eq!(relay.list(1).await.len(), 1);
     assert_eq!(
         relay
-            .metric("keyguard_relay_mailbox_items{kind=\"queue\"}")
+            .metric("keyvault_relay_mailbox_items{kind=\"queue\"}")
             .await,
         1.0
     );
@@ -1169,7 +1169,7 @@ async fn a_delete_that_cannot_remove_the_file_answers_503() {
     assert_eq!(files_in(&queue).len(), 0);
     assert_eq!(
         relay
-            .metric("keyguard_relay_mailbox_items{kind=\"queue\"}")
+            .metric("keyvault_relay_mailbox_items{kind=\"queue\"}")
             .await,
         0.0
     );
@@ -1191,7 +1191,7 @@ async fn a_limit_that_falls_during_an_upload_refuses_the_item() {
     capacity.store(0, Ordering::Relaxed);
     relay
         .relay
-        .wait_for_metric("keyguard_relay_mailbox_limit_bytes", 0.0)
+        .wait_for_metric("keyvault_relay_mailbox_limit_bytes", 0.0)
         .await;
     let answer = finish_upload(upload, &body, 500).await;
     expect_refusal(&answer, 507, "storage_full");
@@ -1224,8 +1224,8 @@ async fn heartbeats_alone_keep_a_queue_ticket_open() {
     relay.add(1, "pongs only").await;
     let slot = slot_id(1);
     let headers = [
-        ("X-Keyguard-Ticket", joined_ticket.as_str()),
-        ("X-Keyguard-Item", slot.as_str()),
+        ("X-KeyVault-Ticket", joined_ticket.as_str()),
+        ("X-KeyVault-Item", slot.as_str()),
     ];
     let listed = relay.relay.http("GET", "/v1/mailbox/queue", &headers).await;
     assert_eq!(listed.status, 200, "{}", listed.body);
@@ -1268,7 +1268,7 @@ async fn malformed_and_expired_orders_do_not_block_new_queue_items() {
         let mut config = queue_config(dir.path());
         let clock = TestClock::install(&mut config);
         let relay = Fixture::start(config.clone()).await;
-        let reply = relay.put_with(1, "last", &[("X-Keyguard-Ttl", "60")]).await;
+        let reply = relay.put_with(1, "last", &[("X-KeyVault-Ttl", "60")]).await;
         assert_eq!(reply.status, 204);
         relay.stop().await;
         let [item] = files_in(&dir.path().join("queue")).try_into().unwrap();
@@ -1296,23 +1296,23 @@ async fn an_upload_slower_than_its_lifetime_is_stored_live() {
     let clock = TestClock::install(&mut config);
     let relay = Fixture::start(config).await;
     let body = "slow";
-    let upload = start_upload(&relay, dir.path(), 1, body, 2, "X-Keyguard-Ttl: 60\r\n").await;
+    let upload = start_upload(&relay, dir.path(), 1, body, 2, "X-KeyVault-Ttl: 60\r\n").await;
     clock.advance(100);
     let answer = finish_upload(upload, body, 2).await;
     assert_eq!(answer.status, 204, "{}", answer.body);
     let expires = clock.now() + 60;
     assert_eq!(
-        answer.header("x-keyguard-expires"),
+        answer.header("x-keyvault-expires"),
         Some(expires.to_string().as_str())
     );
     assert_eq!(relay.list(1).await, [(entry_of(body), 4, expires)]);
 
     // A body the slot holds keeps its first expiry.
     clock.advance(30);
-    let again = relay.put_with(1, body, &[("X-Keyguard-Ttl", "600")]).await;
+    let again = relay.put_with(1, body, &[("X-KeyVault-Ttl", "600")]).await;
     assert_eq!(again.status, 204);
     assert_eq!(
-        again.header("x-keyguard-expires"),
+        again.header("x-keyvault-expires"),
         Some(expires.to_string().as_str())
     );
     relay.stop().await;
@@ -1325,7 +1325,7 @@ async fn a_clock_set_back_does_not_put_a_slot_past_its_cap() {
     let clock = TestClock::install(&mut config);
     let relay = Fixture::start(config).await;
     let short = relay
-        .put_with(1, "short", &[("X-Keyguard-Ttl", "60")])
+        .put_with(1, "short", &[("X-KeyVault-Ttl", "60")])
         .await;
     assert_eq!(short.status, 204);
     for n in 0..63 {
@@ -1484,7 +1484,7 @@ async fn a_batch_takes_post_well_formed_names_and_a_ticket() {
     // Over the body cap, before it is read.
     let head = format!(
         "POST /v1/mailbox/queue/list HTTP/1.1\r\nHost: relay\r\nConnection: close\r\n\
-         X-Keyguard-Ticket: {}\r\nContent-Length: 65537\r\n\r\n",
+         X-KeyVault-Ticket: {}\r\nContent-Length: 65537\r\n\r\n",
         relay.ticket,
     );
     expect_refusal(&relay.relay.raw_http(&head).await, 413, "item_too_big");
@@ -1530,5 +1530,5 @@ async fn a_volume_short_of_inodes_refuses_new_items_and_keeps_serving() {
     assert_eq!(relay.delete(1, &entry_of("one")).await.status, 204);
     let put = relay.put_from(1, "four", &network(4)).await;
     assert_eq!(put.status, 204, "{}", put.body);
-    assert_eq!(relay.metric("keyguard_relay_mailbox_available").await, 1.0);
+    assert_eq!(relay.metric("keyvault_relay_mailbox_available").await, 1.0);
 }

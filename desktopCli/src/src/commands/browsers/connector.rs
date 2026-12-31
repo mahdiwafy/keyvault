@@ -1,16 +1,16 @@
 //! Installs, repairs, reports and removes the manifests that let browsers
-//! start Keyguard's connector.
+//! start KeyVault's connector.
 use super::{
     BrowsersError, alias,
     locations::{Browser, Context, Location, Packaging},
     registry::Registry,
 };
 use anyhow::{Context as _, Result, anyhow, ensure};
-use keyguard_agent_setup::{
+use keyvault_agent_setup::{
     FileLock, check_safe_path, open_safe_file, read_safe_text, read_text_file, wait_for_lock,
     write_safe_file,
 };
-use keyguard_cli_protocol::{
+use keyvault_cli_protocol::{
     browser::{Channel, FIREFOX_EXTENSIONS},
     executable::Contents,
 };
@@ -24,11 +24,11 @@ use std::{
     time::Duration,
 };
 
-const DESCRIPTION: &str = "Keyguard browser extension connector";
+const DESCRIPTION: &str = "KeyVault browser extension connector";
 
-/// The first lines of each wrapper that Keyguard writes.
+/// The first lines of each wrapper that KeyVault writes.
 const WRAPPER_HEADER: &str = "#!/bin/sh\n\
-    # Written by Keyguard: starts its browser extension connector in the Flatpak sandbox.\n";
+    # Written by KeyVault: starts its browser extension connector in the Flatpak sandbox.\n";
 
 /// The version of the report's format.
 const REPORT_VERSION: u32 = 1;
@@ -265,7 +265,7 @@ pub(crate) fn install(
     report(&command, registry)
 }
 
-/// Removes Keyguard's manifests, wrappers, copies of the connector and keys
+/// Removes KeyVault's manifests, wrappers, copies of the connector and keys
 /// of the `selected` browsers, or of every browser. Never removes a
 /// browser's directories. Reports like [`status`].
 pub(crate) fn uninstall(
@@ -342,7 +342,7 @@ pub(crate) fn uninstall(
 /// manifest that starts it. Fails after [`LOCK_WAIT`].
 fn lock(context: &Context) -> Result<FileLock> {
     wait_for_lock(&context.lock_file(), LOCK_WAIT)?
-        .ok_or_else(|| anyhow!("another `keyguard browsers` command is running; try again"))
+        .ok_or_else(|| anyhow!("another `keyvault browsers` command is running; try again"))
 }
 
 /// Fails for a browser that `--browser` names, but that this OS doesn't
@@ -358,7 +358,7 @@ fn ensure_of_this_os(context: &Context, selected: &[Browser]) -> Result<()> {
     Ok(())
 }
 
-/// Whether Keyguard put the file at a Flatpak browser's `copy` there: its
+/// Whether KeyVault put the file at a Flatpak browser's `copy` there: its
 /// manifest next to it, which holds `manifest`, starts it, or it is a copy
 /// of the bundled connector. The browser, or the user, may have put another
 /// file with its name there.
@@ -366,7 +366,7 @@ fn owns_copy(command: &Command, manifest: Option<&str>, copy: &Path) -> bool {
     starts(command.channel, manifest, copy) || is_copy(command, copy)
 }
 
-/// Whether Keyguard's manifest of `channel`, which holds `manifest`, starts
+/// Whether KeyVault's manifest of `channel`, which holds `manifest`, starts
 /// `path`.
 fn starts(channel: Channel, manifest: Option<&str>, path: &Path) -> bool {
     manifest.is_some_and(|text| manifest_host(channel, text).as_deref() == path.to_str())
@@ -435,7 +435,7 @@ fn is_current(
     let Found::Text(text) = manifest else {
         return Ok(false);
     };
-    // Also catches extensions that Keyguard does not allow.
+    // Also catches extensions that KeyVault does not allow.
     let expected = render(command.channel, browser, &command.host_target(location))?;
     if *text != expected {
         return Ok(false);
@@ -480,7 +480,7 @@ fn is_copy(command: &Command, copy: &Path) -> bool {
 }
 
 /// Writes a copy of the bundled connector to `copy`, unless it is one. The
-/// caller checks that a file there is Keyguard's; the write checks the path.
+/// caller checks that a file there is KeyVault's; the write checks the path.
 fn copy_host(command: &Command, copy: &Path) -> Result<()> {
     if !is_copy(command, copy) {
         let bundled = command.bundled()?;
@@ -499,7 +499,7 @@ fn missing_host(context: &Context) -> Option<BrowsersError> {
         });
     }
     // Windows creates the alias, but the user can turn it off, and the
-    // package of another build of Keyguard may own it.
+    // package of another build of KeyVault may own it.
     let Packaging::Msix { family } = &context.packaging else {
         return None;
     };
@@ -528,14 +528,14 @@ fn is_detected(location: &Location) -> bool {
 }
 
 /// Whether `install` accepts the browser, `detected` or not. A registry key
-/// points at a manifest in Keyguard's own folder, and browsers read it
+/// points at a manifest in KeyVault's own folder, and browsers read it
 /// wherever their data is, such as a portable install's, so finding the
 /// browser guards nothing.
 fn is_installable(location: &Location, detected: bool) -> bool {
     location.registry_key.is_some() || detected
 }
 
-/// The manifest that Keyguard writes for `channel`. It allows only the
+/// The manifest that KeyVault writes for `channel`. It allows only the
 /// extensions of that channel.
 fn render(channel: Channel, browser: Browser, host: &Path) -> Result<String> {
     #[derive(Serialize)]
@@ -586,7 +586,7 @@ fn is_wrapper(text: &str) -> bool {
     text.starts_with(WRAPPER_HEADER)
 }
 
-/// The JSON of a manifest that Keyguard wrote for `channel`: it names the
+/// The JSON of a manifest that KeyVault wrote for `channel`: it names the
 /// channel's host.
 fn parse_manifest(channel: Channel, text: &str) -> Option<Value> {
     let value: Value = serde_json::from_str(text).ok()?;
@@ -597,14 +597,14 @@ fn is_manifest(channel: Channel, text: &str) -> bool {
     parse_manifest(channel, text).is_some()
 }
 
-/// What a manifest that Keyguard wrote for `channel` starts.
+/// What a manifest that KeyVault wrote for `channel` starts.
 fn manifest_host(channel: Channel, text: &str) -> Option<String> {
     let value = parse_manifest(channel, text)?;
     value.get("path")?.as_str().map(str::to_owned)
 }
 
 /// Fails unless the file at `path`, after the safety checks of a file to
-/// write, is missing or one that Keyguard wrote. Returns what it holds.
+/// write, is missing or one that KeyVault wrote. Returns what it holds.
 fn ensure_ours_or_missing(
     roots: &[PathBuf],
     path: &Path,
@@ -632,7 +632,7 @@ fn manifest_value(location: &Location) -> Result<&str> {
     })
 }
 
-/// Deletes the AppImage's copy of the connector, in Keyguard's own folder,
+/// Deletes the AppImage's copy of the connector, in KeyVault's own folder,
 /// once no manifest starts it. Only this channel's copy and manifests count.
 fn prune_appimage_copy(command: &Command) {
     // The sandbox's XDG_DATA_HOME is not the host's.

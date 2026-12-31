@@ -121,7 +121,7 @@ describe("ThemeSync", () => {
     expect(mirror.removeItem).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps Keyguard's colors without the theme API, and doesn't throw", async () => {
+  it("keeps KeyVault's colors without the theme API, and doesn't throw", async () => {
     await fakeBrowser.storage.local.set({ [THEME_KEY]: { v: 1, ...themeTokens(DARK)! } });
     const mirror = fakeMirror();
     mirror.items.set(THEME_KEY, "{}");

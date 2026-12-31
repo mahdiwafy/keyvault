@@ -99,7 +99,7 @@ async function unnegotiated<T extends ShareChannel>(session: T, expected: "B1" |
     initiator: true,
     localPrivateKey: app.privateKey,
     psk,
-    prologue: utf8("keyguard-share/" + profileName + "/v1/4/phone-initiator/" + expiry + "/" + room),
+    prologue: utf8("keyvault-share/" + profileName + "/v1/4/phone-initiator/" + expiry + "/" + room),
   });
   cleanup.push(() => initiator.close());
   join();

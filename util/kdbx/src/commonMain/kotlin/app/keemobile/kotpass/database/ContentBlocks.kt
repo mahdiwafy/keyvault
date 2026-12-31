@@ -2,11 +2,11 @@ package app.keemobile.kotpass.database
 
 import app.keemobile.kotpass.errors.FormatError
 import app.keemobile.kotpass.io.BufferedStream
-import com.artemchep.keyguard.util.foundation.constantTimeEquals
-import com.artemchep.keyguard.util.foundation.crypto.createHmacSha256
-import com.artemchep.keyguard.util.foundation.crypto.sha256
-import com.artemchep.keyguard.util.foundation.crypto.sha512
-import com.artemchep.keyguard.util.foundation.isAllZero
+import com.mahdiwafy.keyvault.util.foundation.constantTimeEquals
+import com.mahdiwafy.keyvault.util.foundation.crypto.createHmacSha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha512
+import com.mahdiwafy.keyvault.util.foundation.isAllZero
 import okio.Buffer
 import okio.BufferedSink
 import okio.BufferedSource

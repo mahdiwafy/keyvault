@@ -1,0 +1,45 @@
+package com.mahdiwafy.keyvault.common.usecase.impl
+
+import com.mahdiwafy.keyvault.common.service.vault.SessionMetadataReadRepository
+import com.mahdiwafy.keyvault.common.usecase.GetBiometricRemainingDuration
+import com.mahdiwafy.keyvault.common.usecase.GetBiometricTimeout
+import com.mahdiwafy.keyvault.common.util.flowOfTime
+import com.mahdiwafy.keyvault.platform.recordException
+import kotlin.time.Duration
+import kotlin.time.DurationUnit
+import kotlin.time.Instant
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+
+class GetBiometricRemainingDurationImpl(
+    private val sessionMetadataReadRepository: SessionMetadataReadRepository,
+    private val getBiometricTimeout: GetBiometricTimeout,
+) : GetBiometricRemainingDuration {
+    override fun invoke(): Flow<Duration> = combine(
+        getExpiryTimeFlow(),
+        flowOfTime(DurationUnit.MINUTES),
+    ) { expiryTimeOrNull, currentTime ->
+        val expiryTime = expiryTimeOrNull ?: return@combine Duration.ZERO
+        (expiryTime - currentTime)
+            .coerceAtLeast(Duration.ZERO)
+    }
+        .catch { e ->
+            recordException(e)
+            // Disable biometric if there's an error calculating
+            // the duration.
+            emit(Duration.ZERO)
+        }
+
+    private fun getExpiryTimeFlow() = combine(
+        sessionMetadataReadRepository.getLastPasswordUseTimestamp(),
+        getBiometricTimeout(),
+    ) { lastPasswordUseInstant, timeout ->
+        when (timeout) {
+            Duration.INFINITE -> return@combine Instant.DISTANT_FUTURE
+            Duration.ZERO -> return@combine Instant.DISTANT_PAST
+        }
+
+        lastPasswordUseInstant?.plus(timeout)
+    }
+}

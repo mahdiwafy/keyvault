@@ -1,7 +1,7 @@
 // The user's Firefox theme as the color tokens of src/lib/ui/theme.css, so the
 // popup, the inline menu and the save bar look like the browser's own menus.
 // Pure: the background reads `theme.getCurrent()` and stores the tokens, or
-// none to keep Keyguard's colors (../background/theme.ts). Only the background
+// none to keep KeyVault's colors (../background/theme.ts). Only the background
 // loads this module and its color library; pages and content scripts use
 // ./storedTheme.ts.
 //
@@ -9,7 +9,7 @@
 // none for its built-in System, Light and Dark themes (bug 1435216). For a
 // theme with a `dark_theme`, it returns the light colors even while the dark
 // ones show (bug 1542044). So the tokens are of the theme's own scheme, and
-// the pages keep Keyguard's colors where a light theme meets a dark page
+// the pages keep KeyVault's colors where a light theme meets a dark page
 // (see `themeApplies` in ./storedTheme.ts).
 //
 // The theme gives a surface and a text color and, from its menus, a border
@@ -45,21 +45,21 @@ export interface ParsedColor {
 const TEXT_CONTRAST = 4.5;
 /** WCAG's minimum contrast of a control's boundary or a focus ring. */
 const NON_TEXT_CONTRAST = 3;
-/** The contrast of Keyguard's outline-variant: 1.7:1 on its light surface, 2:1 on its dark one. */
+/** The contrast of KeyVault's outline-variant: 1.7:1 on its light surface, 2:1 on its dark one. */
 const DIVIDER_CONTRAST = 1.75;
 /** Below this, a theme's border can't be told from its surface, and draws no divider. */
 const VISIBLE_BORDER_CONTRAST = 1.1;
 /** HCT chroma below which an accent is grey: there's no hue to build a scheme on. */
 const MIN_ACCENT_CHROMA = 10;
 
-/** Keyguard's brand color, the seed of theme.css, for a theme without an accent. */
+/** KeyVault's brand color, the seed of theme.css, for a theme without an accent. */
 const BRAND_SEED = argbFromHex("#219bcc");
 
 /**
- * KeyguardTheme's error roles, as theme.css has them: errors look the same
+ * KeyVaultTheme's error roles, as theme.css has them: errors look the same
  * under every theme.
  */
-const KEYGUARD_ERRORS = {
+const KEYVAULT_ERRORS = {
   light: {
     error: argbFromHex("#cc0808"),
     onError: argbFromHex("#ffffff"),
@@ -318,7 +318,7 @@ function pickBase(colors: ThemeColors): Base | null {
 /**
  * The theme's accent: the selected tab's line, the focused address bar's
  * border or the attention dot, else the menus' selection when it has a hue,
- * else Keyguard's brand color.
+ * else KeyVault's brand color.
  */
 function accentOf(colors: ThemeColors): number {
   for (const key of ["tab_line", "toolbar_field_border_focus", "icons_attention"]) {
@@ -350,7 +350,7 @@ function selectionOf(base: Base): { container: number; text: number } | null {
 /**
  * The color tokens of a Firefox `theme.getCurrent()` result, in the theme's
  * own scheme: dark when its text is lighter than its surface. Null to keep
- * Keyguard's colors: when the theme has no usable surface and text, or when
+ * KeyVault's colors: when the theme has no usable surface and text, or when
  * the text can't be read on the surface.
  */
 export function themeTokens(theme: unknown): ThemeScheme | null {
@@ -406,7 +406,7 @@ export function themeTokens(theme: unknown): ThemeScheme | null {
   const secondary = ensureContrast(scheme.secondary, surface, NON_TEXT_CONTRAST);
   const selection = selectionOf(base);
   const secondaryContainer = selection?.container ?? scheme.secondaryContainer;
-  const errors = dark ? KEYGUARD_ERRORS.dark : KEYGUARD_ERRORS.light;
+  const errors = dark ? KEYVAULT_ERRORS.dark : KEYVAULT_ERRORS.light;
   const error = ensureContrast(errors.error, surface, NON_TEXT_CONTRAST);
   const on = (color: number, background: number) => ensureContrast(color, background, TEXT_CONTRAST);
 
@@ -435,7 +435,7 @@ export function themeTokens(theme: unknown): ThemeScheme | null {
     "on-surface": hex(text),
     "surface-variant": hex(containerHighest),
     "on-surface-variant": hex(onSurfaceVariant),
-    // Keyguard's state layers and tinted fills are overlays of the text color.
+    // KeyVault's state layers and tinted fills are overlays of the text color.
     "surface-tint": hex(text),
     "surface-container-lowest": hex(containerLowest),
     "surface-container-low": hex(containerLow),

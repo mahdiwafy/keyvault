@@ -163,7 +163,7 @@ pub(super) fn keygrip_bytes(input: &str) -> Result<Vec<u8>> {
 }
 
 /// Converts libgcrypt's advanced-format value S-expression `(value #HEX#)` (what
-/// the Keyguard processor returns) into the CANONICAL transport encoding that gpg's
+/// the KeyVault processor returns) into the CANONICAL transport encoding that gpg's
 /// PKDECRYPT result parser expects: `(5:value<N>:<N raw bytes>)`.
 ///
 /// Whitespace inside the advanced form is tolerated; the hex payload must decode to

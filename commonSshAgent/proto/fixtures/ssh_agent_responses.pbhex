@@ -1,4 +1,4 @@
-# Response encodings that Keyguard sends and the SSH agent receives, one `<name> <hex>` per line.
+# Response encodings that KeyVault sends and the SSH agent receives, one `<name> <hex>` per line.
 # Each decodes to the message its name stands for. Rust encodes that message back to it.
 # Both test suites check this file: src/messages/fixtures.rs and SshAgentProtocolTest.kt.
 authenticate 0801120408011001

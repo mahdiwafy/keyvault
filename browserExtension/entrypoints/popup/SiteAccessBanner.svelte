@@ -1,5 +1,5 @@
 <!--
-  Shown when the browser withholds Keyguard's access to the active tab's
+  Shown when the browser withholds KeyVault's access to the active tab's
   website: the content script doesn't run there, so no inline menu or save bar.
   The popup still works, as opening it grants activeTab. The browser's prompt
   may close the popup; the background injects the content script after a grant.

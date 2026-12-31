@@ -1,13 +1,13 @@
 //! Run only synthetic startup files, with user profiles disabled. These tests
 //! check that the generated block wins over an earlier user declaration.
-use keyguard_agent_setup::{Agent, Request, Shell, apply, plan};
+use keyvault_agent_setup::{Agent, Request, Shell, apply, plan};
 use std::{fs, process::Command};
 
 mod support;
 
 #[test]
 fn generated_blocks_set_the_endpoint_in_installed_shells() {
-    let required = std::env::var("KEYGUARD_REQUIRED_SHELLS")
+    let required = std::env::var("KEYVAULT_REQUIRED_SHELLS")
         .unwrap_or_else(|_| if cfg!(windows) { "powershell" } else { "bash" }.into());
     for (executable, shell) in [
         ("bash", Shell::Bash),
@@ -45,7 +45,7 @@ fn generated_blocks_set_the_endpoint_in_installed_shells() {
         }
         let dir = tempfile::tempdir().unwrap();
         let home = dir.path().to_owned();
-        let endpoint = home.join("Keyguard with spaces/gnupg");
+        let endpoint = home.join("KeyVault with spaces/gnupg");
         let value = endpoint.to_string_lossy();
         let env = support::environment(&home, "profile.ps1");
         let request = Request {
@@ -59,7 +59,7 @@ fn generated_blocks_set_the_endpoint_in_installed_shells() {
             Shell::Bash => (".bashrc", "export GNUPGHOME=/other"),
             Shell::Zsh => (".zshrc", "export GNUPGHOME=/other"),
             Shell::Fish => (
-                ".config/fish/conf.d/keyguard-agents.fish",
+                ".config/fish/conf.d/keyvault-agents.fish",
                 "set -gx GNUPGHOME /other",
             ),
             _ => ("profile.ps1", "$env:GNUPGHOME = '/other'"),
@@ -137,7 +137,7 @@ fn generated_blocks_set_the_endpoint_in_installed_shells() {
 #[cfg(unix)]
 #[test]
 fn zsh_profile_follows_zdotdir_from_zshenv() {
-    let required = std::env::var("KEYGUARD_REQUIRED_SHELLS").unwrap_or_default();
+    let required = std::env::var("KEYVAULT_REQUIRED_SHELLS").unwrap_or_default();
     if Command::new("zsh")
         .args(["-f", "--version"])
         .output()
@@ -157,7 +157,7 @@ fn zsh_profile_follows_zdotdir_from_zshenv() {
     support::put(&env, ".zshenv", "echo output\nZDOTDIR=$HOME/.config/zsh\n");
     let request = Request {
         agent: Agent::Gpg {
-            home: env.home.join("Keyguard/gnupg"),
+            home: env.home.join("KeyVault/gnupg"),
         },
         shells: vec![Shell::Zsh],
         launcher: None,

@@ -8,10 +8,10 @@ platforms: [linux, macos, windows]
 related: [agent-approvals, url-matching, blocked-uris, passkeys, cli]
 ---
 
-Fills are end-to-end encrypted. **Use phone** connects through Keyguard’s
+Fills are end-to-end encrypted. **Use phone** connects through KeyVault’s
 relay without desktop pairing.
 
-Confirmed browsers fill matching logins from unlocked Keyguard desktop.
+Confirmed browsers fill matching logins from unlocked KeyVault desktop.
 **Auth re-prompt** items, unmatched logins and cross-site frames need
 approval. See [Agent approvals](/docs/agent-approvals/#approval-window).
 
@@ -38,13 +38,13 @@ on your phone to scan a trusted computer’s extension tab. Enter the six
 digits there and confirm on your phone.
 
 1. On desktop, open **Settings > Autofill > Browser extension**.
-2. Keep **Enable browser extension** on. Keyguard installs connectors for
+2. Keep **Enable browser extension** on. KeyVault installs connectors for
    detected browsers (all supported browsers on Windows).
 3. Install the [extension](/download/#browser).
-4. Unlock Keyguard. In the browser toolbar, select **Keyguard**, then **Pair**.
+4. Unlock KeyVault. In the browser toolbar, select **KeyVault**, then **Pair**.
 5. Compare the 6-digit codes. If they differ, select **Deny**. Otherwise,
-   select **Keyguard shows this code** when prompted.
-6. Check **Browser name** and select **Approve** in Keyguard.
+   select **KeyVault shows this code** when prompted.
+6. Check **Browser name** and select **Approve** in KeyVault.
 
 Pair again after resetting or replacing the vault. Remove pairings after
 resetting a key.
@@ -52,7 +52,7 @@ resetting a key.
 After restarts, select **Confirm** even while locked.
 Approve **Confirm a browser** only for matching codes.
 
-For post-quantum verification, unlock Keyguard, select **Verify** and
+For post-quantum verification, unlock KeyVault, select **Verify** and
 compare codes once per method. For WebSocket, select **Pair over WebSocket** first.
 Check the tooltip for **ML-DSA-87**.
 
@@ -61,20 +61,20 @@ downgrades after verification can disconnect all browsers. Update both.
 
 :::platform[Flatpak]{linux #flatpak}
 Flatpak detects only existing host connector folders. Create the folder
-and restart Keyguard if needed. Use `~/.mozilla/native-messaging-hosts` for
+and restart KeyVault if needed. Use `~/.mozilla/native-messaging-hosts` for
 Firefox, LibreWolf, Waterfox, Zen Browser and Floorp. Other browsers use
 `NativeMessagingHosts` under `~/.config/<browser>`. For Flathub browsers,
 replace `~` with `~/.var/app/<app ID>`, as in
 `~/.var/app/org.mozilla.firefox/.mozilla/native-messaging-hosts`.
 
 The sandbox hides the connector process. Prompts show "Unverified connector:
-Keyguard couldn’t check the program that connected."
+KeyVault couldn’t check the program that connected."
 :::
 
 :::platform[Safari]{macos #safari}
-1. Enable **Keyguard** under **Settings > Extensions**.
+1. Enable **KeyVault** under **Settings > Extensions**.
 2. For desktop pairing, turn on **Enable browser extension** and
-   **Connect over WebSocket** in Keyguard.
+   **Connect over WebSocket** in KeyVault.
 3. Select **Pair over WebSocket** and complete steps 4–6 within 5 minutes.
 4. To prevent overlapping menus, turn off **Settings > AutoFill > User names
    and passwords** in Safari.
@@ -91,7 +91,7 @@ For **Auth re-prompt** logins, confirm separately with your app password or biom
 
 **End access** cannot erase filled passwords.
 
-On desktop, focus a login field or select its Keyguard icon. Choose a
+On desktop, focus a login field or select its KeyVault icon. Choose a
 login and **Approve** if prompted. Typing filters by username, then name.
 **Show all items** restores loaded suggestions until you edit the username.
 
@@ -119,9 +119,9 @@ among matches. Without matches, it opens the menu.
 
 HTTP pages match only HTTP logins ([URL matching](/docs/url-matching/)).
 [Blocked URIs](/docs/blocked-uris/) prevent filling unless set to **Saving only**.
-Keyguard skips hidden or transparent fields.
+KeyVault skips hidden or transparent fields.
 
-Select **Unlock** (popup) or **Unlock Keyguard** (inline menu).
+Select **Unlock** (popup) or **Unlock KeyVault** (inline menu).
 
 Set up an email alias provider in the [Generator](/docs/generator/#email-aliases).
 On an HTTPS sign-up form, select **Create email alias** in an empty email field.
@@ -139,7 +139,7 @@ The popup offers **Copy one-time password**.
 ## Save a login
 
 After a sign-in or sign-up, the extension asks "Save this login in
-Keyguard?".
+KeyVault?".
 
 ![The save bar on a page after sign-up, with Never for this site, Not now and Save](../../assets/screenshots/browser-extension-save-bar.png)
 
@@ -152,11 +152,11 @@ as **Saving only**.
 
 ## Use passkeys
 
-Select a passkey in Keyguard's prompt or inline menu where supported.
+Select a passkey in KeyVault's prompt or inline menu where supported.
 To create one, choose a vault item. Confirm your identity unless the site
 doesn't require it or you unlocked the vault for this request.
 
-The browser handles a request itself when Keyguard isn't connected, the tab
+The browser handles a request itself when KeyVault isn't connected, the tab
 is in the background, or it's for **Use another device**, a security
 key or another site's frame.
 
@@ -175,7 +175,7 @@ browsers and results. Private windows leave no request or item usage history.
 
 | Option | What it does | Default |
 | --- | --- | --- |
-| **Show the Keyguard icon in form fields** | Enables the inline menu | On |
+| **Show the KeyVault icon in form fields** | Enables the inline menu | On |
 | **Show autofill suggestions when a form field is in focus** | Shows matches in empty fields while unlocked | On for new installs, off on upgrade |
 | **Filter suggestions as you type** | Filters by username at a fixed size | On |
 | **Payment cards** | Lists cards in the menu and popup | On |
@@ -192,11 +192,11 @@ browsers and results. Private windows leave no request or item usage history.
 
 | Status | Meaning | Fix |
 | --- | --- | --- |
-| **Installed** | The browser starts this copy of Keyguard's connector. | None |
+| **Installed** | The browser starts this copy of KeyVault's connector. | None |
 | **Not installed** | The browser has no connector. | Turn the switch on. |
-| **Needs repair** | The connector changed or points to another Keyguard installation. | Follow the instructions and select **Retry**. |
+| **Needs repair** | The connector changed or points to another KeyVault installation. | Follow the instructions and select **Retry**. |
 
-While **Enable browser extension** is on, Keyguard repairs connectors at
+While **Enable browser extension** is on, KeyVault repairs connectors at
 startup and in its settings. It skips browsers you turned off and files it
 didn't write.
 
@@ -208,14 +208,14 @@ macOS. On Windows, one switch covers every browser.
 | Message | Cause | Fix |
 | --- | --- | --- |
 | "Connector not installed" | The browser has no connector. | Turn on **Enable browser extension**, or the browser's switch under **Browser connectors**. Then switch back to the browser. |
-| "Keyguard isn’t running" | The app isn't running or closed the connection. | Open Keyguard. |
+| "KeyVault isn’t running" | The app isn't running or closed the connection. | Open KeyVault. |
 | "Browser extension is off" | **Enable browser extension** is off. | Turn on **Enable browser extension**. |
-| "Connector needs an update" | The app or its connector is out of date. | Update Keyguard, then open it. |
-| "Update the Keyguard extension" | The app no longer supports this extension. | Update the extension. |
-| "Update the Keyguard app" | The app can't read its browser pairings. | Update the app, then select **Retry**. |
+| "Connector needs an update" | The app or its connector is out of date. | Update KeyVault, then open it. |
+| "Update the KeyVault extension" | The app no longer supports this extension. | Update the extension. |
+| "Update the KeyVault app" | The app can't read its browser pairings. | Update the app, then select **Retry**. |
 | "Browser pairing conflict" | Saved identities disagree. | Remove the pairing under [Manage paired browsers](#manage-paired-browsers), then **Retry** and pair again. |
-| "Connector not verified" | Keyguard refused a connector it didn't bundle. | Restart Keyguard, which repairs its connectors. |
-| "Too many browsers connected" | Keyguard serves at most 8 connector and 4 WebSocket connections. | Close another connection of the same kind, then select **Retry**. |
+| "Connector not verified" | KeyVault refused a connector it didn't bundle. | Restart KeyVault, which repairs its connectors. |
+| "Too many browsers connected" | KeyVault serves at most 8 connector and 4 WebSocket connections. | Close another connection of the same kind, then select **Retry**. |
 | "WebAssembly is blocked" | The browser blocks WebAssembly, which the extension needs for encryption. | In Chromium browsers, allow **JavaScript optimization** for the extension in site settings. In Firefox, set `javascript.options.wasm` to `true` in `about:config`. Then restart the browser. |
 
 ## Limitations
@@ -223,23 +223,23 @@ macOS. On Windows, one switch covers every browser.
 The menu extends beyond embedded frames, including scaled and rotated
 frames. If it doesn’t fit, use the toolbar popup, except for public keys.
 
-For explicitly marked fields, Keyguard can fill expiry on the merchant
+For explicitly marked fields, KeyVault can fill expiry on the merchant
 page and the security code on a payment provider’s subdomain.
 
 | Build or platform | Limitation |
 | --- | --- |
 | Mac App Store, native macOS app | No browser extension. Use the DMG build. |
-| Microsoft Store, MSIX | Keep the `keyguard-browser-host.exe` app execution alias on. |
+| Microsoft Store, MSIX | Keep the `keyvault-browser-host.exe` app execution alias on. |
 | Linux | Snap browsers can't start the connector. Turn on **Connect over WebSocket**, set the extension's **Connection** to **WebSocket**, then pair as in the Safari steps of [Set up the extension](#set-up-the-extension). |
 | Safari | No **Connection** or **Turn off browser password saving** option. |
 
 ## Troubleshooting
 
-### "Keyguard’s key changed"
+### "KeyVault’s key changed"
 
-Check which copy of Keyguard is running before selecting **Retry**.
+Check which copy of KeyVault is running before selecting **Retry**.
 
-After reinstalling Keyguard, select **Pair again** and compare codes.
+After reinstalling KeyVault, select **Pair again** and compare codes.
 Never pair after an unexplained key change.
 
 ### The popup still shows "Connector not installed" while the connector is on
@@ -247,12 +247,12 @@ Never pair after an unexplained key change.
 The browser runs in a Snap sandbox.
 
 Install the vendor's `.deb`, or the Flathub build except Vivaldi's. Then
-restart Keyguard.
+restart KeyVault.
 
 ### A site shows no logins
 
 No login's URL matches the page. Add the site to the login, or change its
 match mode as in [URL matching](/docs/url-matching/).
 
-If the popup reads "This site matches a blocked URI. Keyguard doesn’t fill
+If the popup reads "This site matches a blocked URI. KeyVault doesn’t fill
 here.", remove the rule in [Blocked URIs](/docs/blocked-uris/).

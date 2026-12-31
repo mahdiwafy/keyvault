@@ -18,8 +18,8 @@
     <ID>MagicNumber:BenchmarkVaultCorpus.kt:BenchmarkVaultCorpus$8</ID>
     <ID>MagicNumber:BenchmarkVaultCorpus.kt:BenchmarkVaultCorpus$900</ID>
     <ID>MagicNumber:BenchmarkVaultCorpus.kt:BenchmarkVaultCorpus$90_000</ID>
-    <ID>WildcardImport:Main.kt:import com.artemchep.keyguard.common.io.*</ID>
-    <ID>WildcardImport:Main.kt:import com.artemchep.keyguard.common.usecase.*</ID>
+    <ID>WildcardImport:Main.kt:import com.mahdiwafy.keyvault.common.io.*</ID>
+    <ID>WildcardImport:Main.kt:import com.mahdiwafy.keyvault.common.usecase.*</ID>
     <ID>WildcardImport:Main.kt:import kotlinx.coroutines.*</ID>
     <ID>WildcardImport:Main.kt:import kotlinx.coroutines.flow.*</ID>
   </CurrentIssues>

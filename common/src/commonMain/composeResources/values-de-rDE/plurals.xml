@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> Anhänge</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Angezeigt wird <xliff:g id="count" example="1">%1$d</xliff:g> Login. Öffnen Sie Keyguard, um die übrigen zu sehen.</item>
-        <item quantity="other">Es werden die ersten <xliff:g id="count" example="50">%1$d</xliff:g> Logins angezeigt. Öffnen Sie Keyguard, um den Rest zu sehen.</item>
+        <item quantity="one">Angezeigt wird <xliff:g id="count" example="1">%1$d</xliff:g> Login. Öffnen Sie KeyVault, um die übrigen zu sehen.</item>
+        <item quantity="other">Es werden die ersten <xliff:g id="count" example="50">%1$d</xliff:g> Logins angezeigt. Öffnen Sie KeyVault, um den Rest zu sehen.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Angezeigt wird <xliff:g id="count" example="1">%1$d</xliff:g> Login. Geben Sie weitere Zeichen ein, um die Suche einzugrenzen.</item>
         <item quantity="other">Es werden die ersten <xliff:g id="count" example="20">%1$d</xliff:g> Logins angezeigt. Geben Sie weitere Zeichen ein, um die Suche einzugrenzen.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Wählen Sie in der Keyguard-Desktop-App unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung die Option „Über WebSocket koppeln“ aus. Führen Sie die Kopplung anschließend innerhalb von <xliff:g id="count" example="1">%1$d</xliff:g> Minute durch.</item>
-        <item quantity="other">Wählen Sie in der Keyguard-Desktop-App unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung die Option „Über WebSocket koppeln“ aus. Führen Sie die Kopplung anschließend innerhalb von <xliff:g id="count" example="5">%1$d</xliff:g> Minuten durch.</item>
+        <item quantity="one">Wählen Sie in der KeyVault-Desktop-App unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung die Option „Über WebSocket koppeln“ aus. Führen Sie die Kopplung anschließend innerhalb von <xliff:g id="count" example="1">%1$d</xliff:g> Minute durch.</item>
+        <item quantity="other">Wählen Sie in der KeyVault-Desktop-App unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung die Option „Über WebSocket koppeln“ aus. Führen Sie die Kopplung anschließend innerhalb von <xliff:g id="count" example="5">%1$d</xliff:g> Minuten durch.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Entsperren Sie Keyguard und wählen Sie unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung „Über WebSocket koppeln“. Wählen Sie dann hier innerhalb von <xliff:g id="count" example="1">%1$d</xliff:g> Minute „Überprüfen“.</item>
-        <item quantity="other">Entsperren Sie Keyguard und wählen Sie unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung „Über WebSocket koppeln“. Wählen Sie dann hier innerhalb von <xliff:g id="count" example="5">%1$d</xliff:g> Minuten „Überprüfen“.</item>
+        <item quantity="one">Entsperren Sie KeyVault und wählen Sie unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung „Über WebSocket koppeln“. Wählen Sie dann hier innerhalb von <xliff:g id="count" example="1">%1$d</xliff:g> Minute „Überprüfen“.</item>
+        <item quantity="other">Entsperren Sie KeyVault und wählen Sie unter Einstellungen → Automatisches Ausfüllen → Browser-Erweiterung „Über WebSocket koppeln“. Wählen Sie dann hier innerhalb von <xliff:g id="count" example="5">%1$d</xliff:g> Minuten „Überprüfen“.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gekoppelter Browser</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> von <xliff:g id="total">%2$d</xliff:g> QR-Codes gescannt</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> Konto übersprungen: Keyguard kann dessen Codes nicht generieren.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> Konten übersprungen: Keyguard kann deren Codes nicht generieren.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> Konto übersprungen: KeyVault kann dessen Codes nicht generieren.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> Konten übersprungen: KeyVault kann deren Codes nicht generieren.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> neues Element erstellen.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> Zustellung abgelehnt</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> Zustellungen abgelehnt</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> Zustellung für eine neuere Version zurückgestellt</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> Zustellungen für eine neuere Version zurückgestellt</item>

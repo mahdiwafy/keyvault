@@ -4,7 +4,7 @@
 // the user typed and left, or that the extension filled and the user didn't
 // change, isn't offered.
 import type { SaveCandidate } from "../page/messages";
-import { concatBytes, randomBytes, toHex, utf8 } from "@keyguard/browser-shared/bytes";
+import { concatBytes, randomBytes, toHex, utf8 } from "@keyvault/browser-shared/bytes";
 import {
   detectFormOf,
   formInputs,
@@ -104,7 +104,7 @@ export interface SaveTrackerOptions extends DetectOptions {
   report(candidate: SaveCandidate): void;
   /** Reports the username of a username-only step. */
   reportUsername(username: string): void;
-  /** The value Keyguard filled into a field, if any. */
+  /** The value KeyVault filled into a field, if any. */
   filledValue: FilledValue;
   /** Whether an event comes from the user. Tests can't make trusted events. */
   isTrusted?(event: Event): boolean;

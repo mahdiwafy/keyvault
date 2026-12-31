@@ -14,7 +14,7 @@ queries as [Search](/docs/search/).
 
 ### Before you begin
 
-Keyguard must be running. Closing its window keeps it running while
+KeyVault must be running. Closing its window keeps it running while
 [Close to system tray](/docs/behavior/#close-to-system-tray) is on.
 
 ## Open Quick search
@@ -41,12 +41,12 @@ closes Quick search. See [Keyboard shortcuts](/docs/shortcuts/).
 2. Press the Quick search shortcut.
 3. Find the login, then press Ctrl+T (Cmd+T on macOS).
 
-Keyguard types the username, Tab, then the password. It never presses Enter.
+KeyVault types the username, Tab, then the password. It never presses Enter.
 
 To type one value, press Ctrl+Shift+T (Cmd+Shift+T on macOS), then 1 for the
 username, 2 for the password or 3 for the one-time password.
 
-Keyguard types into the app that was in front when you pressed the Quick
+KeyVault types into the app that was in front when you pressed the Quick
 search shortcut. It does this once: for the next auto-type, press the shortcut
 again. Typing stops if you press a key or a mouse button, or switch windows.
 
@@ -55,7 +55,7 @@ Auto-type needs Accessibility access. The first auto-type opens the system
 prompt.
 
 1. In **System Settings > Privacy & Security > Accessibility**, turn on
-   Keyguard.
+   KeyVault.
 2. Switch to the other app and press the Quick search shortcut again.
 :::
 
@@ -97,18 +97,18 @@ characters. Slow apps can drop characters at **Fast**.
 | Linux | No auto-type. The global shortcut needs an X11 session. |
 
 Auto-type ignores KeePass auto-type sequences and window associations.
-Keyguard keeps them in the database.
+KeyVault keeps them in the database.
 
 ## Troubleshooting
 
 ### "Accessibility access required"
 
-macOS hasn't given Keyguard Accessibility access. Turn it on as in
+macOS hasn't given KeyVault Accessibility access. Turn it on as in
 [Auto-type a login](#auto-type-a-login).
 
 ### "Could not focus the destination"
 
-Keyguard has no app to type into. This happens when Quick search opens without
+KeyVault has no app to type into. This happens when Quick search opens without
 the global shortcut, or when the other app's window closes. Switch to the app
 and press the shortcut again.
 

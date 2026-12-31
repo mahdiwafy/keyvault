@@ -105,9 +105,9 @@ export class ExtensionUpdater {
       ({ status }) => {
         // `throttled` or `no_update`: the browser's own checks find the update later.
         if (status !== "update_available")
-          console.warn(`Keyguard: the app needs a newer extension; the update check says ${status}`);
+          console.warn(`KeyVault: the app needs a newer extension; the update check says ${status}`);
       },
-      (error: unknown) => console.warn("Keyguard: the update check failed", error),
+      (error: unknown) => console.warn("KeyVault: the update check failed", error),
     );
   }
 

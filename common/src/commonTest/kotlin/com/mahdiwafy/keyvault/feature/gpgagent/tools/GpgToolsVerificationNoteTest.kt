@@ -1,0 +1,63 @@
+package com.mahdiwafy.keyvault.feature.gpgagent.tools
+
+import com.mahdiwafy.keyvault.common.service.crypto.GpgOpenPgpVerification
+import com.mahdiwafy.keyvault.common.service.crypto.GpgOpenPgpVerificationStatus
+import com.mahdiwafy.keyvault.common.service.crypto.GpgOpenPgpVerificationWarning
+import com.mahdiwafy.keyvault.ui.SimpleNote
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class GpgToolsVerificationNoteTest {
+    @Test
+    fun `valid verification with a warning is not shown as an unconditional success`() {
+        assertEquals(SimpleNote.Type.OK, verification().verificationNoteType())
+        listOf(
+            GpgOpenPgpVerificationWarning.KEY_REVOKED,
+            GpgOpenPgpVerificationWarning.KEY_EXPIRED,
+            GpgOpenPgpVerificationWarning.POLICY_CONFLICT,
+        ).forEach { warning ->
+            assertEquals(
+                SimpleNote.Type.WARNING,
+                verification(warning).verificationNoteType(),
+                warning.name,
+            )
+        }
+    }
+
+    @Test
+    fun `invalid verification remains an error when warnings are present`() {
+        assertEquals(
+            SimpleNote.Type.ERROR,
+            verification(
+                GpgOpenPgpVerificationWarning.POLICY_CONFLICT,
+                status = GpgOpenPgpVerificationStatus.INVALID,
+            ).verificationNoteType(),
+        )
+    }
+
+    @Test
+    fun `multi signature verification exposes every leaf in packet order`() {
+        val valid = verification()
+        val missing = verification(status = GpgOpenPgpVerificationStatus.MISSING_PUBLIC_KEY)
+        val invalid = verification(status = GpgOpenPgpVerificationStatus.INVALID)
+        val aggregate = verification(
+            signatures = listOf(valid, missing, invalid),
+        )
+
+        assertEquals(listOf(valid, missing, invalid), aggregate.verificationLeaves())
+    }
+
+    private fun verification(
+        vararg warnings: GpgOpenPgpVerificationWarning,
+        status: GpgOpenPgpVerificationStatus = GpgOpenPgpVerificationStatus.VALID,
+        signatures: List<GpgOpenPgpVerification> = emptyList(),
+    ) = GpgOpenPgpVerification(
+        status = status,
+        keyId = "0123456789ABCDEF",
+        fingerprint = "00112233445566778899AABB0123456789ABCDEF",
+        userIds = emptyList(),
+        createdAt = null,
+        warnings = warnings.toList(),
+        signatures = signatures,
+    )
+}

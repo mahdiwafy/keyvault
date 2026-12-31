@@ -8,25 +8,25 @@ platforms: all
 related: [security-settings, security, backups]
 ---
 
-The app password locks everything Keyguard keeps on this device. You unlock
+The app password locks everything KeyVault keeps on this device. You unlock
 with it, or with a faster method such as biometrics, a YubiKey or a security
 key, and the vault locks itself again after a delay.
 
 ## App password and account passwords
 
-Keyguard uses two kinds of password:
+KeyVault uses two kinds of password:
 
 - Your account password, the Bitwarden master password or the KeePass database
   password, protects the vault itself. That vault lives on the Bitwarden server
   or in the `.kdbx` file, and the same password works in other clients.
-- The app password, created when you first set up Keyguard, protects the
+- The app password, created when you first set up KeyVault, protects the
   local copy of your vault on this device. See [Security model](/docs/security/).
 
 The app password never leaves the device, so each device can have its own.
 Changing it doesn't touch your accounts.
 
 Locking keeps your data on the device, encrypted, and unlocking brings it back.
-Signing out of an account removes its data from Keyguard, including changes that
+Signing out of an account removes its data from KeyVault, including changes that
 haven't synced yet.
 
 ## Turn on an unlock method
@@ -40,12 +40,12 @@ The unlock screen then offers the methods you turned on. Each method is set up
 per device. Your app password still works if a key is lost or reset.
 
 On desktop, open **Settings > Security > Automatically prompt for** and
-choose one of your enabled unlock methods. Keyguard prompts for biometric
+choose one of your enabled unlock methods. KeyVault prompts for biometric
 unlock by default if you’ve enabled it. Choose **None** to keep all your
 methods available for manual unlock only.
 
 If you choose a hardware method, connect one USB key before opening the
-unlock screen. Keyguard checks once and can prompt for biometrics if it
+unlock screen. KeyVault checks once and can prompt for biometrics if it
 can't detect a single key for that method. Turn off **Fall back to biometric
 unlock** to skip that prompt.
 
@@ -53,19 +53,19 @@ For **YubiKey unlock**, touch the key when it flashes. Slots that don't
 require touch work only with manual unlock. For **Security key (FIDO2)**,
 verify with the key's PIN or built-in biometrics.
 
-After a manual lock, Keyguard skips automatic prompts for five minutes.
+After a manual lock, KeyVault skips automatic prompts for five minutes.
 Choose an unlock method manually during that time, if you connect the key
 later, or if a prompt fails or times out.
 
-Keyguard asks before overwriting a YubiKey slot. Canceling verification
-doesn’t undo the write. If Keyguard verifies the key but can’t save the
+KeyVault asks before overwriting a YubiKey slot. Canceling verification
+doesn’t undo the write. If KeyVault verifies the key but can’t save the
 unlock settings, select **Retry** with the same key to finish setup without
 overwriting the slot again.
 
 :::platform{android #android}
-Keyguard accepts only strong (Class 3) biometrics, such as most fingerprint
+KeyVault accepts only strong (Class 3) biometrics, such as most fingerprint
 sensors. Weak biometrics can't protect encryption keys. If your phone has only
-weak biometrics, Keyguard hides **Biometric unlock**.
+weak biometrics, KeyVault hides **Biometric unlock**.
 :::
 
 :::platform{linux #linux}
@@ -93,21 +93,21 @@ these steps.
 
 **System authentication unlock** shows the desktop's polkit dialog. Whether it
 accepts a fingerprint or your login password depends on the system's PAM setup.
-Keyguard offers the option only when polkit and protected memory
+KeyVault offers the option only when polkit and protected memory
 (memfd_secret, or the kernel's process keyring) are available.
 
-polkit needs a rule that declares the Keyguard action. The first time you turn
-on the option, Keyguard installs the rule and asks for administrator approval.
+polkit needs a rule that declares the KeyVault action. The first time you turn
+on the option, KeyVault installs the rule and asks for administrator approval.
 The Flatpak build can't write to the host, so run this command once instead:
 
 ```sh
-flatpak run --command=cat com.artemchep.keyguard /app/share/polkit-1/actions/com.artemchep.keyguard.policy | sudo install -D -m 0644 /dev/stdin /usr/share/polkit-1/actions/com.artemchep.keyguard.policy
+flatpak run --command=cat com.mahdiwafy.keyvault /app/share/polkit-1/actions/com.mahdiwafy.keyvault.policy | sudo install -D -m 0644 /dev/stdin /usr/share/polkit-1/actions/com.mahdiwafy.keyvault.policy
 ```
 
-The key lives in memory only. After Keyguard restarts, the first unlock needs the
+The key lives in memory only. After KeyVault restarts, the first unlock needs the
 app password, unless the vault key is persisted. While the key is held in
 memfd_secret, the kernel blocks hibernation: turn off the option or quit
-Keyguard before you hibernate.
+KeyVault before you hibernate.
 :::
 
 ## Lock the vault
@@ -130,12 +130,12 @@ On desktop, you can also use the lock shortcut from
 | **Biometric unlock** | Android, macOS | Strong biometrics on Android. Touch ID on macOS. |
 | **Windows Hello unlock** | Windows | The Windows Hello prompt. |
 | **System authentication unlock** | Linux | The polkit dialog. See [Turn on an unlock method](#turn-on-an-unlock-method). |
-| **YubiKey unlock** | Android, Linux, macOS, Windows | HMAC-SHA1 challenge-response in slot 1 or 2. USB, or NFC on Android. On desktop, connect one YubiKey at a time. On Linux, Keyguard needs access to the key's HID device. |
-| **Security key (FIDO2)** | Android, Linux, macOS, Windows | A USB key with PRF (hmac-secret) and user verification: a FIDO2 PIN, set in the key maker's app, or built-in biometrics. Windows needs WebAuthn PRF support (Windows 11 22H2 or newer). On Linux, Keyguard needs access to the key's HID device. |
+| **YubiKey unlock** | Android, Linux, macOS, Windows | HMAC-SHA1 challenge-response in slot 1 or 2. USB, or NFC on Android. On desktop, connect one YubiKey at a time. On Linux, KeyVault needs access to the key's HID device. |
+| **Security key (FIDO2)** | Android, Linux, macOS, Windows | A USB key with PRF (hmac-secret) and user verification: a FIDO2 PIN, set in the key maker's app, or built-in biometrics. Windows needs WebAuthn PRF support (Windows 11 22H2 or newer). On Linux, KeyVault needs access to the key's HID device. |
 
-With biometric unlock on, **Require app password** sets how often Keyguard
+With biometric unlock on, **Require app password** sets how often KeyVault
 asks for the app password instead, from **Immediately** to **Never**. The
-default is 14 days. Keyguard also asks after the device's biometric settings
+default is 14 days. KeyVault also asks after the device's biometric settings
 change.
 
 To protect single items further, see
@@ -147,7 +147,7 @@ These settings are in **Settings > Security**.
 
 | Setting | Platforms | What it does |
 | --- | --- | --- |
-| **Lock after a delay** | All | Locks the vault this long after Keyguard leaves the foreground, from **Immediately** to **Never**. The default is 5 minutes. |
+| **Lock after a delay** | All | Locks the vault this long after KeyVault leaves the foreground, from **Immediately** to **Never**. The default is 5 minutes. |
 | **Lock when screen turns off** | Android | Locks a few seconds after the screen turns off. |
 | **Lock when screen turns off or device sleeps** | macOS | Locks when the display turns off or the Mac sleeps. |
 | **Lock on screen off, sleep, or sign-out** | Windows | Locks when the display turns off or the PC sleeps, and when you lock Windows, sign out, switch users, or disconnect a Remote Desktop session. |
@@ -166,7 +166,7 @@ unlocks matter more to you.
 ### You forgot the app password
 
 There's no recovery. On the unlock screen's menu, select **Erase app data**.
-It erases at once, without asking to confirm. Then set Keyguard up again and add
+It erases at once, without asking to confirm. Then set KeyVault up again and add
 your accounts.
 
 Your Bitwarden server and KeePass files aren't affected. Only local changes that

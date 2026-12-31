@@ -9,7 +9,7 @@ const config = readPurchaseConfig(import.meta.env);
 const link = 'font-medium text-on-surface underline decoration-outline underline-offset-4 hover:decoration-primary';
 ---
 
-<BaseLayout title="Purchase" description="Get a lifetime Keyguard Premium license. Edit your vault, use multiple accounts and link devices with a single purchase.">
+<BaseLayout title="Purchase" description="Get a lifetime KeyVault Premium license. Edit your vault, use multiple accounts and link devices with a single purchase.">
   <meta slot="head" name="referrer" content="no-referrer" />
 
   <div data-purchase data-config={JSON.stringify(config)}>
@@ -20,7 +20,7 @@ const link = 'font-medium text-on-surface underline decoration-outline underline
         </div>
         <div class="relative mx-auto max-w-lg text-center md:col-start-1 md:row-start-1 md:mx-0 md:text-left">
           <h1 class="opsz-text text-[clamp(2rem,10.5vw,3.5rem)] leading-[.99] font-medium tracking-[-.05em] md:text-[clamp(4rem,7.4vw,5.5rem)]">
-            Keyguard <span class="premium md:block">Premium</span>
+            KeyVault <span class="premium md:block">Premium</span>
           </h1>
           <p class="intro mt-5 max-w-md text-base leading-relaxed text-balance text-on-surface-variant max-md:mx-auto sm:text-lg">
             Edit your vault, use multiple accounts and sync settings across devices. Pay once, with no renewals.
@@ -33,18 +33,18 @@ const link = 'font-medium text-on-surface underline decoration-outline underline
     <div class="mx-auto max-w-6xl px-6">
       <section class="split border-t border-outline-variant" aria-labelledby="why-title">
         <div>
-          <h2 id="why-title" class="opsz-text text-3xl font-medium tracking-tight sm:text-4xl">Why pay for Keyguard?</h2>
+          <h2 id="why-title" class="opsz-text text-3xl font-medium tracking-tight sm:text-4xl">Why pay for KeyVault?</h2>
           <p class="mt-4 max-w-sm leading-relaxed text-on-surface-variant">
-            Artem Chepurnyi builds and maintains Keyguard independently. Your purchase funds bug fixes,
+            Wafy builds and maintains KeyVault independently. Your purchase funds bug fixes,
             new features and maintenance of the Bitwarden and KeePass integrations. It also helps
-            cover the cost of running Keyguard’s relay server.
+            cover the cost of running KeyVault’s relay server.
           </p>
         </div>
         <div class="divide-y divide-outline-variant">
           {config.enabled && (
             <details>
               <summary>Can I buy Premium in the app?</summary>
-              <p>Yes. Go to <strong>Settings → Keyguard Premium</strong> to buy a lifetime license or subscribe. Google Play offers 3-month and 1-year subscriptions.</p>
+              <p>Yes. Go to <strong>Settings → KeyVault Premium</strong> to buy a lifetime license or subscribe. Google Play offers 3-month and 1-year subscriptions.</p>
             </details>
           )}
           <details>
@@ -55,17 +55,17 @@ const link = 'font-medium text-on-surface underline decoration-outline underline
             <summary>Does license verification require internet access?</summary>
             <p>
               No. You buy and receive your key online, but you can activate it offline.
-              Keyguard uses a built-in public key to verify the license’s digital signature on your device.
+              KeyVault uses a built-in public key to verify the license’s digital signature on your device.
               Lifetime keys never expire.
             </p>
             <p>
-              Online, Keyguard checks for renewals, refunds and revocations without sending vault data.
-              If a check fails, Keyguard keeps the last known <a class={link} href="/docs/license-keys/#license-status">license status</a>.
+              Online, KeyVault checks for renewals, refunds and revocations without sending vault data.
+              If a check fails, KeyVault keeps the last known <a class={link} href="/docs/license-keys/#license-status">license status</a>.
             </p>
           </details>
           <details>
             <summary>What if I lose my web purchase key?</summary>
-            <p>Email <a class={link} href="mailto:keyguard@artemchep.com">keyguard@artemchep.com</a> with your Paddle receipt to recover your key.</p>
+            <p>Email <a class={link} href="mailto:keyvault@mahdiwafy.my.id">keyvault@mahdiwafy.my.id</a> with your Paddle receipt to recover your key.</p>
           </details>
         </div>
       </section>

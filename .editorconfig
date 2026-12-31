@@ -23,6 +23,6 @@ ktlint_function_naming_ignore_when_annotated_with = Composable
 # Imports
 ktlint_standard_no-unused-imports = disabled
 ktlint_standard_no-wildcard-imports = enabled
-ij_kotlin_packages_to_use_import_on_demand = java.util.*,com.artemchep.keyguard.res.*
+ij_kotlin_packages_to_use_import_on_demand = java.util.*,com.mahdiwafy.keyvault.res.*
 ij_kotlin_name_count_to_use_star_import = 999
 ij_kotlin_name_count_to_use_star_import_for_members = 999

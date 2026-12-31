@@ -1,5 +1,5 @@
 //! The client side of the owner-only local transport. An agent connects to
-//! the app through it, and the `keyguard` CLI to its agent.
+//! the app through it, and the `keyvault` CLI to its agent.
 use anyhow::{Context, Result};
 use std::path::Path;
 use std::time::Duration;
@@ -35,7 +35,7 @@ pub async fn connect(path: &Path, expected_pid: Option<u32>) -> Result<BoxStream
         let stream = tokio::net::UnixStream::connect(path)
             .await
             .with_context(|| format!("failed to connect to {}", path.display()))?;
-        keyguard_agent_identity::ipc_server::verify_unix_ipc_server(&stream, expected_pid)?;
+        keyvault_agent_identity::ipc_server::verify_unix_ipc_server(&stream, expected_pid)?;
         Ok(Box::new(stream))
     }
     #[cfg(windows)]
@@ -54,7 +54,7 @@ pub async fn connect(path: &Path, expected_pid: Option<u32>) -> Result<BoxStream
                 }
             }
         };
-        keyguard_agent_identity::ipc_server::verify_named_pipe_ipc_server(&stream, expected_pid)?;
+        keyvault_agent_identity::ipc_server::verify_named_pipe_ipc_server(&stream, expected_pid)?;
         Ok(Box::new(stream))
     }
 }

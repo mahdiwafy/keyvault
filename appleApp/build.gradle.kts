@@ -1,6 +1,6 @@
-import com.artemchep.keyguard.buildplugins.kotlin.configureComposeIosSwiftRuntime
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleTest
+import com.mahdiwafy.keyvault.buildplugins.kotlin.configureComposeIosSwiftRuntime
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleTest
 import org.jetbrains.kotlin.gradle.plugin.mpp.Framework
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.TestExecutable
@@ -8,8 +8,8 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFrameworkTask
 
 plugins {
-    id("keyguard.application-root")
-    id("keyguard.kotlin-multiplatform")
+    id("keyvault.application-root")
+    id("keyvault.kotlin-multiplatform")
     // Resolves the reified `encodeToString` / `serializer<T>()` calls at compile time
     // instead of through the runtime serializer lookup.
     alias(libs.plugins.kotlin.plugin.serialization)
@@ -19,11 +19,11 @@ plugins {
 }
 
 kotlin {
-    val xcframework = XCFramework("KeyguardShared")
+    val xcframework = XCFramework("KeyVaultShared")
     listOf(iosArm64(), iosSimulatorArm64(), macosArm64()).forEach { target ->
         target.binaries.framework {
-            baseName = "KeyguardShared"
-            binaryOption("bundleId", "com.artemchep.keyguard.shared")
+            baseName = "KeyVaultShared"
+            binaryOption("bundleId", "com.mahdiwafy.keyvault.shared")
             isStatic = true
             xcframework.add(this)
         }
@@ -74,8 +74,8 @@ kotlin {
 
 configureComposeIosSwiftRuntime()
 
-val keyguardSharedSwiftPackageDir =
-    layout.buildDirectory.dir("XCFrameworks/swiftpm/KeyguardShared.xcframework")
+val keyvaultSharedSwiftPackageDir =
+    layout.buildDirectory.dir("XCFrameworks/swiftpm/KeyVaultShared.xcframework")
 
 /** Copies [xcframework] to the stable SwiftPM binary target path after [assembleTaskName]. */
 fun publishToSwiftPackage(
@@ -83,7 +83,7 @@ fun publishToSwiftPackage(
     xcframework: Provider<Directory>,
 ) {
     val source = xcframework.get().asFile
-    val destination = keyguardSharedSwiftPackageDir.get().asFile
+    val destination = keyvaultSharedSwiftPackageDir.get().asFile
     val syncTask = tasks.register<Exec>(
         assembleTaskName.replaceFirst("assemble", "sync") + "ForSwiftPackage",
     ) {
@@ -107,7 +107,7 @@ fun publishToSwiftPackage(
 
 // Every slice: CI's link check and the tests that run outside an app build.
 listOf("Debug", "Release").forEach { config ->
-    val assembleTaskName = "assembleKeyguardShared${config}XCFramework"
+    val assembleTaskName = "assembleKeyVaultShared${config}XCFramework"
     tasks.named(assembleTaskName) {
         dependsOn(
             ":common:iosArm64AggregateResources",
@@ -117,7 +117,7 @@ listOf("Debug", "Release").forEach { config ->
     }
     publishToSwiftPackage(
         assembleTaskName = assembleTaskName,
-        xcframework = layout.buildDirectory.dir("XCFrameworks/${config.lowercase()}/KeyguardShared.xcframework"),
+        xcframework = layout.buildDirectory.dir("XCFrameworks/${config.lowercase()}/KeyVaultShared.xcframework"),
     )
 }
 
@@ -130,10 +130,10 @@ kotlin.targets.withType<KotlinNativeTarget>().configureEach {
         val framework = this
         val config = framework.buildType.getName().replaceFirstChar(Char::uppercaseChar)
         val outputDir = layout.buildDirectory.dir("XCFrameworks/${target.name}")
-        val assembleTaskName = "assembleKeyguardShared$slice${config}XCFramework"
+        val assembleTaskName = "assembleKeyVaultShared$slice${config}XCFramework"
         tasks.register<XCFrameworkTask>(assembleTaskName) {
             group = "build"
-            description = "Assembles the $config KeyguardShared XCFramework with only the ${target.name} slice."
+            description = "Assembles the $config KeyVaultShared XCFramework with only the ${target.name} slice."
             baseName = provider { framework.baseName }
             buildType = framework.buildType
             from(framework)
@@ -143,7 +143,7 @@ kotlin.targets.withType<KotlinNativeTarget>().configureEach {
         }
         publishToSwiftPackage(
             assembleTaskName = assembleTaskName,
-            xcframework = outputDir.map { it.dir("${config.lowercase()}/KeyguardShared.xcframework") },
+            xcframework = outputDir.map { it.dir("${config.lowercase()}/KeyVaultShared.xcframework") },
         )
     }
 }

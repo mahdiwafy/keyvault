@@ -298,8 +298,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     report = None
     try:
-        if os.environ.get("KEYGUARD_DISPOSABLE_DESKTOP_ACCOUNT") != getpass.getuser():
-            raise Blocked("Set KEYGUARD_DISPOSABLE_DESKTOP_ACCOUNT to the disposable test account name; never run in a personal vault account")
+        if os.environ.get("KEYVAULT_DISPOSABLE_DESKTOP_ACCOUNT") != getpass.getuser():
+            raise Blocked("Set KEYVAULT_DISPOSABLE_DESKTOP_ACCOUNT to the disposable test account name; never run in a personal vault account")
         if args.observe_seconds < 10:
             raise Blocked("Observe startup for at least ten seconds")
         session = desktop_session()

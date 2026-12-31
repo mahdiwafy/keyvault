@@ -8,14 +8,14 @@ mod unix;
 #[cfg(windows)]
 mod windows;
 
-use crate::agent::{KeyProvider, KeyguardAgentFactory};
+use crate::agent::{KeyProvider, KeyVaultAgentFactory};
 use anyhow::Result;
 use std::path::Path;
 use tokio::sync::oneshot;
 
 /// Start serving the SSH agent protocol on a platform-appropriate socket.
 pub async fn serve<K, F>(
-    agent: KeyguardAgentFactory<K>,
+    agent: KeyVaultAgentFactory<K>,
     socket_path: &Path,
     parent_stdin_closed: oneshot::Receiver<()>,
     on_ready: F,

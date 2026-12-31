@@ -1,6 +1,6 @@
 // Common API of the full and Noise-only builds of index.mjs.
 export interface InitializeOptions {
-  /** Maps a file the loader needs, `keyguard_crypto.wasm`, to its URL. */
+  /** Maps a file the loader needs, `keyvault_crypto.wasm`, to its URL. */
   locateFile?: (path: string, prefix: string) => string;
   /** The Wasm binary itself, instead of fetching it. */
   wasmBinary?: ArrayBuffer | Uint8Array;

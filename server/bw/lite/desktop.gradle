@@ -18,7 +18,7 @@ gradle.beforeProject { project ->
                     }
                     new File(sessionDirectory, 'tls/server.pem').withInputStream {
                         def certificate = CertificateFactory.getInstance('X.509').generateCertificate(it)
-                        trusted.setCertificateEntry('keyguard-bitwarden-lite-localhost', certificate)
+                        trusted.setCertificateEntry('keyvault-bitwarden-lite-localhost', certificate)
                     }
                     def trustStore = new File(sessionDirectory, 'desktop-truststore.jks')
                     trustStore.withOutputStream { trusted.store(it, password) }

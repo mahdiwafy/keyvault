@@ -46,9 +46,9 @@ The HID protocol follows the [Yubico OTP protocol](https://developers.yubico.com
 Run from the repository root:
 
 ```sh
-cargo fmt -p keyguard-yubikey-c -p keyguard-yubikey-core -p keyguard-yubikey-jni -- --check
-cargo clippy -p keyguard-yubikey-c -p keyguard-yubikey-core -p keyguard-yubikey-jni --all-targets --all-features --locked --no-deps -- -D warnings
-cargo test -p keyguard-yubikey-c -p keyguard-yubikey-core -p keyguard-yubikey-jni --all-features --locked
+cargo fmt -p keyvault-yubikey-c -p keyvault-yubikey-core -p keyvault-yubikey-jni -- --check
+cargo clippy -p keyvault-yubikey-c -p keyvault-yubikey-core -p keyvault-yubikey-jni --all-targets --all-features --locked --no-deps -- -D warnings
+cargo test -p keyvault-yubikey-c -p keyvault-yubikey-core -p keyvault-yubikey-jni --all-features --locked
 ./gradlew :util:yubikey:checkComposeFree :util:yubikey:desktopTest :util:yubikey:macosArm64Test :util:yubikey:testAndroidHostTest
 ```
 

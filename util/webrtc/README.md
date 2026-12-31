@@ -1,6 +1,6 @@
 # WebRTC
 
-`util/webrtc` gives Keyguard WebRTC data channels on Android, desktop, iOS and
+`util/webrtc` gives KeyVault WebRTC data channels on Android, desktop, iOS and
 macOS. A Rust core wraps the [`webrtc`](https://crates.io/crates/webrtc) crate
 (0.21, `runtime-tokio` and `crypto-ring`, never `crypto-aws-lc-rs`) and serves
 the JVM through JNI and the Apple targets through cinterop. Wear OS never
@@ -11,7 +11,7 @@ links it.
 Rust owns the WebRTC stack and its threads:
 
 - a runtime handle owns one multi-thread tokio runtime (two workers named
-  `keyguard-webrtc`). The library keeps no process-wide runtime;
+  `keyvault-webrtc`). The library keeps no process-wide runtime;
 - a peer handle owns one peer connection with at most one ordered, reliable
   data channel, and belongs to one runtime;
 - ICE mDNS is off: no `.local` candidates are published or resolved, and no
@@ -50,9 +50,9 @@ into Kotlin and writes no logs. Calls block the calling thread:
 ## ABI v1
 
 Every export except `abi_version` returns an `int64_t`: a handle, a length,
-an amount or zero on success, and a `keyguard-ffi` packed failure (negative)
-otherwise. C names carry the `keyguard_webrtc_` prefix; the JNI class is
-`com.artemchep.keyguard.util.webrtc.NativeWebrtcJni`.
+an amount or zero on success, and a `keyvault-ffi` packed failure (negative)
+otherwise. C names carry the `keyvault_webrtc_` prefix; the JNI class is
+`com.mahdiwafy.keyvault.util.webrtc.NativeWebrtcJni`.
 
 | Export | Returns |
 |---|---|
@@ -96,7 +96,7 @@ An event is one kind byte and its payload:
 
 Failures use the bridge domain (3) and these codes: 1 invalid argument, 2
 panic, 3 internal, 4 input too long, 5 invalid handle, 6 closed, 7 busy, 8
-timeout, 9 invalid state, 10 stack. `include/keyguard_webrtc.h` has the
+timeout, 9 invalid state, 10 stack. `include/keyvault_webrtc.h` has the
 limits and the failure kinds.
 
 ## Kotlin
@@ -116,9 +116,9 @@ it in `addIceCandidate`.
 Run from the repository root:
 
 ```sh
-cargo fmt -p keyguard-webrtc-core -p keyguard-webrtc-jni -p keyguard-webrtc-c -- --check
-cargo clippy -p keyguard-webrtc-core -p keyguard-webrtc-jni -p keyguard-webrtc-c --all-targets --all-features --locked --no-deps -- -D warnings
-cargo test -p keyguard-webrtc-core -p keyguard-webrtc-jni -p keyguard-webrtc-c --all-features --locked
+cargo fmt -p keyvault-webrtc-core -p keyvault-webrtc-jni -p keyvault-webrtc-c -- --check
+cargo clippy -p keyvault-webrtc-core -p keyvault-webrtc-jni -p keyvault-webrtc-c --all-targets --all-features --locked --no-deps -- -D warnings
+cargo test -p keyvault-webrtc-core -p keyvault-webrtc-jni -p keyvault-webrtc-c --all-features --locked
 ./gradlew :util:webrtc:desktopTest :util:webrtc:compileNativeWebrtcAndroidAll
 ./gradlew --max-workers=1 :util:webrtc:macosArm64Test :util:webrtc:iosSimulatorArm64Test
 ./gradlew :util:webrtc:detekt :util:webrtc:detektCustomRules

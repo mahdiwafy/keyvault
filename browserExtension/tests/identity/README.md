@@ -37,7 +37,7 @@ Among correctly identified fields, a pair grouped together across different
 expected sections counts as a merge. A pair separated within one expected
 section counts as a split. Review each new merge and inspect per-role changes
 before updating the baseline. Cases 132 and 148 disagree on the third
-street control. The label or identifier specifies line 2, which Keyguard
+street control. The label or identifier specifies line 2, which KeyVault
 uses. The baseline matches 764 of 1,611 supported fields. It records 40
 merges and 355 splits among 3,822 pairs. The per-case merge limits include
 controls assigned to the default section inside a single address.

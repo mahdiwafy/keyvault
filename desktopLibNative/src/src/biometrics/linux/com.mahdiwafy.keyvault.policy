@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<policyconfig>
+  <vendor>KeyVault</vendor>
+  <vendor_url>https://github.com/mahdiwafy/keyvault</vendor_url>
+  <icon_name>com.mahdiwafy.keyvault</icon_name>
+
+  <action id="com.mahdiwafy.keyvault.unlock">
+    <description>Unlock KeyVault</description>
+    <message>Authentication is required to unlock KeyVault</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

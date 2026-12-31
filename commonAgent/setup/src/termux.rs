@@ -34,7 +34,7 @@ pub fn prefix() -> Result<PathBuf> {
 }
 
 fn helper_name(kind: AgentKind) -> String {
-    format!("keyguard-android-{}-agent", kind.id())
+    format!("keyvault-android-{}-agent", kind.id())
 }
 
 fn environment(helper: &str) -> Result<Environment> {

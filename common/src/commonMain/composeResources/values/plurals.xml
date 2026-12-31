@@ -539,20 +539,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> attachments</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Showing the first <xliff:g id="count" example="1">%1$d</xliff:g> login. Open Keyguard to see the rest.</item>
-        <item quantity="other">Showing the first <xliff:g id="count" example="50">%1$d</xliff:g> logins. Open Keyguard to see the rest.</item>
+        <item quantity="one">Showing the first <xliff:g id="count" example="1">%1$d</xliff:g> login. Open KeyVault to see the rest.</item>
+        <item quantity="other">Showing the first <xliff:g id="count" example="50">%1$d</xliff:g> logins. Open KeyVault to see the rest.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Showing the first <xliff:g id="count" example="1">%1$d</xliff:g> login. Type more to narrow the search.</item>
         <item quantity="other">Showing the first <xliff:g id="count" example="20">%1$d</xliff:g> logins. Type more to narrow the search.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">In the Keyguard desktop app, select Pair over WebSocket in Settings → Autofill → Browser extension. Then pair here within <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
-        <item quantity="other">In the Keyguard desktop app, select Pair over WebSocket in Settings → Autofill → Browser extension. Then pair here within <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
+        <item quantity="one">In the KeyVault desktop app, select Pair over WebSocket in Settings → Autofill → Browser extension. Then pair here within <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
+        <item quantity="other">In the KeyVault desktop app, select Pair over WebSocket in Settings → Autofill → Browser extension. Then pair here within <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Unlock Keyguard and select Pair over WebSocket in Settings → Autofill → Browser extension. Then select Verify here within <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
-        <item quantity="other">Unlock Keyguard and select Pair over WebSocket in Settings → Autofill → Browser extension. Then select Verify here within <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
+        <item quantity="one">Unlock KeyVault and select Pair over WebSocket in Settings → Autofill → Browser extension. Then select Verify here within <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
+        <item quantity="other">Unlock KeyVault and select Pair over WebSocket in Settings → Autofill → Browser extension. Then select Verify here within <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> paired browser</item>
@@ -640,12 +640,12 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> of <xliff:g id="total">%2$d</xliff:g> QR codes scanned</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="zero">Skipped <xliff:g id="number" example="0">%1$d</xliff:g> accounts: Keyguard can't generate their codes.</item>
-        <item quantity="one">Skipped <xliff:g id="number" example="1">%1$d</xliff:g> account: Keyguard can't generate its codes.</item>
-        <item quantity="two">Skipped <xliff:g id="number" example="2">%1$d</xliff:g> accounts: Keyguard can't generate their codes.</item>
-        <item quantity="few">Skipped <xliff:g id="number">%1$d</xliff:g> accounts: Keyguard can't generate their codes.</item>
-        <item quantity="many">Skipped <xliff:g id="number">%1$d</xliff:g> accounts: Keyguard can't generate their codes.</item>
-        <item quantity="other">Skipped <xliff:g id="number">%1$d</xliff:g> accounts: Keyguard can't generate their codes.</item>
+        <item quantity="zero">Skipped <xliff:g id="number" example="0">%1$d</xliff:g> accounts: KeyVault can't generate their codes.</item>
+        <item quantity="one">Skipped <xliff:g id="number" example="1">%1$d</xliff:g> account: KeyVault can't generate its codes.</item>
+        <item quantity="two">Skipped <xliff:g id="number" example="2">%1$d</xliff:g> accounts: KeyVault can't generate their codes.</item>
+        <item quantity="few">Skipped <xliff:g id="number">%1$d</xliff:g> accounts: KeyVault can't generate their codes.</item>
+        <item quantity="many">Skipped <xliff:g id="number">%1$d</xliff:g> accounts: KeyVault can't generate their codes.</item>
+        <item quantity="other">Skipped <xliff:g id="number">%1$d</xliff:g> accounts: KeyVault can't generate their codes.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="zero">Create <xliff:g id="number" example="0">%1$d</xliff:g> new items.</item>
@@ -777,7 +777,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> refused</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> refused</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> left for a newer version</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> left for a newer version</item>

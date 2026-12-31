@@ -59,14 +59,14 @@ export class ThemeSync {
       try {
         await this.syncNow();
       } catch (error) {
-        console.warn("Keyguard: the browser's theme couldn't be read", error);
+        console.warn("KeyVault: the browser's theme couldn't be read", error);
       }
     });
   }
 
   private async syncNow(): Promise<void> {
     const { theme, area } = this.deps;
-    // Without the API, no theme: Keyguard's colors.
+    // Without the API, no theme: KeyVault's colors.
     const scheme = theme === undefined ? null : await this.deps.themeTokens(await theme.getCurrent());
     const next: StoredTheme | null = scheme === null ? null : toStoredTheme(scheme);
     const json = next === null ? null : JSON.stringify(next);

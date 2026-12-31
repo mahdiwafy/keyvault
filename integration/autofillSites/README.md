@@ -1,10 +1,10 @@
 # Autofill sites
 
-Tests Keyguard's Android autofill on live login pages in real browsers. It does not run in CI: run
+Tests KeyVault's Android autofill on live login pages in real browsers. It does not run in CI: run
 it when you want to know whether a change helped or hurt.
 
 The runner (`scripts/run_autofill_sites.py`) opens each site in each browser, taps the username
-field like a user, picks Keyguard's suggestion and reads the page to see what landed where. An agent
+field like a user, picks KeyVault's suggestion and reads the page to see what landed where. An agent
 steps in only for cases the runner cannot bring to a login form. The skill
 `.agents/skills/autofill-sites/` describes that loop for Codex and Claude.
 
@@ -27,14 +27,14 @@ Once per machine.
 
    ```sh
    sdkmanager --sdk_root="$ANDROID_HOME" 'system-images;android-36;google_apis;arm64-v8a'
-   avdmanager create avd -n Keyguard_Autofill_Sites_API_36 \
+   avdmanager create avd -n KeyVault_Autofill_Sites_API_36 \
      -k 'system-images;android-36;google_apis;arm64-v8a' -d pixel_7
    ```
 
    Set `hw.ramSize=4G` in the AVD's `config.ini`. Without `--sdk_root`, Homebrew's `sdkmanager`
    installs into its own folder, which the emulator does not read.
 2. Boot it on a port of its own:
-   `emulator -avd Keyguard_Autofill_Sites_API_36 -no-window -no-audio -port 5590`.
+   `emulator -avd KeyVault_Autofill_Sites_API_36 -no-window -no-audio -port 5590`.
 3. Sideload the browsers. Firefox: `archive.mozilla.org/pub/fenix/releases/`. Brave: its GitHub
    releases, `Bravearm64Universal.apk`. Chrome, Edge and Samsung Internet have no official APK: bring
    your own and check the signer with `apksigner verify --print-certs`. Current Chrome is split in
@@ -53,13 +53,13 @@ Once per machine.
      open a sheet that asks to set one up.
    - `adb shell "echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"`
      skips the first run of Brave. Chrome 133 ignored it.
-5. Clear the app (`adb shell pm clear com.artemchep.keyguard.debug`) if it is installed, then save a
+5. Clear the app (`adb shell pm clear com.mahdiwafy.keyvault.debug`) if it is installed, then save a
    snapshot: `adb -s emulator-5590 emu avd snapshot save autofill-sites`.
 
 Later boots start from the snapshot and discard what a run changes:
 
 ```sh
-emulator -avd Keyguard_Autofill_Sites_API_36 -read-only -snapshot autofill-sites \
+emulator -avd KeyVault_Autofill_Sites_API_36 -read-only -snapshot autofill-sites \
   -no-snapshot-save -no-window -no-audio -port 5590
 adb -s emulator-5590 root
 ```
@@ -77,9 +77,9 @@ python3 scripts/run_autofill_sites.py --device emulator-5590 run --browsers brav
 ```
 
 `prepare` picks Gboard, creates or unlocks the vault, adds one login per site of `sites.toml`,
-turns off the vault's auto-lock and makes Keyguard the autofill service. Run it again after installing a build:
+turns off the vault's auto-lock and makes KeyVault the autofill service. Run it again after installing a build:
 an update locks the vault. After changing the site list, clear the app first:
-`adb shell pm clear com.artemchep.keyguard.debug`.
+`adb shell pm clear com.mahdiwafy.keyvault.debug`.
 
 `run` takes every installed browser and every site unless `--browsers` or `--sites` narrow it. It
 prints a verdict per case. Each run gets a folder in `build/autofill-sites/runs/`, named after its
@@ -93,22 +93,22 @@ start and device; `current` points at the latest. The folder keeps `run.json` (v
 | `PASS` | The right values landed in the right fields |
 | `PARTIAL` | Only some of the fields were filled |
 | `NOT_FILLED` | A suggestion was offered, but picking it filled nothing |
-| `WRONG_FIELD` | Keyguard filled fields the user cannot see or that are not part of the login |
+| `WRONG_FIELD` | KeyVault filled fields the user cannot see or that are not part of the login |
 | `WRONG_ENTRY` | Another site's login was filled |
 | `FALSE_POSITIVE` | A negative case got a suggestion: the field is not a login |
-| `NO_MATCH` | Keyguard saw the form but matched no vault entry |
-| `NO_DATASET` | Keyguard got the request but offered nothing; `detail` has its reason |
-| `NO_REQUEST` | Keyguard never got a fill request |
-| `NO_SUGGESTION_UI` | Keyguard answered, but its suggestion was not the keyboard's first |
-| `NO_KEYBOARD` | Keyboard mode: Keyguard's keyboard did not show its panel |
+| `NO_MATCH` | KeyVault saw the form but matched no vault entry |
+| `NO_DATASET` | KeyVault got the request but offered nothing; `detail` has its reason |
+| `NO_REQUEST` | KeyVault never got a fill request |
+| `NO_SUGGESTION_UI` | KeyVault answered, but its suggestion was not the keyboard's first |
+| `NO_KEYBOARD` | Keyboard mode: KeyVault's keyboard did not show its panel |
 | `SITE_UNKNOWN` | Keyboard mode: the keyboard could not tell the page's website |
 | `NO_FORM` | No login form on screen: an agent must navigate |
 | `BLOCKED` | No form: a captcha, a bot wall, or a site this network cannot reach |
 | `HARNESS_ERROR` | The harness failed, such as a tap that missed; fix it, not the verdict |
 
 `NO_REQUEST` can be the browser's doing: see [Known limits](#known-limits). A negative case passes
-when Keyguard offers nothing. A page can copy the filled values into hidden twins of its form; when
-Keyguard filled no more fields than the visible ones, that is a `PASS` with a note.
+when KeyVault offers nothing. A page can copy the filled values into hidden twins of its form; when
+KeyVault filled no more fields than the visible ones, that is a `PASS` with a note.
 
 `report [run folder]` prints a run's verdict counts and a line per case that did not pass. It needs
 no device.
@@ -126,8 +126,8 @@ no device.
    the sheets in `overlays`. Closes the keyboard, then taps the field. The tap is placed from the
    page's accessibility root (Chrome, Firefox) or the browser's `top_bar` (Brave); a field that
    ends up unfocused is a missed tap.
-5. Reads Keyguard's decision: debug builds log one JSON line per fill request under the logcat tag
-   `KeyguardAutofillProbe`.
+5. Reads KeyVault's decision: debug builds log one JSON line per fill request under the logcat tag
+   `KeyVaultAutofillProbe`.
 6. Taps the first inline suggestion on the keyboard and reads the page's fields. Chromium pages are
    read over DevTools, Firefox pages over its remote debugging socket. Neither sets
    `navigator.webdriver`. When nothing was filled, taps the field once more and tries again:
@@ -148,23 +148,23 @@ python3 scripts/run_autofill_sites.py --device emulator-5590 run --browsers brav
   after the tap, and screenshots 0.5 to 3 s after it. `timeline <case folder>` prints the system's
   fill steps, in milliseconds from the fill request.
 - `--fill-delay <ms>` holds every answer of the debug app back, to test how timing matters.
-  Keyguard answers a request for keyboard suggestions no sooner than 500 ms after it came, so a
+  KeyVault answers a request for keyboard suggestions no sooner than 500 ms after it came, so a
   shorter delay changes nothing there. Without that wait, Gboard dropped about 1 in 25 answers.
 - `--settle <s>` sets how long a case waits for the suggestion after a tap, and for the fill
   after picking it; 3 s by default. On a busy machine a slow suggestion looks like a missing one:
   raise it before you count misses.
 - `use-service control` makes `integration/autofillControlService` the autofill service: it
   answers at once with one fixed login for `local-login`, and logs the same probe line. If a
-  problem shows with it too, it is not Keyguard's. `use-service keyguard` switches back.
+  problem shows with it too, it is not KeyVault's. `use-service keyvault` switches back.
 
 ## Keyboard mode
 
-`run --keyboard` fills with Keyguard's own keyboard instead of the autofill suggestion. Each
+`run --keyboard` fills with KeyVault's own keyboard instead of the autofill suggestion. Each
 case picks the keyboard (`ime set`), taps the field, and reads the keyboard's panel from a dump
 of every window (`uiautomator dump --windows`); the panel's test tags (`kb:state:<state>`,
 `kb:item:<n>`, `kb:fill:<key>`, `kb:fields`, `kb:field:<field>`) are its resource ids. It selects
 the site's item, taps Username, then Password on the password field, and judges the fields as
-an autofill case does. The autofill service stays Keyguard's: the keyboard learns the page's
+an autofill case does. The autofill service stays KeyVault's: the keyboard learns the page's
 website from the browser's fill requests.
 
 - A panel that lists no items maps to a verdict: no items is `NO_MATCH`, an unknown website
@@ -175,7 +175,7 @@ website from the browser's fill requests.
 - Negative cases do not run: the user picks the keyboard, so its offer on such a field is no
   false positive.
 - A fill that ends with the password switches back to the previous keyboard, so every case
-  picks Keyguard's keyboard again. `use-keyboard keyguard|gboard` picks one by hand.
+  picks KeyVault's keyboard again. `use-keyboard keyvault|gboard` picks one by hand.
 
 ```sh
 python3 scripts/run_autofill_sites.py --device emulator-5590 run --keyboard \
@@ -196,12 +196,12 @@ the screen's elements, numbered for `tap <n>`.
 | `fields <browser> [--json]` | The page's text fields and their values |
 | `tap-field <browser> <n>` | Taps field `n` of `fields` |
 | `tap-text <browser> <text>` | Taps the page element labelled `text`, as a saved step does |
-| `probe [--clear]` | Keyguard's fill decisions since the log was cleared |
+| `probe [--clear]` | KeyVault's fill decisions since the log was cleared |
 | `autofill-state` | `dumpsys autofill` |
 | `calibrate <browser>` | Checks the tap placement with a test tap; the page sees it |
 | `evaluate <browser> <js>` | Runs a JavaScript expression in the page, prints the result |
-| `use-service keyguard\|control` | Picks the autofill service |
-| `use-keyboard keyguard\|gboard` | Picks the keyboard |
+| `use-service keyvault\|control` | Picks the autofill service |
+| `use-keyboard keyvault\|gboard` | Picks the keyboard |
 | `timeline <case folder>` | The system's fill steps of an evidence case |
 
 ## Known limits
@@ -209,7 +209,7 @@ the screen's elements, numbered for `tap <n>`.
 - Firefox sends no fill request for a form without a password field, as on username-first pages,
   or with its fields in shadow DOM, as on Reddit.
 - Firefox passes hidden fields to the autofill service, Chromium mostly does not. Username-first
-  pages often hold a hidden password field for password managers; Keyguard fills it in Firefox:
+  pages often hold a hidden password field for password managers; KeyVault fills it in Firefox:
   `WRONG_FIELD`.
 - Brave keeps the page out of the accessibility tree: `observe` shows its toolbar only. Use
   `fields` and `tap-field`.

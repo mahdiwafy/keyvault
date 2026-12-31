@@ -98,7 +98,7 @@ export class ClipboardWriter {
         await offscreen.createDocument({
           url: offscreenUrl,
           reasons: ["CLIPBOARD"],
-          justification: "Copies a value the user asked for after Keyguard approved it.",
+          justification: "Copies a value the user asked for after KeyVault approved it.",
         });
       } catch (error) {
         // Another write created it first.

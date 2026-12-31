@@ -102,7 +102,7 @@ fn with_ffi_boundary_with_detail<T>(
             default
         }
         Err(_) => {
-            eprintln!("keyguard-lib::{name} panicked");
+            eprintln!("keyvault-lib::{name} panicked");
             default
         }
     }
@@ -110,8 +110,8 @@ fn with_ffi_boundary_with_detail<T>(
 
 fn format_failure_log(name: &str, message: &str, detail: FailureLogDetail) -> String {
     match detail {
-        FailureLogDetail::Full => format!("keyguard-lib::{name} failed: {message}"),
-        FailureLogDetail::Redacted => format!("keyguard-lib::{name} failed"),
+        FailureLogDetail::Full => format!("keyvault-lib::{name} failed: {message}"),
+        FailureLogDetail::Redacted => format!("keyvault-lib::{name} failed"),
     }
 }
 
@@ -189,7 +189,7 @@ mod tests {
     #[test]
     fn redacted_boundary_keeps_messages_out_of_the_log() {
         // The log is the stderr of the process, so read it from a child.
-        const CHILD: &str = "KEYGUARD_TEST_REDACTED_BOUNDARY";
+        const CHILD: &str = "KEYVAULT_TEST_REDACTED_BOUNDARY";
         if std::env::var_os(CHILD).is_some() {
             with_redacted_ffi_boundary("autoType", (), || Err("secret payload".to_owned()));
             // SAFETY: The export rejects the missing callback before it reads a field.
@@ -209,13 +209,13 @@ mod tests {
         assert!(child.status.success(), "{log}");
         let failures: Vec<_> = log
             .lines()
-            .filter(|line| line.starts_with("keyguard-lib::"))
+            .filter(|line| line.starts_with("keyvault-lib::"))
             .collect();
         assert_eq!(
             failures,
             [
-                "keyguard-lib::autoType failed",
-                "keyguard-lib::autoTypeLogin failed",
+                "keyvault-lib::autoType failed",
+                "keyvault-lib::autoTypeLogin failed",
             ]
         );
         assert!(!log.contains("secret payload"), "{log}");

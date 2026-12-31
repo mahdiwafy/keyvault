@@ -6,7 +6,7 @@ import { streaming } from './sample';
 
 // Hash the sample values to illustrate the chain without creating protocol messages.
 function fingerprint(value: string, previous = Buffer.alloc(0)) {
-  return createHash('sha256').update('keyguard/guide/change').update(previous).update(value).digest();
+  return createHash('sha256').update('keyvault/guide/change').update(previous).update(value).digest();
 }
 
 const first = fingerprint(streaming.username);

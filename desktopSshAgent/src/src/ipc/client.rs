@@ -1,4 +1,4 @@
-//! IPC client that connects to the Keyguard desktop application.
+//! IPC client that connects to the KeyVault desktop application.
 //!
 //! The client communicates over a Unix domain socket (macOS/Linux) or named pipe
 //! (Windows) using length-prefixed Protobuf messages, through the shared
@@ -7,8 +7,8 @@
 use std::path::Path;
 
 use anyhow::{bail, Result};
-use keyguard_agent_ipc::client::{AppEndpoint, Client};
-use keyguard_agent_ipc::launch::AuthToken;
+use keyvault_agent_ipc::client::{AppEndpoint, Client};
+use keyvault_agent_ipc::launch::AuthToken;
 use tracing::debug;
 
 use super::messages::{
@@ -17,7 +17,7 @@ use super::messages::{
 };
 use crate::agent::KeyProvider;
 
-keyguard_agent_ipc::envelope_protocol! {
+keyvault_agent_ipc::envelope_protocol! {
     /// The SSH agent's messages, as the shared client sends them.
     struct SshIpc;
     messages = super::messages;
@@ -26,7 +26,7 @@ keyguard_agent_ipc::envelope_protocol! {
     retry_safe = ListKeys;
 }
 
-/// IPC client for communicating with the Keyguard desktop application.
+/// IPC client for communicating with the KeyVault desktop application.
 ///
 /// This is safe to clone and share across tasks -- all access to the
 /// underlying socket is serialized via a mutex.
@@ -34,7 +34,7 @@ keyguard_agent_ipc::envelope_protocol! {
 pub struct IpcClient(Client<SshIpc>);
 
 impl IpcClient {
-    /// Connects to the Keyguard IPC server and authenticates.
+    /// Connects to the KeyVault IPC server and authenticates.
     ///
     /// # Arguments
     /// * `socket_path` - Path to the IPC Unix socket (or named pipe on Windows).
@@ -49,7 +49,7 @@ impl IpcClient {
         Ok(Self(Client::connect(endpoint, auth_token).await?))
     }
 
-    /// Requests the list of SSH keys available in the Keyguard vault.
+    /// Requests the list of SSH keys available in the KeyVault vault.
     pub async fn list_keys(&self, caller: Option<CallerIdentity>) -> Result<ListKeysResponse> {
         let resp = self
             .0
@@ -62,9 +62,9 @@ impl IpcClient {
         }
     }
 
-    /// Requests Keyguard to sign data with the specified key.
+    /// Requests KeyVault to sign data with the specified key.
     ///
-    /// This may trigger a user approval prompt in the Keyguard UI.
+    /// This may trigger a user approval prompt in the KeyVault UI.
     pub async fn sign_data(
         &self,
         public_key: &str,

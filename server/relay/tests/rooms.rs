@@ -3,7 +3,7 @@
 mod common;
 
 use common::*;
-use keyguard_relay::{Config, MAX_FRAME_BYTES};
+use keyvault_relay::{Config, MAX_FRAME_BYTES};
 use serde_json::json;
 
 #[tokio::test]
@@ -246,7 +246,7 @@ async fn unknown_types_are_answered_without_closing() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_protocol_errors_total{reason=\"unknown_type\"}"),
+            .metric("keyvault_relay_protocol_errors_total{reason=\"unknown_type\"}"),
         9.0
     );
 }

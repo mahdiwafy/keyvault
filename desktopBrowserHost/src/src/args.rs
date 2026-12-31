@@ -1,6 +1,6 @@
 //! The arguments a browser starts its native messaging host with. They name
 //! the extension that asked for the host.
-use keyguard_cli_protocol::browser::{is_chromium_origin, is_firefox_extension_id};
+use keyvault_cli_protocol::browser::{is_chromium_origin, is_firefox_extension_id};
 use std::{ffi::OsString, path::Path};
 
 /// The origin of the extension, or `None` when the arguments are not those
@@ -33,12 +33,12 @@ mod tests {
     use super::*;
 
     const CHROME: &str = "chrome-extension://abcdefghijklmnopabcdefghijklmnop/";
-    const FIREFOX: &str = "keyguard@artemchep.com";
+    const FIREFOX: &str = "keyvault@mahdiwafy.my.id";
     /// An absolute path of the manifest on this platform.
     const MANIFEST: &str = if cfg!(windows) {
-        r"C:\Users\me\AppData\Roaming\Keyguard\com.artemchep.keyguard.firefox.json"
+        r"C:\Users\me\AppData\Roaming\KeyVault\com.mahdiwafy.keyvault.firefox.json"
     } else {
-        "/home/me/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json"
+        "/home/me/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json"
     };
 
     fn origin(args: &[&str]) -> Option<String> {

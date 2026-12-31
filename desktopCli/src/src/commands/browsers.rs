@@ -1,6 +1,6 @@
-//! `keyguard browsers`: installs, repairs, reports and removes the native
-//! messaging manifests that let browsers start `keyguard-browser-host`, the
-//! connector of Keyguard's browser extension. Works for the current user only.
+//! `keyvault browsers`: installs, repairs, reports and removes the native
+//! messaging manifests that let browsers start `keyvault-browser-host`, the
+//! connector of KeyVault's browser extension. Works for the current user only.
 use crate::HELP_TEMPLATE;
 use anyhow::Result;
 use clap::{Args as ClapArgs, Subcommand};
@@ -23,7 +23,7 @@ pub(crate) struct Args {
     #[arg(long, global = true)]
     json: bool,
     /// Manage the registration of the extension's development build,
-    /// com.artemchep.keyguard.dev, instead. Development builds of Keyguard
+    /// com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id, instead. Development builds of KeyVault
     /// always use it.
     #[arg(long, global = true)]
     dev: bool,
@@ -31,22 +31,22 @@ pub(crate) struct Args {
 
 #[derive(Debug, Subcommand)]
 enum Action {
-    /// Show which browsers can start Keyguard's connector.
+    /// Show which browsers can start KeyVault's connector.
     #[command(
-        override_usage = "keyguard browsers status [flags]",
+        override_usage = "keyvault browsers status [flags]",
         help_template = HELP_TEMPLATE,
         next_help_heading = "Flags"
     )]
     Status,
-    /// Let browsers start Keyguard's connector, or repair it.
+    /// Let browsers start KeyVault's connector, or repair it.
     #[command(
-        override_usage = "keyguard browsers install [flags]",
+        override_usage = "keyvault browsers install [flags]",
         help_template = HELP_TEMPLATE,
         next_help_heading = "Flags"
     )]
     Install {
         /// Only this browser: chrome, chromium, edge, brave, vivaldi or
-        /// firefox, or another ID that 'keyguard browsers status' lists,
+        /// firefox, or another ID that 'keyvault browsers status' lists,
         /// such as chrome-beta, librewolf or chrome-flatpak. Repeat for
         /// more. Defaults to the browsers found, or on Windows to all of
         /// them.
@@ -58,15 +58,15 @@ enum Action {
         )]
         browsers: Vec<Browser>,
     },
-    /// Remove Keyguard's connector from browsers.
+    /// Remove KeyVault's connector from browsers.
     #[command(
-        override_usage = "keyguard browsers uninstall [flags]",
+        override_usage = "keyvault browsers uninstall [flags]",
         help_template = HELP_TEMPLATE,
         next_help_heading = "Flags"
     )]
     Uninstall {
         /// Only this browser: chrome, chromium, edge, brave, vivaldi or
-        /// firefox, or another ID that 'keyguard browsers status' lists,
+        /// firefox, or another ID that 'keyvault browsers status' lists,
         /// such as chrome-beta, librewolf or chrome-flatpak. Repeat for
         /// more. Defaults to all of them.
         #[arg(
@@ -96,7 +96,7 @@ pub(crate) enum BrowsersError {
     /// `--browser` names a browser that this OS doesn't have or, on Linux
     /// and macOS, that was not found.
     BrowserAbsent { browser: Browser },
-    /// Keyguard did not write the file at this path, so it is left alone.
+    /// KeyVault did not write the file at this path, so it is left alone.
     ForeignFile { path: PathBuf },
     /// The macOS app sandbox can't reach the browsers' files.
     Unsupported,
@@ -119,11 +119,11 @@ impl std::fmt::Display for BrowsersError {
             ),
             Self::ForeignFile { path } => write!(
                 f,
-                "{} was not written by Keyguard; remove it manually",
+                "{} was not written by KeyVault; remove it manually",
                 path.display()
             ),
             Self::Unsupported => {
-                write!(f, "this build of Keyguard can't install browser connectors")
+                write!(f, "this build of KeyVault can't install browser connectors")
             }
         }
     }
@@ -178,7 +178,7 @@ fn error_json(error: &anyhow::Error) -> serde_json::Value {
             value["detail"] = format!("{error:#}").into();
             value
         }
-        None => keyguard_agent_setup::error_json(error),
+        None => keyvault_agent_setup::error_json(error),
     }
 }
 

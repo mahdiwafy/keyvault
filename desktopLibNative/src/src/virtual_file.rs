@@ -1,5 +1,5 @@
 //! OLE virtual-file drags on Windows: a `FileGroupDescriptorW` with one item
-//! per file, whose `FileContents` streams read from the JVM. Keyguard never
+//! per file, whose `FileContents` streams read from the JVM. KeyVault never
 //! writes a file and never offers a path (`CF_HDROP`), so targets that only
 //! accept paths are unsupported.
 //!

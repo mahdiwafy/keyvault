@@ -90,7 +90,7 @@ const BLOCKS_ENTER = /^(text|search|url|tel|email|password|date|month|week|time|
 export interface SubmitOptions extends DetectOptions {
   layout: Pick<Layout, "rendered" | "style" | "shadowRoot">;
   canFill: CanFill;
-  /** The value Keyguard filled into a field, if any. */
+  /** The value KeyVault filled into a field, if any. */
   filledValue: FilledValue;
 }
 
@@ -115,7 +115,7 @@ type SubmitAction =
 
 /**
  * The fields of [form], [fill]'s or the one detected again since, that must
- * hold what Keyguard wrote for a sign-in to follow [fill], with those values:
+ * hold what KeyVault wrote for a sign-in to follow [fill], with those values:
  * the fields it wrote, with what it wrote, and each other login field the
  * user could type in. On the password step, that's its username as a fill
  * wrote it before, or as the step showed it, see [LoginFill.step]; on any

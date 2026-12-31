@@ -1068,7 +1068,7 @@ mod tests {
             ("TURN_SECRET", "0123456789abcdef0123456789abcdef"),
             ("TURN_TTL_SECONDS", "600"),
             ("TRUST_PROXY", "127.0.0.1, 172.16.0.0/12,::1"),
-            ("RELAY_MAILBOX_DIR", "/var/lib/keyguard-relay"),
+            ("RELAY_MAILBOX_DIR", "/var/lib/keyvault-relay"),
             ("RELAY_MAILBOX_MAX_BYTES", "1073741824"),
             ("RELAY_MAILBOX_MIN_FREE_BYTES", "0"),
             ("RELAY_MAILBOX_MAX_ITEMS", "500"),
@@ -1111,7 +1111,7 @@ mod tests {
         assert_eq!(config.turn_ttl_seconds, 600);
         assert_eq!(config.trust_proxy.len(), 3);
         let mailbox = config.mailbox.unwrap();
-        assert_eq!(mailbox.dir, PathBuf::from("/var/lib/keyguard-relay"));
+        assert_eq!(mailbox.dir, PathBuf::from("/var/lib/keyvault-relay"));
         assert_eq!(mailbox.max_bytes, 1_073_741_824);
         assert_eq!(mailbox.min_free_bytes, 0);
         assert_eq!(mailbox.max_items, 500);

@@ -5,7 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
-FILES_FOLDER = "Keyguard E2E"
+FILES_FOLDER = "KeyVault E2E"
 
 
 def device_argument(parser):
@@ -16,7 +16,7 @@ def device_argument(parser):
 
 
 def files_directory(device, create=False):
-    """The simulator's On My iPhone > Keyguard E2E folder."""
+    """The simulator's On My iPhone > KeyVault E2E folder."""
     groups = subprocess.run([
         "xcrun", "simctl", "get_app_container", device, "com.apple.DocumentsApp", "groups",
     ], check=True, capture_output=True, text=True).stdout

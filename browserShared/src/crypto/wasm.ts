@@ -1,7 +1,7 @@
 // Loads util/crypto's Wasm once per realm. The module is imported
 // statically: Chromium's service worker forbids dynamic `import()`.
-import * as wasm from "keyguard-crypto-wasm";
-import type { InitializeOptions } from "keyguard-crypto-wasm";
+import * as wasm from "keyvault-crypto-wasm";
+import type { InitializeOptions } from "keyvault-crypto-wasm";
 import { NativeCryptoClient } from "./nativeCrypto";
 import { NativeCryptoNoise } from "./noise";
 

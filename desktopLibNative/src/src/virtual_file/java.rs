@@ -15,7 +15,7 @@ use jni::{
     sys::{jint, jlong},
     EnvUnowned,
 };
-use keyguard_ffi::with_java_env;
+use keyvault_ffi::with_java_env;
 use std::cell::RefCell;
 use std::sync::Arc;
 
@@ -26,7 +26,7 @@ const ABI_VERSION: jint = 2;
 static OFFERS: Offers = Offers::new();
 
 #[no_mangle]
-pub extern "system" fn Java_com_artemchep_desktop_WindowsVirtualFileJni_abiVersion(
+pub extern "system" fn Java_com_mahdiwafy_desktop_WindowsVirtualFileJni_abiVersion(
     _environment: EnvUnowned<'_>,
     _object: JObject<'_>,
 ) -> jint {
@@ -36,7 +36,7 @@ pub extern "system" fn Java_com_artemchep_desktop_WindowsVirtualFileJni_abiVersi
 /// Starts one drag. Returns the offer's handle, or zero when native did not
 /// take ownership and no callback will run.
 #[no_mangle]
-pub extern "system" fn Java_com_artemchep_desktop_WindowsVirtualFileJni_start(
+pub extern "system" fn Java_com_mahdiwafy_desktop_WindowsVirtualFileJni_start(
     mut environment: EnvUnowned<'_>,
     _object: JObject<'_>,
     names: JObjectArray<'_, JString<'_>>,
@@ -78,7 +78,7 @@ pub extern "system" fn Java_com_artemchep_desktop_WindowsVirtualFileJni_start(
 /// Stops an offer from serving new streams. Unknown and retired handles are
 /// ignored.
 #[no_mangle]
-pub extern "system" fn Java_com_artemchep_desktop_WindowsVirtualFileJni_revoke(
+pub extern "system" fn Java_com_mahdiwafy_desktop_WindowsVirtualFileJni_revoke(
     _environment: EnvUnowned<'_>,
     _object: JObject<'_>,
     handle: jlong,
@@ -128,7 +128,7 @@ impl Java {
                 let reader = java.open_reader(
                     environment,
                     index,
-                    &jni::jni_sig!("(I)Lcom/artemchep/desktop/WindowsVirtualFileReader;"),
+                    &jni::jni_sig!("(I)Lcom/mahdiwafy/keyvault/desktop/WindowsVirtualFileReader;"),
                 )?;
                 let buffer = environment
                     .new_byte_array(capacity)

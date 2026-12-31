@@ -1,5 +1,5 @@
 <autofill-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="com.artemchep.keyguard.android.MainActivity"
+    android:settingsActivity="com.mahdiwafy.keyvault.android.MainActivity"
     android:supportsInlineSuggestions="true">
     <compatibility-package
         android:name="com.android.chrome"

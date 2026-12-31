@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Refund policy
-description: "How to request a refund for a Keyguard Premium purchase made through Paddle."
+description: "How to request a refund for a KeyVault Premium purchase made through Paddle."
 updated: "2026-10-25"
 ---
 
-This policy covers Keyguard Premium purchases made through Paddle on this website. Purchases from Google Play, Apple, Ko-fi or another provider remain subject to that provider's purchase and refund terms.
+This policy covers KeyVault Premium purchases made through Paddle on this website. Purchases from Google Play, Apple, Ko-fi or another provider remain subject to that provider's purchase and refund terms.
 
 ## Request a refund
 
@@ -17,10 +17,10 @@ Paddle generally treats purchases as non-refundable, subject to statutory rights
 
 ## Technical help and missing keys
 
-For activation problems or a missing license key, contact [keyguard@artemchep.com](mailto:keyguard@artemchep.com) with your Paddle receipt. The license key is delivered on the checkout page and is not sent by email.
+For activation problems or a missing license key, contact [keyvault@mahdiwafy.my.id](mailto:keyvault@mahdiwafy.my.id) with your Paddle receipt. The license key is delivered on the checkout page and is not sent by email.
 
 ## After a refund
 
-A full refund of the Premium license ends the entitlement linked to that purchase. A chargeback can also revoke it. Keyguard applies the updated status when it checks the license online.
+A full refund of the Premium license ends the entitlement linked to that purchase. A chargeback can also revoke it. KeyVault applies the updated status when it checks the license online.
 
 This does not delete your vault or remote accounts. Features available without Premium remain available. See [Premium](/docs/premium/) for the feature differences.

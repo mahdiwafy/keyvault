@@ -1,4 +1,4 @@
-// The Keyguard logo of the inline icon, the save bar, the pages and the icons
+// The KeyVault logo of the inline icon, the save bar, the pages and the icons
 // (scripts/render-icons.ts, ./toolbarIconArt.ts): the lock of
 // common/src/androidMain/res/drawable/ic_launcher_foreground.xml, in the
 // launcher's colors (common/src/androidMain/res/values/colors.xml), on a

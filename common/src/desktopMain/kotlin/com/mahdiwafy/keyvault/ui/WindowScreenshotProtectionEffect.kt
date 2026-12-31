@@ -1,0 +1,60 @@
+package com.mahdiwafy.keyvault.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import arrow.core.throwIfFatal
+import com.mahdiwafy.keyvault.jna.windows.setWindowExcludedFromCapture
+import com.mahdiwafy.keyvault.common.model.AllowScreenshots
+import com.mahdiwafy.keyvault.common.usecase.GetAllowScreenshots
+import com.mahdiwafy.keyvault.platform.CurrentPlatform
+import com.mahdiwafy.keyvault.platform.Platform
+import com.mahdiwafy.keyvault.platform.recordException
+import com.mahdiwafy.keyvault.platform.recordLog
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.onEach
+import org.koin.compose.koinInject
+
+@Composable
+fun WindowScreenshotProtectionEffect() {
+    if (CurrentPlatform !is Platform.Desktop.Windows) {
+        return
+    }
+
+    val windowHandle = LocalComposeWindow.current.nativeWindowHandle
+        ?: return
+    val getAllowScreenshots = koinInject<GetAllowScreenshots>()
+    LaunchedEffect(
+        getAllowScreenshots,
+        windowHandle,
+    ) {
+        getAllowScreenshots()
+            .distinctUntilChanged()
+            .onEach { allowScreenshots ->
+                val excluded = allowScreenshots < AllowScreenshots.LIMITED
+                applyWindowScreenshotProtection(
+                    windowHandle = windowHandle,
+                    excluded = excluded,
+                )
+            }
+            .collect()
+    }
+}
+
+private fun applyWindowScreenshotProtection(
+    windowHandle: Long,
+    excluded: Boolean,
+) {
+    try {
+        val success = setWindowExcludedFromCapture(
+            windowHandle = windowHandle,
+            excluded = excluded,
+        )
+        if (!success) {
+            recordLog("Failed to update Windows screenshot protection.")
+        }
+    } catch (e: Throwable) {
+        e.throwIfFatal()
+        recordException(e)
+    }
+}

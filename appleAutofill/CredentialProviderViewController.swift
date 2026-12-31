@@ -1,7 +1,7 @@
 import AuthenticationServices
 import CryptoKit
 import SwiftUI
-import KeyguardShared
+import KeyVaultShared
 import OSLog
 
 #if os(macOS)
@@ -25,9 +25,9 @@ import UIKit
 class CredentialProviderViewController: ASCredentialProviderViewController {
     private enum RegistrationFailure: Error { case excludedCredential }
 
-    private var activeCore: KeyguardCore?
+    private var activeCore: KeyVaultCore?
     private let storeAccess = AutofillStoreAccess()
-    private let logger = Logger(subsystem: "com.artemchep.keyguard", category: "AutoFillRequest")
+    private let logger = Logger(subsystem: "com.mahdiwafy.keyvault", category: "AutoFillRequest")
     private var requestedServiceIdentifiers: [String] = []
     private var startedAt: ContinuousClock.Instant?
     private var requestTask: Task<Void, Never>?
@@ -61,11 +61,11 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
     /// The appex is its own process, so it builds its own shared graph over the
     /// App-Group vault. Installing the Keychain Services bridge first lets the shared
     /// biometric cipher read the unlock key from the shared keychain group.
-    private var core: KeyguardCore {
+    private var core: KeyVaultCore {
         if let activeCore { return activeCore }
         installKeychainBridge()
         let started = ContinuousClock.now
-        let value = KeyguardCore(runtime: .autofill)
+        let value = KeyVaultCore(runtime: .autofill)
         logger.info("AutoFill core initialized in \(started.duration(to: .now).description, privacy: .public)")
         activeCore = value
         return value
@@ -88,7 +88,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
         return true
     }
 
-    private func isCurrent(_ candidate: KeyguardCore) -> Bool {
+    private func isCurrent(_ candidate: KeyVaultCore) -> Bool {
         activeCore === candidate && !Task.isCancelled
     }
 
@@ -396,7 +396,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
         guard
             let coseAlgorithm = request.supportedAlgorithms.lazy
                 .compactMap({ Int32(exactly: $0.rawValue) })
-                .first(where: KeyguardAutofillCore.companion.supportsPasskeyRegistration(coseAlgorithm:))
+                .first(where: KeyVaultAutofillCore.companion.supportsPasskeyRegistration(coseAlgorithm:))
         else {
             showError(L("autofill_unsupported_algorithm"))
             return

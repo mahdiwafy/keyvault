@@ -26,7 +26,7 @@ if ($null -eq $makeappx) {
 }
 foreach ($package in $packages) {
     $flavor = if ($package.Name -like "*-store.msix") { "store" } else { "sideload" }
-    $target = Join-Path $env:RUNNER_TEMP "keyguard-msix-$flavor"
+    $target = Join-Path $env:RUNNER_TEMP "keyvault-msix-$flavor"
     & $makeappx.FullName unpack /o /p $package.FullName /d $target
     if ($LASTEXITCODE -ne 0) {
         throw "makeappx unpack exited $LASTEXITCODE."

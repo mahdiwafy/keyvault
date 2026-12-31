@@ -408,9 +408,9 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> de atașamente</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Se afișează primul set de date de conectare (<xliff:g id="count" example="1">%1$d</xliff:g>). Deschide Keyguard pentru restul.</item>
-        <item quantity="few">Se afișează primele <xliff:g id="count" example="50">%1$d</xliff:g> seturi de date de conectare. Deschide Keyguard pentru restul.</item>
-        <item quantity="other">Se afișează primele <xliff:g id="count" example="50">%1$d</xliff:g> de seturi de date de conectare. Deschide Keyguard pentru restul.</item>
+        <item quantity="one">Se afișează primul set de date de conectare (<xliff:g id="count" example="1">%1$d</xliff:g>). Deschide KeyVault pentru restul.</item>
+        <item quantity="few">Se afișează primele <xliff:g id="count" example="50">%1$d</xliff:g> seturi de date de conectare. Deschide KeyVault pentru restul.</item>
+        <item quantity="other">Se afișează primele <xliff:g id="count" example="50">%1$d</xliff:g> de seturi de date de conectare. Deschide KeyVault pentru restul.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Se afișează primul set de date de conectare (<xliff:g id="count" example="1">%1$d</xliff:g>). Scrie mai mult pentru a restrânge căutarea.</item>
@@ -418,14 +418,14 @@
         <item quantity="other">Se afișează primele <xliff:g id="count" example="20">%1$d</xliff:g> de seturi de date de conectare. Scrie mai mult pentru a restrânge căutarea.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">În aplicația desktop Keyguard, selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi asociază aici în decurs de <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
-        <item quantity="few">În aplicația desktop Keyguard, selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi asociază aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
-        <item quantity="other">În aplicația desktop Keyguard, selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi asociază aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> de minute.</item>
+        <item quantity="one">În aplicația desktop KeyVault, selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi asociază aici în decurs de <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="few">În aplicația desktop KeyVault, selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi asociază aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
+        <item quantity="other">În aplicația desktop KeyVault, selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi asociază aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> de minute.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Deblochează Keyguard și selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi selectează Verifică aici în decurs de <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
-        <item quantity="few">Deblochează Keyguard și selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi selectează Verifică aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
-        <item quantity="other">Deblochează Keyguard și selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi selectează Verifică aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> de minute.</item>
+        <item quantity="one">Deblochează KeyVault și selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi selectează Verifică aici în decurs de <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="few">Deblochează KeyVault și selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi selectează Verifică aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
+        <item quantity="other">Deblochează KeyVault și selectează Asociază prin WebSocket în Setări → Completare automată → Extensie de browser. Apoi selectează Verifică aici în decurs de <xliff:g id="count" example="5">%1$d</xliff:g> de minute.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> browser asociat</item>
@@ -499,9 +499,9 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> din <xliff:g id="total">%2$d</xliff:g> de coduri QR scanate</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> cont omis: Keyguard nu poate genera codurile acestuia.</item>
-        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> conturi omise: Keyguard nu poate genera codurile acestora.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> de conturi omise: Keyguard nu poate genera codurile acestora.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> cont omis: KeyVault nu poate genera codurile acestuia.</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> conturi omise: KeyVault nu poate genera codurile acestora.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> de conturi omise: KeyVault nu poate genera codurile acestora.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Creează <xliff:g id="number" example="1">%1$d</xliff:g> element nou.</item>
@@ -628,7 +628,7 @@
         <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> mesaje refuzate</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> de mesaje refuzate</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> mesaj lăsat pentru o versiune mai nouă</item>
         <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> mesaje lăsate pentru o versiune mai nouă</item>

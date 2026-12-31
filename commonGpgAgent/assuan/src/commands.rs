@@ -1,4 +1,4 @@
-//! Assuan command dispatch and Keyguard IPC operations.
+//! Assuan command dispatch and KeyVault IPC operations.
 
 use crate::ipc::{IpcClient, IpcError};
 use anyhow::Result;
@@ -97,7 +97,7 @@ pub(super) async fn handle_command<R: AsyncBufRead + Unpin, W: AsyncWriteExt + U
         }
         "SETKEYDESC" => {
             // Real gpg sends SETKEYDESC to set the pinentry prompt. We delegate
-            // approval to the Keyguard app and have no pinentry, so accept and
+            // approval to the KeyVault app and have no pinentry, so accept and
             // ignore it; replying with an error would abort signing in libassuan.
             write_ok(write, "").await?;
             Ok(false)
@@ -147,8 +147,8 @@ async fn handle_getinfo<W: AsyncWriteExt + Unpin>(
             write_data(write, info.gnupg_version.as_bytes()).await?;
             write_ok(write, "").await
         }
-        "keyguard_version" => {
-            write_data(write, crate::version::KEYGUARD_VERSION.as_bytes()).await?;
+        "keyvault_version" => {
+            write_data(write, crate::version::KEYVAULT_VERSION.as_bytes()).await?;
             write_ok(write, "").await
         }
         "pid" => {
@@ -468,7 +468,7 @@ async fn handle_pkdecrypt<R: AsyncBufRead + Unpin, W: AsyncWriteExt + Unpin>(
             // `PKDECRYPT --kem=...`, the app returns the already-unwrapped
             // ECDH session-key block.
             //
-            // The Keyguard processor hands us the value in libgcrypt's
+            // The KeyVault processor hands us the value in libgcrypt's
             // advanced text form `(value #HEX#)`, but gpg's PKDECRYPT result
             // parser requires a CANONICAL S-expression — `(5:value<N>:<raw>)`
             // — and rejects the advanced form with GPG_ERR_INV_SEXP. Convert
@@ -585,7 +585,7 @@ fn log_ipc_failure(operation: &'static str, error: &anyhow::Error) {
     // The app's free-form error message may contain vault data. Log only the
     // operation and protocol error code, including when verbose logging is on.
     let error_code = error.downcast_ref::<IpcError>().map(IpcError::code);
-    warn!(operation, ?error_code, "Keyguard operation failed");
+    warn!(operation, ?error_code, "KeyVault operation failed");
 }
 
 async fn write_ipc_or_general_error<W: AsyncWriteExt + Unpin>(

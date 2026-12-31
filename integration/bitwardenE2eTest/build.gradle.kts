@@ -1,15 +1,15 @@
-import com.artemchep.keyguard.buildplugins.cargo.NativeLibraryPathArgumentProvider
-import com.artemchep.keyguard.buildplugins.testing.E2eToolchain
-import com.artemchep.keyguard.buildplugins.testing.forwardSystemProperties
+import com.mahdiwafy.keyvault.buildplugins.cargo.NativeLibraryPathArgumentProvider
+import com.mahdiwafy.keyvault.buildplugins.testing.E2eToolchain
+import com.mahdiwafy.keyvault.buildplugins.testing.forwardSystemProperties
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.jvm-e2e")
-    id("keyguard.native-crypto-consumer")
+    id("keyvault.quality")
+    id("keyvault.jvm-e2e")
+    id("keyvault.native-crypto-consumer")
 }
 
-keyguardE2e {
+keyvaultE2e {
     toolchain = E2eToolchain.DOCKER
 }
 
@@ -44,7 +44,7 @@ tasks.named<KotlinCompile>("compileBitwardenE2eTestKotlin") {
 
 tasks.named<Test>("bitwardenE2eTest") {
     description = "Runs Bitwarden E2E tests against a real Vaultwarden server in Docker."
-    forwardSystemProperties(listOf("keyguard.vaultwarden.image"))
+    forwardSystemProperties(listOf("keyvault.vaultwarden.image"))
 }
 
 val bitwardenE2eTestSourceSet = extensions.getByType<SourceSetContainer>().named("bitwardenE2eTest")
@@ -56,10 +56,10 @@ tasks.register<JavaExec>("captureBitwardenV2Fixture") {
     description = "Captures the Bitwarden account encryption v2 test fixture from a Bitwarden Lite " +
         "server. Pass the options with --args."
     classpath = bitwardenE2eTestSourceSet.get().runtimeClasspath
-    mainClass.set("com.artemchep.keyguard.integration.bitwarden.cli.CaptureV2FixtureKt")
+    mainClass.set("com.mahdiwafy.keyvault.integration.bitwarden.cli.CaptureV2FixtureKt")
     systemProperty("slf4j.internal.verbosity", "ERROR")
     jvmArgumentProviders.add(
-        NativeLibraryPathArgumentProvider("keyguard.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
+        NativeLibraryPathArgumentProvider("keyvault.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
     )
 }
 
@@ -68,10 +68,10 @@ tasks.register<JavaExec>("captureBitwardenCipherFixture") {
     description = "Captures the ciphers of an account of any encryption, with the key of their fields, " +
         "from a Bitwarden Lite server. Pass the options with --args."
     classpath = bitwardenE2eTestSourceSet.get().runtimeClasspath
-    mainClass.set("com.artemchep.keyguard.integration.bitwarden.cli.CaptureCipherFixtureKt")
+    mainClass.set("com.mahdiwafy.keyvault.integration.bitwarden.cli.CaptureCipherFixtureKt")
     systemProperty("slf4j.internal.verbosity", "ERROR")
     jvmArgumentProviders.add(
-        NativeLibraryPathArgumentProvider("keyguard.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
+        NativeLibraryPathArgumentProvider("keyvault.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
     )
 }
 
@@ -80,10 +80,10 @@ tasks.register<JavaExec>("captureBitwardenItemSendFixture") {
     description = "Captures the Bitwarden item send test fixture from a Bitwarden Lite server. " +
         "Pass the options with --args."
     classpath = bitwardenE2eTestSourceSet.get().runtimeClasspath
-    mainClass.set("com.artemchep.keyguard.integration.bitwarden.cli.CaptureItemSendFixtureKt")
+    mainClass.set("com.mahdiwafy.keyvault.integration.bitwarden.cli.CaptureItemSendFixtureKt")
     systemProperty("slf4j.internal.verbosity", "ERROR")
     jvmArgumentProviders.add(
-        NativeLibraryPathArgumentProvider("keyguard.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
+        NativeLibraryPathArgumentProvider("keyvault.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
     )
 }
 
@@ -91,10 +91,10 @@ tasks.register<JavaExec>("bw") {
     group = "application"
     description = "Creates and seeds Bitwarden accounts on a running server. Pass the command with --args."
     classpath = bitwardenE2eTestSourceSet.get().runtimeClasspath
-    mainClass.set("com.artemchep.keyguard.integration.bitwarden.cli.BwCliKt")
+    mainClass.set("com.mahdiwafy.keyvault.integration.bitwarden.cli.BwCliKt")
     // No SLF4J provider is on the classpath; keep its notice off stderr.
     systemProperty("slf4j.internal.verbosity", "ERROR")
     jvmArgumentProviders.add(
-        NativeLibraryPathArgumentProvider("keyguard.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
+        NativeLibraryPathArgumentProvider("keyvault.nativeCrypto.libraryPath", nativeCryptoLibrary.get()),
     )
 }

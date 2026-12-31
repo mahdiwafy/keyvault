@@ -1,15 +1,15 @@
 use std::process::{Command, Output};
 
-fn keyguard(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_keyguard"))
+fn keyvault(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_keyvault"))
         .args(args)
         .env("NO_COLOR", "1")
         .output()
-        .expect("run keyguard")
+        .expect("run keyvault")
 }
 
 fn help(args: &[&str]) -> String {
-    let output = keyguard(args);
+    let output = keyvault(args);
     assert!(output.status.success(), "{args:?}: {output:?}");
     String::from_utf8(output.stdout).expect("UTF-8")
 }
@@ -26,7 +26,7 @@ fn help_command_prints_the_same_help_as_the_flag() {
 fn help_has_commands_flags_and_footer() {
     let root = help(&["help"]);
     for expected in [
-        "Usage:  keyguard [command] [flags]",
+        "Usage:  keyvault [command] [flags]",
         "Commands:",
         "  browsers ",
         "  help ",
@@ -34,7 +34,7 @@ fn help_has_commands_flags_and_footer() {
         "Flags:",
         "-h, --help",
         "-V, --version",
-        "Run 'keyguard [command] --help' for more information on a command.",
+        "Run 'keyvault [command] --help' for more information on a command.",
     ] {
         assert!(root.contains(expected), "{expected:?} in:\n{root}");
     }
@@ -42,19 +42,19 @@ fn help_has_commands_flags_and_footer() {
 
     let run = help(&["help", "run"]);
     for expected in [
-        "Usage:  keyguard run --environment <id> [flags] -- <command>...",
+        "Usage:  keyvault run --environment <id> [flags] -- <command>...",
         "Flags:",
         "-e, --environment <id>",
         "--socket <path>",
         "Examples:",
-        "keyguard run --environment <id> -- npm start",
+        "keyvault run --environment <id> -- npm start",
     ] {
         assert!(run.contains(expected), "{expected:?} in:\n{run}");
     }
 
     let browsers = help(&["browsers", "--help"]);
     for expected in [
-        "Usage:  keyguard browsers [command] [flags]",
+        "Usage:  keyvault browsers [command] [flags]",
         "  status ",
         "  install ",
         "  uninstall ",
@@ -64,7 +64,7 @@ fn help_has_commands_flags_and_footer() {
     }
     let install = help(&["browsers", "install", "--help"]);
     for expected in [
-        "Usage:  keyguard browsers install [flags]",
+        "Usage:  keyvault browsers install [flags]",
         "Flags:",
         "--browser <browser>",
     ] {
@@ -75,7 +75,7 @@ fn help_has_commands_flags_and_footer() {
 
 #[test]
 fn help_rejects_an_unknown_command() {
-    let output = keyguard(&["help", "nope"]);
+    let output = keyvault(&["help", "nope"]);
     assert_eq!(output.status.code(), Some(2), "{output:?}");
     assert!(String::from_utf8_lossy(&output.stderr).contains("nope"));
 }

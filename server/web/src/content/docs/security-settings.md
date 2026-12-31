@@ -20,7 +20,7 @@ Keeps the vault unlocked after the app is unloaded from memory. See
 
 ### Lock after a delay
 
-Locks the vault after Keyguard leaves the foreground. See
+Locks the vault after KeyVault leaves the foreground. See
 [Auto-lock](/docs/lock-and-unlock/#auto-lock).
 
 ### Screen-off lock
@@ -59,7 +59,7 @@ On by default.
 
 ### Allow screenshots
 
-Sets whether Keyguard allows screenshots and screen recording. Android and
+Sets whether KeyVault allows screenshots and screen recording. Android and
 Windows only.
 
 - **Disabled**, the default, blocks them. On Android, it also hides the app's
@@ -87,7 +87,7 @@ default. Android only, on devices with biometrics.
 
 ### Require app password
 
-Sets how often Keyguard asks for the app password instead of biometrics. Shown
+Sets how often KeyVault asks for the app password instead of biometrics. Shown
 while biometric unlock is on. See
 [Unlock methods](/docs/lock-and-unlock/#unlock-methods).
 

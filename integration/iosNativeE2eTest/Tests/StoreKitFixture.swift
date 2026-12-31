@@ -10,7 +10,7 @@ final class StoreKitFixture {
 
     func execute(_ action: String, command: [String: Any]) async throws -> [String: Any] {
         if action == "storekitStart" {
-            guard let url = Bundle(for: NativeE2e.self).url(forResource: "Keyguard", withExtension: "storekit") else {
+            guard let url = Bundle(for: NativeE2e.self).url(forResource: "KeyVault", withExtension: "storekit") else {
                 throw FixtureError("Bundled local StoreKit configuration is missing")
             }
             let session = try SKTestSession(contentsOf: url)

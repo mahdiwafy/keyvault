@@ -1,6 +1,6 @@
 <!--
-  The "Keyguard" wordmark, with "Key" in bold: keyguardSpan() of
-  common/.../feature/keyguard/setup/SetupScreen.kt. The text size comes from the
+  The "KeyVault" wordmark, with "Key" in bold: keyvaultSpan() of
+  common/.../feature/keyvault/setup/SetupScreen.kt. The text size comes from the
   class; title-large by default.
 -->
 <script lang="ts">

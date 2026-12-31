@@ -2,7 +2,7 @@
 """Read-only native-package evidence for the installed-package startup acceptance lane.
 
 Run in the dedicated QA login session, after the session harness has launched the
-signed package. This never launches Keyguard, touches a vault, or registers login.
+signed package. This never launches KeyVault, touches a vault, or registers login.
 """
 
 import argparse
@@ -88,7 +88,7 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     report = {
-        "schema": "keyguard.macos-startup-acceptance.v1",
+        "schema": "keyvault.macos-startup-acceptance.v1",
         "case": args.case,
         "platform": "macos-native",
         "version": platform.mac_ver()[0],
@@ -116,7 +116,7 @@ def main(argv=None):
             report["observation"] = observation
         report.update(assess(
             args.case, report["version"], args.expected_os_major, signed, entitlements,
-            info.get("KeyguardAppGroupIdentifier"), observation,
+            info.get("KeyVaultAppGroupIdentifier"), observation,
         ))
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         report.update(status="BLOCKED", checks=[], failures=[], blocked_reasons=[str(error)])

@@ -1,8 +1,8 @@
 //! Unix domain socket SSH agent server for macOS and Linux.
 
-use crate::agent::{KeyProvider, KeyguardAgentFactory};
+use crate::agent::{KeyProvider, KeyVaultAgentFactory};
 use anyhow::{Context, Result};
-use keyguard_agent_identity::socket_lifecycle::{
+use keyvault_agent_identity::socket_lifecycle::{
     current_uid, wait_for_shutdown_request, SocketLifecycle,
 };
 use std::path::Path;
@@ -17,7 +17,7 @@ const LIFECYCLE: SocketLifecycle = SocketLifecycle::new("SSH agent");
 /// The socket file is created with restrictive permissions (0600) to prevent
 /// other users from connecting. An owned, stale socket is removed before bind.
 pub async fn serve<K, F>(
-    agent: KeyguardAgentFactory<K>,
+    agent: KeyVaultAgentFactory<K>,
     socket_path: &Path,
     parent_stdin_closed: oneshot::Receiver<()>,
     on_ready: F,
@@ -89,7 +89,7 @@ where
     drop(socket_guard);
     // Keep the lifecycle lock through identity-checked socket cleanup. Closing
     // the file releases the lock; its persistent inode is deliberately kept in
-    // Keyguard's owner-only lock directory, separate from the SSH socket.
+    // KeyVault's owner-only lock directory, separate from the SSH socket.
     drop(lifecycle_lock);
 
     result
@@ -180,16 +180,16 @@ mod tests {
     fn managed_parent_preparation_creates_and_preserves_shared_ancestors() {
         let tmp = tempdir().expect("tempdir");
         let shared_parent = tmp.path().join("new/home");
-        let parent = shared_parent.join(".keyguard");
+        let parent = shared_parent.join(".keyvault");
         ensure_managed_socket_parent_dir(&parent, current_uid())
-            .expect("prepare Keyguard directory");
+            .expect("prepare KeyVault directory");
         fs::set_permissions(&shared_parent, fs::Permissions::from_mode(0o755))
             .expect("chmod shared parent");
         fs::set_permissions(&parent, fs::Permissions::from_mode(0o755))
-            .expect("chmod Keyguard directory");
+            .expect("chmod KeyVault directory");
 
         ensure_managed_socket_parent_dir(&parent, current_uid())
-            .expect("secure existing Keyguard directory");
+            .expect("secure existing KeyVault directory");
 
         assert_eq!(
             fs::metadata(shared_parent)
@@ -199,7 +199,7 @@ mod tests {
             0o755
         );
         assert_eq!(
-            fs::metadata(parent).expect("Keyguard metadata").mode() & 0o777,
+            fs::metadata(parent).expect("KeyVault metadata").mode() & 0o777,
             0o700
         );
     }
@@ -226,7 +226,7 @@ mod tests {
     fn managed_path_detection_is_exact() {
         let uid = current_uid();
         let fallback_socket_path = crate::config::linux_fallback_ssh_agent_socket_path(uid);
-        let non_fallback_socket_path = PathBuf::from(format!("/tmp/keyguard-{uid}/other.sock"));
+        let non_fallback_socket_path = PathBuf::from(format!("/tmp/keyvault-{uid}/other.sock"));
 
         assert_eq!(
             managed_socket_parent_for_uid(&fallback_socket_path, uid),

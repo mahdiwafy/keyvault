@@ -1,6 +1,6 @@
 # Placeholders
 
-Keyguard replaces placeholders when performing an action with the field (copying, opening in a browser and more). The feature is largely based on the [KeePass specification](https://keepass.info/help/base/placeholders.html).
+KeyVault replaces placeholders when performing an action with the field (copying, opening in a browser and more). The feature is largely based on the [KeePass specification](https://keepass.info/help/base/placeholders.html).
 
 **At this moment, placeholders are supported in**:
 
@@ -12,7 +12,7 @@ Keyguard replaces placeholders when performing an action with the field (copying
 - placeholders and their basic parameters are _case-insensitive_;
 - placeholders are resolved using the shared constant time; all time-sensitive placeholders will be synced;
 - if no value is found, the placeholder will be replaced with an empty string: `{otp}` will be replaced with an empty string if an entry doesn't have a one-time password configured;
-- if no placeholder is found, the placeholder will be kept in its original form: `{keyguard}` will be replaced with `{keyguard}`.
+- if no placeholder is found, the placeholder will be kept in its original form: `{keyvault}` will be replaced with `{keyvault}`.
 
 ### Types
 #### Entry Core

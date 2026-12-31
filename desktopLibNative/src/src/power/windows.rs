@@ -102,19 +102,19 @@ impl PowerThread {
         let worker_active = Arc::clone(&active);
         let (ready_tx, ready_rx) = mpsc::sync_channel(1);
         let worker = thread::Builder::new()
-            .name("keyguard-power-windows".to_owned())
+            .name("keyvault-power-windows".to_owned())
             .spawn(move || {
                 // RAII also tears down partially initialized subscriptions on
                 // failure. Tests inject a failure after allocating OS resources.
                 let mut observer = match NativeObserver::new(id, callback, worker_active) {
                     Ok(observer) => observer,
                     Err(error) => {
-                        eprintln!("keyguard-lib::power window initialization failed: {error}");
+                        eprintln!("keyvault-lib::power window initialization failed: {error}");
                         return false;
                     }
                 };
                 if let Err(error) = subscribe(&mut observer) {
-                    eprintln!("keyguard-lib::power subscription failed: {error}");
+                    eprintln!("keyvault-lib::power subscription failed: {error}");
                     return false;
                 }
                 if ready_tx.send(observer.window.unwrap().0 as usize).is_err() {
@@ -127,7 +127,7 @@ impl PowerThread {
                     let result = unsafe { GetMessageW(&mut message, None, 0, 0) }.0;
                     if result <= 0 {
                         if result < 0 {
-                            eprintln!("keyguard-lib::power message loop failed");
+                            eprintln!("keyvault-lib::power message loop failed");
                         }
                         break;
                     }
@@ -137,7 +137,7 @@ impl PowerThread {
                     {
                         if let Err(error) = observer.retry_session_subscription() {
                             eprintln!(
-                                "keyguard-lib::power session subscription retry failed: {error}"
+                                "keyvault-lib::power session subscription retry failed: {error}"
                             );
                         }
                         continue;
@@ -225,7 +225,7 @@ impl NativeObserver {
         let instance = unsafe { GetModuleHandleW(None)? }.into();
         let mut observer = Self {
             instance,
-            class_name: format!("KeyguardPowerObserver-{id}")
+            class_name: format!("KeyVaultPowerObserver-{id}")
                 .encode_utf16()
                 .chain(Some(0))
                 .collect(),
@@ -261,7 +261,7 @@ impl NativeObserver {
             CreateWindowExW(
                 WINDOW_EX_STYLE::default(),
                 PCWSTR(observer.class_name.as_ptr()),
-                windows::core::w!("Keyguard power observer"),
+                windows::core::w!("KeyVault power observer"),
                 WINDOW_STYLE::default(),
                 0,
                 0,
@@ -404,7 +404,7 @@ impl NativeObserver {
 impl Drop for NativeObserver {
     fn drop(&mut self) {
         if !self.cleanup() {
-            eprintln!("keyguard-lib::power observer cleanup failed");
+            eprintln!("keyvault-lib::power observer cleanup failed");
         }
     }
 }

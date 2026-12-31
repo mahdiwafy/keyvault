@@ -1,0 +1,21 @@
+[package]
+name = "keyvault-launch-at-login-jni"
+description = "KeyVault desktop launch-at-login jni"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni.workspace = true
+keyvault-ffi = { workspace = true, features = ["jni"] }
+keyvault-launch-at-login-core = { path = "../keyvault-launch-at-login-core" }
+
+[lints]
+workspace = true
+

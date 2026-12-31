@@ -384,7 +384,7 @@ describe("the password step", () => {
     expect(formOf("p4").kind).toBe("login");
   });
 
-  it("isn't one once a field Keyguard filled holds something else", () => {
+  it("isn't one once a field KeyVault filled holds something else", () => {
     render(`<form><input id="u" name="email"><input id="p" type="password"></form>`);
     const form = formOf("p");
     const values = new Map([[byId("u"), "ann@example.com"]]);
@@ -397,7 +397,7 @@ describe("the password step", () => {
     byId("u").readOnly = true;
     expect(isPasswordStep(form, canFill, filled)).toBe(false);
 
-    // A password Keyguard filled that the page emptied, as after a wrong one.
+    // A password KeyVault filled that the page emptied, as after a wrong one.
     byId("u").value = "ann@example.com";
     values.set(byId("p"), "secret");
     expect(isPasswordStep(form, canFill, filled)).toBe(false);

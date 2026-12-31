@@ -101,7 +101,7 @@ bool kg_unregister_native_power_events(int32_t registration_id) {
     return result;
 }
 
-static NSString *const KGAccountName = @"com.artemchep.keyguard";
+static NSString *const KGAccountName = @"com.mahdiwafy.keyvault";
 
 // Mirrors `ChallengeStatus` in `biometrics.rs`.
 static const int32_t KGBiometricsStatusSuccess = 0;

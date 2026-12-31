@@ -1,5 +1,5 @@
 use anyhow::{Result, ensure};
-use keyguard_agent_identity::windows::open_current_user_process;
+use keyvault_agent_identity::windows::open_current_user_process;
 use std::{
     os::windows::io::{AsRawHandle, OwnedHandle},
     path::Path,

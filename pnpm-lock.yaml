@@ -190,7 +190,7 @@ importers:
 
   browserExtension:
     dependencies:
-      '@keyguard/browser-shared':
+      '@keyvault/browser-shared':
         specifier: workspace:*
         version: link:../browserShared
       '@material/material-color-utilities':
@@ -248,7 +248,7 @@ importers:
       happy-dom:
         specifier: 21.0.4
         version: 21.0.4
-      keyguard-crypto-wasm:
+      keyvault-crypto-wasm:
         specifier: link:../util/crypto/build/wasm/npm-noise
         version: link:../util/crypto/build/wasm/npm-noise
       prettier:
@@ -299,7 +299,7 @@ importers:
       '@bufbuild/protobuf':
         specifier: 2.17.0
         version: 2.17.0
-      keyguard-crypto-wasm:
+      keyvault-crypto-wasm:
         specifier: link:../util/crypto/build/wasm/npm-noise
         version: link:../util/crypto/build/wasm/npm-noise
       uqr:
@@ -351,7 +351,7 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.3
         version: 3.7.3
-      '@keyguard/browser-shared':
+      '@keyvault/browser-shared':
         specifier: workspace:*
         version: link:../../browserShared
       '@paddle/paddle-js':

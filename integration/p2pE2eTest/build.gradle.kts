@@ -1,16 +1,16 @@
-import com.artemchep.keyguard.buildplugins.cargo.NativeLibraryPathArgumentProvider
-import com.artemchep.keyguard.buildplugins.cargo.configureNativeLibraryTests
-import com.artemchep.keyguard.buildplugins.testing.E2eToolchain
-import com.artemchep.keyguard.buildplugins.testing.P2P_E2E_TURN_PROPERTY
+import com.mahdiwafy.keyvault.buildplugins.cargo.NativeLibraryPathArgumentProvider
+import com.mahdiwafy.keyvault.buildplugins.cargo.configureNativeLibraryTests
+import com.mahdiwafy.keyvault.buildplugins.testing.E2eToolchain
+import com.mahdiwafy.keyvault.buildplugins.testing.P2P_E2E_TURN_PROPERTY
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.jvm-e2e")
-    id("keyguard.native-crypto-consumer")
+    id("keyvault.quality")
+    id("keyvault.jvm-e2e")
+    id("keyvault.native-crypto-consumer")
 }
 
-keyguardE2e {
+keyvaultE2e {
     toolchain = E2eToolchain.RELAY
 }
 
@@ -44,8 +44,8 @@ tasks.named<KotlinCompile>("compileP2pE2eTestKotlin") {
 
 val relayDir = isolated.rootProject.projectDirectory.dir("server/relay")
 val relayTargetDir = layout.buildDirectory.dir("relay")
-val relayExecutable = if (System.getProperty("os.name").startsWith("Windows")) "keyguard-relay.exe" else "keyguard-relay"
-val cargoOffline = providers.gradleProperty("keyguard.nativeCargo.cargoOffline")
+val relayExecutable = if (System.getProperty("os.name").startsWith("Windows")) "keyvault-relay.exe" else "keyvault-relay"
+val cargoOffline = providers.gradleProperty("keyvault.nativeCargo.cargoOffline")
     .map(String::toBooleanStrict)
     .orElse(false)
 
@@ -83,19 +83,19 @@ val buildRelay = tasks.register<Exec>("buildRelay") {
 }
 
 tasks.named<Test>("p2pE2eTest") {
-    description = "Syncs in-process linked Keyguard apps through a real relay server, over relay " +
+    description = "Syncs in-process linked KeyVault apps through a real relay server, over relay " +
         "forwarding and WebRTC; -P$P2P_E2E_TURN_PROPERTY=true adds TURN through coturn in Docker."
     jvmArgumentProviders.add(
-        NativeLibraryPathArgumentProvider("keyguard.p2pE2e.relayBinary", files(buildRelay)),
+        NativeLibraryPathArgumentProvider("keyvault.p2pE2e.relayBinary", files(buildRelay)),
     )
     val turn = providers.gradleProperty(P2P_E2E_TURN_PROPERTY)
         .map(String::toBooleanStrict)
         .orElse(false)
     inputs.property("turn", turn)
     systemProperty(P2P_E2E_TURN_PROPERTY, turn.get())
-    val netem = providers.gradleProperty("keyguard.p2pE2e.netem").map(String::toBooleanStrict).orElse(false)
+    val netem = providers.gradleProperty("keyvault.p2pE2e.netem").map(String::toBooleanStrict).orElse(false)
     inputs.property("netem", netem)
-    systemProperty("keyguard.p2pE2e.netem", netem.get())
+    systemProperty("keyvault.p2pE2e.netem", netem.get())
     // Testcontainers brings SLF4J without a provider; keep its notice off stderr.
     systemProperty("slf4j.internal.verbosity", "ERROR")
 }

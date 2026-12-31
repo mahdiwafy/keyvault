@@ -18,8 +18,8 @@ fn main() -> Result<()> {
     }
 
     prost_build::Config::new()
-        // keyguard-agent-proto owns the generated shared types.
-        .extern_path(".keyguard.agent", "::keyguard_agent_proto::proto")
+        // keyvault-agent-proto owns the generated shared types.
+        .extern_path(".keyvault.agent", "::keyvault_agent_proto::proto")
         // Sorted maps encode the same bytes every time, as the fixtures pin.
         .btree_map(["."])
         .compile_protos(&[proto_file], &[proto_dir, caller_proto_dir])?;

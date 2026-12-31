@@ -15,12 +15,12 @@ delivers it days later.
 
 ## Technical specification
 
-This specification covers Keyguard's implementation of format 1.
+This specification covers KeyVault's implementation of format 1.
 The protocol is in development and hasn't had an independent security audit.
 
 | Question | Reference |
 | --- | --- |
-| Which keys protect the vault, and when does Keyguard need the app password? | [Keys and cryptography](/docs/protocol/keys/) |
+| Which keys protect the vault, and when does KeyVault need the app password? | [Keys and cryptography](/docs/protocol/keys/) |
 | How does a new device establish who it's talking to? | [Pairing and recovery protocol](/docs/protocol/pairing/) |
 | What makes an edit valid, even after someone loses access? | [Signed vault history](/docs/protocol/history/) |
 | How do changes and files reach another device? What can the network see? | [Sync and relay protocol](/docs/protocol/sync/) |
@@ -51,7 +51,7 @@ When you pair devices, comparing the six digits checks that both screens
 refer to the same connection. You still need to know who controls the
 other device. Later connections use the public keys recorded at enrollment.
 
-Keyguard combines X25519 and ML-KEM-1024 for key exchange. It checks both
+KeyVault combines X25519 and ML-KEM-1024 for key exchange. It checks both
 Ed25519 and ML-DSA-65 signatures on enrollment and access changes. Individual
 item edits carry an Ed25519 signature alone.
 

@@ -15,7 +15,7 @@ fn main() {
             .flag("-x")
             .flag("objective-c")
             .flag("-fobjc-arc")
-            .compile("keyguard_desktop_lib_objc");
+            .compile("keyvault_desktop_lib_objc");
 
         println!("cargo:rustc-link-lib=framework=ApplicationServices");
         println!("cargo:rustc-link-lib=framework=AppKit");

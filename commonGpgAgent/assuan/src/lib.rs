@@ -1,7 +1,7 @@
 //! Minimal Assuan server implementation for the GPG agent protocol.
 //!
 //! The server answers protocol commands itself and forwards key listing,
-//! signing, and decryption to the Keyguard app through an [`IpcTransport`](ipc::IpcTransport).
+//! signing, and decryption to the KeyVault app through an [`IpcTransport`](ipc::IpcTransport).
 
 #[cfg(unix)]
 pub mod gpgconf;
@@ -11,7 +11,7 @@ pub mod version;
 use crate::ipc::IpcClient;
 use anyhow::Result;
 use common_gpg_agent_rust::messages::CallerIdentity;
-use keyguard_agent_identity::caller_guard::CallerGuard;
+use keyvault_agent_identity::caller_guard::CallerGuard;
 use std::sync::Arc;
 use tokio::io::{AsyncRead, AsyncWrite, BufReader};
 use tracing::debug;
@@ -100,7 +100,7 @@ where
     let mut write_half = DeadlineWriter::new(write_half, timeouts.write);
     let mut state = SessionState::default();
 
-    write_response(&mut write_half, "OK Keyguard GPG agent ready").await?;
+    write_response(&mut write_half, "OK KeyVault GPG agent ready").await?;
 
     loop {
         let line = match reader.read_until_limited(b'\n', MAX_LINE_LEN).await? {

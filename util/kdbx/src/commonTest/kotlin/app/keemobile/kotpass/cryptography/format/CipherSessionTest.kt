@@ -1,6 +1,6 @@
 package app.keemobile.kotpass.cryptography.format
 
-import com.artemchep.keyguard.nativecrypto.NATIVE_CRYPTO_STREAM_CHUNK_BYTES
+import com.mahdiwafy.keyvault.nativecrypto.NATIVE_CRYPTO_STREAM_CHUNK_BYTES
 import okio.Buffer
 import kotlin.test.Test
 import kotlin.test.assertContentEquals

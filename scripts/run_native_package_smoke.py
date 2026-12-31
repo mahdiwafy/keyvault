@@ -23,8 +23,8 @@ REQUIRED_MARKERS = (
     "windowsPasskeys=PASS", "fido2=PASS", "desktopBridge=PASS", "agentIpc=PASS", "sshHelper=PASS",
     "sshHelperIpc=PASS", "gpgHelper=PASS", "koin=PASS", "tls=PASS",
 )
-RESULT_PATH_ENV = "KEYGUARD_NATIVE_SMOKE_RESULT_PATH"
-RESULT_NONCE_ENV = "KEYGUARD_NATIVE_SMOKE_NONCE"
+RESULT_PATH_ENV = "KEYVAULT_NATIVE_SMOKE_RESULT_PATH"
+RESULT_NONCE_ENV = "KEYVAULT_NATIVE_SMOKE_NONCE"
 RESULT_TIMEOUT_SECONDS = 60.0
 
 
@@ -41,13 +41,13 @@ def find_windows_launcher(root: Path) -> Path:
     # the application root, while MSIX and installed packages start at it.
     app_roots = sorted({
         config.parent.parent.resolve()
-        for config in root.rglob("app/Keyguard.cfg")
+        for config in root.rglob("app/KeyVault.cfg")
         if config.is_file()
     })
     if len(app_roots) != 1:
         formatted = ", ".join(map(str, app_roots)) or "none"
         raise RuntimeError(f"Expected one Windows application root under {root}; found {formatted}")
-    launcher = app_roots[0] / "Keyguard.exe"
+    launcher = app_roots[0] / "KeyVault.exe"
     if not launcher.is_file():
         raise RuntimeError(f"Packaged Desktop launcher is missing: {launcher}")
     return launcher
@@ -55,11 +55,11 @@ def find_windows_launcher(root: Path) -> Path:
 
 def launcher_candidates(root: Path, target_platform: str) -> Iterable[Path]:
     if target_platform == "macos":
-        yield from root.rglob("Keyguard.app/Contents/MacOS/Keyguard")
+        yield from root.rglob("KeyVault.app/Contents/MacOS/KeyVault")
     elif target_platform == "windows":
         yield find_windows_launcher(root)
     else:
-        for candidate in root.rglob("Keyguard"):
+        for candidate in root.rglob("KeyVault"):
             if candidate.parent.name == "bin":
                 yield candidate
 
@@ -68,7 +68,7 @@ def find_launcher(root: Path, target_platform: str) -> Path:
     candidates = sorted({candidate.resolve() for candidate in launcher_candidates(root, target_platform) if candidate.is_file()})
     if len(candidates) != 1:
         formatted = ", ".join(map(str, candidates)) or "none"
-        raise RuntimeError(f"Expected one {target_platform} Keyguard launcher under {root}; found {formatted}")
+        raise RuntimeError(f"Expected one {target_platform} KeyVault launcher under {root}; found {formatted}")
     return candidates[0]
 
 
@@ -226,7 +226,7 @@ def run_smoke(root: Path, target_platform: str, launcher: Path | None = None,
         if not launcher.is_file():
             raise RuntimeError(f"Packaged Desktop launcher is missing: {launcher}")
         command = [str(launcher), SMOKE_ARGUMENT]
-    with tempfile.TemporaryDirectory(prefix="keyguard-native-smoke-", dir=parent) as directory:
+    with tempfile.TemporaryDirectory(prefix="keyvault-native-smoke-", dir=parent) as directory:
         print(_run(command, Path(directory), os.environ.copy(), secrets.token_hex(32), timeout, flatpak_app_id))
 
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { BrowserSuites, SUITES, XX, SIGNED, validOffer } from "../src/lib/protocol/suites";
 import { prologue } from "../src/lib/protocol/session";
-import { toHex } from "@keyguard/browser-shared/bytes";
+import { toHex } from "@keyvault/browser-shared/bytes";
 import { suiteRegistry } from "./support/vectors";
 
 const future = { ...SIGNED, id: 1, generation: 4, prefix: "test-only" };
@@ -62,7 +62,7 @@ describe("suite agility", () => {
     expect([...choice.binding]).toEqual([0, 6, 2, 6, 3, 3, 8, 6, 3]);
     expect(prologue("origin", choice.suite, choice.binding)).toEqual(
       new Uint8Array([
-        ...new TextEncoder().encode("keyguard-browser/v3\n"),
+        ...new TextEncoder().encode("keyvault-browser/v3\n"),
         ...choice.binding,
         ...new TextEncoder().encode("origin"),
       ]),

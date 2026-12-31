@@ -4,8 +4,8 @@ Ordinary tests use temporary files, fake OS adapters, and private D-Bus connecti
 They do not change the current account's startup registrations.
 
 ```sh
-cargo test -p keyguard-launch-at-login-core -p keyguard-launch-at-login-c -p keyguard-launch-at-login-jni --all-targets --locked --offline
-cargo clippy -p keyguard-launch-at-login-core -p keyguard-launch-at-login-c -p keyguard-launch-at-login-jni --all-targets --locked --offline -- -D warnings
+cargo test -p keyvault-launch-at-login-core -p keyvault-launch-at-login-c -p keyvault-launch-at-login-jni --all-targets --locked --offline
+cargo clippy -p keyvault-launch-at-login-core -p keyvault-launch-at-login-c -p keyvault-launch-at-login-jni --all-targets --locked --offline -- -D warnings
 bash util/launch-at-login/tests/macos/run.sh # macOS only
 ```
 
@@ -25,10 +25,10 @@ establish that a signed application will receive permission or run at login.
 ## Disposable OS registration helper
 
 The `registration_fixture` example changes **real OS startup registration**. Build
-it only for a disposable account/VM; it is not included in Keyguard distributions.
+it only for a disposable account/VM; it is not included in KeyVault distributions.
 
 ```sh
-cargo build -p keyguard-launch-at-login-core --example registration_fixture --locked --offline
+cargo build -p keyvault-launch-at-login-core --example registration_fixture --locked --offline
 registration_fixture --config /absolute/run/config.json --operation query
 registration_fixture --config /absolute/run/config.json --operation enable
 registration_fixture --config /absolute/run/config.json --operation disable
@@ -37,7 +37,7 @@ registration_fixture --config /absolute/run/config.json --operation disable
 The helper requires all three attestations before every operation:
 
 - `account` matches the actual output of `whoami`.
-- `KEYGUARD_STARTUP_DISPOSABLE_ACCOUNT` equals that same account name.
+- `KEYVAULT_STARTUP_DISPOSABLE_ACCOUNT` equals that same account name.
 - A `DISPOSABLE_ACCOUNT` file beside the configuration contains exactly:
 
 ```text
@@ -54,14 +54,14 @@ application identity. Example configuration (replace the nonce/account/paths):
   "run_id": "0123456789abcdef0123456789abcdef",
   "account": "fixture-user",
   "backend": "xdg",
-  "id": "com.artemchep.keyguard.startuptest.0123456789abcdef0123456789abcdef",
+  "id": "com.mahdiwafy.keyvault.startuptest.0123456789abcdef0123456789abcdef",
   "launcher": "/opt/startup-fixture/bin/entrypoint",
   "arguments": ["--launch-at-login"]
 }
 ```
 
-For MSIX, use `id: Keyguard.Test.<run_id>` to fit Windows' 50-character package-name
-limit. For Flatpak, use `id: com.artemchep.keyguard.startuptest.run<run_id>` so the
+For MSIX, use `id: KeyVault.Test.<run_id>` to fit Windows' 50-character package-name
+limit. For Flatpak, use `id: com.mahdiwafy.keyvault.startuptest.run<run_id>` so the
 last component starts with a letter. Other targets use the identity shown above.
 
 Backends and package prerequisites:
@@ -70,7 +70,7 @@ Backends and package prerequisites:
 | --- | --- |
 | `xdg` | Linux outside Flatpak; `launcher` is the installed executable. Use the persistent AppImage path. |
 | `windows` | Unpackaged Windows helper; `launcher` is the installed executable. The unique fixture ID names its Startup shortcut. |
-| `msix` | Helper launched with the installed fixture package identity, matching `id`; it sends the `windows` target, which picks the startup task under package identity. Optional `task_id` defaults to `KeyguardStartup`. The manifest must declare that task disabled by default and include `uap10:Parameters="--launch-at-login"`. An unpacked MSIX is insufficient. |
+| `msix` | Helper launched with the installed fixture package identity, matching `id`; it sends the `windows` target, which picks the startup task under package identity. Optional `task_id` defaults to `KeyVaultStartup`. The manifest must declare that task disabled by default and include `uap10:Parameters="--launch-at-login"`. An unpacked MSIX is insufficient. |
 | `macos` | Helper embedded in the installed fixture `.app`; `bundle` names that app. `CFBundleIdentifier` must equal `id`, and strict code-signature verification must succeed with a non-ad-hoc team identity. The app's main executable may be the session-evidence harness. |
 | `flatpak` | Helper runs inside a separately installed fixture Flatpak whose ID equals `id`. `arguments` contains the complete in-sandbox command array. Portal permission still requires the desktop session. |
 
@@ -111,14 +111,14 @@ harness. It refuses existing output directories and production identities:
 
 ```sh
 python3 util/launch-at-login/tests/stage_fixture.py --platform macos \
-  --output /absolute/new-stage --id com.artemchep.keyguard.startuptest.<run_id> \
+  --output /absolute/new-stage --id com.mahdiwafy.keyvault.startuptest.<run_id> \
   --helper /absolute/registration_fixture --entry /absolute/evidence-entrypoint
 ```
 
 The macOS result is the main bundle.
 Sign both executables and then the app using the disposable test signing identity;
 install it in the disposable account before running the embedded helper. For MSIX,
-use `--platform msix --id Keyguard.Test.<run_id> --publisher 'CN=Test Certificate'`
+use `--platform msix --id KeyVault.Test.<run_id> --publisher 'CN=Test Certificate'`
 and `--architecture x64|arm64`. Pack with the Windows SDK's `makeappx`, sign with
 the matching test certificate, and install in the disposable account. The `Entry`
 application owns the disabled-by-default startup task; the `Registration`

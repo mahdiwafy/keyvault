@@ -1,7 +1,7 @@
 use anyhow::{bail, Context, Result};
 #[cfg(any(target_os = "linux", target_os = "android"))]
-use keyguard_android_agent_bridge::process::close_fd;
-use keyguard_android_agent_bridge::process::{render_export, shell_quote};
+use keyvault_android_agent_bridge::process::close_fd;
+use keyvault_android_agent_bridge::process::{render_export, shell_quote};
 use libc::{self, SIGTERM};
 use std::ffi::OsString;
 use std::fs;
@@ -455,7 +455,7 @@ mod tests {
         let proc_dir = proc_root.join(pid.to_string());
         fs::create_dir_all(&proc_dir).unwrap();
         let stat = format!(
-            "{pid} (keyguard agent) S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 {start_time_ticks} 20\n"
+            "{pid} (keyvault agent) S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 {start_time_ticks} 20\n"
         );
         fs::write(proc_dir.join("stat"), stat).unwrap();
     }

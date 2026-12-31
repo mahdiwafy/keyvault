@@ -203,7 +203,7 @@ pub fn parse_metrics(text: &str) -> BTreeMap<String, f64> {
             Some((name, labels)) => (name, labels),
             None => (series, ""),
         };
-        let name = name.strip_prefix("keyguard_relay_").unwrap_or(name);
+        let name = name.strip_prefix("keyvault_relay_").unwrap_or(name);
         *out.entry(name.to_owned()).or_default() += value;
         if let Some(kind) = label(labels, "kind") {
             *out.entry(format!("{name}.{kind}")).or_default() += value;
@@ -351,8 +351,8 @@ mod tests {
 
     #[test]
     fn metrics_sum_by_name_and_kind() {
-        let text = "# HELP x\nkeyguard_relay_mailbox_items{kind=\"queue\"} 3\n\
-                    keyguard_relay_mailbox_items{kind=\"blob\"} 2\nkeyguard_relay_rooms 7\n";
+        let text = "# HELP x\nkeyvault_relay_mailbox_items{kind=\"queue\"} 3\n\
+                    keyvault_relay_mailbox_items{kind=\"blob\"} 2\nkeyvault_relay_rooms 7\n";
         let metrics = parse_metrics(text);
         assert_eq!(metrics["mailbox_items"], 5.0);
         assert_eq!(metrics["mailbox_items.queue"], 3.0);

@@ -31,7 +31,7 @@ from lib import bitwarden, session
 from lib.config import account
 
 ITEM_NAME = "iPhone E2E Environment Advanced"
-PREFIX = "keyguard.environment.v1."
+PREFIX = "keyvault.environment.v1."
 
 
 def read_item(owner, item_id):

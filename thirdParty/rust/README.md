@@ -1,11 +1,11 @@
 This directory is the single authoritative home for patched third-party Rust
-crates shared by Keyguard modules. A fork lives here instead of under a
+crates shared by KeyVault modules. A fork lives here instead of under a
 consumer module so its ownership, provenance, and review requirements remain
 independent of the current dependency graph.
 
-Each `*-keyguard` directory must retain its upstream licenses,
+Each `*-keyvault` directory must retain its upstream licenses,
 `.cargo_vcs_info.json`, byte-exact `Cargo.toml.orig`, and
-`KEYGUARD-PROVENANCE.md`. The effective `Cargo.toml` and local source delta are
+`KEYVAULT-PROVENANCE.md`. The effective `Cargo.toml` and local source delta are
 reviewed code; do not replace them with a registry extraction or duplicate the
 fork under a consumer module.
 

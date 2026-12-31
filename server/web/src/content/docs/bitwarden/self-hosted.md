@@ -1,6 +1,6 @@
 ---
 title: Connect to a Bitwarden server
-description: "Connect Keyguard to bitwarden.com, bitwarden.eu, Vaultwarden or another self-hosted Bitwarden server."
+description: "Connect KeyVault to bitwarden.com, bitwarden.eu, Vaultwarden or another self-hosted Bitwarden server."
 section: accounts
 type: how-to
 order: 40
@@ -11,7 +11,7 @@ related: [bitwarden/two-factor-login, multi-account, sync-and-conflicts]
 To add a Bitwarden account, sign in to its server: the official `bitwarden.com`
 or `bitwarden.eu` cloud, or a self-hosted server such as
 [Vaultwarden](https://github.com/dani-garcia/vaultwarden). On a Wear OS watch,
-follow [Set up Keyguard on the watch](/docs/wear-os/#set-up-keyguard-on-the-watch)
+follow [Set up KeyVault on the watch](/docs/wear-os/#set-up-keyvault-on-the-watch)
 instead.
 
 ## Sign in
@@ -21,7 +21,7 @@ instead.
    self-hosted server, fill in the [Server fields](#server-fields).
 3. Enter the **Email** and **Password** you use in the web vault.
 4. Select **Sign in**. If your account uses two-factor authentication, enter the second
-   factor. Keyguard adds the account and syncs its items.
+   factor. KeyVault adds the account and syncs its items.
 
 For the second-factor options, see
 [Two-factor authentication](/docs/bitwarden/two-factor-login/).
@@ -48,7 +48,7 @@ An installed certificate keeps its private key in Android.
 For an existing account, open **Settings > Accounts**, select the account,
 then choose **Security > Client certificate**. Add or replace the certificate, check
 its details, and select **Save**. Removing it asks for confirmation and applies at once.
-You can make changes while offline; Keyguard then queues a sync.
+You can make changes while offline; KeyVault then queues a sync.
 Changes leave your account and vault data intact. Active transfers may finish with
 the previous certificate.
 
@@ -56,7 +56,7 @@ On Wear OS, import the certificate while adding the account from your phone.
 Editing a watch account’s certificate is not supported.
 
 Sign-in steps that open in your browser, such as SSO, can't use the
-certificate saved in Keyguard. Install the certificate on your device or in
+certificate saved in KeyVault. Install the certificate on your device or in
 your browser as well.
 
 For example, to pass Cloudflare Access, create a service token in Cloudflare
@@ -72,27 +72,27 @@ and add two headers:
 1. In **Settings**, select **Add account**, then **Bitwarden**.
 2. Select your server.
 3. Enter your **Email**.
-   <!-- vale Keyguard.SetUp = NO -->
+   <!-- vale KeyVault.SetUp = NO -->
 4. Select **Sign in with SSO**. Your browser opens the web vault's SSO page.
-   <!-- vale Keyguard.SetUp = YES -->
-5. Sign in, then return to Keyguard.
+   <!-- vale KeyVault.SetUp = YES -->
+5. Sign in, then return to KeyVault.
 6. Enter your master password, and select **Continue**. Accounts that use Key
    Connector skip this step.
 
-Keyguard doesn't support trusted device encryption. An account that needs it
+KeyVault doesn't support trusted device encryption. An account that needs it
 shows an error and points you to the web vault.
 
 ## Find the server from your email
 
-If your organization publishes its server in DNS, Keyguard can fill it in.
+If your organization publishes its server in DNS, KeyVault can fill it in.
 
 1. Enter your **Email**.
-2. Select **Auto-discover server**. Keyguard looks up your email domain and
+2. Select **Auto-discover server**. KeyVault looks up your email domain and
    shows "Server set to" with the address it found.
 3. Check the address, then sign in.
 
 The button appears for your own domains, not for public mail providers.
-Keyguard looks up the domain only when you select it. On Android, discovery
+KeyVault looks up the domain only when you select it. On Android, discovery
 needs Android 10 or newer.
 
 ## Publish a server in DNS
@@ -107,10 +107,10 @@ _bitwarden.example.com.  IN  TXT  "https://vault.example.com"
 
 ## Pass a captcha
 
-If the server asks for a captcha, Keyguard shows a **Client secret** field.
+If the server asks for a captcha, KeyVault shows a **Client secret** field.
 
 1. In the Bitwarden web vault, open **Settings > Security > Keys** and view
    your API key.
 2. Copy the `client_secret` value.
-3. In Keyguard, enter it in **Client secret**.
+3. In KeyVault, enter it in **Client secret**.
 4. Select **Sign in**.

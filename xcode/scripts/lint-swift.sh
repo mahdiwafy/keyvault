@@ -41,5 +41,5 @@ fi
 # shellcheck disable=SC2086 # the roots are a deliberate word-split list.
 exec find $ROOTS -name '.*' -prune -o \
     -type f -name '*.swift' \
-    ! -path 'appleUi/Sources/KeyguardUI/Generated/L10n.swift' \
+    ! -path 'appleUi/Sources/KeyVaultUI/Generated/L10n.swift' \
     -exec swift format "$@" --parallel --configuration .swift-format {} +

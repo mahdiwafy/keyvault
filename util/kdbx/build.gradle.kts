@@ -1,13 +1,13 @@
-import com.artemchep.keyguard.buildplugins.testing.registerJvmBenchmark
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmTest
+import com.mahdiwafy.keyvault.buildplugins.testing.registerJvmBenchmark
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmTest
 
 plugins {
-    id("keyguard.crypto-dependency-check")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.native-crypto-consumer")
-    id("keyguard.detekt-custom-rules")
+    id("keyvault.crypto-dependency-check")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.native-crypto-consumer")
+    id("keyvault.detekt-custom-rules")
 }
 
 detektCustomRules {

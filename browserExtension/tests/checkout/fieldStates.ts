@@ -25,7 +25,7 @@ const unavailable = details.flatMap(([token, preset, rest, expected]) =>
     ["prefilled", `value="${preset}"`],
     ["readonly", "readonly"],
     ["disabled", "disabled"],
-    ["ignored", "data-keyguard-ignore"],
+    ["ignored", "data-keyvault-ignore"],
     ["collapsed", 'style="display:none"'],
     ["invisible", 'style="visibility:hidden"'],
     ["transparent", 'style="opacity:0"'],
@@ -39,7 +39,7 @@ const unavailable = details.flatMap(([token, preset, rest, expected]) =>
   ),
 );
 
-const optOuts = ["data-keyguard-ignore", "data-1p-ignore", "data-lpignore", "data-bwignore", "data-protonpass-ignore"];
+const optOuts = ["data-keyvault-ignore", "data-1p-ignore", "data-lpignore", "data-bwignore", "data-protonpass-ignore"];
 const preferences = optOuts.flatMap((attribute) => [
   local(`opt-out/form/${attribute}`, `<form ${attribute}="true">${name}${standard}</form>`, [null, null, null, null], {
     refuse: "negative",

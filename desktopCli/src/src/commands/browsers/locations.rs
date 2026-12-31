@@ -1,5 +1,5 @@
 //! Where each browser looks for the manifest of a native messaging host, and
-//! how this build of Keyguard is packaged.
+//! how this build of KeyVault is packaged.
 //!
 //! Sources: the browsers' native messaging docs, Chromium's
 //! `launch_context_win.cc`, Brave's `brave_main_delegate.cc`, KeePassXC's
@@ -7,7 +7,7 @@
 use super::BrowsersError;
 use anyhow::{Context as _, Result, anyhow, ensure};
 use clap::ValueEnum as _;
-use keyguard_cli_protocol::browser::{Channel, FlatpakBrowser, HOST_EXECUTABLE, flatpak};
+use keyvault_cli_protocol::browser::{Channel, FlatpakBrowser, HOST_EXECUTABLE, flatpak};
 use serde::Serialize;
 use std::{
     ffi::OsString,
@@ -162,7 +162,7 @@ impl Os {
     };
 }
 
-/// How this build of Keyguard runs, which decides what the manifests start.
+/// How this build of KeyVault runs, which decides what the manifests start.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Packaging {
     /// The manifests start the bundled connector.
@@ -275,7 +275,7 @@ fn is_flatpak_app_id(id: &str) -> bool {
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'.'))
 }
 
-/// Where a browser looks for Keyguard's manifest.
+/// Where a browser looks for KeyVault's manifest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Location {
     /// Files of which any one shows that the browser was used for this user.
@@ -285,7 +285,7 @@ pub(crate) struct Location {
     /// path of the manifest.
     pub registry_key: Option<String>,
     /// A Flatpak browser's copy of the connector, next to its manifest: its
-    /// sandbox sees none of Keyguard's files.
+    /// sandbox sees none of KeyVault's files.
     pub host_copy: Option<PathBuf>,
 }
 
@@ -295,7 +295,7 @@ impl Location {
     }
 }
 
-/// The user's directories and this build of Keyguard.
+/// The user's directories and this build of KeyVault.
 #[derive(Debug, Clone)]
 pub(crate) struct Context {
     pub os: Os,
@@ -321,14 +321,14 @@ pub(crate) struct Context {
 
 impl Context {
     /// With `dev`, the channel is [`Channel::Dev`], as it always is in a
-    /// development build of Keyguard.
+    /// development build of KeyVault.
     pub(crate) fn discover(dev: bool) -> Result<Self> {
         ensure!(
             std::env::var_os("APP_SANDBOX_CONTAINER_ID").is_none(),
             BrowsersError::Unsupported
         );
         let home = dirs::home_dir().context("could not locate the user home")?;
-        let exe = std::env::current_exe().context("could not locate the keyguard executable")?;
+        let exe = std::env::current_exe().context("could not locate the keyvault executable")?;
         // The connector is next to the executable, not next to a link to it.
         #[cfg(unix)]
         let exe = std::fs::canonicalize(&exe).unwrap_or(exe);
@@ -383,7 +383,7 @@ impl Context {
             absolute("APPDATA").unwrap_or_else(|| home.join("AppData").join("Roaming"));
         let directory = exe
             .parent()
-            .context("could not locate the directory of the keyguard executable")?;
+            .context("could not locate the directory of the keyvault executable")?;
         let host = match os {
             Os::Windows => format!("{HOST_EXECUTABLE}.exe"),
             Os::Linux | Os::Mac => HOST_EXECUTABLE.to_owned(),
@@ -445,7 +445,7 @@ impl Context {
     pub(crate) fn host_copy(&self) -> Option<PathBuf> {
         (self.os == Os::Linux).then(|| {
             self.data_home
-                .join("keyguard")
+                .join("keyvault")
                 .join("browser-host")
                 .join(self.channel.host_copy())
         })
@@ -465,13 +465,13 @@ impl Context {
     }
 
     /// The lock that `install` and `uninstall` hold, in a folder that only
-    /// Keyguard writes, never a browser's.
+    /// KeyVault writes, never a browser's.
     pub(crate) fn lock_file(&self) -> PathBuf {
         let folder = match (&self.packaging, self.os) {
-            (_, Os::Windows) => self.local_app_data.join("Keyguard"),
+            (_, Os::Windows) => self.local_app_data.join("KeyVault"),
             // The app's own folder, which each of its sandboxes shares.
-            (Packaging::Flatpak { .. }, _) => self.data_home.join("keyguard"),
-            _ => self.home.join(".keyguard"),
+            (Packaging::Flatpak { .. }, _) => self.data_home.join("keyvault"),
+            _ => self.home.join(".keyvault"),
         };
         folder.join(LOCK_FILE)
     }
@@ -685,7 +685,7 @@ impl Context {
         let manifest = |id: &str| {
             join(
                 &self.local_app_data,
-                &["Keyguard", "NativeMessagingHosts", id, &file],
+                &["KeyVault", "NativeMessagingHosts", id, &file],
             )
         };
         let key = |vendor: &str| {
@@ -867,10 +867,10 @@ mod tests {
     use super::*;
 
     /// A native build's CLI.
-    const EXE: &str = "/opt/keyguard/lib/app/resources/keyguard";
+    const EXE: &str = "/opt/keyvault/lib/app/resources/keyvault";
 
     /// The Flatpak build's CLI, inside its app root `/app`.
-    const FLATPAK_EXE: &str = "/app/lib/app/resources/keyguard";
+    const FLATPAK_EXE: &str = "/app/lib/app/resources/keyvault";
 
     fn context(os: Os, env: &[(&str, &str)], flatpak_info: bool) -> Result<Context> {
         context_at(os, Path::new(EXE), env, flatpak_info)
@@ -946,7 +946,7 @@ mod tests {
     #[test]
     fn linux_paths_follow_xdg_config_home() {
         let context = context(Os::Linux, &[("XDG_CONFIG_HOME", "/xdg")], false).unwrap();
-        let file = "NativeMessagingHosts/com.artemchep.keyguard.json";
+        let file = "NativeMessagingHosts/com.mahdiwafy.keyvault.json";
         assert_eq!(
             table(&context),
             [
@@ -961,7 +961,7 @@ mod tests {
                 (Browser::Vivaldi, format!("/xdg/vivaldi/{file}"), None),
                 (
                     Browser::Firefox,
-                    "/home/user/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json".into(),
+                    "/home/user/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json".into(),
                     None
                 ),
             ]
@@ -980,7 +980,7 @@ mod tests {
         assert_eq!(context.packaging, Packaging::Native);
         assert_eq!(
             context.bundled_host,
-            Path::new("/opt/keyguard/lib/app/resources/keyguard-browser-host")
+            Path::new("/opt/keyvault/lib/app/resources/keyvault-browser-host")
         );
     }
 
@@ -990,7 +990,7 @@ mod tests {
         assert_eq!(
             context.location(Browser::Chromium).manifest,
             Path::new(
-                "/home/user/.config/chromium/NativeMessagingHosts/com.artemchep.keyguard.json"
+                "/home/user/.config/chromium/NativeMessagingHosts/com.mahdiwafy.keyvault.json"
             )
         );
     }
@@ -999,7 +999,7 @@ mod tests {
     fn macos_paths_are_in_application_support() {
         let context = context(Os::Mac, &[("FLATPAK_ID", "ignored")], false).unwrap();
         let support = "/home/user/Library/Application Support";
-        let file = "NativeMessagingHosts/com.artemchep.keyguard.json";
+        let file = "NativeMessagingHosts/com.mahdiwafy.keyvault.json";
         assert_eq!(
             table(&context),
             [
@@ -1045,11 +1045,11 @@ mod tests {
             false,
         )
         .unwrap();
-        let ours = "/local/Keyguard/NativeMessagingHosts";
-        let file = "com.artemchep.keyguard.json";
+        let ours = "/local/KeyVault/NativeMessagingHosts";
+        let file = "com.mahdiwafy.keyvault.json";
         let key = |vendor: &str| {
             Some(format!(
-                "Software\\{vendor}\\NativeMessagingHosts\\com.artemchep.keyguard"
+                "Software\\{vendor}\\NativeMessagingHosts\\com.mahdiwafy.keyvault"
             ))
         };
         assert_eq!(
@@ -1091,7 +1091,7 @@ mod tests {
             context.location(Browser::Firefox).markers,
             [PathBuf::from("/roaming/Mozilla/Firefox")]
         );
-        assert!(context.bundled_host.ends_with("keyguard-browser-host.exe"));
+        assert!(context.bundled_host.ends_with("keyvault-browser-host.exe"));
     }
 
     #[test]
@@ -1331,7 +1331,7 @@ mod tests {
                     location,
                     Location {
                         markers: location.markers.clone(),
-                        manifest: root.join("NativeMessagingHosts/com.artemchep.keyguard.json"),
+                        manifest: root.join("NativeMessagingHosts/com.mahdiwafy.keyvault.json"),
                         registry_key: None,
                         host_copy: None,
                     },
@@ -1346,7 +1346,7 @@ mod tests {
                 .location(Browser::BraveOrigin)
                 .registry_key
                 .as_deref(),
-            Some("Software\\Google\\Chrome\\NativeMessagingHosts\\com.artemchep.keyguard")
+            Some("Software\\Google\\Chrome\\NativeMessagingHosts\\com.mahdiwafy.keyvault")
         );
         for os in [Os::Linux, Os::Mac, Os::Windows] {
             let browsers = context(os, &env, false).unwrap().browsers();
@@ -1368,10 +1368,10 @@ mod tests {
             Os::Linux,
             Path::new(FLATPAK_EXE),
             &[
-                ("FLATPAK_ID", "com.artemchep.keyguard"),
+                ("FLATPAK_ID", "com.mahdiwafy.keyvault"),
                 (
                     "XDG_CONFIG_HOME",
-                    "/home/user/.var/app/com.artemchep.keyguard/config",
+                    "/home/user/.var/app/com.mahdiwafy.keyvault/config",
                 ),
                 ("HOST_XDG_CONFIG_HOME", "/host-config"),
                 ("APPIMAGE", "/ignored.AppImage"),
@@ -1382,14 +1382,14 @@ mod tests {
         assert_eq!(
             context.packaging,
             Packaging::Flatpak {
-                app_id: "com.artemchep.keyguard".into()
+                app_id: "com.mahdiwafy.keyvault".into()
             }
         );
         let chrome = context.location(Browser::Chrome);
         assert_eq!(
             chrome.manifest,
             Path::new(
-                "/host-config/google-chrome/NativeMessagingHosts/com.artemchep.keyguard.json"
+                "/host-config/google-chrome/NativeMessagingHosts/com.mahdiwafy.keyvault.json"
             )
         );
         assert_eq!(chrome.markers, [chrome.directory().to_owned()]);
@@ -1402,7 +1402,7 @@ mod tests {
         assert_eq!(
             context.host_target(&chrome),
             Path::new(
-                "/host-config/google-chrome/NativeMessagingHosts/com.artemchep.keyguard-host.sh"
+                "/host-config/google-chrome/NativeMessagingHosts/com.mahdiwafy.keyvault-host.sh"
             )
         );
 
@@ -1411,20 +1411,20 @@ mod tests {
         assert_eq!(
             context.location(Browser::Edge).manifest,
             Path::new(
-                "/home/user/.config/microsoft-edge/NativeMessagingHosts/com.artemchep.keyguard.json"
+                "/home/user/.config/microsoft-edge/NativeMessagingHosts/com.mahdiwafy.keyvault.json"
             )
         );
     }
 
     /// The folder of an installed MSIX package, and its CLI.
-    const PACKAGE_ROOT: &str = "/Program Files/WindowsApps/Keyguard_2.0.0.0_x64__abcdefghjkmnp";
+    const PACKAGE_ROOT: &str = "/Program Files/WindowsApps/KeyVault_2.0.0.0_x64__abcdefghjkmnp";
     const PACKAGE_EXE: &str =
-        "/Program Files/WindowsApps/Keyguard_2.0.0.0_x64__abcdefghjkmnp/app/resources/keyguard.exe";
+        "/Program Files/WindowsApps/KeyVault_2.0.0.0_x64__abcdefghjkmnp/app/resources/keyvault.exe";
 
     fn package() -> Package {
         Package {
             root: PACKAGE_ROOT.into(),
-            family: Some("Keyguard_abcdefghjkmnp".into()),
+            family: Some("KeyVault_abcdefghjkmnp".into()),
         }
     }
 
@@ -1449,15 +1449,15 @@ mod tests {
         // Manifests and keys stay where the other builds write them.
         assert_eq!(
             location.manifest,
-            Path::new("/local/Keyguard/NativeMessagingHosts/edge/com.artemchep.keyguard.json")
+            Path::new("/local/KeyVault/NativeMessagingHosts/edge/com.mahdiwafy.keyvault.json")
         );
         assert_eq!(
             context.host_target(&location),
-            Path::new("/local/Microsoft/WindowsApps/keyguard-browser-host.exe")
+            Path::new("/local/Microsoft/WindowsApps/keyvault-browser-host.exe")
         );
         assert_eq!(
             context.bundled_host,
-            Path::new(PACKAGE_ROOT).join("app/resources/keyguard-browser-host.exe")
+            Path::new(PACKAGE_ROOT).join("app/resources/keyvault-browser-host.exe")
         );
     }
 
@@ -1466,7 +1466,7 @@ mod tests {
         // A CLI of the MSI build, run by another packaged app.
         let context = context_in_package(
             Os::Windows,
-            Path::new("/Program Files/Keyguard/app/resources/keyguard.exe"),
+            Path::new("/Program Files/KeyVault/app/resources/keyvault.exe"),
             &[("LOCALAPPDATA", "/local")],
             false,
             Some(&package()),
@@ -1494,10 +1494,10 @@ mod tests {
             "/home/user/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser/NativeMessagingHosts",
         );
         let appimage = [
-            ("APPIMAGE", "/home/user/Keyguard.AppImage"),
+            ("APPIMAGE", "/home/user/KeyVault.AppImage"),
             ("APPDIR", APPDIR),
         ];
-        let flatpak = [("FLATPAK_ID", "com.artemchep.keyguard")];
+        let flatpak = [("FLATPAK_ID", "com.mahdiwafy.keyvault")];
         for (exe, env, packaging) in [
             (EXE, &[][..], "native"),
             (APPIMAGE_EXE, &appimage[..], "appimage"),
@@ -1508,9 +1508,9 @@ mod tests {
             let location = context.location(Browser::BraveFlatpak);
             assert_eq!(
                 location.manifest,
-                directory.join("com.artemchep.keyguard.json")
+                directory.join("com.mahdiwafy.keyvault.json")
             );
-            let copy = directory.join("keyguard-browser-host");
+            let copy = directory.join("keyvault-browser-host");
             assert_eq!(location.host_copy.as_deref(), Some(&*copy));
             assert_eq!(context.host_target(&location), copy);
             assert_eq!(location.registry_key, None);
@@ -1527,7 +1527,7 @@ mod tests {
         assert_eq!(
             context.location(Browser::FirefoxFlatpak).manifest,
             Path::new(
-                "/home/user/.var/app/org.mozilla.firefox/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json"
+                "/home/user/.var/app/org.mozilla.firefox/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json"
             )
         );
         assert_eq!(context.location(Browser::Chrome).host_copy, None);
@@ -1554,10 +1554,10 @@ mod tests {
             Os::Linux,
             Path::new(FLATPAK_EXE),
             &[
-                ("FLATPAK_ID", "com.artemchep.keyguard"),
+                ("FLATPAK_ID", "com.mahdiwafy.keyvault"),
                 (
                     "XDG_CONFIG_HOME",
-                    "/home/user/.var/app/com.artemchep.keyguard/config",
+                    "/home/user/.var/app/com.mahdiwafy.keyvault/config",
                 ),
             ],
             false,
@@ -1581,7 +1581,7 @@ mod tests {
 
     #[test]
     fn inherited_flatpak_variables_need_the_app_root() {
-        // A native keyguard run from the terminal of another Flatpak app.
+        // A native keyvault run from the terminal of another Flatpak app.
         for (env, info) in [
             (&[("FLATPAK_ID", "com.visualstudio.code")][..], false),
             (
@@ -1605,7 +1605,7 @@ mod tests {
     }
 
     /// The AppImage's CLI, inside its mount point [`APPDIR`].
-    const APPIMAGE_EXE: &str = "/tmp/.mount_KeyguaAbCdEf/lib/app/resources/keyguard";
+    const APPIMAGE_EXE: &str = "/tmp/.mount_KeyguaAbCdEf/lib/app/resources/keyvault";
     const APPDIR: &str = "/tmp/.mount_KeyguaAbCdEf";
 
     #[test]
@@ -1614,7 +1614,7 @@ mod tests {
             Os::Linux,
             Path::new(APPIMAGE_EXE),
             &[
-                ("APPIMAGE", "/home/user/Keyguard.AppImage"),
+                ("APPIMAGE", "/home/user/KeyVault.AppImage"),
                 ("APPDIR", APPDIR),
                 ("XDG_DATA_HOME", "/data"),
             ],
@@ -1625,12 +1625,12 @@ mod tests {
         let location = context.location(Browser::Firefox);
         assert_eq!(
             context.host_target(&location),
-            Path::new("/data/keyguard/browser-host/keyguard-browser-host")
+            Path::new("/data/keyvault/browser-host/keyvault-browser-host")
         );
         // An empty APPIMAGE or APPDIR is not an AppImage.
         for env in [
             [("APPIMAGE", ""), ("APPDIR", APPDIR)],
-            [("APPIMAGE", "/home/user/Keyguard.AppImage"), ("APPDIR", "")],
+            [("APPIMAGE", "/home/user/KeyVault.AppImage"), ("APPDIR", "")],
         ] {
             let context = context_at(Os::Linux, Path::new(APPIMAGE_EXE), &env, false).unwrap();
             assert_eq!(context.packaging, Packaging::Native, "{env:?}");
@@ -1639,7 +1639,7 @@ mod tests {
 
     #[test]
     fn inherited_appimage_variables_need_the_mount_point() {
-        // A native keyguard run from a terminal that an AppImage started.
+        // A native keyvault run from a terminal that an AppImage started.
         let env = [
             ("APPIMAGE", "/home/user/Other.AppImage"),
             ("APPDIR", "/tmp/.mount_OtherAbCdEf"),
@@ -1647,7 +1647,7 @@ mod tests {
         let context = context(Os::Linux, &env, false).unwrap();
         assert_eq!(context.packaging, Packaging::Native);
         // APPIMAGE alone is not enough.
-        let env = [("APPIMAGE", "/home/user/Keyguard.AppImage")];
+        let env = [("APPIMAGE", "/home/user/KeyVault.AppImage")];
         let context = context_at(Os::Linux, Path::new(APPIMAGE_EXE), &env, false).unwrap();
         assert_eq!(context.packaging, Packaging::Native);
     }
@@ -1678,20 +1678,20 @@ mod tests {
         let directory = Path::new("/xdg/google-chrome/NativeMessagingHosts");
         assert_eq!(
             chrome.manifest,
-            directory.join("com.artemchep.keyguard.dev.json")
+            directory.join("com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.json")
         );
         assert_eq!(
             context.wrapper(&chrome),
-            directory.join("com.artemchep.keyguard.dev-host.sh")
+            directory.join("com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id-host.sh")
         );
         assert_eq!(
             context.host_copy().unwrap(),
-            Path::new("/data/keyguard/browser-host/keyguard-browser-host-dev")
+            Path::new("/data/keyvault/browser-host/keyvault-browser-host-dev")
         );
         let (_, firefox) = paths(Os::Linux, Browser::Firefox);
         assert_eq!(
             firefox.manifest,
-            Path::new("/home/user/.mozilla/native-messaging-hosts/com.artemchep.keyguard.dev.json")
+            Path::new("/home/user/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.json")
         );
         let (_, brave) = paths(Os::Linux, Browser::BraveFlatpak);
         let directory = Path::new(
@@ -1699,40 +1699,40 @@ mod tests {
         );
         assert_eq!(
             brave.manifest,
-            directory.join("com.artemchep.keyguard.dev.json")
+            directory.join("com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.json")
         );
         assert_eq!(
             brave.host_copy.as_deref(),
-            Some(&*directory.join("keyguard-browser-host-dev"))
+            Some(&*directory.join("keyvault-browser-host-dev"))
         );
         let (_, firefox) = paths(Os::Mac, Browser::Firefox);
         assert_eq!(
             firefox.manifest,
             Path::new(
-                "/home/user/Library/Application Support/Mozilla/NativeMessagingHosts/com.artemchep.keyguard.dev.json"
+                "/home/user/Library/Application Support/Mozilla/NativeMessagingHosts/com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.json"
             )
         );
         let (_, edge) = paths(Os::Windows, Browser::Edge);
         assert_eq!(
             edge.manifest.to_string_lossy().replace('\\', "/"),
-            "/local/Keyguard/NativeMessagingHosts/edge/com.artemchep.keyguard.dev.json"
+            "/local/KeyVault/NativeMessagingHosts/edge/com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.json"
         );
         assert_eq!(
             edge.registry_key.as_deref(),
-            Some("Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.artemchep.keyguard.dev")
+            Some("Software\\Microsoft\\Edge\\NativeMessagingHosts\\com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id")
         );
     }
 
     #[test]
     fn the_marker_next_to_the_cli_makes_it_dev() {
         let bundle = tempfile::tempdir().unwrap();
-        let exe = bundle.path().join("keyguard");
+        let exe = bundle.path().join("keyvault");
         let context = context_at(Os::Linux, &exe, &[], false).unwrap();
         assert_eq!(context.channel, Channel::Production);
         std::fs::write(
             bundle
                 .path()
-                .join(keyguard_cli_protocol::browser::DEV_BUILD_MARKER),
+                .join(keyvault_cli_protocol::browser::DEV_BUILD_MARKER),
             "",
         )
         .unwrap();
@@ -1742,7 +1742,7 @@ mod tests {
             context
                 .location(Browser::Chrome)
                 .manifest
-                .ends_with("com.artemchep.keyguard.dev.json")
+                .ends_with("com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.json")
         );
     }
 
@@ -1756,10 +1756,10 @@ mod tests {
         let link = temp.path().join("link");
         std::os::unix::fs::symlink(&mount, &link).unwrap();
         let env = [
-            ("APPIMAGE", "/home/user/Keyguard.AppImage"),
+            ("APPIMAGE", "/home/user/KeyVault.AppImage"),
             ("APPDIR", link.to_str().unwrap()),
         ];
-        let context = context_at(Os::Linux, &mount.join("keyguard"), &env, false).unwrap();
+        let context = context_at(Os::Linux, &mount.join("keyvault"), &env, false).unwrap();
         assert_eq!(context.packaging, Packaging::AppImage);
     }
 }

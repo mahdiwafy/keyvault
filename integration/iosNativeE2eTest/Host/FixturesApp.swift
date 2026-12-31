@@ -4,7 +4,7 @@ import SwiftUI
 struct FixturesApp: App {
     var body: some Scene {
         WindowGroup {
-            Text("Keyguard E2E fixtures")
+            Text("KeyVault E2E fixtures")
         }
     }
 }

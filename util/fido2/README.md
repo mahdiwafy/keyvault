@@ -27,7 +27,7 @@ unreliable across sandbox runtimes.
 Run from the repository root:
 
 ```sh
-cargo test -p keyguard-fido2-c -p keyguard-fido2-core -p keyguard-fido2-jni --all-features --locked
+cargo test -p keyvault-fido2-c -p keyvault-fido2-core -p keyvault-fido2-jni --all-features --locked
 cargo test --manifest-path thirdParty/rust/Cargo.toml -p authenticator --no-default-features --features crypto_rust --lib --locked
 ./gradlew :util:fido2:desktopTest :util:fido2:testAndroidHostTest
 ./gradlew :common:desktopTest --tests '*Fido2*'

@@ -1,5 +1,5 @@
 import SwiftUI
-import KeyguardShared
+import KeyVaultShared
 
 struct AutofillErrorView: View {
     let message: String

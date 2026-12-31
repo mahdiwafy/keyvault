@@ -1,4 +1,4 @@
-//! keyguard-gpg-agent: GPG agent bridge for Keyguard.
+//! keyvault-gpg-agent: GPG agent bridge for KeyVault.
 
 mod config;
 mod ipc;
@@ -6,20 +6,20 @@ mod socket;
 
 use anyhow::{Context, Result};
 use clap::Parser;
-use keyguard_agent_ipc::launch;
-use keyguard_gpg_agent_assuan::version;
+use keyvault_agent_ipc::launch;
+use keyvault_gpg_agent_assuan::version;
 use std::path::PathBuf;
 use tracing::{error, info};
 use tracing_subscriber::EnvFilter;
 
 #[derive(Parser, Debug)]
-#[command(name = "keyguard-gpg-agent", version, about)]
+#[command(name = "keyvault-gpg-agent", version, about)]
 struct Args {
-    /// Path to the IPC socket for communicating with the Keyguard app.
+    /// Path to the IPC socket for communicating with the KeyVault app.
     #[arg(long)]
     ipc_socket: PathBuf,
 
-    /// PID of the Keyguard desktop process that owns the private IPC server.
+    /// PID of the KeyVault desktop process that owns the private IPC server.
     #[arg(long)]
     parent_pid: u32,
 
@@ -60,7 +60,7 @@ async fn main() -> Result<()> {
         .with_env_filter(filter)
         .with_writer(std::io::stderr)
         .init();
-    info!("keyguard-gpg-agent starting");
+    info!("keyvault-gpg-agent starting");
 
     let launch = launch::read_launch()
         .await
@@ -77,13 +77,13 @@ async fn main() -> Result<()> {
     // The client keeps the token to re-authenticate after a reconnect.
     let ipc_client = ipc::client::connect(&args.ipc_socket, launch.token, args.parent_pid)
         .await
-        .context("failed to connect to Keyguard IPC server")?;
-    info!("authenticated with Keyguard IPC server");
+        .context("failed to connect to KeyVault IPC server")?;
+    info!("authenticated with KeyVault IPC server");
 
     let gnupg_version = version::resolve_gnupg_version(args.gnupg_version);
     info!(
         %gnupg_version,
-        keyguard_version = version::KEYGUARD_VERSION,
+        keyvault_version = version::KEYVAULT_VERSION,
         "agent versions"
     );
 
@@ -129,7 +129,7 @@ mod tests {
     fn lifecycle_lock_directory_is_opt_in() {
         use clap::Parser;
         let base = [
-            "keyguard-gpg-agent",
+            "keyvault-gpg-agent",
             "--ipc-socket",
             "/tmp/test-ipc",
             "--parent-pid",

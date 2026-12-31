@@ -163,7 +163,7 @@ order.
 | Payload | `1 values` | One `[path, value]` pair per `set` path in the same order. Each value is JSON text. |
 | Payload | `2 blobs` | Attachment references as `[blob ID, encrypted byte size]` pairs |
 
-Keyguard pads the payload before encryption. A change that only deletes
+KeyVault pads the payload before encryption. A change that only deletes
 fields has no payload. [Sync and relay protocol](/docs/protocol/sync/)
 describes attachment data and record delivery.
 
@@ -213,7 +213,7 @@ Suppose Jordan's phone edits another login in entry `A`. Its next edit,
 `B`, changes the Streaming password Alex wrote in `P`. The phone names
 `A` in `prev` and `P` in `replaces`.
 
-Keyguard applies these rules separately to each field of each item.
+KeyVault applies these rules separately to each field of each item.
 
 1. Gather the entries that count and set or delete the field.
 2. Follow each candidate's `replaces` links for the same item, even
@@ -223,7 +223,7 @@ Keyguard applies these rules separately to each field of each item.
    entry ID if times match. Keep the other concurrent changes for review.
 
 The clock only breaks ties. If the winning payload is missing or fails
-validation, the value stays unavailable. Keyguard checks the payload hash,
+validation, the value stays unavailable. KeyVault checks the payload hash,
 decryption, padding and paths before showing it.
 
 For the effect on the item, see

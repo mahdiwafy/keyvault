@@ -13,7 +13,7 @@ function modulePackage(id: string) {
 /** Only count modules that made it into a chunk, including split and lazy chunks. */
 export function bundlePolicy(host: "extension" | "website", packages: Set<string>): Plugin {
   return {
-    name: "keyguard:bundle-policy",
+    name: "keyvault:bundle-policy",
     apply: "build",
     generateBundle(_options, bundle) {
       for (const output of Object.values(bundle)) {

@@ -3,7 +3,7 @@
 mod common;
 
 use common::*;
-use keyguard_relay::Config;
+use keyvault_relay::Config;
 use serde_json::{Value, json};
 
 /// A `pub` in `room` to `to`, a peer id or `"*"`.
@@ -132,7 +132,7 @@ async fn a_connection_has_a_room_limit() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_protocol_errors_total{reason=\"too_many_rooms\"}"),
+            .metric("keyvault_relay_protocol_errors_total{reason=\"too_many_rooms\"}"),
         1.0
     );
 }
@@ -205,8 +205,8 @@ async fn closing_leaves_every_room_and_metrics_count_memberships() {
     join(&mut b, &room_id(1)).await;
     join(&mut c, &room_id(2)).await;
     let metrics = relay.metrics().await;
-    assert_eq!(metrics.metric("keyguard_relay_rooms"), 2.0);
-    assert_eq!(metrics.metric("keyguard_relay_joined_peers"), 4.0);
+    assert_eq!(metrics.metric("keyvault_relay_rooms"), 2.0);
+    assert_eq!(metrics.metric("keyvault_relay_joined_peers"), 4.0);
 
     let gone = a.peer.clone();
     drop(a);
@@ -214,7 +214,7 @@ async fn closing_leaves_every_room_and_metrics_count_memberships() {
     assert_eq!(recv_json(&mut c).await, presence(2, &gone, "leave"));
     relay.wait_for_metrics(2, 2).await;
     assert_eq!(
-        relay.metrics().await.metric("keyguard_relay_joined_peers"),
+        relay.metrics().await.metric("keyvault_relay_joined_peers"),
         2.0
     );
 }

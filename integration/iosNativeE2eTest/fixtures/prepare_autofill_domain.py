@@ -45,7 +45,7 @@ def prepare(directory=None, additional_hosts=()):
     def run(*arguments):
         return subprocess.run(["openssl", *map(str, arguments)], capture_output=True, check=True)
     run("req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes",
-        "-keyout", key, "-out", csr, "-subj", "/CN=Keyguard AutoFill Local Test")
+        "-keyout", key, "-out", csr, "-subj", "/CN=KeyVault AutoFill Local Test")
     key.chmod(0o600)
     run("x509", "-req", "-in", csr, "-CA", session.tls("ca.pem"), "-CAkey", session.tls("ca.key"),
         "-set_serial", "0x" + secrets.token_hex(16), "-days", "2", "-extfile", extensions, "-out", certificate)

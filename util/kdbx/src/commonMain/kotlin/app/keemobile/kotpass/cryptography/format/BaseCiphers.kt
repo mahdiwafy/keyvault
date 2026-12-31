@@ -2,9 +2,9 @@ package app.keemobile.kotpass.cryptography.format
 
 import app.keemobile.kotpass.errors.CryptoError.AlgorithmUnavailable
 import app.keemobile.kotpass.errors.CryptoError.InvalidKey
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
-import com.artemchep.keyguard.nativecrypto.NativeCryptoSession
-import com.artemchep.keyguard.nativecrypto.NativeStreamCipherAlgorithm
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoSession
+import com.mahdiwafy.keyvault.nativecrypto.NativeStreamCipherAlgorithm
 import kotlin.uuid.Uuid
 
 /**

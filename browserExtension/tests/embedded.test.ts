@@ -51,7 +51,7 @@ describe("embedded pages", () => {
 
     post({ type: BIND_MESSAGE, token: TOKEN }, other);
     post({ type: BIND_MESSAGE, token: "short" }, parent);
-    post({ type: "keyguard:ready", token: TOKEN }, parent);
+    post({ type: "keyvault:ready", token: TOKEN }, parent);
     expect(port.posted).toEqual([]);
     post({ type: BIND_MESSAGE, token: TOKEN }, parent);
     expect(port.posted).toEqual([{ kind: "bind", token: TOKEN }]);

@@ -25,14 +25,14 @@ a separate code to sync app settings.
 | The vault owner ([Invite a person](/docs/peer-to-peer/shared-collections/#invite-a-person)) | **Accept an invitation** | 1 hour |
 | A member who selects **Help someone recover** ([Recover a shared vault](/docs/peer-to-peer/recover-from-a-lost-device/#recover-a-shared-vault)) | **Use a recovery code** | 3 minutes |
 
-- If Keyguard asks for [Premium](/docs/premium/#features), check the account
+- If KeyVault asks for [Premium](/docs/premium/#features), check the account
   limit on the joining device. For a device addition or invitation through
-  Keyguard's relay, also check the purchase on both devices.
+  KeyVault's relay, also check the purchase on both devices.
 - If the code expires or password confirmation times out, select **New code**
   on the device that showed it.
 - If the six digits differ, select **No**. Check who showed the code
   before you try again.
-- If Keyguard warns that the account history is close to the pairing limit,
+- If KeyVault warns that the account history is close to the pairing limit,
   add a device soon. If it's already too large, try another active device
   of yours with less history.
 
@@ -41,7 +41,7 @@ a separate code to sync app settings.
 After an invitation or recovery, the new device can show the account before
 another device confirms it.
 
-1. Keep Keyguard open and unlocked on both devices while they're online.
+1. Keep KeyVault open and unlocked on both devices while they're online.
 2. On the new device, open the account in **Settings**.
 3. Select **Sync now**.
 
@@ -66,7 +66,7 @@ for the collection you need.
 A device can show **In sync** after handing a change to the relay, before
 the other device receives it.
 
-1. Keep Keyguard open and unlocked on both devices while they're online.
+1. Keep KeyVault open and unlocked on both devices while they're online.
 2. On the device with the old password, open the account in **Settings**.
 3. Select **Sync now**.
 
@@ -76,9 +76,9 @@ on both devices.
 | What you see | What to do |
 | --- | --- |
 | **Sync failed** | Select **Sync now** to try again. |
-| **Sync paused** or **The last sync didn’t finish exchanging data** | Keep Keyguard open and unlocked on both devices until they connect. |
+| **Sync paused** or **The last sync didn’t finish exchanging data** | Keep KeyVault open and unlocked on both devices until they connect. |
 | **Only on this device** | [Add a device](/docs/peer-to-peer/vaults/#add-a-device) to this account. |
-| A number of changes next to a device, such as **12 changes** | Open and unlock Keyguard on that device. |
+| A number of changes next to a device, such as **12 changes** | Open and unlock KeyVault on that device. |
 | **Last mailbox check** reports a size limit or no storage | Keep both devices online together. Large changes and changes that expired on the relay need a live connection. |
 | **Waiting for a key**, **Waiting for a removal** or **Waiting for earlier changes** | Sync with a device that has the missing key, removal or earlier edit. If no device has it, the change can't sync. |
 | **Waiting for the next sync** | Select **Sync now** to check again. |
@@ -93,7 +93,7 @@ The devices need the relay to find each other, even on the same network.
 2. Select the sync status at the top of the account to see why the relay connection failed.
 3. Open **Relay server** and check that both devices use the same **Relay URL**.
 
-If the relay is busy or closed the connection, keep Keyguard open and
+If the relay is busy or closed the connection, keep KeyVault open and
 unlocked while it retries.
 
 If your own relay refuses the connection, open **Sync > Relay server > Access token**
@@ -106,7 +106,7 @@ if the server has no token. Select **Save**. See
 Files transfer separately from items and need a live connection to a device
 that has the file.
 
-1. Keep Keyguard open and unlocked on both devices at the same time.
+1. Keep KeyVault open and unlocked on both devices at the same time.
 2. On the device missing the file, open the attachment to download it.
 
 Check **Sync > Auto-download attachments** for this device's
@@ -116,9 +116,9 @@ allowance is spent.
 
 If copying the item failed, try again after the download finishes.
 
-## "This vault needs a newer Keyguard"
+## "This vault needs a newer KeyVault"
 
-This version of Keyguard can show the local copy but can't edit the vault.
+This version of KeyVault can show the local copy but can't edit the vault.
 
-Update Keyguard on this device. During pairing, the message tells you which
+Update KeyVault on this device. During pairing, the message tells you which
 device to update before you pair again.

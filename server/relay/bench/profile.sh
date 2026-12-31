@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck source-path=SCRIPTDIR
-# Profiles the relay (the symbol build, keyguard-relay:perf-prof) while a scenario runs:
+# Profiles the relay (the symbol build, keyvault-relay:perf-prof) while a scenario runs:
 # starts run.sh in the background, waits `delay` seconds, records `secs` seconds of
 # stacks with perf from a privileged container, and writes the top functions.
 #
@@ -75,7 +75,7 @@ run_step docker create --privileged --pid host --cgroupns host \
 IFS= read -r tools < "$id_file"
 run_step docker start "$tools" >/dev/null
 run_step docker exec "$tools" sh -c "apt-get -qq update >/dev/null && apt-get -qq install -y linux-perf >/dev/null 2>&1"
-RELAY_IMAGE=keyguard-relay:perf-prof NO_BUILD=1 start_job "$here/run.sh" "$name" "$@" >/dev/null
+RELAY_IMAGE=keyvault-relay:perf-prof NO_BUILD=1 start_job "$here/run.sh" "$name" "$@" >/dev/null
 runner=$!
 run_step sleep "$delay"
 # A failed runner may have left kg-relay from an earlier benchmark in place.

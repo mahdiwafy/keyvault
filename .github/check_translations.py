@@ -50,7 +50,7 @@ CRITICAL ERRORS
 MAJOR ERRORS (Accuracy/User Trust)
 1. Meaning Reversal: The text says the opposite (e.g., "Enable" -> "Disable").
 2. Functional mismatch: A noun is translated as a verb or vice versa in a way that breaks the UI context.
-3. Untranslated Content: Text remains in English (excluding brand names like 'Keyguard', technical acronyms, or proper nouns).
+3. Untranslated Content: Text remains in English (excluding brand names like 'KeyVault', technical acronyms, or proper nouns).
 4. Hallucination: The translation invents rules or numbers not in the source.
 
 Here is the input data:

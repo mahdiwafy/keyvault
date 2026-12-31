@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# test-gpg-agent.sh - Integration smoke-test for the Keyguard GPG agent.
+# test-gpg-agent.sh - Integration smoke-test for the KeyVault GPG agent.
 #
 # Exercises the GPG agent socket with standard GnuPG tools to verify that
 # Assuan key listing, signing, verification, and decryption work end-to-end.
 #
 # Prerequisites:
-#   - Keyguard desktop app is running with the GPG agent enabled.
+#   - KeyVault desktop app is running with the GPG agent enabled.
 #   - The vault is unlocked with at least one GPG key stored.
 #   - The key's public material is imported into the GNUPGHOME used below.
 #   - gpg, gpg-connect-agent, and gpgconf are available on PATH.
@@ -18,7 +18,7 @@
 #   ./test-gpg-agent.sh /path/to/gnupg FPR      # explicit key selector
 #
 # NOTE: The signing and decryption tests trigger approval dialogs inside the
-#       Keyguard app. You have 60 seconds to click "Approve" before each
+#       KeyVault app. You have 60 seconds to click "Approve" before each
 #       request is auto-denied.
 
 set -euo pipefail
@@ -178,21 +178,21 @@ detect_default_paths() {
 
     case "$(uname -s)" in
         Darwin)
-            add_candidate_home "/tmp/keyguard-${uid}/gnupg"
-            add_candidate_home "$HOME/.keyguard/gnupg"
+            add_candidate_home "/tmp/keyvault-${uid}/gnupg"
+            add_candidate_home "$HOME/.keyvault/gnupg"
             ;;
         Linux)
             if [ "${container:-}" = "flatpak" ]; then
                 if [ -n "${XDG_DATA_HOME:-}" ]; then
                     add_candidate_home "${XDG_DATA_HOME}/gnupg"
                 else
-                    add_candidate_home "${HOME}/.var/app/${FLATPAK_ID:-com.artemchep.keyguard}/data/gnupg"
+                    add_candidate_home "${HOME}/.var/app/${FLATPAK_ID:-com.mahdiwafy.keyvault}/data/gnupg"
                 fi
             else
                 local gpg_home
                 case "${XDG_DATA_HOME:-}" in
-                    /*) gpg_home="${XDG_DATA_HOME}/keyguard/gnupg" ;;
-                    *) gpg_home="${HOME}/.local/share/keyguard/gnupg" ;;
+                    /*) gpg_home="${XDG_DATA_HOME}/keyvault/gnupg" ;;
+                    *) gpg_home="${HOME}/.local/share/keyvault/gnupg" ;;
                 esac
                 # Match the application's lexical path without resolving symlinks.
                 add_candidate_home "$(printf '%s' "$gpg_home" | tr -s '/')"
@@ -267,7 +267,7 @@ fi
 
 if [ ! -e "$SOCKET_PATH" ]; then
     fail "Socket does not exist at: ${SOCKET_PATH}"
-    info "Make sure the Keyguard desktop app is running and GPG agent is enabled."
+    info "Make sure the KeyVault desktop app is running and GPG agent is enabled."
     exit 1
 fi
 
@@ -420,11 +420,11 @@ else
     SIGN_STDERR="${TMPDIR_TEST}/sign.stderr"
     VERIFY_STDERR="${TMPDIR_TEST}/verify.stderr"
 
-    echo "Hello from Keyguard GPG agent integration test!" > "$MESSAGE_FILE"
+    echo "Hello from KeyVault GPG agent integration test!" > "$MESSAGE_FILE"
 
     info "Signing with key: ${SIGNING_KEY}"
     echo ""
-    info "${YELLOW}>>> An approval dialog should appear in the Keyguard app. <<<${RESET}"
+    info "${YELLOW}>>> An approval dialog should appear in the KeyVault app. <<<${RESET}"
     info "${YELLOW}>>> Click 'Approve' within 60 seconds to continue.       <<<${RESET}"
     echo ""
 
@@ -456,7 +456,7 @@ else
         fi
     else
         record_fail "Clearsign failed (denied or timed out?)."
-        info "Make sure you approved the signing request in the Keyguard app."
+        info "Make sure you approved the signing request in the KeyVault app."
         info "Output: $(cat "$SIGN_STDERR")"
     fi
 fi
@@ -476,7 +476,7 @@ else
     ENCRYPT_STDERR="${TMPDIR_TEST}/encrypt.stderr"
     DECRYPT_STDERR="${TMPDIR_TEST}/decrypt.stderr"
 
-    echo "keyguard-gpg-agent decrypt test $(date +%s)" > "$PLAIN_FILE"
+    echo "keyvault-gpg-agent decrypt test $(date +%s)" > "$PLAIN_FILE"
 
     info "Encrypting for key: ${ENCRYPTION_KEY}"
     ENCRYPT_OK=0
@@ -500,7 +500,7 @@ else
 
     if [ "$ENCRYPT_OK" -eq 1 ] && [ -s "$CIPHER_FILE" ]; then
         echo ""
-        info "${YELLOW}>>> An approval dialog should appear in the Keyguard app. <<<${RESET}"
+        info "${YELLOW}>>> An approval dialog should appear in the KeyVault app. <<<${RESET}"
         info "${YELLOW}>>> Click 'Approve' within 60 seconds to continue.       <<<${RESET}"
         echo ""
 
@@ -519,7 +519,7 @@ else
             fi
         else
             record_fail "Decryption failed (denied or timed out?)."
-            info "Make sure you approved the decryption request in the Keyguard app."
+            info "Make sure you approved the decryption request in the KeyVault app."
             info "Output: $(cat "$DECRYPT_STDERR")"
         fi
     elif [ "$ENCRYPT_OK" -eq 1 ]; then

@@ -9,7 +9,7 @@ import app.keemobile.kotpass.database.decodeFromXml
 import app.keemobile.kotpass.database.encodeTo
 import app.keemobile.kotpass.database.header.DatabaseHeader
 import app.keemobile.kotpass.database.header.KdfParameters
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
 import kotlinx.io.Buffer
 import kotlinx.io.RawSource
 import kotlinx.io.buffered

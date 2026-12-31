@@ -17,8 +17,8 @@ import {
   SAVE_TTL_MS,
   TOKEN_TTL_MS,
 } from "../src/lib/background/pages";
-import type { NativeCryptoNoise } from "@keyguard/browser-shared/noise";
-import { loadNoise } from "@keyguard/browser-shared/wasm";
+import type { NativeCryptoNoise } from "@keyvault/browser-shared/noise";
+import { loadNoise } from "@keyvault/browser-shared/wasm";
 import { OptionsStore } from "../src/lib/options/store";
 import {
   MENU_PORT,
@@ -2643,7 +2643,7 @@ describe("shortcut and popup", () => {
     expect(context.fills().at(-1)).toMatchObject({ message: { target: "page" }, target: { frameId: 0 } });
   });
 
-  it("unlocks first, and opens the popup when Keyguard isn't ready", async () => {
+  it("unlocks first, and opens the popup when KeyVault isn't ready", async () => {
     const locked = setup({ status: { kind: "locked", unlocking: false } });
     await finish(locked.pages.fillCommand(7));
     expect(locked.state.unlocks).toBe(1);

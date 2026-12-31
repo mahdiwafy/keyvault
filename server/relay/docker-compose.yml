@@ -1,6 +1,6 @@
-# Keyguard relay plus a coturn TURN server. Put the variables in a .env file
+# KeyVault relay plus a coturn TURN server. Put the variables in a .env file
 # next to this file; README.md lists them.
-name: keyguard-relay
+name: keyvault-relay
 
 x-logging: &logging
   driver: json-file
@@ -11,7 +11,7 @@ x-logging: &logging
 services:
   relay:
     build: .
-    image: keyguard-relay:local
+    image: keyvault-relay:local
     restart: unless-stopped
     # For a reverse proxy on this host. TLS terminates at the proxy.
     ports:

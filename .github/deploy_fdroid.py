@@ -7,7 +7,7 @@ import subprocess
 from bs4 import BeautifulSoup
 
 HOST = "https://github.com"
-REPO = "AChep/keyguard-app"
+REPO = "mahdiwafy/keyvault"
 RELEASE_URL = f"{HOST}/{REPO}/releases/latest"
 
 MAX_ARTIFACTS_COUNT = 5
@@ -16,7 +16,7 @@ MAX_ARTIFACTS_COUNT = 5
 # under its raw gradle name. Prefer the versioned one so the raw name can be
 # retired without touching this script again; the raw name stays as a fallback
 # so older releases keep working.
-APK_RE = re.compile(r"/Keyguard-Mobile-[^/]*\.apk$")
+APK_RE = re.compile(r"/KeyVault-Mobile-[^/]*\.apk$")
 APK_LEGACY_SUFFIX = "/androidApp-none-release.apk"
 
 
@@ -31,7 +31,7 @@ def fdroid_update():
 
 tag = get_latest_release_tag()
 tag_filename = tag.replace(".", "-")
-apk_filename = f"repo/Keyguard-{tag_filename}.apk"
+apk_filename = f"repo/KeyVault-{tag_filename}.apk"
 
 # If the file already exists, then there is no
 # need to download the file. We assume that the

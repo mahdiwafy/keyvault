@@ -26,11 +26,11 @@ const NON_AGENT_FD_RESERVE: usize = 16;
 #[cfg(all(unix, target_os = "macos"))]
 // Include the public socket and peak retained/transient identity descriptors.
 const AGENT_FDS_PER_CONNECTION: usize =
-    1 + keyguard_agent_identity::macos::MacosPeerIdentity::MAX_ADDITIONAL_FD_COUNT;
+    1 + keyvault_agent_identity::macos::MacosPeerIdentity::MAX_ADDITIONAL_FD_COUNT;
 #[cfg(all(unix, target_os = "linux"))]
 // Linux sessions retain both a pidfd and an O_PATH executable handle.
 const AGENT_FDS_PER_CONNECTION: usize =
-    1 + keyguard_agent_identity::linux_identity::LinuxProcessIdentity::RETAINED_FD_COUNT;
+    1 + keyvault_agent_identity::linux_identity::LinuxProcessIdentity::RETAINED_FD_COUNT;
 #[cfg(all(unix, not(any(target_os = "linux", target_os = "macos"))))]
 const AGENT_FDS_PER_CONNECTION: usize = 1;
 const CONNECTION_IDLE_TIMEOUT: Duration = Duration::from_secs(5 * 60);
@@ -254,13 +254,13 @@ where
         let frame_len = frame.len();
         debug!(message_id, frame_len, "Received SSH agent request");
 
-        // Keyguard intentionally implements only identity listing, signing,
+        // KeyVault intentionally implements only identity listing, signing,
         // and extensions. Refuse all other well-framed commands without
         // decoding private-key or passphrase-bearing request bodies.
         let response = if is_supported_request(message_id) {
             let request = decode_request(&frame)?;
             drop(frame);
-            // Do not wrap the handler in an outer timeout. Keyguard uses a
+            // Do not wrap the handler in an outer timeout. KeyVault uses a
             // shared request/response IPC stream; cancelling between its
             // write and read would desynchronize that stream. Deadlines
             // therefore live below the handler: the app bounds an approval
@@ -482,7 +482,7 @@ mod tests {
 
     const FOREVER_ED25519_CERT: &str = include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/ed25519-user-forever-cert.pub"
+        "/../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/ed25519-user-forever-cert.pub"
     ));
 
     fn test_limits(max_frame_len: usize) -> ServerLimits {
@@ -869,7 +869,7 @@ mod tests {
         ));
 
         // Command 22 is SSH_AGENTC_LOCK. Its body is intentionally malformed;
-        // Keyguard rejects the command ID before parsing passphrase data.
+        // KeyVault rejects the command ID before parsing passphrase data.
         write_test_frame(&mut client, &[22, 0xff]).await;
         assert_eq!(read_test_frame(&mut client).await, vec![5]);
         assert_eq!(calls.load(Ordering::SeqCst), 0);

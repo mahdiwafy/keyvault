@@ -13,7 +13,7 @@ import re
 import time
 
 from . import keyboard
-from . import keyguard
+from . import keyvault
 from . import page as page_module
 from . import ui
 from .cdp import CdpError
@@ -23,20 +23,20 @@ from .rdp import RdpError
 from .sites import TOTP_STEP_SECONDS, Site, totp
 
 
-# Verdicts, best first. BLOCKED and the HARNESS_ ones never count against Keyguard.
+# Verdicts, best first. BLOCKED and the HARNESS_ ones never count against KeyVault.
 VERDICTS = {
     "PASS": "the right values landed in the right fields",
     "PARTIAL": "only some of the fields were filled",
     "NOT_FILLED": "a suggestion was offered, but picking it filled nothing",
     "WRONG_FIELD": "values landed in fields they do not belong to",
     "WRONG_ENTRY": "another site's login was filled",
-    "FALSE_POSITIVE": "Keyguard offered a suggestion for a field that is not a login",
-    "SITE_UNKNOWN": "Keyguard's keyboard could not tell the page's website",
-    "NO_MATCH": "Keyguard saw the form but matched no vault entry",
-    "NO_DATASET": "Keyguard got the request but offered nothing",
-    "NO_REQUEST": "Keyguard never got a fill request",
-    "NO_SUGGESTION_UI": "Keyguard answered, but no suggestion appeared on screen",
-    "NO_KEYBOARD": "Keyguard's keyboard did not show its panel",
+    "FALSE_POSITIVE": "KeyVault offered a suggestion for a field that is not a login",
+    "SITE_UNKNOWN": "KeyVault's keyboard could not tell the page's website",
+    "NO_MATCH": "KeyVault saw the form but matched no vault entry",
+    "NO_DATASET": "KeyVault got the request but offered nothing",
+    "NO_REQUEST": "KeyVault never got a fill request",
+    "NO_SUGGESTION_UI": "KeyVault answered, but no suggestion appeared on screen",
+    "NO_KEYBOARD": "KeyVault's keyboard did not show its panel",
     "NO_FORM": "no login form on screen; an agent must navigate",
     "BLOCKED": "the site refused the visit (captcha, bot wall, down)",
     "HARNESS_ERROR": "the harness itself failed",
@@ -90,7 +90,7 @@ class CaseResult:
     verdict: str
     detail: str
     repeat: int = 0
-    # Whether Keyguard's suggestion showed on the first focus: `shown`, `missed`, or
+    # Whether KeyVault's suggestion showed on the first focus: `shown`, `missed`, or
     # None when no suggestion was offered or the keyboard did not open.
     first_focus: str | None = None
     url: str | None = None
@@ -123,7 +123,7 @@ def run_case(
     result = CaseResult(site=site.id, browser=browser.id, verdict="HARNESS_ERROR", detail="", repeat=repeat)
     try:
         _run(device, browser, site, browsers, out_dir, result, evidence, settle, keyboard_app)
-    except (AdbError, CdpError, RdpError, PageError, keyguard.KeyguardError) as e:
+    except (AdbError, CdpError, RdpError, PageError, keyvault.KeyVaultError) as e:
         result.verdict = "HARNESS_ERROR"
         result.detail = str(e)
     finally:
@@ -131,7 +131,7 @@ def run_case(
         try:
             device.screencap(out_dir / "end.png")
             if evidence:
-                (out_dir / "logcat.txt").write_text(keyguard.autofill_log(device))
+                (out_dir / "logcat.txt").write_text(keyvault.autofill_log(device))
         except AdbError:
             pass
         (out_dir / "case.json").write_text(json.dumps(asdict(result), indent=1))
@@ -169,7 +169,7 @@ def _run(
         if other.id != browser.id:
             device.force_stop(other.package)
     reset_browser(device, browser)
-    keyguard.clear_log(device)
+    keyvault.clear_log(device)
     device.open_url(browser.package, site.url)
     for step in site.steps:
         _run_step(device, browser, step)
@@ -210,7 +210,7 @@ def _run(
         # A dialog the steps close can show up after they ran: replay them once.
         for step in site.steps:
             _run_step(device, browser, step)
-        keyguard.clear_log(device)
+        keyvault.clear_log(device)
         hide_keyboard(device)
         page_module.tap_field(device, browser.package, browser.engine, target, browser.top_bar)
         _wait_after_tap(device, out_dir, evidence, settle)
@@ -221,7 +221,7 @@ def _run(
         result.verdict = "HARNESS_ERROR"
         result.detail = f"the tap missed field [{target}]" + (f"; it reads {value!r}" if value else "")
         return
-    result.probe = keyguard.probe_lines(device)
+    result.probe = keyvault.probe_lines(device)
     answered = [r for r in result.probe if r.get("outcome") == "response"]
     if site.flow == "negative":
         result.verdict, result.detail = judge_negative(answered)
@@ -252,7 +252,7 @@ def _run(
         hide_keyboard(device)
         page_module.tap_field(device, browser.package, browser.engine, target, browser.top_bar)
         _wait_after_tap(device, out_dir, evidence, settle, prefix="second-")
-        result.probe = keyguard.probe_lines(device)
+        result.probe = keyvault.probe_lines(device)
         after = _pick_suggestion(device, browser, out_dir / "second-suggestions.png", settle)
     if after is None:
         result.verdict, result.detail = "NO_SUGGESTION_UI", "the keyboard is not shown"
@@ -260,9 +260,9 @@ def _run(
     result.fields_after = after.fields
     typed = after.fields[target]["value"]
     if typed and not FAKE_USERNAME.fullmatch(typed) and not cut_username(site, typed) and typed != site.password:
-        # The first chip was the keyboard's own word suggestion, not Keyguard's.
+        # The first chip was the keyboard's own word suggestion, not KeyVault's.
         result.verdict = "NO_SUGGESTION_UI"
-        result.detail = f"the first keyboard suggestion was not Keyguard's; the field reads {typed!r}"
+        result.detail = f"the first keyboard suggestion was not KeyVault's; the field reads {typed!r}"
         return
     result.verdict, result.detail = judge(site, after, target, filled=len(response.get("fields", [])))
     if second_focus and result.verdict != "NOT_FILLED":
@@ -281,17 +281,17 @@ def _run_keyboard(
     target: int,
     settle: float,
 ) -> None:
-    """Fills the form with Keyguard's keyboard: picks the site's item, then taps its
+    """Fills the form with KeyVault's keyboard: picks the site's item, then taps its
     fill keys, or types its code digit by digit from the Fields view. The autofill
-    service stays Keyguard's, as the keyboard learns the page's website from the
+    service stays KeyVault's, as the keyboard learns the page's website from the
     browser's fill requests."""
     hide_keyboard(device)
     # A fill that ends with the password switches back to the previous keyboard.
-    keyboard.use(device, app, keyboard.KEYGUARD)
+    keyboard.use(device, app, keyboard.KEYVAULT)
     page_module.tap_field(device, browser.package, browser.engine, target, browser.top_bar)
     panel = keyboard.wait_for_panel(device, PANEL_SECONDS)
     device.screencap(out_dir / "panel.png")
-    result.probe = keyguard.probe_lines(device)
+    result.probe = keyvault.probe_lines(device)
     tapped = _read_fields(device, browser)
     if not tapped.fields[target]["focused"]:
         result.verdict, result.detail = "HARNESS_ERROR", f"the tap missed field [{target}]"
@@ -567,8 +567,8 @@ def inline_chip_point(device: Device) -> tuple[int, int] | None:
 
 def judge(site: Site, after: PageFields, target: int, filled: int | None = None) -> tuple[str, str]:
     """The verdict from the fields after the fill. `filled` is the number of fields
-    Keyguard's response covered, from the probe: pages copy values into hidden twins
-    of their form, and such copies beyond what Keyguard filled are not its doing."""
+    KeyVault's response covered, from the probe: pages copy values into hidden twins
+    of their form, and such copies beyond what KeyVault filled are not its doing."""
     values = [f["value"] for f in after.fields]
     foreign = sorted({
         m.group(1) for v in values if (m := FAKE_USERNAME.fullmatch(v or "")) and m.group(1) != site.id

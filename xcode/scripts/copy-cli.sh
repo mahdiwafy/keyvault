@@ -1,5 +1,5 @@
 #!/bin/sh
-# Bundle the native app's CLI agent and the externally launched keyguard CLI.
+# Bundle the native app's CLI agent and the externally launched keyvault CLI.
 set -eu
 . "$SRCROOT/../xcode/scripts/rust-env.sh"
 cd "$SRCROOT/.."
@@ -22,11 +22,11 @@ esac
 if [ "$CLI_IDENTITY" = "-" ]; then
     CLI_TIMESTAMP="--timestamp=none"
 fi
-# The agent accepts only the keyguard CLI that sits next to it.
-for CLI_BINARY in keyguard-cli-agent keyguard; do
+# The agent accepts only the keyvault CLI that sits next to it.
+for CLI_BINARY in keyvault-cli-agent keyvault; do
     case "$CLI_BINARY" in
-        keyguard-cli-agent) CLI_MODULE="desktopCliAgent" ;;
-        keyguard) CLI_MODULE="desktopCli" ;;
+        keyvault-cli-agent) CLI_MODULE="desktopCliAgent" ;;
+        keyvault) CLI_MODULE="desktopCli" ;;
     esac
     CLI_SOURCE="$SRCROOT/../$CLI_MODULE/build/bundled-app-resources/$CLI_PLATFORM/$CLI_BINARY"
     if [ ! -f "$CLI_SOURCE" ]; then
@@ -36,13 +36,13 @@ for CLI_BINARY in keyguard-cli-agent keyguard; do
     CLI_TARGET="$CLI_DESTINATION/$CLI_BINARY"
     cp -f "$CLI_SOURCE" "$CLI_TARGET"
     chmod +x "$CLI_TARGET"
-    if [ "$CLI_BINARY" = "keyguard-cli-agent" ]; then
+    if [ "$CLI_BINARY" = "keyvault-cli-agent" ]; then
         codesign --force --options runtime "$CLI_TIMESTAMP" --sign "$CLI_IDENTITY" \
-            --entitlements "$SRCROOT/macosApp/KeyguardCliAgent.entitlements" "$CLI_TARGET"
+            --entitlements "$SRCROOT/macosApp/KeyVaultCliAgent.entitlements" "$CLI_TARGET"
     else
         # The CLI is launched outside the app and must not inherit an app sandbox.
         codesign --force --options runtime "$CLI_TIMESTAMP" --sign "$CLI_IDENTITY" "$CLI_TARGET"
     fi
 done
-# The keyguard CLI finds the agent's socket in the container of this App Group.
-printf '%s\n' "$KEYGUARD_APP_GROUP_ID" > "$CLI_DESTINATION/keyguard-app-group"
+# The keyvault CLI finds the agent's socket in the container of this App Group.
+printf '%s\n' "$KEYVAULT_APP_GROUP_ID" > "$CLI_DESTINATION/keyvault-group"

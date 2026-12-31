@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Керуйте паролями</string>
     <string name="listing_summary_long">Легко керуйте паролями</string>
-    <string name="listing_description_title">Keyguard — захищений і зручний менеджер паролів. Працює офлайн і синхронізується з Bitwarden® та KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault — захищений і зручний менеджер паролів. Працює офлайн і синхронізується з Bitwarden® та KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Може використовуватися з будь-якою інсталяцією Bitwarden®. Bitwarden® є зареєстрованою торговою маркою Bitwarden Inc. Цей продукт не пов’язаний ні з проєктом Bitwarden, ні з Bitwarden, Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Основне</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Швидкий пошук: знаходьте запис із будь-якого застосунку глобальною комбінацією клавіш і копіюйте його значення.</string>
     <string name="listing_description_highlight_watchtower">Вартова вежа: виявляйте паролі з витоків, повторно використані й слабкі паролі, облікові записи з витоком даних, відсутність двофакторної автентифікації, небезпечні сайти, дублікати та записи, строк дії яких спливає.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Розблокування: використовуйте пароль застосунку або швидші способи: біометрію, YubiKey чи ключ безпеки.</string>
     <string name="listing_description_highlight_ssh_agent">SSH-агент: автентифікуйтеся на серверах і сервісах Git ключами SSH, що ніколи не залишають сховища.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG-агент та інструменти: підписуйте й розшифровуйте в Keyguard або з інших застосунків ключами GPG, що ніколи не залишають сховища.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG-агент та інструменти: підписуйте й розшифровуйте в KeyVault або з інших застосунків ключами GPG, що ніколи не залишають сховища.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Середовища (бета): зберігайте змінні середовища, зокрема ключі API, у сховищі й передавайте їх локальним інструментам та агентам, що пишуть код.</string>
     <string name="listing_description_highlight_multiple_accounts">Кілька облікових записів: увійдіть у кілька облікових записів Bitwarden і KeePass та переглядайте їхні записи в одному сховищі.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Імпорт: переносьте паролі з браузерів та інших менеджерів паролів.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Обмін обліковими даними: переносьте паролі й ключі доступу напряму між Keyguard та іншими застосунками на пристрої.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Обмін обліковими даними: переносьте паролі й ключі доступу напряму між KeyVault та іншими застосунками на пристрої.</string>
     <string name="listing_description_highlight_export">Експорт: зберігайте записи з вкладеннями в зашифрований архів ZIP або базу даних KeePass.</string>
     <string name="listing_description_highlight_backup">Резервні копії: зберігайте знімки сховища з історією версій у теці, на сервері WebDAV або в S3-сумісному сховищі.</string>
     <string name="listing_description_highlight_attachment_preview">Вкладення: завантажуйте файли у сховище та переглядайте зображення, текст і архіви ZIP без збереження на диск.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Розширені функції: масові дії, заповнювачі полів і перевизначення URL.</string>
     <string name="listing_description_highlight_design">Інтерфейс: дизайн Material You зі світлою, темною та чорною темами.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard також доступний для Linux, macOS і Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault також доступний для Linux, macOS і Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Вихідний код:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

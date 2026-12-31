@@ -24,9 +24,9 @@ class PublishedReleasesTest(unittest.TestCase):
         ]
         response = io.BytesIO(json.dumps(releases).encode())
         with patch("get_release_commits.urllib.request.urlopen", return_value=response) as request:
-            self.assertEqual(published_release_tags("AChep/keyguard-app", "test-token"), ["r20261028", "r20261027"])
+            self.assertEqual(published_release_tags("mahdiwafy/keyvault", "test-token"), ["r20261028", "r20261027"])
         args, kwargs = request.call_args
-        self.assertEqual(args[0].full_url, "https://api.github.com/repos/AChep/keyguard-app/releases?per_page=30")
+        self.assertEqual(args[0].full_url, "https://api.github.com/repos/mahdiwafy/keyvault/releases?per_page=30")
         self.assertEqual(args[0].get_header("Authorization"), "Bearer test-token")
         self.assertEqual(kwargs["timeout"], 10)
 
@@ -36,18 +36,18 @@ class PublishedReleasesTest(unittest.TestCase):
                 error = urllib.error.HTTPError("https://api.github.com", code, "error", {}, None)
                 with patch("get_release_commits.urllib.request.urlopen", side_effect=error):
                     with self.assertRaisesRegex(ValueError, f"HTTP {code}.*--base-ref"):
-                        published_release_tags("AChep/keyguard-app", None)
+                        published_release_tags("mahdiwafy/keyvault", None)
 
     def test_releases_without_a_tag_are_skipped(self):
         response = io.BytesIO(json.dumps([{}, {"tag_name": ""}, {"tag_name": None}, None]).encode())
         with patch("get_release_commits.urllib.request.urlopen", return_value=response):
-            self.assertEqual(published_release_tags("AChep/keyguard-app", None), [])
+            self.assertEqual(published_release_tags("mahdiwafy/keyvault", None), [])
 
     def test_unexpected_response_fails(self):
         response = io.BytesIO(json.dumps({"tag_name": "r20261028"}).encode())
         with patch("get_release_commits.urllib.request.urlopen", return_value=response):
             with self.assertRaisesRegex(ValueError, "--base-ref"):
-                published_release_tags("AChep/keyguard-app", None)
+                published_release_tags("mahdiwafy/keyvault", None)
 
 
 class ReleaseCommitsTest(unittest.TestCase):
@@ -80,7 +80,7 @@ class ReleaseCommitsTest(unittest.TestCase):
         return self.git("rev-parse", "HEAD")
 
     def collect(self, base="r20261027", head="HEAD", directory=None):
-        return collect_release_commits("AChep/keyguard-app", base, head, directory=directory or self.directory)
+        return collect_release_commits("mahdiwafy/keyvault", base, head, directory=directory or self.directory)
 
     def test_explicit_range_excludes_base_and_commits_after_head(self):
         first = self.commit("fix: First fix")
@@ -109,7 +109,7 @@ class ReleaseCommitsTest(unittest.TestCase):
         feature = self.commit("feat: Branch change")
         self.git("checkout", "main")
         main = self.commit("fix: Main change")
-        self.git("merge", "--no-ff", "feature", "-m", "Merge pull request #123 from AChep/feature")
+        self.git("merge", "--no-ff", "feature", "-m", "Merge pull request #123 from mahdiwafy/feature")
         merge = self.git("rev-parse", "HEAD")
         commits = self.collect()["commits"]
         self.assertEqual(commits[0]["sha"], merge)
@@ -193,7 +193,7 @@ class ReleaseCommitsTest(unittest.TestCase):
         self.assertEqual(changelog["commits"], [{"sha": sha, "subject": expected}])
         self.assertFalse((self.directory / "injected").exists())
         self.assertEqual(render_markdown(changelog),
-                         f"- [{sha[:9]}](https://github.com/AChep/keyguard-app/commit/{sha}) - {expected}\n")
+                         f"- [{sha[:9]}](https://github.com/mahdiwafy/keyvault/commit/{sha}) - {expected}\n")
 
     def test_cli_generates_files_consumed_by_summarizer(self):
         self.commit("fix: Preserve `literal` text")
@@ -204,7 +204,7 @@ class ReleaseCommitsTest(unittest.TestCase):
         self.assertIn(") - fix: Preserve `literal` text\n", (self.directory / "raw.md").read_text())
         prompt = subprocess.run([
             sys.executable, str(SCRIPTS / "get_release_changelog_summary.py"),
-            "commits.json", "--repo", "AChep/keyguard-app", "--print-prompt",
+            "commits.json", "--repo", "mahdiwafy/keyvault", "--print-prompt",
         ], cwd=self.directory, capture_output=True, encoding="utf-8")
         self.assertEqual(prompt.returncode, 0, prompt.stderr)
         self.assertIn("- fix: Preserve `literal` text", prompt.stdout)
@@ -219,7 +219,7 @@ class ReleaseCommitsTest(unittest.TestCase):
     def run_cli(self, base):
         return subprocess.run([
             sys.executable, str(SCRIPTS / "get_release_commits.py"),
-            "--repo", "AChep/keyguard-app", "--base-ref", base, "--head-ref", "HEAD",
+            "--repo", "mahdiwafy/keyvault", "--base-ref", base, "--head-ref", "HEAD",
             "--output", "commits.json", "--markdown-output", "raw.md",
         ], cwd=self.directory, capture_output=True, encoding="utf-8")
 
@@ -227,9 +227,9 @@ class ReleaseCommitsTest(unittest.TestCase):
 class MarkdownTest(unittest.TestCase):
     def test_renders_the_shape_of_the_historical_versions_json_entries(self):
         subject = "fix: [link](url) `code` @someone #42 <b>text</b>"
-        changelog = {"repository": "AChep/keyguard-app", "commits": [{"sha": "a" * 40, "subject": subject}]}
+        changelog = {"repository": "mahdiwafy/keyvault", "commits": [{"sha": "a" * 40, "subject": subject}]}
         self.assertEqual(render_markdown(changelog),
-                         f"- [aaaaaaaaa](https://github.com/AChep/keyguard-app/commit/{'a' * 40}) - {subject}\n")
+                         f"- [aaaaaaaaa](https://github.com/mahdiwafy/keyvault/commit/{'a' * 40}) - {subject}\n")
 
 
 if __name__ == "__main__":

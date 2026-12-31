@@ -1,11 +1,11 @@
-import com.artemchep.keyguard.buildplugins.apple.CodesignAction
-import com.artemchep.keyguard.buildplugins.cargo.bundledAppResourcesFrom
-import com.artemchep.keyguard.buildplugins.cargo.detectHostPlatform
-import com.artemchep.keyguard.buildplugins.cargo.isLinux
-import com.artemchep.keyguard.buildplugins.cargo.msixArchitecture
-import com.artemchep.keyguard.buildplugins.cargo.tarballSuffix
-import com.artemchep.keyguard.buildplugins.resources.ResourcesCommonExtension
-import com.artemchep.keyguard.buildplugins.resources.macBundleLocalizationsPlistXml
+import com.mahdiwafy.keyvault.buildplugins.apple.CodesignAction
+import com.mahdiwafy.keyvault.buildplugins.cargo.bundledAppResourcesFrom
+import com.mahdiwafy.keyvault.buildplugins.cargo.detectHostPlatform
+import com.mahdiwafy.keyvault.buildplugins.cargo.isLinux
+import com.mahdiwafy.keyvault.buildplugins.cargo.msixArchitecture
+import com.mahdiwafy.keyvault.buildplugins.cargo.tarballSuffix
+import com.mahdiwafy.keyvault.buildplugins.resources.ResourcesCommonExtension
+import com.mahdiwafy.keyvault.buildplugins.resources.macBundleLocalizationsPlistXml
 import groovy.xml.XmlUtil
 import java.util.UUID
 import org.gradle.api.tasks.Exec
@@ -19,11 +19,11 @@ import org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask
 import org.jetbrains.compose.desktop.application.tasks.AbstractNotarizationTask
 
 plugins {
-    id("keyguard.application-root")
-    id("keyguard.crypto-dependency-check")
+    id("keyvault.application-root")
+    id("keyvault.crypto-dependency-check")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
-    id("keyguard.kotlin-multiplatform")
+    id("keyvault.kotlin-multiplatform")
 }
 
 kotlin {
@@ -68,20 +68,20 @@ kotlin {
 
 tasks.withType<Test>().configureEach {
     // Do not reuse a headless test result in the lane that requires actual windows.
-    inputs.property("requiredGui", providers.environmentVariable("KEYGUARD_REQUIRE_GUI_TESTS").orElse("0"))
+    inputs.property("requiredGui", providers.environmentVariable("KEYVAULT_REQUIRE_GUI_TESTS").orElse("0"))
 }
 
-val appId = "com.artemchep.keyguard"
+val appId = "com.mahdiwafy.keyvault"
 
 val hostPlatform = detectHostPlatform()
 
 val executableAppResourceNames = setOf(
-    "keyguard-ssh-agent",
-    "keyguard-gpg-agent",
-    "keyguard-cli-agent",
-    "keyguard",
-    "keyguard-browser-host",
-    "keyguard-lib",
+    "keyvault-ssh-agent",
+    "keyvault-gpg-agent",
+    "keyvault-cli-agent",
+    "keyvault",
+    "keyvault-browser-host",
+    "keyvault-lib",
 )
 
 val bundledAppResources = bundledAppResourcesFrom(
@@ -95,7 +95,7 @@ val bundledAppResources = bundledAppResourcesFrom(
         ":util:fido2",
         ":desktopSshAgent",
         ":desktopGpgAgent",
-        // The agent accepts only the keyguard CLI bundled next to it.
+        // The agent accepts only the keyvault CLI bundled next to it.
         ":desktopCliAgent",
         ":desktopCli",
         // The browser extension's connector, also accepted only when bundled next to the agent.
@@ -131,11 +131,11 @@ val isReleaseFlavor = providers.gradleProperty("buildkonfig.flavor")
 
 val prepareBundledAppResources = tasks.register<Sync>("prepareBundledAppResources") {
     from(bundledAppResources)
-    // The keyguard-dev-build marker, next to the bundled executables on every OS.
-    // On macOS a DEV app runs its agents in /tmp/keyguard-<uid>/ (macosDevAgentSocketPath),
+    // The keyvault-dev-build marker, next to the bundled executables on every OS.
+    // On macOS a DEV app runs its agents in /tmp/keyvault-<uid>/ (macosDevAgentSocketPath),
     // and the marker leads the bundled clients there, the browser connector included.
-    // On every OS it makes `keyguard browsers` and the CLI agent use the DEV browser
-    // connector registration, com.artemchep.keyguard.dev.
+    // On every OS it makes `keyvault browsers` and the CLI agent use the DEV browser
+    // connector registration, com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.
     if (!isReleaseFlavor.get()) from("dev-app-resources")
     into(bundledAppResourcesDir)
 }
@@ -156,7 +156,7 @@ composeCompiler {
 
 compose.desktop {
     application {
-        mainClass = "com.artemchep.keyguard.MainKt"
+        mainClass = "com.mahdiwafy.keyvault.MainKt"
         javaHome = jbrLauncher
             .map { it.metadata.installationPath.asFile.absolutePath }
             .get()
@@ -236,7 +236,7 @@ compose.desktop {
             ).toTypedArray()
             targetFormats(*formats)
 
-            packageName = "Keyguard"
+            packageName = "KeyVault"
             packageVersion = libs.versions.appVersionName.get()
 
             macOS {
@@ -295,7 +295,7 @@ afterEvaluate {
         // Prevent attach-based heap dumps of unlocked vaults in packaged releases.
         launcherJvmArgs.add("-XX:+DisableAttachMechanism")
         if (hostPlatform.isWindows) {
-            launcherJvmArgs.add("-Dkeyguard.windows.excludeHeapFromErrorReports=true")
+            launcherJvmArgs.add("-Dkeyvault.windows.excludeHeapFromErrorReports=true")
         }
     }
 }
@@ -329,15 +329,15 @@ fun macAppResign(identity: String, appBundle: Provider<String>): CodesignAction 
         arguments.add(appBundle)
     }
 
-// The Safari extension: an app extension, KeyguardSafari.appex, in
-// Keyguard.app/Contents/PlugIns, see browserExtension/safari/build-appex.sh.
+// The Safari extension: an app extension, KeyVaultSafari.appex, in
+// KeyVault.app/Contents/PlugIns, see browserExtension/safari/build-appex.sh.
 // jpackage's --app-content can't carry it: with signing on, jpackage re-signs
 // every executable in the bundle with the app's entitlements, the appex's too.
 // So it goes in after Compose has signed the app image, and the app is signed
 // again around it, without --deep, which keeps the appex's own signature.
-// -Pkeyguard.safariExtension=false skips it, for builds without pnpm or Xcode.
+// -Pkeyvault.safariExtension=false skips it, for builds without pnpm or Xcode.
 val safariExtensionEnabled = hostPlatform.isMacOs &&
-    providers.gradleProperty("keyguard.safariExtension").map { it.toBoolean() }.getOrElse(true)
+    providers.gradleProperty("keyvault.safariExtension").map { it.toBoolean() }.getOrElse(true)
 if (safariExtensionEnabled) {
     val browserExtensionDir = layout.settingsDirectory.dir("browserExtension")
     // A DEV app's agent listens on the DEV port, which WXT's development mode dials.
@@ -380,7 +380,7 @@ if (safariExtensionEnabled) {
             """
             if ! command -v pnpm >/dev/null 2>&1 || [ ! -d node_modules ]; then
                 echo "error: the Safari extension needs pnpm and the setup of browserExtension/BUILDING.md." >&2
-                echo "Build without it: -Pkeyguard.safariExtension=false" >&2
+                echo "Build without it: -Pkeyvault.safariExtension=false" >&2
                 exit 1
             fi
             exec pnpm build:safari --mode $safariWebExtensionMode
@@ -393,7 +393,7 @@ if (safariExtensionEnabled) {
     // Ad hoc without a Developer ID, like the rest of the app.
     val safariIdentity = macCertIdentity ?: "-"
     val buildSafariAppex = tasks.register<Exec>("buildSafariAppex") {
-        description = "Builds and signs the Safari app extension, KeyguardSafari.appex."
+        description = "Builds and signs the Safari app extension, KeyVaultSafari.appex."
         inputs.files(buildSafariWebExtension)
             .withPropertyName("webExtension")
             .withPathSensitivity(PathSensitivity.RELATIVE)
@@ -419,7 +419,7 @@ if (safariExtensionEnabled) {
     }
 
     // Task actions capture locals only: the configuration cache cannot store the script.
-    val appex = safariAppexDir.map { it.dir("KeyguardSafari.appex") }
+    val appex = safariAppexDir.map { it.dir("KeyVaultSafari.appex") }
     tasks.withType<AbstractJPackageTask>().configureEach {
         if (targetFormat != TargetFormat.AppImage) {
             return@configureEach
@@ -432,7 +432,7 @@ if (safariExtensionEnabled) {
         // Before the release AppCDS training run, whose re-sign keeps the appex too.
         doLast {
             val app = appBundle.get().asFile
-            val target = app.resolve("Contents/PlugIns/KeyguardSafari.appex")
+            val target = app.resolve("Contents/PlugIns/KeyVaultSafari.appex")
             target.deleteRecursively()
             target.parentFile.mkdirs()
             // ditto keeps the bundle's symlinks and file modes.
@@ -456,7 +456,7 @@ if (hostPlatform.isMacOs && (macCertIdentity != null || safariExtensionEnabled))
     val resign = macAppResign(
         identity = macCertIdentity ?: "-",
         appBundle = layout.buildDirectory
-            .dir("compose/binaries/main-release/app/Keyguard.app")
+            .dir("compose/binaries/main-release/app/KeyVault.app")
             .map { it.asFile.absolutePath },
     )
     tasks.named { it == "createReleaseAotArchive" }.configureEach {
@@ -514,7 +514,7 @@ if (!hostPlatform.isWindows) {
 if (hostPlatform.isLinux) {
     val launcherDir = layout.projectDirectory.dir("linux-launcher")
     val jdkIncludeDir = jbrLauncher.get().metadata.installationPath.dir("include")
-    val launcherFile = layout.buildDirectory.file("linux-launcher/Keyguard")
+    val launcherFile = layout.buildDirectory.file("linux-launcher/KeyVault")
     val compileLinuxLauncher = tasks.register<Exec>("compileLinuxLauncher") {
         description = "Compiles the jpackage app launcher with the JDK-8380085 fix."
         inputs.files(launcherDir.asFileTree.matching { include("build.sh", "src/**") })
@@ -567,8 +567,8 @@ fun Tar.installPackageDistributable(
         // their source mode was normalized by an upstream packaging step.
         eachFile {
             if (
-                name == "Keyguard" ||
-                name == "jspawnhelper" || // https://github.com/AChep/keyguard-app/issues/640#issuecomment-4111835953
+                name == "KeyVault" ||
+                name == "jspawnhelper" || // https://github.com/mahdiwafy/keyvault/issues/640#issuecomment-4111835953
                 name in executableNames
             ) {
                 permissions { unix("755") }
@@ -581,29 +581,29 @@ fun Tar.installPackageDistributable(
     if (hostPlatform.isLinux) {
         val flatpakSources = project.file("flatpak")
         from(flatpakSources) {
-            include("com.artemchep.keyguard.desktop")
-            into("Keyguard/share/applications")
+            include("com.mahdiwafy.keyvault.desktop")
+            into("KeyVault/share/applications")
         }
         from(flatpakSources) {
-            include("com.artemchep.keyguard.metainfo.xml")
-            into("Keyguard/share/metainfo")
+            include("com.mahdiwafy.keyvault.metainfo.xml")
+            into("KeyVault/share/metainfo")
         }
         // polkit policy of the system authentication unlock. polkitd
         // only reads the host's /usr/share, the copy here is what the
         // documented install command reads.
         from(layout.settingsDirectory.dir("desktopLibNative/src/src/biometrics/linux")) {
-            include("com.artemchep.keyguard.policy")
-            into("Keyguard/share/polkit-1/actions")
+            include("com.mahdiwafy.keyvault.policy")
+            into("KeyVault/share/polkit-1/actions")
         }
         from(flatpakSources) {
             include("icon.svg")
             // Rename happens on the fly during the copy
-            rename { "com.artemchep.keyguard.svg" }
-            into("Keyguard/share/icons/hicolor/scalable/apps")
+            rename { "com.mahdiwafy.keyvault.svg" }
+            into("KeyVault/share/icons/hicolor/scalable/apps")
         }
     }
 
-    archiveBaseName = "Keyguard"
+    archiveBaseName = "KeyVault"
     archiveClassifier = "$appVersion-${hostPlatform.tarballSuffix}"
     compression = Compression.GZIP
     archiveExtension = "tar.gz"
@@ -626,23 +626,23 @@ if (hostPlatform.isWindows) {
 
     // Only the ZIP opts in. Leave the image used by MSI and MSIX untouched.
     fun registerPortableZip(buildType: String, binariesDirName: String) {
-        val image = layout.buildDirectory.dir("compose/binaries/$binariesDirName/app/Keyguard")
+        val image = layout.buildDirectory.dir("compose/binaries/$binariesDirName/app/KeyVault")
         tasks.register<Zip>("package${buildType}PortableZip") {
             dependsOn("create${buildType}Distributable")
             destinationDirectory.set(layout.buildDirectory.dir("compose/binaries/$binariesDirName/portable"))
-            archiveFileName.set("Keyguard-$appVersion-windows-$msixArchitecture-portable.zip")
+            archiveFileName.set("KeyVault-$appVersion-windows-$msixArchitecture-portable.zip")
             filteringCharset = "UTF-8"
             from(image) {
-                filesMatching("app/Keyguard.cfg") {
+                filesMatching("app/KeyVault.cfg") {
                     filter { line ->
                         if (line.trim() == "[JavaOptions]") {
-                            line + System.lineSeparator() + "java-options=-Dkeyguard.distribution=portable"
+                            line + System.lineSeparator() + "java-options=-Dkeyvault.distribution=portable"
                         } else {
                             line
                         }
                     }
                 }
-                into("Keyguard")
+                into("KeyVault")
             }
         }
     }
@@ -701,34 +701,34 @@ if (hostPlatform.isWindows) {
     }
 
     val msixVersion = msixProperty("msix_version") ?: "$appVersion.0"
-    val msixPublisherDisplayName = msixProperty("msix_publisher_display_name") ?: "Artem Chepurnyi"
+    val msixPublisherDisplayName = msixProperty("msix_publisher_display_name") ?: "KeyVault"
     val msixFlavors = listOf(
         // Identity values come from the Partner Center, the Store
         // signs the package itself.
         MsixFlavor(
             id = "store",
-            fileName = "Keyguard-$appVersion-$msixArchitecture-store.msix",
+            fileName = "KeyVault-$appVersion-$msixArchitecture-store.msix",
             identityName = msixProperty("msix_store_identity_name"),
             publisher = msixProperty("msix_store_publisher"),
         ),
         // Publisher must match the subject of the signing certificate.
         MsixFlavor(
             id = "sideload",
-            fileName = "Keyguard-$appVersion-$msixArchitecture.msix",
-            identityName = msixProperty("msix_sideload_identity_name") ?: "ArtemChepurnyi.Keyguard",
-            publisher = msixProperty("msix_sideload_publisher") ?: "CN=Artem Chepurnyi",
+            fileName = "KeyVault-$appVersion-$msixArchitecture.msix",
+            identityName = msixProperty("msix_sideload_identity_name") ?: "MahdiWafy.KeyVault",
+            publisher = msixProperty("msix_sideload_publisher") ?: "CN=KeyVault",
         ),
     )
 
     // The Store needs a HeadlessAppBypass waiver for the hidden CLI application (#1692).
-    val cliApplication = providers.fileContents(layout.projectDirectory.file("msix/KeyguardCli.xml.in")).asText
+    val cliApplication = providers.fileContents(layout.projectDirectory.file("msix/KeyVaultCli.xml.in")).asText
 
     fun registerMsixTasks(
         buildType: String,
         binariesDirName: String,
     ) {
         val binariesDir = layout.buildDirectory.dir("compose/binaries/$binariesDirName")
-        val appImageDir = binariesDir.map { it.dir("app/Keyguard") }
+        val appImageDir = binariesDir.map { it.dir("app/KeyVault") }
         val outputDir = binariesDir.map { it.dir("msix") }
 
         val packageTasks = msixFlavors.map { flavor ->
@@ -736,14 +736,14 @@ if (hostPlatform.isWindows) {
             val isConfigured = flavor.isConfigured
             // Stable across updates/architectures, distinct for independently installable identities.
             val passkeyClsid = UUID.nameUUIDFromBytes(
-                "keyguard-passkeys:${flavor.identityName}:${flavor.publisher}".toByteArray(Charsets.UTF_8),
+                "keyvault-passkeys:${flavor.identityName}:${flavor.publisher}".toByteArray(Charsets.UTF_8),
             ).toString()
             val stagingDir = binariesDir.map { it.dir("msix-staging/${flavor.id}") }
             // The Store updates the app itself, so the app must not link to GitHub
             // releases. AppDistribution reads this JVM option.
             val isStore = flavor.id == "store"
-            val storeJavaOption = "java-options=-Dkeyguard.distribution=msix-store"
-            val stagedCfg = stagingDir.map { it.file("app/Keyguard.cfg") }
+            val storeJavaOption = "java-options=-Dkeyvault.distribution=msix-store"
+            val stagedCfg = stagingDir.map { it.file("app/KeyVault.cfg") }
             val prepareTask = tasks.register<Sync>("prepare${buildType}Msix$flavorName") {
                 val manifestTokens = mapOf(
                     "IDENTITY_NAME" to flavor.identityName.orEmpty(),
@@ -762,7 +762,7 @@ if (hostPlatform.isWindows) {
                 from(appImageDir) {
                     if (isStore) {
                         // The jpackage launcher reads the JVM options from here.
-                        filesMatching("app/Keyguard.cfg") {
+                        filesMatching("app/KeyVault.cfg") {
                             filter { line ->
                                 if (line.trim() == "[JavaOptions]") {
                                     line + System.lineSeparator() + storeJavaOption
@@ -779,7 +779,7 @@ if (hostPlatform.isWindows) {
                 from(project.file("msix/AppxManifest.xml")) {
                     filter { line -> replaceMsixTokens(line, tokens) }
                 }
-                from(project.file("msix/keyguard-passkeys.json")) {
+                from(project.file("msix/keyvault-passkeys.json")) {
                     filter { line -> replaceMsixTokens(line, mapOf("PASSKEY_CLSID" to passkeyClsid)) }
                 }
                 into(stagingDir)

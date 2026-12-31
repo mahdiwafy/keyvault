@@ -34,8 +34,8 @@ use windows::Win32::System::WinRT::{
 use windows_future::IAsyncOperation;
 use zeroize::Zeroizing;
 
-const CREDENTIAL_NAME_SUFFIX: &str = "Keyguard//biometric-unlock-v1";
-const CREDENTIAL_MUTEX_NAME: PCWSTR = windows::core::w!("Local\\KeyguardBiometricUnlockV1");
+const CREDENTIAL_NAME_SUFFIX: &str = "KeyVault//biometric-unlock-v1";
+const CREDENTIAL_MUTEX_NAME: PCWSTR = windows::core::w!("Local\\KeyVaultBiometricUnlockV1");
 const NGC_CACHE_TYPE_PROPERTY: PCWSTR = windows::core::w!("NgcCacheType");
 const NGC_CACHE_TYPE_PROPERTY_LEGACY: PCWSTR = windows::core::w!("NgcCacheTypeProperty");
 const PIN_CACHE_IS_GESTURE_REQUIRED_PROPERTY: PCWSTR =
@@ -44,7 +44,7 @@ const RSA_KEY_SIZE_BITS: u32 = 2048;
 const NGC_CACHE_TYPE_AUTH_MANDATORY: u32 = 1;
 const ERROR_CANCELLED_HRESULT: HRESULT = HRESULT::from_win32(ERROR_CANCELLED.0);
 
-/// Serializes access to the user-scoped credential across Keyguard processes
+/// Serializes access to the user-scoped credential across KeyVault processes
 /// in the current Windows session. This keeps provisioning and rollback from
 /// racing another process that uses the same persisted key name.
 struct CredentialMutexGuard {
@@ -734,7 +734,7 @@ mod tests {
     fn credential_name_is_scoped_to_the_windows_user() {
         assert_eq!(
             credential_name("S-1-5-21-100-200-300-1001"),
-            "S-1-5-21-100-200-300-1001//Keyguard//biometric-unlock-v1",
+            "S-1-5-21-100-200-300-1001//KeyVault//biometric-unlock-v1",
         );
     }
 

@@ -26,7 +26,7 @@ import tempfile
 import threading
 
 if os.name != "nt":
-    with tempfile.TemporaryDirectory(prefix="keyguard-dotenv-") as directory:
+    with tempfile.TemporaryDirectory(prefix="keyvault-dotenv-") as directory:
         for consumer in ("node", "python"):
             path = Path(directory) / f"{consumer}.env"
             os.mkfifo(path, 0o600)

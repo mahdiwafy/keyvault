@@ -21,17 +21,17 @@ from servers.autofill_web import (
     ALTERNATE_HOST, add_baseline_argument, add_tls_arguments, load_baseline, otp_matches, otp_seed,
 )
 
-OWNER = "keyguard-ios-native-e2e-otp"
+OWNER = "keyvault-ios-native-e2e-otp"
 ORIGIN = f"https://{ALTERNATE_HOST}:{PORTS['otp-web']}"
 ADDITIONAL_ORIGIN = f"https://sub.{ALTERNATE_HOST}:{PORTS['otp-web']}"
 
 PAGE = r'''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keyguard E2E OTP</title>
+<title>KeyVault E2E OTP</title>
 <style>body{font:18px system-ui;margin:24px;max-width:40rem}
 label{display:block;margin-top:24px}input,button{font:inherit;padding:12px;
 box-sizing:border-box;width:100%;margin:8px 0}output{display:block;margin-top:24px}</style>
-<h1>Keyguard E2E OTP</h1><p>Synthetic one-time code on the local test server.</p>
+<h1>KeyVault E2E OTP</h1><p>Synthetic one-time code on the local test server.</p>
 <form id="otp"><label for="code">Verification code</label>
 <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code">
 <button>Verify code</button></form><output id="status" aria-live="polite">Ready</output>

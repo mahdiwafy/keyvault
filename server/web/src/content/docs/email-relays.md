@@ -8,7 +8,7 @@ platforms: all
 related: [generator]
 ---
 
-The email forwarding services Keyguard supports, and the fields each one
+The email forwarding services KeyVault supports, and the fields each one
 needs. A forwarder creates a masked address and forwards its mail to your
 inbox.
 
@@ -32,7 +32,7 @@ requests a new alias each time you generate one.
 | [SimpleLogin](https://simplelogin.io) | **API key**, **Server URL** | As the site the alias is used on |
 | [Stalwart](https://stalw.art/docs/email/addresses/masked-email/) | **Server URL**, **API key**, **Domain (optional)** | As the site the masked email is for |
 
-Keyguard sends the website only when you generate an alias from autofill on
+KeyVault sends the website only when you generate an alias from autofill on
 Android. The [browser extension](/docs/browser-extension/#fill-a-login)
 uses the email alias providers configured in the desktop app. It does
 not send them the website. Your provider keeps the alias even in private
@@ -63,9 +63,9 @@ an [API key](https://stalw.art/docs/auth/authentication/api-key/). Choose
 
 | Service | Alias |
 | --- | --- |
-| Cloudflare Email Routing | 8 random lowercase letters and digits at your domain. Keyguard creates a forwarding rule for each alias. |
-| ImprovMX | 8 random lowercase letters and digits at your domain. Keyguard creates each alias in ImprovMX. |
-| mailcow | 8 random lowercase letters and digits at your domain. Keyguard creates a permanent, active alias in mailcow. |
-| Migadu | 8 random lowercase letters and digits at your domain. Keyguard creates each alias in Migadu. |
+| Cloudflare Email Routing | 8 random lowercase letters and digits at your domain. KeyVault creates a forwarding rule for each alias. |
+| ImprovMX | 8 random lowercase letters and digits at your domain. KeyVault creates each alias in ImprovMX. |
+| mailcow | 8 random lowercase letters and digits at your domain. KeyVault creates a permanent, active alias in mailcow. |
+| Migadu | 8 random lowercase letters and digits at your domain. KeyVault creates each alias in Migadu. |
 | SimpleLogin | The format set in your SimpleLogin account, such as random words or a UUID |
 | Other services | The service's own format |

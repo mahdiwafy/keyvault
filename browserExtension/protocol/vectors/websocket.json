@@ -1,5 +1,5 @@
 {
-  "description": "WebSocket transport vectors of the Keyguard browser extension protocol, see ../README.md, section 1.2. Hand-written. `origins` lists the Origin headers each channel accepts and refuses. `session_origins` maps an accepted header to the origin the agent passes the app, where the two differ; otherwise the agent passes the header as written. `upgrades` lists upgrade requests with their result: `accept`, a plain HTTP `403` or `404`, or `update_required` (the agent completes the upgrade, sends that status and closes). A `null` header is absent. `control` lists the text messages and the closes of a connection. `pairing_window_seconds` is how long the app accepts a WebSocket `pair_commit` after the user opens pairing, section 8.",
+  "description": "WebSocket transport vectors of the KeyVault browser extension protocol, see ../README.md, section 1.2. Hand-written. `origins` lists the Origin headers each channel accepts and refuses. `session_origins` maps an accepted header to the origin the agent passes the app, where the two differ; otherwise the agent passes the header as written. `upgrades` lists upgrade requests with their result: `accept`, a plain HTTP `403` or `404`, or `update_required` (the agent completes the upgrade, sends that status and closes). A `null` header is absent. `control` lists the text messages and the closes of a connection. `pairing_window_seconds` is how long the app accepts a WebSocket `pair_commit` after the user opens pairing, section 8.",
   "pairing_window_seconds": 300,
   "channels": {
     "production": { "port": 27584 },
@@ -52,7 +52,7 @@
         "safari-web-extension://user@a",
         "safari-web-extension://{01234567-89AB-4CDE-8F01-23456789ABCD}",
         "safari-extension://01234567-89AB-4CDE-8F01-23456789ABCD",
-        "browser@keyguard.dev",
+        "keyvault@mahdiwafy.my.id",
         "null",
         "",
         "http://127.0.0.1",

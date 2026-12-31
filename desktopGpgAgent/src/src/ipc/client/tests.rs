@@ -7,10 +7,10 @@ use common_gpg_agent_rust::messages::{
     AuthenticateResponse, ErrorCode, ErrorResponse, GpgKey, IpcRequest, IpcResponse,
     ListKeysResponse,
 };
-use keyguard_agent_identity::IPC_PROTOCOL_REVISION;
-use keyguard_agent_ipc::error::IpcError;
-use keyguard_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
-use keyguard_agent_ipc::stream::BoxStream;
+use keyvault_agent_identity::IPC_PROTOCOL_REVISION;
+use keyvault_agent_ipc::error::IpcError;
+use keyvault_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
+use keyvault_agent_ipc::stream::BoxStream;
 use prost::Message;
 use std::collections::VecDeque;
 use std::sync::Mutex;

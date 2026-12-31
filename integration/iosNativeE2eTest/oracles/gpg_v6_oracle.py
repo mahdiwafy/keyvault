@@ -72,7 +72,7 @@ def inspect_v6(item, output):
     if parsed["public"] != parsed["private"]:
         raise ValueError("v6 public/private certificate metadata differs")
 
-    message = save("message.txt", "Keyguard synthetic v6 round trip 🔐\n")
+    message = save("message.txt", "KeyVault synthetic v6 round trip 🔐\n")
     ciphertext = run("encrypt", "--for-file", output / "public.asc",
                      "--signer-file", output / "private.asc", message)
     encrypted = save("signed-encrypted.asc", ciphertext)

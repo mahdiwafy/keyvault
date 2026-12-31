@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { filledLogin, SUBMIT_DELAY_MS, SUBMIT_WAIT_MS, submitAfterFill, watchSignIn } from "../src/lib/content/submit";
 import { byId, render, submitSetup, type WatchedFill } from "./support/dom";
 
-/** Values Keyguard filled, as the content script records them. */
+/** Values KeyVault filled, as the content script records them. */
 const filled = new Map<HTMLInputElement, string>();
 const { options, fill } = submitSetup(filled);
 

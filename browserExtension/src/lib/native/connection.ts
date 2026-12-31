@@ -1,7 +1,7 @@
-// The native messaging port to keyguard-browser-host, protocol/README.md §1.
+// The native messaging port to keyvault-browser-host, protocol/README.md §1.
 // One port at a time for the background's lifetime, reconnected with backoff
 // when it drops.
-import { MAX_MESSAGE_SIZE } from "@keyguard/browser-shared/noise";
+import { MAX_MESSAGE_SIZE } from "@keyvault/browser-shared/noise";
 import {
   parseHostMessage,
   Reconnector,
@@ -10,19 +10,19 @@ import {
   type Transport,
   type TransportListener,
 } from "../transport/transport";
-import { fromBase64, toBase64 } from "@keyguard/browser-shared/bytes";
+import { fromBase64, toBase64 } from "@keyvault/browser-shared/bytes";
 import { isObject } from "../util/json";
 
 /**
  * The native messaging host. The app registers one per channel, and each allows
  * only that channel's extension: release builds register
- * `com.artemchep.keyguard`, DEV builds `com.artemchep.keyguard.dev`. The Firefox
+ * `com.mahdiwafy.keyvault`, DEV builds `com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id`. The Firefox
  * add-ons share one ID, so the name alone separates them. Development builds
  * (WXT's `development` mode, which also adds the public key in wxt.config.ts)
  * call the DEV host; store builds and tests call the release one.
  */
 export const NATIVE_HOST_NAME =
-  import.meta.env.MODE === "development" ? "com.artemchep.keyguard.dev" : "com.artemchep.keyguard";
+  import.meta.env.MODE === "development" ? "com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id" : "com.mahdiwafy.keyvault";
 
 /** The part of `runtime.Port` the connection uses. */
 export interface NativePort {
@@ -47,7 +47,7 @@ const NATIVE_BACKOFF: Readonly<BackoffDelays> = { initialMs: 1_000, maxMs: 60_00
 
 // Chromium: "Specified native messaging host not found." or "Access to the
 // specified native messaging host is forbidden."; Firefox: "No such native
-// application com.artemchep.keyguard".
+// application com.mahdiwafy.keyvault".
 const CONNECTOR_MISSING = /not found|forbidden|no such native application/i;
 
 export class NativeConnection implements Transport {

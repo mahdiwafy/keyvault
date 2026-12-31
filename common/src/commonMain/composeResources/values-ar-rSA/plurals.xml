@@ -651,12 +651,12 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> مرفق</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="zero">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
-        <item quantity="one">عرض أول <xliff:g id="count" example="1">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
-        <item quantity="two">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
-        <item quantity="few">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
-        <item quantity="many">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
-        <item quantity="other">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
+        <item quantity="zero">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح KeyVault لرؤية الباقي.</item>
+        <item quantity="one">عرض أول <xliff:g id="count" example="1">%1$d</xliff:g> من بيانات الدخول. افتح KeyVault لرؤية الباقي.</item>
+        <item quantity="two">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح KeyVault لرؤية الباقي.</item>
+        <item quantity="few">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح KeyVault لرؤية الباقي.</item>
+        <item quantity="many">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح KeyVault لرؤية الباقي.</item>
+        <item quantity="other">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح KeyVault لرؤية الباقي.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="zero">عرض أول <xliff:g id="count" example="20">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
@@ -667,20 +667,20 @@
         <item quantity="other">عرض أول <xliff:g id="count" example="20">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="zero">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
-        <item quantity="one">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة.</item>
-        <item quantity="two">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال دقيقتين (<xliff:g id="count" example="5">%1$d</xliff:g>).</item>
-        <item quantity="few">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقائق.</item>
-        <item quantity="many">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
-        <item quantity="other">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="zero">في تطبيق KeyVault لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="one">في تطبيق KeyVault لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="two">في تطبيق KeyVault لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال دقيقتين (<xliff:g id="count" example="5">%1$d</xliff:g>).</item>
+        <item quantity="few">في تطبيق KeyVault لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقائق.</item>
+        <item quantity="many">في تطبيق KeyVault لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="other">في تطبيق KeyVault لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="zero">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
-        <item quantity="one">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة.</item>
-        <item quantity="two">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال دقيقتين (<xliff:g id="count" example="5">%1$d</xliff:g>).</item>
-        <item quantity="few">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقائق.</item>
-        <item quantity="many">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
-        <item quantity="other">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="zero">افتح قفل KeyVault واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="one">افتح قفل KeyVault واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="two">افتح قفل KeyVault واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال دقيقتين (<xliff:g id="count" example="5">%1$d</xliff:g>).</item>
+        <item quantity="few">افتح قفل KeyVault واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقائق.</item>
+        <item quantity="many">افتح قفل KeyVault واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="other">افتح قفل KeyVault واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="zero">عدد المتصفحات المقترنة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
@@ -796,12 +796,12 @@
         <item quantity="other">رموز QR الممسوحة ضوئيًا: <xliff:g id="scanned">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="zero">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع Keyguard إنشاء رموزها.</item>
-        <item quantity="one">عدد الحسابات التي تم تخطيها: <xliff:g id="number" example="1">%1$d</xliff:g>. يتعذّر على Keyguard إنشاء رموز لها.</item>
-        <item quantity="two">عدد الحسابات التي تم تخطيها: <xliff:g id="number">%1$d</xliff:g>. يتعذّر على Keyguard إنشاء رموز لها.</item>
-        <item quantity="few">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابات: لا يستطيع Keyguard إنشاء رموزها.</item>
-        <item quantity="many">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع Keyguard إنشاء رموزها.</item>
-        <item quantity="other">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع Keyguard إنشاء رموزها.</item>
+        <item quantity="zero">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع KeyVault إنشاء رموزها.</item>
+        <item quantity="one">عدد الحسابات التي تم تخطيها: <xliff:g id="number" example="1">%1$d</xliff:g>. يتعذّر على KeyVault إنشاء رموز لها.</item>
+        <item quantity="two">عدد الحسابات التي تم تخطيها: <xliff:g id="number">%1$d</xliff:g>. يتعذّر على KeyVault إنشاء رموز لها.</item>
+        <item quantity="few">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابات: لا يستطيع KeyVault إنشاء رموزها.</item>
+        <item quantity="many">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع KeyVault إنشاء رموزها.</item>
+        <item quantity="other">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع KeyVault إنشاء رموزها.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="zero">إنشاء <xliff:g id="number">%1$d</xliff:g> عنصرًا جديدًا.</item>
@@ -994,7 +994,7 @@
         <item quantity="many">الرسائل المرفوضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
         <item quantity="other">الرسائل المرفوضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="zero">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="2">%1$d</xliff:g></item>
         <item quantity="one">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="1">%1$d</xliff:g></item>

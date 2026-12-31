@@ -454,7 +454,7 @@ mod tests {
                         "windows::process::tests::process_fixture",
                         "--nocapture",
                     ])
-                    .env("KEYGUARD_TEST_PROCESS_FIXTURE", "1")
+                    .env("KEYVAULT_TEST_PROCESS_FIXTURE", "1")
                     .stdin(Stdio::piped())
                     .stdout(Stdio::null())
                     .stderr(Stdio::null())
@@ -468,7 +468,7 @@ mod tests {
         fn shell() -> Self {
             Self(
                 Command::new("cmd.exe")
-                    .args(["/d", "/c", "set /p KEYGUARD_TEST_LINE="])
+                    .args(["/d", "/c", "set /p KEYVAULT_TEST_LINE="])
                     .stdin(Stdio::piped())
                     .stdout(Stdio::null())
                     .stderr(Stdio::null())
@@ -488,7 +488,7 @@ mod tests {
 
     #[test]
     fn process_fixture() {
-        if std::env::var("KEYGUARD_TEST_PROCESS_FIXTURE").is_err() {
+        if std::env::var("KEYVAULT_TEST_PROCESS_FIXTURE").is_err() {
             return;
         }
         // The parent owns stdin and releases this fixture even if a test panics.

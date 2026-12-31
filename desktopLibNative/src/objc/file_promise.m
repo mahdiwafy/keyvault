@@ -112,7 +112,7 @@ static NSOperationQueue *kg_promise_write_queue(void) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         queue = [NSOperationQueue new];
-        queue.name = @"Keyguard attachment file promises";
+        queue.name = @"KeyVault attachment file promises";
         queue.maxConcurrentOperationCount = 8;
         queue.qualityOfService = NSQualityOfServiceUserInitiated;
     });

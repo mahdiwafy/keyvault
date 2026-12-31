@@ -3,7 +3,7 @@
 
 #![allow(dead_code, reason = "each test binary uses some of the helpers")]
 
-use keyguard_agent_setup::Environment;
+use keyvault_agent_setup::Environment;
 use std::{fs, path::Path, time::SystemTime};
 
 /// An environment whose directories all live under `home`. The PowerShell
@@ -31,9 +31,9 @@ pub fn fixture() -> (tempfile::TempDir, Environment) {
 /// The agent's socket, or its named pipe on Windows.
 pub fn socket() -> &'static str {
     if cfg!(windows) {
-        r"\\.\pipe\keyguard-agent.sock"
+        r"\\.\pipe\keyvault-agent.sock"
     } else {
-        "/tmp/keyguard test/agent.sock"
+        "/tmp/keyvault test/agent.sock"
     }
 }
 

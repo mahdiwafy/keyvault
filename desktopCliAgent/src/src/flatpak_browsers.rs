@@ -1,8 +1,8 @@
 //! The sockets for connectors in the sandboxes of Flatpak browsers. Such a
 //! sandbox sees only the browser's own folder of the user's files, so
-//! `keyguard browsers install` puts a copy of the connector next to the
+//! `keyvault browsers install` puts a copy of the connector next to the
 //! browser's manifest, and the agent listens next to that copy. These
-//! sockets serve only browser streams. A development build of Keyguard has
+//! sockets serve only browser streams. A development build of KeyVault has
 //! its own names for the copy and the socket, see `browser::Channel`.
 //!
 //! The browser can change anything in its own folder, so the agent never
@@ -10,7 +10,7 @@
 //! folder at a time without following links, and does everything else
 //! through that descriptor.
 use crate::transport::Incoming;
-use keyguard_cli_protocol::browser::Channel;
+use keyvault_cli_protocol::browser::Channel;
 use std::path::Path;
 use tokio::sync::mpsc;
 
@@ -69,11 +69,11 @@ impl Drop for FlatpakBrowsers {
 mod linux {
     use crate::transport::{Incoming, Listener};
     use anyhow::Result;
-    use keyguard_agent_identity::{
+    use keyvault_agent_identity::{
         linux_identity::{LinuxExecutableMetadata, executable_metadata_from_fd},
         socket_lifecycle::{EntryIdentity, current_euid, entry_identity, fd_path},
     };
-    use keyguard_cli_protocol::{
+    use keyvault_cli_protocol::{
         browser::{Channel, FlatpakBrowser, HOST_EXECUTABLE, flatpak},
         executable::Contents,
     };
@@ -96,7 +96,7 @@ mod linux {
     use tokio::sync::mpsc;
 
     /// How often the agent looks for copies of the connector:
-    /// `keyguard browsers` adds and removes them while the agent runs. A few
+    /// `keyvault browsers` adds and removes them while the agent runs. A few
     /// file checks each time; the connector waits about as long.
     const RESCAN: Duration = Duration::from_secs(2);
 
@@ -135,7 +135,7 @@ mod linux {
         home: PathBuf,
         state_dir: PathBuf,
         /// The connector bundled with this agent. Only a copy of it gets a
-        /// socket: another build of Keyguard would refuse this agent's app.
+        /// socket: another build of KeyVault would refuse this agent's app.
         bundled_host: PathBuf,
         /// The build's channel, which names the copies to look for and the
         /// sockets. A development build's connector can be the same bytes
@@ -232,7 +232,7 @@ mod linux {
                     continue;
                 }
                 // Another agent may listen there, such as one of another
-                // build of Keyguard.
+                // build of KeyVault.
                 let app_id = found.app_id;
                 match bind(found, self.channel, &self.state_dir).await {
                     Ok(bound) => {
@@ -501,7 +501,7 @@ mod linux {
         async fn connects(sockets: &Sockets, socket: &Path) -> bool {
             let (accepted, connected) = tokio::join!(
                 sockets.accept(),
-                keyguard_cli_protocol::transport::connect(socket, None)
+                keyvault_cli_protocol::transport::connect(socket, None)
             );
             accepted.is_ok() && connected.is_ok()
         }

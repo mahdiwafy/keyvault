@@ -1,6 +1,6 @@
 ---
 title: Command line
-description: The keyguard command-line tool, with its commands, flags, endpoints, exit codes, error messages and MCP tools.
+description: The keyvault command-line tool, with its commands, flags, endpoints, exit codes, error messages and MCP tools.
 section: developer
 type: reference
 order: 90
@@ -8,47 +8,47 @@ platforms: [linux, macos, windows]
 related: [environments, coding-agents, agent-approvals]
 ---
 
-`keyguard` is the command-line tool bundled with Keyguard on desktop. This page
+`keyvault` is the command-line tool bundled with KeyVault on desktop. This page
 lists its commands, flags, exit codes and errors, and the tools of its MCP
 server. To set it up, see
 [Run a command with an environment](/docs/environments/#run-a-command-with-an-environment).
 
-The Microsoft Store and MSIX builds register a `keyguard.exe` app execution
-alias. If the command is missing, enable `keyguard.exe` for Keyguard in Windows
+The Microsoft Store and MSIX builds register a `keyvault.exe` app execution
+alias. If the command is missing, enable `keyvault.exe` for KeyVault in Windows
 **App execution aliases**. To select a specific install, use the full path
-under **Location of the command-line tool** in Keyguard's settings.
+under **Location of the command-line tool** in KeyVault's settings.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `keyguard help [<COMMAND>]` | Prints the help of a command, the same as `--help` |
-| `keyguard mcp` | Runs the environment management MCP server over stdio |
-| `keyguard run` | Runs a command with the variables of an environment |
-| `keyguard agents setup` | Reviews SSH or GPG client configuration and asks before applying |
-| `keyguard agents plan` | Prints a read-only JSON configuration plan |
-| `keyguard agents apply` | Reads a reviewed JSON plan from stdin and applies it if files are unchanged |
-| `keyguard agents undo <ssh\|gpg>` | Previews removal; `--review` asks before applying, `--apply` applies immediately |
-| `keyguard agents verify` | Queries the specified agent through an installed client |
-| `keyguard browsers status` | Shows which browsers can start the browser extension's connector |
-| `keyguard browsers install` | Lets browsers start the connector, or repairs it |
-| `keyguard browsers uninstall` | Removes the connector from browsers |
+| `keyvault help [<COMMAND>]` | Prints the help of a command, the same as `--help` |
+| `keyvault mcp` | Runs the environment management MCP server over stdio |
+| `keyvault run` | Runs a command with the variables of an environment |
+| `keyvault agents setup` | Reviews SSH or GPG client configuration and asks before applying |
+| `keyvault agents plan` | Prints a read-only JSON configuration plan |
+| `keyvault agents apply` | Reads a reviewed JSON plan from stdin and applies it if files are unchanged |
+| `keyvault agents undo <ssh\|gpg>` | Previews removal; `--review` asks before applying, `--apply` applies immediately |
+| `keyvault agents verify` | Queries the specified agent through an installed client |
+| `keyvault browsers status` | Shows which browsers can start the browser extension's connector |
+| `keyvault browsers install` | Lets browsers start the connector, or repairs it |
+| `keyvault browsers uninstall` | Removes the connector from browsers |
 
 - `-h`, `--help` prints help for any command.
-- `-V`, `--version` works on `keyguard` alone.
-- `keyguard` without a command prints help and exits with `2`.
+- `-V`, `--version` works on `keyvault` alone.
+- `keyvault` without a command prints help and exits with `2`.
 
 ## Run flags
 
 ```sh
-keyguard run --environment <ENVIRONMENT_ID> [--account <ACCOUNT>] [--socket <PATH>] -- <COMMAND> [<ARG>...]
+keyvault run --environment <ENVIRONMENT_ID> [--account <ACCOUNT>] [--socket <PATH>] -- <COMMAND> [<ARG>...]
 ```
 
 | Flag | Value | Description |
 | --- | --- | --- |
-| `-e`, `--environment` | Environment ID | Required. The ID that **Copy ID** copies. Keyguard matches the remote ID first, then the local one. |
+| `-e`, `--environment` | Environment ID | Required. The ID that **Copy ID** copies. KeyVault matches the remote ID first, then the local one. |
 | `-a`, `--account` | Account ID or exact name | Limits the search to one account. Use it when an ID matches environments in several accounts. |
-| `--socket` | Path | Connects to Keyguard at this endpoint instead of the default |
+| `--socket` | Path | Connects to KeyVault at this endpoint instead of the default |
 
 The `--` is required. Flags go before it, and everything after it is the
 command and its arguments.
@@ -56,27 +56,27 @@ command and its arguments.
 ## Run behavior
 
 - The variables override inherited ones. An empty value is set, not removed.
-- On Linux and macOS, `keyguard` replaces itself with the command. Signals,
+- On Linux and macOS, `keyvault` replaces itself with the command. Signals,
   input, output and the exit code are the command's own.
-- On Windows, Ctrl+C reaches the command. Closing `keyguard.exe` ends the
+- On Windows, Ctrl+C reaches the command. Closing `keyvault.exe` ends the
   command and the processes it started.
 - On Windows, a bare command name is found through `PATHEXT`, so `.cmd` and
   `.bat` files work. If the environment sets `PATH`, the search uses it.
 - On Windows, names that differ only in case are rejected. A variable,
   including its name, holds at most 32,767 characters.
-- While Keyguard asks for approval, `keyguard` prints "waiting for approval in
-  Keyguard…". It waits until the prompt is answered or times out. Ctrl+C
+- While KeyVault asks for approval, `keyvault` prints "waiting for approval in
+  KeyVault…". It waits until the prompt is answered or times out. Ctrl+C
   cancels the request.
 
 ## MCP server
 
 ```sh
-keyguard mcp [--socket <PATH>]
+keyvault mcp [--socket <PATH>]
 ```
 
 The server supports MCP over standard input and output. It exits with `0` when
-the client closes the connection, and with `1` after printing "Keyguard MCP
-stopped. Open Keyguard and check the MCP configuration."
+the client closes the connection, and with `1` after printing "KeyVault MCP
+stopped. Open KeyVault and check the MCP configuration."
 
 ## MCP tools
 
@@ -105,23 +105,23 @@ stopped. Open Keyguard and check the MCP configuration."
 
 ## Browser connectors
 
-`keyguard browsers` installs, repairs, reports and removes the connectors that
+`keyvault browsers` installs, repairs, reports and removes the connectors that
 let browsers start the [Browser extension](/docs/browser-extension/). It works
 for the current user only.
 
 ```sh
-keyguard browsers status [--json] [--dev]
-keyguard browsers install [--json] [--dev] [--browser <BROWSER>]...
-keyguard browsers uninstall [--json] [--dev] [--browser <BROWSER>]...
+keyvault browsers status [--json] [--dev]
+keyvault browsers install [--json] [--dev] [--browser <BROWSER>]...
+keyvault browsers uninstall [--json] [--dev] [--browser <BROWSER>]...
 ```
 
 | Flag | Value | Description |
 | --- | --- | --- |
 | `--browser` | Browser ID | `install` and `uninstall` only. Limits the command to this browser. Repeat it for more. Without it, `install` covers the browsers it finds, or all of them on Windows, and `uninstall` covers all of them. |
-| `--dev` | None | Manages the connector of the extension's development build, `com.artemchep.keyguard.dev`, instead of `com.artemchep.keyguard`. Development builds of Keyguard always use it. |
+| `--dev` | None | Manages the connector of the extension's development build, `com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id`, instead of `com.mahdiwafy.keyvault`. Development builds of KeyVault always use it. |
 | `--json` | None | Prints the report, or the error, as JSON on standard output |
 
-`install` rewrites the list of extensions each connector allows: Keyguard's
+`install` rewrites the list of extensions each connector allows: KeyVault's
 extension, or its development build with `--dev`. A connector that allows any
 other extension needs repair.
 
@@ -160,10 +160,10 @@ Some browsers share a manifest, so a command for one also changes the others:
   with `chrome` or `brave` share a manifest and key, as do those that start
   with `edge`.
 
-In Flatpak, Keyguard sees only the browsers' manifest folders that exist on
+In Flatpak, KeyVault sees only the browsers' manifest folders that exist on
 the host, listed in [Set up the extension](/docs/browser-extension/#set-up-the-extension). Only those
 browsers can be set up. To add a browser, create its folder, then restart
-Keyguard. Keyguard doesn't find Firefox's forks there: set up `firefox`, whose
+KeyVault. KeyVault doesn't find Firefox's forks there: set up `firefox`, whose
 manifest they read.
 
 Each command prints one line per browser: its ID, its status and the path of
@@ -190,20 +190,20 @@ and `alias` when `path` is the connector's MSIX alias.
 | Code | Message | Fix |
 | --- | --- | --- |
 | `browser_absent` | "`<BROWSER>` was not found; open it once, then try again" | Open the browser once, then run the command again. On Windows, only for a browser ID of another OS. |
-| `foreign_file` | "`<PATH>` was not written by Keyguard; remove it manually" | Remove the file, then run the command again. |
-| `host_missing` | "the connector is missing or can't run: `<PATH>`" | Run the `keyguard` bundled with the app. If it is, reinstall Keyguard. See [Bundled executable](#bundled-executable). If `<PATH>` is in `%LOCALAPPDATA%\Microsoft\WindowsApps`, turn on the connector's alias for this Keyguard in Windows' **App execution aliases** settings. |
+| `foreign_file` | "`<PATH>` was not written by KeyVault; remove it manually" | Remove the file, then run the command again. |
+| `host_missing` | "the connector is missing or can't run: `<PATH>`" | Run the `keyvault` bundled with the app. If it is, reinstall KeyVault. See [Bundled executable](#bundled-executable). If `<PATH>` is in `%LOCALAPPDATA%\Microsoft\WindowsApps`, turn on the connector's alias for this KeyVault in Windows' **App execution aliases** settings. |
 | `unsafe_file` | "cannot safely edit `<PATH>`: …" | The file or a folder above it is a link, belongs to another user, or others can write to it. Or the file isn't UTF-8 text. Fix or remove it. |
-| `unsupported` | "this build of Keyguard can't install browser connectors" | The Mac App Store build can't reach the browsers' files. Use the DMG build. |
+| `unsupported` | "this build of KeyVault can't install browser connectors" | The Mac App Store build can't reach the browsers' files. Use the DMG build. |
 | `failed` | Any other message | The message names the cause. |
 
 ## Request log
 
-Keyguard logs each request with its caller, environment and result, such as
+KeyVault logs each request with its caller, environment and result, such as
 **Success**, **Denied** or **Vault locked**.
 
 | Requests | Log |
 | --- | --- |
-| `keyguard run`, with the command and its folder | **Settings > Developer > Command line > Request log** |
+| `keyvault run`, with the command and its folder | **Settings > Developer > Command line > Request log** |
 | MCP tools, with the client's name | **Settings > Developer > Environments > MCP > Request log** |
 | Reads of local .env files, with the path | **Settings > Developer > Environments > Request log** |
 
@@ -215,72 +215,72 @@ Keyguard logs each request with its caller, environment and result, such as
 
 | Variable | Description |
 | --- | --- |
-| `KEYGUARD_CLI_SOCKET` | The endpoint to connect to, the same as `--socket`. The flag wins, and an empty value is ignored. |
+| `KEYVAULT_CLI_SOCKET` | The endpoint to connect to, the same as `--socket`. The flag wins, and an empty value is ignored. |
 
 ## Endpoints
 
-`keyguard` finds the running app at the default endpoint for your platform.
+`keyvault` finds the running app at the default endpoint for your platform.
 
 | Platform | Endpoint |
 | --- | --- |
-| Linux | `$XDG_RUNTIME_DIR/keyguard/cli.sock`, or `/tmp/keyguard-<UID>/cli.sock` without `XDG_RUNTIME_DIR` |
-| Linux, Flatpak | `$XDG_RUNTIME_DIR/app/com.artemchep.keyguard/cli.sock` |
-| macOS | `$HOME/.keyguard/cli.sock` |
-| Windows | `\\.\pipe\keyguard-cli-<HASH>`, unique to your Windows account |
+| Linux | `$XDG_RUNTIME_DIR/keyvault/cli.sock`, or `/tmp/keyvault-<UID>/cli.sock` without `XDG_RUNTIME_DIR` |
+| Linux, Flatpak | `$XDG_RUNTIME_DIR/app/com.mahdiwafy.keyvault/cli.sock` |
+| macOS | `$HOME/.keyvault/cli.sock` |
+| Windows | `\\.\pipe\keyvault-cli-<HASH>`, unique to your Windows account |
 
 ## Bundled executable
 
-- `keyguard run` works only from the `keyguard` file bundled with the app, or
+- `keyvault run` works only from the `keyvault` file bundled with the app, or
   an identical copy. A copy stops working when an update replaces the bundled
   file.
-- `keyguard mcp` works from any copy.
-- `keyguard browsers install` needs the connector next to it. Run the bundled
+- `keyvault mcp` works from any copy.
+- `keyvault browsers install` needs the connector next to it. Run the bundled
   file, or a link to it on Linux and macOS. A copy in a folder without the
   connector fails with `host_missing`.
-- The check is best effort on every platform. The approval in Keyguard is
+- The check is best effort on every platform. The approval in KeyVault is
   what protects the values.
 
 ## Exit codes
 
 | Code | Meaning |
 | --- | --- |
-| The command's code | `keyguard run` started the command, and it exited with this code |
-| `0` | Help or version printed, the MCP client closed the connection, or a `keyguard browsers` command succeeded |
-| `1` | Keyguard refused or failed the request, or a `keyguard browsers` command failed. `keyguard` prints the reason. |
+| The command's code | `keyvault run` started the command, and it exited with this code |
+| `0` | Help or version printed, the MCP client closed the connection, or a `keyvault browsers` command succeeded |
+| `1` | KeyVault refused or failed the request, or a `keyvault browsers` command failed. `keyvault` prints the reason. |
 | `2` | Usage error, such as a missing flag or `--` |
 | `126` | The command was found but can't start |
 | `127` | The command wasn't found |
 
 ## Error messages
 
-`keyguard` prints errors to standard error, after `keyguard:`.
+`keyvault` prints errors to standard error, after `keyvault:`.
 
 | Message | Fix |
 | --- | --- |
-| "A change in Keyguard revoked the approval. Try again." | Run the command again. Changes to settings, permissions or the environment in Keyguard revoke pending approvals. |
+| "A change in KeyVault revoked the approval. Try again." | Run the command again. Changes to settings, permissions or the environment in KeyVault revoke pending approvals. |
 | "A variable is too large for Windows." | Shorten the value. Windows limits a variable to 32,767 characters. |
 | "Account not found." | Check the ID or name passed to `--account`. |
 | "cannot run `<COMMAND>`: …" | The command exists but can't start. Check its permissions. |
 | "command not found: `<COMMAND>`" | Check the name, or pass the full path. |
-| "Command-line access is turned off. Turn it on in Keyguard's Developer settings." | Turn on **Enable command-line access** in **Settings > Developer > Command line**. |
-| "Confirm your identity in Keyguard and try again." | Confirm your identity in Keyguard, then run the command again. |
-| "Environment not found. Use Copy ID in Keyguard to get its ID." | Copy the ID again. Environments in the trash aren't found. |
+| "Command-line access is turned off. Turn it on in KeyVault's Developer settings." | Turn on **Enable command-line access** in **Settings > Developer > Command line**. |
+| "Confirm your identity in KeyVault and try again." | Confirm your identity in KeyVault, then run the command again. |
+| "Environment not found. Use Copy ID in KeyVault to get its ID." | Copy the ID again. Environments in the trash aren't found. |
 | "Environments in several accounts have this ID. Choose one with --account." | Add `--account`. |
 | "Invalid environment or command." | Pass a non-empty ID, and a command after `--`. |
-| "Keyguard could not provide the environment (`<CODE>`)." | Update `keyguard` to match the app. The code names the cause. |
-| "Keyguard has too many open connections. Close unused MCP clients and try again." | Close MCP clients you don't use. |
-| "Keyguard is not running, or its CLI agent is stopped." | See [Troubleshooting](/docs/environments/#troubleshooting). |
-| "Keyguard only accepts this request from its own keyguard executable." | Use the bundled tool, or copy it again after an update. |
-| "run is not supported inside a Flatpak sandbox." | Run `keyguard` on the host. The Flatpak build doesn't support `keyguard run`. |
+| "KeyVault could not provide the environment (`<CODE>`)." | Update `keyvault` to match the app. The code names the cause. |
+| "KeyVault has too many open connections. Close unused MCP clients and try again." | Close MCP clients you don't use. |
+| "KeyVault is not running, or its CLI agent is stopped." | See [Troubleshooting](/docs/environments/#troubleshooting). |
+| "KeyVault only accepts this request from its own keyvault executable." | Use the bundled tool, or copy it again after an update. |
+| "run is not supported inside a Flatpak sandbox." | Run `keyvault` on the host. The Flatpak build doesn't support `keyvault run`. |
 | "Several accounts have this name. Use the account ID." | Pass the account ID to `--account`. |
 | "Some variables are unset or reference an item that is missing or hidden." | Set each unset variable, and fix broken references. |
 | "The environment is too large." | Remove variables. An environment holds at most 64 KiB. |
-| "The request was denied in Keyguard." | Run the command again and approve it. |
+| "The request was denied in KeyVault." | Run the command again and approve it. |
 | "The request was not approved in time." | Run the command again and approve it before the prompt expires. |
-| "This environment contains unsupported data." | Update Keyguard. A newer version saved data this one can't read. |
-| "This environment exceeds the variable count or name length limit. Edit it in Keyguard." | Remove variables or shorten names. |
-| "This Keyguard build does not support keyguard run." | Use another build. See [Limitations](/docs/environments/#limitations). |
-| "This version of Keyguard does not support this command. Update Keyguard and try again." | Update Keyguard to match the tool. |
+| "This environment contains unsupported data." | Update KeyVault. A newer version saved data this one can't read. |
+| "This environment exceeds the variable count or name length limit. Edit it in KeyVault." | Remove variables or shorten names. |
+| "This KeyVault build does not support keyvault run." | Use another build. See [Limitations](/docs/environments/#limitations). |
+| "This version of KeyVault does not support this command. Update KeyVault and try again." | Update KeyVault to match the tool. |
 | "Two variable names differ only in case, which Windows treats as one." | Rename one of the variables. |
-| "Unlock Keyguard and try again." | Unlock the vault, then run the command again. |
+| "Unlock KeyVault and try again." | Unlock the vault, then run the command again. |
 | "You don't have permission to read this environment." | The environment is in a collection that hides passwords. Ask an organization admin to change the collection's permissions. |

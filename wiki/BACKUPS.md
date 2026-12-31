@@ -1,6 +1,6 @@
 # Backups
 
-Automatic backups are change-triggered. Keyguard marks the backup state dirty
+Automatic backups are change-triggered. KeyVault marks the backup state dirty
 when vault data changes. The scheduler waits a few seconds before starting a backup so a burst of changes can
 be captured in one snapshot. You can also start a manual backup with **Run backup
 now**.
@@ -34,9 +34,9 @@ backup runs.
 
 Each file under `indexes/` is an immutable full index generation. An index has
 its own id and parent index ids so concurrent writes at the same generation can
-be merged by a later backup run. On repository open, Keyguard uses the newest
+be merged by a later backup run. On repository open, KeyVault uses the newest
 generation that has at least one readable index. If multiple readable indexes
-exist in that generation, Keyguard merges their snapshot and blob catalogs
+exist in that generation, KeyVault merges their snapshot and blob catalogs
 before writing the next generation. Lower generations are ignored once a newer
 readable generation exists, so snapshots or blobs referenced only by a raced
 older generation may later be treated as garbage.

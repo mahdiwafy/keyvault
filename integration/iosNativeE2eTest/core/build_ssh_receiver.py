@@ -16,7 +16,7 @@ import subprocess
 
 from lib import session
 
-BUNDLE = "com.artemchep.keyguard.ios.e2e.sshreceiver"
+BUNDLE = "com.mahdiwafy.keyvault.ios.e2e.sshreceiver"
 SOURCE = session.HARNESS / "SSHReceiver" / "ReceiverApp.swift"
 
 
@@ -41,7 +41,7 @@ def build():
         CFBundlePackageType="APPL", CFBundleVersion="1", CFBundleShortVersionString="1.0",
         MinimumOSVersion="18.0", CFBundleSupportedPlatforms=["iPhoneSimulator"],
         UIDeviceFamily=[1, 2], UILaunchScreen={},
-        CFBundleURLTypes=[dict(CFBundleURLName="keyguard-e2e-owned-ssh",
+        CFBundleURLTypes=[dict(CFBundleURLName="keyvault-e2e-owned-ssh",
             CFBundleTypeRole="Viewer", CFBundleURLSchemes=["ssh"])])
     (app / "Info.plist").write_bytes(plistlib.dumps(info))
     sdk = run("xcrun", "--sdk", "iphonesimulator", "--show-sdk-path")

@@ -1,4 +1,4 @@
-//! The stream of a browser extension. Its connector, `keyguard-browser-host`,
+//! The stream of a browser extension. Its connector, `keyvault-browser-host`,
 //! opens one with a `browser` frame. Once the agent answers `{"ok":true}`, the
 //! connection carries opaque frames of at most
 //! [`BROWSER_MAX_FRAME`](crate::frame::BROWSER_MAX_FRAME) bytes in both
@@ -15,11 +15,11 @@ use std::{
 
 /// The connector's executable, without the `.exe` of Windows. It is
 /// bundled next to the CLI agent, under this name in both channels.
-pub const HOST_EXECUTABLE: &str = "keyguard-browser-host";
+pub const HOST_EXECUTABLE: &str = "keyvault-browser-host";
 
 /// Marks a development build of the desktop app, next to its bundled
 /// executables. Release builds never bundle it.
-pub const DEV_BUILD_MARKER: &str = "keyguard-dev-build";
+pub const DEV_BUILD_MARKER: &str = "keyvault-dev-build";
 
 /// The Chromium extensions that may start the release connector: the
 /// Chrome Web Store listing, which Brave, Vivaldi and Opera install from
@@ -41,9 +41,9 @@ pub const DEV_EXTENSION_ORIGIN: &str = "chrome-extension://ngjnjkolmoemeghbpilke
 /// The Firefox add-on, by its `browser_specific_settings.gecko.id`. Its
 /// development build has the same ID, so the host's name is what keeps the
 /// channels apart.
-pub const FIREFOX_EXTENSIONS: &[&str] = &["browser@keyguard.dev"];
+pub const FIREFOX_EXTENSIONS: &[&str] = &["keyvault@mahdiwafy.my.id"];
 
-/// Which registration of the connector a build of Keyguard uses. A
+/// Which registration of the connector a build of KeyVault uses. A
 /// development build keeps its own data and agent, so it registers under its
 /// own names: otherwise each build would overwrite the other's registration,
 /// and the extension would reach the wrong agent.
@@ -60,8 +60,8 @@ impl Channel {
     /// `connectNative`.
     pub const fn host_name(self) -> &'static str {
         match self {
-            Self::Production => "com.artemchep.keyguard",
-            Self::Dev => "com.artemchep.keyguard.dev",
+            Self::Production => "com.mahdiwafy.keyvault",
+            Self::Dev => "com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id",
         }
     }
 
@@ -71,7 +71,7 @@ impl Channel {
     pub const fn host_copy(self) -> &'static str {
         match self {
             Self::Production => HOST_EXECUTABLE,
-            Self::Dev => "keyguard-browser-host-dev",
+            Self::Dev => "keyvault-browser-host-dev",
         }
     }
 
@@ -80,8 +80,8 @@ impl Channel {
     /// listens next to the copy there.
     pub const fn host_socket(self) -> &'static str {
         match self {
-            Self::Production => "keyguard-browser-host.sock",
-            Self::Dev => "keyguard-browser-host-dev.sock",
+            Self::Production => "keyvault-browser-host.sock",
+            Self::Dev => "keyvault-browser-host-dev.sock",
         }
     }
 
@@ -388,7 +388,7 @@ mod tests {
     fn chromium_origins_and_firefox_ids_are_valid() {
         for origin in [
             CHROME,
-            "keyguard@artemchep.com",
+            "keyvault@mahdiwafy.my.id",
             "{8a3b1c2d-4e5f-6a7b-8c9d-0e1f2a3b4c5d}",
             &"a".repeat(MAX_FIREFOX_EXTENSION_ID),
         ] {
@@ -448,12 +448,12 @@ mod tests {
     #[test]
     fn each_channel_has_names_of_its_own() {
         let [production, dev] = Channel::ALL;
-        assert_eq!(production.host_name(), "com.artemchep.keyguard");
-        assert_eq!(dev.host_name(), "com.artemchep.keyguard.dev");
+        assert_eq!(production.host_name(), "com.mahdiwafy.keyvault");
+        assert_eq!(dev.host_name(), "com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id");
         assert_eq!(production.host_copy(), HOST_EXECUTABLE);
-        assert_eq!(dev.host_copy(), "keyguard-browser-host-dev");
-        assert_eq!(production.host_socket(), "keyguard-browser-host.sock");
-        assert_eq!(dev.host_socket(), "keyguard-browser-host-dev.sock");
+        assert_eq!(dev.host_copy(), "keyvault-browser-host-dev");
+        assert_eq!(production.host_socket(), "keyvault-browser-host.sock");
+        assert_eq!(dev.host_socket(), "keyvault-browser-host-dev.sock");
         assert_eq!(production.websocket_port(), 27584);
         assert_eq!(dev.websocket_port(), 27585);
         for channel in Channel::ALL {
@@ -464,10 +464,10 @@ mod tests {
         }
         for other in [
             "",
-            "keyguard",
-            "keyguard-browser-host.exe",
-            "keyguard-browser-host.sock",
-            "keyguard-browser-host-dev.sock",
+            "keyvault",
+            "keyvault-browser-host.exe",
+            "keyvault-browser-host.sock",
+            "keyvault-browser-host-dev.sock",
         ] {
             assert_eq!(Channel::of_copy(other.as_ref()), None, "{other}");
         }

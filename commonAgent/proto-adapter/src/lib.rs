@@ -5,11 +5,11 @@ pub use unix::{caller_from_unix_stream, proto_authorization};
 
 #[cfg(unix)]
 mod unix {
-    use keyguard_agent_identity::caller_guard::CallerGuard;
-    use keyguard_agent_identity::caller_identity::{
+    use keyvault_agent_identity::caller_guard::CallerGuard;
+    use keyvault_agent_identity::caller_identity::{
         self as shared, CallerAuthorization, CallerAuthorizationSubject, CallerIdentity,
     };
-    use keyguard_agent_proto::{
+    use keyvault_agent_proto::{
         CallerAuthorization as ProtoCallerAuthorization,
         CallerAuthorizationSubject as ProtoCallerAuthorizationSubject,
         CallerIdentity as ProtoCallerIdentity,
@@ -68,9 +68,9 @@ mod unix {
 
     #[cfg(test)]
     mod tests {
-        use keyguard_agent_identity::caller_identity::CallerAuthorizationEvidenceSource;
-        use keyguard_agent_identity::VerifiedSubjectKind;
-        use keyguard_agent_proto::{
+        use keyvault_agent_identity::caller_identity::CallerAuthorizationEvidenceSource;
+        use keyvault_agent_identity::VerifiedSubjectKind;
+        use keyvault_agent_proto::{
             CallerAuthorizationEvidenceSource as ProtoEvidenceSource,
             CallerAuthorizationSubjectKind as ProtoSubjectKind,
         };

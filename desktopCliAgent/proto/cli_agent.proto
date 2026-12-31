@@ -1,13 +1,13 @@
 syntax = "proto3";
 
-// The private channel between Keyguard and its CLI agent. The agent opens a
+// The private channel between KeyVault and its CLI agent. The agent opens a
 // connection per request: it authenticates, then sends the request. The
-// public socket of the `keyguard` CLI and of MCP stays JSON; the agent
+// public socket of the `keyvault` CLI and of MCP stays JSON; the agent
 // translates its requests into these messages.
 //
 // Kotlin mirrors this schema in CliAgentMessages.kt. Both test suites check
 // the encodings in fixtures/.
-package keyguard.cliagent;
+package keyvault.cliagent;
 
 // The caller and handshake messages are shared with the SSH and GPG agents:
 // commonAgent/proto.
@@ -18,7 +18,7 @@ message Request {
   oneof request {
     // The first request of every connection. A rejected one is answered
     // with `success` false, and the app closes the connection.
-    keyguard.agent.AuthenticateRequest authenticate = 1;
+    keyvault.agent.AuthenticateRequest authenticate = 1;
     ManageRequest manage = 2;
     MountsRequest mounts = 3;
     WatchMountsRequest watch_mounts = 4;
@@ -37,7 +37,7 @@ message Request {
 
 message Response {
   oneof response {
-    keyguard.agent.AuthenticateResponse authenticate = 1;
+    keyvault.agent.AuthenticateResponse authenticate = 1;
     ManageResponse manage = 2;
     // Answers both `mounts` and `watch_mounts`.
     MountsResponse mounts = 3;
@@ -59,7 +59,7 @@ message ErrorResponse {
 
 // Environment management of an MCP client. Never answered with values.
 message ManageRequest {
-  keyguard.agent.CallerIdentity caller = 1;
+  keyvault.agent.CallerIdentity caller = 1;
   // A fresh random identity of the public connection, 32 bytes. An MCP
   // client keeps its approvals for as long as it keeps the connection.
   bytes connection_id = 2;
@@ -206,11 +206,11 @@ message ResolveMountResponse {
   bytes content = 2;
 }
 
-// A command of the `keyguard` CLI. The agent validates the request of the
+// A command of the `keyvault` CLI. The agent validates the request of the
 // public frame, then passes it on as JSON, so that a new command needs no
 // change to this schema or to the agent.
 message CliRequest {
-  keyguard.agent.CallerIdentity caller = 1;
+  keyvault.agent.CallerIdentity caller = 1;
   // The `command` of the public frame, such as `run`.
   string command = 2;
   // The validated request of the command, as JSON. Can hold values.
@@ -225,7 +225,7 @@ message CliResponse {
 }
 
 // Opens the stream of a browser extension: for the browser connector
-// `keyguard-browser-host` that its browser started, or for the agent's
+// `keyvault-browser-host` that its browser started, or for the agent's
 // WebSocket listener. Answered with `browser_open`, or with an error such as
 // `integration_disabled` or `too_many_sessions`.
 //
@@ -242,7 +242,7 @@ message CliResponse {
 message BrowserOpenRequest {
   // The browser: the process that started the connector, for display only.
   // Unset when the agent can't find that process, and over WebSocket.
-  keyguard.agent.CallerIdentity caller = 1;
+  keyvault.agent.CallerIdentity caller = 1;
   // The extension. Over native messaging, as the connector names it:
   // `chrome-extension://<id>/` for a Chromium browser, or the ID of a
   // Firefox extension. Over WebSocket, the `Origin` header verbatim,

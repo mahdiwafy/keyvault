@@ -1,6 +1,6 @@
-# Keyguard relay
+# KeyVault relay
 
-The relay helps Keyguard devices sync with each other:
+The relay helps KeyVault devices sync with each other:
 
 - Puts linked devices in WebSocket rooms, so they can find each other and exchange WebRTC offers, answers and ICE candidates.
 - Forwards encrypted frames between devices, including when forwarding opens before WebRTC.
@@ -25,7 +25,7 @@ The same binary can also relay QR-initiated passkey requests between Android and
 
 Devices encrypt frame contents and stored items end to end, so the relay can't read them. It never sees vault items, passwords, keys or device names.
 
-A relay can still stop devices from syncing, or drop stored items. On Android and desktop, a malicious relay can also send WebSocket messages large enough to make Keyguard run out of memory. Use a relay you trust.
+A relay can still stop devices from syncing, or drop stored items. On Android and desktop, a malicious relay can also send WebSocket messages large enough to make KeyVault run out of memory. Use a relay you trust.
 
 coturn sees the IP addresses of devices that use TURN and logs them.
 
@@ -78,9 +78,9 @@ Devices connect to `wss://relay.example.com/v1/ws` and fetch ICE servers from `h
 To run the relay alone, without TURN:
 
 ```sh
-docker build -t keyguard-relay .
-docker run -d --name keyguard-relay -p 127.0.0.1:7400:7400 \
-  -e STUN_URLS=stun:stun.example.com:3478 keyguard-relay
+docker build -t keyvault-relay .
+docker run -d --name keyvault-relay -p 127.0.0.1:7400:7400 \
+  -e STUN_URLS=stun:stun.example.com:3478 keyvault-relay
 ```
 
 The image holds one static binary on `distroless/static` and runs as a non-root user. `docker build --platform linux/amd64` or `linux/arm64` picks the architecture.
@@ -94,8 +94,8 @@ to recreate the container with the new environment.
 For a dedicated deployment, run the same image without TURN or storage, bind
 its port to loopback and proxy only `/cable/*` to it.
 
-1. Choose an ID from 256 to 65535 in Keyguard under **Relay server → Custom**.
-   Check that you control the hostname Keyguard derives from the ID.
+1. Choose an ID from 256 to 65535 in KeyVault under **Relay server → Custom**.
+   Check that you control the hostname KeyVault derives from the ID.
    Both devices use that exact name, including the `cable.` prefix.
 2. Point the hostname at your TLS proxy, directly or with a CNAME. Serve a
    valid certificate for the derived hostname on port 443. Keep request paths
@@ -131,7 +131,7 @@ An invalid value stops the relay with exit code 2 before it listens. Error messa
 | `RELAY_TOKEN` | unset | Shared token for `/v1/ws`, `/v1/ice-servers` and `/v1/mailbox`, at least 16 characters from `A-Z a-z 0-9 - . _ ~`. Unset makes the relay public. |
 | `RELAY_CABLE_ENABLED` | `false` | Set to `true` to enable public FIDO hybrid QR tunnels. The sync token does not apply. |
 | `RELAY_CABLE_MAX_CONNS` | `256` | Maximum passkey WebSockets including pending upgrades, 2 to 1000000. Each phone reserves room for a browser, so the default allows 128 tunnels. |
-| `RELAY_MAX_ROOM_PEERS` | `4` | Peers per room. Keyguard rooms hold two devices; the rest leaves room for a reconnecting device. |
+| `RELAY_MAX_ROOM_PEERS` | `4` | Peers per room. KeyVault rooms hold two devices; the rest leaves room for a reconnecting device. |
 | `RELAY_MSGS_PER_SEC` | `50` | Messages per second per connection. |
 | `RELAY_BYTES_PER_SEC` | `2097152` | Bytes per second per connection. At least `65536`, one message of the largest size, or `262144` with storage on, so a blob uploads in about a minute. Bytes read from the socket get the same budget plus 14 bytes of framing per message of `RELAY_MSGS_PER_SEC`. |
 | `RELAY_MAX_CONNS_PER_IP` | `32` | WebSocket connections per client address. HTTP connections that aren't WebSockets yet count separately against the same number. |
@@ -153,7 +153,7 @@ An invalid value stops the relay with exit code 2 before it listens. Error messa
 | `STUN_URLS` | unset | Comma-separated `stun:` or `stuns:` URLs. |
 | `TURN_URLS` | unset | Comma-separated `turn:` or `turns:` URLs. Needs `TURN_SECRET`. |
 | `TURN_SECRET` | unset | coturn's `static-auth-secret`, 32 to 256 characters from `A-Z a-z 0-9 + / = - . _ ~`, without whitespace. Needs `TURN_URLS`. |
-| `TURN_TTL_SECONDS` | `7200` | TURN credential lifetime, 60 to 86400. Keyguard moves a connection relayed through TURN to a new one at 90% of it. |
+| `TURN_TTL_SECONDS` | `7200` | TURN credential lifetime, 60 to 86400. KeyVault moves a connection relayed through TURN to a new one at 90% of it. |
 | `TRUST_PROXY` | unset | Comma-separated proxy addresses or CIDR ranges. See below. |
 | `RELAY_MAILBOX_DIR` | unset | Data directory for [storage](#storage), an absolute path. Unset turns storage off. |
 | `RELAY_MAILBOX_MAX_BYTES` | `4294967296` (4 GiB) | Stored bytes on the relay, at least `17825792`. |
@@ -165,8 +165,8 @@ An invalid value stops the relay with exit code 2 before it listens. Error messa
 | `RELAY_MAILBOX_REQUESTS_PER_MINUTE` | `120` | Mailbox request units per minute per client address. At least `4` to fit a full list or delete batch. |
 | `RELAY_MAILBOX_UPLOAD_BYTES_PER_MINUTE` | `67108864` (64 MiB) | Uploaded bytes per minute per client address, at least `17825792`. |
 | `RELAY_MAILBOX_QUEUE_PERCENT` | `50` | Percent of the byte and item limits that queue items may hold together, 1 to 90. The limits in effect count, which shrink with free disk space. Past half of this share in stored items, new queue items live shorter. Past 80% each network gets a fair part. See Storage. |
-| `RELAY_MAILBOX_QUEUE_MIN_TTL_SECONDS` | `172800` (2 days) | Shortest lifetime the relay cuts queue items to as the share fills, 3600 to 2592000. Queue items may live this long even when `RELAY_MAILBOX_TTL_SECONDS` is shorter. Keyguard leaves lost items again about daily, so keep it above a day. |
-| `RUST_LOG` | `info` | Log filter, for example `debug` or `keyguard_relay=debug`. |
+| `RELAY_MAILBOX_QUEUE_MIN_TTL_SECONDS` | `172800` (2 days) | Shortest lifetime the relay cuts queue items to as the share fills, 3600 to 2592000. Queue items may live this long even when `RELAY_MAILBOX_TTL_SECONDS` is shorter. KeyVault leaves lost items again about daily, so keep it above a day. |
+| `RUST_LOG` | `info` | Log filter, for example `debug` or `keyvault_relay=debug`. |
 
 `docker-compose.yml` passes every variable above to the relay except `RELAY_BIND`, which must match its port mapping. It sets `RELAY_MAILBOX_DIR` to `/data` unless `.env` sets it; an empty value turns storage off. The container is read-only but for the `mailbox` volume at `/data`, so keep the directory there or under it. It also reads `TURN_REALM` (coturn's realm, usually the TURN host name) and the optional `TURN_EXTERNAL_IP` (see coturn below).
 
@@ -216,7 +216,7 @@ location / {
 }
 ```
 
-Behind a proxy, every request comes from the proxy's address. Set `TRUST_PROXY` to that address, and the relay reads `X-Forwarded-For` from the right: the first entry that isn't a `TRUST_PROXY` address is the client. The proxy must replace the header, not append to it: a client inside a `TRUST_PROXY` range, such as a LAN or VPN address in `172.16.0.0/12`, could otherwise put any address before its own. Caddy replaces it by default, and the nginx example sets it to `$remote_addr`. Behind a CDN in front of nginx, let nginx take the client from the CDN with `set_real_ip_from` and `real_ip_header X-Forwarded-For`, so `$remote_addr` is the client. It ignores the header on connections from other addresses. A request from the proxy without a usable entry counts under the proxy's own address, and the relay logs a warning the first time. Through the Docker port mapping, the proxy connects from the Compose network gateway. With Docker's default address pools it is inside `172.16.0.0/12`, and `docker network inspect keyguard-relay_default` shows it. The port is bound to loopback, so only processes on the host can reach it.
+Behind a proxy, every request comes from the proxy's address. Set `TRUST_PROXY` to that address, and the relay reads `X-Forwarded-For` from the right: the first entry that isn't a `TRUST_PROXY` address is the client. The proxy must replace the header, not append to it: a client inside a `TRUST_PROXY` range, such as a LAN or VPN address in `172.16.0.0/12`, could otherwise put any address before its own. Caddy replaces it by default, and the nginx example sets it to `$remote_addr`. Behind a CDN in front of nginx, let nginx take the client from the CDN with `set_real_ip_from` and `real_ip_header X-Forwarded-For`, so `$remote_addr` is the client. It ignores the header on connections from other addresses. A request from the proxy without a usable entry counts under the proxy's own address, and the relay logs a warning the first time. Through the Docker port mapping, the proxy connects from the Compose network gateway. With Docker's default address pools it is inside `172.16.0.0/12`, and `docker network inspect keyvault-relay_default` shows it. The port is bound to loopback, so only processes on the host can reach it.
 
 With `RELAY_TOKEN` set, sync clients send `Authorization: Bearer <token>` or `?token=<token>`. Keep query strings out of the proxy's access logs.
 
@@ -228,15 +228,15 @@ For Prometheus running on the host:
 
 ```yaml
 scrape_configs:
-  - job_name: keyguard-relay
+  - job_name: keyvault-relay
     static_configs:
       - targets: ['127.0.0.1:7401']
-  - job_name: keyguard-turn
+  - job_name: keyvault-turn
     static_configs:
       - targets: ['127.0.0.1:9641']
 ```
 
-Relay metrics have the `keyguard_relay_` prefix:
+Relay metrics have the `keyvault_relay_` prefix:
 
 | Metric | Meaning |
 |---|---|
@@ -259,7 +259,7 @@ Relay metrics have the `keyguard_relay_` prefix:
 | `mailbox_evictions_total` | Items retired on expiry (`expired`), for disk space (`pressure`) or for the item cap (`items`). Retrying a deletion does not count again. |
 | `mailbox_write_failures_total` | Uploads that failed to create, write, sync or rename their file. |
 
-Counters reset on restart. Prometheus retains history and handles resets with `rate()` and `increase()`. For example, `rate(keyguard_relay_websocket_sent_bytes_total[5m])` gives outgoing message bytes per second by format. These are application message bytes, without WebSocket, TLS or network overhead, and successful writes do not prove delivery to the peer. Direct WebRTC traffic bypasses the relay; measure TURN traffic with coturn. Labels never include addresses, room ids, peer ids, item ids, tickets, credentials or device names. Leave coturn's username labels disabled.
+Counters reset on restart. Prometheus retains history and handles resets with `rate()` and `increase()`. For example, `rate(keyvault_relay_websocket_sent_bytes_total[5m])` gives outgoing message bytes per second by format. These are application message bytes, without WebSocket, TLS or network overhead, and successful writes do not prove delivery to the peer. Direct WebRTC traffic bypasses the relay; measure TURN traffic with coturn. Labels never include addresses, room ids, peer ids, item ids, tickets, credentials or device names. Leave coturn's username labels disabled.
 
 For operating costs, compare host egress with WebSocket message bytes, HTTP mailbox response bytes at the reverse proxy and TURN traffic at coturn. `mailbox_bytes` measures stored data. `mailbox_requests_total` counts requests. Neither measures download volume. Host totals also include protocol overhead and any other services on the host.
 
@@ -285,7 +285,7 @@ The relay mints credentials the way coturn's `use-auth-secret` mode expects them
 - `username` is `<expiry as Unix seconds>:<16 hex characters>`. The hex part is the same for every credential of one client address, so coturn's `user-quota` counts allocations per address. It is an HMAC of the address with a key the relay draws at start, so it doesn't reveal the address.
 - `credential` is `base64(HMAC-SHA1(TURN_SECRET, username))`.
 
-coturn checks the signature and the expiry, on every refresh of an allocation too: a relayed connection drops once its credential expires. Keyguard reconnects with a fresh one before that. The secret never leaves the two servers. A credential can't be revoked on its own. Changing `TURN_SECRET` on both sides invalidates all of them.
+coturn checks the signature and the expiry, on every refresh of an allocation too: a relayed connection drops once its credential expires. KeyVault reconnects with a fresh one before that. The secret never leaves the two servers. A credential can't be revoked on its own. Changing `TURN_SECRET` on both sides invalidates all of them.
 
 The template:
 
@@ -297,7 +297,7 @@ The template:
 
 If the host has a private address behind 1:1 NAT, as on AWS or GCP, set `TURN_EXTERNAL_IP` to the public address.
 
-For `turns:` on 5349, mount a certificate into the container, set `cert` and `pkey` in the template, remove `no-tls` and add a `turns:` URL to `TURN_URLS`. Keyguard apps use `turn:` URLs over UDP only and skip `turns:` and `?transport=tcp`, so TLS only helps other WebRTC clients.
+For `turns:` on 5349, mount a certificate into the container, set `cert` and `pkey` in the template, remove `no-tls` and add a `turns:` URL to `TURN_URLS`. KeyVault apps use `turn:` URLs over UDP only and skip `turns:` and `?transport=tcp`, so TLS only helps other WebRTC clients.
 
 coturn 4.18 keeps its admin CLI, DTLS and RFC 5780 NAT discovery off by default. The old `no-cli` and `no-dtls` options are deprecated and log errors, so the template leaves them out.
 
@@ -468,8 +468,8 @@ Errors are `{"t":"err","code":"<code>"}`. When `room_full`, `rate_limited` or `t
 | Header | Value |
 |---|---|
 | `Authorization` | `Bearer <token>`, when the relay has `RELAY_TOKEN`. |
-| `X-Keyguard-Ticket` | The ticket from `joined`, live as for `/v1/ice-servers`. 32 hex. A queue request takes the ticket from `welcome` or `joined` while its connection is open and has sent a frame or answered a relay ping in the last 5 minutes, in a room or not. |
-| `X-Keyguard-Item` | The item id, or the name of a queue slot, 64 hex. It is a capability, so it goes in a header: proxies log URLs. |
+| `X-KeyVault-Ticket` | The ticket from `joined`, live as for `/v1/ice-servers`. 32 hex. A queue request takes the ticket from `welcome` or `joined` while its connection is open and has sent a frame or answered a relay ping in the last 5 minutes, in a room or not. |
+| `X-KeyVault-Item` | The item id, or the name of a queue slot, 64 hex. It is a capability, so it goes in a header: proxies log URLs. |
 
 Route HTTP mailbox requests to the relay process that issued the ticket on its
 WebSocket. Tickets live in memory and a restart ends them. The relay checks the
@@ -477,8 +477,8 @@ ticket at admission. An admitted request can finish after its WebSocket closes.
 
 A state item holds up to 1,048,576 bytes and a blob up to 17,825,792 bytes. These caps are part of the protocol. An item exists under one kind.
 
-- `PUT` stores the body in place of the item. It needs `Content-Length` within the cap and `X-Keyguard-Tag`, 32 hex the relay stores as is. `X-Keyguard-Ttl` asks for a lifetime in seconds, from 60 to `RELAY_MAILBOX_TTL_SECONDS`; without it, the item gets the longest. It answers `204` with `X-Keyguard-Expires` in Unix seconds. A replaced item counts toward the address that replaced it. With `If-None-Match: *`, a live item is kept and the answer is `412`, before any of the body is read: the devices of a group write each shared blob once.
-- `GET` answers `200` with the body, `X-Keyguard-Tag`, `X-Keyguard-Expires`, `ETag` and `Accept-Ranges: bytes`. With `If-None-Match` set to the item's tag, quoted or not, it answers `304`.
+- `PUT` stores the body in place of the item. It needs `Content-Length` within the cap and `X-KeyVault-Tag`, 32 hex the relay stores as is. `X-KeyVault-Ttl` asks for a lifetime in seconds, from 60 to `RELAY_MAILBOX_TTL_SECONDS`; without it, the item gets the longest. It answers `204` with `X-KeyVault-Expires` in Unix seconds. A replaced item counts toward the address that replaced it. With `If-None-Match: *`, a live item is kept and the answer is `412`, before any of the body is read: the devices of a group write each shared blob once.
+- `GET` answers `200` with the body, `X-KeyVault-Tag`, `X-KeyVault-Expires`, `ETag` and `Accept-Ranges: bytes`. With `If-None-Match` set to the item's tag, quoted or not, it answers `304`.
 - `GET` with `Range: bytes=N-` resumes a download. It answers `206` with the body from byte `N` and `Content-Range`, or `416` with `Content-Range: bytes */<length>` when `N` is at or past the end. With `If-Range` other than the item's `ETag`, or another range form, it answers `200` with the whole body. `If-None-Match` is checked first.
 - `ETag` is `"<created>-<length>"`: the upload time in Unix seconds and the body length, both in lowercase hex. An item uploaded again in a later second gets a new `ETag`.
 - `HEAD` answers like `GET`, without the body. It ignores `Range`.
@@ -486,12 +486,12 @@ A state item holds up to 1,048,576 bytes and a blob up to 17,825,792 bytes. Thes
 
 A queue slot holds many items until the receiver deletes them. Devices derive the slot's name from a secret they share. One device adds items, the other lists, fetches and deletes them. An item holds up to 262,144 bytes, and a slot up to 64 items and 4,194,304 bytes. These caps are part of the protocol. An item's entry is the first 16 bytes of the SHA-256 of its body, 32 hex. Slots are apart from state and blob items with the same 64 hex, and from each other.
 
-- `PUT /v1/mailbox/queue` adds the body to the slot. It needs `Content-Length` within the cap, and takes `X-Keyguard-Ttl` as above. `X-Keyguard-Tag` gets `400`. It answers `204` with `X-Keyguard-Entry` and `X-Keyguard-Expires`. The lifetime starts once the body is in and the item is stored. The lifetime's cap differs from the other kinds, see Storage. Items list in the order they were stored.
+- `PUT /v1/mailbox/queue` adds the body to the slot. It needs `Content-Length` within the cap, and takes `X-KeyVault-Ttl` as above. `X-KeyVault-Tag` gets `400`. It answers `204` with `X-KeyVault-Entry` and `X-KeyVault-Expires`. The lifetime starts once the body is in and the item is stored. The lifetime's cap differs from the other kinds, see Storage. Items list in the order they were stored.
 - `GET /v1/mailbox/queue` answers `200` with `{"items":[{"entry":"<32 hex>","length":<bytes>,"expires":<Unix seconds>}]}`, oldest first. Expired items are left out. A slot nobody used lists as empty.
-- `GET /v1/mailbox/queue/<entry>` answers `200` with the body, `Content-Length` and `X-Keyguard-Expires`. An item whose file is gone, short, or no longer matches its entry is deleted, and the answer is `404`. Downloads in flight hold at most 64 MiB of queue bodies in memory; past that, a fetch gets `503 rate_limited` with `Retry-After: 1`.
+- `GET /v1/mailbox/queue/<entry>` answers `200` with the body, `Content-Length` and `X-KeyVault-Expires`. An item whose file is gone, short, or no longer matches its entry is deleted, and the answer is `404`. Downloads in flight hold at most 64 MiB of queue bodies in memory; past that, a fetch gets `503 rate_limited` with `Retry-After: 1`.
 - `DELETE /v1/mailbox/queue/<entry>` answers `204`, also for an item that is gone. If the file can't be deleted, it answers `503` and the item stays.
 
-Two batches take many slots or items in one request. Both are `POST` with a JSON body of at most 65,536 bytes and its `Content-Length`, and the ticket and token as above; they need no `X-Keyguard-Item`, since the slot names travel in the body. Don't log or keep the bodies of `/v1/mailbox` requests in a proxy: they hold capabilities. A request that names a slot or an item twice, or none, gets `400`; a larger body gets `413`. A batch costs one mailbox request per 32 slots it lists, or per 64 items it deletes, rounded up. A batch the allowance can't pay gets `429` or `503` with `Retry-After`. When the relay refuses the batch after admission, the delay accounts for the full cost of the next attempt.
+Two batches take many slots or items in one request. Both are `POST` with a JSON body of at most 65,536 bytes and its `Content-Length`, and the ticket and token as above; they need no `X-KeyVault-Item`, since the slot names travel in the body. Don't log or keep the bodies of `/v1/mailbox` requests in a proxy: they hold capabilities. A request that names a slot or an item twice, or none, gets `400`; a larger body gets `413`. A batch costs one mailbox request per 32 slots it lists, or per 64 items it deletes, rounded up. A batch the allowance can't pay gets `429` or `503` with `Retry-After`. When the relay refuses the batch after admission, the delay accounts for the full cost of the next attempt.
 
 - `POST /v1/mailbox/queue/list` takes `{"slots":["<64 hex>",...]}`, up to 128 slots, and answers `200` with `{"slots":[{"items":[...]},...]}`: each slot's listing as `GET /v1/mailbox/queue` gives it, in the order asked.
 - `POST /v1/mailbox/queue/delete` takes `{"items":[{"slot":"<64 hex>","entry":"<32 hex>"},...]}`, up to 256 items, and answers `200` with `{"failed":[i,...]}`. An item that is gone counts as deleted.

@@ -18,7 +18,7 @@ Moving the connected-apps screen requires a later optional settings contribution
 
 Wear includes neither IPC module. `:wearApp:checkOptionalFeatureDependencies` verifies every
 production compile/runtime classpath, and `:wearApp:checkOptionalFeatureManifests` verifies
-that components and activity-alias targets in `com.artemchep.keyguard.android.ipc` and its
+that components and activity-alias targets in `com.mahdiwafy.keyvault.android.ipc` and its
 subpackages are absent from every production merged manifest. It fails if no variants are checked.
 
 Run provider and presentation tests with:

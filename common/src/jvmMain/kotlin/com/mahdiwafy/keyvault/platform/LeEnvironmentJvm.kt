@@ -1,0 +1,5 @@
+package com.mahdiwafy.keyvault.platform
+
+actual object LeEnvironment {
+    actual fun getenv(name: String): String? = System.getenv(name)
+}

@@ -1,4 +1,4 @@
-//! `keyguard-relay`: reads its configuration from the environment and serves
+//! `keyvault-relay`: reads its configuration from the environment and serves
 //! until SIGINT or SIGTERM. An invalid configuration exits with code 2 before
 //! listening.
 
@@ -6,7 +6,7 @@ use std::io::IsTerminal;
 use std::process::ExitCode;
 use std::time::Duration;
 
-use keyguard_relay::Config;
+use keyvault_relay::Config;
 use tokio::net::TcpListener;
 use tracing_subscriber::EnvFilter;
 use tracing_subscriber::filter::LevelFilter;
@@ -19,7 +19,7 @@ fn main() -> ExitCode {
     let runtime = match tokio::runtime::Runtime::new() {
         Ok(runtime) => runtime,
         Err(error) => {
-            eprintln!("keyguard-relay: cannot start the runtime: {error}");
+            eprintln!("keyvault-relay: cannot start the runtime: {error}");
             return ExitCode::FAILURE;
         }
     };
@@ -36,7 +36,7 @@ async fn run() -> ExitCode {
     {
         Ok(filter) => filter,
         Err(error) => {
-            eprintln!("keyguard-relay: RUST_LOG is invalid: {error}");
+            eprintln!("keyvault-relay: RUST_LOG is invalid: {error}");
             return ExitCode::from(2);
         }
     };
@@ -48,14 +48,14 @@ async fn run() -> ExitCode {
     let config = match Config::from_env() {
         Ok(config) => config,
         Err(error) => {
-            eprintln!("keyguard-relay: {error}");
+            eprintln!("keyvault-relay: {error}");
             return ExitCode::from(2);
         }
     };
     let listener = match TcpListener::bind(config.bind).await {
         Ok(listener) => listener,
         Err(error) => {
-            eprintln!("keyguard-relay: cannot listen on {}: {error}", config.bind);
+            eprintln!("keyvault-relay: cannot listen on {}: {error}", config.bind);
             return ExitCode::FAILURE;
         }
     };
@@ -66,7 +66,7 @@ async fn run() -> ExitCode {
                 Some(listener)
             }
             Err(error) => {
-                eprintln!("keyguard-relay: cannot listen for metrics on {bind}: {error}");
+                eprintln!("keyvault-relay: cannot listen for metrics on {bind}: {error}");
                 return ExitCode::FAILURE;
             }
         }
@@ -94,7 +94,7 @@ async fn run() -> ExitCode {
         ice_ticketless_per_minute = config.ice_ticketless_per_minute,
         ice_total_per_minute = config.ice_total_per_minute,
         mailbox = config.mailbox.is_some(),
-        "keyguard-relay listening",
+        "keyvault-relay listening",
     );
     if let Some(mailbox) = &config.mailbox {
         tracing::info!(
@@ -110,8 +110,8 @@ async fn run() -> ExitCode {
             "relay storage on",
         );
     }
-    keyguard_relay::serve(listener, metrics_listener, config, shutdown_signal()).await;
-    tracing::info!("keyguard-relay stopped");
+    keyvault_relay::serve(listener, metrics_listener, config, shutdown_signal()).await;
+    tracing::info!("keyvault-relay stopped");
     ExitCode::SUCCESS
 }
 

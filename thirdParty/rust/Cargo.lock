@@ -838,7 +838,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "keyguard-crypto-sensitive"
+name = "keyvault-crypto-sensitive"
 version = "0.1.0"
 dependencies = [
  "aws-lc-sys",
@@ -1596,7 +1596,7 @@ dependencies = [
  "dsa",
  "ed25519-dalek",
  "hex-literal",
- "keyguard-crypto-sensitive",
+ "keyvault-crypto-sensitive",
  "num-bigint-dig",
  "p256",
  "p384",

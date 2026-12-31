@@ -7,7 +7,7 @@ use crate::ffi;
 use std::ffi::c_char;
 use std::ptr;
 
-const BIOMETRIC_ID: &str = "com.artemchep.keyguard.biometric-unlock";
+const BIOMETRIC_ID: &str = "com.mahdiwafy.keyvault.biometric-unlock";
 
 pub(crate) fn add_password(_id: *const c_char, _password: *const c_char) -> bool {
     false

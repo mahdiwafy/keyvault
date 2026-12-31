@@ -246,16 +246,16 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 件の添付ファイル</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="other">最初の <xliff:g id="count" example="50">%1$d</xliff:g> 件のログイン情報を表示しています。残りは Keyguard で確認してください。</item>
+        <item quantity="other">最初の <xliff:g id="count" example="50">%1$d</xliff:g> 件のログイン情報を表示しています。残りは KeyVault で確認してください。</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="other">最初の <xliff:g id="count" example="20">%1$d</xliff:g> 件のログイン情報を表示しています。検索ワードを追加して絞り込んでください。</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="other">Keyguard デスクトップアプリで、設定 → 自動入力 → ブラウザー拡張機能 の「WebSocket でペアリング」を選択してください。その後 <xliff:g id="count" example="5">%1$d</xliff:g> 分以内にここでペアリングしてください。</item>
+        <item quantity="other">KeyVault デスクトップアプリで、設定 → 自動入力 → ブラウザー拡張機能 の「WebSocket でペアリング」を選択してください。その後 <xliff:g id="count" example="5">%1$d</xliff:g> 分以内にここでペアリングしてください。</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="other">Keyguard のロックを解除し、設定 → 自動入力 → ブラウザー拡張機能 で「WebSocket でペアリング」を選択してください。その後 <xliff:g id="count" example="5">%1$d</xliff:g> 分以内にここで「検証」を選択してください。</item>
+        <item quantity="other">KeyVault のロックを解除し、設定 → 自動入力 → ブラウザー拡張機能 で「WebSocket でペアリング」を選択してください。その後 <xliff:g id="count" example="5">%1$d</xliff:g> 分以内にここで「検証」を選択してください。</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 件のペアリング済みブラウザー</item>
@@ -301,7 +301,7 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> 個の QR コードをスキャン済み</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 件のアカウントをスキップしました。Keyguard はそれらのコードを生成できません。</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 件のアカウントをスキップしました。KeyVault はそれらのコードを生成できません。</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 件の新しいアイテムを作成します。</item>
@@ -384,7 +384,7 @@
     <plurals name="native_sync_mailbox_refused_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 件のメッセージを拒否</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 件のメッセージを新しいバージョン用に残しています</item>
     </plurals>

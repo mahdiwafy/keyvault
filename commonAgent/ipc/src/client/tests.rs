@@ -6,12 +6,12 @@ use common_ssh_agent_rust::messages::{
     AuthenticateResponse, ErrorCode, IpcRequest, IpcResponse, ListKeysRequest, ListKeysResponse,
     SignDataRequest, SignDataResponse, SshKey, ipc_request, ipc_response,
 };
-use keyguard_agent_identity::IPC_PROTOCOL_REVISION;
+use keyvault_agent_identity::IPC_PROTOCOL_REVISION;
 use std::collections::VecDeque;
 use tokio::io::{AsyncRead, AsyncWrite, AsyncWriteExt, DuplexStream};
 
 crate::envelope_protocol! {
-    /// The SSH agent's protocol, as `keyguard-ssh-agent` defines it.
+    /// The SSH agent's protocol, as `keyvault-ssh-agent` defines it.
     struct SshIpc;
     messages = common_ssh_agent_rust::messages;
     retry_safe = ListKeys;

@@ -63,7 +63,7 @@ pub async fn read_launch() -> Result<Launch> {
 ///
 /// Fails when standard output fails.
 pub fn write_ready_record() -> std::io::Result<()> {
-    keyguard_agent_identity::write_startup_ready_record_to(std::io::stdout().lock())
+    keyvault_agent_identity::write_startup_ready_record_to(std::io::stdout().lock())
 }
 
 async fn read_launch_from(input: impl Read + Send + 'static, timeout: Duration) -> Result<Launch> {
@@ -72,7 +72,7 @@ async fn read_launch_from(input: impl Read + Send + 'static, timeout: Duration) 
     // A standard thread, not `spawn_blocking`: the runtime would wait for
     // this uncancellable read at shutdown.
     std::thread::Builder::new()
-        .name("keyguard-parent-stdin".to_owned())
+        .name("keyvault-parent-stdin".to_owned())
         .spawn(move || {
             let mut input = input;
             let _ = token_tx.send(read_token(&mut input));

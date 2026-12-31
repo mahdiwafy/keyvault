@@ -1,16 +1,16 @@
-import com.artemchep.keyguard.buildplugins.KeyguardTaskNames
-import com.artemchep.keyguard.buildplugins.cargo.binaryName
-import com.artemchep.keyguard.buildplugins.cargo.detectHostPlatform
+import com.mahdiwafy.keyvault.buildplugins.KeyVaultTaskNames
+import com.mahdiwafy.keyvault.buildplugins.cargo.binaryName
+import com.mahdiwafy.keyvault.buildplugins.cargo.detectHostPlatform
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.cargo-common")
+    id("keyvault.quality")
+    id("keyvault.cargo-common")
 }
 
 val hostPlatform = detectHostPlatform()
-val gpgAgentBinaryName = hostPlatform.binaryName("keyguard-gpg-agent")
+val gpgAgentBinaryName = hostPlatform.binaryName("keyvault-gpg-agent")
 
-keyguardCargo {
+keyvaultCargo {
     cargoBinaryName.set(gpgAgentBinaryName)
-    register(compileTaskName = KeyguardTaskNames.compileGpgAgentUniversal)
+    register(compileTaskName = KeyVaultTaskNames.compileGpgAgentUniversal)
 }

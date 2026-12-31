@@ -1,4 +1,4 @@
-# Keyguard sharing protocol
+# KeyVault sharing protocol
 
 [Browser fill (B1)](../../../browserShared/src/sharing/fill.ts) and
 [Send to web (W1)](../web-item-transfer.md) use this session protocol. Each scan
@@ -14,7 +14,7 @@ milliseconds, at most 120 seconds ahead. The receiver's one-time X25519 public
 key and the pre-shared secret are each 32 bytes in padded standard Base64.
 
 The browser joins an empty room on the [relay](../../../server/relay/README.md#protocol)
-at `wss://relay.keyguard.dev/v1/ws` and accepts one peer. The room ID is the
+at `wss://relay.keyvault.mahdiwafy.my.id/v1/ws` and accepts one peer. The room ID is the
 lowercase hex encoding of HMAC-SHA256 over the profile's UTF-8 room label,
 keyed by the secret. Each binary relay message carries a 49-byte header and
 one record of at most 16,384 bytes including any Noise tag.
@@ -109,7 +109,7 @@ session version. A different consent model needs a separate profile.
 
 Update [current examples](fixtures) when changing the protocol. Keep
 [compatibility snapshots](compatibility) frozen. Add a snapshot for every new
-supported version. Run `pnpm --filter @keyguard/browser-shared test` and the
+supported version. Run `pnpm --filter @keyvault/browser-shared test` and the
 [website receiver tests](../web-item-transfer.md#local-tests).
 Use synthetic examples only.
 

@@ -47,7 +47,7 @@ const SIGNATURES: [(HashAlg, u8, &str); 2] = [
 fn host_key_blobs() -> [Vec<u8>; 2] {
     let public_key = PublicKey::from_openssh(include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/id_rsa_3072.pub"
+        "/../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/id_rsa_3072.pub"
     )))
     .unwrap();
     let ca = PrivateKey::new(

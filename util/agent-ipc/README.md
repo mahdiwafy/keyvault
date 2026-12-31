@@ -1,8 +1,8 @@
 # Agent IPC
 
-`util/agent-ipc` is the app-side server of the private channel between Keyguard and
+`util/agent-ipc` is the app-side server of the private channel between KeyVault and
 its own agent helpers (SSH, GPG and CLI). The helpers' client is the
-`keyguard-agent-ipc` crate in `commonAgent/ipc`. Despite the similar name, this
+`keyvault-agent-ipc` crate in `commonAgent/ipc`. Despite the similar name, this
 module uses that crate only in its tests, as a real helper client.
 
 A Rust core serves the desktop JVM through JNI and native macOS through cinterop.
@@ -28,9 +28,9 @@ no process-wide signal handlers. Calls block the calling thread.
 Run from the repository root:
 
 ```sh
-cargo fmt -p keyguard-agent-ipc-core -p keyguard-agent-ipc-jni -p keyguard-agent-ipc-c -- --check
-cargo clippy -p keyguard-agent-ipc-core -p keyguard-agent-ipc-jni -p keyguard-agent-ipc-c --all-targets --all-features --locked --no-deps -- -D warnings
-cargo test -p keyguard-agent-ipc-core -p keyguard-agent-ipc-jni -p keyguard-agent-ipc-c --all-features --locked
+cargo fmt -p keyvault-agent-ipc-core -p keyvault-agent-ipc-jni -p keyvault-agent-ipc-c -- --check
+cargo clippy -p keyvault-agent-ipc-core -p keyvault-agent-ipc-jni -p keyvault-agent-ipc-c --all-targets --all-features --locked --no-deps -- -D warnings
+cargo test -p keyvault-agent-ipc-core -p keyvault-agent-ipc-jni -p keyvault-agent-ipc-c --all-features --locked
 ./gradlew :util:agent-ipc:desktopTest :util:agent-ipc:detekt
 ./gradlew :util:agent-ipc:macosArm64Test :appleApp:macosArm64Test
 ```

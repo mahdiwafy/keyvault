@@ -43,7 +43,7 @@ class GlossaryTest(unittest.TestCase):
             ("access.passkey", {"variants": "Een|een"}, "conflicting form"),
             ("access.passkey", {"variants": "Een", "avoid_in_context": "een"}, "conflicting form"),
             ("access.lock", {"preferred": rows["access.sign_out"]["preferred"]}, "collides"),
-            ("brand.keyguard", {"preferred": "KEYGUARD"}, "preserve"),
+            ("brand.keyvault", {"preferred": "KEYVAULT"}, "preserve"),
             ("report.pwned", {"preferred": "Pwned wachtwoorden"}, "only in English"),
         ]
         with tempfile.TemporaryDirectory() as directory:

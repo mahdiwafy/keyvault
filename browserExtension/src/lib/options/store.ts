@@ -31,7 +31,7 @@ export interface ExtensionOptions {
   submitAfterFill: boolean;
   /** The save bar after a sign-in or sign-up with a new password. */
   savePrompts: boolean;
-  /** Keyguard answers passkey requests of pages (protocol `passkeys`). */
+  /** KeyVault answers passkey requests of pages (protocol `passkeys`). */
   passkeys: boolean;
   /** The favorites row above the current page's logins in the popup. */
   showFavoritesRow: boolean;

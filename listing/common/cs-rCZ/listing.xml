@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Spravujte hesla</string>
     <string name="listing_summary_long">Spravujte hesla snadno</string>
-    <string name="listing_description_title">Keyguard je bezpečný správce hesel, který se příjemně používá. Funguje offline a synchronizuje se s Bitwarden® a KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault je bezpečný správce hesel, který se příjemně používá. Funguje offline a synchronizuje se s Bitwarden® a KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Lze použít s jakoukoli instalací Bitwarden®. Tento produkt není spojen s projektem Bitwarden ani Bitwarden, Inc. Bitwarden® je registrovaná ochranná známka společnosti Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Základní funkce</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Rychlé vyhledávání: Globální zkratkou vyhledejte položku z libovolné aplikace a zkopírujte její hodnoty.</string>
     <string name="listing_description_highlight_watchtower">Watchtower: Odhalte uniklá, slabá a opakovaně použitá hesla, napadené účty, chybějící dvoufaktorové ověření, nezabezpečené weby a duplicitní položky či položky před koncem platnosti.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Odemknutí: Použijte heslo aplikace nebo rychlejší metodu, jako je biometrie, YubiKey či bezpečnostní klíč.</string>
     <string name="listing_description_highlight_ssh_agent">SSH agent: Ověřujte se na serverech a hostingových službách Git pomocí klíčů SSH, které nikdy neopustí trezor.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG agent a nástroje: Podepisujte a dešifrujte z jiných aplikací i v Keyguard pomocí klíčů GPG, které nikdy neopustí trezor.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG agent a nástroje: Podepisujte a dešifrujte z jiných aplikací i v KeyVault pomocí klíčů GPG, které nikdy neopustí trezor.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Prostředí (beta): Ukládejte proměnné prostředí, například klíče API, do trezoru a předávejte je místním nástrojům a programovacím agentům.</string>
     <string name="listing_description_highlight_multiple_accounts">Více účtů: Přihlaste se k více účtům Bitwarden a KeePass a prohlížejte jejich položky v jednom trezoru.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Import: Přeneste hesla z prohlížečů a jiných správců hesel.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Výměna přihlašovacích údajů: Přenášejte hesla a přístupové klíče přímo mezi Keyguard a dalšími aplikacemi v zařízení.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Výměna přihlašovacích údajů: Přenášejte hesla a přístupové klíče přímo mezi KeyVault a dalšími aplikacemi v zařízení.</string>
     <string name="listing_description_highlight_export">Export: Uložte položky i přílohy do šifrovaného archivu ZIP nebo databáze KeePass.</string>
     <string name="listing_description_highlight_backup">Zálohy: Uchovávejte verzované snímky trezoru ve složce, na serveru WebDAV či v úložišti kompatibilním s S3.</string>
     <string name="listing_description_highlight_attachment_preview">Přílohy: Nahrávejte soubory do trezoru a prohlížejte obrázky, texty a archivy ZIP bez ukládání na disk.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Pokročilé funkce: Hromadné akce, zástupné symboly polí a přepisy URL.</string>
     <string name="listing_description_highlight_design">Rozhraní: Design Material You se světlým, tmavým a černým motivem.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard je dostupný také pro Linux, macOS a Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault je dostupný také pro Linux, macOS a Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Zdrojový kód:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

@@ -1,6 +1,6 @@
-# Keyguard shared browser code
+# KeyVault shared browser code
 
-The [extension](../browserExtension/BUILDING.md) and the [website](../server/web/CONTRIBUTING.md) import TypeScript from `@keyguard/browser-shared`. The [pnpm workspace](../pnpm-workspace.yaml) resolves it locally. Each application builds its own bundle. The package is private and has no publishing step.
+The [extension](../browserExtension/BUILDING.md) and the [website](../server/web/CONTRIBUTING.md) import TypeScript from `@keyvault/browser-shared`. The [pnpm workspace](../pnpm-workspace.yaml) resolves it locally. Each application builds its own bundle. The package is private and has no publishing step.
 
 ## Build
 
@@ -9,12 +9,12 @@ Install the [toolchain prerequisites](../browserExtension/BUILDING.md#prerequisi
 ```sh
 (cd util/crypto && rustup target add wasm32-unknown-emscripten)
 ./gradlew :util:crypto:buildNativeCryptoWasmNoise
-pnpm --filter 'keyguard-web...' install --frozen-lockfile
-pnpm --filter @keyguard/browser-shared generate
+pnpm --filter 'keyvault-web...' install --frozen-lockfile
+pnpm --filter @keyvault/browser-shared generate
 pnpm --dir server/web build
 ```
 
-The trailing dots in the filter include the website's workspace dependencies. The [receiver build](../server/web/scripts/build-receiver.mjs) writes `client.js`, split chunks, `keyguard_crypto.wasm` and `licenses.txt` to `server/web/public/receive/assets/`. Astro copies that directory into the static site. The website build requires no WXT installation or app translations.
+The trailing dots in the filter include the website's workspace dependencies. The [receiver build](../server/web/scripts/build-receiver.mjs) writes `client.js`, split chunks, `keyvault_crypto.wasm` and `licenses.txt` to `server/web/public/receive/assets/`. Astro copies that directory into the static site. The website build requires no WXT installation or app translations.
 
 For the extension, follow the [extension build instructions](../browserExtension/BUILDING.md#build). To work on both applications, build the Wasm package first, then run `pnpm install --frozen-lockfile` at the root and `pnpm --dir browserExtension generate`. This also generates the shared files.
 

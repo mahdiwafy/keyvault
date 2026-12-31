@@ -1,0 +1,17 @@
+[package]
+name = "keyvault-age-c"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+keyvault-age-core = { path = "../keyvault-age-core" }
+keyvault-ffi = { workspace = true }
+
+
+[lints]
+workspace = true

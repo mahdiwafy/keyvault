@@ -4,7 +4,7 @@ Shared helpers for the store listing scripts.
 The listings are built from Android string resources that Crowdin
 translates: `listing/common/<locale>/listing.xml` holds the texts shared
 by the stores, and a template per store picks the texts it needs with
-`<keyguard_text_res token="..." />` placeholders.
+`<keyvault_text_res token="..." />` placeholders.
 
 Only the standard library is used: the release and test jobs import this
 module without installing packages.
@@ -23,8 +23,8 @@ LANGUAGE_BASE = "base"
 # previous texts until the next sync, so the base texts are used instead.
 LANGUAGE_BASE_COPY = "en-rUS"
 
-_PLACEHOLDER = re.compile(r'<keyguard_text_res\s+token="([^"]+)"\s*/>')
-_PLACEHOLDER_TAG = "keyguard_text_res"
+_PLACEHOLDER = re.compile(r'<keyvault_text_res\s+token="([^"]+)"\s*/>')
+_PLACEHOLDER_TAG = "keyvault_text_res"
 
 _WHITESPACE = re.compile(r"[ \t\r\n]+")
 _ESCAPE = re.compile(r"\\(u[0-9a-fA-F]{4}|.)", re.S)

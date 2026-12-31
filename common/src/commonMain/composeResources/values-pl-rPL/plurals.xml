@@ -489,10 +489,10 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> załącznika</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Pokazano pierwszy <xliff:g id="count" example="1">%1$d</xliff:g> wpis logowania. Otwórz Keyguard, aby zobaczyć resztę.</item>
-        <item quantity="few">Pokazano pierwsze <xliff:g id="count" example="50">%1$d</xliff:g> wpisy logowania. Otwórz Keyguard, aby zobaczyć resztę.</item>
-        <item quantity="many">Pokazano pierwszych <xliff:g id="count" example="50">%1$d</xliff:g> wpisów logowania. Otwórz Keyguard, aby zobaczyć resztę.</item>
-        <item quantity="other">Pokazano pierwszych <xliff:g id="count" example="50">%1$d</xliff:g> wpisu logowania. Otwórz Keyguard, aby zobaczyć resztę.</item>
+        <item quantity="one">Pokazano pierwszy <xliff:g id="count" example="1">%1$d</xliff:g> wpis logowania. Otwórz KeyVault, aby zobaczyć resztę.</item>
+        <item quantity="few">Pokazano pierwsze <xliff:g id="count" example="50">%1$d</xliff:g> wpisy logowania. Otwórz KeyVault, aby zobaczyć resztę.</item>
+        <item quantity="many">Pokazano pierwszych <xliff:g id="count" example="50">%1$d</xliff:g> wpisów logowania. Otwórz KeyVault, aby zobaczyć resztę.</item>
+        <item quantity="other">Pokazano pierwszych <xliff:g id="count" example="50">%1$d</xliff:g> wpisu logowania. Otwórz KeyVault, aby zobaczyć resztę.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Pokazano pierwszy <xliff:g id="count" example="1">%1$d</xliff:g> wpis logowania. Wpisz więcej, aby zawęzić wyszukiwanie.</item>
@@ -501,16 +501,16 @@
         <item quantity="other">Pokazano pierwszych <xliff:g id="count" example="20">%1$d</xliff:g> wpisu logowania. Wpisz więcej, aby zawęzić wyszukiwanie.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">W aplikacji komputerowej Keyguard wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="1">%1$d</xliff:g> minuty.</item>
-        <item quantity="few">W aplikacji komputerowej Keyguard wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
-        <item quantity="many">W aplikacji komputerowej Keyguard wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
-        <item quantity="other">W aplikacji komputerowej Keyguard wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minuty.</item>
+        <item quantity="one">W aplikacji komputerowej KeyVault wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="1">%1$d</xliff:g> minuty.</item>
+        <item quantity="few">W aplikacji komputerowej KeyVault wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
+        <item quantity="many">W aplikacji komputerowej KeyVault wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
+        <item quantity="other">W aplikacji komputerowej KeyVault wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie sparuj tutaj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minuty.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Odblokuj Keyguard i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="1">%1$d</xliff:g> minuty.</item>
-        <item quantity="few">Odblokuj Keyguard i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
-        <item quantity="many">Odblokuj Keyguard i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
-        <item quantity="other">Odblokuj Keyguard i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minuty.</item>
+        <item quantity="one">Odblokuj KeyVault i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="1">%1$d</xliff:g> minuty.</item>
+        <item quantity="few">Odblokuj KeyVault i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
+        <item quantity="many">Odblokuj KeyVault i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Odblokuj KeyVault i wybierz Sparuj przez WebSocket w Ustawienia → Autouzupełnianie → Rozszerzenie przeglądarki. Następnie wybierz tutaj Zweryfikuj w ciągu <xliff:g id="count" example="5">%1$d</xliff:g> minuty.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> sparowana przeglądarka</item>
@@ -598,10 +598,10 @@
         <item quantity="other">Zeskanowano <xliff:g id="scanned">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g> kodu QR</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Pominięto <xliff:g id="number" example="1">%1$d</xliff:g> konto: Keyguard nie może generować jego kodów.</item>
-        <item quantity="few">Pominięto <xliff:g id="number">%1$d</xliff:g> konta: Keyguard nie może generować ich kodów.</item>
-        <item quantity="many">Pominięto <xliff:g id="number">%1$d</xliff:g> kont: Keyguard nie może generować ich kodów.</item>
-        <item quantity="other">Pominięto <xliff:g id="number">%1$d</xliff:g> konta: Keyguard nie może generować jego kodów.</item>
+        <item quantity="one">Pominięto <xliff:g id="number" example="1">%1$d</xliff:g> konto: KeyVault nie może generować jego kodów.</item>
+        <item quantity="few">Pominięto <xliff:g id="number">%1$d</xliff:g> konta: KeyVault nie może generować ich kodów.</item>
+        <item quantity="many">Pominięto <xliff:g id="number">%1$d</xliff:g> kont: KeyVault nie może generować ich kodów.</item>
+        <item quantity="other">Pominięto <xliff:g id="number">%1$d</xliff:g> konta: KeyVault nie może generować jego kodów.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Utwórz <xliff:g id="number" example="1">%1$d</xliff:g> nowy element.</item>
@@ -750,12 +750,12 @@
         <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> odrzuconych wiadomości</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> odrzuconej wiadomości</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
-        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> wiadomość pozostawiona dla nowszej wersji Keyguard</item>
-        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> wiadomości pozostawione dla nowszej wersji Keyguard</item>
-        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> wiadomości pozostawionych dla nowszej wersji Keyguard</item>
-        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> wiadomości pozostawionej dla nowszej wersji Keyguard</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> wiadomość pozostawiona dla nowszej wersji KeyVault</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> wiadomości pozostawione dla nowszej wersji KeyVault</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> wiadomości pozostawionych dla nowszej wersji KeyVault</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> wiadomości pozostawionej dla nowszej wersji KeyVault</item>
     </plurals>
     <!-- Storage -->
     <plurals name="native_storage_elsewhere_plural">

@@ -27,8 +27,8 @@ runs:
         COMMIT_MESSAGE: ${{ inputs.commit-message }}
         GH_TOKEN: ${{ inputs.github-token }}
       run: |
-        git config --global user.name "keyguard-bot"
-        git config --global user.email "keyguard-bot@artemchep.com"
+        git config --global user.name "keyvault-bot"
+        git config --global user.email "keyvault-bot@mahdiwafy.my.id"
 
         # Checkout target branch (carrying over current changes)
         # -B forces creation or reset of the branch
@@ -70,5 +70,5 @@ runs:
           --head "$COMMIT_BRANCH" \
           --title "$COMMIT_MESSAGE" \
           --body "Automated PR created by GitHub Action" \
-          --assignee "AChep" \
+          --assignee "mahdiwafy" \
           --label "robot,enhancement"

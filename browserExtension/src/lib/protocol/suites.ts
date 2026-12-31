@@ -1,5 +1,5 @@
 // Browser IDs identify complete handshakes independently of the native Noise pattern.
-import { NoisePattern } from "@keyguard/browser-shared/noise";
+import { NoisePattern } from "@keyvault/browser-shared/noise";
 import type { HelloResponse } from "./messages";
 
 export type IdentityProfile = "x25519" | "x25519_ml_dsa_87";
@@ -26,7 +26,7 @@ export const XX: BrowserSuite = {
   id: 3,
   generation: 1,
   pattern: NoisePattern.XX,
-  prefix: "keyguard-browser/v1\n",
+  prefix: "keyvault-browser/v1\n",
   label: "X25519",
   identity: "x25519",
 };
@@ -37,7 +37,7 @@ export const SIGNED: BrowserSuite = {
   id: 6,
   generation: 3,
   pattern: NoisePattern.XX_HFS,
-  prefix: "keyguard-browser/v3\n",
+  prefix: "keyvault-browser/v3\n",
   label: "X25519 + ML-KEM-1024 + ML-DSA-87",
   identity: "x25519_ml_dsa_87",
 };

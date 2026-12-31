@@ -1,4 +1,4 @@
-//! Encrypted, authenticated channel between a Termux helper and the Keyguard
+//! Encrypted, authenticated channel between a Termux helper and the KeyVault
 //! app over loopback TCP.
 //!
 //! The wire format, including the `KSAG` magic and the HKDF labels, is shared
@@ -323,22 +323,22 @@ where
             send_key: derive_bytes(
                 session_secret,
                 session_id,
-                &format!("keyguard-android-ssh-agent:{send_label}:key"),
+                &format!("keyvault-android-ssh-agent:{send_label}:key"),
             )?,
             receive_key: derive_bytes(
                 session_secret,
                 session_id,
-                &format!("keyguard-android-ssh-agent:{receive_label}:key"),
+                &format!("keyvault-android-ssh-agent:{receive_label}:key"),
             )?,
             send_nonce_prefix: derive_bytes(
                 session_secret,
                 session_id,
-                &format!("keyguard-android-ssh-agent:{send_label}:nonce"),
+                &format!("keyvault-android-ssh-agent:{send_label}:nonce"),
             )?,
             receive_nonce_prefix: derive_bytes(
                 session_secret,
                 session_id,
-                &format!("keyguard-android-ssh-agent:{receive_label}:nonce"),
+                &format!("keyvault-android-ssh-agent:{receive_label}:nonce"),
             )?,
             send_counter: 0,
             receive_counter: 0,
@@ -901,12 +901,12 @@ mod tests {
         let key = derive_bytes(
             session_secret,
             session_id,
-            "keyguard-android-ssh-agent:app-to-tool:key",
+            "keyvault-android-ssh-agent:app-to-tool:key",
         )?;
         let nonce_prefix = derive_bytes(
             session_secret,
             session_id,
-            "keyguard-android-ssh-agent:app-to-tool:nonce",
+            "keyvault-android-ssh-agent:app-to-tool:nonce",
         )?;
         let header = build_header(frame_type, counter, payload.len() + TAG_LEN)?;
         let ciphertext = encrypt_payload(&key, &nonce_prefix, counter, &header, payload)?;

@@ -8,9 +8,9 @@ final class StartupWindowTests: XCTestCase {
     override func setUp() async throws {
         await MainActor.run {
             continueAfterFailure = false
-            events = FileManager.default.temporaryDirectory.appendingPathComponent("keyguard-startup-\(UUID()).events")
+            events = FileManager.default.temporaryDirectory.appendingPathComponent("keyvault-startup-\(UUID()).events")
             app = XCUIApplication()
-            app.launchEnvironment["KEYGUARD_TEST_EVENTS"] = events.path
+            app.launchEnvironment["KEYVAULT_TEST_EVENTS"] = events.path
         }
     }
 
@@ -43,8 +43,8 @@ final class StartupWindowTests: XCTestCase {
 
     func testLoginDoesNotConstructWindowUntilPreferencesLoaded() {
         app.launchArguments = ["--launch-at-login"]
-        app.launchEnvironment["KEYGUARD_TEST_SHOW_LOGIN"] = "1"
-        app.launchEnvironment["KEYGUARD_TEST_DELAY_PREFERENCES"] = "1"
+        app.launchEnvironment["KEYVAULT_TEST_SHOW_LOGIN"] = "1"
+        app.launchEnvironment["KEYVAULT_TEST_DELAY_PREFERENCES"] = "1"
         app.launch()
         waitForEvent("core-started")
         XCTAssertFalse(app.windows.firstMatch.waitForExistence(timeout: 1))
@@ -54,8 +54,8 @@ final class StartupWindowTests: XCTestCase {
     }
 
     func testCloseToTrayRetainsProcessAndReopenWorks() {
-        app.launchEnvironment["KEYGUARD_TEST_USER_LAUNCH"] = "1"
-        app.launchEnvironment["KEYGUARD_TEST_CLOSE_TO_TRAY"] = "1"
+        app.launchEnvironment["KEYVAULT_TEST_USER_LAUNCH"] = "1"
+        app.launchEnvironment["KEYVAULT_TEST_CLOSE_TO_TRAY"] = "1"
         app.launch()
         let window = app.windows.firstMatch
         XCTAssertTrue(window.waitForExistence(timeout: 5))
@@ -70,7 +70,7 @@ final class StartupWindowTests: XCTestCase {
     }
 
     func testMainWindowCloseWithoutTrayTerminates() {
-        app.launchEnvironment["KEYGUARD_TEST_USER_LAUNCH"] = "1"
+        app.launchEnvironment["KEYVAULT_TEST_USER_LAUNCH"] = "1"
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 5))
         app.windows.firstMatch.buttons[XCUIIdentifierCloseWindow].click()

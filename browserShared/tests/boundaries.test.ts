@@ -5,7 +5,7 @@ import { expect, it } from "vitest";
 import { bundlePolicy } from "../scripts/bundle-policy";
 
 const root = resolve(import.meta.dirname, "../..");
-const prefix = "@keyguard/browser-shared/";
+const prefix = "@keyvault/browser-shared/";
 
 function imports(folder: string) {
   const base = resolve(root, folder);
@@ -22,7 +22,7 @@ function imports(folder: string) {
 }
 
 it("keeps the shared runtime independent of applications, build tools and Node", () => {
-  const dependencies = new Set(["@bufbuild/protobuf", "@bufbuild/protobuf/codegenv2", "keyguard-crypto-wasm", "uqr"]);
+  const dependencies = new Set(["@bufbuild/protobuf", "@bufbuild/protobuf/codegenv2", "keyvault-crypto-wasm", "uqr"]);
   for (const { path, id } of imports("browserShared/src")) {
     if (id.startsWith(".")) {
       const target = relative(resolve(root, "browserShared/src"), resolve(dirname(path), id));
@@ -49,13 +49,13 @@ it("limits each host to its public entry points, including type-only imports", (
           continue;
         const target = relative(host, resolve(dirname(path), id));
         expect(target.startsWith(".."), path + " imports " + id).toBe(false);
-      } else if (id.startsWith("@keyguard/")) {
+      } else if (id.startsWith("@keyvault/")) {
         expect(
           allowed.map((name) => prefix + name),
           path,
         ).toContain(id);
       } else {
-        expect(id, path).not.toMatch(/^(keyguard-crypto-wasm|uqr|@bufbuild\/protobuf)(\/|$)/);
+        expect(id, path).not.toMatch(/^(keyvault-crypto-wasm|uqr|@bufbuild\/protobuf)(\/|$)/);
       }
     }
   }

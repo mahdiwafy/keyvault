@@ -66,7 +66,7 @@ derived from the code secret. The ICE URL and storage preference apply
 to later sync.
 
 The new device starts the stream with byte `0x04` to select the Noise
-`XXhfs+psk3` profile. Keyguard uses ML-KEM-1024 for the exchange named
+`XXhfs+psk3` profile. KeyVault uses ML-KEM-1024 for the exchange named
 `Kyber1024` in the profile.
 
 | Sender | Bytes | Handshake |
@@ -86,7 +86,7 @@ the new device uses `1`.
 
 ```text
 profile = Noise_XXhfs+psk3_25519+Kyber1024_ChaChaPoly_SHA256
-room = HMAC-SHA256(secret, "keyguard-invite-room")
+room = HMAC-SHA256(secret, "keyvault-invite-room")
 prologue = "kg-native/v1/pair" ‖ 0x00 ‖ purpose ‖ 0x04
 ```
 :::
@@ -232,7 +232,7 @@ The recovery code belongs to one person in one vault. It stays valid
 after recovery. Anyone with the code and its matching box can recover
 that person's keys.
 
-Keyguard creates a recovery box for both vault types. Only a shared
+KeyVault creates a recovery box for both vault types. Only a shared
 vault can have another member who can supply that box after you lose
 all your devices. A private vault has no recovery flow. For instructions, see
 [Save your recovery code](/docs/peer-to-peer/shared-collections/#save-your-recovery-code).

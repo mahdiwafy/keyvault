@@ -2,7 +2,7 @@
 //! other, with quotas per client and a background task for expiry and trimming. The
 //! `queue` kind, in [`queue`], holds many small items per slot.
 //!
-//! An item id is a capability, so it travels in `X-Keyguard-Item`, never in the URL,
+//! An item id is a capability, so it travels in `X-KeyVault-Item`, never in the URL,
 //! and never reaches logs or metrics. Requests also need the live ticket of a joined
 //! WebSocket.
 
@@ -47,11 +47,11 @@ use crate::{AppState, ClientKey, auth, http_error, stopping, with_retry_after};
 /// Paths of the mailbox routes start with this.
 pub(crate) const PATH_PREFIX: &str = "/v1/mailbox/";
 
-const TICKET: HeaderName = HeaderName::from_static("x-keyguard-ticket");
-const ITEM: HeaderName = HeaderName::from_static("x-keyguard-item");
-const TAG: HeaderName = HeaderName::from_static("x-keyguard-tag");
-const TTL: HeaderName = HeaderName::from_static("x-keyguard-ttl");
-const EXPIRES: HeaderName = HeaderName::from_static("x-keyguard-expires");
+const TICKET: HeaderName = HeaderName::from_static("x-keyvault-ticket");
+const ITEM: HeaderName = HeaderName::from_static("x-keyvault-item");
+const TAG: HeaderName = HeaderName::from_static("x-keyvault-tag");
+const TTL: HeaderName = HeaderName::from_static("x-keyvault-ttl");
+const EXPIRES: HeaderName = HeaderName::from_static("x-keyvault-expires");
 
 /// Length of an item id in bytes (64 hex characters on the wire).
 const ITEM_ID_LEN: usize = 32;
@@ -742,7 +742,7 @@ fn tag_of(value: &str) -> Option<Tag> {
     decode_hex(unquoted)
 }
 
-/// The lifetime a `PUT` asks for in `X-Keyguard-Ttl`, from a minute to `max`; `max`
+/// The lifetime a `PUT` asks for in `X-KeyVault-Ttl`, from a minute to `max`; `max`
 /// without the header. `None` if it isn't a decimal number.
 fn ttl_of(headers: &HeaderMap, max: u64) -> Option<u64> {
     let Some(value) = headers.get(TTL) else {

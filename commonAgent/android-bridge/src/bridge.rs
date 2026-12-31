@@ -83,8 +83,8 @@ impl PendingBridge {
     async fn connect(self) -> Result<SecureTransport<TcpStream>> {
         let (app_stream, _) = timeout_at(self.deadline, self.listener.accept())
             .await
-            .context("Timed out waiting for the Keyguard app to connect")?
-            .context("Failed to accept the Keyguard app connection")?;
+            .context("Timed out waiting for the KeyVault app to connect")?
+            .context("Failed to accept the KeyVault app connection")?;
 
         let transport = timeout_at(
             self.deadline,
@@ -163,7 +163,7 @@ pub async fn open_bridge(
         // activation deadline expires, just as for older SSH receivers.
         BroadcastOutcome::NoAcknowledgement => log_debug(
             config.debug,
-            "No broadcast acknowledgement; waiting for the Keyguard app to connect",
+            "No broadcast acknowledgement; waiting for the KeyVault app to connect",
         ),
         BroadcastOutcome::Busy
         | BroadcastOutcome::Disabled
@@ -182,20 +182,20 @@ pub async fn exchange_message<Q: Message, R: Message + Default>(
 ) -> Result<R> {
     let response = exchange(transport, &request.encode_to_vec()).await?;
     R::decode(response.as_slice())
-        .context("Failed to decode protobuf response from the Keyguard app")
+        .context("Failed to decode protobuf response from the KeyVault app")
 }
 
 /// Sends one encoded protobuf request to the app and returns its encoded response.
 async fn exchange(transport: &mut SecureTransport<TcpStream>, request: &[u8]) -> Result<Vec<u8>> {
     timeout(REQUEST_WRITE_TIMEOUT, transport.write_packet(request))
         .await
-        .context("Timed out sending protobuf request to the Keyguard app")?
-        .context("Failed to send protobuf request to the Keyguard app")?;
+        .context("Timed out sending protobuf request to the KeyVault app")?
+        .context("Failed to send protobuf request to the KeyVault app")?;
     timeout(APP_RESPONSE_TIMEOUT, transport.read_packet())
         .await
-        .context("Timed out waiting for a protobuf response from the Keyguard app")?
-        .context("Failed to read protobuf response from the Keyguard app")?
-        .context("Keyguard app disconnected before replying")
+        .context("Timed out waiting for a protobuf response from the KeyVault app")?
+        .context("Failed to read protobuf response from the KeyVault app")?
+        .context("KeyVault app disconnected before replying")
 }
 
 impl Drop for PendingBridge {
@@ -274,7 +274,7 @@ mod tests {
             panic!("expected the wait for the app to time out");
         };
         assert!(
-            format!("{error:#}").contains("waiting for the Keyguard app"),
+            format!("{error:#}").contains("waiting for the KeyVault app"),
             "{error:#}"
         );
     }

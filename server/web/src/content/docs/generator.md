@@ -36,7 +36,7 @@ least 15 characters for a password used as the only authentication factor.
 
 1. Open **Generator**.
 2. Select a type, such as **Random symbols** or **Passphrase**.
-3. Set the type's options. Keyguard keeps them for next time.
+3. Set the type's options. KeyVault keeps them for next time.
 4. Copy the value, or select **Regenerate** for a new one.
 
 SSH key, GPG key and email forwarder types create a value only when you select
@@ -64,7 +64,7 @@ misjudges passphrases from a custom wordlist.
 
 ### File format
 
-A plain text file with one word per line. Keyguard skips empty lines and lines
+A plain text file with one word per line. KeyVault skips empty lines and lines
 that start with `#`, `;`, `-` or `/`. Every other line is a word, kept as is.
 On desktop, the file picker shows `.txt`, `.wordlist` and `.asc` files.
 
@@ -76,8 +76,8 @@ battery
 staple
 ```
 
-Keyguard also reads Diceware lists, such as EFF's. If most lines start with dice
-numbers, such as `11111 abacus`, Keyguard keeps the word after the numbers and
+KeyVault also reads Diceware lists, such as EFF's. If most lines start with dice
+numbers, such as `11111 abacus`, KeyVault keeps the word after the numbers and
 skips lines without them, such as a PGP signature.
 
 ### Recommended wordlists
@@ -95,7 +95,7 @@ of 7,776 words.
 
 ## Find a generated value
 
-Keyguard keeps every value the generator shows for more than half a second,
+KeyVault keeps every value the generator shows for more than half a second,
 even if you never use it. That includes values from an item's field.
 The browser extension records email aliases as soon as you create them,
 except in private windows. History stays in the encrypted vault on this
@@ -110,7 +110,7 @@ lists the newest 1,000 values. You can't turn the history off.
 
 To delete older values automatically, choose a period in
 **Settings > Security > Delete generator history after**. The default is **Never**.
-Keyguard checks shortly after you unlock or return to the app, then hourly
+KeyVault checks shortly after you unlock or return to the app, then hourly
 while the vault stays unlocked and the app is active. Cleanup also covers
 values older than the newest 1,000.
 
@@ -124,7 +124,7 @@ your Quick Settings panel.
 | **Generator (tab)** | The **Generator** screen. A locked vault asks for the app password first. |
 | **Generator (standalone)** | A separate generator that needs no app password. It keeps its own options and creates passwords, passphrases, PIN codes, usernames and email aliases. It has no history, email forwarders, custom wordlists or keys. |
 
-A third tile, **Keyguard**, opens the app.
+A third tile, **KeyVault**, opens the app.
 
 ## Types
 
@@ -183,7 +183,7 @@ lowercase letters and digits by default, from 3 to 10.
 | **Catch-all email** | `f3k9x@example.com` | You own the domain and its inbox accepts any address |
 | **Subdomain addressing email** | `you@f3k9x.example.com` | Your provider routes subdomains of your domain to your inbox |
 
-Keyguard fills in the address or domain from your account's email. **Catch-all
+KeyVault fills in the address or domain from your account's email. **Catch-all
 email** and **Subdomain addressing email** leave it empty for public providers,
 such as gmail.com.
 

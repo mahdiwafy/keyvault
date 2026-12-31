@@ -24,12 +24,12 @@
     ProcessorArchitecture="@PROCESSOR_ARCHITECTURE@" />
 
   <Properties>
-    <DisplayName>Keyguard App</DisplayName>
+    <DisplayName>KeyVault App</DisplayName>
     <PublisherDisplayName>@PUBLISHER_DISPLAY_NAME@</PublisherDisplayName>
     <Description>Secure password manager that's also nice to use</Description>
     <Logo>Assets\StoreLogo.png</Logo>
     <!--
-      Keep the vault in %LOCALAPPDATA%\ArtemChepurnyi\keyguard, shared with
+      Keep the vault in %LOCALAPPDATA%\MahdiWafy\keyvault, shared with
       the MSI install and kept on uninstall, instead of the package-private
       LocalCache directory. Requires the 'unvirtualizedResources' capability
       and Windows 10 version 1903 or later.
@@ -47,9 +47,9 @@
   </Resources>
 
   <Applications>
-    <Application Id="Keyguard" Executable="Keyguard.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="KeyVault" Executable="KeyVault.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Keyguard"
+        DisplayName="KeyVault"
         Description="Secure password manager that's also nice to use"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
@@ -58,25 +58,25 @@
       </uap:VisualElements>
       <Extensions>
         <!-- Opt in through StartupTask; login launches must not activate a running window. -->
-        <uap5:Extension Category="windows.startupTask" Executable="Keyguard.exe"
+        <uap5:Extension Category="windows.startupTask" Executable="KeyVault.exe"
           EntryPoint="Windows.FullTrustApplication" uap10:Parameters="--launch-at-login">
-          <uap5:StartupTask TaskId="KeyguardStartup" Enabled="false" DisplayName="Keyguard" />
+          <uap5:StartupTask TaskId="KeyVaultStartup" Enabled="false" DisplayName="KeyVault" />
         </uap5:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:ExeServer Executable="Keyguard.exe" Arguments="--windows-passkey-provider" DisplayName="Keyguard">
-              <com:Class Id="@PASSKEY_CLSID@" DisplayName="Keyguard passkeys" />
+            <com:ExeServer Executable="KeyVault.exe" Arguments="--windows-passkey-provider" DisplayName="KeyVault">
+              <com:Class Id="@PASSKEY_CLSID@" DisplayName="KeyVault passkeys" />
             </com:ExeServer>
           </com:ComServer>
         </com:Extension>
         <!--
           Browsers may start a program inside the package only through an
-          alias. `keyguard browsers` points the native messaging manifests at
-          %LOCALAPPDATA%\Microsoft\WindowsApps\keyguard-browser-host.exe.
+          alias. `keyvault browsers` points the native messaging manifests at
+          %LOCALAPPDATA%\Microsoft\WindowsApps\keyvault-browser-host.exe.
         -->
-        <uap3:Extension Category="windows.appExecutionAlias" Executable="app\resources\keyguard-browser-host.exe" EntryPoint="Windows.FullTrustApplication">
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="app\resources\keyvault-browser-host.exe" EntryPoint="Windows.FullTrustApplication">
           <uap3:AppExecutionAlias>
-            <desktop:ExecutionAlias Alias="keyguard-browser-host.exe" />
+            <desktop:ExecutionAlias Alias="keyvault-browser-host.exe" />
           </uap3:AppExecutionAlias>
         </uap3:Extension>
       </Extensions>

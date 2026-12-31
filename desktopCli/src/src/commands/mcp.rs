@@ -1,8 +1,8 @@
-//! `keyguard mcp`: the official MCP SDK transport with a closed,
+//! `keyvault mcp`: the official MCP SDK transport with a closed,
 //! management-only tool surface.
 use crate::{Connection, client, errors};
 use anyhow::{Result, ensure};
-use keyguard_cli_protocol::{
+use keyvault_cli_protocol::{
     errors::{UNSUPPORTED_COMMAND, error_code},
     frame::{read_frame, write_frame},
     manage::{
@@ -27,22 +27,22 @@ use std::{path::PathBuf, sync::Arc};
 use tokio::sync::Mutex;
 use zeroize::Zeroizing;
 
-const INSTRUCTIONS: &str = "Manage Keyguard environments without receiving stored secret values.\n\n\
-Call authenticate first. Tell the user they may need to unlock Keyguard and approve access in the \
-Keyguard app. Other tools may require additional approvals.\n\n\
+const INSTRUCTIONS: &str = "Manage KeyVault environments without receiving stored secret values.\n\n\
+Call authenticate first. Tell the user they may need to unlock KeyVault and approve access in the \
+KeyVault app. Other tools may require additional approvals.\n\n\
 Tool calls wait for the user's decision. Approval prompts expire after the timeout set in \
-Keyguard. While a call is pending, wait for its result; do not cancel it or issue duplicate \
+KeyVault. While a call is pending, wait for its result; do not cancel it or issue duplicate \
 requests. A pending call does not indicate whether the vault is locked or an approval is \
 waiting.\n\n\
 Handle errors as follows:\n\
-- vault_locked: ask the user to unlock Keyguard before retrying.\n\
+- vault_locked: ask the user to unlock KeyVault before retrying.\n\
 - user_denied: stop; retry only if the user explicitly requests it.\n\
 - approval_timeout or request_timeout: explain that the request timed out and confirm the user is \
 ready before retrying.\n\
-- reauthentication_required: ask the user to confirm their identity in Keyguard.\n\
+- reauthentication_required: ask the user to confirm their identity in KeyVault.\n\
 - authorization_expired: call authenticate again.\n\n\
 Never ask the user to provide their master password or other unlock credentials in chat.\n\n\
-To use stored values, run a local command through keyguard run on Windows, Linux, or macOS, or \
+To use stored values, run a local command through keyvault run on Windows, Linux, or macOS, or \
 create a user-approved local .env file on Linux or macOS. MCP provides no shell execution, secret \
 exports, resources, or deletion tools.";
 
@@ -60,7 +60,7 @@ pub(crate) async fn main(args: Args) -> i32 {
     }
     .await;
     if result.is_err() {
-        eprintln!("Keyguard MCP stopped. Open Keyguard and check the MCP configuration.");
+        eprintln!("KeyVault MCP stopped. Open KeyVault and check the MCP configuration.");
         return 1;
     }
     0
@@ -114,7 +114,7 @@ impl ServerHandler for Bridge {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new(
-                "keyguard-environments",
+                "keyvault-environments",
                 env!("CARGO_PKG_VERSION"),
             ))
             .with_instructions(INSTRUCTIONS)
@@ -140,7 +140,7 @@ impl ServerHandler for Bridge {
         context: RequestContext<RoleServer>,
     ) -> Result<CallToolResponse, ErrorData> {
         // Prefer the display title over the programmatic name. Either is
-        // reported by the client itself, so Keyguard only shows it as a hint.
+        // reported by the client itself, so KeyVault only shows it as a hint.
         let client = context.peer.peer_info().and_then(|info| {
             let client_info = &info.client_info;
             sanitize_client_name(client_info.title.as_deref().unwrap_or(&client_info.name))
@@ -159,7 +159,7 @@ impl ServerHandler for Bridge {
             }
             Err(error) => return Ok(tool_error(&error.to_string(), error.message())),
         }
-        // Keyguard bounds the wait for an approval, and the client may cancel it.
+        // KeyVault bounds the wait for an approval, and the client may cancel it.
         let response = tokio::select! {
             _ = context.ct.cancelled() => return Ok(CallToolResult::error(vec![ContentBlock::text("Request cancelled.")]).into()),
             response = self.request(&request) => response,
@@ -190,10 +190,10 @@ fn tool_error(code: &str, message: String) -> CallToolResponse {
 fn message(code: &str) -> String {
     match code {
         "integration_disabled" => {
-            "MCP access is turned off. Turn it on in Keyguard's Developer settings under Environments > MCP."
+            "MCP access is turned off. Turn it on in KeyVault's Developer settings under Environments > MCP."
         }
         "unavailable" => {
-            "Keyguard is not running, or its CLI agent is stopped. Open Keyguard, then call authenticate again."
+            "KeyVault is not running, or its CLI agent is stopped. Open KeyVault, then call authenticate again."
         }
         "authorization_expired" => "Access expired. Call authenticate again.",
         "account_not_found" => "Account not found. Call authenticate to get account IDs.",
@@ -204,25 +204,25 @@ fn message(code: &str) -> String {
         "permission_denied" => "You don't have permission to access this environment.",
         "invalid_name" => "The name is blank or too long.",
         "variable_is_reference" => {
-            "A variable references another Keyguard item and can not be overwritten. Leave it out."
+            "A variable references another KeyVault item and can not be overwritten. Leave it out."
         }
         "unsupported_environment" => "This environment contains unsupported data.",
         "invalid_environment" => {
-            "This environment exceeds the variable count or name length limit. Edit it in Keyguard."
+            "This environment exceeds the variable count or name length limit. Edit it in KeyVault."
         }
         "environment_too_large" => "The environment is too large.",
-        "unsupported_platform" => "This Keyguard build does not support local .env files.",
+        "unsupported_platform" => "This KeyVault build does not support local .env files.",
         "invalid_path" => "The path must be an absolute path to a file, without '..'.",
         "path_exists" => "The path already exists. Choose a path that does not exist.",
         "path_conflict" => "The path is registered for another environment.",
-        "mount_limit" => "Too many local .env files. Remove one in Keyguard.",
+        "mount_limit" => "Too many local .env files. Remove one in KeyVault.",
         "directory_access_required" => {
-            "Keyguard can not access this folder. Allow access to it in Keyguard, then try again."
+            "KeyVault can not access this folder. Allow access to it in KeyVault, then try again."
         }
-        "mount_unavailable" => "Keyguard could not create the local .env file.",
+        "mount_unavailable" => "KeyVault could not create the local .env file.",
         code => {
             return errors::message(code).map_or_else(
-                || format!("Keyguard could not complete the request ({code})."),
+                || format!("KeyVault could not complete the request ({code})."),
                 str::to_owned,
             );
         }

@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> anexos</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Mostrando o primeiro login (<xliff:g id="count" example="1">%1$d</xliff:g>). Abra o Keyguard para ver os demais.</item>
-        <item quantity="other">Mostrando os primeiros <xliff:g id="count" example="50">%1$d</xliff:g> logins. Abra o Keyguard para ver os demais.</item>
+        <item quantity="one">Mostrando o primeiro login (<xliff:g id="count" example="1">%1$d</xliff:g>). Abra o KeyVault para ver os demais.</item>
+        <item quantity="other">Mostrando os primeiros <xliff:g id="count" example="50">%1$d</xliff:g> logins. Abra o KeyVault para ver os demais.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Mostrando o primeiro login (<xliff:g id="count" example="1">%1$d</xliff:g>). Digite mais para refinar a busca.</item>
         <item quantity="other">Mostrando os primeiros <xliff:g id="count" example="20">%1$d</xliff:g> logins. Digite mais para refinar a busca.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">No aplicativo Keyguard para computador, selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, pareie aqui em até <xliff:g id="count" example="1">%1$d</xliff:g> minuto.</item>
-        <item quantity="other">No aplicativo Keyguard para computador, selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, pareie aqui em até <xliff:g id="count" example="5">%1$d</xliff:g> minutos.</item>
+        <item quantity="one">No aplicativo KeyVault para computador, selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, pareie aqui em até <xliff:g id="count" example="1">%1$d</xliff:g> minuto.</item>
+        <item quantity="other">No aplicativo KeyVault para computador, selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, pareie aqui em até <xliff:g id="count" example="5">%1$d</xliff:g> minutos.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Desbloqueie o Keyguard e selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, selecione Verificar aqui em até <xliff:g id="count" example="1">%1$d</xliff:g> minuto.</item>
-        <item quantity="other">Desbloqueie o Keyguard e selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, selecione Verificar aqui em até <xliff:g id="count" example="5">%1$d</xliff:g> minutos.</item>
+        <item quantity="one">Desbloqueie o KeyVault e selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, selecione Verificar aqui em até <xliff:g id="count" example="1">%1$d</xliff:g> minuto.</item>
+        <item quantity="other">Desbloqueie o KeyVault e selecione Parear via WebSocket em Configurações → Preenchimento Automático → Extensão de navegador. Depois, selecione Verificar aqui em até <xliff:g id="count" example="5">%1$d</xliff:g> minutos.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> navegador pareado</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> de <xliff:g id="total">%2$d</xliff:g> códigos QR lidos</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> conta ignorada: o Keyguard não consegue gerar os códigos dela.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> contas ignoradas: o Keyguard não consegue gerar os códigos delas.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> conta ignorada: o KeyVault não consegue gerar os códigos dela.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> contas ignoradas: o KeyVault não consegue gerar os códigos delas.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Criar <xliff:g id="number" example="1">%1$d</xliff:g> novo item.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> recusada</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> recusadas</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> reservada para uma versão mais recente</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> reservadas para uma versão mais recente</item>

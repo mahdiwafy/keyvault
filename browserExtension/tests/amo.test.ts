@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { AmoError, amoHasVersion, amoJwt, type AmoApiKey } from "../scripts/amo";
 
 const KEY: AmoApiKey = { issuer: "user:12345:67", secret: "test-secret-value" };
-const GUID = "browser@keyguard.dev";
+const GUID = "keyvault@mahdiwafy.my.id";
 
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -61,7 +61,7 @@ describe("amoHasVersion", () => {
     expect(requests).toHaveLength(1);
     const { url, headers } = requests[0]!;
     expect(url.origin).toBe("https://addons.mozilla.org");
-    expect(url.pathname).toBe("/api/v5/addons/addon/browser%40keyguard.dev/versions/");
+    expect(url.pathname).toBe("/api/v5/addons/addon/browser%40keyvault.mahdiwafy.my.id/versions/");
     expect(url.searchParams.get("filter")).toBe("all_with_unlisted");
     expect(url.searchParams.get("page")).toBe("1");
     const token = /^JWT (.+)$/.exec(headers.get("Authorization") ?? "")?.[1];
@@ -102,7 +102,7 @@ describe("amoHasVersion", () => {
     expect(error).toBeInstanceOf(AmoError);
     expect((error as AmoError).status).toBe(401);
     expect((error as AmoError).message).toBe(
-      "AMO's versions of browser@keyguard.dev: HTTP 401, Incorrect authentication credentials.",
+      "AMO's versions of keyvault@mahdiwafy.my.id: HTTP 401, Incorrect authentication credentials.",
     );
     expect((error as AmoError).message).not.toContain(KEY.secret);
     expect((error as AmoError).message).not.toContain("JWT");
@@ -111,7 +111,7 @@ describe("amoHasVersion", () => {
   it("fails on an error page that isn't JSON", async () => {
     const { fetchFn } = fakeFetch(new Response("<html>Bad gateway</html>", { status: 502, statusText: "Bad Gateway" }));
     await expect(amoHasVersion(GUID, "3.8.2", KEY, fetchFn)).rejects.toThrow(
-      "AMO's versions of browser@keyguard.dev: HTTP 502, Bad Gateway",
+      "AMO's versions of keyvault@mahdiwafy.my.id: HTTP 502, Bad Gateway",
     );
   });
 

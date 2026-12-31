@@ -9,12 +9,12 @@ import {
   type ResponseOf,
 } from "../protocol/messages";
 import { ProtocolError } from "../protocol/session";
-import { NONCE_SIZE, pairingCode, pairingCommit, type CodePurpose } from "@keyguard/browser-shared/pairing";
+import { NONCE_SIZE, pairingCode, pairingCommit, type CodePurpose } from "@keyvault/browser-shared/pairing";
 import type { RunTokenStore } from "../pairing/runToken";
 import { confirmedPin, type Pairing } from "../pairing/pin";
 import { DamagedIdentity, type PairingStore } from "../pairing/store";
 import type { TransportKind } from "../transport/transport";
-import { fromBase64, randomBytes, toBase64 } from "@keyguard/browser-shared/bytes";
+import { fromBase64, randomBytes, toBase64 } from "@keyvault/browser-shared/bytes";
 import type { CallError, ExtensionStatus, PairingProgress } from "./api";
 import { identityRecovery, notPaired, unconfirmed, vaultStatus, type ActiveSession } from "./appSession";
 import { CallFailure, callErrorOf } from "./calls";
@@ -142,7 +142,7 @@ export class PairingFlow {
       } catch (error) {
         // The app paired with our key, but the pin is lost, and the app
         // refuses another `pair_commit`. Recover on the next hello, see [unpinned].
-        console.error("Keyguard: failed to store the pairing", error);
+        console.error("KeyVault: failed to store the pairing", error);
         if (this.stillPaired(active, pairing)) {
           const forgetting = this.runTokens.forget(active.transport);
           this.rotatedStaleKey.delete(active.transport);

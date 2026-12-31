@@ -1,6 +1,6 @@
 # Bitwarden test servers
 
-Bitwarden servers in Docker for testing Keyguard, and account commands that work against any of
+Bitwarden servers in Docker for testing KeyVault, and account commands that work against any of
 them. [`bw`](bw) is the single entry point.
 
 | Server                                    | Use it for                                                                             |
@@ -15,7 +15,7 @@ server/bw/bw lite start          # https://localhost:8001
 
 ## Account commands
 
-Account commands create and seed accounts with Keyguard's own client and crypto, through the CLI
+Account commands create and seed accounts with KeyVault's own client and crypto, through the CLI
 in `integration/bitwardenE2eTest`.
 
 | Command    | Options                                                                                            | Effect                                                                   |
@@ -32,5 +32,5 @@ All except `code` take `--server URL`. Without it, `bw` uses the only running Va
 All take `--json`.
 
 They print human-readable lines, then one JSON object as the last line of stdout. `--json` prints
-only the JSON line. Keyguard's own request log goes to stderr. The first command compiles Keyguard
+only the JSON line. KeyVault's own request log goes to stderr. The first command compiles KeyVault
 and takes minutes, so it needs a JDK. A failed command exits non-zero.

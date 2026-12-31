@@ -7,7 +7,7 @@ use common_ssh_agent_rust::messages::{
     ListKeysResponse, SignDataRequest, SignDataResponse, SshKey,
 };
 
-use keyguard_android_agent_bridge::caller_identity::CallerIdentity as AndroidCallerIdentity;
+use keyvault_android_agent_bridge::caller_identity::CallerIdentity as AndroidCallerIdentity;
 
 pub const SSH_AGENT_FAILURE: u8 = 5;
 pub const SSH_AGENT_REQUEST_IDENTITIES: u8 = 11;
@@ -350,7 +350,7 @@ mod tests {
 
     #[test]
     fn certificate_identities_pass_through_as_their_blob() {
-        // Keyguard decides which certificate to offer and which key signs for
+        // KeyVault decides which certificate to offer and which key signs for
         // it; the bridge only moves the blob between the wire and the line.
         let algorithm = "ssh-ed25519-cert-v01@openssh.com";
         let blob = public_key_blob(algorithm, &[1, 2, 3, 4]);

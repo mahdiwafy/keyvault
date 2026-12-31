@@ -3,7 +3,7 @@
     {
       "id": 6,
       "generation": 3,
-      "prefix": "keyguard-browser/v3\n",
+      "prefix": "keyvault-browser/v3\n",
       "pattern": 5,
       "protocol_name": "Noise_XXhfs_25519+Kyber1024_ChaChaPoly_SHA256",
       "identity": "x25519_ml_dsa_87"
@@ -11,7 +11,7 @@
     {
       "id": 3,
       "generation": 1,
-      "prefix": "keyguard-browser/v1\n",
+      "prefix": "keyvault-browser/v1\n",
       "pattern": 3,
       "protocol_name": "Noise_XX_25519_ChaChaPoly_SHA256",
       "identity": "x25519"

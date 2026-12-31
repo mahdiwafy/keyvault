@@ -1,6 +1,6 @@
 #![no_main]
 
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     PROTOCOL_VERSION,
     protocol::{
         AesCbcPkcs7HmacSha256DecryptStreamOpenRequest,
@@ -17,10 +17,10 @@ fuzz_target!(|data: &[u8]| {
     // Exercise malformed/version-skewed stream-open envelopes as well as the
     // valid session lifecycle below. Close a chance-valid raw handle so the
     // process-wide registry cannot fill across fuzz iterations.
-    if let Ok(response) = NativeResponse::decode(keyguard_crypto_core::stream_open(data).as_slice())
+    if let Ok(response) = NativeResponse::decode(keyvault_crypto_core::stream_open(data).as_slice())
         && let Some(native_response::Result::Uint64Value(handle)) = response.result
     {
-        let _ = keyguard_crypto_core::stream_close(handle);
+        let _ = keyvault_crypto_core::stream_close(handle);
     }
 
     let selector = data.first().copied().unwrap_or(0);
@@ -95,7 +95,7 @@ fuzz_target!(|data: &[u8]| {
         protocol_version: PROTOCOL_VERSION,
         operation: Some(operation),
     };
-    let response = keyguard_crypto_core::stream_open(&open.encode_to_vec());
+    let response = keyvault_crypto_core::stream_open(&open.encode_to_vec());
     let Ok(response) = NativeResponse::decode(response.as_slice()) else {
         return;
     };
@@ -105,12 +105,12 @@ fuzz_target!(|data: &[u8]| {
 
     let chunk_size = usize::from(data.get(1).copied().unwrap_or(0) % 64) + 1;
     for chunk in data.get(2..).unwrap_or_default().chunks(chunk_size) {
-        let _ = keyguard_crypto_core::stream_update(handle, chunk);
+        let _ = keyvault_crypto_core::stream_update(handle, chunk);
     }
     if selector & 1 == 0 {
-        let _ = keyguard_crypto_core::stream_finish(handle);
-        let _ = keyguard_crypto_core::stream_update(handle, b"stale");
+        let _ = keyvault_crypto_core::stream_finish(handle);
+        let _ = keyvault_crypto_core::stream_update(handle, b"stale");
     }
-    let _ = keyguard_crypto_core::stream_close(handle);
-    let _ = keyguard_crypto_core::stream_close(handle);
+    let _ = keyvault_crypto_core::stream_close(handle);
+    let _ = keyvault_crypto_core::stream_close(handle);
 });

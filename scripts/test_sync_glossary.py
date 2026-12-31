@@ -67,10 +67,10 @@ class GlossarySyncTest(unittest.TestCase):
         self.assertEqual(result["summary"]["add_terms"], 385)
         for change in result["additions"]:
             languages = [term["languageId"] for term in change["terms"]]
-            expected = ["en"] if change["key"] == "brand.keyguard" else list(self.codes)
+            expected = ["en"] if change["key"] == "brand.keyvault" else list(self.codes)
             self.assertCountEqual(languages, expected)
             self.assertEqual(languages[0], "en")
-            self.assertEqual(change["concept"]["translatable"], change["key"] != "brand.keyguard")
+            self.assertEqual(change["concept"]["translatable"], change["key"] != "brand.keyvault")
         terms = self.desired["identity.ssn"][1]
         self.assertEqual(terms["en"]["type"], "acronym")
         self.assertEqual(terms["nl"]["text"], "BSN")

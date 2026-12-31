@@ -11,8 +11,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use futures_util::{SinkExt, StreamExt};
-use keyguard_relay::Config;
-use keyguard_relay::config::{IpNet, MailboxConfig};
+use keyvault_relay::Config;
+use keyvault_relay::config::{IpNet, MailboxConfig};
 use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
@@ -133,7 +133,7 @@ impl Relay {
             .as_ref()
             .map(|listener| listener.local_addr().unwrap());
         let (stop, stopped) = oneshot::channel::<()>();
-        let task = tokio::spawn(keyguard_relay::serve(
+        let task = tokio::spawn(keyvault_relay::serve(
             listener,
             metrics_listener,
             config,
@@ -323,8 +323,8 @@ impl Relay {
         let deadline = Instant::now() + TIMEOUT;
         loop {
             let response = self.metrics().await;
-            let actual_rooms = response.metric("keyguard_relay_rooms");
-            let actual_connections = response.metric("keyguard_relay_websocket_connections");
+            let actual_rooms = response.metric("keyvault_relay_rooms");
+            let actual_connections = response.metric("keyvault_relay_websocket_connections");
             if actual_rooms == rooms as f64 && actual_connections == connections as f64 {
                 return;
             }

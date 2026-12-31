@@ -3,21 +3,21 @@ name = "common-gpg-agent-rust"
 version.workspace = true
 edition = "2021"
 rust-version.workspace = true
-description = "Shared Rust utilities for Keyguard GPG agent binaries"
+description = "Shared Rust utilities for KeyVault GPG agent binaries"
 license-file.workspace = true
 repository.workspace = true
 publish = false
 
 [dependencies]
-keyguard-agent-proto.workspace = true
+keyvault-agent-proto.workspace = true
 prost.workspace = true
 
 [build-dependencies]
 prost-build.workspace = true
 
 [dev-dependencies]
-keyguard-agent-identity.workspace = true
-keyguard-agent-proto = { workspace = true, features = ["fixtures"] }
+keyvault-agent-identity.workspace = true
+keyvault-agent-proto = { workspace = true, features = ["fixtures"] }
 
 [lints.clippy]
 undocumented_unsafe_blocks = "deny"

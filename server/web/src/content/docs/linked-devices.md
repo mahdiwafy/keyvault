@@ -1,6 +1,6 @@
 ---
 title: Linked devices
-description: Link Keyguard on your devices to sync app settings, such as email forwarders and wordlists, between them directly, without a server of your own.
+description: Link KeyVault on your devices to sync app settings, such as email forwarders and wordlists, between them directly, without a server of your own.
 section: sync
 type: feature
 toc: true
@@ -12,20 +12,20 @@ related: [blocked-uris, email-relays, generator, security, url-overrides, watcht
 ---
 
 Linked devices syncs app settings, such as email forwarders and wordlists,
-between the Keyguard apps on your devices. Vault items sync through their
+between the KeyVault apps on your devices. Vault items sync through their
 own accounts. To sync a private or shared vault, see
 [Add a device](/docs/peer-to-peer/vaults/#add-a-device).
 
 ### Before you begin
 
-- An up-to-date Keyguard on every device you want to link.
+- An up-to-date KeyVault on every device you want to link.
 - A [Premium](/docs/premium/) purchase or a self-hosted relay server.
-- Network access to Keyguard's relay, or to your own. See
+- Network access to KeyVault's relay, or to your own. See
   [Use your own relay](#use-your-own-relay).
 
 ## How syncing works
 
-Devices sync while Keyguard is open and unlocked on both at once.
+Devices sync while KeyVault is open and unlocked on both at once.
 If they can't connect directly, a relay forwards the changes.
 
 **Relay storage** lets devices sync without being online together. It's on by
@@ -55,7 +55,7 @@ as read on all of them. A changed alert appears as new. If the same alert
 returns, it stays read for at least 14 days after it cleared and while
 another linked device still shares its read status.
 
-Update every linked device to sync Watchtower read status. Keyguard shares
+Update every linked device to sync Watchtower read status. KeyVault shares
 identifiers for read alerts. The item must first sync through its own account.
 
 ## Link a device
@@ -64,7 +64,7 @@ One device shows a code and the other scans it. Let the device with a camera
 scan.
 
 Before pairing, check **Device name** and **Relay server** under **This device**.
-Keyguard suggests your device's name or model when available.
+KeyVault suggests your device's name or model when available.
 
 1. On the first device, in **Settings > Linked devices**, select
    **Link a device > Show a code**, then enter your app password. A pairing
@@ -109,9 +109,9 @@ Offline devices learn from a notified device. Otherwise, remove the unlinked
 device from their lists.
 
 :::caution
-A removed device keeps the data it already has. Keyguard can't wipe it
+A removed device keeps the data it already has. KeyVault can't wipe it
 remotely. If it knows your app password, it can still remove your other
-devices through one that missed its removal. Keyguard warns when only
+devices through one that missed its removal. KeyVault warns when only
 devices that are no longer linked removed a device. If you didn't remove
 it, link your devices again.
 :::
@@ -129,10 +129,10 @@ Once the relay is running, configure each device.
 
 An empty **ICE servers URL** means the relay's own endpoint. An ICE
 endpoint on another host doesn't get the access token. An empty **Relay URL**
-means Keyguard's relay. Turn off **Allow local network** to use only TURN and
+means KeyVault's relay. Turn off **Allow local network** to use only TURN and
 the relay.
 
-A pairing code carries the relay URLs, but not the access token, which Keyguard
+A pairing code carries the relay URLs, but not the access token, which KeyVault
 sends only to the relay it was saved for. On the device you add, set the
 same relay URL and the token in **Relay server** before you scan a code.
 
@@ -140,7 +140,7 @@ same relay URL and the token in **Relay server** before you scan a code.
 
 The devices list shows which connection each device last used.
 
-| Connection | When Keyguard uses it |
+| Connection | When KeyVault uses it |
 | --- | --- |
 | Local network | Both devices are on the same network, and **Allow local network** is on. |
 | Direct connection | The devices are on different networks, and a STUN server helps them connect directly. |
@@ -164,7 +164,7 @@ relay and the TURN server can't read or change them.
 A device's rooms share one connection: the relay can link them to its IP
 address.
 
-The [Privacy policy](/privacy/) says how long Keyguard's relay keeps this data.
+The [Privacy policy](/privacy/) says how long KeyVault's relay keeps this data.
 
 ## Network permissions
 
@@ -172,13 +172,13 @@ The [Privacy policy](/privacy/) says how long Keyguard's relay keeps this data.
 | --- | --- |
 | Android | The **Local network** permission. See [Android permissions](/docs/security/#android-permissions). |
 | macOS | Local network access. With the firewall on, macOS also asks to allow incoming connections. |
-| Windows | Windows Firewall asks to allow Keyguard. Allow it on private networks. |
+| Windows | Windows Firewall asks to allow KeyVault. Allow it on private networks. |
 
 ## Limitations
 
 | Area | Limitation |
 | --- | --- |
-| Sync | Without relay storage, both devices must have Keyguard open and unlocked. |
+| Sync | Without relay storage, both devices must have KeyVault open and unlocked. |
 | Relay storage | Best effort. The relay deletes items after 7 days, or earlier when its disk runs low. |
 | Network | Devices on the same network still need the relay to find each other. |
 | Wordlists | A list larger than 16 MiB, or of more than 1,048,576 words, stays on its device. A word that is in a list twice syncs once. |
@@ -196,14 +196,14 @@ The code came from another device, or something on the network sat between
 the devices. Pair again with a code from your own device. If the digits
 differ again, use another network or your own relay.
 
-### "Update Keyguard on this device" or "on the other device"
+### "Update KeyVault on this device" or "on the other device"
 
 The devices use different pairing protocols. Update the device it names, then
 pair again.
 
 ### A device shows "Never connected"
 
-The two devices haven't connected since the device was added. Open Keyguard
+The two devices haven't connected since the device was added. Open KeyVault
 and unlock it on both devices at the same time. If the screen shows "Not
 connected to the relay", check the network and **Relay server** on that
 device.

@@ -1,4 +1,4 @@
-//! `am broadcast` activation of the Keyguard app's bridge receiver.
+//! `am broadcast` activation of the KeyVault app's bridge receiver.
 
 use anyhow::Result;
 use base64::Engine;
@@ -38,7 +38,7 @@ pub enum BroadcastOutcome {
     StartFailed,
     InternalError,
     /// No result was returned, as with Termux's `am` on Android 14+ or
-    /// an older Keyguard SSH receiver. The app may still connect back.
+    /// an older KeyVault SSH receiver. The app may still connect back.
     NoAcknowledgement,
 }
 
@@ -209,7 +209,7 @@ impl std::fmt::Display for BroadcastLaunchError {
                 "Android broadcast failed via `{program}` (status {status}): stdout=`{stdout}` stderr=`{stderr}`",
             ),
             Self::UnrecognizedOutcome { value } => {
-                write!(f, "Android broadcast returned an unknown Keyguard outcome `{value}`")
+                write!(f, "Android broadcast returned an unknown KeyVault outcome `{value}`")
             }
         }
     }
@@ -229,13 +229,13 @@ mod tests {
     use super::*;
     use tokio::time::Duration;
 
-    const BROADCAST_RESULT_PREFIX: &str = "keyguard.test-agent.broadcast.v1:";
+    const BROADCAST_RESULT_PREFIX: &str = "keyvault.test-agent.broadcast.v1:";
     const CONTRACT: BridgeContract = BridgeContract {
-        action: "com.artemchep.keyguard.action.RUN_TEST_AGENT",
-        extra_protocol_version: "com.artemchep.keyguard.extra.TEST_AGENT_PROTOCOL_VERSION",
-        extra_proxy_port: "com.artemchep.keyguard.extra.TEST_AGENT_PROXY_PORT",
-        extra_session_id: "com.artemchep.keyguard.extra.TEST_AGENT_SESSION_ID",
-        extra_session_secret: "com.artemchep.keyguard.extra.TEST_AGENT_SESSION_SECRET",
+        action: "com.mahdiwafy.keyvault.action.RUN_TEST_AGENT",
+        extra_protocol_version: "com.mahdiwafy.keyvault.extra.TEST_AGENT_PROTOCOL_VERSION",
+        extra_proxy_port: "com.mahdiwafy.keyvault.extra.TEST_AGENT_PROXY_PORT",
+        extra_session_id: "com.mahdiwafy.keyvault.extra.TEST_AGENT_SESSION_ID",
+        extra_session_secret: "com.mahdiwafy.keyvault.extra.TEST_AGENT_SESSION_SECRET",
         result_prefix: BROADCAST_RESULT_PREFIX,
     };
 
@@ -263,7 +263,7 @@ mod tests {
     }
 
     #[test]
-    fn missing_keyguard_outcome_does_not_imply_rejection() {
+    fn missing_keyvault_outcome_does_not_imply_rejection() {
         for stdout in [
             "Broadcasting: Intent { ... }\nBroadcast sent without waiting for result\n",
             "Broadcast completed: result=0\n",
@@ -391,18 +391,18 @@ mod tests {
                 "-n",
                 "component",
                 "-a",
-                "com.artemchep.keyguard.action.RUN_TEST_AGENT",
+                "com.mahdiwafy.keyvault.action.RUN_TEST_AGENT",
                 "--ei",
-                "com.artemchep.keyguard.extra.TEST_AGENT_PROTOCOL_VERSION",
+                "com.mahdiwafy.keyvault.extra.TEST_AGENT_PROTOCOL_VERSION",
                 "2",
                 "--ei",
-                "com.artemchep.keyguard.extra.TEST_AGENT_PROXY_PORT",
+                "com.mahdiwafy.keyvault.extra.TEST_AGENT_PROXY_PORT",
                 "1234",
                 "--es",
-                "com.artemchep.keyguard.extra.TEST_AGENT_SESSION_ID",
+                "com.mahdiwafy.keyvault.extra.TEST_AGENT_SESSION_ID",
                 "EREREREREREREREREREREQ==",
                 "--es",
-                "com.artemchep.keyguard.extra.TEST_AGENT_SESSION_SECRET",
+                "com.mahdiwafy.keyvault.extra.TEST_AGENT_SESSION_SECRET",
                 "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI=",
             ]
         );

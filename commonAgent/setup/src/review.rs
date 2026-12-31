@@ -16,7 +16,7 @@ pub fn review_and_apply(env: &Environment, plan: &Plan, undo_hint: &str) -> Resu
     }
     for item in &plan.overrides {
         println!(
-            "\nCheck {}:{}: it sets {} and can take precedence over Keyguard's setting.",
+            "\nCheck {}:{}: it sets {} and can take precedence over KeyVault's setting.",
             item.path.display(),
             item.line,
             item.setting
@@ -29,7 +29,7 @@ pub fn review_and_apply(env: &Environment, plan: &Plan, undo_hint: &str) -> Resu
                 AgentKind::Ssh =>
                     "SSH configuration applies to OpenSSH clients. Other clients and ssh-add may also need the optional terminal environment.",
                 AgentKind::Gpg =>
-                    "Selected terminals will use Keyguard's separate GnuPG home. Existing public keys and trust settings are not copied. Import the public certificate of each key you want to use.",
+                    "Selected terminals will use KeyVault's separate GnuPG home. Existing public keys and trust settings are not copied. Import the public certificate of each key you want to use.",
             }
         );
         println!(

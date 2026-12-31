@@ -1,7 +1,7 @@
 // Only bundled for the standalone GitHub Pages receiver. No extension APIs.
-import { invitationMatrix } from "@keyguard/browser-shared/qr";
-import { loadNoise } from "@keyguard/browser-shared/wasm";
-import { WebReceiver, type Received } from "@keyguard/browser-shared/receive";
+import { invitationMatrix } from "@keyvault/browser-shared/qr";
+import { loadNoise } from "@keyvault/browser-shared/wasm";
+import { WebReceiver, type Received } from "@keyvault/browser-shared/receive";
 
 const node = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const start = node<HTMLButtonElement>("start");
@@ -29,7 +29,7 @@ const lifetime = 300_000;
 const allowed =
   window.self === window.top &&
   isSecureContext &&
-  (location.origin === "https://keyguard.dev" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
+  (location.origin === "https://keyvault.mahdiwafy.my.id" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
 
 function time(ms: number) {
   const seconds = Math.max(0, Math.ceil(ms / 1000));
@@ -73,16 +73,16 @@ function update() {
     return;
   }
   const text = {
-    connecting: ["Connecting…", "Keep this tab open while Keyguard establishes the secure connection."],
+    connecting: ["Connecting…", "Keep this tab open while KeyVault establishes the secure connection."],
     scan: [
-      "Scan with Keyguard",
+      "Scan with KeyVault",
       "On your phone, open the vault, tap More, then Send to web. Scan this QR code with the in-app camera.",
     ],
     code: [
       "Verify the connection",
       "Enter the six digits shown on your phone. Never enter your app password on this page.",
     ],
-    confirm: ["Confirm on your phone", "Code accepted. Confirm the connection in Keyguard to continue."],
+    confirm: ["Confirm on your phone", "Code accepted. Confirm the connection in KeyVault to continue."],
     ready: [
       "Choose what to send",
       "Select an item and review its fields and attachments on your phone. Keep this page open.",
@@ -149,14 +149,14 @@ async function open() {
   status.textContent = "Loading secure receiver…";
   try {
     const noise = await loadNoise(async () => {
-      const response = await fetch("./assets/keyguard_crypto.wasm", { credentials: "omit" });
+      const response = await fetch("./assets/keyvault_crypto.wasm", { credentials: "omit" });
       if (!response.ok) throw new Error("Wasm unavailable");
       return { wasmBinary: await response.arrayBuffer() };
     });
     if (attempt !== issued) return;
     session = new WebReceiver(noise, update, display);
     update();
-    await session.open(() => new WebSocket("wss://relay.keyguard.dev/v1/ws"));
+    await session.open(() => new WebSocket("wss://relay.keyvault.mahdiwafy.my.id/v1/ws"));
   } catch {
     if (attempt === issued) reset("Could not start. Check your connection and enable WebAssembly.");
   }
@@ -288,4 +288,4 @@ document.addEventListener("visibilitychange", () => {
   tick();
   if (session) update();
 });
-reset(allowed ? "Only use a computer you trust." : "Open https://keyguard.dev/receive/ directly in a browser tab.");
+reset(allowed ? "Only use a computer you trust." : "Open https://keyvault.mahdiwafy.my.id/receive/ directly in a browser tab.");

@@ -1,0 +1,21 @@
+[package]
+name = "keyvault-instance-jni"
+description = "JNI adapter for KeyVault application instance coordination"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni.workspace = true
+keyvault-ffi = { workspace = true, features = ["jni"] }
+keyvault-instance-core = { path = "../keyvault-instance-core" }
+zeroize.workspace = true
+
+[lints]
+workspace = true

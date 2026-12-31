@@ -22,7 +22,7 @@ LOG_FORMAT = "%(asctime)s - %(levelname)s - %(message)s"
 logging.basicConfig(level=logging.INFO, format=LOG_FORMAT, datefmt="%H:%M:%S")
 logger = logging.getLogger(__name__)
 
-metadata_file = REPO_DIR / "desktopApp" / "flatpak" / "com.artemchep.keyguard.metainfo.xml"
+metadata_file = REPO_DIR / "desktopApp" / "flatpak" / "com.mahdiwafy.keyvault.metainfo.xml"
 
 # Load arguments
 parser = argparse.ArgumentParser(
@@ -73,7 +73,7 @@ soup = BeautifulSoup(metadata_text, features="xml")
 
 #
 # Localize:
-# Replace all 'keyguard_text_res' elements
+# Replace all 'keyvault_text_res' elements
 #
 
 # AppStream builds the description of a language only from the
@@ -82,13 +82,13 @@ soup = BeautifulSoup(metadata_text, features="xml")
 # a part of the description therefore gets all of its elements.
 description_el = soup.find('description')
 description_languages = translated_locales(
-    [target['token'] for target in description_el.find_all('keyguard_text_res')],
+    [target['token'] for target in description_el.find_all('keyvault_text_res')],
     text_library_base,
     text_libraries,
 )
 
 logger.info("Localizing:")
-for target in soup.find_all('keyguard_text_res'):
+for target in soup.find_all('keyvault_text_res'):
     parent = target.parent
     token = target['token']
     in_description = target.find_parent('description') is not None
@@ -125,7 +125,7 @@ logger.info("…done!")
 
 #
 # Releases:
-# Replace the 'keyguard_releases' element
+# Replace the 'keyvault_releases' element
 #
 
 
@@ -145,7 +145,7 @@ def read_releases_as_bs4(releases_file):
 
 
 logger.info("Replacing releases:")
-releases_el = soup.find('keyguard_releases')
+releases_el = soup.find('keyvault_releases')
 if releases_el:
     if args.releases_file:
         replacement_soup = read_releases_as_bs4(args.releases_file)

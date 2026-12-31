@@ -63,6 +63,6 @@
 #-dontwarn org.openjsse.**
 
 # Android restores serialized editor rows by binary class name, including legacy screen bundles.
--keep class com.artemchep.keyguard.feature.home.vault.add.Foo2Persistable { *; }
--keep class com.artemchep.keyguard.feature.auth.bitwarden.Foo2Persistable { *; }
--keep class com.artemchep.keyguard.feature.editor.RowDescriptor { *; }
+-keep class com.mahdiwafy.keyvault.feature.home.vault.add.Foo2Persistable { *; }
+-keep class com.mahdiwafy.keyvault.feature.auth.bitwarden.Foo2Persistable { *; }
+-keep class com.mahdiwafy.keyvault.feature.editor.RowDescriptor { *; }

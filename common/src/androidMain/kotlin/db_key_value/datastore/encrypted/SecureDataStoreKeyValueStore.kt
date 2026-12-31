@@ -4,9 +4,9 @@ import android.content.Context
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.security.crypto.EncryptedFile
-import com.artemchep.keyguard.common.service.keyvalue.KeyValueStore
-import com.artemchep.keyguard.common.service.keyvalue.SecureKeyValueStore
-import com.artemchep.keyguard.common.service.logging.LogRepository
+import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValueStore
+import com.mahdiwafy.keyvault.common.service.keyvalue.SecureKeyValueStore
+import com.mahdiwafy.keyvault.common.service.logging.LogRepository
 import db_key_value.datastore.DataStoreKeyValueStore
 import db_key_value.datastore.getDataStoreFile
 import io.github.osipxd.security.crypto.createEncrypted

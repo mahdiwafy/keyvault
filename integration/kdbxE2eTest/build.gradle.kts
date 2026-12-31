@@ -1,14 +1,14 @@
-import com.artemchep.keyguard.buildplugins.testing.E2eToolchain
-import com.artemchep.keyguard.buildplugins.testing.VerifyE2eEnvironmentTask
-import com.artemchep.keyguard.buildplugins.testing.pythonSetupMessage
+import com.mahdiwafy.keyvault.buildplugins.testing.E2eToolchain
+import com.mahdiwafy.keyvault.buildplugins.testing.VerifyE2eEnvironmentTask
+import com.mahdiwafy.keyvault.buildplugins.testing.pythonSetupMessage
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.jvm-e2e")
-    id("keyguard.native-crypto-consumer")
+    id("keyvault.quality")
+    id("keyvault.jvm-e2e")
+    id("keyvault.native-crypto-consumer")
 }
 
-keyguardE2e {
+keyvaultE2e {
     toolchain = E2eToolchain.PYKEEPASS
 }
 
@@ -33,8 +33,8 @@ tasks.named<VerifyE2eEnvironmentTask>("verifyE2eEnvironment") {
 
 tasks.named<Test>("kdbxE2eTest") {
     description = "Runs KDBX interoperability tests against pykeepass."
-    systemProperty("keyguard.kdbxE2e.python", kdbxPython.get())
-    systemProperty("keyguard.kdbxE2e.driver", kdbxDriver.asFile.absolutePath)
-    systemProperty("keyguard.kdbxE2e.seedDir", seedDirectory.asFile.absolutePath)
-    systemProperty("keyguard.kdbxE2e.artifactsDir", artifactsDirectory.get().asFile.absolutePath)
+    systemProperty("keyvault.kdbxE2e.python", kdbxPython.get())
+    systemProperty("keyvault.kdbxE2e.driver", kdbxDriver.asFile.absolutePath)
+    systemProperty("keyvault.kdbxE2e.seedDir", seedDirectory.asFile.absolutePath)
+    systemProperty("keyvault.kdbxE2e.artifactsDir", artifactsDirectory.get().asFile.absolutePath)
 }

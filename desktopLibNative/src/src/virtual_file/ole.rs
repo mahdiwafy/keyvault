@@ -84,7 +84,7 @@ pub(super) fn start(seed: OfferSeed, registration: Registration<'static>) -> boo
     let (ready, waiting) = mpsc::sync_channel(1);
     let worker = Arc::clone(&handshake);
     let spawned = thread::Builder::new()
-        .name("keyguard-virtual-file".to_owned())
+        .name("keyvault-virtual-file".to_owned())
         .spawn(move || {
             if contained(|| run(seed, &worker, &ready)).is_none() {
                 // A panic before ownership is a failed start. After it, the

@@ -12,17 +12,17 @@ MANIFEST = "util/ffi/tools/native-protocol/Cargo.toml"
 PROTOCOLS = {
     "crypto": (
         "util/crypto/schema/native_crypto.proto",
-        "keyguard.nativecrypto.v1.rs",
-        "util/crypto/rust/crates/keyguard-crypto-core/src/protocol/generated.rs",
+        "keyvault.nativecrypto.v1.rs",
+        "util/crypto/rust/crates/keyvault-crypto-core/src/protocol/generated.rs",
     ),
     "windows-passkeys": (
         "util/windows-passkeys/schema/windows_passkeys.proto",
-        "keyguard.windowspasskeys.v1.rs",
-        "util/windows-passkeys/rust/crates/keyguard-windows-passkeys-core/src/protocol/generated.rs",
+        "keyvault.windowspasskeys.v1.rs",
+        "util/windows-passkeys/rust/crates/keyvault-windows-passkeys-core/src/protocol/generated.rs",
     ),
 }
 CRYPTO_WIRE_MODEL = (
-    "util/crypto/src/commonMain/kotlin/com/artemchep/keyguard/nativecrypto/NativeCryptoProtocol.kt"
+    "util/crypto/src/commonMain/kotlin/com/mahdiwafy/keyvault/nativecrypto/NativeCryptoProtocol.kt"
 )
 
 

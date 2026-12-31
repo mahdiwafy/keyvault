@@ -1,7 +1,7 @@
 // Passkeys in the page's main world (entrypoints/webauthn.content.ts). Wraps
 // `navigator.credentials.create/get` and the feature checks of
 // `PublicKeyCredential`, and asks the isolated content script (./bridge.ts)
-// whether Keyguard answers. What Keyguard doesn't take goes to the browser's
+// whether KeyVault answers. What KeyVault doesn't take goes to the browser's
 // own functions, as without the extension.
 //
 // - The wrappers are Proxies of the browser's functions, set with the original
@@ -10,7 +10,7 @@
 // - The built-ins it calls are captured when the script runs, at
 //   document_start, before any page script; replacing globals later doesn't
 //   reach them.
-// - Only `publicKey` requests on `navigator.credentials` are Keyguard's;
+// - Only `publicKey` requests on `navigator.credentials` are KeyVault's;
 //   everything else goes straight to the browser.
 // - It asks whether the isolated script is there on the first request, so a
 //   page that never calls WebAuthn sees no message. Each request then waits
@@ -18,7 +18,7 @@
 //   orphans the script, which answers nothing, and the browser takes the
 //   request.
 // - A modal request of a document without focus goes to the browser, which
-//   refuses it: Keyguard's window doesn't pop up for a page in the background.
+//   refuses it: KeyVault's window doesn't pop up for a page in the background.
 // - A conditional `get` also runs the browser's own conditional request, so the
 //   browser's passkeys stay offered; the first credential wins and aborts the
 //   other.
@@ -258,9 +258,9 @@ export function installWebAuthn(win: Window & typeof globalThis, timeoutMs = BRI
   }
 
   /**
-   * A modal `get` or a `create`: Keyguard's answer, or the browser's when
-   * Keyguard passes. A document without focus gets the browser's at once,
-   * which refuses it: Keyguard prompts for the page the user is on only.
+   * A modal `get` or a `create`: KeyVault's answer, or the browser's when
+   * KeyVault passes. A document without focus gets the browser's at once,
+   * which refuses it: KeyVault prompts for the page the user is on only.
    */
   function modal(
     original: Fn,
@@ -286,7 +286,7 @@ export function installWebAuthn(win: Window & typeof globalThis, timeoutMs = BRI
         if (settled) return;
         if (result?.kind !== "credential" && result?.kind !== "error") {
           // The browser takes over, with the page's own signal, once the page
-          // has focus again: Keyguard's prompt may have taken it, and the
+          // has focus again: KeyVault's prompt may have taken it, and the
           // browser refuses a document without focus.
           stopWaiting = whenFocused(() => {
             if (settled) return;
@@ -313,13 +313,13 @@ export function installWebAuthn(win: Window & typeof globalThis, timeoutMs = BRI
     });
   }
 
-  /** A conditional `get`: Keyguard's inline menu and the browser's own UI, whichever the user picks from. */
+  /** A conditional `get`: KeyVault's inline menu and the browser's own UI, whichever the user picks from. */
   function conditional(original: Fn, thisArg: unknown, options: Json, json: Json) {
     const signal = options.signal as AbortSignal | undefined;
     return new NativePromise((resolve, reject) => {
       let settled = false;
       let id = 0;
-      let keyguardDone = false;
+      let keyvaultDone = false;
       let browserError: { error: unknown } | null = null;
       const internal = new NativeAbortController();
       const abortBrowser = () => apply(abortController, internal, []);
@@ -352,7 +352,7 @@ export function installWebAuthn(win: Window & typeof globalThis, timeoutMs = BRI
           },
           (error) => {
             browserError = { error };
-            if (keyguardDone && settle()) reject(error);
+            if (keyvaultDone && settle()) reject(error);
           },
         );
       }
@@ -365,19 +365,19 @@ export function installWebAuthn(win: Window & typeof globalThis, timeoutMs = BRI
           resolve(credential);
           return;
         }
-        // Keyguard has nothing for this request: the browser's answer counts.
-        keyguardDone = true;
+        // KeyVault has nothing for this request: the browser's answer counts.
+        keyvaultDone = true;
         if (browserError !== null && settle()) reject(browserError.error);
       });
     });
   }
 
-  /** Feature checks: the browser's `true`, or else whether Keyguard answers. */
+  /** Feature checks: the browser's `true`, or else whether KeyVault answers. */
   function available(done: (available: boolean) => void) {
     call({ kind: "available" }, (result) => done(result?.kind === "available" && result.available === true));
   }
 
-  function orKeyguard(original: Fn, thisArg: unknown, args: unknown[]) {
+  function orKeyVault(original: Fn, thisArg: unknown, args: unknown[]) {
     return new NativePromise((resolve) => {
       let browser: unknown;
       try {
@@ -427,7 +427,7 @@ export function installWebAuthn(win: Window & typeof globalThis, timeoutMs = BRI
       if (!known || signal?.aborted === true) return apply(original, thisArg, args);
       json = requestOptionsToJSON(options.publicKey);
     } catch {
-      // Options Keyguard can't read: the browser reports them as it would.
+      // Options KeyVault can't read: the browser reports them as it would.
       return apply(original, thisArg, args);
     }
     return mediation === "conditional"
@@ -458,8 +458,8 @@ export function installWebAuthn(win: Window & typeof globalThis, timeoutMs = BRI
     return modal(original, thisArg, args, { kind: "create", options: json }, signal);
   });
 
-  wrap(PublicKeyCredential, "isConditionalMediationAvailable", orKeyguard);
-  wrap(PublicKeyCredential, "isUserVerifyingPlatformAuthenticatorAvailable", orKeyguard);
+  wrap(PublicKeyCredential, "isConditionalMediationAvailable", orKeyVault);
+  wrap(PublicKeyCredential, "isUserVerifyingPlatformAuthenticatorAvailable", orKeyVault);
   wrap(
     PublicKeyCredential,
     "getClientCapabilities",

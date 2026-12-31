@@ -1,19 +1,19 @@
 import AppKit
 import Observation
 import SwiftUI
-import KeyguardShared
-import KeyguardUI
+import KeyVaultShared
+import KeyVaultUI
 
 /// The process boundary: tests replace storage and ownership, while exercising the real delegate.
 @MainActor
 struct AppDelegateServices {
     var arguments: [String] = ProcessInfo.processInfo.arguments
     var loginActivation: Bool?
-    var prepareStorage: () -> String? = { KeyguardStorage.shared.prepare() }
+    var prepareStorage: () -> String? = { KeyVaultStorage.shared.prepare() }
     /// The App Group both app flavors share; its instance lock arbitrates between them.
-    var appGroup = Bundle.main.object(forInfoDictionaryKey: "KeyguardAppGroupIdentifier") as? String
+    var appGroup = Bundle.main.object(forInfoDictionaryKey: "KeyVaultAppGroupIdentifier") as? String
     /// The other app flavor, which may own the instance lock.
-    var siblingBundleIdentifier = Bundle.main.object(forInfoDictionaryKey: "KeyguardSiblingBundleIdentifier") as? String
+    var siblingBundleIdentifier = Bundle.main.object(forInfoDictionaryKey: "KeyVaultSiblingBundleIdentifier") as? String
     var acquireInstance: @MainActor (MacosStartup) async throws -> (any AppProcessInstance)? = {
         try await $0.acquireInstance()
     }

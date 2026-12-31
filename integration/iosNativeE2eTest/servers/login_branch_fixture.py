@@ -54,7 +54,7 @@ class Evidence:
         self.lock = threading.RLock()
         self.commands = queue.SimpleQueue()
         self.stop = threading.Event()
-        self.data = dict(owner="keyguard-ios-native-e2e-login-branches", domain=DOMAIN,
+        self.data = dict(owner="keyvault-ios-native-e2e-login-branches", domain=DOMAIN,
                          dnsMode="invalid", dnsLocalOnly=True, dnsCallbacks=[],
                          dnsRemoved=False, captcha=False, requests=[])
         self.save()
@@ -167,7 +167,7 @@ class Control(QuietHandler):
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
-        assert body.get("owner") == "keyguard-ios-native-e2e-login-branches"
+        assert body.get("owner") == "keyvault-ios-native-e2e-login-branches"
         if self.path == "/stop":
             self.server.evidence.stop.set()
         else:

@@ -1,12 +1,12 @@
 // The TS client against the real util/crypto Wasm, both sides of XX.
 import { beforeAll, describe, expect, it } from "vitest";
-import { NativeCryptoError } from "@keyguard/browser-shared/noise";
-import type { NativeCryptoNoise } from "@keyguard/browser-shared/noise";
-import { loadNoise } from "@keyguard/browser-shared/wasm";
+import { NativeCryptoError } from "@keyvault/browser-shared/noise";
+import type { NativeCryptoNoise } from "@keyvault/browser-shared/noise";
+import { loadNoise } from "@keyvault/browser-shared/wasm";
 import { identityTranscript } from "../src/lib/protocol/identity";
 import { SUITES, SIGNED, XX } from "../src/lib/protocol/suites";
 import { prologue } from "../src/lib/protocol/session";
-import { concatBytes, fromBase64, fromHex, toHex, utf8 } from "@keyguard/browser-shared/bytes";
+import { concatBytes, fromBase64, fromHex, toHex, utf8 } from "@keyvault/browser-shared/bytes";
 import { identityVector, hybridVector, vectors } from "./support/vectors";
 
 let noise: NativeCryptoNoise;
@@ -63,14 +63,14 @@ describe("Noise through the Wasm", () => {
   });
 
   it("derives the public keys of the vectors", () => {
-    const vector = vectors.keyguard;
+    const vector = vectors.keyvault;
     expect(toHex(noise.keyPairOf(fromHex(vector.init_static)).publicKey)).toBe(vector.init_static_public);
     expect(toHex(noise.keyPairOf(fromHex(vector.resp_static)).publicKey)).toBe(vector.resp_static_public);
     expect(code(() => noise.keyPairOf(new Uint8Array(31)))).toBe("INVALID_ARGUMENT");
   });
 
   it("builds the prologues of the WebSocket vectors", () => {
-    for (const vector of vectors.keyguard_websocket) {
+    for (const vector of vectors.keyvault_websocket) {
       expect(toHex(prologue(vector.origin))).toBe(vector.init_prologue);
       expect(vector.resp_prologue).toBe(vector.init_prologue);
     }
@@ -140,7 +140,7 @@ describe("Noise through the Wasm", () => {
   });
 
   it("fails message 2 when the prologues differ", () => {
-    const { initiator, responder } = handshake([utf8("keyguard-browser/v1\na"), utf8("keyguard-browser/v1\nb")]);
+    const { initiator, responder } = handshake([utf8("keyvault-browser/v1\na"), utf8("keyvault-browser/v1\nb")]);
     responder.readMessage(initiator.writeMessage());
     expect(code(() => initiator.readMessage(responder.writeMessage()))).toBe("AUTHENTICATION_FAILED");
     initiator.close();

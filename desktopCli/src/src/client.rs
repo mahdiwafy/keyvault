@@ -1,6 +1,6 @@
-//! Asks Keyguard, through its CLI agent, to answer one command.
+//! Asks KeyVault, through its CLI agent, to answer one command.
 use anyhow::Context;
-use keyguard_cli_protocol::{
+use keyvault_cli_protocol::{
     cli::{CliCommand, CliRequest},
     errors::error_code,
     frame::{read_frame, write_frame},
@@ -23,7 +23,7 @@ pub(crate) async fn connect(socket: &Path) -> anyhow::Result<transport::BoxStrea
 }
 
 /// Sends `request` and returns its successful result, or the error code.
-/// Tells the user to look at Keyguard while it waits for approval.
+/// Tells the user to look at KeyVault while it waits for approval.
 pub(crate) async fn request<C: CliCommand>(
     socket: Option<PathBuf>,
     request: C,
@@ -37,13 +37,13 @@ pub(crate) async fn request<C: CliCommand>(
         let mut stream = connect(&socket).await?;
         let frame = Zeroizing::new(serde_json::to_vec(&PublicFrameRef::Cli(&request))?);
         write_frame(&mut *stream, &frame).await?;
-        // Keyguard bounds the wait for an approval, and Ctrl+C cancels it.
+        // KeyVault bounds the wait for an approval, and Ctrl+C cancels it.
         let response = read_frame(&mut *stream);
         tokio::pin!(response);
         tokio::select! {
             response = &mut response => response,
             _ = tokio::time::sleep(Duration::from_millis(500)) => {
-                eprintln!("keyguard: waiting for approval in Keyguard…");
+                eprintln!("keyvault: waiting for approval in KeyVault…");
                 response.await
             }
         }

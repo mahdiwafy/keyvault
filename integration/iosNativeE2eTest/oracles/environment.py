@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Decode an environment item's transport fields from a saved vault snapshot.
 
-Reconstructs the ordered hidden `keyguard.environment.v1.part.N` chunks, checks
+Reconstructs the ordered hidden `keyvault.environment.v1.part.N` chunks, checks
 their SHA-256 and parses the version-1 document. Uses JSON and SHA-256 only; no
-Keyguard codecs or network requests. The CLI prints variable names, not values.
+KeyVault codecs or network requests. The CLI prints variable names, not values.
 Other scripts import decode_environment(item).
 """
 
@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 
-PREFIX = "keyguard.environment.v1."
+PREFIX = "keyvault.environment.v1."
 
 
 def decode_environment(item):

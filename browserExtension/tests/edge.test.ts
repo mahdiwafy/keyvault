@@ -64,7 +64,7 @@ async function failure(promise: Promise<unknown>): Promise<EdgeError> {
 
 describe("edgePublicVersion", () => {
   it("reads the version that the website shows, without a key", async () => {
-    const { fetchFn, requests } = fakeFetch(json(200, { crxId: CRX_ID, name: "Keyguard", version: "3.9.0" }));
+    const { fetchFn, requests } = fakeFetch(json(200, { crxId: CRX_ID, name: "KeyVault", version: "3.9.0" }));
     await expect(edgePublicVersion(CRX_ID, fetchFn)).resolves.toBe("3.9.0");
     expect(requests).toHaveLength(1);
     expect(requests[0]!.url).toBe(`https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/${CRX_ID}`);
@@ -95,7 +95,7 @@ describe("edgeSubmit", () => {
     const { fetchFn, requests } = fakeFetch(
       accepted("upload-op"),
       operation("InProgress"),
-      operation("Succeeded", { message: "Successfully updated package to keyguard.zip", errorCode: "" }),
+      operation("Succeeded", { message: "Successfully updated package to keyvault.zip", errorCode: "" }),
       accepted("publish-op"),
       operation("InProgress"),
       operation("Succeeded", { message: "Successfully created submission with ID 1", errorCode: "" }),

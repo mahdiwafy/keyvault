@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> pièces jointes</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Affichage de <xliff:g id="count" example="1">%1$d</xliff:g> identifiant. Ouvrez Keyguard pour voir le reste.</item>
-        <item quantity="other">Affichage des <xliff:g id="count" example="50">%1$d</xliff:g> premiers identifiants. Ouvrez Keyguard pour voir le reste.</item>
+        <item quantity="one">Affichage de <xliff:g id="count" example="1">%1$d</xliff:g> identifiant. Ouvrez KeyVault pour voir le reste.</item>
+        <item quantity="other">Affichage des <xliff:g id="count" example="50">%1$d</xliff:g> premiers identifiants. Ouvrez KeyVault pour voir le reste.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Affichage de <xliff:g id="count" example="1">%1$d</xliff:g> identifiant. Saisissez davantage de texte pour affiner la recherche.</item>
         <item quantity="other">Affichage des <xliff:g id="count" example="20">%1$d</xliff:g> premiers identifiants. Saisissez davantage de texte pour affiner la recherche.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Dans l'application de bureau Keyguard, sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Associez ensuite ici dans un délai de <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
-        <item quantity="other">Dans l'application de bureau Keyguard, sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Associez ensuite ici dans un délai de <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
+        <item quantity="one">Dans l'application de bureau KeyVault, sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Associez ensuite ici dans un délai de <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
+        <item quantity="other">Dans l'application de bureau KeyVault, sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Associez ensuite ici dans un délai de <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Déverrouillez Keyguard et sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Sélectionnez ensuite Vérifier ici dans un délai de <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
-        <item quantity="other">Déverrouillez Keyguard et sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Sélectionnez ensuite Vérifier ici dans un délai de <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
+        <item quantity="one">Déverrouillez KeyVault et sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Sélectionnez ensuite Vérifier ici dans un délai de <xliff:g id="count" example="1">%1$d</xliff:g> minute.</item>
+        <item quantity="other">Déverrouillez KeyVault et sélectionnez Association via WebSocket dans Paramètres → Remplissage automatique → Extension de navigateur. Sélectionnez ensuite Vérifier ici dans un délai de <xliff:g id="count" example="5">%1$d</xliff:g> minutes.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> navigateur associé</item>
@@ -400,8 +400,8 @@
         <item quantity="other">Codes QR scannés : <xliff:g id="scanned">%1$d</xliff:g> sur <xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> compte ignoré : Keyguard ne peut pas générer ses codes.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> comptes ignorés : Keyguard ne peut pas générer leurs codes.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> compte ignoré : KeyVault ne peut pas générer ses codes.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> comptes ignorés : KeyVault ne peut pas générer leurs codes.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Créer <xliff:g id="number" example="1">%1$d</xliff:g> nouvel élément.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> refusé</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> refusés</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> réservé à une version plus récente</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> réservés à une version plus récente</item>

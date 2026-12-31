@@ -86,8 +86,8 @@
     <ID>ReturnCount:WearVaultListStateProducer.kt:PasswordDecorator$override suspend fun getOrNull: VaultItem2?</ID>
     <ID>ReturnCount:WearVaultListStateProducer.kt:PasswordStrengthDecorator$override suspend fun getOrNull: VaultItem2?</ID>
     <ID>TopLevelPropertyNaming:VaultViewQrItem.kt:private const val MinBarcodeSizePx = 129</ID>
-    <ID>TopLevelPropertyNaming:WearCreateVault.kt:private const val AppTitle = "Keyguard"</ID>
-    <ID>TopLevelPropertyNaming:WearUnlockVault.kt:private const val AppTitle = "Keyguard"</ID>
+    <ID>TopLevelPropertyNaming:WearCreateVault.kt:private const val AppTitle = "KeyVault"</ID>
+    <ID>TopLevelPropertyNaming:WearUnlockVault.kt:private const val AppTitle = "KeyVault"</ID>
     <ID>TopLevelPropertyNaming:WearValueViewScreen.kt:private const val MinBarcodeSizePx = 129</ID>
     <ID>UnusedParameter:VaultViewInactivePasskeyItem.kt:item: VaultViewItem.InactivePasskey</ID>
     <ID>UnusedParameter:VaultViewInactiveTotpItem.kt:item: VaultViewItem.InactiveTotp</ID>

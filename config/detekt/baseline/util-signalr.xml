@@ -26,8 +26,8 @@
     <ID>MaxLineLength:HubNegotiation.kt:message = "Unexpected status code returned from negotiate: ${response.status} ${response.status.description}."</ID>
     <ID>MaxLineLength:JsonHubProtocolTest.kt:JsonHubProtocolTest$parseSingle("""{"type":1,"invocationId":"123","target":"Target","arguments":[1],"streamIds":["stream-1"]}""")</ID>
     <ID>MaxLineLength:KtorTransport.kt:message = "Unexpected status code returned from WebSocket upgrade: $status ${status.description}."</ID>
-    <ID>NewLineAtEndOfFile:HubMessageType.kt:com.artemchep.keyguard.util.signalr.HubMessageType.kt</ID>
-    <ID>NewLineAtEndOfFile:Logger.kt:com.artemchep.keyguard.util.signalr.logger.Logger.kt</ID>
+    <ID>NewLineAtEndOfFile:HubMessageType.kt:com.mahdiwafy.keyvault.util.signalr.HubMessageType.kt</ID>
+    <ID>NewLineAtEndOfFile:Logger.kt:com.mahdiwafy.keyvault.util.signalr.logger.Logger.kt</ID>
     <ID>ReturnCount:MessagePackHubProtocol.kt:MessagePackHubProtocol$private fun readHubMessage: HubMessage?</ID>
     <ID>ThrowsCount:HubHandshaker.kt:internal suspend fun handshake: ByteArray?</ID>
     <ID>ThrowsCount:HubNegotiation.kt:private suspend fun startNegotiate: HubNegotiation</ID>

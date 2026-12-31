@@ -1,11 +1,11 @@
-//! Windows libassuan socket serving for the Keyguard GPG agent.
+//! Windows libassuan socket serving for the KeyVault GPG agent.
 
 use crate::ipc::client::IpcClient;
 use anyhow::{Context, Result};
 use common_gpg_agent_rust::messages::{CallerAuthorization, CallerIdentity};
-use keyguard_agent_identity::windows::LocalSecurityDescriptor;
-use keyguard_agent_identity::ConnectionFingerprint;
-use keyguard_gpg_agent_assuan as assuan;
+use keyvault_agent_identity::windows::LocalSecurityDescriptor;
+use keyvault_agent_identity::ConnectionFingerprint;
+use keyvault_gpg_agent_assuan as assuan;
 use std::ffi::{c_void, OsStr};
 use std::fs;
 use std::io::{ErrorKind, Write};
@@ -152,7 +152,7 @@ async fn accept_tcp_loop(
             }
 
             let caller = connection_caller_identity();
-            let caller_guard = keyguard_agent_identity::caller_guard::CallerGuard::default();
+            let caller_guard = keyvault_agent_identity::caller_guard::CallerGuard::default();
             if let Err(e) =
                 assuan::serve_connection(stream, ipc_client, caller, caller_guard, info).await
             {
@@ -456,7 +456,7 @@ fn temporary_marker_path(path: &Path) -> PathBuf {
         .file_name()
         .unwrap_or_else(|| OsStr::new("S.gpg-agent"))
         .to_os_string();
-    file_name.push(format!(".keyguard-{}.tmp", std::process::id()));
+    file_name.push(format!(".keyvault-{}.tmp", std::process::id()));
     path.with_file_name(file_name)
 }
 
@@ -464,8 +464,8 @@ fn temporary_marker_path(path: &Path) -> PathBuf {
 mod tests {
     use super::*;
     use common_gpg_agent_rust::messages::{ipc_request, ipc_response};
-    use keyguard_agent_identity::windows::{current_user_sid_string, sid_string};
-    use keyguard_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
+    use keyvault_agent_identity::windows::{current_user_sid_string, sid_string};
+    use keyvault_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
     use tokio::io::AsyncWriteExt;
     use tokio::net::TcpStream;
 
@@ -619,7 +619,7 @@ mod tests {
 
     #[test]
     fn named_pipe_is_rejected_as_a_gpg_socket() {
-        let err = require_libassuan_marker_path(Path::new(r"\\.\pipe\keyguard-gpg-agent"))
+        let err = require_libassuan_marker_path(Path::new(r"\\.\pipe\keyvault-gpg-agent"))
             .expect_err("named pipe must be rejected")
             .to_string();
         assert!(err.contains("libassuan marker-file path"));
@@ -633,7 +633,7 @@ mod tests {
 
         assert_eq!(
             authorization.connection_fingerprint.len(),
-            keyguard_agent_identity::PRINCIPAL_FINGERPRINT_LEN
+            keyvault_agent_identity::PRINCIPAL_FINGERPRINT_LEN
         );
         assert!(authorization.subjects.is_empty());
         assert!(authorization.authorization_context_fingerprint.is_empty());

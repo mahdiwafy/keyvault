@@ -1,13 +1,13 @@
-//! Unix domain socket serving for the Keyguard GPG agent.
+//! Unix domain socket serving for the KeyVault GPG agent.
 
 use crate::ipc::client::IpcClient;
 use anyhow::{Context, Result};
 use common_gpg_agent_rust::messages::CallerIdentity;
-use keyguard_agent_identity::caller_guard::CallerGuard;
-use keyguard_agent_identity::socket_lifecycle::{
+use keyvault_agent_identity::caller_guard::CallerGuard;
+use keyvault_agent_identity::socket_lifecycle::{
     current_uid, entry_identity, wait_for_shutdown_request, SocketLifecycle,
 };
-use keyguard_gpg_agent_assuan as assuan;
+use keyvault_gpg_agent_assuan as assuan;
 use std::ffi::OsString;
 use std::fs;
 use std::future::Future;
@@ -31,11 +31,11 @@ const NON_AGENT_FD_RESERVE: usize = 16;
 #[cfg(target_os = "macos")]
 // Include the public socket and peak retained/transient identity descriptors.
 const AGENT_FDS_PER_CONNECTION: usize =
-    1 + keyguard_agent_identity::macos::MacosPeerIdentity::MAX_ADDITIONAL_FD_COUNT;
+    1 + keyvault_agent_identity::macos::MacosPeerIdentity::MAX_ADDITIONAL_FD_COUNT;
 #[cfg(target_os = "linux")]
 // Linux sessions retain both a pidfd and an O_PATH executable handle.
 const AGENT_FDS_PER_CONNECTION: usize =
-    1 + keyguard_agent_identity::linux_identity::LinuxProcessIdentity::RETAINED_FD_COUNT;
+    1 + keyvault_agent_identity::linux_identity::LinuxProcessIdentity::RETAINED_FD_COUNT;
 #[cfg(not(any(target_os = "linux", target_os = "macos")))]
 const AGENT_FDS_PER_CONNECTION: usize = 1;
 
@@ -129,7 +129,7 @@ where
     drop(socket_guard);
     // Keep the lifecycle lock through identity-checked socket cleanup. Closing
     // the file releases the lock; its persistent inode is deliberately kept in
-    // Keyguard's owner-only lock directory, outside GnuPG's socket directory.
+    // KeyVault's owner-only lock directory, outside GnuPG's socket directory.
     drop(lifecycle_lock);
     outcome
 }
@@ -278,7 +278,7 @@ where
         info,
         shutdown,
         max_connections,
-        keyguard_agent_proto_adapter::caller_from_unix_stream,
+        keyvault_agent_proto_adapter::caller_from_unix_stream,
     )
     .await
 }
@@ -481,8 +481,8 @@ fn managed_socket_parent_chain_for_uid(
     let fallback_socket_path = crate::config::linux_fallback_gpg_agent_socket_path(uid);
     if socket_path == fallback_socket_path {
         let home = fallback_socket_path.parent()?;
-        let keyguard_root = home.parent()?;
-        return Some(vec![keyguard_root.to_path_buf(), home.to_path_buf()]);
+        let keyvault_root = home.parent()?;
+        return Some(vec![keyvault_root.to_path_buf(), home.to_path_buf()]);
     }
 
     #[cfg(target_os = "macos")]
@@ -490,8 +490,8 @@ fn managed_socket_parent_chain_for_uid(
         let home = dirs::home_dir()?;
         let gpg_home = crate::config::macos_managed_gpg_home_path(&home);
         if socket_path == crate::config::managed_gpg_agent_socket_path(&gpg_home) {
-            let keyguard_root = gpg_home.parent()?;
-            return Some(vec![keyguard_root.to_path_buf(), gpg_home]);
+            let keyvault_root = gpg_home.parent()?;
+            return Some(vec![keyvault_root.to_path_buf(), gpg_home]);
         }
     }
 
@@ -500,7 +500,7 @@ fn managed_socket_parent_chain_for_uid(
         let gpg_home = crate::config::linux_managed_gpg_home_path().ok()?;
         if socket_path == crate::config::managed_gpg_agent_socket_path(&gpg_home) {
             // Flatpak owns its data root; ordinary Linux also owns the
-            // Keyguard directory inside the shared XDG data root.
+            // KeyVault directory inside the shared XDG data root.
             if std::env::var("container").ok().as_deref() == Some("flatpak") {
                 return Some(vec![gpg_home]);
             }
@@ -551,8 +551,8 @@ fn validate_external_socket_parent(parent: &Path, uid: libc::uid_t) -> Result<()
 mod tests {
     use super::*;
     use common_gpg_agent_rust::messages::{ipc_request, ipc_response};
-    use keyguard_agent_identity::socket_lifecycle::lifecycle_lock_path;
-    use keyguard_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
+    use keyvault_agent_identity::socket_lifecycle::lifecycle_lock_path;
+    use keyvault_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
     use std::fs;
     use std::os::unix::ffi::OsStrExt;
     use std::os::unix::fs::{symlink, PermissionsExt};
@@ -800,7 +800,7 @@ mod tests {
             assert_eq!(
                 managed_socket_parent_chain_for_uid(&socket_path, uid),
                 Some(vec![
-                    gpg_home.parent().expect("Keyguard directory").to_path_buf(),
+                    gpg_home.parent().expect("KeyVault directory").to_path_buf(),
                     gpg_home
                 ])
             );
@@ -816,7 +816,7 @@ mod tests {
                 vec![gpg_home]
             } else {
                 vec![
-                    gpg_home.parent().expect("Keyguard directory").to_path_buf(),
+                    gpg_home.parent().expect("KeyVault directory").to_path_buf(),
                     gpg_home,
                 ]
             };
@@ -831,11 +831,11 @@ mod tests {
     fn managed_parent_preparation_preserves_shared_ancestors_for_each_layout() {
         let tmp = tempdir().expect("tempdir");
         for (relative_home, owns_parent) in [
-            ("data/keyguard/gnupg", true),
-            (".local/share/keyguard/gnupg", true),
-            ("tmp/keyguard-1000/gnupg", true),
+            ("data/keyvault/gnupg", true),
+            (".local/share/keyvault/gnupg", true),
+            ("tmp/keyvault-1000/gnupg", true),
             ("data/gnupg", false),
-            (".keyguard/gnupg", true),
+            (".keyvault/gnupg", true),
         ] {
             let home = tmp.path().join(relative_home);
             let parents = if owns_parent {
@@ -878,9 +878,9 @@ mod tests {
     }
 
     #[test]
-    fn ssh_and_gpg_can_prepare_the_same_keyguard_directory_concurrently() {
+    fn ssh_and_gpg_can_prepare_the_same_keyvault_directory_concurrently() {
         let tmp = tempdir().expect("tempdir");
-        let root = tmp.path().join(".keyguard");
+        let root = tmp.path().join(".keyvault");
         let home = root.join("gnupg");
         let shared_permissions = fs::metadata(tmp.path()).expect("metadata").mode() & 0o777;
         let barrier = std::sync::Barrier::new(2);

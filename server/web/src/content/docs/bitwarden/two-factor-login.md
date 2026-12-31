@@ -1,6 +1,6 @@
 ---
 title: Two-factor authentication
-description: "The two-factor methods Keyguard supports when you sign in to a Bitwarden account."
+description: "The two-factor methods KeyVault supports when you sign in to a Bitwarden account."
 section: accounts
 type: reference
 order: 50
@@ -8,7 +8,7 @@ platforms: all
 related: [bitwarden/self-hosted, multi-account]
 ---
 
-If your Bitwarden account has two-factor authentication turned on, Keyguard asks for the
+If your Bitwarden account has two-factor authentication turned on, KeyVault asks for the
 second factor on the **Verification** screen, after your password or SSO
 sign-in. This page lists the methods and where they work.
 
@@ -21,7 +21,7 @@ device.
 | Method | Platforms | Remember me | Details |
 | --- | --- | --- | --- |
 | **Authenticator** | All | Yes | Enter the code from your authenticator app. |
-| **Email** | All | Yes | Keyguard requests the code when the method opens. **Re-send verification code** becomes available after 30 seconds. |
+| **Email** | All | Yes | KeyVault requests the code when the method opens. **Re-send verification code** becomes available after 30 seconds. |
 | **Email**, new-device verification | All | No | A code sent the first time you sign in from a new device. No resend. |
 | **YubiKey** | All | Yes | On Android, connect the key over USB or hold it to the back of the device for NFC. On desktop, select the field and touch the key to type the code. |
 | **FIDO2 Web Authentication** | Android, Linux, macOS, Windows | Yes | See [Security keys](#security-keys). |
@@ -35,12 +35,12 @@ to another method, or use another device.
 
 ## Security keys
 
-- **Use security key** signs in with the key directly in Keyguard. The key
+- **Use security key** signs in with the key directly in KeyVault. The key
   doesn't need PRF support or enrollment for vault unlock.
-- On Linux and macOS, Keyguard asks for the key's PIN in its own dialog. On
+- On Linux and macOS, KeyVault asks for the key's PIN in its own dialog. On
   Windows, Windows shows its own security key prompt.
-- On Linux, Keyguard needs permission to access the key's HID device.
+- On Linux, KeyVault needs permission to access the key's HID device.
 - On Android, **Use browser** opens your web vault's connector page and
-  returns the result to Keyguard. Use it for passkeys managed by a browser and
+  returns the result to KeyVault. Use it for passkeys managed by a browser and
   for legacy U2F credentials. If Android asks which app should open the return
-  link, choose Keyguard.
+  link, choose KeyVault.

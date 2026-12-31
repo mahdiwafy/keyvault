@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">ניהול סיסמאות</string>
     <string name="listing_summary_long">ניהול סיסמאות בקלות</string>
-    <string name="listing_description_title">Keyguard הוא מנהל סיסמאות מאובטח ונוח לשימוש. הוא פועל ללא חיבור לרשת ומסתנכרן עם Bitwarden® ו־KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault הוא מנהל סיסמאות מאובטח ונוח לשימוש. הוא פועל ללא חיבור לרשת ומסתנכרן עם Bitwarden® ו־KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">ניתן להשתמש עם כל התקנה של Bitwarden®. מוצר זה אינו קשור לפרויקט Bitwarden או לחברת Bitwarden, Inc. הסימן Bitwarden® הוא סימן מסחר רשום של Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">תכונות עיקריות</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">חיפוש מהיר: איתור פריט מכל יישום באמצעות קיצור מקשים גלובלי והעתקת ערכיו.</string>
     <string name="listing_description_highlight_watchtower">מגדל השמירה: איתור סיסמאות שדלפו, חלשות או בשימוש חוזר, חשבונות שנפרצו או ללא אימות דו־שלבי, אתרים לא מאובטחים ופריטים כפולים או שעומדים לפוג.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">ביטול נעילה: שימוש בסיסמת היישום או בשיטה מהירה יותר, כגון זיהוי ביומטרי, YubiKey או מפתח אבטחה.</string>
     <string name="listing_description_highlight_ssh_agent">סוכן SSH: אימות מול שרתים ושירותי אירוח Git עם מפתחות SSH שלעולם אינם יוצאים מהכספת.</string>
-    <string name="listing_description_highlight_gpg_agent">סוכן וכלי GPG: חתימה ופענוח מיישומים אחרים או מתוך Keyguard, עם מפתחות GPG שלעולם אינם יוצאים מהכספת.</string>
+    <string name="listing_description_highlight_gpg_agent">סוכן וכלי GPG: חתימה ופענוח מיישומים אחרים או מתוך KeyVault, עם מפתחות GPG שלעולם אינם יוצאים מהכספת.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">סביבות (בטא): שמירת משתני סביבה, כגון מפתחות API, בכספת והעברתם לכלים מקומיים ולסוכני תכנות.</string>
     <string name="listing_description_highlight_multiple_accounts">חשבונות מרובים: התחברות למספר חשבונות Bitwarden ו־KeePass וצפייה בפריטים שלהם בכספת אחת.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">ייבוא: העברת הסיסמאות מדפדפנים וממנהלי סיסמאות אחרים.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">חילופי פרטי כניסה: העברת סיסמאות ומפתחות גישה ישירות בין Keyguard ליישומים אחרים במכשיר.</string>
+    <string name="listing_description_highlight_credential_exchange_android">חילופי פרטי כניסה: העברת סיסמאות ומפתחות גישה ישירות בין KeyVault ליישומים אחרים במכשיר.</string>
     <string name="listing_description_highlight_export">ייצוא: שמירת פריטים והקבצים המצורפים להם בארכיון ZIP מוצפן או במסד נתונים של KeePass.</string>
     <string name="listing_description_highlight_backup">גיבויים: שמירת תמונות מצב של הכספת עם היסטוריית גרסאות בתיקייה, בשרת WebDAV או באחסון תואם S3.</string>
     <string name="listing_description_highlight_attachment_preview">קבצים מצורפים: העלאת קבצים לכספת ותצוגה מקדימה של תמונות, טקסט וארכיוני ZIP ללא שמירתם בדיסק.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">תכונות מתקדמות: פעולות על מספר פריטים, מצייני מיקום בשדות וכללי החלפה לכתובות URL.</string>
     <string name="listing_description_highlight_design">ממשק: עיצוב Material You עם ערכות נושא בהירה, כהה ושחורה.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard זמין גם עבור Linux, macOS ו־Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault זמין גם עבור Linux, macOS ו־Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">קוד מקור:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import { itemViewOf } from "../src/lib/page/messages";
 import { parseResponse } from "../src/lib/protocol/messages";
 import { entryIcon } from "../src/lib/ui/entryIcons";
-import { fromBase64, toBase64 } from "@keyguard/browser-shared/bytes";
+import { fromBase64, toBase64 } from "@keyvault/browser-shared/bytes";
 import { responseFields } from "./support/fixtures";
 
 describe("item icons", () => {
   it("has a local path for every explicit choice in the app", () => {
     const source = new URL(
-      "../../common/src/commonMain/kotlin/com/artemchep/keyguard/core/store/bitwarden/KeePassIcon.kt",
+      "../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/core/store/bitwarden/KeePassIcon.kt",
       import.meta.url,
     );
     const names = [...readFileSync(source, "utf8").matchAll(/^ {4}(\w+),$/gm)].map((match) => match[1]!);

@@ -8,10 +8,10 @@ use crate::ipc::messages::{
     CallerAuthorizationEvidenceSource as Evidence, CallerAuthorizationSubject,
     CallerAuthorizationSubjectKind as Kind, CallerIdentity,
 };
-use keyguard_agent_identity::windows::process::{
+use keyvault_agent_identity::windows::process::{
     find_application, visible_window_processes, ProcessIdentity,
 };
-use keyguard_agent_identity::windows::{invalid_data, last_error};
+use keyvault_agent_identity::windows::{invalid_data, last_error};
 use std::io;
 use std::os::windows::io::AsRawHandle;
 use windows_sys::Win32::System::Pipes::GetNamedPipeClientProcessId;

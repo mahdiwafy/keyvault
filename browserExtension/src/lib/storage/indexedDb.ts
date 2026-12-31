@@ -4,7 +4,7 @@
 // them, and so to a compromised renderer.
 import type { StorageArea } from "../pairing/store";
 
-const DATABASE = "keyguard";
+const DATABASE = "keyvault";
 const VERSION = 1;
 const STORE = "values";
 

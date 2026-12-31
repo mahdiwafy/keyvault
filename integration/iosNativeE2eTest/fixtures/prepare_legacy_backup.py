@@ -34,7 +34,7 @@ def entries(path):
 
 def encrypted_zip(path, values, password):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="keyguard-legacy-backup-") as directory:
+    with tempfile.TemporaryDirectory(prefix="keyvault-legacy-backup-") as directory:
         directory = Path(directory)
         for name, value in values.items():
             (directory / name).write_bytes(value)

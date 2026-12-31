@@ -15,7 +15,7 @@ repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)
 output_dir="$repo_dir/desktopApp/build/flatpak"
 mkdir -p "$output_dir"
 work_dir=$(mktemp -d "$output_dir/work-$arch.XXXXXX")
-app_id=com.artemchep.keyguard
+app_id=com.mahdiwafy.keyvault
 installed=false
 cleanup() {
   if $installed; then
@@ -47,7 +47,7 @@ dbus-run-session -- flatpak run --user "$builder_ref" --version
 dbus-run-session -- flatpak run --user "$builder_ref" --user --force-clean --arch="$arch" \
   --state-dir="$work_dir/state" --repo="$work_dir/repo" "$work_dir/target" "$manifest"
 
-filename="Keyguard-$version-$arch.flatpak"
+filename="KeyVault-$version-$arch.flatpak"
 bundle="$work_dir/$filename"
 flatpak build-bundle --arch="$arch" "$work_dir/repo" "$bundle" "$app_id"
 flatpak install --user --assumeyes --noninteractive "$bundle"

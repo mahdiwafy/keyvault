@@ -2,10 +2,10 @@
 #[cfg(unix)]
 use anyhow::Context;
 use anyhow::{Result, ensure};
-use keyguard_agent_proto::CallerIdentity;
-use keyguard_cli_protocol::transport::BoxStream;
+use keyvault_agent_proto::CallerIdentity;
+use keyvault_cli_protocol::transport::BoxStream;
 #[cfg(windows)]
-use keyguard_cli_protocol::transport::windows::Process;
+use keyvault_cli_protocol::transport::windows::Process;
 use std::{path::Path, sync::Arc, time::Duration};
 
 /// Runs identity work, which can validate code signatures, off the async workers.
@@ -72,9 +72,9 @@ pub(crate) struct Accepted {
 /// the process that started it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum BundledPeer {
-    /// The `keyguard` CLI, started by a terminal or an MCP client.
+    /// The `keyvault` CLI, started by a terminal or an MCP client.
     Cli,
-    /// The browser connector `keyguard-browser-host`, started by a browser
+    /// The browser connector `keyvault-browser-host`, started by a browser
     /// for its extension.
     BrowserHost,
 }
@@ -85,8 +85,8 @@ impl BundledPeer {
     /// The file name of its executable.
     fn file_name(self) -> String {
         let name = match self {
-            Self::Cli => "keyguard",
-            Self::BrowserHost => keyguard_cli_protocol::browser::HOST_EXECUTABLE,
+            Self::Cli => "keyvault",
+            Self::BrowserHost => keyvault_cli_protocol::browser::HOST_EXECUTABLE,
         };
         format!("{name}{}", std::env::consts::EXE_SUFFIX)
     }
@@ -112,16 +112,16 @@ impl Accepted {
         let bundled_peer = guard.0.bundled_peer();
         #[cfg(unix)]
         let relayed = bundled_peer.and_then(|_| {
-            keyguard_agent_identity::caller_identity::relayed_caller(&guard.0.core, caller.pid)
+            keyvault_agent_identity::caller_identity::relayed_caller(&guard.0.core, caller.pid)
         });
         // Chromium starts its connector through `cmd.exe`.
         #[cfg(windows)]
         let relayed = bundled_peer.and_then(|peer| match peer {
             BundledPeer::Cli => {
-                keyguard_agent_identity::windows::process::relayed_caller(caller.pid)
+                keyvault_agent_identity::windows::process::relayed_caller(caller.pid)
             }
             BundledPeer::BrowserHost => {
-                keyguard_agent_identity::windows::process::relayed_browser_caller(caller.pid)
+                keyvault_agent_identity::windows::process::relayed_browser_caller(caller.pid)
             }
         });
         let found = relayed.is_some();
@@ -141,7 +141,7 @@ impl Accepted {
         }
     }
 
-    /// Whether the caller runs the `keyguard` CLI bundled with this agent.
+    /// Whether the caller runs the `keyvault` CLI bundled with this agent.
     /// Never true for another bundled program, such as the browser
     /// connector.
     pub(crate) fn is_bundled_cli(&self) -> bool {
@@ -149,13 +149,13 @@ impl Accepted {
     }
 }
 
-/// The shared caller guard, plus the executable checks of `keyguard run`.
+/// The shared caller guard, plus the executable checks of `keyvault run`.
 /// Clones share one retained identity.
 #[derive(Clone)]
 pub(crate) struct CallerGuard(Arc<RetainedCaller>);
 
 struct RetainedCaller {
-    core: keyguard_agent_identity::caller_guard::CallerGuard,
+    core: keyvault_agent_identity::caller_guard::CallerGuard,
     /// The process that connected. Without SO_PEERPIDFD, only its ID is known.
     #[cfg(target_os = "linux")]
     pid: u32,
@@ -170,7 +170,7 @@ struct RetainedCaller {
 #[cfg(any(test, not(target_os = "macos")))]
 fn is_bundled_file(caller: &std::fs::File, bundled: &Path) -> bool {
     std::fs::File::open(bundled)
-        .is_ok_and(|bundled| keyguard_cli_protocol::executable::same_executable(caller, &bundled))
+        .is_ok_and(|bundled| keyvault_cli_protocol::executable::same_executable(caller, &bundled))
 }
 
 impl RetainedCaller {
@@ -191,7 +191,7 @@ impl RetainedCaller {
         {
             let identity = self.core.macos()?;
             find_bundled_peer(directory, |bundled| {
-                keyguard_agent_identity::macos::static_code_directory_hash(bundled)
+                keyvault_agent_identity::macos::static_code_directory_hash(bundled)
                     .is_ok_and(|expected| expected == identity.code_directory_hash())
             })
         }
@@ -213,7 +213,7 @@ impl RetainedCaller {
     fn open_executable(&self) -> Option<std::fs::File> {
         let path = match self.core.linux() {
             Some(identity) => {
-                keyguard_agent_identity::socket_lifecycle::fd_path(&identity.executable_fd())
+                keyvault_agent_identity::socket_lifecycle::fd_path(&identity.executable_fd())
             }
             // A process in another PID namespace has the ID 0 here.
             None => format!("/proc/{}/exe", self.pid).into(),
@@ -261,15 +261,15 @@ pub(crate) struct Listener {
     listener: tokio::net::UnixListener,
     /// The socket file that this listener bound.
     #[cfg(target_os = "linux")]
-    identity: keyguard_agent_identity::socket_lifecycle::EntryIdentity,
-    _guard: keyguard_agent_identity::socket_lifecycle::SocketFileGuard,
-    _lock: keyguard_agent_identity::socket_lifecycle::SocketLifecycleLock,
+    identity: keyvault_agent_identity::socket_lifecycle::EntryIdentity,
+    _guard: keyvault_agent_identity::socket_lifecycle::SocketFileGuard,
+    _lock: keyvault_agent_identity::socket_lifecycle::SocketLifecycleLock,
 }
 
 #[cfg(unix)]
 impl Listener {
     pub async fn bind(path: &Path, state_dir: &Path) -> Result<Self> {
-        use keyguard_agent_identity::socket_lifecycle::{SocketLifecycle, current_uid};
+        use keyvault_agent_identity::socket_lifecycle::{SocketLifecycle, current_uid};
         let lifecycle = SocketLifecycle::new("cli");
         lifecycle.validate_socket_path(path)?;
         let uid = current_uid();
@@ -309,7 +309,7 @@ impl Listener {
 
     /// The socket file that this listener bound. Someone else may have
     /// removed or replaced it since.
-    pub fn identity(&self) -> keyguard_agent_identity::socket_lifecycle::EntryIdentity {
+    pub fn identity(&self) -> keyvault_agent_identity::socket_lifecycle::EntryIdentity {
         self.identity
     }
 }
@@ -318,11 +318,11 @@ impl Listener {
 fn identify(stream: tokio::net::UnixStream) -> Result<Accepted> {
     let credentials = stream.peer_cred()?;
     ensure!(
-        credentials.uid() == keyguard_agent_identity::socket_lifecycle::current_euid(),
+        credentials.uid() == keyvault_agent_identity::socket_lifecycle::current_euid(),
         "peer_owner_mismatch"
     );
     let identity =
-        keyguard_agent_identity::caller_identity::caller_context_from_unix_stream(&stream);
+        keyvault_agent_identity::caller_identity::caller_context_from_unix_stream(&stream);
     let pid = credentials
         .pid()
         .and_then(|v| u32::try_from(v).ok())
@@ -356,7 +356,7 @@ fn identify(stream: tokio::net::UnixStream) -> Result<Accepted> {
                 authorization: caller
                     .authorization
                     .as_ref()
-                    .map(keyguard_agent_proto_adapter::proto_authorization),
+                    .map(keyvault_agent_proto_adapter::proto_authorization),
                 ..CallerIdentity::default()
             };
             (caller, identity.guard)
@@ -389,7 +389,7 @@ pub(crate) struct Listener {
 impl Listener {
     pub async fn bind(path: &Path, _state_dir: &Path) -> Result<Self> {
         Ok(Self {
-            server: Some(keyguard_agent_identity::windows::create_owner_only_pipe(
+            server: Some(keyvault_agent_identity::windows::create_owner_only_pipe(
                 path, true,
             )?),
             path: path.into(),
@@ -397,7 +397,7 @@ impl Listener {
     }
 
     pub async fn accept(&mut self) -> Result<Incoming> {
-        use keyguard_agent_identity::windows::create_owner_only_pipe;
+        use keyvault_agent_identity::windows::create_owner_only_pipe;
         if self.server.is_none() {
             self.server = Some(create_owner_only_pipe(&self.path, false)?);
         }
@@ -457,7 +457,7 @@ mod windows {
 
     /// Display data is never authorization evidence. Escape control characters.
     pub(super) fn display_path(path: &Path) -> String {
-        keyguard_agent_identity::windows::escape_display_text(&path.to_string_lossy())
+        keyvault_agent_identity::windows::escape_display_text(&path.to_string_lossy())
     }
 }
 
@@ -468,7 +468,7 @@ mod tests {
     #[test]
     fn the_bundled_cli_is_its_file_or_a_copy() {
         let temp = tempfile::tempdir().unwrap();
-        let bundled = temp.path().join("keyguard");
+        let bundled = temp.path().join("keyvault");
         std::fs::write(&bundled, b"bundled cli").unwrap();
         let caller = |name: &str, content: Option<&[u8]>| {
             let path = temp.path().join(name);
@@ -477,7 +477,7 @@ mod tests {
             }
             std::fs::File::open(path).unwrap()
         };
-        assert!(is_bundled_file(&caller("keyguard", None), &bundled));
+        assert!(is_bundled_file(&caller("keyvault", None), &bundled));
         std::fs::hard_link(&bundled, temp.path().join("linked")).unwrap();
         assert!(is_bundled_file(&caller("linked", None), &bundled));
         assert!(is_bundled_file(
@@ -532,9 +532,9 @@ mod tests {
     fn bundled_programs_are_named_for_the_platform() {
         let names = BundledPeer::ALL.map(BundledPeer::file_name);
         if cfg!(windows) {
-            assert_eq!(names, ["keyguard.exe", "keyguard-browser-host.exe"]);
+            assert_eq!(names, ["keyvault.exe", "keyvault-browser-host.exe"]);
         } else {
-            assert_eq!(names, ["keyguard", "keyguard-browser-host"]);
+            assert_eq!(names, ["keyvault", "keyvault-browser-host"]);
         }
     }
 }

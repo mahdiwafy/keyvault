@@ -2,7 +2,7 @@
 """Read or set up the synthetic organization of the org and org-member accounts.
 
 Decrypts the organization key, collection names and shared ciphers with
-lib.bitwarden (Python HMAC/PBKDF2 and OpenSSL AES/RSA), never Keyguard code.
+lib.bitwarden (Python HMAC/PBKDF2 and OpenSSL AES/RSA), never KeyVault code.
 Requests stay on the account's loopback server without proxies or redirects;
 tokens and keys stay in memory. The default mode is read-only. Each setup mode
 runs once: it records its attempt in <session>/organization-fixture-state.json

@@ -3,9 +3,9 @@ import { browserName, extensionPageOrigin, extensionPageOrigins, prologueOrigin 
 
 const CHROMIUM_ID = "ngjnjkolmoemeghbpilkeiimhacfmkdp";
 const chromium = { id: CHROMIUM_ID, getURL: () => `chrome-extension://${CHROMIUM_ID}/` };
-const firefox = { id: "browser@keyguard.dev", getURL: () => "moz-extension://0b5a3e3c-5d2e-4bfa-9c1e-1b2c3d4e5f60/" };
+const firefox = { id: "keyvault@mahdiwafy.my.id", getURL: () => "moz-extension://0b5a3e3c-5d2e-4bfa-9c1e-1b2c3d4e5f60/" };
 const safari = {
-  id: "com.artemchep.keyguard.safari (ABCDE12345)",
+  id: "com.mahdiwafy.keyvault.safari (ABCDE12345)",
   getURL: () => "safari-web-extension://0B5A3E3C-5D2E-4BFA-9C1E-1B2C3D4E5F60/",
 };
 
@@ -34,7 +34,7 @@ describe("extensionPageOrigins", () => {
 describe("prologueOrigin", () => {
   it("over native messaging, is the origin the browser passes to the host", () => {
     expect(prologueOrigin("native", chromium, "ignored", false)).toBe(`chrome-extension://${CHROMIUM_ID}/`);
-    expect(prologueOrigin("native", firefox, "ignored", false)).toBe("browser@keyguard.dev");
+    expect(prologueOrigin("native", firefox, "ignored", false)).toBe("keyvault@mahdiwafy.my.id");
   });
 
   it("over WebSocket, is the upgrade's Origin", () => {

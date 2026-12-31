@@ -48,7 +48,7 @@ class NativeModule:
         if self.name == "crypto":
             suffix = "jni" if interface == "jni" else "apple"
             return binary.load_policy(REPOSITORY / f".github/native-crypto-{suffix}-exports.txt").exact
-        prefix = self.jni_prefix if interface == "jni" else f"keyguard_{self.name}_"
+        prefix = self.jni_prefix if interface == "jni" else f"keyvault_{self.name}_"
         methods = self.jni_methods if interface == "jni" else self.c_methods
         return frozenset(prefix + method for method in methods)
 
@@ -57,10 +57,10 @@ class NativeModule:
 # checked. ZIP is native on Apple only; instance and agent IPC are desktop/macOS only;
 # WebRTC is everywhere except Wear OS.
 MODULES = {
-    "windows_passkeys": NativeModule("windows_passkeys", "com_artemchep_keyguard_util_windowspasskeys_NativeWindowsPasskeys",
+    "windows_passkeys": NativeModule("windows_passkeys", "com_mahdiwafy_keyvault_util_windowspasskeys_NativeWindowsPasskeys",
                                       ("abiVersion", "create", "execute", "cancel", "close"), ()),
-    "crypto": NativeModule("crypto", "com_artemchep_keyguard_nativecrypto_NativeCryptoJni", (), ()),
-    "io": NativeModule("io", "com_artemchep_keyguard_util_io_NativeIoJni", (
+    "crypto": NativeModule("crypto", "com_mahdiwafy_keyvault_nativecrypto_NativeCryptoJni", (), ()),
+    "io": NativeModule("io", "com_mahdiwafy_keyvault_util_io_NativeIoJni", (
         "abiVersion", "directoryOpen", "directoryClose", "txnBegin", "txnBeginAtDirectory",
         "txnWrite", "txnCommit", "txnAbort", "scratchOpen", "scratchWrite", "scratchSeal",
         "scratchLength", "scratchReadAt", "scratchClose", "sweepOrphans",
@@ -69,24 +69,24 @@ MODULES = {
         "txn_write", "txn_commit", "txn_abort", "scratch_open", "scratch_write", "scratch_seal",
         "scratch_length", "scratch_read_at", "scratch_close", "sweep_orphans",
     )),
-    "age": NativeModule("age", "com_artemchep_keyguard_util_age_NativeAgeJni",
+    "age": NativeModule("age", "com_mahdiwafy_keyvault_util_age_NativeAgeJni",
                         ("abiVersion", "create", "execute", "close"),
                         ("abi_version", "create", "execute", "close")),
-    "zxcvbn": NativeModule("zxcvbn", "com_artemchep_keyguard_util_zxcvbn_NativeZxcvbnJni",
+    "zxcvbn": NativeModule("zxcvbn", "com_mahdiwafy_keyvault_util_zxcvbn_NativeZxcvbnJni",
                           ("abiVersion", "estimate"), ("abi_version", "estimate")),
-    "launch_at_login": NativeModule("launch_at_login", "com_artemchep_keyguard_util_launchatlogin_NativeLaunchAtLoginJni",
+    "launch_at_login": NativeModule("launch_at_login", "com_mahdiwafy_keyvault_util_launchatlogin_NativeLaunchAtLoginJni",
                                    ("abiVersion", "execute", "lastError"),
                                    ("abi_version", "execute", "last_error")),
-    "network_cost": NativeModule("network_cost", "com_artemchep_keyguard_util_networkcost_NativeNetworkCostJni",
+    "network_cost": NativeModule("network_cost", "com_mahdiwafy_keyvault_util_networkcost_NativeNetworkCostJni",
                                 ("abiVersion", "open", "waitChange", "close"), ()),
-    "instance": NativeModule("instance", "com_artemchep_keyguard_util_instance_NativeInstanceJni",
+    "instance": NativeModule("instance", "com_mahdiwafy_keyvault_util_instance_NativeInstanceJni",
                             ("abiVersion", "acquireOrActivate", "acquire", "acquireOwnership", "waitEvent", "stop", "close", "lastError"),
                             ("abi_version", "acquire_or_activate", "acquire", "acquire_ownership", "wait_event", "stop", "close", "last_error",
                              "clear_error")),
-    "fido2": NativeModule("fido2", "com_artemchep_keyguard_util_fido2_NativeFido2Jni",
+    "fido2": NativeModule("fido2", "com_mahdiwafy_keyvault_util_fido2_NativeFido2Jni",
                          ("abiVersion", "create", "execute", "cancel", "close"),
                          ("abi_version", "create", "execute", "cancel", "close")),
-    "yubikey": NativeModule("yubikey", "com_artemchep_keyguard_util_yubikey_NativeYubiKeyJni",
+    "yubikey": NativeModule("yubikey", "com_mahdiwafy_keyvault_util_yubikey_NativeYubiKeyJni",
                            ("abiVersion", "create", "execute", "cancel", "close"),
                            ("abi_version", "create", "execute", "cancel", "close")),
     "zip": NativeModule("zip", None, (), (
@@ -94,14 +94,14 @@ MODULES = {
         "writer_finish", "writer_abort", "reader_open", "reader_next_entry", "reader_read", "reader_close",
         "memory_open", "memory_read", "memory_close",
     )),
-    "agent_ipc": NativeModule("agent_ipc", "com_artemchep_keyguard_util_agentipc_NativeAgentIpcJni", (
+    "agent_ipc": NativeModule("agent_ipc", "com_mahdiwafy_keyvault_util_agentipc_NativeAgentIpcJni", (
         "abiVersion", "lastError", "listen", "endpoint", "accept", "closeListener", "peerPid",
         "read", "write", "awaitInput", "close",
     ), (
         "abi_version", "last_error", "clear_error", "listen", "endpoint", "accept", "close_listener",
         "peer_pid", "read", "write", "await_input", "close",
     )),
-    "webrtc": NativeModule("webrtc", "com_artemchep_keyguard_util_webrtc_NativeWebrtcJni", (
+    "webrtc": NativeModule("webrtc", "com_mahdiwafy_keyvault_util_webrtc_NativeWebrtcJni", (
         "abiVersion", "runtimeNew", "runtimeShutdown", "peerNew", "peerCreateOffer", "peerCreateAnswer",
         "peerSetRemote", "peerAddIceCandidate", "peerCreateChannel", "channelSend", "channelBufferedAmount",
         "peerNextEvent", "peerClose",
@@ -116,7 +116,7 @@ DESKTOP_MODULES = ("crypto", "io", "age", "zxcvbn", "webrtc", "instance", "launc
 WINDOWS_DESKTOP_MODULES = DESKTOP_MODULES + ("windows_passkeys",)
 # The executables that desktop packages bundle next to the libraries, without
 # the `.exe` of Windows.
-DESKTOP_HELPERS = ("keyguard-ssh-agent", "keyguard-gpg-agent", "keyguard-cli-agent", "keyguard", "keyguard-browser-host")
+DESKTOP_HELPERS = ("keyvault-ssh-agent", "keyvault-gpg-agent", "keyvault-cli-agent", "keyvault", "keyvault-browser-host")
 ANDROID_MODULES = ("crypto", "io", "age", "zxcvbn", "webrtc")
 # Wear does not ship WebRTC, so Wear packages must not bundle WebRTC.
 WEAR_MODULES = ("crypto", "io", "age", "zxcvbn")
@@ -135,7 +135,7 @@ PLATFORM_BRIDGE_EXPORTS = {
     "windows": {
         "excludeWindowsHeapFromErrorReports",
         "windowsErrorReportsExcludeHeap",
-        "Java_com_artemchep_desktop_WindowsPackageIdentityJni_familyName",
+        "Java_com_mahdiwafy_desktop_WindowsPackageIdentityJni_familyName",
     },
 }
 
@@ -187,7 +187,7 @@ def read_exports(path: Path, suffix: str, macos: bool = False) -> set[str]:
 
 def library_filename(module: str, target_platform: str) -> str:
     prefix = "" if target_platform == "windows" else "lib"
-    return f"{prefix}keyguard_{module}_jni{LIBRARY_SUFFIX[target_platform]}"
+    return f"{prefix}keyvault_{module}_jni{LIBRARY_SUFFIX[target_platform]}"
 
 
 def find_resources(root: Path, target_platform: str) -> Path:
@@ -213,7 +213,7 @@ def inspect_desktop(root: Path, target_platform: str, arch: str, msix_flavor: st
     modules = WINDOWS_DESKTOP_MODULES if target_platform == "windows" else DESKTOP_MODULES
     libraries = [(library_filename(name, target_platform), MODULES[name].exports("jni"), MODULES[name].jni_prefix) for name in modules]
     bridge_exports = BRIDGE_EXPORTS | PLATFORM_BRIDGE_EXPORTS.get(target_platform, set())
-    libraries.append(("keyguard-lib.dll" if target_platform == "windows" else "keyguard-lib", bridge_exports, None))
+    libraries.append(("keyvault-lib.dll" if target_platform == "windows" else "keyvault-lib", bridge_exports, None))
     for name, exports, prefix in libraries:
         path = resources / name
         if not path.is_file():
@@ -236,7 +236,7 @@ def inspect_desktop(root: Path, target_platform: str, arch: str, msix_flavor: st
 
 
 # The Safari web extension's app extension, which macOS packages embed.
-SAFARI_APPEX = "Contents/PlugIns/KeyguardSafari.appex"
+SAFARI_APPEX = "Contents/PlugIns/KeyVaultSafari.appex"
 SAFARI_EXTENSION_POINT = "com.apple.Safari.web-extension"
 MACOS_ARCH = {"aarch64": "arm64", "x86_64": "x86_64"}
 
@@ -246,7 +246,7 @@ def inspect_safari_extension(root: Path, arch: str, required: bool) -> None:
 
     The app is signed again around it, so its signature is checked too.
     """
-    # Keyguard.app/Contents/app/resources, as inspect_desktop finds it: the root may be the app itself.
+    # KeyVault.app/Contents/app/resources, as inspect_desktop finds it: the root may be the app itself.
     app = find_resources(root, "macos").parents[2]
     appex = app / SAFARI_APPEX
     if not appex.is_dir():
@@ -297,13 +297,13 @@ def inspect_msix_startup(root: Path) -> None:
         if len(extensions) != 1:
             raise ValueError("expected one startup task extension")
         extension = extensions[0]
-        if extension.get("Executable") != "Keyguard.exe" or extension.get("EntryPoint") != "Windows.FullTrustApplication":
-            raise ValueError("startup task must target the full-trust Keyguard launcher")
+        if extension.get("Executable") != "KeyVault.exe" or extension.get("EntryPoint") != "Windows.FullTrustApplication":
+            raise ValueError("startup task must target the full-trust KeyVault launcher")
         if extension.get(f"{{{uap10}}}Parameters") != "--launch-at-login":
             raise ValueError("startup task must deliver --launch-at-login")
         tasks = extension.findall(f"{{{uap5}}}StartupTask")
-        if len(tasks) != 1 or tasks[0].get("TaskId") != "KeyguardStartup" or tasks[0].get("Enabled") != "false":
-            raise ValueError("KeyguardStartup must be declared once and disabled by default")
+        if len(tasks) != 1 or tasks[0].get("TaskId") != "KeyVaultStartup" or tasks[0].get("Enabled") != "false":
+            raise ValueError("KeyVaultStartup must be declared once and disabled by default")
     except (OSError, ValueError, ET.ParseError) as error:
         raise InspectionError(f"{root}: invalid MSIX startup task: {error}") from error
     print(f"OK {root} (opt-in startup task and launch intent)")
@@ -312,15 +312,15 @@ def inspect_msix_startup(root: Path) -> None:
 def inspect_portable_zip(directory: Path, arch: str) -> None:
     suffix = "x64" if arch == "x86_64" else "arm64"
     packages = list(directory.glob("*.zip"))
-    if len(packages) != 1 or not packages[0].match(f"Keyguard-*-windows-{suffix}-portable.zip"):
+    if len(packages) != 1 or not packages[0].match(f"KeyVault-*-windows-{suffix}-portable.zip"):
         raise InspectionError(f"{directory}: expected one {suffix} portable ZIP")
-    with tempfile.TemporaryDirectory(prefix="Keyguard portable ") as temp:
-        root = Path(temp) / "Keyguard"
+    with tempfile.TemporaryDirectory(prefix="KeyVault portable ") as temp:
+        root = Path(temp) / "KeyVault"
         with zipfile.ZipFile(packages[0]) as package:
             package.extractall(temp)
-        config = root / "app/Keyguard.cfg"
+        config = root / "app/KeyVault.cfg"
         options = config.read_text(encoding="utf-8").splitlines()
-        if options.count("java-options=-Dkeyguard.distribution=portable") != 1 or (root / "data").exists():
+        if options.count("java-options=-Dkeyvault.distribution=portable") != 1 or (root / "data").exists():
             raise InspectionError(f"{config}: expected a portable launcher with no bundled profile")
         inspect_desktop(root, "windows", arch)
         inspect_dependency_policy([root])
@@ -348,13 +348,13 @@ def inspect_msix_passkey_provider(root: Path) -> None:
         namespace = "http://schemas.microsoft.com/appx/manifest/com/windows10"
         servers = manifest.findall(f".//{{{namespace}}}ExeServer")
         servers = [server for server in servers if server.get("Arguments") == "--windows-passkey-provider"]
-        if len(servers) != 1 or servers[0].get("Executable") != "Keyguard.exe":
-            raise ValueError("expected one Keyguard passkey COM server")
+        if len(servers) != 1 or servers[0].get("Executable") != "KeyVault.exe":
+            raise ValueError("expected one KeyVault passkey COM server")
         classes = servers[0].findall(f"{{{namespace}}}Class")
         if len(classes) != 1:
             raise ValueError("expected one passkey COM class")
         clsid = uuid.UUID(classes[0].attrib["Id"])
-        config = json.loads((root / "keyguard-passkeys.json").read_text(encoding="utf-8"))
+        config = json.loads((root / "keyvault-passkeys.json").read_text(encoding="utf-8"))
         if uuid.UUID(config["clsid"]) != clsid:
             raise ValueError("passkey CLSID does not match the manifest")
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as error:
@@ -374,7 +374,7 @@ def inspect_msix_browser_host_alias(root: Path) -> None:
             if extension.get("Category") == "windows.appExecutionAlias"
             for alias in extension.findall(f".//{{{desktop}}}ExecutionAlias")
         ]
-        name = "keyguard-browser-host.exe"
+        name = "keyvault-browser-host.exe"
         executables = [executable for executable, alias in aliases if alias == name]
         if len(executables) != 1:
             raise ValueError(f"expected one {name} alias")
@@ -397,17 +397,17 @@ def inspect_msix_cli_alias(root: Path, flavor: str | None = None) -> None:
         }
         desktop4 = "http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
         subsystem = f"{{{desktop4}}}Subsystem"
-        executable = r"app\resources\keyguard.exe"
+        executable = r"app\resources\keyvault.exe"
         apps = manifest.findall("appx:Applications/appx:Application", ns)
-        options = (root / "app/Keyguard.cfg").read_text(encoding="utf-8").splitlines()
-        is_store = "java-options=-Dkeyguard.distribution=msix-store" in options
+        options = (root / "app/KeyVault.cfg").read_text(encoding="utf-8").splitlines()
+        is_store = "java-options=-Dkeyvault.distribution=msix-store" in options
         if flavor and is_store != (flavor == "store"):
             raise ValueError(f"launcher distribution does not match the {flavor} package")
         if is_store:
             hidden = manifest.find(".//uap:VisualElements[@AppListEntry='none']", ns)
-            if hidden is not None or any(app.get("Id") == "KeyguardCli" for app in apps):
-                raise ValueError("Store package must not declare a hidden application or KeyguardCli")
-            if any(element.get("Alias", "").lower() == "keyguard.exe" for element in manifest.iter()):
+            if hidden is not None or any(app.get("Id") == "KeyVaultCli" for app in apps):
+                raise ValueError("Store package must not declare a hidden application or KeyVaultCli")
+            if any(element.get("Alias", "").lower() == "keyvault.exe" for element in manifest.iter()):
                 raise ValueError("Store package must not register the CLI alias")
             print(f"OK {root} (Store package without a hidden CLI application)")
             return
@@ -416,15 +416,15 @@ def inspect_msix_cli_alias(root: Path, flavor: str | None = None) -> None:
             for app in apps
             for extension in app.findall("appx:Extensions/uap5:Extension[@Category='windows.appExecutionAlias']", ns)
             for alias in extension.findall("uap5:AppExecutionAlias", ns)
-            for _ in alias.findall("uap5:ExecutionAlias[@Alias='keyguard.exe']", ns)
+            for _ in alias.findall("uap5:ExecutionAlias[@Alias='keyvault.exe']", ns)
         ]
         if len(aliases) != 1:
-            raise ValueError("expected one keyguard.exe alias")
+            raise ValueError("expected one keyvault.exe alias")
         app, extension, alias = aliases[0]
         if (app.get("Executable") != executable or app.get("EntryPoint") != "Windows.FullTrustApplication"
                 or extension.get("Executable", executable) != executable
                 or extension.get("EntryPoint", "Windows.FullTrustApplication") != "Windows.FullTrustApplication"
-                or not (root / "app/resources/keyguard.exe").is_file()):
+                or not (root / "app/resources/keyvault.exe").is_file()):
             raise ValueError("the alias must start the bundled CLI")
         if app.find("uap:VisualElements[@AppListEntry='none']", ns) is None:
             raise ValueError("the CLI application must be hidden")
@@ -444,11 +444,11 @@ def inspect_android(paths: Sequence[Path], expected_abis: Sequence[str], split_p
     modules, forbidden = (WEAR_MODULES, WEAR_FORBIDDEN_MODULES) if wear else (ANDROID_MODULES, ())
     for group in groups:
         for name in forbidden:
-            if android.collect_libraries(group, f"libkeyguard_{name}_jni.so"):
+            if android.collect_libraries(group, f"libkeyvault_{name}_jni.so"):
                 raise InspectionError(f"{', '.join(map(str, group))}: Wear package bundles {name}")
         for name in modules:
             module = MODULES[name]
-            libraries = android.collect_libraries(group, f"libkeyguard_{name}_jni.so")
+            libraries = android.collect_libraries(group, f"libkeyvault_{name}_jni.so")
             found = {library.abi for library in libraries}
             expected = set(expected_abis)
             if found != expected:
@@ -500,20 +500,20 @@ def inspect_apple(paths: Sequence[Path], arch: str, require_crypto_exports: bool
     for path in paths:
         data = path.read_bytes()
         if path.suffix == ".a":
-            module = next((module for name, module in MODULES.items() if path.name.startswith(f"libkeyguard_{name}_")), None)
+            module = next((module for name, module in MODULES.items() if path.name.startswith(f"libkeyvault_{name}_")), None)
             if module is None:
-                raise InspectionError(f"{path}: unrecognized Keyguard static library")
+                raise InspectionError(f"{path}: unrecognized KeyVault static library")
             for member in archive_members(path, data):
                 require_architecture(path, member, "macos", arch)
-            require_exports(str(path), read_exports(path, ".a", True), module.exports("c"), f"keyguard_{module.name}_")
+            require_exports(str(path), read_exports(path, ".a", True), module.exports("c"), f"keyvault_{module.name}_")
         else:
             require_architecture(path, data, "macos", arch)
             binary.inspect_macho_hardening(path, data, frozenset({binary.MH_EXECUTE}))
             symbols = read_exports(path, ".dylib", True)
             if require_crypto_exports:
-                require_exports(str(path), symbols, MODULES["crypto"].exports("c"), "keyguard_crypto_")
+                require_exports(str(path), symbols, MODULES["crypto"].exports("c"), "keyvault_crypto_")
             else:
-                required = frozenset(f"keyguard_{name}_abi_version" for name in APPLE_APP_MODULES)
+                required = frozenset(f"keyvault_{name}_abi_version" for name in APPLE_APP_MODULES)
                 require_exports(str(path), symbols, required, None)
         print(f"OK {path} (Apple arm64 final-link/static-archive contract)")
 

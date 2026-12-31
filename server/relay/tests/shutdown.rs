@@ -6,8 +6,8 @@ use std::time::Duration;
 
 use common::*;
 use futures_util::StreamExt;
-use keyguard_relay::Config;
-use keyguard_relay::config::Timeouts;
+use keyvault_relay::Config;
+use keyvault_relay::config::Timeouts;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::time::timeout;

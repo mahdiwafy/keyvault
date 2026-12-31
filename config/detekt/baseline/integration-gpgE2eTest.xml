@@ -36,12 +36,12 @@
     <ID>MagicNumber:GpgAgentEndToEndTest.kt:GpgAgentEndToEndTest.GpgErrorCode.Truncated$74</ID>
     <ID>MagicNumber:GpgAgentEndToEndTest.kt:GpgAgentEndToEndTest.GpgErrorCode.UnsupportedAlgorithm$84</ID>
     <ID>MagicNumber:GpgKeyFactory.kt:GpgKeyFactory$9</ID>
-    <ID>MagicNumber:KeyguardAgentLauncher.kt:KeyguardAgentLauncher$250</ID>
-    <ID>MagicNumber:KeyguardAgentLauncher.kt:KeyguardAgentLauncher$3</ID>
-    <ID>MagicNumber:KeyguardAgentLauncher.kt:KeyguardAgentLauncher$50</ID>
-    <ID>MagicNumber:KeyguardAgentLauncher.kt:KeyguardAgentLauncher$5_000</ID>
-    <ID>MagicNumber:KeyguardAgentLauncher.kt:KeyguardAgentLauncher$65535</ID>
-    <ID>TooGenericExceptionCaught:KeyguardAgentLauncher.kt:KeyguardAgentLauncher$e: Exception</ID>
+    <ID>MagicNumber:KeyVaultAgentLauncher.kt:KeyVaultAgentLauncher$250</ID>
+    <ID>MagicNumber:KeyVaultAgentLauncher.kt:KeyVaultAgentLauncher$3</ID>
+    <ID>MagicNumber:KeyVaultAgentLauncher.kt:KeyVaultAgentLauncher$50</ID>
+    <ID>MagicNumber:KeyVaultAgentLauncher.kt:KeyVaultAgentLauncher$5_000</ID>
+    <ID>MagicNumber:KeyVaultAgentLauncher.kt:KeyVaultAgentLauncher$65535</ID>
+    <ID>TooGenericExceptionCaught:KeyVaultAgentLauncher.kt:KeyVaultAgentLauncher$e: Exception</ID>
     <ID>TooGenericExceptionCaught:TestGpgAgentRequestProcessor.kt:TestGpgAgentRequestProcessor$e: Exception</ID>
     <ID>TooManyFunctions:GpgAgentEndToEndTest.kt:GpgAgentEndToEndTest</ID>
   </CurrentIssues>

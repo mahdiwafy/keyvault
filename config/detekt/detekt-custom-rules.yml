@@ -6,7 +6,7 @@ config:
 Compose:
   active: false
 
-keyguard:
+keyvault:
   AndroidIncompatibleListOperation:
     active: true
     severity: error
@@ -17,8 +17,8 @@ keyguard:
     active: true
     severity: error
     includes:
-      - '**/*Main/kotlin/com/artemchep/keyguard/common/**'
-      - '**/*Main/kotlin/com/artemchep/keyguard/provider/**'
+      - '**/*Main/kotlin/com/mahdiwafy/keyvault/common/**'
+      - '**/*Main/kotlin/com/mahdiwafy/keyvault/provider/**'
       - '**/*Main/kotlin/**/feature/navigation/state/RememberStateFlowScope*.kt'
       - '**/*Main/kotlin/**/feature/navigation/state/ScreenAppearance.kt'
       - '**/*Main/kotlin/**/feature/navigation/keyboard/{KeyPress,KeyShortcut,KeyShortcutExt,KeyEventInterceptor*}.kt'

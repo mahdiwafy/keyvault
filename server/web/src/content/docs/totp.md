@@ -8,7 +8,7 @@ platforms: [android, wear-os, ios, linux, macos, windows]
 related: [items, autofill, wear-os]
 ---
 
-A login item can hold an authenticator key. Keyguard then shows the item's
+A login item can hold an authenticator key. KeyVault then shows the item's
 current one-time password next to its username and password, and the key
 syncs with the item to your other devices.
 
@@ -24,7 +24,7 @@ In the vault, select **Scan QR code** above **Recents** on Android or in
 the toolbar on iPhone. Scan the setup code. Choose a suggested login,
 search for another login, or select an account under **New item**.
 Review the destination before saving. Replacing an authenticator key
-changes which codes Keyguard generates for that login.
+changes which codes KeyVault generates for that login.
 
 If you have an image of the setup code, choose **Load from a file** in the
 scanner.
@@ -46,7 +46,7 @@ To read the key from a QR code instead, select the scan button in the
 
 ### From Google Authenticator
 
-Keyguard supports the QR codes that Google Authenticator exports.
+KeyVault supports the QR codes that Google Authenticator exports.
 
 On Android, you can also start an import from **Scan QR code** in the vault.
 On iPhone, choose an account from the scanned code and save its key. Repeat
@@ -58,7 +58,7 @@ To move several accounts at once on Android or desktop:
 2. Open the destination account. From the toolbar menu, select
    **Import from another app > Google Authenticator**.
 3. Add every QR code that Google Authenticator shows: scan it, load a
-   screenshot, or paste its `otpauth-migration://` link. Keyguard warns
+   screenshot, or paste its `otpauth-migration://` link. KeyVault warns
    if a code of the export is missing.
 4. Select an account to choose **New item** or **Existing item…**. Clear its
    check box to leave it out. Accounts already in the vault start cleared.
@@ -69,7 +69,7 @@ username. Adding an account to an existing item replaces that item's
 authenticator key.
 
 To add a single account, scan the code in a login's **Authenticator key**
-field. If the code holds several accounts, Keyguard asks which one to use.
+field. If the code holds several accounts, KeyVault asks which one to use.
 A pasted `otpauth-migration://` link isn't converted there.
 
 ## Use a code
@@ -83,7 +83,7 @@ menu has these actions:
   app can scan it. See
   [QR codes and large type](/docs/items/#qr-codes-and-large-type).
 
-When autofill fills a login, Keyguard copies its one-time password to the
+When autofill fills a login, KeyVault copies its one-time password to the
 clipboard. To stop this, turn off
 **Auto-copy one-time passwords** in **Settings > Autofill**.
 

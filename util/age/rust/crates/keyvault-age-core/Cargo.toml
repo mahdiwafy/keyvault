@@ -1,0 +1,20 @@
+[package]
+name = "keyvault-age-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+
+[dependencies]
+age.workspace = true
+getrandom.workspace = true
+keyvault-ffi.workspace = true
+self_cell.workspace = true
+zeroize.workspace = true
+zip = { workspace = true, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

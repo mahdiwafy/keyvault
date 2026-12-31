@@ -47,11 +47,11 @@ fn record_observation(plan: &mut Plan, observation: crate::ObservedFile) -> Resu
     Ok(())
 }
 
-/// What Keyguard owns in each file. Undo removes only these blocks, so edits
+/// What KeyVault owns in each file. Undo removes only these blocks, so edits
 /// made outside them survive, unlike restoring a snapshot of the whole file.
 ///
 /// Each of [`AgentKind::blocks`] has a journal file of its own, so a version
-/// of Keyguard that knows fewer blocks reads and rewrites only its own ones.
+/// of KeyVault that knows fewer blocks reads and rewrites only its own ones.
 #[derive(Debug, Serialize, Deserialize)]
 struct Journal {
     request: crate::Request,
@@ -64,7 +64,7 @@ struct OwnedBlock {
     /// One of [`AgentKind::blocks`], from the name of the journal file.
     #[serde(skip)]
     id: &'static str,
-    /// Keyguard created the file, so Undo deletes it once nothing else is left.
+    /// KeyVault created the file, so Undo deletes it once nothing else is left.
     created: bool,
     /// The exact block, markers included, as last written.
     block: String,
@@ -639,12 +639,12 @@ pub fn apply(env: &Environment, plan: &Plan) -> Result<()> {
             match (index, &current) {
                 (Some(index), Some(current)) if !journal.files[index].matches(current) => {
                     return Err(
-                        anyhow!("Keyguard's configuration was edited manually").context(managed())
+                        anyhow!("KeyVault's configuration was edited manually").context(managed())
                     );
                 }
                 (None, Some(_)) => {
                     return Err(
-                        anyhow!("found a Keyguard block without an undo record").context(managed())
+                        anyhow!("found a KeyVault block without an undo record").context(managed())
                     );
                 }
                 _ => (),
@@ -885,7 +885,7 @@ mod tests {
         let (temp, home) = home();
         // Such as an XDG_DATA_HOME outside the home that is missing.
         let root = temp.path().join("data");
-        let path = root.join("keyguard/host");
+        let path = root.join("keyvault/host");
         let error = write_safe_file(&[&home, &root], &path, Some(b"ours"), true).unwrap_err();
         assert!(
             matches!(error.downcast_ref(), Some(SetupError::UnsafeFile { path }) if path == temp.path()),

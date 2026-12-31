@@ -1,6 +1,6 @@
 #![no_main]
 
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     PROTOCOL_VERSION,
     protocol::{
         Ed25519VerifyRequest, NativeErrorCode, NativeRequest, NativeResponse, native_request,
@@ -33,11 +33,11 @@ fn verify(request: Ed25519VerifyRequest) {
         operation: Some(native_request::Operation::Ed25519Verify(request)),
     }
     .encode_to_vec();
-    if encoded.len() > keyguard_crypto_core::MAX_CONTROL_ENVELOPE_BYTES {
+    if encoded.len() > keyvault_crypto_core::MAX_CONTROL_ENVELOPE_BYTES {
         return;
     }
-    let response = keyguard_crypto_core::call(&encoded);
-    assert!(response.len() <= keyguard_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
+    let response = keyvault_crypto_core::call(&encoded);
+    assert!(response.len() <= keyvault_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
     let code = NativeResponse::decode(response.as_slice())
         .expect("response must decode")
         .status

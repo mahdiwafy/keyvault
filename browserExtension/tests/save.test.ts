@@ -72,7 +72,7 @@ function stringsIn(value: unknown, seen = new Set<unknown>()): string[] {
 }
 
 describe("save candidates", () => {
-  it("skips a login whose password Keyguard filled and nobody changed", () => {
+  it("skips a login whose password KeyVault filled and nobody changed", () => {
     render(`<form><input id="u" name="email" value="ann"><input id="p" type="password" value="secret"></form>`);
     const form = detectFormOf(byId("p"), detectOptions)!;
     expect(saveCandidateOf(form, (input) => (input === byId("p") ? "secret" : undefined))).toBeNull();
@@ -122,7 +122,7 @@ describe("save tracker", () => {
     await reported(reports, [{ username: "ann@example.com", password: "hunter2" }]);
   });
 
-  it("ignores passwords the page typed, and ones Keyguard filled", () => {
+  it("ignores passwords the page typed, and ones KeyVault filled", () => {
     const filled = new Map<HTMLInputElement, string>();
     const { tracker, reports } = setup(filled);
     render(`<form id="f"><input id="u" name="email"><input id="p" type="password"></form>`);

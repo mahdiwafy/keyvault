@@ -438,7 +438,7 @@ export function isSignupEmail(form: DetectedForm | null, input: HTMLInputElement
   );
 }
 
-/** The role of an input in its form, or `null` when Keyguard has nothing for it. */
+/** The role of an input in its form, or `null` when KeyVault has nothing for it. */
 export function roleIn(form: DetectedForm, input: HTMLInputElement): FieldRole | null {
   if (form.username === input) return "username";
   if (form.currentPassword === input) return "current-password";

@@ -104,12 +104,12 @@ If you no longer have the original device, see
 10. On the original device, approve the new device.
 11. When **Devices linked** appears, select **Done** on both devices.
 
-Keep Keyguard open and unlocked on both devices until the first sync finishes.
+Keep KeyVault open and unlocked on both devices until the first sync finishes.
 If pairing fails, see [The devices won't pair](/docs/troubleshoot-peer-to-peer-sync/#the-devices-wont-pair).
 
 ## Check sync
 
-Keyguard syncs while it's open and unlocked. A relay helps devices find
+KeyVault syncs while it's open and unlocked. A relay helps devices find
 each other and can forward encrypted changes while a direct connection
 is unavailable.
 
@@ -118,13 +118,13 @@ is unavailable.
    the other devices and the changes waiting for each.
 3. To start a sync, select **Sync now**.
 
-With **Relay storage** on for both devices, Keyguard's relay can hold
+With **Relay storage** on for both devices, KeyVault's relay can hold
 encrypted changes for up to seven days. New devices inherit the setting from the
 device that showed the pairing code.
 
 To switch relays, open **Sync > Relay server**, enter the new URL and
 access token if required, then select **Save**. Repeat on every device in
-the vault. Clear **Relay URL** to return to Keyguard's relay.
+the vault. Clear **Relay URL** to return to KeyVault's relay.
 
 To sync only while another device is online, turn off **Relay storage**
 and select **Save**. Other devices keep their settings.

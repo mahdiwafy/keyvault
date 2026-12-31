@@ -1,10 +1,10 @@
 import Foundation
 import SwiftUI
 import AuthenticationServices
-import KeyguardShared
+import KeyVaultShared
 
 /// In-extension unlock screen, shared by the macOS and iOS extensions. Mirrors the main
-/// app's `MasterPasswordView(.unlock)`, driven by the **extension's** own `KeyguardCore`.
+/// app's `MasterPasswordView(.unlock)`, driven by the **extension's** own `KeyVaultCore`.
 /// Biometrics reuse the keychain-backed cipher (shared keychain group,
 /// provisioning-gated).
 struct AutofillUnlockView: View {
@@ -177,15 +177,15 @@ struct AutofillUnlockView: View {
 @MainActor
 @Observable
 final class AutofillUnlockModel {
-    private let core: KeyguardCore
+    private let core: KeyVaultCore
     private let onUnlocked: () -> Void
     private let onCancel: () -> Void
 
-    @ObservationIgnored private var statusSubscription: KeyguardCancellable?
-    @ObservationIgnored private var unlockSubscription: KeyguardCancellable?
-    @ObservationIgnored private var optionsSubscription: KeyguardCancellable?
+    @ObservationIgnored private var statusSubscription: KeyVaultCancellable?
+    @ObservationIgnored private var unlockSubscription: KeyVaultCancellable?
+    @ObservationIgnored private var optionsSubscription: KeyVaultCancellable?
     @ObservationIgnored private var session: MasterPasswordSession?
-    @ObservationIgnored private var messagesSubscription: KeyguardCancellable?
+    @ObservationIgnored private var messagesSubscription: KeyVaultCancellable?
     @ObservationIgnored private var observationID: UUID?
     @ObservationIgnored private var didUnlock = false
 
@@ -201,7 +201,7 @@ final class AutofillUnlockModel {
     var isLoading = false
     var hasBiometric = false
 
-    init(core: KeyguardCore, onUnlocked: @escaping () -> Void, onCancel: @escaping () -> Void) {
+    init(core: KeyVaultCore, onUnlocked: @escaping () -> Void, onCancel: @escaping () -> Void) {
         self.core = core
         self.onUnlocked = onUnlocked
         self.onCancel = onCancel
@@ -215,8 +215,8 @@ final class AutofillUnlockModel {
         statusSubscription = core.app.observeStatus { [weak self] status in
             Task { @MainActor [weak self] in
                 guard let self, self.observationID == observationID, !self.didUnlock else { return }
-                self.needsSetup = status == KeyguardVaultStatus.needsCreate
-                if status == KeyguardVaultStatus.unlocked {
+                self.needsSetup = status == KeyVaultVaultStatus.needsCreate
+                if status == KeyVaultVaultStatus.unlocked {
                     self.didUnlock = true
                     self.onUnlocked()
                 }

@@ -1,0 +1,255 @@
+import SwiftUI
+import KeyVaultShared
+
+/// The other devices of a sync group, and what adds one: a menu asks which of the two
+/// devices shows the code.
+struct KeyVaultDevicesListSection: View {
+    let title: String
+    let model: KeyVaultDevicesModel
+    /// Adds a device, scanning its code if `true`, or showing one; `nil` hides the row.
+    let addDevice: (@MainActor (_ scan: Bool) -> Void)?
+
+    private var snapshot: KeyVaultDevicesSnapshot { model.snapshot }
+
+    var body: some View {
+        let devices = snapshot.devices.filter { !$0.isThisDevice }
+        if devices.isEmpty, let addDevice {
+            Section {
+                KeyVaultPairMenuRow(
+                    title: L10n.appLinkLinkDeviceTitle,
+                    text: L10n.appLinkLinkDeviceText,
+                    systemImage: "link.badge.plus",
+                    pair: addDevice
+                )
+            }
+        } else if !devices.isEmpty {
+            Section(title) {
+                if let addDevice {
+                    Menu {
+                        KeyVaultPairMethodButtons(pair: addDevice)
+                    } label: {
+                        Label(snapshot.addDeviceTitle, systemImage: "plus")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .touchTarget()
+                            .contentShape(Rectangle())
+                    }
+                    .menuStyle(.borderlessButton)
+                    .menuIndicator(.hidden)
+                }
+                ForEach(devices, id: \.id) { device in
+                    KeyVaultDeviceRow(
+                        device: device,
+                        remove: { model.remove(id: device.id) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+/// Warns that this device was removed from the group.
+struct KeyVaultDevicesRemovedRow: View {
+    let snapshot: KeyVaultDevicesSnapshot
+
+    var body: some View {
+        Label {
+            Text(
+                snapshot.removedByRemoved
+                    ? L10n.appLinkAlertRemovedThisByFormerText : L10n.appLinkRemovedRelinkText
+            )
+            .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(.red)
+        }
+    }
+}
+
+/// Leaves the sync group.
+struct KeyVaultDevicesLeaveSection: View {
+    let model: KeyVaultDevicesModel
+
+    private var snapshot: KeyVaultDevicesSnapshot { model.snapshot }
+
+    var body: some View {
+        if snapshot.canLeave {
+            Section {
+                Button(role: .destructive, action: model.leave) {
+                    Label {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(snapshot.leaveTitle)
+                                .foregroundStyle(.red)
+                            Text(snapshot.leaveText)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    } icon: {
+                        Image(systemName: "rectangle.portrait.and.arrow.right")
+                            .foregroundStyle(.red)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .touchTarget()
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+struct KeyVaultDevicesHeaderRow: View {
+    let header: KeyVaultDevicesSnapshot.Header
+
+    var body: some View {
+        let count = header.upToDateText ?? L10n.nativeDevicesAloneTitle
+        let failed = header.status == .error
+        VStack(spacing: 4) {
+            Text(failed ? header.relayText : count)
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(failed ? Color.red : Color.primary)
+            Text(failed ? count : header.relayText)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            if let storageText = header.storageText {
+                Text(storageText)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+private struct KeyVaultDeviceRow: View {
+    let device: KeyVaultDevicesSnapshot.Device
+    let remove: () -> Void
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: platformSymbol)
+                .font(.title3)
+                .foregroundStyle(.tint)
+                .frame(width: 28)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(device.label)
+                    .font(.body.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(device.fingerprint)
+                    .font(.footnote.monospaced())
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+                TimelineView(.periodic(from: .now, by: 60)) { context in
+                    if let text = device.statusLine(now: context.date, locale: locale) {
+                        Text(text)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Text(device.addedText)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            if let status = device.status {
+                KeyVaultStatusDot(status: status)
+            }
+            if device.canRemove {
+                Menu {
+                    actions
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                        .touchTarget()
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .accessibilityLabel(L10n.moreActions)
+                .accessibilityValue(device.label)
+            }
+        }
+        .contextMenu {
+            actions
+        }
+    }
+
+    private var actions: some View {
+        KeyVaultDeviceActions(device: device, remove: remove)
+    }
+
+    private var platformSymbol: String { keyvaultPlatformSymbol(device.platform) }
+}
+
+/// What a device offers in its menus: removing it, if this device may.
+struct KeyVaultDeviceActions: View {
+    let device: KeyVaultDevicesSnapshot.Device
+    let remove: () -> Void
+
+    var body: some View {
+        if device.canRemove {
+            Button(role: .destructive, action: remove) {
+                Label(L10n.remove, systemImage: "trash")
+            }
+        }
+    }
+}
+
+extension KeyVaultDevicesSnapshot.Device {
+    /// How the device is connected, and "Last seen 5 min. ago via relay" while it has no session.
+    func statusLine(now: Date, locale: Locale) -> String? {
+        guard let lastSeenAtMs = lastSeenAtMs?.int64Value, let transport = lastTransportText else {
+            return statusText
+        }
+        let lastSeenAt = Date(timeIntervalSince1970: TimeInterval(lastSeenAtMs) / 1000)
+        let formatter = RelativeDateTimeFormatter()
+        formatter.locale = locale
+        formatter.unitsStyle = .abbreviated
+        let seen = L10n.appLinkDeviceLastSeen(formatter.localizedString(for: lastSeenAt, relativeTo: now), transport)
+        return [statusText, seen].compactMap { $0 }.joined(separator: "\n")
+    }
+}
+
+/// The SF Symbol of the platform a device record names.
+func keyvaultPlatformSymbol(_ platform: String) -> String {
+    switch platform {
+    case "android": "smartphone"
+    case "ios": "iphone"
+    case "wear": "applewatch"
+    case "macos": "laptopcomputer"
+    case "windows": "pc"
+    case "linux", "desktop": "desktopcomputer"
+    default: "laptopcomputer.and.iphone"
+    }
+}
+
+/// The color of a sync status: up to date, behind, failing, or offline.
+struct KeyVaultStatusDot: View {
+    let status: KeyVaultDevicesSnapshot.Status
+
+    var body: some View {
+        Circle()
+            .fill(color)
+            .frame(width: 10, height: 10)
+            .accessibilityHidden(true)
+    }
+
+    private var color: Color { status.color }
+}
+
+extension KeyVaultDevicesSnapshot.Status {
+    /// The color of the status: up to date, behind, failing, or offline.
+    var color: Color {
+        switch self {
+        case .ok: .green
+        case .warning: .orange
+        case .error: .red
+        default: .secondary
+        }
+    }
+}

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { afterEach, expect, it, vi } from "vitest";
 import { extensionWasmOptions } from "../src/lib/crypto/wasm";
-import { loadNoise, WasmUnavailable } from "@keyguard/browser-shared/wasm";
+import { loadNoise, WasmUnavailable } from "@keyvault/browser-shared/wasm";
 
 const getURL = (path: string) => `safari-web-extension://fixture${path}`;
 
@@ -15,7 +15,7 @@ it("lets Emscripten locate the packaged Wasm on browsers that support streaming 
 
   const options = await extensionWasmOptions(getURL, false);
 
-  expect(options.locateFile?.("keyguard_crypto.wasm", "")).toBe(getURL("/keyguard_crypto.wasm"));
+  expect(options.locateFile?.("keyvault_crypto.wasm", "")).toBe(getURL("/keyvault_crypto.wasm"));
   expect(fetch).not.toHaveBeenCalled();
 });
 
@@ -29,7 +29,7 @@ it("does not fetch the packaged Wasm if the browser has disabled WebAssembly", a
 });
 
 it("retries a failed Safari fetch and shares byte initialization across callers", async () => {
-  const file = new URL("../../util/crypto/build/wasm/npm-noise/keyguard_crypto.wasm", import.meta.url);
+  const file = new URL("../../util/crypto/build/wasm/npm-noise/keyvault_crypto.wasm", import.meta.url);
   const wasm = new Uint8Array(await readFile(file));
   const fetch = vi
     .fn()
@@ -45,5 +45,5 @@ it("retries a failed Safari fetch and shares byte initialization across callers"
   expect(loadNoise(options)).toBe(retry);
 
   expect(fetch).toHaveBeenCalledTimes(2);
-  expect(fetch).toHaveBeenLastCalledWith(getURL("/keyguard_crypto.wasm"), { credentials: "same-origin" });
+  expect(fetch).toHaveBeenLastCalledWith(getURL("/keyvault_crypto.wasm"), { credentials: "same-origin" });
 });

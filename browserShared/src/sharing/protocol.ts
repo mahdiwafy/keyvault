@@ -3,8 +3,8 @@ import { NoisePattern } from "../generated/proto/native_crypto_pb";
 
 export const SUITE = { id: 4, pattern: NoisePattern.XX_HFS_PSK3 } as const;
 export const PROFILES = {
-  B1: { room: "keyguard-share-room/v1", path: "browser-fill", purpose: "share" },
-  W1: { room: "keyguard-web-room/v1", path: "web-item", purpose: "web" },
+  B1: { room: "keyvault-share-room/v1", path: "browser-fill", purpose: "share" },
+  W1: { room: "keyvault-web-room/v1", path: "web-item", purpose: "web" },
 } as const;
 export type Profile = keyof typeof PROFILES;
 export const VERSIONS = { min: 1, version: 1 } as const;
@@ -45,7 +45,7 @@ export function qrExtensions(entries: ReadonlyMap<number, Uint8Array>): string {
 
 export function prologue(profile: Profile, expires: number, room: string, extensions: string): Uint8Array {
   return utf8(
-    `keyguard-share/${PROFILES[profile].path}/v1/${SUITE.id}/phone-initiator/${expires}/${room}${extensions}`,
+    `keyvault-share/${PROFILES[profile].path}/v1/${SUITE.id}/phone-initiator/${expires}/${room}${extensions}`,
   );
 }
 

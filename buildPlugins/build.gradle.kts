@@ -3,7 +3,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.artemchep.keyguard.buildplugins"
+group = "com.mahdiwafy.keyvault.buildplugins"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(libs.versions.jdk.get().toInt()))
@@ -21,131 +21,131 @@ dependencies {
 }
 
 tasks.withType<Test>().configureEach {
-    systemProperty("keyguard.test.gradleUserHome", gradle.gradleUserHomeDir.absolutePath)
-    systemProperty("keyguard.test.offline", gradle.startParameter.isOffline.toString())
-    systemProperty("keyguard.test.koinVersion", libs.versions.koin.get())
+    systemProperty("keyvault.test.gradleUserHome", gradle.gradleUserHomeDir.absolutePath)
+    systemProperty("keyvault.test.offline", gradle.startParameter.isOffline.toString())
+    systemProperty("keyvault.test.koinVersion", libs.versions.koin.get())
 }
 
 gradlePlugin {
     plugins {
         register("koin") {
-            id = "keyguard.koin"
-            implementationClass = "com.artemchep.keyguard.buildplugins.di.KoinConventionPlugin"
+            id = "keyvault.koin"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.di.KoinConventionPlugin"
         }
         register("jvmE2e") {
-            id = "keyguard.jvm-e2e"
-            implementationClass = "com.artemchep.keyguard.buildplugins.testing.JvmE2eConventionPlugin"
+            id = "keyvault.jvm-e2e"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.testing.JvmE2eConventionPlugin"
         }
         register("kotlinMultiplatform") {
-            id = "keyguard.kotlin-multiplatform"
-            implementationClass = "com.artemchep.keyguard.buildplugins.kotlin.KotlinMultiplatformConventionPlugin"
+            id = "keyvault.kotlin-multiplatform"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.kotlin.KotlinMultiplatformConventionPlugin"
         }
         register("kotlinMultiplatformLibrary") {
-            id = "keyguard.kotlin-multiplatform-library"
-            implementationClass = "com.artemchep.keyguard.buildplugins.kotlin.KotlinMultiplatformLibraryConventionPlugin"
+            id = "keyvault.kotlin-multiplatform-library"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.kotlin.KotlinMultiplatformLibraryConventionPlugin"
         }
         register("applicationRoot") {
-            id = "keyguard.application-root"
+            id = "keyvault.application-root"
             implementationClass =
-                "com.artemchep.keyguard.buildplugins.application.ApplicationRootConventionPlugin"
+                "com.mahdiwafy.keyvault.buildplugins.application.ApplicationRootConventionPlugin"
         }
         register("androidApplication") {
-            id = "keyguard.android-application"
-            implementationClass = "com.artemchep.keyguard.buildplugins.android.AndroidApplicationConventionPlugin"
+            id = "keyvault.android-application"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.android.AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = "keyguard.android-library"
-            implementationClass = "com.artemchep.keyguard.buildplugins.android.AndroidLibraryConventionPlugin"
+            id = "keyvault.android-library"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.android.AndroidLibraryConventionPlugin"
         }
         register("androidTest") {
-            id = "keyguard.android-test"
-            implementationClass = "com.artemchep.keyguard.buildplugins.android.AndroidTestConventionPlugin"
+            id = "keyvault.android-test"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.android.AndroidTestConventionPlugin"
         }
         register("ktlintConvention") {
-            id = "keyguard.ktlint"
-            implementationClass = "com.artemchep.keyguard.buildplugins.quality.KtlintConventionPlugin"
+            id = "keyvault.ktlint"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.quality.KtlintConventionPlugin"
         }
         register("qualityConvention") {
-            id = "keyguard.quality"
-            implementationClass = "com.artemchep.keyguard.buildplugins.quality.QualityConventionPlugin"
+            id = "keyvault.quality"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.quality.QualityConventionPlugin"
         }
         register("cryptoDependencyCheck") {
-            id = "keyguard.crypto-dependency-check"
-            implementationClass = "com.artemchep.keyguard.buildplugins.nativecrypto.CryptoDependencyCheckPlugin"
+            id = "keyvault.crypto-dependency-check"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.nativecrypto.CryptoDependencyCheckPlugin"
         }
         register("resourcesCommon") {
-            id = "keyguard.resources-common"
-            implementationClass = "com.artemchep.keyguard.buildplugins.resources.ResourcesCommonPlugin"
+            id = "keyvault.resources-common"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.resources.ResourcesCommonPlugin"
         }
         register("cargoCommon") {
-            id = "keyguard.cargo-common"
-            implementationClass = "com.artemchep.keyguard.buildplugins.cargo.CargoCommonPlugin"
+            id = "keyvault.cargo-common"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.cargo.CargoCommonPlugin"
         }
         register("rustMultiplatformLibrary") {
-            id = "keyguard.rust-multiplatform-library"
+            id = "keyvault.rust-multiplatform-library"
             implementationClass =
-                "com.artemchep.keyguard.buildplugins.cargo.RustMultiplatformLibraryPlugin"
+                "com.mahdiwafy.keyvault.buildplugins.cargo.RustMultiplatformLibraryPlugin"
         }
         register("rustDesktopLibrary") {
-            id = "keyguard.rust-desktop-library"
+            id = "keyvault.rust-desktop-library"
             implementationClass =
-                "com.artemchep.keyguard.buildplugins.cargo.RustDesktopLibraryPlugin"
+                "com.mahdiwafy.keyvault.buildplugins.cargo.RustDesktopLibraryPlugin"
         }
         register("rustJniLibrary") {
-            id = "keyguard.rust-jni-library"
+            id = "keyvault.rust-jni-library"
             implementationClass =
-                "com.artemchep.keyguard.buildplugins.cargo.RustJniLibraryPlugin"
+                "com.mahdiwafy.keyvault.buildplugins.cargo.RustJniLibraryPlugin"
         }
         register("rustAppleLibrary") {
-            id = "keyguard.rust-apple-library"
+            id = "keyvault.rust-apple-library"
             implementationClass =
-                "com.artemchep.keyguard.buildplugins.cargo.RustAppleLibraryPlugin"
+                "com.mahdiwafy.keyvault.buildplugins.cargo.RustAppleLibraryPlugin"
         }
         register("rustWasmLibrary") {
-            id = "keyguard.rust-wasm-library"
-            implementationClass = "com.artemchep.keyguard.buildplugins.cargo.RustWasmLibraryPlugin"
+            id = "keyvault.rust-wasm-library"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.cargo.RustWasmLibraryPlugin"
         }
         register("androidSshAgent") {
-            id = "keyguard.android-ssh-agent"
-            implementationClass = "com.artemchep.keyguard.buildplugins.androidagent.AndroidSshAgentPlugin"
+            id = "keyvault.android-ssh-agent"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.androidagent.AndroidSshAgentPlugin"
         }
         register("androidGpgAgent") {
-            id = "keyguard.android-gpg-agent"
-            implementationClass = "com.artemchep.keyguard.buildplugins.androidagent.AndroidGpgAgentPlugin"
+            id = "keyvault.android-gpg-agent"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.androidagent.AndroidGpgAgentPlugin"
         }
         register("nativeCryptoConsumer") {
-            id = "keyguard.native-crypto-consumer"
-            implementationClass = "com.artemchep.keyguard.buildplugins.cargo.NativeCryptoConsumerPlugin"
+            id = "keyvault.native-crypto-consumer"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.cargo.NativeCryptoConsumerPlugin"
         }
         register("nativeIoConsumer") {
-            id = "keyguard.native-io-consumer"
-            implementationClass = "com.artemchep.keyguard.buildplugins.cargo.NativeIoConsumerPlugin"
+            id = "keyvault.native-io-consumer"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.cargo.NativeIoConsumerPlugin"
         }
         register("nativeAgeConsumer") {
-            id = "keyguard.native-age-consumer"
-            implementationClass = "com.artemchep.keyguard.buildplugins.cargo.NativeAgeConsumerPlugin"
+            id = "keyvault.native-age-consumer"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.cargo.NativeAgeConsumerPlugin"
         }
         register("nativeZxcvbnConsumer") {
-            id = "keyguard.native-zxcvbn-consumer"
+            id = "keyvault.native-zxcvbn-consumer"
             implementationClass =
-                "com.artemchep.keyguard.buildplugins.cargo.NativeZxcvbnConsumerPlugin"
+                "com.mahdiwafy.keyvault.buildplugins.cargo.NativeZxcvbnConsumerPlugin"
         }
         register("cryptoDependencyPolicy") {
-            id = "keyguard.crypto-dependency-policy"
-            implementationClass = "com.artemchep.keyguard.buildplugins.nativecrypto.CryptoDependencyPolicyPlugin"
+            id = "keyvault.crypto-dependency-policy"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.nativecrypto.CryptoDependencyPolicyPlugin"
         }
         register("composeFree") {
-            id = "keyguard.compose-free"
-            implementationClass = "com.artemchep.keyguard.buildplugins.architecture.ComposeFreePlugin"
+            id = "keyvault.compose-free"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.architecture.ComposeFreePlugin"
         }
         register("wearDependencyCheck") {
-            id = "keyguard.wear-dependency-check"
+            id = "keyvault.wear-dependency-check"
             implementationClass =
-                "com.artemchep.keyguard.buildplugins.optionalfeatures.WearDependencyCheckPlugin"
+                "com.mahdiwafy.keyvault.buildplugins.optionalfeatures.WearDependencyCheckPlugin"
         }
         register("detektCustomRules") {
-            id = "keyguard.detekt-custom-rules"
-            implementationClass = "com.artemchep.keyguard.buildplugins.detekt.DetektCustomRulesPlugin"
+            id = "keyvault.detekt-custom-rules"
+            implementationClass = "com.mahdiwafy.keyvault.buildplugins.detekt.DetektCustomRulesPlugin"
         }
     }
 }

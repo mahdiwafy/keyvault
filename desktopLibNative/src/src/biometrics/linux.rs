@@ -127,7 +127,7 @@ pub(crate) fn is_supported() -> bool {
 /// the one-time policy install can run from it.
 fn probe_support() -> bool {
     if !MemoryStore::is_supported() {
-        eprintln!("keyguard-lib::biometrics: protected credential storage is unavailable");
+        eprintln!("keyvault-lib::biometrics: protected credential storage is unavailable");
         return false;
     }
     let has_polkit = system_connection()
@@ -135,7 +135,7 @@ fn probe_support() -> bool {
         .and_then(|authority| zbus::block_on(authority.backend_version()))
         .is_ok();
     if !has_polkit {
-        eprintln!("keyguard-lib::biometrics: polkit is not reachable on the system bus");
+        eprintln!("keyvault-lib::biometrics: polkit is not reachable on the system bus");
     }
     has_polkit
 }
@@ -199,7 +199,7 @@ fn run_verify() -> Outcome {
                 PIDFD_SUBJECT_REJECTED.store(true, Ordering::Relaxed);
                 let detail = message.as_deref().unwrap_or("no details");
                 eprintln!(
-                    "keyguard-lib::biometrics: pidfd subject rejected ({name}: {detail}), \
+                    "keyvault-lib::biometrics: pidfd subject rejected ({name}: {detail}), \
                      using the bus name from now on"
                 );
             }
@@ -258,7 +258,7 @@ static PIDFD_SUBJECT_REJECTED: AtomicBool = AtomicBool::new(false);
 fn next_cancellation_id() -> String {
     static COUNTER: AtomicU64 = AtomicU64::new(0);
     let counter = COUNTER.fetch_add(1, Ordering::Relaxed);
-    format!("keyguard-{}-{counter}", std::process::id())
+    format!("keyvault-{}-{counter}", std::process::id())
 }
 
 fn open_pidfd() -> Option<OwnedFd> {
@@ -385,7 +385,7 @@ mod tests {
     #[test]
     #[ignore = "requires a reachable system bus; run in the isolated Linux test container"]
     fn system_bus_ignores_environment_override() {
-        let path = std::env::temp_dir().join(format!("keyguard-fake-bus-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("keyvault-fake-bus-{}", std::process::id()));
         assert!(!path.exists());
         for address in [
             format!("unix:path={}", path.display()),
@@ -396,7 +396,7 @@ mod tests {
                     "--exact",
                     "biometrics::imp::tests::trusted_bus_connection_child",
                 ])
-                .env("KEYGUARD_TEST_TRUSTED_BUS", "1")
+                .env("KEYVAULT_TEST_TRUSTED_BUS", "1")
                 .env("DBUS_SYSTEM_BUS_ADDRESS", address)
                 .output()
                 .unwrap();
@@ -411,7 +411,7 @@ mod tests {
 
     #[test]
     fn trusted_bus_connection_child() {
-        if std::env::var_os("KEYGUARD_TEST_TRUSTED_BUS").is_some() {
+        if std::env::var_os("KEYVAULT_TEST_TRUSTED_BUS").is_some() {
             let connection = system_connection().unwrap();
             assert!(connection.unique_name().is_some());
         }

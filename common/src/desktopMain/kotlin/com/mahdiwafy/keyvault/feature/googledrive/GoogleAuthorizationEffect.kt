@@ -1,0 +1,31 @@
+package com.mahdiwafy.keyvault.feature.googledrive
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import com.mahdiwafy.keyvault.common.service.googledrive.GoogleAuthorizationPrompt
+import com.mahdiwafy.keyvault.common.service.googledrive.GoogleBrowserPrompt
+import com.mahdiwafy.keyvault.common.service.googledrive.GoogleOAuthRedirect
+import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationController
+import com.mahdiwafy.keyvault.feature.navigation.NavigationIntent
+import com.mahdiwafy.keyvault.res.*
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+internal actual fun GoogleAuthorizationEffect(
+    prompt: GoogleAuthorizationPrompt,
+) {
+    val controller = LocalNavigationController.current
+    val success = stringResource(Res.string.sso_browser_success)
+    LaunchedEffect(prompt) {
+        prompt.drive {
+            // Desktop clients of Google sign in in the browser, and redirect
+            // to a loopback address only.
+            check(prompt is GoogleBrowserPrompt && prompt.client.redirect == GoogleOAuthRedirect.Loopback) {
+                "Google sign-in on desktop needs a loopback redirect."
+            }
+            receiveGoogleLoopback(prompt, success) { url ->
+                controller.queue(NavigationIntent.NavigateToBrowser(url))
+            }
+        }
+    }
+}

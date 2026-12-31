@@ -18,7 +18,7 @@ async function fetchText(path, types) {
 
 async function check() {
   const index = await fetchText('/llms.txt', ['text/plain']);
-  assert.match(index, /^# Keyguard\n/, 'Missing llms.txt title');
+  assert.match(index, /^# KeyVault\n/, 'Missing llms.txt title');
   const paths = [...index.matchAll(/^- \[[^\]]+\]\((https?:\/\/[^\s)]+\/index\.md)\): /gm)]
     .map((match) => new URL(match[1]).pathname);
   assert.ok(paths.length > 0, 'llms.txt has no Markdown links');

@@ -67,7 +67,7 @@ earlier passwords, **View password history**.
 
 Copying to another account removes links to other items from the copies.
 Environment variables that reference other items become unset; their names are kept.
-Keyguard warns you before copying. Environments in an unsupported format cannot
+KeyVault warns you before copying. Environments in an unsupported format cannot
 be copied to another account because their references cannot be checked.
 Copies within the same account keep links and environment references.
 The original items stay unchanged.

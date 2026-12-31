@@ -22,7 +22,7 @@ dependencyResolutionManagement {
         maven {
             url = 'https://jitpack.io'
             content {
-                includeGroup 'com.github.AChep'
+                includeGroup 'com.github.mahdiwafy'
                 includeGroup 'com.github.Kyant0'
                 includeGroup 'com.github.open-keychain.open-keychain'
             }
@@ -30,7 +30,7 @@ dependencyResolutionManagement {
         maven { url = "https://maven.pkg.jetbrains.space/public/p/compose/dev" }
     }
 }
-rootProject.name = "keyguard"
+rootProject.name = "keyvault"
 
 include ':common'
 include ':standard:presentation'

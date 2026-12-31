@@ -1,0 +1,44 @@
+package com.mahdiwafy.keyvault.feature.send.view
+
+import androidx.compose.runtime.Immutable
+import arrow.optics.optics
+import com.mahdiwafy.keyvault.common.model.DSend
+import com.mahdiwafy.keyvault.feature.home.vault.model.VaultItemIcon
+import com.mahdiwafy.keyvault.feature.home.vault.model.VaultViewItem
+import com.mahdiwafy.keyvault.ui.ContextItem
+import com.mahdiwafy.keyvault.ui.FlatItemAction
+
+@Immutable
+@optics
+data class SendViewState(
+    val content: Content = Content.Loading,
+) {
+    companion object;
+
+    @Immutable
+    @optics
+    sealed interface Content {
+        companion object;
+
+        @Immutable
+        @optics
+        data class Cipher(
+            val data: DSend,
+            val icon: VaultItemIcon,
+            val synced: Boolean,
+            val onCopy: (() -> Unit)?,
+            val onShare: (() -> Unit)?,
+            val onEdit: (() -> Unit)?,
+            val actions: List<ContextItem>,
+            val items: List<VaultViewItem>,
+        ) : Content {
+            companion object;
+        }
+
+        @Immutable
+        data object NotFound : Content
+
+        @Immutable
+        data object Loading : Content
+    }
+}

@@ -18,7 +18,7 @@ from listing_texts import (
 )
 
 PLAY_TEMPLATE_FILE = REPO_DIR / "listing" / "google" / "store_description.html"
-FLATHUB_TEMPLATE_FILE = REPO_DIR / "desktopApp" / "flatpak" / "com.artemchep.keyguard.metainfo.xml"
+FLATHUB_TEMPLATE_FILE = REPO_DIR / "desktopApp" / "flatpak" / "com.mahdiwafy.keyvault.metainfo.xml"
 
 # The strings that no template uses, but that
 # are kept for their translations.
@@ -67,9 +67,9 @@ class LoadStringsTest(unittest.TestCase):
     def test_joins_nested_tags(self):
         with tempfile.TemporaryDirectory() as directory:
             path = _write_strings(directory, [
-                '<string name="a">Open <b>Keyguard</b> now</string>',
+                '<string name="a">Open <b>KeyVault</b> now</string>',
             ])
-            self.assertEqual(load_strings(path), {"a": "Open Keyguard now"})
+            self.assertEqual(load_strings(path), {"a": "Open KeyVault now"})
 
     def test_missing_locale_file_has_no_strings(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -106,8 +106,8 @@ class MergeTest(unittest.TestCase):
 class RenderTextTemplateTest(unittest.TestCase):
     def test_replaces_placeholders(self):
         template = (
-            '<b><keyguard_text_res token="title" /></b>\n'
-            '• <keyguard_text_res token="item"/>\n'
+            '<b><keyvault_text_res token="title" /></b>\n'
+            '• <keyvault_text_res token="item"/>\n'
         )
         strings = {"title": "Essentials", "item": "Search: Find items."}
         self.assertEqual(
@@ -117,11 +117,11 @@ class RenderTextTemplateTest(unittest.TestCase):
 
     def test_rejects_unknown_token(self):
         with self.assertRaises(KeyError):
-            render_text_template('<keyguard_text_res token="missing" />', {})
+            render_text_template('<keyvault_text_res token="missing" />', {})
 
     def test_rejects_malformed_placeholder(self):
         with self.assertRaises(ValueError):
-            render_text_template('<keyguard_text_res name="title" />', {"title": "Essentials"})
+            render_text_template('<keyvault_text_res name="title" />', {"title": "Essentials"})
 
 
 class ListingTextsTest(unittest.TestCase):

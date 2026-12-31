@@ -5,8 +5,8 @@ import app.keemobile.kotpass.database.Credentials
 import app.keemobile.kotpass.database.header.DatabaseHeader
 import app.keemobile.kotpass.database.header.KdfParameters.Aes
 import app.keemobile.kotpass.extensions.clear
-import com.artemchep.keyguard.util.foundation.crypto.sha256
-import com.artemchep.keyguard.util.foundation.crypto.sha512
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha512
 
 internal object KeyTransform {
     fun compositeKey(credentials: Credentials): ByteArray {

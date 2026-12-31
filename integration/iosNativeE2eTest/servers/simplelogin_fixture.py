@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Serve a local SimpleLogin-compatible API for email-forwarder tests.
 
-Binds only to loopback. Generates ios-relay-NNNN@keyguard.test strings; sends
+Binds only to loopback. Generates ios-relay-NNNN@keyvault.test strings; sends
 no mail and makes no outbound requests. A control endpoint switches failure
 modes. The request journal omits API keys.
 """
@@ -20,7 +20,7 @@ from lib.config import PORTS
 ORIGIN = f"http://127.0.0.1:{PORTS['simplelogin']}"
 API_KEY = "SimpleLogin-E2e-Token-2026!"
 CONTROL_KEY = "Relay-Control-E2e-2026!"
-OWNER = "keyguard-ios-native-e2e-simplelogin"
+OWNER = "keyvault-ios-native-e2e-simplelogin"
 MODES = ("normal", "unavailable", "missing_alias", "disconnect")
 
 
@@ -63,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def control_allowed(self):
-        return self.headers.get("X-Keyguard-Fixture-Key") == CONTROL_KEY
+        return self.headers.get("X-KeyVault-Fixture-Key") == CONTROL_KEY
 
     def do_GET(self):
         if self.path == "/alive":
@@ -118,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
             self.connection.close()
         else:
             identifier = len(fixture.state["aliases"]) + 1
-            alias = f"ios-relay-{identifier:04d}@keyguard.test"
+            alias = f"ios-relay-{identifier:04d}@keyvault.test"
             fixture.state["aliases"].append(alias)
             fixture.save()
             self.reply(201, {"id": identifier, "alias": alias})

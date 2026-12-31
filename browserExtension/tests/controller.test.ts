@@ -11,9 +11,9 @@ import { PageController } from "../src/lib/background/pages";
 import { siteIconUrl } from "../src/lib/background/siteIcon";
 import type { SessionArea } from "../src/lib/pairing/runToken";
 import { UnsupportedStoreVersion, type StorageArea } from "../src/lib/pairing/store";
-import { NativeCryptoError } from "@keyguard/browser-shared/noise";
-import type { NativeCryptoNoise, NoiseKeyPair } from "@keyguard/browser-shared/noise";
-import { loadNoise, WasmUnavailable } from "@keyguard/browser-shared/wasm";
+import { NativeCryptoError } from "@keyvault/browser-shared/noise";
+import type { NativeCryptoNoise, NoiseKeyPair } from "@keyvault/browser-shared/noise";
+import { loadNoise, WasmUnavailable } from "@keyvault/browser-shared/wasm";
 import { NATIVE_HOST_NAME } from "../src/lib/native/connection";
 import { OptionsStore } from "../src/lib/options/store";
 import { PROTOCOL_VERSIONS, RUN_TOKEN_VERSION, type FramePage } from "../src/lib/protocol/messages";
@@ -21,7 +21,7 @@ import { SessionClosed } from "../src/lib/protocol/session";
 import { BrowserSuites, SIGNED, XX } from "../src/lib/protocol/suites";
 import type { TransportKind } from "../src/lib/transport/transport";
 import { prologueOrigin, SAFARI_WEBSOCKET_ORIGIN } from "../src/lib/util/browserInfo";
-import { fromBase64, toHex } from "@keyguard/browser-shared/bytes";
+import { fromBase64, toHex } from "@keyvault/browser-shared/bytes";
 import {
   FakeAgent,
   FakeHost,
@@ -67,7 +67,7 @@ async function until(check: () => boolean | Promise<boolean>, what = "condition"
 async function stored(): Promise<
   { publicKey: string; pairing?: { appKey: string }; webSocketPairing?: { appKey: string } } | undefined
 > {
-  return (await fakeBrowser.storage.local.get("keyguard")).keyguard as never;
+  return (await fakeBrowser.storage.local.get("keyvault")).keyvault as never;
 }
 
 /** The tab in a private window. */
@@ -144,7 +144,7 @@ function setup(
   const webSocketOrigin = safari ? SAFARI_WEBSOCKET_ORIGIN : WS_ORIGIN;
   // As entrypoints/background.ts composes the prologue's origin: the runtime and the page's origin.
   const runtime = safari
-    ? { id: "com.artemchep.keyguard.safari", getURL: () => `safari-web-extension://${options.safari}/` }
+    ? { id: "com.mahdiwafy.keyvault.safari", getURL: () => `safari-web-extension://${options.safari}/` }
     : { id: EXTENSION_ID, getURL: () => ORIGIN };
   const locationOrigin = safari ? `safari-web-extension://${options.safari}` : WS_ORIGIN;
   const appOptions = (transport: TransportKind): FakeAppOptions => ({
@@ -584,7 +584,7 @@ describe("BackgroundController", () => {
         const policy =
           version === 1 ? { hybridRequired: true } : { minimumSecurityGeneration: 2, lastSuccessfulSuite: 5 };
         await fakeBrowser.storage.local.set({
-          keyguard: { ...before, version, pairing: { ...before.pairing, ...policy } },
+          keyvault: { ...before, version, pairing: { ...before.pairing, ...policy } },
         });
         identity.signer = generateKeyPairSync("ml-dsa-87").privateKey;
         const direct = context.link().ready();
@@ -638,7 +638,7 @@ describe("BackgroundController", () => {
         damage === "pin"
           ? { ...record, pairing: { ...record.pairing, identity: "broken" } }
           : { ...record, privateKey: "broken" };
-      await fakeBrowser.storage.local.set({ keyguard: damaged });
+      await fakeBrowser.storage.local.set({ keyvault: damaged });
       const restart = setup({ identity });
       restart.host().ready();
       await restart.waitFor("identity_recovery");
@@ -656,7 +656,7 @@ describe("BackgroundController", () => {
       const app = context.link().ready();
       await context.waitFor("not_paired");
       const damaged = { ...(await stored()), webSocketPairing: { appKey: "broken" } };
-      await fakeBrowser.storage.local.set({ keyguard: damaged });
+      await fakeBrowser.storage.local.set({ keyvault: damaged });
       await compare(context, app);
       expect(await stored()).toMatchObject({
         webSocketPairing: damaged.webSocketPairing,
@@ -670,7 +670,7 @@ describe("BackgroundController", () => {
       await pair(context);
       const before = (await stored())!;
       const damaged = { ...before, webSocketPairing: { appKey: "broken" } };
-      await fakeBrowser.storage.local.set({ keyguard: damaged });
+      await fakeBrowser.storage.local.set({ keyvault: damaged });
       identity.signer = generateKeyPairSync("ml-dsa-87").privateKey;
       context.host().ready();
       await context.waitFor("identity_recovery");
@@ -692,7 +692,7 @@ describe("BackgroundController", () => {
         const before = (await stored())!;
         const saved = { ...before.pairing, minimumSecurityGeneration };
         await fakeBrowser.storage.local.set({
-          keyguard: {
+          keyvault: {
             ...before,
             version: 2,
             pairing: saved,
@@ -726,7 +726,7 @@ describe("BackgroundController", () => {
       await discover(context.link);
       await compare(context, context.link().ready());
       const damaged = { ...(await stored()), signingSeed: "" };
-      await fakeBrowser.storage.local.set({ keyguard: damaged });
+      await fakeBrowser.storage.local.set({ keyvault: damaged });
       const restarted = setup({
         app: restartedDesktop(context.app),
         identity,
@@ -1629,7 +1629,7 @@ describe("BackgroundController", () => {
 
   it("refuses a key that a newer version stored, and keeps it", async () => {
     const newer = { version: 4, identity: "opaque" };
-    await fakeBrowser.storage.local.set({ keyguard: newer });
+    await fakeBrowser.storage.local.set({ keyvault: newer });
     const context = setup();
     context.host().ready();
     await context.waitFor("extension_update_required");

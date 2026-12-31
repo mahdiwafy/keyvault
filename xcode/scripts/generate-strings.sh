@@ -5,7 +5,7 @@
 #
 # Run by generate-projects.sh, because XcodeGen and SwiftPM need the files before any
 # build starts, and by the shared scheme before any macOS/iOS dependency compiles its
-# catalog (see xcode/keyguard-common.yml).
+# catalog (see xcode/keyvault-common.yml).
 set -eu
 
 cd "$(dirname "$0")/../.."

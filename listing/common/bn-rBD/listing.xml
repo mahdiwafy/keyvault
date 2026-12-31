@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">পাসওয়ার্ড পরিচালনা করুন</string>
     <string name="listing_summary_long">সহজে পাসওয়ার্ড পরিচালনা করুন</string>
-    <string name="listing_description_title">Keyguard একটি নিরাপদ ও সহজে ব্যবহারযোগ্য পাসওয়ার্ড ম্যানেজার। এটি অফলাইনে চলে এবং Bitwarden® ও KeePass (KDBX)-এর সঙ্গে সিঙ্ক করে।</string>
+    <string name="listing_description_title">KeyVault একটি নিরাপদ ও সহজে ব্যবহারযোগ্য পাসওয়ার্ড ম্যানেজার। এটি অফলাইনে চলে এবং Bitwarden® ও KeePass (KDBX)-এর সঙ্গে সিঙ্ক করে।</string>
     <string name="listing_description_disclaimer_bitwarden_legal">যেকোনো Bitwarden® ইনস্টলেশনের সাথে ব্যবহার করা যেতে পারে। এই প্রোডাক্টটি Bitwarden প্রজেক্ট কিংবা Bitwarden, Inc.-এর সাথে সম্পৃক্ত নয়। Bitwarden® হলো Bitwarden Inc.-এর একটি নিবন্ধিত ট্রেডমার্ক।</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">প্রয়োজনীয় সুবিধা</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">দ্রুত সার্চ: গ্লোবাল শর্টকাট দিয়ে যেকোনো অ্যাপ থেকে আইটেম খুঁজুন ও তার মান কপি করুন।</string>
     <string name="listing_description_highlight_watchtower">ওয়াচটাওয়ার: ফাঁস হওয়া, পুনর্ব্যবহৃত ও দুর্বল পাসওয়ার্ড, তথ্য ফাঁস হওয়া অ্যাকাউন্ট, দুই ধাপের যাচাইকরণের অভাব, অনিরাপদ ওয়েবসাইট এবং ডুপ্লিকেট বা মেয়াদ ফুরিয়ে আসা আইটেম শনাক্ত করুন।</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">আনলক: অ্যাপের পাসওয়ার্ড অথবা বায়োমেট্রিক্স, YubiKey বা নিরাপত্তা কী-এর মতো দ্রুত পদ্ধতি ব্যবহার করুন।</string>
     <string name="listing_description_highlight_ssh_agent">SSH এজেন্ট: ভল্টের বাইরে না যাওয়া SSH কী দিয়ে সার্ভার ও Git হোস্টে পরিচয় যাচাই করুন।</string>
-    <string name="listing_description_highlight_gpg_agent">GPG এজেন্ট ও টুল: ভল্টের বাইরে না যাওয়া GPG কী দিয়ে অন্য অ্যাপ বা Keyguard থেকে স্বাক্ষর করুন ও ডিক্রিপ্ট করুন।</string>
+    <string name="listing_description_highlight_gpg_agent">GPG এজেন্ট ও টুল: ভল্টের বাইরে না যাওয়া GPG কী দিয়ে অন্য অ্যাপ বা KeyVault থেকে স্বাক্ষর করুন ও ডিক্রিপ্ট করুন।</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">এনভায়রনমেন্ট (বিটা): API কী-এর মতো এনভায়রনমেন্ট ভেরিয়েবল ভল্টে রেখে স্থানীয় টুল ও কোডিং এজেন্টে পাঠান।</string>
     <string name="listing_description_highlight_multiple_accounts">একাধিক অ্যাকাউন্ট: একাধিক Bitwarden ও KeePass অ্যাকাউন্টে সাইন ইন করে তাদের আইটেম একই ভল্টে দেখুন।</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">ইমপোর্ট: ব্রাউজার ও অন্য পাসওয়ার্ড ম্যানেজার থেকে পাসওয়ার্ড আনুন।</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">ক্রেডেনশিয়াল বিনিময়: আপনার ডিভাইসে Keyguard ও অন্য অ্যাপের মধ্যে সরাসরি পাসওয়ার্ড ও পাসকী স্থানান্তর করুন।</string>
+    <string name="listing_description_highlight_credential_exchange_android">ক্রেডেনশিয়াল বিনিময়: আপনার ডিভাইসে KeyVault ও অন্য অ্যাপের মধ্যে সরাসরি পাসওয়ার্ড ও পাসকী স্থানান্তর করুন।</string>
     <string name="listing_description_highlight_export">এক্সপোর্ট: আইটেম ও সংযুক্তি এনক্রিপ্ট করা ZIP আর্কাইভ বা KeePass ডেটাবেসে সংরক্ষণ করুন।</string>
     <string name="listing_description_highlight_backup">ব্যাকআপ: ভল্টের সংস্করণভিত্তিক স্ন্যাপশট ফোল্ডার, WebDAV সার্ভার বা S3-সমর্থিত স্টোরেজে রাখুন।</string>
     <string name="listing_description_highlight_attachment_preview">সংযুক্তি: ভল্টে ফাইল আপলোড করুন। ডিস্কে সংরক্ষণ ছাড়াই ছবি, টেক্সট ও ZIP আর্কাইভের প্রিভিউ দেখুন।</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">উন্নত সুবিধা: একসঙ্গে একাধিক আইটেমে কাজ, ফিল্ডের প্লেসহোল্ডার ও URL ওভাররাইড।</string>
     <string name="listing_description_highlight_design">ইন্টারফেস: লাইট, ডার্ক ও কালো থিমসহ Material You ডিজাইন।</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Linux, macOS ও Windows-এও Keyguard পাওয়া যায়।</string>
+    <string name="listing_description_platforms_android">Linux, macOS ও Windows-এও KeyVault পাওয়া যায়।</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">সোর্স কোড:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

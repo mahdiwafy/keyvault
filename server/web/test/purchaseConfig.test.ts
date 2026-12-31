@@ -14,10 +14,10 @@ const live = {
   PUBLIC_PADDLE_ENVIRONMENT: 'production',
   PUBLIC_PADDLE_CLIENT_TOKEN: 'live_public-token',
   PUBLIC_PADDLE_PRICE_ID: 'pri_01m5s3vbbsx21j1x0w01bc0j7z',
-  PUBLIC_LICENSE_API_URL: 'https://license.keyguard.dev',
-  PUBLIC_PURCHASE_TERMS_URL: 'https://keyguard.dev/terms/',
-  PUBLIC_PURCHASE_PRIVACY_URL: 'https://keyguard.dev/privacy/',
-  PUBLIC_PURCHASE_REFUND_URL: 'https://keyguard.dev/refunds/',
+  PUBLIC_LICENSE_API_URL: 'https://license.keyvault.mahdiwafy.my.id',
+  PUBLIC_PURCHASE_TERMS_URL: 'https://keyvault.mahdiwafy.my.id/terms/',
+  PUBLIC_PURCHASE_PRIVACY_URL: 'https://keyvault.mahdiwafy.my.id/privacy/',
+  PUBLIC_PURCHASE_REFUND_URL: 'https://keyvault.mahdiwafy.my.id/refunds/',
 };
 
 test('checkout defaults to unavailable and requires explicit configuration', () => {
@@ -42,7 +42,7 @@ test('API URL rejects credentials and insecure non-local origins', () => {
     assert.equal(readPurchaseConfig({ ...sandbox, PUBLIC_LICENSE_API_URL: url }).enabled, false);
   }
   assert.equal(readPurchaseConfig({ ...live, PUBLIC_LICENSE_API_URL: 'http://localhost:5001' }).enabled, false);
-  assert.equal(readPurchaseConfig({ ...live, PUBLIC_LICENSE_API_URL: 'https://license.keyguard.dev/' }).apiUrl, 'https://license.keyguard.dev');
+  assert.equal(readPurchaseConfig({ ...live, PUBLIC_LICENSE_API_URL: 'https://license.keyvault.mahdiwafy.my.id/' }).apiUrl, 'https://license.keyvault.mahdiwafy.my.id');
 });
 
 test('price preview works without checkout, backend access, or purchase policies', () => {

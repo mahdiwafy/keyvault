@@ -2,10 +2,10 @@
 //! holds them, and the Kotlin tests check the same files: each fixture
 //! decodes to its message, and the message encodes back to it.
 use super::*;
-use keyguard_agent_identity::IPC_PROTOCOL_REVISION;
-use keyguard_agent_proto::fixtures::{check, verified_caller};
-use keyguard_agent_proto::{AuthenticateRequest, AuthenticateResponse, CallerIdentity};
-use keyguard_cli_protocol::cli::{CliCommand, RunRequest};
+use keyvault_agent_identity::IPC_PROTOCOL_REVISION;
+use keyvault_agent_proto::fixtures::{check, verified_caller};
+use keyvault_agent_proto::{AuthenticateRequest, AuthenticateResponse, CallerIdentity};
+use keyvault_cli_protocol::cli::{CliCommand, RunRequest};
 
 const REQUESTS: &str = include_str!("../../../proto/fixtures/requests.pbhex");
 const RESPONSES: &str = include_str!("../../../proto/fixtures/responses.pbhex");
@@ -50,10 +50,10 @@ fn unverified_caller() -> CallerIdentity {
     }
 }
 
-/// A `keyguard run` request. Its JSON is what `keyguard_cli_protocol` writes,
+/// A `keyvault run` request. Its JSON is what `keyvault_cli_protocol` writes,
 /// so the fixture pins that too.
 fn run(account: Option<&str>) -> request::Request {
-    let request = keyguard_cli_protocol::cli::CliRequest::Run(RunRequest {
+    let request = keyvault_cli_protocol::cli::CliRequest::Run(RunRequest {
         environment: "Production".into(),
         account: account.map(Into::into),
         command: vec!["npm".into(), "start".into()],
@@ -66,7 +66,7 @@ fn run(account: Option<&str>) -> request::Request {
     })
 }
 
-/// The answer to `keyguard run`, as the app writes it.
+/// The answer to `keyvault run`, as the app writes it.
 const RUN_RESULT: &[u8] = br#"{"ok":true,"variables":{"TOKEN":"secret","EMPTY":""}}"#;
 
 /// The stream of a browser extension: of a Chromium extension for the
@@ -84,7 +84,7 @@ fn browser_open(verified: bool) -> request::Request {
     } else {
         BrowserOpenRequest {
             caller: Some(CallerIdentity::default()),
-            origin: "keyguard@artemchep.com".into(),
+            origin: "keyvault@mahdiwafy.my.id".into(),
             verified_host: false,
             host_revision: 1,
             transport: BrowserTransport::NativeMessaging.into(),

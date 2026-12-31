@@ -409,7 +409,7 @@ def normalize_symbol(symbol: str) -> str:
     if symbol.startswith("__imp_"):
         symbol = symbol.removeprefix("__imp_")
     if symbol.startswith("_") and symbol[1:].startswith(
-        ("keyguard_", "Java_", "JNI_")
+        ("keyvault_", "Java_", "JNI_")
     ):
         symbol = symbol[1:]
     return re.sub(r"@\d+$", "", symbol)

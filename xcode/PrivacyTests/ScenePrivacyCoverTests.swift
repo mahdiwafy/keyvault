@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import SafariServices
 import XCTest
-@testable import KeyguardUI
+@testable import KeyVaultUI
 
 @MainActor
 final class ScenePrivacyCoverTests: XCTestCase {
@@ -340,7 +340,7 @@ final class ScenePrivacyCoverTests: XCTestCase {
     }
 
     private func privacyCover(in window: UIWindow) -> UIView? {
-        window.subviews.first { $0.accessibilityIdentifier == "keyguard.privacy-cover" }
+        window.subviews.first { $0.accessibilityIdentifier == "keyvault.privacy-cover" }
     }
 
     private func assertCovered(_ window: UIWindow, file: StaticString = #filePath, line: UInt = #line) throws {

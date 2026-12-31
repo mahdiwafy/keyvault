@@ -1,4 +1,4 @@
-import KeyguardShared
+import KeyVaultShared
 
 /// Held instance ownership; it stays alive until process exit.
 @MainActor

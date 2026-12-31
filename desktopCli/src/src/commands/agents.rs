@@ -1,6 +1,6 @@
 use anyhow::{Context, Result, ensure};
 use clap::{Args as ClapArgs, Subcommand, ValueEnum};
-use keyguard_agent_setup::{Agent, AgentKind, Environment, Plan, Request, Shell};
+use keyvault_agent_setup::{Agent, AgentKind, Environment, Plan, Request, Shell};
 use std::{
     io::{self, Read},
     path::PathBuf,
@@ -62,16 +62,16 @@ impl From<Kind> for AgentKind {
 struct Options {
     #[arg(long, value_enum)]
     agent: Kind,
-    /// Exact socket or named pipe reported by Keyguard.
+    /// Exact socket or named pipe reported by KeyVault.
     #[arg(long)]
     socket: Option<String>,
-    /// Exact managed GnuPG home reported by Keyguard.
+    /// Exact managed GnuPG home reported by KeyVault.
     #[arg(long)]
     gpg_home: Option<PathBuf>,
     /// Restrict SSH configuration to one host name or alias.
     #[arg(long)]
     host: Option<String>,
-    /// Keyguard's generated SSH config for bookmarked hosts; included at the top of ~/.ssh/config.
+    /// KeyVault's generated SSH config for bookmarked hosts; included at the top of ~/.ssh/config.
     #[arg(long)]
     include: Option<PathBuf>,
     /// Configure these interactive shells: bash, zsh, fish, powershell,
@@ -121,7 +121,7 @@ pub fn main(args: Args) -> i32 {
     match execute(args) {
         Ok(()) => 0,
         Err(error) if json => {
-            println!("{}", keyguard_agent_setup::error_json(&error));
+            println!("{}", keyvault_agent_setup::error_json(&error));
             1
         }
         Err(error) => {
@@ -135,7 +135,7 @@ fn execute(args: Args) -> Result<()> {
     let environment = Environment::discover()?;
     match args.command {
         Action::Plan(options) => {
-            let plan = keyguard_agent_setup::plan(&environment, options.request()?)?;
+            let plan = keyvault_agent_setup::plan(&environment, options.request()?)?;
             println!("{}", serde_json::to_string_pretty(&plan)?);
         }
         Action::Apply => {
@@ -145,15 +145,15 @@ fn execute(args: Args) -> Result<()> {
                 .read_to_string(&mut input)?;
             let plan: Plan =
                 serde_json::from_str(&input).context("expected a JSON setup plan on stdin")?;
-            keyguard_agent_setup::apply(&environment, &plan)?;
+            keyvault_agent_setup::apply(&environment, &plan)?;
         }
         Action::Setup(options) => {
-            let plan = keyguard_agent_setup::plan(&environment, options.request()?)?;
+            let plan = keyvault_agent_setup::plan(&environment, options.request()?)?;
             // Flatpak and the macOS app run the bundled CLI, which isn't on the PATH.
-            keyguard_agent_setup::review_and_apply(
+            keyvault_agent_setup::review_and_apply(
                 &environment,
                 &plan,
-                "To undo, select Undo configuration in Keyguard.",
+                "To undo, select Undo configuration in KeyVault.",
             )?;
         }
         Action::Undo {
@@ -161,12 +161,12 @@ fn execute(args: Args) -> Result<()> {
             apply,
             review,
         } => {
-            let plan = keyguard_agent_setup::undo(&environment, agent.into())?;
+            let plan = keyvault_agent_setup::undo(&environment, agent.into())?;
             if review {
-                keyguard_agent_setup::review_and_apply(&environment, &plan, "")?;
+                keyvault_agent_setup::review_and_apply(&environment, &plan, "")?;
             } else {
                 if apply {
-                    keyguard_agent_setup::apply(&environment, &plan)?;
+                    keyvault_agent_setup::apply(&environment, &plan)?;
                 }
                 println!("{}", serde_json::to_string_pretty(&plan)?);
             }
@@ -177,9 +177,9 @@ fn execute(args: Args) -> Result<()> {
         } => {
             let output = match options.request()?.agent {
                 Agent::Ssh { socket, .. } => {
-                    keyguard_agent_setup::verify::ssh(&socket, &executable)?
+                    keyvault_agent_setup::verify::ssh(&socket, &executable)?
                 }
-                Agent::Gpg { home } => keyguard_agent_setup::verify::gpg(&home, &executable)?,
+                Agent::Gpg { home } => keyvault_agent_setup::verify::gpg(&home, &executable)?,
             };
             print!("{output}");
         }
@@ -197,7 +197,7 @@ mod tests {
             socket: None,
             gpg_home: None,
             host: None,
-            include: Some("/home/user/.ssh/keyguard/config".into()),
+            include: Some("/home/user/.ssh/keyvault/config".into()),
             shells: Vec::new(),
         }
     }
@@ -205,7 +205,7 @@ mod tests {
     #[test]
     fn include_is_only_used_for_ssh() {
         let mut gpg = options(Kind::Gpg);
-        gpg.gpg_home = Some("/home/user/.keyguard/gnupg".into());
+        gpg.gpg_home = Some("/home/user/.keyvault/gnupg".into());
         assert_eq!(
             gpg.request().unwrap_err().to_string(),
             "--include is only used for SSH"

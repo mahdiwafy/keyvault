@@ -1,13 +1,13 @@
-import com.artemchep.keyguard.buildplugins.android.accountManagementFlavors
+import com.mahdiwafy.keyvault.buildplugins.android.accountManagementFlavors
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.android-test")
+    id("keyvault.quality")
+    id("keyvault.android-test")
     alias(libs.plugins.baseline.profile)
 }
 
 android {
-    namespace = "com.artemchep.macrobenchmark"
+    namespace = "com.mahdiwafy.keyvault.macrobenchmark"
 
     targetProjectPath = ":androidApp"
     // Enable the benchmark to run separately from the app process

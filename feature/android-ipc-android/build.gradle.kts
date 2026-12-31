@@ -1,15 +1,15 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.koin")
-    id("keyguard.android-library")
+    id("keyvault.quality")
+    id("keyvault.koin")
+    id("keyvault.android-library")
     alias(libs.plugins.kotlin.plugin.serialization)
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
-    id("keyguard.native-crypto-consumer")
+    id("keyvault.native-crypto-consumer")
 }
 
 android {
-    namespace = "com.artemchep.keyguard.feature.android.ipc"
+    namespace = "com.mahdiwafy.keyvault.feature.android.ipc"
 
     testOptions {
         unitTests.isIncludeAndroidResources = true

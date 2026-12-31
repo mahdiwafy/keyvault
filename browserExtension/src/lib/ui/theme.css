@@ -1,16 +1,16 @@
 /*
  * Design tokens, base rules and classes shared by the extension's pages:
- * Material 3 Expressive, in the look of the Keyguard app.
+ * Material 3 Expressive, in the look of the KeyVault app.
  *
  * Color: SchemeVibrant of the brand seed #219BCC at contrast 0, generated
  * offline with @material/material-color-utilities 0.3.0 (spec 2021; the same
  * output as com.kyant.m3color 2026.1, which the app uses). As
- * common/src/jvmMain/kotlin/com/artemchep/keyguard/ui/theme/m3/DynamicThemeJvm.kt
+ * common/src/jvmMain/kotlin/com/mahdiwafy/keyvault/ui/theme/m3/DynamicThemeJvm.kt
  * does, the scheme's roles go over the app's neutral schemes:
  * plainLightColorScheme and plainDarkColorScheme of
- * common/src/commonMain/kotlin/com/artemchep/keyguard/ui/theme/Theme.kt, with
+ * common/src/commonMain/kotlin/com/mahdiwafy/keyvault/ui/theme/Theme.kt, with
  * Material 3's baseline on-surface and on-background. error, error-container
- * and on-error-container are KeyguardTheme's overrides in Theme.kt.
+ * and on-error-container are KeyVaultTheme's overrides in Theme.kt.
  */
 :root {
   color-scheme: light dark;
@@ -721,7 +721,7 @@ a {
   color: var(--error);
 }
 
-/* The app's empty-pane mark (EmptyKeyguardBox): content at 3.5%, for a lock and the wordmark. */
+/* The app's empty-pane mark (EmptyKeyVaultBox): content at 3.5%, for a lock and the wordmark. */
 
 .watermark {
   display: flex;

@@ -1,5 +1,5 @@
 //! The status of the host's connection to the app, as the extension sees it.
-use keyguard_cli_protocol::{browser::Status, errors::error_code};
+use keyvault_cli_protocol::{browser::Status, errors::error_code};
 use serde_json::Value;
 
 /// Reads the agent's answer to the `browser` frame: `Ok` once the stream is

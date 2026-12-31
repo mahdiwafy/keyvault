@@ -179,12 +179,12 @@ for (const doc of docs) {
   // Links
   visit(tree, 'link', (node) => {
     const url = node.url;
-    if (/^(https:\/\/keyguard\.dev)?\/features\//.test(url)) {
+    if (/^(https:\/\/keyvault\.dev)?\/features\//.test(url)) {
       report(doc, node, `Link to a marketing page (${url}); link the doc instead`);
       return;
     }
-    if (/^https:\/\/keyguard\.dev\/docs\//.test(url)) {
-      report(doc, node, `Absolute keyguard.dev link (${url}); use /docs/…/`);
+    if (/^https:\/\/keyvault\.dev\/docs\//.test(url)) {
+      report(doc, node, `Absolute keyvault.mahdiwafy.my.id link (${url}); use /docs/…/`);
       return;
     }
     if (/^here$/i.test(toString(node).trim())) report(doc, node, 'Link text "here"');

@@ -3,18 +3,18 @@
     xmlns:tools="http://schemas.android.com/tools">
     <application>
         <activity
-            android:name="com.artemchep.keyguard.android.ipc.AndroidIpcApprovalActivity"
+            android:name="com.mahdiwafy.keyvault.android.ipc.AndroidIpcApprovalActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
             android:excludeFromRecents="true"
             android:exported="false"
             android:noHistory="true"
             android:taskAffinity=":openkeychain_ipc"
-            android:theme="@style/Theme.Keyguard.Dialog"
+            android:theme="@style/Theme.KeyVault.Dialog"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- OpenIntents clients use per-request Binder UID/certificate checks and user approval. -->
         <service
-            android:name="com.artemchep.keyguard.android.ipc.SshAuthenticationService"
+            android:name="com.mahdiwafy.keyvault.android.ipc.SshAuthenticationService"
             android:enabled="false"
             android:exported="true"
             tools:ignore="ExportedService">
@@ -25,7 +25,7 @@
 
         <!-- OpenIntents clients use per-request Binder UID/certificate checks and user approval. -->
         <service
-            android:name="com.artemchep.keyguard.android.ipc.OpenPgpService"
+            android:name="com.mahdiwafy.keyvault.android.ipc.OpenPgpService"
             android:enabled="false"
             android:exported="true"
             tools:ignore="ExportedService">

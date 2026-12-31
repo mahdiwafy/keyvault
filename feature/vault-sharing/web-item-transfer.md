@@ -2,7 +2,7 @@
 
 The [website receiver](../../server/web/receiver/main.ts) accepts a one-time copy
 of selected fields and attachments over a live W1 session. The receiving
-browser needs no Keyguard installation, account or extension.
+browser needs no KeyVault installation, account or extension.
 
 Choose **Show QR code** on a computer you trust. Scan the invitation with
 a compatible sender. Enter only the six digits shown on the phone and
@@ -14,19 +14,19 @@ individual file downloads. **Clear now** or five minutes of elapsed time
 clears the result. Clipboard copies and downloaded files can remain on the
 computer. A new transfer requires a fresh invitation.
 
-Keyguard on Android and iOS uses [temporary vault sharing](../../browserExtension/protocol/temporary-vault-access.md) to send a one-time copy of selected data to a browser the sender trusts. The receiver needs no Keyguard installation, account or extension. Both devices must be online during the transfer.
+KeyVault on Android and iOS uses [temporary vault sharing](../../browserExtension/protocol/temporary-vault-access.md) to send a one-time copy of selected data to a browser the sender trusts. The receiver needs no KeyVault installation, account or extension. Both devices must be online during the transfer.
 
 For example, I open my passport item on my phone and send its number, expiry date and a scan to my laptop. The title, date of birth, notes, national ID and other attachments stay on the phone. I can also send only the scan.
 
 ## What the user does
 
-1. Open **Receive** from the Keyguard website. Check `https://keyguard.dev/receive/` in the address bar. Choose **Show QR code** to connect to the relay and create a two-minute invitation. The page needs no camera or vault login.
-2. In Keyguard on Android or iOS, choose **Vault → More → Send to web**. Scan with the live camera. You can also start with **Scan QR code** in the vault. Check the receiving address and select **Continue**. Type the phone's six digits on the receiving page. Confirm on the phone that the page accepted them. Warn against forwarded codes. Only the six digits go into the page.
+1. Open **Receive** from the KeyVault website. Check `https://keyvault.mahdiwafy.my.id/receive/` in the address bar. Choose **Show QR code** to connect to the relay and create a two-minute invitation. The page needs no camera or vault login.
+2. In KeyVault on Android or iOS, choose **Vault → More → Send to web**. Scan with the live camera. You can also start with **Scan QR code** in the vault. Check the receiving address and select **Continue**. Type the phone's six digits on the receiving page. Confirm on the phone that the page accepted them. Warn against forwarded codes. Only the six digits go into the page.
 3. On the phone, choose one item. If the item has **Auth re-prompt** enabled, confirm access in a separate step with the app password or configured biometrics before showing its fields. This does not authorize sending. Select individual fields and attachments. Start empty. Show outgoing labels, value previews, filenames, reported sizes and a selection count. Mask sensitive previews. Any one field or file suffices. The page waits without learning what the user browses or selects.
 4. Review the selection and press **Send once** on the phone. Show preparation and transfer progress with **Cancel** on both devices. A failed file stops the transfer. Changing the selection requires fresh approval.
 5. After complete receipt, close the channel. Show masked fields with individual reveal and copy actions, and a download button per file. Clear on demand or after five minutes. To receive anything else, generate a fresh QR. The browser cannot ask for another field, item or file.
 
-**Back** from review restores the selected fields and files. Go back again to choose another item. Keyguard keeps the search and scroll position, clears the selection and forgets the previous item's unlock. The three-minute selection timer keeps running. Only **Send once** approves the current selection.
+**Back** from review restores the selected fields and files. Go back again to choose another item. KeyVault keeps the search and scroll position, clears the selection and forgets the previous item's unlock. The three-minute selection timer keeps running. Only **Send once** approves the current selection.
 
 **Starting from an item** skips the picker. Select fields and files, then choose **Connect browser**. Until you scan, you can go back to edit without a timer. Once connected, you can still go back from review to edit the selection for that item without scanning again.
 
@@ -34,7 +34,7 @@ The phone reports **Received by browser**, **Canceled** or **Delivery unconfirme
 
 ## Static delivery and trust
 
-The [GitHub Pages workflow](../../.github/workflows/new_release_deploy_website.yml) serves the [receiver](../../server/web/src/pages/receive/index.astro) at `https://keyguard.dev/receive/`. Astro renders the page with the site header and homepage background. It copies the separately bundled receiver, QR encoder and Noise-only Wasm into the static site. Opening the page requires no camera, account or extension. The site host sees the asset requests. The tab connects to the relay on **Show QR code**. It sends handshake messages and receipts. Neither the QR nor the selected data appears in a URL or an HTTP upload to Pages.
+The [GitHub Pages workflow](../../.github/workflows/new_release_deploy_website.yml) serves the [receiver](../../server/web/src/pages/receive/index.astro) at `https://keyvault.mahdiwafy.my.id/receive/`. Astro renders the page with the site header and homepage background. It copies the separately bundled receiver, QR encoder and Noise-only Wasm into the static site. Opening the page requires no camera, account or extension. The site host sees the asset requests. The tab connects to the relay on **Show QR code**. It sends handshake messages and receipts. Neither the QR nor the selected data appears in a URL or an HTTP upload to Pages.
 
 The receiver reads only the website’s `theme` preference from local storage. It follows the system theme if the preference is missing, invalid or unavailable. It writes nothing to local or session storage and omits the main layout, analytics, third-party scripts and service workers. Its content security policy denies loads by default and permits local scripts, styles, fonts, images, Wasm compilation and a connection to the fixed relay. The page sets no-referrer and only enables setup in a secure top-level tab on the canonical origin or loopback for tests. It renders literal text and offers explicit binary downloads with sanitized names and short-lived blob URLs. Hidden tabs mask values. Clearing, expiry, navigation and history restoration release the view and revoke download URLs. A browser can delay timers or retain data in memory.
 
@@ -44,7 +44,7 @@ The receiver reads only the website’s `theme` preference from local storage. I
 
 ## Selection and authorization
 
-Build a local field catalog from [DSecret](../../common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/DSecret.kt). Keep the item reference, revision and field selectors on the phone. Project selected values into a new transfer object using an explicit allowlist. Never serialize an item, export archive or screen model.
+Build a local field catalog from [DSecret](../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/model/DSecret.kt). Keep the item reference, revision and field selectors on the phone. Project selected values into a new transfer object using an explicit allowlist. Never serialize an item, export archive or screen model.
 
 | Source | Individually selectable in the first version |
 | --- | --- |
@@ -55,13 +55,13 @@ Build a local field catalog from [DSecret](../../common/src/commonMain/kotlin/co
 | Environment | Each literal name and value pair. Skip unset, unsupported and referenced variables. |
 
 - Treat names, labels and filenames as disclosures. Show them before approval. Exclude item type unless needed for an approved label. Preserve duplicate custom labels using local indices bound to this revision. Reject stale or ambiguous selectors.
-- Omit linked fields. Select an underlying value directly when available. Never resolve placeholders, [environment references](../environments/src/commonMain/kotlin/com/artemchep/keyguard/feature/environments/EnvironmentDefinition.kt), or links into other items. Display stored text literally. Exclude internal IDs, history, account metadata, keys used by the vault, passkey material, OTP seeds and SSH/GPG private keys. A current OTP or private key export would need separate explicit design. Arbitrary notes and files can still contain secrets.
-- Reuse the visibility and collection checks in [PhoneShareVault](../../common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/browser/PhoneShareVault.kt). Fail closed on unknown types, hidden accounts, missing collections, hidden passwords, deleted or archived items. Honor Auth re-prompt before revealing protected content. Each send needs explicit approval on the phone. The final review does not ask for the app password.
+- Omit linked fields. Select an underlying value directly when available. Never resolve placeholders, [environment references](../environments/src/commonMain/kotlin/com/mahdiwafy/keyvault/feature/environments/EnvironmentDefinition.kt), or links into other items. Display stored text literally. Exclude internal IDs, history, account metadata, keys used by the vault, passkey material, OTP seeds and SSH/GPG private keys. A current OTP or private key export would need separate explicit design. Arbitrary notes and files can still contain secrets.
+- Reuse the visibility and collection checks in [PhoneShareVault](../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/service/browser/PhoneShareVault.kt). Fail closed on unknown types, hidden accounts, missing collections, hidden passwords, deleted or archived items. Honor Auth re-prompt before revealing protected content. Each send needs explicit approval on the phone. The final review does not ask for the app password.
 - Bind approval to the active vault session, channel, item revision, exact selected fields and files. Recheck the selection and Auth re-prompt setting after approval and again after preparing files. Abort on changes. Observe lock, account and permission changes and cancel the writer on revocation. Keep secrets out of saved state, diagnostics and clipboard automation.
 
-On Android, after code confirmation and before sending `ready`, Keyguard tries to start the same foreground service as browser fill. The notification shows the time left to choose. Tap it to return or choose **Stop** to cancel. Switching apps keeps the connection open only while the service runs. Stay in Keyguard on iOS and when Android notifications or foreground startup are blocked.
+On Android, after code confirmation and before sending `ready`, KeyVault tries to start the same foreground service as browser fill. The notification shows the time left to choose. Tap it to return or choose **Stop** to cancel. Switching apps keeps the connection open only while the service runs. Stay in KeyVault on iOS and when Android notifications or foreground startup are blocked.
 
-Only **Send once** starts preparation and transfer progress. Both apps keep the display awake while the transfer screen is visible, including while waiting for the receipt. When the Android service is running, **Continue in background** closes the transfer screen. The notification stays until the session ends. Locking the vault always stops the transfer. If data was sent without a receipt, delivery remains unconfirmed. Keyguard never retries automatically.
+Only **Send once** starts preparation and transfer progress. Both apps keep the display awake while the transfer screen is visible, including while waiting for the receipt. When the Android service is running, **Continue in background** closes the transfer screen. The notification stays until the session ends. Locking the vault always stops the transfer. If data was sent without a receipt, delivery remains unconfirmed. KeyVault never retries automatically.
 
 ## W1 protocol
 
@@ -70,7 +70,7 @@ Only **Send once** starts preparation and transfer progress. Both apps keep the 
 The peers negotiate a session version, capabilities and limits within that
 profile. See the [W1 messages](protocol/fixtures/W1.json) for examples.
 
-- The default QR is `KGS1:W1:<expires>:<public key>:<secret>` with the timestamp and encodings defined by the shared protocol. The room label is `keyguard-web-room/v1`. The prologue is `keyguard-share/web-item/v1/4/phone-initiator/<expires>/<room>`. Verification uses `keyguard-web-commit/v1` followed by LF and `keyguard-web-sas/v1`.
+- The default QR is `KGS1:W1:<expires>:<public key>:<secret>` with the timestamp and encodings defined by the shared protocol. The room label is `keyvault-web-room/v1`. The prologue is `keyvault-share/web-item/v1/4/phone-initiator/<expires>/<room>`. Verification uses `keyvault-web-commit/v1` followed by LF and `keyvault-web-sas/v1`.
 - After the nonce reveal exchange encrypted JSON commands `hello` and `hello_ack`. Within the two-minute setup window the page sends `verified` after matching the digits. After local confirmation the phone replies `ready`. The user has three minutes to select, review and approve. The phone sends `preparing` and starts a separate three-minute preparation and transfer period. Heartbeats use encrypted `ping` and `pong` with a 30-second idle limit.
 - `transfer_start` declares the UTF-8 JSON manifest length in `manifestBytes`. The manifest contains ordered `fields` with `label` and `value`, and ordered `files` with `name`, plaintext `size` and lowercase hex `sha256`. The negotiated limits cannot exceed 512 fields, 256 KiB for the manifest, five attachments and 10 MiB of combined file data. At least one field or file is required.
 - Each encrypted binary record carries a one-byte ordinal, a three-byte big-endian offset and up to 15 KiB of data. Ordinal zero carries the manifest. Ordinals one through five carry files in order. Each chunk fills the available payload unless it ends that part. Empty files have no chunks. The receiver checks each digest, including those of empty files. After every four chunks or at the end of a nonempty part, the page sends `ack` with the cumulative manifest and file byte count in `bytes`. Writes respect the relay's advertised pace.
@@ -78,10 +78,10 @@ profile. See the [W1 messages](protocol/fixtures/W1.json) for examples.
 
 ## Native sender
 
-[ShareInvite](src/commonMain/kotlin/com/artemchep/keyguard/feature/sharing/ShareInvite.kt), [PhoneShareChannel](../../common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/browser/PhoneShareChannel.kt) and [ShareChannel](../../browserShared/src/sharing/channel.ts) implement the connection shared with [B1](../../browserExtension/protocol/temporary-vault-access.md#browser-fill-v1-wire-format). Both use the existing room-forward service at `wss://relay.keyguard.dev/v1/ws`, an ephemeral Noise XXhfs+psk3 connection, a pinned receiver key and a six-digit check. Each scanner requires the correct profile. The [shared session protocol](protocol/README.md) negotiates the session version, capabilities and limits within W1. It never negotiates between profiles.
+[ShareInvite](src/commonMain/kotlin/com/mahdiwafy/keyvault/feature/sharing/ShareInvite.kt), [PhoneShareChannel](../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/service/browser/PhoneShareChannel.kt) and [ShareChannel](../../browserShared/src/sharing/channel.ts) implement the connection shared with [B1](../../browserExtension/protocol/temporary-vault-access.md#browser-fill-v1-wire-format). Both use the existing room-forward service at `wss://relay.keyvault.mahdiwafy.my.id/v1/ws`, an ephemeral Noise XXhfs+psk3 connection, a pinned receiver key and a six-digit check. Each scanner requires the correct profile. The [shared session protocol](protocol/README.md) negotiates the session version, capabilities and limits within W1. It never negotiates between profiles.
 
-- [WebShareVault](../../common/src/commonMain/kotlin/com/artemchep/keyguard/common/service/browser/WebShareVault.kt) reads only approved synced files via [PrepareAttachmentContent](../../common/src/commonMain/kotlin/com/artemchep/keyguard/common/usecase/PrepareAttachmentContent.kt). Pending local uploads are excluded. The phone checks each verified snapshot against the remaining byte budget. Each snapshot keeps at most 64 KiB of plaintext in memory and spills larger files to encrypted temporary storage. The phone hashes one snapshot at a time for the manifest, rechecks the selection, then reopens each nonempty snapshot to stream it. It releases the file after its last acknowledgement and closes all remaining snapshots on exit. A failed preparation aborts the whole selection before `transfer_start`.
-- [WebTransfer](src/commonMain/kotlin/com/artemchep/keyguard/feature/sharing/WebTransfer.kt) consumes approval before the first write.
+- [WebShareVault](../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/service/browser/WebShareVault.kt) reads only approved synced files via [PrepareAttachmentContent](../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/usecase/PrepareAttachmentContent.kt). Pending local uploads are excluded. The phone checks each verified snapshot against the remaining byte budget. Each snapshot keeps at most 64 KiB of plaintext in memory and spills larger files to encrypted temporary storage. The phone hashes one snapshot at a time for the manifest, rechecks the selection, then reopens each nonempty snapshot to stream it. It releases the file after its last acknowledgement and closes all remaining snapshots on exit. A failed preparation aborts the whole selection before `transfer_start`.
+- [WebTransfer](src/commonMain/kotlin/com/mahdiwafy/keyvault/feature/sharing/WebTransfer.kt) consumes approval before the first write.
 
 ## Local tests
 
@@ -105,11 +105,11 @@ Follow the [shared browser setup](../../browserShared/README.md#build). For the 
 RELAY_BIND=127.0.0.1:17400 cargo run --manifest-path server/relay/Cargo.toml
 ```
 
-The first command exercises both profiles. The second scans a screenshot of the built page's QR using Keyguard's JVM barcode reader. It verifies the field and downloaded bytes in Chromium before clearing the page. Use `firefox` or `webkit` instead of `chromium` in both the Playwright install command and the environment variable to exercise those engines.
+The first command exercises both profiles. The second scans a screenshot of the built page's QR using KeyVault's JVM barcode reader. It verifies the field and downloaded bytes in Chromium before clearing the page. Use `firefox` or `webkit` instead of `chromium` in both the Playwright install command and the environment variable to exercise those engines.
 
 ```sh
-KEYGUARD_TEST_RELAY_PORT=17400 ./gradlew :common:desktopTest --tests '*ShareInteropTest'
-KEYGUARD_TEST_RECEIVER_UI=chromium KEYGUARD_TEST_RELAY_PORT=17400 ./gradlew :common:desktopTest --tests '*WebShareInteropTest'
+KEYVAULT_TEST_RELAY_PORT=17400 ./gradlew :common:desktopTest --tests '*ShareInteropTest'
+KEYVAULT_TEST_RECEIVER_UI=chromium KEYVAULT_TEST_RELAY_PORT=17400 ./gradlew :common:desktopTest --tests '*WebShareInteropTest'
 ```
 
 ## Release checks
@@ -118,7 +118,7 @@ KEYGUARD_TEST_RECEIVER_UI=chromium KEYGUARD_TEST_RELAY_PORT=17400 ./gradlew :com
 | --- | --- |
 | Profile isolation | Existing B1 fixtures and unpaired and paired fills remain green. Cross-profile codes, wrong digits, expired invitations, another peer and replays fail before disclosure. |
 | Selection | For every item type, seed unique values for omitted fields and assert their absence in the decrypted payload. Include duplicate names, linked fields, changed revisions, restrictions, and file-only transfers. |
-| End to end | Run the [local interop harness](../../common/src/desktopTest/kotlin/com/artemchep/keyguard/common/service/browser/WebShareInteropTest.kt) with the web client and unmodified Rust relay. Check byte equality across a chunk boundary, empty and multiple files, exact limits, corrupted sources, slow consumers, lock mid-read, cancel and lost receipt. |
+| End to end | Run the [local interop harness](../../common/src/desktopTest/kotlin/com/mahdiwafy/keyvault/common/service/browser/WebShareInteropTest.kt) with the web client and unmodified Rust relay. Check byte equality across a chunk boundary, empty and multiple files, exact limits, corrupted sources, slow consumers, lock mid-read, cancel and lost receipt. |
 | Browser and deployment | Playwright on Chromium, Firefox and WebKit. Check hostile labels and files, framing, reload, Back, expiry, headers, storage, logs and network destinations. Verify actual QR scans with Android and iOS over separate networks, including Safari downloads. |
 
 Before enabling sending for release, review forwarded QR scenarios, receiver publishing permissions, relay bandwidth and abuse limits. Update setup and privacy disclosures at rollout. The web host sees page requests, and the relay sees IP addresses, room and peer IDs, timing and sizes. Neither needs a vault database or a file retrieval endpoint.

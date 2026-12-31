@@ -1,0 +1,150 @@
+package com.mahdiwafy.keyvault.provider.bitwarden.entity.request
+
+import com.mahdiwafy.keyvault.common.util.to6DigitsNanosOfSecond
+import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenSend
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.SendAuthTypeEntity
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.SendTypeEntity
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.of
+import kotlin.time.Clock
+import kotlin.time.Instant
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class SendRequest(
+    @SerialName("key")
+    val key: String,
+    @SerialName("type")
+    val type: SendTypeEntity,
+    @SerialName("authType")
+    val authType: SendAuthTypeEntity? = null,
+    @SerialName("name")
+    val name: String,
+    @SerialName("notes")
+    val notes: String?,
+    @SerialName("password")
+    val password: String? = null,
+    @SerialName("disabled")
+    val disabled: Boolean,
+    /**
+     * `true` to hide the email of the author of the
+     * send, `false` otherwise.
+     */
+    @SerialName("hideEmail")
+    val hideEmail: Boolean,
+    @SerialName("deletionDate")
+    val deletionDate: Instant,
+    @SerialName("expirationDate")
+    val expirationDate: Instant?,
+    @SerialName("maxAccessCount")
+    val maxAccessCount: Int?,
+    @SerialName("text")
+    val text: SendTextRequest?,
+    @SerialName("file")
+    val file: SendFileRequest?,
+    @SerialName("fileLength")
+    val fileLength: Long? = null,
+    @SerialName("emails")
+    val emails: String? = null,
+) {
+    companion object
+}
+
+@Serializable
+data class SendTextRequest(
+    @SerialName("text")
+    val text: String,
+    @SerialName("hidden")
+    val hidden: Boolean,
+) {
+    companion object
+}
+
+@Serializable
+data class SendFileRequest(
+    @SerialName("fileName")
+    val fileName: String? = null,
+) {
+    companion object
+}
+
+/**
+ * The request for the encrypted [model].
+ *
+ * @param passwordHash the hash of the new password of the send, see
+ *   `newPasswordHash`, or `null` to keep the password it has.
+ */
+fun SendRequest.Companion.of(
+    model: BitwardenSend,
+    passwordHash: String?,
+) = kotlin.run {
+    val type = SendTypeEntity.of(model.type)
+    val text = model.text
+        ?.let(SendTextRequest::of)
+    val remoteExists = model.service.remote != null
+    val file = model.file
+        ?.takeIf { !remoteExists }
+        ?.let(SendFileRequest::of)
+    val fileLength = model.file
+        ?.pendingUpload
+        ?.encryptedSize
+        ?.takeIf { !remoteExists }
+    val deletionDate = model.deletedDate
+        ?: Clock.System.now()
+
+    val authType = model.authTypeOrInferred
+
+    // Enforce the auth type by juggling the fields depending
+    // on the type.
+    val newEmails = if (authType == BitwardenSend.AuthType.Email) {
+        getNewEmails(
+            model = model,
+        )
+    } else null
+    val newPassword = passwordHash
+        .takeIf { authType == BitwardenSend.AuthType.Password }
+
+    val keyBase64 = requireNotNull(model.keyBase64) { "Send request must have a cipher key!" }
+    SendRequest(
+        type = type,
+        key = keyBase64,
+        authType = authType.let(SendAuthTypeEntity.Companion::of),
+        name = requireNotNull(model.name) { "Send request must have a non-null name!" },
+        notes = model.notes,
+        password = newPassword,
+        disabled = model.disabled,
+        hideEmail = model.hideEmail == true,
+        deletionDate = deletionDate
+            .to6DigitsNanosOfSecond(),
+        expirationDate = model.expirationDate
+            ?.to6DigitsNanosOfSecond(),
+        maxAccessCount = model.maxAccessCount,
+        text = text,
+        file = file,
+        fileLength = fileLength,
+        emails = newEmails,
+    )
+}
+
+private fun getNewEmails(
+    model: BitwardenSend,
+) = model.emails
+    .takeUnless { it.isEmpty() }
+    ?.joinToString(",")
+
+fun SendTextRequest.Companion.of(
+    model: BitwardenSend.Text,
+) = kotlin.run {
+    SendTextRequest(
+        text = model.text.orEmpty(),
+        hidden = model.hidden == true,
+    )
+}
+
+fun SendFileRequest.Companion.of(
+    model: BitwardenSend.File,
+) = kotlin.run {
+    SendFileRequest(
+        fileName = model.fileName,
+    )
+}

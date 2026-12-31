@@ -2,7 +2,7 @@
 // util/crypto/schema/native_crypto.proto, which is what NativeCrypto.kt's
 // kotlinx.serialization encoder writes for the same requests.
 import { create, fromBinary, toBinary, type MessageInitShape } from "@bufbuild/protobuf";
-import * as wasm from "keyguard-crypto-wasm";
+import * as wasm from "keyvault-crypto-wasm";
 import { describe, expect, it } from "vitest";
 import {
   NativeErrorCode,
@@ -33,8 +33,8 @@ describe("request encoding", () => {
   });
 
   it("encodes an XX initiator open request like NativeCrypto.kt", () => {
-    const key = fromHex(vectors.keyguard.init_static);
-    const prologue = fromHex(vectors.keyguard.init_prologue);
+    const key = fromHex(vectors.keyvault.init_static);
+    const prologue = fromHex(vectors.keyvault.init_prologue);
     expect(prologue.length).toBe(72);
     const bytes = encodeStreamOpenRequest({
       case: "noiseHandshake",

@@ -1,6 +1,6 @@
 ---
-title: Get started with Keyguard
-description: Install Keyguard, protect your local vault with an app password and add your first account.
+title: Get started with KeyVault
+description: Install KeyVault, protect your local vault with an app password and add your first account.
 section: get-started
 type: tutorial
 order: 10
@@ -8,7 +8,7 @@ platforms: all
 related: [autofill, lock-and-unlock, backups, migrating, watchtower]
 ---
 
-In this tutorial, you set up Keyguard on one device and add your first
+In this tutorial, you set up KeyVault on one device and add your first
 account. You can then search that account's items in your local vault.
 
 ### Before you begin
@@ -20,9 +20,9 @@ account. You can then search that account's items in your local vault.
 
 ## Install the app
 
-1. Download Keyguard for your platform from the [Download](/download/) page.
-2. Install Keyguard.
-3. Open Keyguard. It asks you to create a vault.
+1. Download KeyVault for your platform from the [Download](/download/) page.
+2. Install KeyVault.
+3. Open KeyVault. It asks you to create a vault.
 
 ## Create the local vault
 
@@ -33,7 +33,7 @@ password.
 1. In **App password**, enter a new password.
 2. Optional: to unlock with biometrics, select **Biometric authentication**.
    It appears only on devices that support it.
-3. Select **Create a vault**. Keyguard opens your empty vault.
+3. Select **Create a vault**. KeyVault opens your empty vault.
 
 ## Add an account
 

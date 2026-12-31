@@ -2,8 +2,8 @@
 // of the background, and answers the popup's calls about the session;
 // ./pages.ts answers those about a tab's page. Browser APIs come in through
 // [ControllerDeps], so tests can run it against a fake host.
-import type { NativeCryptoNoise, NoiseKeyPair } from "@keyguard/browser-shared/noise";
-import { WasmUnavailable } from "@keyguard/browser-shared/wasm";
+import type { NativeCryptoNoise, NoiseKeyPair } from "@keyvault/browser-shared/noise";
+import { WasmUnavailable } from "@keyvault/browser-shared/wasm";
 import {
   CAPABILITIES,
   checkVersion,
@@ -402,11 +402,11 @@ export class BackgroundController implements TransportListener {
       }
       if (error instanceof WasmUnavailable) {
         // Only the user can allow it, and the browser applies it on restart.
-        console.warn("Keyguard: the browser blocks WebAssembly");
+        console.warn("KeyVault: the browser blocks WebAssembly");
         if (generation === this.generation) this.halt({ kind: "wasm_unavailable" });
         return;
       }
-      console.error("Keyguard: failed to load the crypto or the static key", error);
+      console.error("KeyVault: failed to load the crypto or the static key", error);
       if (generation === this.generation) this.setStatus({ kind: "protocol_error" });
       return;
     }
@@ -453,7 +453,7 @@ export class BackgroundController implements TransportListener {
       send: (frame) => this.transports.send(transport, frame),
       onEvent: (event) => {
         this.onEvent(active, event).catch((error: unknown) =>
-          console.error("Keyguard: failed to apply an event", error),
+          console.error("KeyVault: failed to apply an event", error),
         );
       },
       onEnd: (end) => this.onSessionEnd(active, end),
@@ -511,7 +511,7 @@ export class BackgroundController implements TransportListener {
       } else if (error instanceof DamagedIdentity) {
         this.halt(identityRecovery(error, transport));
       } else {
-        console.warn("Keyguard: the session failed to start", error);
+        console.warn("KeyVault: the session failed to start", error);
         this.failSession();
       }
     }
@@ -587,7 +587,7 @@ export class BackgroundController implements TransportListener {
         return;
       case "violation":
       case "handshake_timeout":
-        console.warn("Keyguard: the session ended", end);
+        console.warn("KeyVault: the session ended", end);
         this.failSession(this.startingUpgrade(active));
         return;
       case "closed":

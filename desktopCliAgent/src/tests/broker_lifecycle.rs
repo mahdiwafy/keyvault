@@ -9,7 +9,7 @@ mod fifo_cancellation;
 #[path = "broker_lifecycle/mount_reconciliation.rs"]
 mod mount_reconciliation;
 
-use keyguard_agent_identity::IPC_PROTOCOL_REVISION;
+use keyvault_agent_identity::IPC_PROTOCOL_REVISION;
 use prost::Message;
 use serde_json::{Value, json};
 use std::{
@@ -31,14 +31,14 @@ use tokio::{
 
 const CONTENT: &str = "SIMPLE='hello'\nEMPTY=''\nSPECIAL='two words # $dollar = equal'\n";
 
-/// The `keyguard` CLI, built next to the agent. It belongs to another
+/// The `keyvault` CLI, built next to the agent. It belongs to another
 /// package, so test both packages together.
 fn cli_binary() -> PathBuf {
     let path =
-        std::path::Path::new(env!("CARGO_BIN_EXE_keyguard-cli-agent")).with_file_name("keyguard");
+        std::path::Path::new(env!("CARGO_BIN_EXE_keyvault-cli-agent")).with_file_name("keyvault");
     assert!(
         path.exists(),
-        "{} is missing: test keyguard-cli together with keyguard-cli-agent",
+        "{} is missing: test keyvault-cli together with keyvault-cli-agent",
         path.display()
     );
     path
@@ -64,7 +64,7 @@ async fn write_json(stream: &mut (impl AsyncWrite + Unpin), value: Value) {
 // The private channel to the app, as the agent's build generates it.
 #[allow(dead_code)]
 mod protocol {
-    include!(concat!(env!("OUT_DIR"), "/keyguard.cliagent.rs"));
+    include!(concat!(env!("OUT_DIR"), "/keyvault.cliagent.rs"));
 }
 
 use protocol::{request::Request as Op, response::Response as Reply};
@@ -112,7 +112,7 @@ fn accounts() -> Reply {
     ))
 }
 
-/// The answer to `keyguard run`, as the app writes it.
+/// The answer to `keyvault run`, as the app writes it.
 fn run_result(variables: &[(&str, &str)]) -> Reply {
     let variables: serde_json::Map<String, Value> = variables
         .iter()
@@ -218,14 +218,14 @@ impl App {
                     };
                     assert_eq!(
                         auth,
-                        Op::Authenticate(keyguard_agent_proto::AuthenticateRequest {
+                        Op::Authenticate(keyvault_agent_proto::AuthenticateRequest {
                             token: vec![0x11; 32],
                             protocol_revision: IPC_PROTOCOL_REVISION,
                         })
                     );
                     write_response(
                         &mut stream,
-                        Reply::Authenticate(keyguard_agent_proto::AuthenticateResponse {
+                        Reply::Authenticate(keyvault_agent_proto::AuthenticateResponse {
                             success: true,
                             protocol_revision: IPC_PROTOCOL_REVISION,
                         }),
@@ -463,7 +463,7 @@ impl App {
 
     /// Starts an agent of this app, without waiting for it to be ready.
     async fn spawn(&self, public: &Path, state_dir: &Path, stdout: Stdio) -> Child {
-        let agent = Path::new(env!("CARGO_BIN_EXE_keyguard-cli-agent"));
+        let agent = Path::new(env!("CARGO_BIN_EXE_keyvault-cli-agent"));
         self.spawn_agent(agent, public, state_dir, stdout).await
     }
 
@@ -489,7 +489,7 @@ impl App {
             .arg(public)
             .arg("--state-dir")
             .arg(state_dir)
-            // Never the port of a running Keyguard.
+            // Never the port of a running KeyVault.
             .arg("--websocket-port")
             .arg(self.websocket_port.to_string())
             .stdin(Stdio::piped())
@@ -509,7 +509,7 @@ impl App {
     }
 
     async fn launch(&self) -> Child {
-        self.launch_agent(Path::new(env!("CARGO_BIN_EXE_keyguard-cli-agent")))
+        self.launch_agent(Path::new(env!("CARGO_BIN_EXE_keyvault-cli-agent")))
             .await
     }
 
@@ -522,7 +522,7 @@ impl App {
         timeout(BufReader::new(child.stdout.take().unwrap()).read_line(&mut line))
             .await
             .unwrap();
-        assert_eq!(line, "KEYGUARD_AGENT_READY 1\n");
+        assert_eq!(line, "KEYVAULT_AGENT_READY 1\n");
         child
     }
 }
@@ -930,7 +930,7 @@ async fn mcp_stdio_initializes_and_exposes_only_the_eight_approved_tools() {
     assert_eq!(initialized["id"], 1);
     assert_eq!(
         initialized["result"]["serverInfo"]["name"],
-        "keyguard-environments"
+        "keyvault-environments"
     );
     let ready = json!({"jsonrpc":"2.0","method":"notifications/initialized"});
     let list = json!({"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}});
@@ -1066,7 +1066,7 @@ async fn run_starts_the_command_with_the_environment_values() {
         Some(7)
     );
     assert_eq!(
-        run_cli(&app, &["keyguard-test-missing-command"])
+        run_cli(&app, &["keyvault-test-missing-command"])
             .await
             .status
             .code(),
@@ -1144,7 +1144,7 @@ fn peer_process_fixture() {
         io::{Read, Write},
         os::{fd::AsRawFd, unix::process::CommandExt},
     };
-    let Ok(path) = std::env::var("KEYGUARD_CLI_TEST_PEER_SOCKET") else {
+    let Ok(path) = std::env::var("KEYVAULT_CLI_TEST_PEER_SOCKET") else {
         return;
     };
     let mut stream = std::os::unix::net::UnixStream::connect(path).unwrap();
@@ -1173,7 +1173,7 @@ async fn exec_during_approval_revokes_the_retained_peer_identity() {
     let mut broker = app.launch().await;
     let mut peer = Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "peer_process_fixture", "--nocapture"])
-        .env("KEYGUARD_CLI_TEST_PEER_SOCKET", &app.public)
+        .env("KEYVAULT_CLI_TEST_PEER_SOCKET", &app.public)
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::null())

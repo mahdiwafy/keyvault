@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="launcher_background">#FF219BCC</color>
-    <color name="launcher_handle">#FF191C1E</color>
-    <color name="launcher_body_1">#FFC1E8FF</color>
-    <color name="launcher_body_2">#FFE0F3FF</color>
-    <color name="launcher_body_3">#FFE0F3FF</color>
+    <color name="launcher_background">#FF0042E5</color>
+    <color name="launcher_handle">#FF020B2A</color>
+    <color name="launcher_body_1">#FFEAF4FF</color>
+    <color name="launcher_body_2">#FFF7FAFE</color>
+    <color name="launcher_body_3">#FFFFFFFF</color>
 
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>

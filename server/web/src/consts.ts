@@ -1,16 +1,16 @@
 // Site-wide constants. Edit product copy and links here.
 
 export const SITE = {
-  name: 'Keyguard',
+  name: 'KeyVault',
   tagline: "Secure password manager that's also nice to use",
   // The line under the home page title. `description` is the meta description.
-  subtitle: 'Create a Keyguard peer-to-peer account, sign in to Bitwarden or open a KeePass file. Autofill passwords, use passkeys, connect over SSH and sign Git commits.',
+  subtitle: 'Create a KeyVault peer-to-peer account, sign in to Bitwarden or open a KeePass file. Autofill passwords, use passkeys, connect over SSH and sign Git commits.',
   description:
-    'Keyguard syncs passwords peer to peer and works with Bitwarden and KeePass (KDBX) files. Autofill logins, use passkeys and check for leaked or reused passwords.',
+    'KeyVault syncs passwords peer to peer and works with Bitwarden and KeePass (KDBX) files. Autofill logins, use passkeys and check for leaked or reused passwords.',
 };
 
-export const REPO_URL = 'https://github.com/AChep/keyguard-app';
-export const RELEASES_URL = 'https://github.com/AChep/keyguard-app/releases/latest';
+export const REPO_URL = 'https://github.com/mahdiwafy/keyvault';
+export const RELEASES_URL = 'https://github.com/mahdiwafy/keyvault/releases/latest';
 
 export const NAV = [
   { label: 'Purchase', href: '/purchase/' },
@@ -118,7 +118,7 @@ export interface DownloadPlatform {
   options: DownloadOption[];
 }
 
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.artemchep.keyguard';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.mahdiwafy.keyvault';
 
 export const PLATFORMS: DownloadPlatform[] = [
   {
@@ -133,8 +133,8 @@ export const PLATFORMS: DownloadPlatform[] = [
       },
       {
         name: 'F-Droid',
-        description: 'Add the Keyguard repository to your F-Droid client.',
-        href: 'https://gh.artemchep.com/keyguard-repo-fdroid/repo',
+        description: 'Add the KeyVault repository to your F-Droid client.',
+        href: 'https://gh.mahdiwafy.my.id/keyvault-repo-fdroid/repo',
       },
       {
         name: 'APK',
@@ -166,16 +166,16 @@ export const PLATFORMS: DownloadPlatform[] = [
       {
         name: 'Flathub',
         description: 'Sandboxed.',
-        href: 'https://flathub.org/apps/com.artemchep.keyguard',
+        href: 'https://flathub.org/apps/com.mahdiwafy.keyvault',
       },
       {
         name: 'AUR',
-        command: 'yay -S keyguard-bin',
+        command: 'yay -S keyvault-bin',
       },
       {
         name: 'AM',
         description: 'Updates the AppImage. Use appman for a rootless install.',
-        command: 'am -i keyguard',
+        command: 'am -i keyvault',
       },
       {
         name: 'AppImage',
@@ -194,7 +194,7 @@ export const PLATFORMS: DownloadPlatform[] = [
     options: [
       {
         name: 'Homebrew',
-        command: 'brew install --cask keyguard',
+        command: 'brew install --cask keyvault',
       },
       {
         name: 'DMG',
@@ -214,11 +214,11 @@ export const PLATFORMS: DownloadPlatform[] = [
       },
       {
         name: 'WinGet',
-        command: 'winget install --id ArtemChepurnyi.Keyguard',
+        command: 'winget install --id MahdiWafy.KeyVault',
       },
       {
         name: 'Scoop',
-        command: 'scoop bucket add keyguard https://github.com/AChep/keyguard-repo-scoop\nscoop install keyguard/keyguard',
+        command: 'scoop bucket add keyvault https://github.com/mahdiwafy/keyvault-repo-scoop\nscoop install keyvault/keyvault',
       },
       {
         name: 'MSI',
@@ -246,7 +246,7 @@ export const PLATFORMS: DownloadPlatform[] = [
         name: 'Firefox Add-ons',
         icon: 'firefox',
         description: 'Also for LibreWolf, Waterfox, Zen Browser and Floorp.',
-        href: 'https://addons.mozilla.org/firefox/addon/browser@keyguard.dev/',
+        href: 'https://addons.mozilla.org/firefox/addon/keyvault@mahdiwafy.my.id/',
       },
       {
         name: 'Safari',

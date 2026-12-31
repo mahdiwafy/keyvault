@@ -1,0 +1,20 @@
+[package]
+name = "keyvault-network-cost-jni"
+description = "KeyVault desktop network cost jni"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni.workspace = true
+keyvault-ffi.workspace = true
+keyvault-network-cost-core = { path = "../keyvault-network-cost-core" }
+
+[lints]
+workspace = true

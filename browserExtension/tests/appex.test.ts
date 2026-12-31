@@ -7,7 +7,7 @@ const target = { windowId: 7, tabId: 3, current: () => true };
 function fakeBrowser(openPopup?: (...args: unknown[]) => Promise<void>, reply: unknown = { ok: true }) {
   const sent: AppexMessage[] = [];
   const sendNativeMessage = async (application: string, message: AppexMessage) => {
-    expect(application).toBe("com.artemchep.keyguard");
+    expect(application).toBe("com.mahdiwafy.keyvault");
     sent.push(message);
     if (reply instanceof Error) throw reply;
     return reply;

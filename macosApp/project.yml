@@ -1,9 +1,9 @@
 include:
   - ../xcode/sqlcipher.yml
   # Shared options / packages / scheme / base settings for both Apple apps.
-  - ../xcode/keyguard-common.yml
+  - ../xcode/keyvault-common.yml
 
-name: Keyguard
+name: KeyVault
 
 packages:
   MarkdownUI:
@@ -25,33 +25,33 @@ configFiles:
   AppStoreRelease: ../xcode/Base.xcconfig
 
 schemes:
-  Keyguard Startup Tests:
+  KeyVault Startup Tests:
     build:
       targets:
-        KeyguardStartupHost: all
-        KeyguardStartupTests: [test]
-        KeyguardStartupUITests: [test]
+        KeyVaultStartupHost: all
+        KeyVaultStartupTests: [test]
+        KeyVaultStartupUITests: [test]
     test:
       config: Debug
       targets:
-        - name: KeyguardStartupTests
+        - name: KeyVaultStartupTests
           parallelizable: false
-        - name: KeyguardStartupUITests
+        - name: KeyVaultStartupUITests
           parallelizable: false
-  Keyguard App Store:
+  KeyVault App Store:
     build:
       preActions:
         - name: Build shared XCFramework
-          settingsTarget: Keyguard
+          settingsTarget: KeyVault
           script: '"$SRCROOT/../xcode/scripts/build-shared-framework.sh"'
         - name: Generate Apple string catalog
-          settingsTarget: Keyguard
+          settingsTarget: KeyVault
           script: '"$SRCROOT/../xcode/scripts/generate-strings.sh"'
       targets:
-        Keyguard: all
+        KeyVault: all
     run:
       config: AppStoreDebug
-      storeKitConfiguration: ../xcode/Keyguard.storekit
+      storeKitConfiguration: ../xcode/KeyVault.storekit
     test:
       config: AppStoreDebug
     profile:
@@ -64,18 +64,18 @@ schemes:
 settings:
   configs:
     AppStoreDebug:
-      KEYGUARD_DISTRIBUTION: appStore
-      KEYGUARD_APP_BUNDLE_ID: $(KEYGUARD_BUNDLE_ID)
-      KEYGUARD_SIBLING_BUNDLE_ID: $(KEYGUARD_BUNDLE_ID).mac
+      KEYVAULT_DISTRIBUTION: appStore
+      KEYVAULT_APP_BUNDLE_ID: $(KEYVAULT_BUNDLE_ID)
+      KEYVAULT_SIBLING_BUNDLE_ID: $(KEYVAULT_BUNDLE_ID).mac
     AppStoreRelease:
-      KEYGUARD_DISTRIBUTION: appStore
-      KEYGUARD_APP_BUNDLE_ID: $(KEYGUARD_BUNDLE_ID)
-      KEYGUARD_SIBLING_BUNDLE_ID: $(KEYGUARD_BUNDLE_ID).mac
+      KEYVAULT_DISTRIBUTION: appStore
+      KEYVAULT_APP_BUNDLE_ID: $(KEYVAULT_BUNDLE_ID)
+      KEYVAULT_SIBLING_BUNDLE_ID: $(KEYVAULT_BUNDLE_ID).mac
   base:
-    KEYGUARD_DISTRIBUTION: direct
-    KEYGUARD_APP_BUNDLE_ID: $(KEYGUARD_BUNDLE_ID).mac
+    KEYVAULT_DISTRIBUTION: direct
+    KEYVAULT_APP_BUNDLE_ID: $(KEYVAULT_BUNDLE_ID).mac
     # The other flavor shares the App Group; a duplicate launch yields focus to it.
-    KEYGUARD_SIBLING_BUNDLE_ID: $(KEYGUARD_BUNDLE_ID)
+    KEYVAULT_SIBLING_BUNDLE_ID: $(KEYVAULT_BUNDLE_ID)
     CODE_SIGN_STYLE: Automatic
     # Required for notarization, and the reason a same-user process cannot inject a
     # dylib into — or attach a debugger to — a release build holding a decrypted
@@ -86,7 +86,7 @@ settings:
 targets:
   # Same delegate and scene declarations as the app, with process services replaced.
   # This target cannot open a vault or register a login item and has no App Group entitlement.
-  KeyguardStartupHost:
+  KeyVaultStartupHost:
     type: application
     platform: macOS
     sources:
@@ -96,59 +96,59 @@ targets:
       - path: StartupTests/StartupTestCommands.swift
       - path: StartupTests/StartupTestInstance.swift
     dependencies:
-      - package: KeyguardUI
-        product: KeyguardUI
+      - package: KeyVaultUI
+        product: KeyVaultUI
       - package: SQLCipher
         product: SQLCipher
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.startuptesthost
-        PRODUCT_NAME: KeyguardStartupHost
-        PRODUCT_MODULE_NAME: KeyguardStartupHost
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.startuptesthost
+        PRODUCT_NAME: KeyVaultStartupHost
+        PRODUCT_MODULE_NAME: KeyVaultStartupHost
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_ENTITLEMENTS: ""
         ENABLE_HARDENED_RUNTIME: NO
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) KEYGUARD_STARTUP_TESTING"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) KEYVAULT_STARTUP_TESTING"
         ENABLE_TESTABILITY: YES
 
-  KeyguardStartupTests:
+  KeyVaultStartupTests:
     type: bundle.unit-test
     platform: macOS
     sources:
       - path: StartupTests/AppDelegateTests.swift
     dependencies:
-      - target: KeyguardStartupHost
+      - target: KeyVaultStartupHost
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.startuptests
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.startuptests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyguardStartupHost.app/Contents/MacOS/KeyguardStartupHost"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyVaultStartupHost.app/Contents/MacOS/KeyVaultStartupHost"
         BUNDLE_LOADER: $(TEST_HOST)
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_ENTITLEMENTS: ""
         ENABLE_HARDENED_RUNTIME: NO
 
-  KeyguardStartupUITests:
+  KeyVaultStartupUITests:
     type: bundle.ui-testing
     platform: macOS
     sources:
       - path: StartupUITests
     dependencies:
-      - target: KeyguardStartupHost
+      - target: KeyVaultStartupHost
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.startupuitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.startupuitests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: KeyguardStartupHost
+        TEST_TARGET_NAME: KeyVaultStartupHost
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_ENTITLEMENTS: ""
         ENABLE_HARDENED_RUNTIME: NO
 
-  Keyguard:
+  KeyVault:
     type: application
     platform: macOS
     sources:
@@ -160,18 +160,18 @@ targets:
       # never renders notes, so only the app target links it.
       - package: MarkdownUI
         product: MarkdownUI
-      - package: KeyguardUI
-        product: KeyguardUI
+      - package: KeyVaultUI
+        product: KeyVaultUI
       # Embeds the AutoFill credential-provider app extension.
-      - target: KeyguardAutofill
+      - target: KeyVaultAutofill
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(KEYGUARD_APP_BUNDLE_ID)
-        PRODUCT_NAME: Keyguard
+        PRODUCT_BUNDLE_IDENTIFIER: $(KEYVAULT_APP_BUNDLE_ID)
+        PRODUCT_NAME: KeyVault
         # App Group (shared vault + agent sockets) + shared keychain group (AutoFill).
         # Requires a real DEVELOPMENT_TEAM + provisioning to actually be granted; the
         # app stops before opening a vault when shared storage is unavailable.
-        CODE_SIGN_ENTITLEMENTS: macosApp/Keyguard.entitlements
+        CODE_SIGN_ENTITLEMENTS: macosApp/KeyVault.entitlements
         REGISTER_APP_GROUPS: YES
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: macosApp/Info.plist
@@ -185,12 +185,12 @@ targets:
       - name: Verify Apple string tables
         basedOnDependencyAnalysis: false
         inputFiles:
-          - "$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/KeyguardUI_KeyguardUI.bundle"
+          - "$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/KeyVaultUI_KeyVaultUI.bundle"
         script: 'python3 "$SRCROOT/../xcode/scripts/verify-apple-strings.py"'
       - name: Copy Compose resources
         basedOnDependencyAnalysis: false
         script: '"$SRCROOT/../xcode/scripts/copy-compose-resources.sh"'
-      - name: Build and copy keyguard-ssh-agent
+      - name: Build and copy keyvault-ssh-agent
         basedOnDependencyAnalysis: false
         script: |
           set -eu
@@ -198,12 +198,12 @@ targets:
           . "$SRCROOT/../xcode/scripts/rust-env.sh"
           cd "$SRCROOT/.."
           ./gradlew :desktopSshAgent:compileSshAgentUniversal
-          SRC="$(ls "$SRCROOT/../desktopSshAgent/build/bundled-app-resources/"macos-*/keyguard-ssh-agent 2>/dev/null | head -1)"
+          SRC="$(ls "$SRCROOT/../desktopSshAgent/build/bundled-app-resources/"macos-*/keyvault-ssh-agent 2>/dev/null | head -1)"
           if [ -z "$SRC" ] || [ ! -f "$SRC" ]; then
-            echo "error: keyguard-ssh-agent binary not found after build"
+            echo "error: keyvault-ssh-agent binary not found after build"
             exit 1
           fi
-          DEST="$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/keyguard-ssh-agent"
+          DEST="$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/keyvault-ssh-agent"
           mkdir -p "$(dirname "$DEST")"
           cp -f "$SRC" "$DEST"
           chmod +x "$DEST"
@@ -228,7 +228,7 @@ targets:
           fi
           codesign --force --options runtime $TIMESTAMP --sign "$IDENTITY" "$DEST"
 
-      - name: Build and copy keyguard-gpg-agent
+      - name: Build and copy keyvault-gpg-agent
         basedOnDependencyAnalysis: false
         script: |
           set -eu
@@ -242,12 +242,12 @@ targets:
             x86_64) GPG_PLATFORM="macos-x64" ;;
             *) echo "error: unsupported macOS host architecture"; exit 1 ;;
           esac
-          SRC="$SRCROOT/../desktopGpgAgent/build/bundled-app-resources/$GPG_PLATFORM/keyguard-gpg-agent"
+          SRC="$SRCROOT/../desktopGpgAgent/build/bundled-app-resources/$GPG_PLATFORM/keyvault-gpg-agent"
           if [ ! -f "$SRC" ]; then
-            echo "error: keyguard-gpg-agent binary not found after build"
+            echo "error: keyvault-gpg-agent binary not found after build"
             exit 1
           fi
-          DEST="$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/keyguard-gpg-agent"
+          DEST="$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/keyvault-gpg-agent"
           mkdir -p "$(dirname "$DEST")"
           cp -f "$SRC" "$DEST"
           chmod +x "$DEST"
@@ -265,32 +265,32 @@ targets:
           # A spawned sandbox helper must inherit the parent's granted App Group
           # access. Its own entitlements contain only sandbox + inheritance.
           codesign --force --options runtime $TIMESTAMP --sign "$IDENTITY" \
-            --entitlements "$SRCROOT/macosApp/KeyguardGpgAgent.entitlements" "$DEST"
+            --entitlements "$SRCROOT/macosApp/KeyVaultGpgAgent.entitlements" "$DEST"
 
-      - name: Build and copy CLI agent and keyguard CLI
+      - name: Build and copy CLI agent and keyvault CLI
         basedOnDependencyAnalysis: false
         script: '"$SRCROOT/../xcode/scripts/copy-cli.sh"'
 
   # AutoFill credential-provider extension. A second sandboxed app-extension
-  # linking the same KeyguardShared framework; embedded in the app above.
-  KeyguardAutofill:
+  # linking the same KeyVaultShared framework; embedded in the app above.
+  KeyVaultAutofill:
     type: app-extension
     platform: macOS
     sources:
       # Info.plist + entitlements only; the principal class, screens and
       # credential-request plumbing come from ../appleAutofill, shared with iOS.
-      - path: KeyguardAutofill
+      - path: KeyVaultAutofill
       # Shared AutoFill sources, compiled directly into the appex (it deliberately does
-      # NOT link the KeyguardUI product, which would drag in the whole screen layer).
+      # NOT link the KeyVaultUI product, which would drag in the whole screen layer).
       - path: ../appleAutofill
       # Reuse the Keychain Services bridge so the extension reads the same
       # (shared-group) biometric-unlock key the app wrote. Single source of truth.
-      - path: ../appleUi/Sources/KeyguardUI/Apple/Keychain.swift
-      - path: ../appleUi/Sources/KeyguardUI/Apple/AppleBiometry.swift
-      - path: ../appleUi/Sources/KeyguardUI/Apple/Services/AutofillStoreAccess.swift
+      - path: ../appleUi/Sources/KeyVaultUI/Apple/Keychain.swift
+      - path: ../appleUi/Sources/KeyVaultUI/Apple/AppleBiometry.swift
+      - path: ../appleUi/Sources/KeyVaultUI/Apple/Services/AutofillStoreAccess.swift
       # Shared KotlinByteArray <-> Data helpers used by the passkey paths.
-      - path: ../appleUi/Sources/KeyguardUI/Bridge/KotlinData.swift
-      - path: ../appleUi/Sources/KeyguardUI/Resources/Localizable.xcstrings
+      - path: ../appleUi/Sources/KeyVaultUI/Bridge/KotlinData.swift
+      - path: ../appleUi/Sources/KeyVaultUI/Resources/Localizable.xcstrings
         buildPhase: resources
     dependencies:
       # The static Kotlin/Rust bridge also contains the YubiKey HID backend.
@@ -298,20 +298,20 @@ targets:
       - sdk: ServiceManagement.framework
       - package: SQLCipher
         product: SQLCipher
-      # The Kotlin bridge only — NOT the KeyguardUI product, which would pull the
+      # The Kotlin bridge only — NOT the KeyVaultUI product, which would pull the
       # screen layer in. Taking it as a package product guarantees the extension and
       # the app link the same XCFramework, and lets Xcode pick the slice per SDK.
-      - package: KeyguardUI
-        product: KeyguardShared
+      - package: KeyVaultUI
+        product: KeyVaultShared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(KEYGUARD_APP_BUNDLE_ID).autofill
-        PRODUCT_NAME: KeyguardAutofill
+        PRODUCT_BUNDLE_IDENTIFIER: $(KEYVAULT_APP_BUNDLE_ID).autofill
+        PRODUCT_NAME: KeyVaultAutofill
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: KeyguardAutofill/Info.plist
-        CODE_SIGN_ENTITLEMENTS: KeyguardAutofill/KeyguardAutofill.entitlements
+        INFOPLIST_FILE: KeyVaultAutofill/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KeyVaultAutofill/KeyVaultAutofill.entitlements
         REGISTER_APP_GROUPS: YES
-        # Reaches the app's SQLCipher in the host bundle; KeyguardShared is static and
+        # Reaches the app's SQLCipher in the host bundle; KeyVaultShared is static and
         # needs no rpath entry of its own.
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
@@ -327,41 +327,41 @@ targets:
         basedOnDependencyAnalysis: false
         script: '"$SRCROOT/../xcode/scripts/copy-compose-resources.sh"'
 
-  KeyguardBillingHost:
+  KeyVaultBillingHost:
     type: application
     platform: macOS
     sources:
       - path: ../xcode/BillingTests/Host.swift
-      - path: ../xcode/Keyguard.storekit
+      - path: ../xcode/KeyVault.storekit
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.billingtesthost
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.billingtesthost
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_ENTITLEMENTS: ""
         ENABLE_HARDENED_RUNTIME: NO
-        INFOPLIST_KEY_KeyguardDistribution: appStore
+        INFOPLIST_KEY_KeyVaultDistribution: appStore
 
-  KeyguardBillingTests:
+  KeyVaultBillingTests:
     type: bundle.unit-test
     platform: macOS
     sources:
       - path: ../xcode/BillingTests/StoreKitBillingTests.swift
     dependencies:
-      - target: KeyguardBillingHost
-      - package: KeyguardUI
-        product: KeyguardUI
+      - target: KeyVaultBillingHost
+      - package: KeyVaultUI
+        product: KeyVaultUI
       - package: SQLCipher
         product: SQLCipher
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.billingtests
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.billingtests
         GENERATE_INFOPLIST_FILE: YES
         # Matches the unhardened host it is injected into.
         ENABLE_HARDENED_RUNTIME: NO
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyguardBillingHost.app/Contents/MacOS/KeyguardBillingHost"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyVaultBillingHost.app/Contents/MacOS/KeyVaultBillingHost"
         BUNDLE_LOADER: $(TEST_HOST)
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""

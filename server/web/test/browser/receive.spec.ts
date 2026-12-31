@@ -53,7 +53,7 @@ test('the site header and background work without inline code or a valid theme',
   await page.goto('/receive/');
   const header = page.getByRole('banner');
   await expect(header.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', '/docs/');
-  await expect(header.getByRole('link', { name: 'Get Keyguard' })).toHaveAttribute('href', '/download/');
+  await expect(header.getByRole('link', { name: 'Get KeyVault' })).toHaveAttribute('href', '/download/');
   await expect(page.locator('html')).toHaveClass(/\bdark\b/);
   const background = page.locator('canvas[data-hero-keystream]');
   await expect(background).toHaveAttribute('aria-hidden', 'true');
@@ -79,7 +79,7 @@ test('the phone pairing field opts out of browser and password manager autofill'
   await page.goto('/receive/');
   const digits = page.getByLabel('Six digits from the app');
   await expect(digits).toHaveAttribute('autocomplete', 'off');
-  await expect(digits).toHaveAttribute('data-keyguard-ignore', '');
+  await expect(digits).toHaveAttribute('data-keyvault-ignore', '');
   await expect(digits).toHaveAttribute('data-1p-ignore', '');
   await expect(digits).toHaveAttribute('data-bwignore', 'true');
   await expect(digits).toHaveAttribute('data-lpignore', 'true');
@@ -100,7 +100,7 @@ test('the isolated receiver connects only on demand and forgets canceled and exp
   const guide = page.locator('#guide');
   const devices = page.locator('#illustration');
   const scene = devices.locator('[data-scene]:not(.hidden)');
-  await page.routeWebSocket('wss://relay.keyguard.dev/v1/ws', async socket => {
+  await page.routeWebSocket('wss://relay.keyvault.mahdiwafy.my.id/v1/ws', async socket => {
     connections++;
     await expect(guide).toBeHidden();
     await expect(devices).toBeVisible();
@@ -128,7 +128,7 @@ test('the isolated receiver connects only on demand and forgets canceled and exp
   await expect(devices).toBeHidden();
   await expect(start).toBeInViewport({ ratio: 1 });
   await guide.getByText('What do the six digits verify?').press('Enter');
-  await expect(guide.getByText(/keyguard\.dev\/receive\//)).toBeVisible();
+  await expect(guide.getByText(/keyvault\.dev\/receive\//)).toBeVisible();
   await guide.getByText('What does this tab keep?').click();
   await expect(guide.getByText(/five minutes/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

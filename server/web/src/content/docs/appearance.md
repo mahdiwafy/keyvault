@@ -1,6 +1,6 @@
 ---
 title: Appearance settings
-description: "Language, theme, color, font, navigation, icon and layout settings that change how Keyguard looks."
+description: "Language, theme, color, font, navigation, icon and layout settings that change how KeyVault looks."
 section: reference
 type: reference
 order: 50
@@ -15,48 +15,48 @@ app shows them.
 
 ### Language
 
-**Follow system settings** uses your system language. Keyguard supports 32
+**Follow system settings** uses your system language. KeyVault supports 32
 languages.
 
 :::details[Supported languages]
-- [Afrikaans](https://crowdin.com/project/keyguard/af)
-- [Arabic](https://crowdin.com/project/keyguard/ar)
-- [Bengali](https://crowdin.com/project/keyguard/bn)
-- [Catalan](https://crowdin.com/project/keyguard/ca)
-- [Chinese (Simplified)](https://crowdin.com/project/keyguard/zh-CN)
-- [Chinese (Traditional)](https://crowdin.com/project/keyguard/zh-TW)
-- [Czech](https://crowdin.com/project/keyguard/cs)
-- [Danish](https://crowdin.com/project/keyguard/da)
-- [Dutch](https://crowdin.com/project/keyguard/nl)
-- [English (United Kingdom)](https://crowdin.com/project/keyguard/en-GB)
+- [Afrikaans](https://crowdin.com/project/keyvault/af)
+- [Arabic](https://crowdin.com/project/keyvault/ar)
+- [Bengali](https://crowdin.com/project/keyvault/bn)
+- [Catalan](https://crowdin.com/project/keyvault/ca)
+- [Chinese (Simplified)](https://crowdin.com/project/keyvault/zh-CN)
+- [Chinese (Traditional)](https://crowdin.com/project/keyvault/zh-TW)
+- [Czech](https://crowdin.com/project/keyvault/cs)
+- [Danish](https://crowdin.com/project/keyvault/da)
+- [Dutch](https://crowdin.com/project/keyvault/nl)
+- [English (United Kingdom)](https://crowdin.com/project/keyvault/en-GB)
 - English (United States)
-- [Finnish](https://crowdin.com/project/keyguard/fi)
-- [French](https://crowdin.com/project/keyguard/fr)
-- [German](https://crowdin.com/project/keyguard/de)
-- [Greek](https://crowdin.com/project/keyguard/el)
-- [Hebrew](https://crowdin.com/project/keyguard/he)
-- [Hungarian](https://crowdin.com/project/keyguard/hu)
-- [Italian](https://crowdin.com/project/keyguard/it)
-- [Japanese](https://crowdin.com/project/keyguard/ja)
-- [Korean](https://crowdin.com/project/keyguard/ko)
-- [Norwegian](https://crowdin.com/project/keyguard/no)
-- [Polish](https://crowdin.com/project/keyguard/pl)
-- [Portuguese (Brazil)](https://crowdin.com/project/keyguard/pt-BR)
-- [Portuguese (Portugal)](https://crowdin.com/project/keyguard/pt-PT)
-- [Romanian](https://crowdin.com/project/keyguard/ro)
-- [Russian](https://crowdin.com/project/keyguard/ru)
-- [Serbian](https://crowdin.com/project/keyguard/sr)
-- [Spanish](https://crowdin.com/project/keyguard/es-ES)
-- [Swedish](https://crowdin.com/project/keyguard/sv-SE)
-- [Turkish](https://crowdin.com/project/keyguard/tr)
-- [Ukrainian](https://crowdin.com/project/keyguard/uk)
-- [Vietnamese](https://crowdin.com/project/keyguard/vi)
+- [Finnish](https://crowdin.com/project/keyvault/fi)
+- [French](https://crowdin.com/project/keyvault/fr)
+- [German](https://crowdin.com/project/keyvault/de)
+- [Greek](https://crowdin.com/project/keyvault/el)
+- [Hebrew](https://crowdin.com/project/keyvault/he)
+- [Hungarian](https://crowdin.com/project/keyvault/hu)
+- [Italian](https://crowdin.com/project/keyvault/it)
+- [Japanese](https://crowdin.com/project/keyvault/ja)
+- [Korean](https://crowdin.com/project/keyvault/ko)
+- [Norwegian](https://crowdin.com/project/keyvault/no)
+- [Polish](https://crowdin.com/project/keyvault/pl)
+- [Portuguese (Brazil)](https://crowdin.com/project/keyvault/pt-BR)
+- [Portuguese (Portugal)](https://crowdin.com/project/keyvault/pt-PT)
+- [Romanian](https://crowdin.com/project/keyvault/ro)
+- [Russian](https://crowdin.com/project/keyvault/ru)
+- [Serbian](https://crowdin.com/project/keyvault/sr)
+- [Spanish](https://crowdin.com/project/keyvault/es-ES)
+- [Swedish](https://crowdin.com/project/keyvault/sv-SE)
+- [Turkish](https://crowdin.com/project/keyvault/tr)
+- [Ukrainian](https://crowdin.com/project/keyvault/uk)
+- [Vietnamese](https://crowdin.com/project/keyvault/vi)
 :::
 
 The community translates the app on
-[Crowdin](https://crowdin.com/project/keyguard). Coverage varies by language.
+[Crowdin](https://crowdin.com/project/keyvault). Coverage varies by language.
 The [translator glossary](/glossary/) lists preferred terms and explains how
-Keyguard uses them.
+KeyVault uses them.
 
 ## Theme and color
 
@@ -130,7 +130,7 @@ Gravatar avatars send a hash of each email address to Gravatar.
 
 ## Layout
 
-Keyguard can show the list and the open item side by side. Each setting applies
+KeyVault can show the list and the open item side by side. Each setting applies
 only when the window is wide enough for two panels, so it mostly affects
 tablets and desktop windows.
 

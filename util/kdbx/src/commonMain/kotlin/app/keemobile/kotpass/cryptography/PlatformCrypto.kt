@@ -1,6 +1,6 @@
 package app.keemobile.kotpass.cryptography
 
-import com.artemchep.keyguard.util.foundation.crypto.randomBytes
+import com.mahdiwafy.keyvault.util.foundation.crypto.randomBytes
 
 class SecureRandom {
     fun nextBytes(bytes: ByteArray) {

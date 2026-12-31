@@ -1,4 +1,4 @@
-headers = keyguard_crypto.h
-headerFilter = keyguard_crypto.h
-staticLibraries = libkeyguard_crypto_c.a
+headers = keyvault_crypto.h
+headerFilter = keyvault_crypto.h
+staticLibraries = libkeyvault_crypto_c.a
 linkerOpts = -framework Security

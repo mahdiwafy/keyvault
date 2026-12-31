@@ -1,6 +1,6 @@
 ---
 title: Sync and relay protocol
-description: How Keyguard devices find each other, authenticate live sessions, exchange signed changes and queue encrypted messages for offline peers.
+description: How KeyVault devices find each other, authenticate live sessions, exchange signed changes and queue encrypted messages for offline peers.
 section: security
 type: reference
 toc: true
@@ -25,7 +25,7 @@ checks the phone's signature on the edit.
 | Live session | Both devices online with a connection to the relay | Signed history, encrypted values, dependency requests and file ranges |
 | Relay mailbox | Both devices use **Relay storage** and the receiver knows the sender's device key | Changes that fit in one queue item, removal notices and requests for missing statements |
 
-Keyguard holds connections while the app is open and unlocked. Locking the
+KeyVault holds connections while the app is open and unlocked. Locking the
 vault closes them. Turning off **Relay storage** stops mailbox work on that
 device and leaves live sessions available.
 
@@ -52,11 +52,11 @@ These three derivations use X25519 alone. The slot changes with direction.
 Room and slot names stay the same across reconnects.
 
 :::details[Room selection in large vaults]
-Keyguard keeps up to 16 rooms per account. It considers your devices first,
+KeyVault keeps up to 16 rooms per account. It considers your devices first,
 then connections between owner and guest devices. Each guest device reserves a
 place for the owner's device it met most recently.
 
-For each collection, Keyguard orders the readers' active devices by ID in
+For each collection, KeyVault orders the readers' active devices by ID in
 a ring. It also considers the two devices on either side of this one.
 If candidates outnumber places, devices take turns by the hour.
 :::
@@ -263,7 +263,7 @@ It evaluates queued changes under current rules, even after the sender
 loses access. A private part requires an active sender belonging to the
 same person at receipt.
 
-Before sending, Keyguard checks that the account state still matches the
+Before sending, KeyVault checks that the account state still matches the
 plan. A removal closes affected sessions and cancels pending writes.
 Bytes already accepted by the transport may still arrive.
 
@@ -281,13 +281,13 @@ A header reply includes its writer's `deviceAdd`. A mailbox reply to a
 statement request can include the shared icon named by that statement.
 Devices never serve a private part by ID.
 
-If a change needs a key or an earlier change, Keyguard keeps it locally
+If a change needs a key or an earlier change, KeyVault keeps it locally
 and checks again when the dependency arrives.
 
 A session can track 65,536 open requests. Later sessions can request the
 next page. Header and payload repair beyond this window is best effort.
 
-Keyguard requests up to 256 statements per Bundle or mailbox item and waits
+KeyVault requests up to 256 statements per Bundle or mailbox item and waits
 24 hours before asking the same peer for the same statement again.
 
 ## Attachment transfer
@@ -305,7 +305,7 @@ file's bytes.
 | Blob | Each ciphertext followed by its 16-byte tag, in piece order. At most 104,883,200 bytes. |
 | Blob ID | `H("id/blob", blob bytes)` |
 
-Keyguard requests up to two 1 MiB ranges at a time for one file. Each
+KeyVault requests up to two 1 MiB ranges at a time for one file. Each
 Blob ask has a random 16-byte transfer ID. The session allows up to 16
 open range requests per direction.
 
@@ -360,13 +360,13 @@ The signed CBOR can reach 229,372 bytes before padding, which starts at
 IDs wait for a live session.
 
 :::details[Queue requests and receipts]
-A request uses the live connection's ticket in `X-Keyguard-Ticket` and
-the slot's 64 lowercase hexadecimal characters in `X-Keyguard-Item`.
+A request uses the live connection's ticket in `X-KeyVault-Ticket` and
+the slot's 64 lowercase hexadecimal characters in `X-KeyVault-Item`.
 The base path is `/v1/mailbox/queue`.
 
 | Request | Result |
 | --- | --- |
-| PUT | Adds the item. A 204 response gives the entry ID in `X-Keyguard-Entry` and expiry in Unix seconds in `X-Keyguard-Expires`. |
+| PUT | Adds the item. A 204 response gives the entry ID in `X-KeyVault-Entry` and expiry in Unix seconds in `X-KeyVault-Expires`. |
 | GET | Lists live entries, lengths and expiries, oldest first. |
 | GET with `/<entry>` | Fetches one sealed item. |
 | DELETE with `/<entry>` | Removes one item. Repeating a delete succeeds. |

@@ -15,7 +15,7 @@ $bytes[0] = 0x4d; $bytes[1] = 0x5a
 [BitConverter]::GetBytes([int]64).CopyTo($bytes, 0x3c)
 [BitConverter]::GetBytes([int]0x4550).CopyTo($bytes, 64)
 [BitConverter]::GetBytes([uint16]0xaa64).CopyTo($bytes, 68)
-[IO.File]::WriteAllBytes("$image/Keyguard.exe", $bytes)
+[IO.File]::WriteAllBytes("$image/KeyVault.exe", $bytes)
 [IO.File]::WriteAllBytes("$image/runtime/bin/server/jvm.dll", $bytes)
 [IO.File]::WriteAllText("$image/app/payload & spaces.txt", 'fixture payload')
 
@@ -30,7 +30,7 @@ function Assert-Fails([scriptblock]$Operation, [string]$Message) {
 & "$PSScriptRoot/package_windows_arm64_msi.ps1" -AppImage $image -Version 1.2.3 `
     -WixDirectory $WixDirectory -OutputDirectory $output
 & "$PSScriptRoot/verify_windows_msi.ps1" -Directory $output -Version 1.2.3 -Architecture aarch64
-$package = Join-Path $output 'Keyguard-1.2.3-aarch64.msi'
+$package = Join-Path $output 'KeyVault-1.2.3-aarch64.msi'
 $installer = New-Object -ComObject WindowsInstaller.Installer
 $database = $installer.OpenDatabase($package, 0)
 function Read-MsiValue([string]$Query) {
@@ -60,7 +60,7 @@ try {
     if ($remove -le $initialize -or $remove -ge $installFiles) {
         throw 'Upgrade must remove the old architecture inside the transaction, before installing files.'
     }
-    if ((Read-MsiValue 'SELECT `Directory_` FROM `Shortcut` WHERE `Shortcut` = ''KeyguardDesktopShortcut''') -ne 'DesktopFolder') {
+    if ((Read-MsiValue 'SELECT `Directory_` FROM `Shortcut` WHERE `Shortcut` = ''KeyVaultDesktopShortcut''') -ne 'DesktopFolder') {
         throw 'Desktop shortcut is missing.'
     }
 } finally {
@@ -80,7 +80,7 @@ $files = $xml.SelectNodes('//w:File', $namespaces)
 if ($files.Count -ne 3) { throw 'MSI payload has missing or unexpected files.' }
 foreach ($file in $files) {
     $source = switch ($file.Name) {
-        'Keyguard.exe' { "$image/Keyguard.exe" }
+        'KeyVault.exe' { "$image/KeyVault.exe" }
         'jvm.dll' { "$image/runtime/bin/server/jvm.dll" }
         'payload & spaces.txt' { "$image/app/payload & spaces.txt" }
         default { throw "Unexpected MSI payload: $($file.Name)" }

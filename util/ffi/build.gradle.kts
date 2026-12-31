@@ -1,15 +1,15 @@
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmTest
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmTest
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.compose-free")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.compose-free")
 }
 
-// rust/ holds the keyguard-ffi crate that the other native workspaces use by
-// path. This project builds no native library, so no keyguard.rust-* plugin.
+// rust/ holds the keyvault-ffi crate that the other native workspaces use by
+// path. This project builds no native library, so no keyvault.rust-* plugin.
 
 kotlin {
     sourceSets {

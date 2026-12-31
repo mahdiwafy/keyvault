@@ -1,11 +1,11 @@
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedIosTest
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedIosTest
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.rust-multiplatform-library")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.rust-multiplatform-library")
 }
 
 kotlin {

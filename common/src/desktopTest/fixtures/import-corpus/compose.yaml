@@ -1,7 +1,7 @@
 # Test-only: regenerates the Bitwarden and KeePassXC files of the import
 # corpus with the real exporters. See
 # common/src/desktopTest/resources/import-corpus/README.md.
-name: keyguard-import-corpus
+name: keyvault-import-corpus
 
 x-generator: &generator
   build: .

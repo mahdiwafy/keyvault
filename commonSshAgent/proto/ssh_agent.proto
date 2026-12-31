@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package keyguard.sshagent;
+package keyvault.sshagent;
 
 // The caller, handshake and error messages are shared with the GPG and CLI
 // agents: commonAgent/proto.
@@ -11,7 +11,7 @@ message IpcRequest {
   uint64 id = 1;
 
   oneof request {
-    keyguard.agent.AuthenticateRequest authenticate = 2;
+    keyvault.agent.AuthenticateRequest authenticate = 2;
     ListKeysRequest list_keys = 3;
     SignDataRequest sign_data = 4;
   }
@@ -21,15 +21,15 @@ message IpcResponse {
   uint64 id = 1;
 
   oneof response {
-    keyguard.agent.AuthenticateResponse authenticate = 2;
+    keyvault.agent.AuthenticateResponse authenticate = 2;
     ListKeysResponse list_keys = 3;
     SignDataResponse sign_data = 4;
-    keyguard.agent.ErrorResponse error = 15;
+    keyvault.agent.ErrorResponse error = 15;
   }
 }
 
 message ListKeysRequest {
-  keyguard.agent.CallerIdentity caller = 1;
+  keyvault.agent.CallerIdentity caller = 1;
 }
 
 message ListKeysResponse {
@@ -47,7 +47,7 @@ message SignDataRequest {
   string public_key = 1;
   bytes data = 2;
   uint32 flags = 3;
-  keyguard.agent.CallerIdentity caller = 4;
+  keyvault.agent.CallerIdentity caller = 4;
 }
 
 message SignDataResponse {

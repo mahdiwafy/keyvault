@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Gestionează parolele</string>
     <string name="listing_summary_long">Gestionează parolele cu ușurință</string>
-    <string name="listing_description_title">Keyguard este un manager de parole sigur și plăcut de folosit. Funcționează offline și se sincronizează cu Bitwarden® și KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault este un manager de parole sigur și plăcut de folosit. Funcționează offline și se sincronizează cu Bitwarden® și KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Poate fi utilizat cu orice instalare Bitwarden®. Acest produs nu este asociat cu proiectul Bitwarden sau cu Bitwarden, Inc. Bitwarden® este o marcă înregistrată a Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Funcții esențiale</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Căutare rapidă: Găsește un element din orice aplicație cu o comandă rapidă globală și copiază-i valorile.</string>
     <string name="listing_description_highlight_watchtower">Watchtower: Detectează parole divulgate, reutilizate sau slabe, conturi compromise, lipsa autentificării cu doi factori, site-uri nesigure și elemente duplicate sau care expiră.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Deblocare: Folosește parola aplicației sau o metodă mai rapidă, precum biometria, un YubiKey ori o cheie de securitate.</string>
     <string name="listing_description_highlight_ssh_agent">Agent SSH: Autentifică-te pe servere și platforme Git cu chei SSH care nu părăsesc niciodată seiful.</string>
-    <string name="listing_description_highlight_gpg_agent">Agent și instrumente GPG: Semnează și decriptează din alte aplicații sau din Keyguard, cu chei GPG care nu părăsesc niciodată seiful.</string>
+    <string name="listing_description_highlight_gpg_agent">Agent și instrumente GPG: Semnează și decriptează din alte aplicații sau din KeyVault, cu chei GPG care nu părăsesc niciodată seiful.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Medii (beta): Păstrează variabile de mediu, precum chei API, în seif și transmite-le instrumentelor locale și agenților care scriu cod.</string>
     <string name="listing_description_highlight_multiple_accounts">Conturi multiple: Conectează-te la mai multe conturi Bitwarden și KeePass și vezi elementele lor într-un singur seif.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Import: Mută parolele din browsere și din alți manageri de parole.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Schimb de date de autentificare: Mută parole și chei de acces direct între Keyguard și alte aplicații de pe dispozitiv.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Schimb de date de autentificare: Mută parole și chei de acces direct între KeyVault și alte aplicații de pe dispozitiv.</string>
     <string name="listing_description_highlight_export">Export: Salvează elementele și atașamentele lor într-o arhivă ZIP criptată sau într-o bază de date KeePass.</string>
     <string name="listing_description_highlight_backup">Copii de rezervă: Păstrează copii ale seifului cu istoric de versiuni într-un dosar, pe un server WebDAV sau într-un spațiu de stocare compatibil cu S3.</string>
     <string name="listing_description_highlight_attachment_preview">Atașamente: Încarcă fișiere în seif și previzualizează imagini, texte și arhive ZIP fără a le salva pe disc.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Funcții avansate: Acțiuni în bloc, substituitori de câmpuri și suprascrieri URL.</string>
     <string name="listing_description_highlight_design">Interfață: Design Material You cu teme luminoase, întunecate și negre.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard este disponibil și pentru Linux, macOS și Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault este disponibil și pentru Linux, macOS și Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Cod sursă:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

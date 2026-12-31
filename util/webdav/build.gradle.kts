@@ -1,6 +1,6 @@
 plugins {
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.detekt-custom-rules")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.detekt-custom-rules")
 }
 
 detektCustomRules {

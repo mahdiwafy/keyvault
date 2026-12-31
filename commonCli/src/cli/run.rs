@@ -1,4 +1,4 @@
-//! `keyguard run`: the values of an environment, to start a command with.
+//! `keyvault run`: the values of an environment, to start a command with.
 use super::{CliCommand, CliRequest};
 use crate::{
     bounds::{MAX_CONTENT, MAX_TEXT, is_variable_name},
@@ -18,7 +18,7 @@ pub const MAX_COMMAND_BYTES: usize = 32 * 1024;
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct RunRequest {
     pub environment: String,
-    /// Omitted when unset, so that an older Keyguard accepts the request.
+    /// Omitted when unset, so that an older KeyVault accepts the request.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account: Option<String>,
     pub command: Vec<String>,
@@ -103,7 +103,7 @@ mod tests {
         };
         assert!(request("Production", vec!["npm".into()]).validate().is_ok());
         assert!(in_account("Work").validate().is_ok());
-        // An older Keyguard rejects unknown fields, so an unset account is omitted.
+        // An older KeyVault rejects unknown fields, so an unset account is omitted.
         assert!(
             serde_json::to_value(request("e", vec!["npm".into()]))
                 .unwrap()

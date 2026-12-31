@@ -11,7 +11,7 @@
 //! context; Ed25519 verifies `M'` itself with `verify_strict`, which refuses
 //! small-order keys and `R` points. Both halves must verify.
 //!
-//! The agent only verifies: Keyguard signs with the user's keys.
+//! The agent only verifies: KeyVault signs with the user's keys.
 
 use ml_dsa::{EncodedVerifyingKey, MlDsa44, VerifyingKey};
 use ssh_key::sha2::{Digest, Sha512};

@@ -4,14 +4,14 @@ Run the shared network contract against the production HTTP client factories:
 
 ```sh
 python3 scripts/run_mtls_tests.py -- ./gradlew :common:desktopTest \
-  --tests 'com.artemchep.keyguard.provider.bitwarden.transport.MutualTlsNetworkTest'
+  --tests 'com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsNetworkTest'
 python3 scripts/run_mtls_tests.py -- ./gradlew :common:macosArm64Test \
-  --tests 'com.artemchep.keyguard.provider.bitwarden.transport.MutualTlsNetworkTest'
+  --tests 'com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsNetworkTest'
 python3 scripts/run_mtls_tests.py -- ./gradlew :common:iosSimulatorArm64Test \
-  --tests 'com.artemchep.keyguard.provider.bitwarden.transport.MutualTlsNetworkTest' \
+  --tests 'com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsNetworkTest' \
   --device '<booted simulator UUID>'
 python3 scripts/run_mtls_tests.py --android -- ./gradlew :androidApp:connectedNoneDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.artemchep.keyguard.test.transport.MutualTlsNetworkTest
+  -Pandroid.testInstrumentationRunnerArguments.class=com.mahdiwafy.keyvault.keyvault.test.transport.MutualTlsNetworkTest
 ```
 
 The runner needs Python 3 and OpenSSL (`OPENSSL` can select an executable). Android
@@ -34,7 +34,7 @@ On Android, a second test runs the same contract for certificates of the system
 store: its RSA and P-256 keys stay in the Android keystore, the kind of key the
 system key chain hands out.
 
-The extra sources are enabled by `-Pkeyguard.mtlsTests=true`, which the runner
+The extra sources are enabled by `-Pkeyvault.mtlsTests=true`, which the runner
 supplies. Enabled tests fail if the fixture is missing. CI runs the suite in the
 native macOS, Android instrumentation, and iOS simulator jobs.
 The runner also fails if a successful command leaves the fixture unused.

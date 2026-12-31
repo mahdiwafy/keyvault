@@ -1,0 +1,10 @@
+package com.mahdiwafy.keyvault.common.exception
+
+actual fun Throwable.isOutOfMemoryError(): Boolean =
+    this is OutOfMemoryError
+
+actual fun Throwable.isProtocolException(): Boolean = false
+
+actual fun Throwable.isSocketTimeoutException(): Boolean = false
+
+actual fun Throwable.isUnknownHostException(): Boolean = false

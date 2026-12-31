@@ -80,7 +80,7 @@ pub fn gpg(home: &Path, executable: &Path) -> Result<String> {
     );
     ensure!(
         output.lines().any(|line| line.starts_with("S KEYINFO ")),
-        "the agent responded but reported no keys; unlock Keyguard and check the GPG agent's key filter"
+        "the agent responded but reported no keys; unlock KeyVault and check the GPG agent's key filter"
     );
     Ok(output)
 }

@@ -3,7 +3,7 @@
     <application>
         <!-- Only the system may bind a keyboard: BIND_INPUT_METHOD is a system permission. -->
         <service
-            android:name="com.artemchep.keyguard.android.autofillkeyboard.AutofillKeyboardService"
+            android:name="com.mahdiwafy.keyvault.android.autofillkeyboard.AutofillKeyboardService"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_INPUT_METHOD">
@@ -16,7 +16,7 @@
         </service>
         <!-- The picker, unlock and verification screens of the keyboard. -->
         <activity
-            android:name="com.artemchep.keyguard.android.autofillkeyboard.AutofillKeyboardActivity"
+            android:name="com.mahdiwafy.keyvault.android.autofillkeyboard.AutofillKeyboardActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"

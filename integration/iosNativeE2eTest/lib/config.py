@@ -7,8 +7,8 @@ log in with these credentials and read IDs from the server.
 from dataclasses import dataclass, field
 
 # The app under test: a dedicated bundle ID and App Group, see README.md.
-APP_BUNDLE_ID = "com.artemchep.keyguard.ios.e2e"
-APP_GROUP_ID = "group.com.artemchep.keyguard.ios.e2e"
+APP_BUNDLE_ID = "com.mahdiwafy.keyvault.ios.e2e"
+APP_GROUP_ID = "group.com.mahdiwafy.keyvault.ios.e2e"
 
 # Local app vault created by `e2e baseline`.
 LOCAL_PASSWORD = "Local-E2e-2026!"
@@ -69,7 +69,7 @@ SERVERS = {
             "SSO_ENABLED": "true",
             "SSO_ONLY": "false",
             "SSO_AUTHORITY": f"http://host.docker.internal:{PORTS['oidc']}",
-            "SSO_CLIENT_ID": "keyguard-native-e2e",
+            "SSO_CLIENT_ID": "keyvault-native-e2e",
             "SSO_CLIENT_SECRET": "Oidc-Client-E2e-2026!",
             "SSO_SIGNUPS_ALLOWED": "false",
             "SSO_SIGNUPS_MATCH_EMAIL": "true",
@@ -80,8 +80,8 @@ SERVERS = {
             "SMTP_HOST": "host.docker.internal",
             "SMTP_PORT": str(PORTS["smtp"]),
             "SMTP_SECURITY": "off",
-            "SMTP_FROM": "keyguard@keyguard.test",
-            "SMTP_FROM_NAME": "Keyguard Native E2E",
+            "SMTP_FROM": "keyvault@keyvault.test",
+            "SMTP_FROM_NAME": "KeyVault Native E2E",
             "SMTP_EMBED_IMAGES": "false",
             "SMTP_DEBUG": "false",
             "SMTP_TIMEOUT": "10",
@@ -111,28 +111,28 @@ def _account(key, email, password, name, server="main", **kwargs):
 
 ACCOUNTS = {
     account.key: account for account in (
-        _account("main", "ios-e2e@keyguard.test", "IosE2e-Test-2026!", "iOS E2E",
+        _account("main", "ios-e2e@keyvault.test", "IosE2e-Test-2026!", "iOS E2E",
                  seed=("--folders", "2", "--logins", "4", "--notes", "2",
                        "--attachment", "--send", "text")),
-        _account("org", "ios-org@keyguard.test", "Ios-Org-E2e-2026!", "iOS E2E Organization",
+        _account("org", "ios-org@keyvault.test", "Ios-Org-E2e-2026!", "iOS E2E Organization",
                  organization="iOS E2E Shared Vault"),
-        _account("org-member", "ios-org-member@keyguard.test", "Ios-Org-Member-E2e-2026!",
+        _account("org-member", "ios-org-member@keyvault.test", "Ios-Org-Member-E2e-2026!",
                  "iOS E2E Organization Member"),
-        _account("2fa", "ios-2fa@keyguard.test", "Ios-2fa-E2e-2026!", "iOS E2E Two Factor",
+        _account("2fa", "ios-2fa@keyvault.test", "Ios-2fa-E2e-2026!", "iOS E2E Two Factor",
                  seed=("--folders", "1", "--logins", "1", "--notes", "0"), totp=True),
         # Its domain is served by `e2e login_branch_fixture` as local-only DNS-SD records.
         _account("login-branches", "ios-login-branches@kg-ios-login-branches.local",
                  "Ios-Login-Branches-E2e-2026!", "iOS E2E Login Branches",
                  seed=("--folders", "0", "--logins", "1", "--notes", "0")),
-        _account("sso", "ios-sso@keyguard.test", "Ios-Sso-E2e-2026!", "iOS E2E SSO", "sso"),
-        _account("download", "ios-download@keyguard.test", "Ios-Download-E2e-2026!",
+        _account("sso", "ios-sso@keyvault.test", "Ios-Sso-E2e-2026!", "iOS E2E SSO", "sso"),
+        _account("download", "ios-download@keyvault.test", "Ios-Download-E2e-2026!",
                  "iOS E2E Download", "sso",
                  seed=("--folders", "0", "--logins", "1", "--notes", "0", "--attachment")),
-        _account("backup", "ios-backup@keyguard.test", "Ios-Backup-E2e-2026!",
+        _account("backup", "ios-backup@keyvault.test", "Ios-Backup-E2e-2026!",
                  "iOS E2E Backup", "sso"),
-        _account("import", "ios-import@keyguard.test", "Ios-Import-E2e-2026!",
+        _account("import", "ios-import@keyvault.test", "Ios-Import-E2e-2026!",
                  "iOS E2E Import", "sso"),
-        _account("send", "ios-send@keyguard.test", "Ios-Send-E2e-2026!", "iOS E2E Send", "mail"),
+        _account("send", "ios-send@keyvault.test", "Ios-Send-E2e-2026!", "iOS E2E Send", "mail"),
     )
 }
 

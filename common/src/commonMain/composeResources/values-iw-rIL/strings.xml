@@ -6,12 +6,12 @@
     <string name="quit">יציאה</string>
     <string name="yes">כן</string>
     <string name="no">לא</string>
-    <!-- Main window title for the portable edition of Keyguard -->
-    <string name="portable_window_title">Keyguard Portable</string>
-    <!-- On click brings Keyguard app to the front -->
-    <string name="show_keyguard">הצגת Keyguard</string>
-    <!-- On click closes the Keyguard app -->
-    <string name="quit_keyguard">יציאה מ־Keyguard</string>
+    <!-- Main window title for the portable edition of KeyVault -->
+    <string name="portable_window_title">KeyVault Portable</string>
+    <!-- On click brings KeyVault app to the front -->
+    <string name="show_keyvault">הצגת KeyVault</string>
+    <!-- On click closes the KeyVault app -->
+    <string name="quit_keyvault">יציאה מ־KeyVault</string>
     <string name="loading">טעינה…</string>
     <string name="select">בחירה</string>
     <string name="open_action">פתיחה</string>
@@ -19,7 +19,7 @@
     <string name="more_actions">פעולות נוספות</string>
     <string name="hide">הסתרה</string>
     <string name="actions">פעולות</string>
-    <string name="open_in_keyguard_action">פתיחה ב־Keyguard</string>
+    <string name="open_in_keyvault_action">פתיחה ב־KeyVault</string>
     <string name="more">עוד</string>
     <string name="server">שרת</string>
     <string name="confirm">אישור</string>
@@ -32,13 +32,13 @@
     <string name="share">שיתוף</string>
     <string name="attachment">קובץ מצורף</string>
     <string name="warning">אזהרה</string>
-    <string name="instance_service_error_title">שירות המופעים של Keyguard נכשל</string>
-    <string name="instance_service_error_text">לא ניתן היה להפעיל את שירות המופעים של Keyguard או ליצור איתו קשר. אם הבעיה נמשכת לאחר הפעלה מחדש של Keyguard, יש לצרף את הפרטים שלהלן לדיווח על תקלה.</string>
-    <string name="instance_service_permission_text">ל-Keyguard אין גישה בטוחה לקובצי המופע שלו. יש לבדוק את הבעלות וההרשאות של תיקיות הנתונים וזמן הריצה שלו ושל תיקיות האב שלהן.</string>
-    <string name="instance_service_timeout_text">תהליך אחר של Keyguard לא הגיב בזמן. יש לסגור אותו ולנסות שוב.</string>
-    <string name="instance_service_unavailable_text">שירות המופעים המובנה אינו זמין. אם הפעלה מחדש של Keyguard אינה עוזרת, יש להתקין אותו מחדש.</string>
+    <string name="instance_service_error_title">שירות המופעים של KeyVault נכשל</string>
+    <string name="instance_service_error_text">לא ניתן היה להפעיל את שירות המופעים של KeyVault או ליצור איתו קשר. אם הבעיה נמשכת לאחר הפעלה מחדש של KeyVault, יש לצרף את הפרטים שלהלן לדיווח על תקלה.</string>
+    <string name="instance_service_permission_text">ל-KeyVault אין גישה בטוחה לקובצי המופע שלו. יש לבדוק את הבעלות וההרשאות של תיקיות הנתונים וזמן הריצה שלו ושל תיקיות האב שלהן.</string>
+    <string name="instance_service_timeout_text">תהליך אחר של KeyVault לא הגיב בזמן. יש לסגור אותו ולנסות שוב.</string>
+    <string name="instance_service_unavailable_text">שירות המופעים המובנה אינו זמין. אם הפעלה מחדש של KeyVault אינה עוזרת, יש להתקין אותו מחדש.</string>
     <string name="instance_service_configuration_text">התצורה או הפרוטוקול של שירות המופעים אינם תקינים. יש לצרף את הפרטים שלהלן לדיווח על תקלה.</string>
-    <string name="instance_service_stopped_text">שירות המופעים הפסיק לפעול ולא הצליח להתאושש. יש לסיים את העריכות, לצאת מ-Keyguard ולפתוח אותו מחדש. עד להפעלה מחדש, פתיחה נוספת של Keyguard לא תוכל להביא את החלון הזה לקדמת המסך.</string>
+    <string name="instance_service_stopped_text">שירות המופעים הפסיק לפעול ולא הצליח להתאושש. יש לסיים את העריכות, לצאת מ-KeyVault ולפתוח אותו מחדש. עד להפעלה מחדש, פתיחה נוספת של KeyVault לא תוכל להביא את החלון הזה לקדמת המסך.</string>
     <!-- A name of a thing, such as an account -->
     <string name="generic_name">שם</string>
     <!-- Two independent details shown on one line, for example a label and a short ID. -->
@@ -218,9 +218,9 @@
     <string name="expiring_soon">התוקף עומד לפוג</string>
     <string name="item_incomplete_title">מידע חסר</string>
     <string name="item_incomplete_text">בפריט זה חסרים כמה פרטים חשובים.</string>
-    <string name="item_content_missing_text">השרת שלח את הפריט הזה ללא תוכנו. העותק הקיים נשמר ב־Keyguard.</string>
+    <string name="item_content_missing_text">השרת שלח את הפריט הזה ללא תוכנו. העותק הקיים נשמר ב־KeyVault.</string>
     <string name="item_totp_unsupported_title">סיסמה חד־פעמית שאינה נתמכת</string>
-    <string name="item_totp_unsupported_text">Keyguard אינו יכול ליצור קודים מהסיסמה החד־פעמית הזו. הערך נשמר כפי שהוא.</string>
+    <string name="item_totp_unsupported_text">KeyVault אינו יכול ליצור קודים מהסיסמה החד־פעמית הזו. הערך נשמר כפי שהוא.</string>
     <string name="item_totp_unsupported_badge">לא נתמך</string>
     <string name="item">פריט</string>
     <string name="items">פריטים</string>
@@ -308,7 +308,7 @@
     <string name="credential_login_create_header">יצירת פרטי כניסה</string>
     <string name="credential_password_create_header">יצירת סיסמה</string>
     <string name="passkey_create_header">יצירת מפתח גישה</string>
-    <string name="passkey_unlock_header">ביטול הנעילה של Keyguard</string>
+    <string name="passkey_unlock_header">ביטול הנעילה של KeyVault</string>
     <string name="passkey_auth_via_header">אישור בקשת האימות…</string>
     <string name="passkeys">מפתחות גישה</string>
     <!--
@@ -454,12 +454,12 @@
     <string name="keepass_database_access">גישה למסד הנתונים</string>
     <string name="keepass_restore_access">שחזור גישה</string>
     <string name="keepass_access_busy">יש להמתין לסיום הסנכרון ולנסות שוב.</string>
-    <string name="keepass_access_select">יש לבחור שוב את <xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g> כדי לתת ל-Keyguard הרשאת קריאה וכתיבה.</string>
-    <string name="keepass_access_folder">אם יישום סנכרון מחליף את הקובץ, יש לבחור את התיקייה של הקובץ כדי לשמור על הגישה. ל-Keyguard תהיה גישה לכל הקבצים ותיקיות המשנה שבתוכה.</string>
+    <string name="keepass_access_select">יש לבחור שוב את <xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g> כדי לתת ל-KeyVault הרשאת קריאה וכתיבה.</string>
+    <string name="keepass_access_folder">אם יישום סנכרון מחליף את הקובץ, יש לבחור את התיקייה של הקובץ כדי לשמור על הגישה. ל-KeyVault תהיה גישה לכל הקבצים ותיקיות המשנה שבתוכה.</string>
     <string name="keepass_access_wrong_file">יש לבחור את מסד הנתונים המקורי במיקומו המקורי.</string>
     <string name="keepass_access_wrong_folder">יש לבחור את התיקייה שמכילה ישירות את מסד הנתונים.</string>
-    <string name="keepass_access_read_only">Keyguard זקוק להרשאת קריאה וכתיבה קבועה למסד הנתונים.</string>
-    <string name="keepass_access_invalid">Keyguard לא הצליח לפתוח את מסד הנתונים הזה. יש לבדוק את הקובץ ולנסות שוב.</string>
+    <string name="keepass_access_read_only">KeyVault זקוק להרשאת קריאה וכתיבה קבועה למסד הנתונים.</string>
+    <string name="keepass_access_invalid">KeyVault לא הצליח לפתוח את מסד הנתונים הזה. יש לבדוק את הקובץ ולנסות שוב.</string>
     <!-- Shown when the user picks another database while restoring access. The storage account is the Google Drive account, WebDAV server or S3 bucket that holds the database. -->
     <string name="keepass_access_wrong_target">יש להשתמש במסד הנתונים המקורי, באותו חשבון אחסון ובאותו מיקום.</string>
     <string name="keepass_access_unavailable">לא ניתן היה לאמת את מסד הנתונים הזה. לא נשמרו שינויים.</string>
@@ -485,10 +485,10 @@
     <string name="addaccount_method_phone_cancelled">הכניסה בוטלה בטלפון</string>
     <string name="addaccount_method_phone_error_unreachable">אין גישה לטלפון</string>
     <string name="addaccount_method_phone_error_multiple_phones">יש יותר מטלפון אחד זמין</string>
-    <string name="addaccount_method_phone_error_launch">לא ניתן היה לפתוח את Keyguard בטלפון</string>
+    <string name="addaccount_method_phone_error_launch">לא ניתן היה לפתוח את KeyVault בטלפון</string>
     <string name="addaccount_method_phone_error_timeout">הכניסה דרך הטלפון חרגה ממגבלת הזמן</string>
     <string name="addaccount_method_phone_error_too_large">יותר מדי נתונים להעברה לשעון</string>
-    <string name="addaccount_method_phone_error_version">גרסאות Keyguard בטלפון ובשעון אינן תואמות. יש לעדכן את שתיהן.</string>
+    <string name="addaccount_method_phone_error_version">גרסאות KeyVault בטלפון ובשעון אינן תואמות. יש לעדכן את שתיהן.</string>
     <string name="addaccount_method_phone_error_verification">לא ניתן היה לאמת את תגובת הטלפון</string>
     <string name="addaccount_method_phone_error_on_phone">הכניסה נכשלה בטלפון. פרטים בטלפון.</string>
     <string name="addaccount_method_phone_error_import">לא ניתן היה להוסיף את החשבון לשעון</string>
@@ -532,7 +532,7 @@
     <string name="account_action_tfa_active_status">פעיל</string>
     <string name="account_action_items_title">פריטים</string>
     <string name="account_action_log_out_title">יציאה מהחשבון</string>
-    <string name="account_sign_in_error_no_verified_profile">Keyguard לא יכול לאמת את החשבון הזה. יציאה מהחשבון מוחקת שינויים שלא סונכרנו. יש לשמור אותם לפני היציאה מהחשבון והוספתו מחדש.</string>
+    <string name="account_sign_in_error_no_verified_profile">KeyVault לא יכול לאמת את החשבון הזה. יציאה מהחשבון מוחקת שינויים שלא סונכרנו. יש לשמור אותם לפני היציאה מהחשבון והוספתו מחדש.</string>
     <string name="account_changed_retry">החשבון השתנה. יש לפתוח אותו מחדש ולנסות שוב.</string>
     <string name="account_updated">החשבון עודכן</string>
     <string name="account_updated_without_sync">החשבון עודכן. יש לסנכרן ידנית כדי לאמת את השינויים.</string>
@@ -564,7 +564,7 @@
     <string name="ciphers_copy_attachments_note">הקבצים המצורפים אינם מועתקים.</string>
     <string name="ciphers_copy_warning_links">העותקים אינם שומרים קישורים לפריטים אחרים.</string>
     <string name="ciphers_copy_warning_environment_references">משתנים שמפנים לפריטים אחרים אינם מוגדרים בעותקים.</string>
-    <string name="ciphers_copy_error_unsupported_environment">חלק מהסביבות משתמשות בפורמט שגרסה זו של Keyguard אינה יכולה לקרוא. יש לעדכן את Keyguard כדי להעתיק אותן לחשבון אחר.</string>
+    <string name="ciphers_copy_error_unsupported_environment">חלק מהסביבות משתמשות בפורמט שגרסה זו של KeyVault אינה יכולה לקרוא. יש לעדכן את KeyVault כדי להעתיק אותן לחשבון אחר.</string>
     <string name="ciphers_action_export_title">ייצוא…</string>
     <string name="ciphers_action_change_folder_title">העברה לתיקייה</string>
     <string name="ciphers_action_change_name_title">שינוי שם</string>
@@ -579,11 +579,11 @@
     <string name="ciphers_action_view_request_log_title">הצגת יומן בקשות</string>
     <string name="ciphers_action_upload_gpg_public_key_title">העלאת מפתח GPG ציבורי</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_title">להעלות את המפתח הציבורי לשרת המפתחות?</string>
-    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">Keyguard ישלח לשרת המפתחות שהוגדר את מפתח ה־GPG הציבורי של הפריט בקידוד ASCII Armor. המפתח הציבורי עשוי לכלול טביעות אצבע, מזהי משתמש כגון שמות וכתובות דוא״ל, מפתחות משנה, תאריכים ומצב ביטול. שרת המפתחות עשוי לשמור את הנתונים הציבוריים האלה ולהפיץ אותם מחדש.</string>
+    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">KeyVault ישלח לשרת המפתחות שהוגדר את מפתח ה־GPG הציבורי של הפריט בקידוד ASCII Armor. המפתח הציבורי עשוי לכלול טביעות אצבע, מזהי משתמש כגון שמות וכתובות דוא״ל, מפתחות משנה, תאריכים ומצב ביטול. שרת המפתחות עשוי לשמור את הנתונים הציבוריים האלה ולהפיץ אותם מחדש.</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_verify_text">יש לבחור את כתובות הדוא״ל שאליהן יישלח דוא״ל אימות משרת המפתחות. כל עוד כתובת לא אומתה, לא ניתן למצוא את המפתח באמצעותה.</string>
     <string name="ciphers_action_refresh_gpg_public_key_title">רענון מפתח GPG ציבורי</string>
     <string name="ciphers_action_refresh_gpg_public_key_confirmation_title">לרענן את המפתח הציבורי משרת המפתחות?</string>
-    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">Keyguard יפנה לשרת מפתחות ה־GPG שהוגדר באמצעות טביעת האצבע של המפתח הזה. אם יימצא מפתח ציבורי תואם, Keyguard יעדכן את המפתח הציבורי השמור, את נתוני המפתח ואת המצב בשרת המפתחות עבור הפריט הזה.</string>
+    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">KeyVault יפנה לשרת מפתחות ה־GPG שהוגדר באמצעות טביעת האצבע של המפתח הזה. אם יימצא מפתח ציבורי תואם, KeyVault יעדכן את המפתח הציבורי השמור, את נתוני המפתח ואת המצב בשרת המפתחות עבור הפריט הזה.</string>
     <string name="ciphers_action_verify_gpg_public_key_title">אימות מפתח GPG ציבורי</string>
     <string name="ciphers_action_change_gpg_key_expiry_title">שינוי תפוגת מפתח GPG</string>
     <string name="ciphers_action_archive_title">העברה לארכיון</string>
@@ -697,7 +697,7 @@
     <string name="uri_action_launch_browser_title">פתיחת הדפדפן</string>
     <string name="uri_action_launch_browser_main_page_title">פתיחת דף הבית</string>
     <string name="uri_action_launch_play_store_title">פתיחת חנות Play</string>
-    <string name="uri_action_launch_in_app_title">פתיחה באמצעות <xliff:g id="app" example="Keyguard">%1$s</xliff:g></string>
+    <string name="uri_action_launch_in_app_title">פתיחה באמצעות <xliff:g id="app" example="KeyVault">%1$s</xliff:g></string>
     <string name="uri_action_launch_in_smth_title">פתיחה באמצעות…</string>
     <string name="uri_action_how_to_delete_account_title">איך מוחקים חשבון?</string>
     <string name="uri_action_get_my_data_account_title">איך מקבלים את הנתונים שלי?</string>
@@ -781,7 +781,7 @@
     <string name="gpg_key_import_error_resource_limit">מפתח ה־GPG גדול או מורכב מדי לייבוא.</string>
     <string name="gpg_key_import_error_reconcile">לא ניתן היה למזג את מפתח ה־GPG בבטחה.</string>
     <string name="key_import_passphrase_hint">הזנת ביטוי הסיסמה של מפתח <xliff:g id="protocol" example="SSH">%1$s</xliff:g></string>
-    <string name="gpg_key_import_passphrase_dialog_message">המפתח הפרטי הזה מסוג <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> מוצפן. לאחר הייבוא, Keyguard ישמור אותו ללא ביטוי הסיסמה של המפתח.</string>
+    <string name="gpg_key_import_passphrase_dialog_message">המפתח הפרטי הזה מסוג <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> מוצפן. לאחר הייבוא, KeyVault ישמור אותו ללא ביטוי הסיסמה של המפתח.</string>
     <string name="gpg_key_import_component_passphrases_title">הזן ביטויי סיסמה של מפתחות משנה</string>
     <string name="gpg_key_import_component_passphrases_dialog_message">חלקים אלה של המפתח משתמשים בביטוי סיסמה שונה מזה שהזנת.</string>
     <string name="gpg_key_import_component_primary_key">מפתח ראשי <xliff:g id="key_id" example="1A2B3C4D">%1$s</xliff:g></string>
@@ -920,54 +920,54 @@
     <string name="copied_otp_secret_code">המפתח הסודי הועתק</string>
     <string name="found_otp_code">נמצאה סיסמה חד־פעמית</string>
     <string name="found_value">נמצא ערך</string>
-    <string name="autofill_unlock_keyguard">ביטול הנעילה של Keyguard</string>
+    <string name="autofill_unlock_keyvault">ביטול הנעילה של KeyVault</string>
     <string name="autofill_unlock_subtitle">יש להזין את סיסמת היישום כדי למלא את פרטי הכניסה שנבחרו.</string>
     <!-- Shown in the iOS AutoFill extension when the key derivation of the vault needs more memory than iOS gives the extension -->
-    <string name="autofill_unlock_password_out_of_memory">למילוי האוטומטי אין מספיק זיכרון כדי לפתוח את הנעילה באמצעות סיסמת היישום. יש לפתוח את הנעילה באמצעות Face ID או Touch ID, או לפתוח את Keyguard.</string>
-    <string name="autofill_open_keyguard">פתיחת Keyguard</string>
+    <string name="autofill_unlock_password_out_of_memory">למילוי האוטומטי אין מספיק זיכרון כדי לפתוח את הנעילה באמצעות סיסמת היישום. יש לפתוח את הנעילה באמצעות Face ID או Touch ID, או לפתוח את KeyVault.</string>
+    <string name="autofill_open_keyvault">פתיחת KeyVault</string>
     <!--
         Shows up as an entry in the system credential picker when the app
         requesting passkeys (usually a browser) is not on the privileged apps
-        list. Tapping it opens Keyguard, which offers to grant the privilege -->
+        list. Tapping it opens KeyVault, which offers to grant the privilege -->
     <string name="autofill_authorize_app">מתן הרשאה ליישום זה</string>
     <string name="autofill_no_matching_logins">אין פרטי כניסה תואמים</string>
     <string name="autofill_passwords_section">סיסמאות</string>
     <string name="autofill_verification_codes_section">קודי אימות</string>
-    <string name="autofill_shared_storage_unavailable">המילוי האוטומטי אינו יכול לגשת לכספת המשותפת. יש לפתוח את Keyguard ולנסות שוב. אם הבעיה נמשכת, יש לפנות לתמיכה.</string>
-    <string name="autofill_setup_required">יש לפתוח את Keyguard ולהגדיר או לסנכרן את הכספת לפני השימוש במילוי אוטומטי.</string>
-    <string name="autofill_request_failed">פרטי כניסה אלה אינם זמינים עוד או שלא ניתן לקרוא אותם. יש לפתוח את Keyguard כדי לבדוק את הכספת, ואז לנסות שוב.</string>
+    <string name="autofill_shared_storage_unavailable">המילוי האוטומטי אינו יכול לגשת לכספת המשותפת. יש לפתוח את KeyVault ולנסות שוב. אם הבעיה נמשכת, יש לפנות לתמיכה.</string>
+    <string name="autofill_setup_required">יש לפתוח את KeyVault ולהגדיר או לסנכרן את הכספת לפני השימוש במילוי אוטומטי.</string>
+    <string name="autofill_request_failed">פרטי כניסה אלה אינם זמינים עוד או שלא ניתן לקרוא אותם. יש לפתוח את KeyVault כדי לבדוק את הכספת, ואז לנסות שוב.</string>
     <string name="autofill_choose_passkey">בחירת מפתח גישה</string>
-    <string name="autofill_unsupported_algorithm">אתר זה אינו תומך באלגוריתם מפתחות הגישה שמספק Keyguard.</string>
+    <string name="autofill_unsupported_algorithm">אתר זה אינו תומך באלגוריתם מפתחות הגישה שמספק KeyVault.</string>
     <string name="autofill_suggested">מומלצים</string>
     <string name="autofill_other_logins">פרטי כניסה אחרים</string>
-    <string name="autofill_registration_failed">לא ניתן לשמור את מפתח הגישה הזה. יש לפתוח את Keyguard כדי לבדוק שניתן לערוך את פרטי הכניסה האלה, ואז לנסות שוב.</string>
-    <string name="autofill_empty">אין פרטי כניסה זמינים לבקשה זו. יש להוסיף או לסנכרן פריט ב־Keyguard.</string>
-    <!-- Keyguard keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
+    <string name="autofill_registration_failed">לא ניתן לשמור את מפתח הגישה הזה. יש לפתוח את KeyVault כדי לבדוק שניתן לערוך את פרטי הכניסה האלה, ואז לנסות שוב.</string>
+    <string name="autofill_empty">אין פרטי כניסה זמינים לבקשה זו. יש להוסיף או לסנכרן פריט ב־KeyVault.</string>
+    <!-- KeyVault keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
     <string name="autofill_keyboard_matched_by_website">מותאם לפי אתר</string>
     <string name="autofill_keyboard_matched_by_app">מותאם לפי יישום</string>
-    <!-- Keyguard keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in Keyguard -->
-    <string name="autofill_keyboard_picked_in_keyguard">נבחר ב-Keyguard</string>
-    <!-- Keyguard keyboard, in a browser: the open website is unknown, so no logins are suggested -->
+    <!-- KeyVault keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in KeyVault -->
+    <string name="autofill_keyboard_picked_in_keyvault">נבחר ב-KeyVault</string>
+    <!-- KeyVault keyboard, in a browser: the open website is unknown, so no logins are suggested -->
     <string name="autofill_keyboard_site_unknown">לא ניתן לזהות איזה אתר פתוח</string>
-    <string name="autofill_keyboard_site_unknown_autofill_off">יש להפעיל מילוי אוטומטי של Keyguard כדי לזהות אתרים</string>
+    <string name="autofill_keyboard_site_unknown_autofill_off">יש להפעיל מילוי אוטומטי של KeyVault כדי לזהות אתרים</string>
     <string name="autofill_keyboard_blocked">מילוי אוטומטי חסום כאן</string>
-    <!-- Keyguard keyboard: shown in Keyguard's own fields and on the lock screen, where it can't help -->
+    <!-- KeyVault keyboard: shown in KeyVault's own fields and on the lock screen, where it can't help -->
     <string name="autofill_keyboard_switch_away">יש לעבור למקלדת שלך כדי להקליד כאן</string>
     <string name="autofill_keyboard_switch_action">החלפה</string>
-    <!-- Keyguard keyboard: describes the key that switches to the previous keyboard -->
+    <!-- KeyVault keyboard: describes the key that switches to the previous keyboard -->
     <string name="autofill_keyboard_switch_keyboard">החלפת מקלדת</string>
-    <!-- Keyguard keyboard: describes the long press of the switch key, which lists the keyboards -->
+    <!-- KeyVault keyboard: describes the long press of the switch key, which lists the keyboards -->
     <string name="autofill_keyboard_choose_keyboard">בחירת מקלדת</string>
-    <!-- Keyguard keyboard: labels of the key that runs the field's action -->
+    <!-- KeyVault keyboard: labels of the key that runs the field's action -->
     <string name="autofill_keyboard_action_go">בצע</string>
     <string name="autofill_keyboard_action_next">הבא</string>
     <string name="autofill_keyboard_action_previous">הקודם</string>
     <string name="autofill_keyboard_action_search">חיפוש</string>
-    <!-- Keyguard keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
+    <!-- KeyVault keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
     <string name="autofill_keyboard_key_code">קוד</string>
-    <!-- Keyguard keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
+    <!-- KeyVault keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
     <string name="autofill_keyboard_fields">שדות</string>
-    <!-- Keyguard keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
+    <!-- KeyVault keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
     <string name="autofill_keyboard_field_code_digits">סיסמה חד־פעמית, ספרה אחר ספרה</string>
     <string name="january">ינואר</string>
     <string name="february">פברואר</string>
@@ -1046,14 +1046,14 @@
     <string name="error_s3_conditional_writes_unsupported">שרת ה־S3 מתעלם מתנאי הכתיבה</string>
     <string name="error_backup_destination_changed">מאגר הגיבויים השתנה. יש לבדוק את היעד לפני הגדרת הגיבויים מחדש.</string>
     <string name="error_backup_destination_missing">מאגר הגיבויים חסר. יש לחבר מחדש את היעד המקורי ולנסות שוב.</string>
-    <string name="error_backup_destination_not_empty">יש לבחור תיקייה או קידומת ריקה, או גיבוי קיים של Keyguard.</string>
+    <string name="error_backup_destination_not_empty">יש לבחור תיקייה או קידומת ריקה, או גיבוי קיים של KeyVault.</string>
     <string name="error_backup_destination_upgrade">יש להשלים את שדרוג ההצפנה ביישום שהתחיל אותו, או לבחור יעד אחר.</string>
     <string name="error_backup_destination_verify">לא ניתן היה לאמת את הגיבוי. יש לבדוק את החיבור, את פרטי הגישה ואת סיסמת הגיבוי.</string>
     <string name="error_backup_webdav_folder_missing">תיקיית WebDAV לא נמצאה. יש לבדוק את הכתובת או ליצור את התיקייה בשרת.</string>
     <string name="error_backup_storage_full">אין מקום פנוי במיקום הגיבוי. יש לפנות מקום או לבחור מיקום אחר.</string>
     <string name="error_google_drive_reauthorize">הגישה ל-Google Drive פגה או הוסרה. יש להיכנס ל-Google Drive שוב.</string>
-    <string name="error_google_drive_unavailable">גרסה זו של Keyguard אינה תומכת ב-Google Drive</string>
-    <string name="error_google_drive_scope_denied">ל־Keyguard נדרשת גישה לקבצים שהוא יוצר ב-Google Drive. יש להיכנס שוב ולאשר זאת.</string>
+    <string name="error_google_drive_unavailable">גרסה זו של KeyVault אינה תומכת ב-Google Drive</string>
+    <string name="error_google_drive_scope_denied">ל־KeyVault נדרשת גישה לקבצים שהוא יוצר ב-Google Drive. יש להיכנס שוב ולאשר זאת.</string>
     <string name="error_google_drive_sign_in_failed">לא ניתן היה להשלים את הכניסה ל-Google. יש לנסות שוב.</string>
     <string name="error_google_drive_backup_folder_missing">תיקיית הגיבוי נמחקה מ-Google Drive או נמצאת בסל האשפה שלו. יש לשחזר אותה או לבחור תיקייה אחרת.</string>
     <string name="error_google_drive_picker_failed">Google Drive לא הצליח להציג את בורר הקבצים שלו. יש לנסות שוב.</string>
@@ -1069,7 +1069,7 @@
     <string name="error_wordlist_no_new_words">כל המילים האלה כבר נמצאות ברשימת המילים</string>
     <string name="error_wordlist_word_too_long">אורך מילה חייב להיות <xliff:g id="length" example="512">%1$d</xliff:g> תווים לכל היותר</string>
     <string name="error_must_not_contain_line_breaks">אסור לכלול מעברי שורה</string>
-    <string name="error_account_already_exists">החשבון הזה כבר נוסף ל־Keyguard</string>
+    <string name="error_account_already_exists">החשבון הזה כבר נוסף ל־KeyVault</string>
     <string name="error_failed_generate_kdf_hash_oom">יצירת המפתח נכשלה עקב מחסור בזיכרון. יש לבדוק את הגדרות ה־KDF בשרת.</string>
     <string name="error_master_kdf_out_of_memory">אין מספיק זיכרון לגזירת המפתח. יש להקטין את הגדרת הזיכרון של גזירת המפתח.</string>
     <string name="error_master_password_changed_meanwhile">סיסמת היישום השתנתה בינתיים. יש לנסות שוב.</string>
@@ -1086,13 +1086,13 @@
     <string name="error_failed_open_link">לא ניתן לפתוח את הקישור הזה</string>
     <string name="error_failed_unknown">משהו השתבש</string>
     <string name="error_failed_encrypt_biometric_key">הצפנת המפתח הביומטרי נכשלה</string>
-    <string name="biometric_error_policy_not_installed">Keyguard לא הצליח להתקין את כלל ההרשאה במערכת שנדרש לאימות באמצעות המערכת.</string>
-    <string name="biometric_error_policy_not_installed_flatpak">ל-Keyguard נדרשת התקנה חד־פעמית של כלל הרשאה במערכת כדי להשתמש באימות באמצעות המערכת. יש להריץ את הפקודה הבאה במסוף במערכת המארחת ולנסות שוב:\n%1$s</string>
+    <string name="biometric_error_policy_not_installed">KeyVault לא הצליח להתקין את כלל ההרשאה במערכת שנדרש לאימות באמצעות המערכת.</string>
+    <string name="biometric_error_policy_not_installed_flatpak">ל-KeyVault נדרשת התקנה חד־פעמית של כלל הרשאה במערכת כדי להשתמש באימות באמצעות המערכת. יש להריץ את הפקודה הבאה במסוף במערכת המארחת ולנסות שוב:\n%1$s</string>
     <string name="error_failed_decrypt_biometric_key">פענוח המפתח הביומטרי נכשל</string>
     <string name="error_failed_agent_start">הפעלת סוכן <xliff:g id="protocol" example="SSH">%1$s</xliff:g> נכשלה</string>
-    <string name="error_agent_ipc_unavailable">חסר רכיב של Keyguard. יש להתקין מחדש את Keyguard.</string>
+    <string name="error_agent_ipc_unavailable">חסר רכיב של KeyVault. יש להתקין מחדש את KeyVault.</string>
     <string name="error_agent_ipc_endpoint">לא ניתן היה ליצור את החיבור הפרטי של הסוכן</string>
-    <string name="error_failed_power_lock_start">לא ניתן היה להפעיל נעילה אוטומטית של הכספת. יש להפעיל מחדש את Keyguard כדי לנסות שוב.</string>
+    <string name="error_failed_power_lock_start">לא ניתן היה להפעיל נעילה אוטומטית של הכספת. יש להפעיל מחדש את KeyVault כדי לנסות שוב.</string>
     <string name="error_quick_search_autotype_permission">נדרשת הרשאת נגישות</string>
     <string name="error_quick_search_autotype_unavailable">לא ניתן להעביר את המיקוד ליעד</string>
     <string name="error_quick_search_autotype_invalid_text">לא ניתן להקליד ערך זה באופן אוטומטי</string>
@@ -1118,16 +1118,16 @@
     <!-- Vault QR scanner. Check the source of the code before continuing a sharing session. -->
     <string name="scanqr_supported_title">מה אפשר לסרוק</string>
     <string name="scanqr_passkey_text">כניסה או יצירת מפתח גישה במכשיר קרוב.</string>
-    <string name="scanqr_browser_text">מילוי פרטי כניסה בתוסף הדפדפן של Keyguard.</string>
+    <string name="scanqr_browser_text">מילוי פרטי כניסה בתוסף הדפדפן של KeyVault.</string>
     <string name="scanqr_web_text">שליחת שדות וקבצים מצורפים נבחרים לדפדפן.</string>
-    <string name="scanqr_link_text">סנכרון הגדרות היישום עם מכשיר אחר שמריץ את Keyguard.</string>
+    <string name="scanqr_link_text">סנכרון הגדרות היישום עם מכשיר אחר שמריץ את KeyVault.</string>
     <string name="scanqr_authenticator_text">הוספת סיסמה חד־פעמית לפרטי כניסה חדשים או קיימים.</string>
     <string name="scanqr_migration_text">ייבוא חשבונות מקוד QR של ייצוא.</string>
     <string name="scanqr_file_support_note">אפשר גם לטעון מתמונה קישורי מכשירים, מפתחות אימות וייצואים מ־Google Authenticator.</string>
     <string name="scanqr_unsupported_error">קוד ה־QR הזה אינו תקין, פג תוקפו או אינו נתמך כאן.</string>
     <string name="scanqr_ios_passkey_camera_note">כדי להשתמש במפתח גישה קרוב, יש לסרוק את הקוד הזה באפליקציה ״מצלמה״ ב־iPhone.</string>
-    <string name="scanqr_confirm_browser_text">יש להמשיך רק אם התחלת חיבור טלפון בתוסף של Keyguard במחשב מהימן.</string>
-    <string name="scanqr_confirm_web_text">יש להמשיך רק אם פתחת את <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> במחשב מהימן.</string>
+    <string name="scanqr_confirm_browser_text">יש להמשיך רק אם התחלת חיבור טלפון בתוסף של KeyVault במחשב מהימן.</string>
+    <string name="scanqr_confirm_web_text">יש להמשיך רק אם פתחת את <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> במחשב מהימן.</string>
     <!-- An authenticator key is the setup secret used to generate one-time passwords. -->
     <string name="scanqr_authenticator_title">הוספת מפתח אימות</string>
     <string name="scanqr_authenticator_suggested_logins">פרטי כניסה מוצעים</string>
@@ -1137,7 +1137,7 @@
     <string name="scanqr_authenticator_error">לא ניתן היה להוסיף את מפתח האימות. יש לבדוק את הקוד, את פרטי הכניסה ואת הגישה לכספת.</string>
     <string name="scanqr_authenticator_partial_warning">מוצגים רק החשבונות הנתמכים בקוד הזה. יש לסרוק כל קוד ייצוא נוסף בנפרד.</string>
     <string name="post_notifications_permission_banner_title">ההתראות מושבתות</string>
-    <string name="post_notifications_permission_banner_text">יש לתת הרשאה להצגת התראות כדי לאפשר ל־Keyguard להציג סיסמאות חד־פעמיות בעת מילוי אוטומטי ועוד.</string>
+    <string name="post_notifications_permission_banner_text">יש לתת הרשאה להצגת התראות כדי לאפשר ל־KeyVault להציג סיסמאות חד־פעמיות בעת מילוי אוטומטי ועוד.</string>
     <string name="local_network_permission_banner_title">מתן גישה לרשת המקומית</string>
     <string name="local_network_permission_banner_text">אם השרת נמצא ברשת המקומית, יש לאפשר גישה ולנסות להתחבר שוב.</string>
     <string name="local_network_permission_open_settings_action">פתיחת הגדרות היישום</string>
@@ -1213,7 +1213,7 @@
     <string name="passwordleak_occurrences_found_text">הסיסמה נמצאה בדליפות נתונים ידועות. יש לשנות אותה מיד כדי להגן על האבטחה שלך ברשת</string>
     <string name="passwordleak_occurrences_not_found_title">לא נמצאו דליפות נתונים</string>
     <string name="passwordleak_failed_to_load_status_text">בדיקת דליפות הנתונים נכשלה. ייתכן שאין חיבור לאינטרנט</string>
-    <string name="password_memory_test_note">יש להזין סיסמה זו מהזיכרון. Keyguard משווה אותה לסיסמה השמורה במכשיר זה.</string>
+    <string name="password_memory_test_note">יש להזין סיסמה זו מהזיכרון. KeyVault משווה אותה לסיסמה השמורה במכשיר זה.</string>
     <string name="password_memory_test_success">הסיסמה תואמת</string>
     <!-- Title of the 'Show in Large Type' dialog -->
     <string name="largetype_title">טקסט מוגדל</string>
@@ -1364,9 +1364,9 @@
     <string name="syncstatus_issue_sign_in_required_text">יש להיכנס שוב כדי לחדש את הסנכרון.</string>
     <string name="syncstatus_issue_sync_failed_title">לא ניתן היה לסנכרן את <xliff:g id="account" example="me@example.com">%1$s</xliff:g></string>
     <string name="syncstatus_issue_retry_text">יש לנסות לסנכרן שוב. אם הבעיה נמשכת, יש לבדוק את הגדרות החשבון.</string>
-    <string name="syncstatus_issue_unknown_text">Keyguard אינו מזהה את בעיית הסנכרון הזו. יש לבדוק אם יש עדכון.</string>
-    <string name="syncstatus_issue_untrusted_profile_text">Keyguard לא הצליח לאמת את זהות החשבון או את הגדרות האבטחה. יש לבדוק את השרת ואת החשבון לפני ניסיון נוסף.</string>
-    <string name="syncstatus_issue_file_changed_text">Keyguard לא הצליח לאמת את גרסת מסד הנתונים. יש לבדוק אם הקובץ השתנה.</string>
+    <string name="syncstatus_issue_unknown_text">KeyVault אינו מזהה את בעיית הסנכרון הזו. יש לבדוק אם יש עדכון.</string>
+    <string name="syncstatus_issue_untrusted_profile_text">KeyVault לא הצליח לאמת את זהות החשבון או את הגדרות האבטחה. יש לבדוק את השרת ואת החשבון לפני ניסיון נוסף.</string>
+    <string name="syncstatus_issue_file_changed_text">KeyVault לא הצליח לאמת את גרסת מסד הנתונים. יש לבדוק אם הקובץ השתנה.</string>
     <string name="syncstatus_issue_file_denied_text">יש לבחור שוב את מסד הנתונים המקורי כדי לשחזר את הגישה.</string>
     <string name="syncstatus_issue_file_missing_text">יש לוודא שמסד הנתונים נמצא במיקומו המקורי ולבחור אותו שוב.</string>
     <string name="syncstatus_issue_wrong_file_text">יש לוודא שמסד הנתונים המקורי נמצא במיקומו המקורי.</string>
@@ -1390,7 +1390,7 @@
     <string name="entry_icon_images">סמלים מותאמים אישית</string>
     <string name="entry_icon_image">סמל מותאם אישית %1$d</string>
     <string name="entry_icon_invalid_image">יש לבחור תמונה בפורמט PNG, JPEG או WebP בגודל של עד 8 MiB וברזולוציה של עד 16 מגה־פיקסל.</string>
-    <string name="entry_icon_conflict">יש לשנות את שם השדה הקיים keyguard.icon.png לפני בחירת תמונה מותאמת אישית.</string>
+    <string name="entry_icon_conflict">יש לשנות את שם השדה הקיים keyvault.icon.png לפני בחירת תמונה מותאמת אישית.</string>
     <string name="entry_icon_automatic">אוטומטי</string>
     <string name="entry_icon_category_accounts">חשבונות ואבטחה</string>
     <string name="entry_icon_category_internet">אינטרנט ותקשורת</string>
@@ -1584,7 +1584,7 @@
     <string name="addnative_portable_copy_text">הגרסה הניידת שומרת את הנתונים שלה בתיקייה משלה. עותקים של התיקייה הזו נחשבים למכשיר אחד ואינם מסתנכרנים זה עם זה. כדי להשתמש בכספת הזו במחשב אחר, יש להוסיף אותה שם כמכשיר חדש.</string>
     <string name="addnative_relay_storage_text">כשהאחסון בממסר פועל בשני המכשירים, הממסר יכול לשמור שינויים מוצפנים עד <xliff:g id="retention" example="7 days">%1$s</xliff:g>. אחרת, שני המכשירים צריכים להיות מקוונים כדי להסתנכרן. מכשירים חדשים יורשים הגדרה זו.</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses Keyguard’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
+    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
     <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">הוספת חשבון זה למכשיר אחר</string>
     <string name="native_pair_join_title">הוספה ממכשיר אחר</string>
@@ -1611,8 +1611,8 @@
     <string name="native_pair_shared_history_over_limit_text">היסטוריית החשבון במכשיר זה גדולה מדי לצימוד או לעזרה בשחזור. ייתכן שמכשיר אחר עם פחות היסטוריה עדיין יצליח.</string>
     <string name="native_pair_recovery_data_near_limit_text">מכשיר זה קרוב למגבלה לשליחת נתוני שחזור. ייתכן שבקרוב הוא לא יוכל לעזור בשחזור.</string>
     <string name="native_pair_recovery_data_over_limit_text">במכשיר זה יש יותר מדי נתוני שחזור לשליחה. יש לנסות מכשיר אחר עם עותק תואם של המפתחות המוצפנים שלך.</string>
-    <string name="native_account_reader_required">גרסה זו של Keyguard אינה יכולה לקרוא את תבנית הכספת שמאוחסנת במכשיר זה. יש לעדכן את Keyguard כדי לפתוח אותה.</string>
-    <string name="native_account_too_old">יש לעדכן את Keyguard כדי לערוך את הכספת הזו. עדיין אפשר לצפות בנתונים במכשיר זה.</string>
+    <string name="native_account_reader_required">גרסה זו של KeyVault אינה יכולה לקרוא את תבנית הכספת שמאוחסנת במכשיר זה. יש לעדכן את KeyVault כדי לפתוח אותה.</string>
+    <string name="native_account_too_old">יש לעדכן את KeyVault כדי לערוך את הכספת הזו. עדיין אפשר לצפות בנתונים במכשיר זה.</string>
     <!-- Pairing errors -->
     <string name="native_pair_done_history_full">הצימוד הצליח. היסטוריית החשבון במכשיר זה גדולה כעת מדי לצימוד מכשיר נוסף. הסנכרון ממשיך לפעול.</string>
     <string name="native_pair_done_unconfirmed_history_full">החשבון נוסף למכשיר זה. יש להשאיר את שני המכשירים מקוונים עד שהסנכרון הראשון יאמת את החיבור. היסטוריית החשבון במכשיר זה גדולה כעת מדי לצימוד מכשיר נוסף.</string>
@@ -1794,22 +1794,22 @@
     <string name="native_sync_in_sync">מסונכרן</string>
     <string name="native_sync_paused">הסנכרון מושהה</string>
     <string name="native_sync_connecting">מתחבר…</string>
-    <string name="native_sync_paused_text">Keyguard מסתנכרן כשהוא פתוח ולא נעול.</string>
+    <string name="native_sync_paused_text">KeyVault מסתנכרן כשהוא פתוח ולא נעול.</string>
     <string name="native_sync_removed">מכשיר זה הוסר</string>
     <string name="native_sync_read_only">הכספת זמינה לקריאה בלבד במכשיר זה.</string>
-    <string name="native_sync_too_old">יש לעדכן את Keyguard כדי לסנכרן את הכספת הזו</string>
-    <string name="native_sync_relay_error_network">יש לבדוק את החיבור. Keyguard ינסה להתחבר שוב לממסר.</string>
+    <string name="native_sync_too_old">יש לעדכן את KeyVault כדי לסנכרן את הכספת הזו</string>
+    <string name="native_sync_relay_error_network">יש לבדוק את החיבור. KeyVault ינסה להתחבר שוב לממסר.</string>
     <string name="native_sync_relay_error_refused">הממסר דחה את החיבור.</string>
     <string name="error_native_pair_relay_token">The relay requires a valid access token. Check this vault’s Relay server settings.</string>
     <string name="native_relay_token_prompt">Enter the access token for this relay only if you recognize its address.</string>
     <string name="native_relay_token_rejected">The relay rejected the access token. Check the address and try again.</string>
-    <string name="native_sync_relay_error_busy">הממסר עמוס. Keyguard ינסה להתחבר שוב.</string>
-    <string name="native_sync_relay_error_other">הממסר סגר את החיבור. Keyguard ינסה להתחבר שוב.</string>
+    <string name="native_sync_relay_error_busy">הממסר עמוס. KeyVault ינסה להתחבר שוב.</string>
+    <string name="native_sync_relay_error_other">הממסר סגר את החיבור. KeyVault ינסה להתחבר שוב.</string>
     <!-- The peer may be a device name or the name of another person. -->
     <string name="native_sync_peer_connected">מחובר אל <xliff:g id="peer" example="Pixel 9">%1$s</xliff:g></string>
     <string name="native_sync_last_exchange">חילופי נתונים אחרונים: <xliff:g id="time" example="5m ago">%1$s</xliff:g></string>
     <string name="native_sync_last_exchange_just_now">חילופי נתונים אחרונים: הרגע</string>
-    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use Keyguard’s relay.</string>
+    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use KeyVault’s relay.</string>
     <string name="native_sync_relay_storage_text">כשהאחסון בממסר פועל בשני המכשירים, הממסר יכול לשמור שינויים מוצפנים עד <xliff:g id="retention" example="7 days">%1$s</xliff:g>. כדי לסנכרן רק כששני המכשירים מקוונים, יש לכבות אותו. הגדרה זו חלה על מכשיר זה.</string>
     <!-- Activity and waiting changes -->
     <string name="native_sync_activity_title">פעילות</string>
@@ -1819,16 +1819,16 @@
     <string name="native_sync_oldest">השינוי הוותיק ביותר: <xliff:g id="time" example="3h ago">%1$s</xliff:g></string>
     <string name="native_sync_oldest_just_now">השינוי הוותיק ביותר: הרגע</string>
     <string name="native_sync_waiting_key_title">ממתין למפתח</string>
-    <string name="native_sync_waiting_key_text">Keyguard יוכל להחיל את השינויים כשהמפתח יגיע.</string>
+    <string name="native_sync_waiting_key_text">KeyVault יוכל להחיל את השינויים כשהמפתח יגיע.</string>
     <string name="native_sync_waiting_removal_title">ממתין לפרטי הסרה</string>
     <string name="native_sync_waiting_removal_text">מכשיר זה עדיין לא קיבל את פרטי ההסרה.</string>
     <string name="native_sync_waiting_earlier_changes_title">ממתין לשינויים קודמים</string>
     <string name="native_sync_waiting_earlier_changes_text">שינויים קודמים צריכים להגיע קודם.</string>
     <string name="native_sync_waiting_next_sync_title">ממתין לסנכרון הבא</string>
-    <string name="native_sync_waiting_next_sync_text">Keyguard יבדוק שוב בסנכרון הבא.</string>
+    <string name="native_sync_waiting_next_sync_text">KeyVault יבדוק שוב בסנכרון הבא.</string>
     <!-- Title of a row in the list of changes waiting on this device. The placeholder is a person or device name. -->
     <string name="native_sync_over_limit">הושגה המגבלה היומית לשינויים מ-<xliff:g id="sender" example="Ann">%1$s</xliff:g></string>
-    <string name="native_sync_over_limit_text">Keyguard יעבד את שאר השינויים מחר.</string>
+    <string name="native_sync_over_limit_text">KeyVault יעבד את שאר השינויים מחר.</string>
     <string name="native_sync_how_sending_text">שינויים שממתינים להגיע למכשיר אחר. אם שני המכשירים משתמשים באחסון בממסר, הממסר יכול לשמור שינויים מוצפנים עד שהמכשיר האחר יהיה מקוון.</string>
     <string name="native_sync_how_waiting_text">השינויים האלה יופיעו כשמכשיר זה יקבל את הנתונים החסרים.</string>
     <!-- Mailbox -->
@@ -1836,9 +1836,9 @@
     <string name="native_sync_mailbox_section_title">בדיקה אחרונה של תיבת ההודעות</string>
     <string name="native_sync_mailbox_nothing">אין חדש</string>
     <!-- Result of the last mailbox check. -->
-    <string name="native_sync_mailbox_retry">הממסר ביקש מ-Keyguard להמתין</string>
+    <string name="native_sync_mailbox_retry">הממסר ביקש מ-KeyVault להמתין</string>
     <!-- Result of the last mailbox check. -->
-    <string name="native_sync_mailbox_ticket">Keyguard יבדוק שוב אחרי חיבור מחדש</string>
+    <string name="native_sync_mailbox_ticket">KeyVault יבדוק שוב אחרי חיבור מחדש</string>
     <string name="native_sync_mailbox_unsupported">הממסר הזה אינו שומר שינויים עבור מכשירים לא מקוונים</string>
     <string name="native_sync_mailbox_limited">חלק מההודעות חורגות ממגבלת הגודל של תיבת ההודעות בממסר הזה</string>
     <string name="native_sync_mailbox_incomplete">בדיקת תיבת ההודעות לא הושלמה</string>
@@ -1864,7 +1864,7 @@
     <string name="native_storage_cache_empty">No temporary files to clear</string>
     <string name="native_storage_cache_help">Only temporary downloads are removed.</string>
     <string name="native_storage_clear_text">Remove <xliff:g id="files_and_size" example="3 files · 15 MB">%1$s</xliff:g> from this device? The attachments stay listed in the vault. To open them again, you’ll need another device that still has the files.</string>
-    <string name="native_storage_skipped">Some files are in use or no longer eligible. Keyguard kept them.</string>
+    <string name="native_storage_skipped">Some files are in use or no longer eligible. KeyVault kept them.</string>
     <string name="native_storage_section_title">במכשיר זה</string>
     <string name="native_attachment_download_title">הורדה אוטומטית של קבצים מצורפים</string>
     <string name="native_attachment_download_on_demand">רק לפי דרישה</string>
@@ -1921,7 +1921,7 @@
     <string name="native_recovery_code_saved">שמרתי אותו</string>
     <string name="native_recovery_code_discard">ויתור על הקוד</string>
     <string name="native_recovery_code_discard_title">לוותר על קוד השחזור?</string>
-    <string name="native_recovery_code_discard_text">Keyguard לא יוכל להציג את הקוד הזה שוב. בלעדיו, לא תהיה אפשרות לשחזר את הגישה לכספת הזו.</string>
+    <string name="native_recovery_code_discard_text">KeyVault לא יוכל להציג את הקוד הזה שוב. בלעדיו, לא תהיה אפשרות לשחזר את הגישה לכספת הזו.</string>
     <string name="error_native_recovery_code_unavailable">אין במכשיר זה קוד שחזור להצגה.</string>
     <string name="native_recovery_code_not_saved">עדיין לא נשמר</string>
     <string name="native_recovery_code_saved_on">נשמר ב-<xliff:g id="date" example="24 Nov 2026">%1$s</xliff:g></string>
@@ -1960,7 +1960,7 @@
     <string name="native_key_protection_hardware">מוצפן במפתח שנגזר מסיסמת היישום שלך ומסוד חומרה</string>
     <!-- Row label. Its value is “App password” or “App password or biometrics”. -->
     <string name="native_key_protection_approval">אישור שינויים באמצעות</string>
-    <string name="native_password_finishing">Keyguard ישלים את עדכון הגנת המפתחות בפעם הבאה שהכספת תיפתח.</string>
+    <string name="native_password_finishing">KeyVault ישלים את עדכון הגנת המפתחות בפעם הבאה שהכספת תיפתח.</string>
     <string name="native_password_repair">עדכון הגנת המפתחות</string>
     <string name="native_password_earlier">סיסמת היישום הקודמת</string>
     <string name="native_key_protection_repair_signing_key_text">מפתח החתימה שלך עדיין משתמש בסיסמת יישום קודמת.</string>
@@ -1984,7 +1984,7 @@
     <string name="error_native_refused_no_account">החשבון אינו נמצא במכשיר זה.</string>
     <string name="error_native_refused_not_enrolled">מכשיר זה לא נוסף לכספת.</string>
     <string name="error_native_refused_stopped">מכשיר זה כבר אינו יכול לבצע שינויים בכספת.</string>
-    <string name="error_native_refused_too_old">גרסה זו של Keyguard ישנה מדי לשינוי החשבון הזה. יש לעדכן את Keyguard.</string>
+    <string name="error_native_refused_too_old">גרסה זו של KeyVault ישנה מדי לשינוי החשבון הזה. יש לעדכן את KeyVault.</string>
     <string name="error_native_refused_no_edit">יש לך הרשאת צפייה בלבד באוסף הזה.</string>
     <string name="error_native_refused_no_key">למכשיר זה אין מפתח לאוסף.</string>
     <string name="error_native_refused_item_missing">הפריט כבר לא קיים.</string>
@@ -2019,7 +2019,7 @@
     <string name="yubikey_unlock_error_failed_text">יש לנסות שוב להשתמש ב-YubiKey או לפתוח את הכספת באמצעות הסיסמה.</string>
     <string name="yubikey_slot_picker_title">באיזה חריץ של YubiKey להשתמש?</string>
     <string name="yubikey_slot_label">חריץ <xliff:g id="slot" example="2">%1$d</xliff:g></string>
-    <string name="yubikey_slot_picker_note">ברוב מפתחות YubiKey נעשה שימוש בחריץ <xliff:g id="slot" example="2">%1$d</xliff:g> לאתגר-תגובה. Keyguard יבדוק את החריץ לפני אישור ההגדרה.</string>
+    <string name="yubikey_slot_picker_note">ברוב מפתחות YubiKey נעשה שימוש בחריץ <xliff:g id="slot" example="2">%1$d</xliff:g> לאתגר-תגובה. KeyVault יבדוק את החריץ לפני אישור ההגדרה.</string>
     <string name="yubikey_slot_configured_warning">חריץ %1$d כבר מוגדר</string>
     <string name="yubikey_slot_use_existing_action">שימוש בהגדרות הקיימות</string>
     <string name="yubikey_slot_overwrite_action">החלפת תוכן החריץ</string>
@@ -2046,7 +2046,7 @@
     <string name="send_type_text">טקסט</string>
     <string name="send_type_file">קובץ</string>
     <string name="send_type_item">פריט</string>
-    <string name="send_item_content_unsupported">לא ניתן להציג את תוכן הפריט הזה ב־Keyguard</string>
+    <string name="send_item_content_unsupported">לא ניתן להציג את תוכן הפריט הזה ב־KeyVault</string>
     <string name="send_item_source_missing">הפריט המקורי לא נמצא בכספת שלך.</string>
     <string name="send_item_changed_note">הפריט השתנה לאחר ששותף. הנמענים רואים את הגרסה הקודמת.</string>
     <string name="send_item_open_action">פתיחת הפריט</string>
@@ -2113,7 +2113,7 @@
     <string name="agent_history_response_failure">נכשל</string>
     <string name="agent_history_response_vault_locked">הכספת נעולה</string>
     <string name="agent_history_response_timed_out">תם הזמן</string>
-    <!-- The client left before Keyguard answered its request -->
+    <!-- The client left before KeyVault answered its request -->
     <string name="agent_history_response_cancelled">בוטל</string>
     <string name="agent_history_unknown_caller">לקוח לא מזוהה</string>
     <string name="agent_history_unknown_key">מפתח לא מוכר</string>
@@ -2126,9 +2126,9 @@
     <string name="agent_history_details_process_id">מזהה תהליך</string>
     <!-- The vault item with the key that a request used -->
     <string name="agent_history_details_key">מפתח</string>
-    <!-- How a request reached Keyguard: the command-line tool, an MCP client or a local .env file -->
+    <!-- How a request reached KeyVault: the command-line tool, an MCP client or a local .env file -->
     <string name="agent_history_details_client">לקוח</string>
-    <!-- The name an MCP client reports for itself; Keyguard can not check it -->
+    <!-- The name an MCP client reports for itself; KeyVault can not check it -->
     <string name="agent_history_details_client_name">שם הלקוח (לא מאומת)</string>
     <string name="agent_history_details_working_directory">תיקיית עבודה</string>
     <string name="agent_history_details_error">שגיאה</string>
@@ -2143,21 +2143,21 @@
     <string name="cli_agent_history_clear_history_confirmation_title">לנקות את יומן הבקשות?</string>
     <string name="cli_agent_history_clear_history_confirmation_text">פעולה זו תסיר את כל הבקשות ביומן הזה.</string>
     <string name="agent_setup_title">הגדרת לקוח <xliff:g id="protocol" example="SSH">%1$s</xliff:g></string>
-    <string name="ssh_agent_setup_intro">יש להגדיר לקוח SSH להתחברות לסוכן ה־SSH של Keyguard, כדי לאפשר לו לבצע אימות או חתימה באמצעות המפתחות שאושרו, בלי לחשוף את נתוני המפתחות הפרטיים.</string>
+    <string name="ssh_agent_setup_intro">יש להגדיר לקוח SSH להתחברות לסוכן ה־SSH של KeyVault, כדי לאפשר לו לבצע אימות או חתימה באמצעות המפתחות שאושרו, בלי לחשוף את נתוני המפתחות הפרטיים.</string>
     <string name="ssh_agent_setup_intro_text">אימות לקוחות Git ו-SSH באמצעות מפתחות ה-SSH השמורים בכספת.</string>
-    <string name="ssh_agent_setup_step_1_title">1. הפעלת סוכן SSH ב־Keyguard</string>
+    <string name="ssh_agent_setup_step_1_title">1. הפעלת סוכן SSH ב־KeyVault</string>
     <string name="ssh_agent_setup_step_1_text">יש לפתוח את הגדרות המפתחים ולהפעיל את סוכן ה־SSH.</string>
     <string name="ssh_agent_setup_step_2_title">2. הגדרת לקוח ה־SSH</string>
-    <string name="ssh_agent_setup_step_2_text">יש להפנות את לקוח ה־SSH לנתיב ה־socket של Keyguard.</string>
+    <string name="ssh_agent_setup_step_2_text">יש להפנות את לקוח ה־SSH לנתיב ה־socket של KeyVault.</string>
     <string name="ssh_agent_setup_linux_socket_fallback_note">נתיב חלופי: יש להשתמש בו כאשר XDG_RUNTIME_DIR אינו זמין בהפעלה הנוכחית.</string>
     <string name="ssh_agent_setup_option_env_tab">משתנה סביבה</string>
     <string name="ssh_agent_setup_option_identityagent_tab">תצורה</string>
-    <string name="ssh_agent_setup_option_env_label">יש להגדיר את SSH_AUTH_SOCK לנתיב ה־socket של Keyguard.</string>
+    <string name="ssh_agent_setup_option_env_label">יש להגדיר את SSH_AUTH_SOCK לנתיב ה־socket של KeyVault.</string>
     <string name="ssh_agent_setup_option_identityagent_label">יש להגדיר את IdentityAgent בתצורת ה־SSH.</string>
     <string name="ssh_agent_setup_step_3_title">3. בדיקה</string>
     <string name="ssh_agent_setup_step_3_text">יש להריץ את הפקודות האלה באותה סביבת shell שבה הוגדר הסוכן.</string>
-    <string name="ssh_agent_setup_windows_text">Keyguard מאזין בצינור בעל שם (named pipe) של Windows. יש להגדיר את OpenSSH של Windows לשימוש בצינור הזה.</string>
-    <string name="ssh_agent_setup_android_termux_text">ב־Android, סוכן SSH של Keyguard זמין באמצעות חבילת עזר ייעודית. יש להפעיל את סוכן SSH ב־Keyguard, להתקין ולהגדיר את החבילה ולאשר בקשות כאשר לקוח SSH מתחבר.</string>
+    <string name="ssh_agent_setup_windows_text">KeyVault מאזין בצינור בעל שם (named pipe) של Windows. יש להגדיר את OpenSSH של Windows לשימוש בצינור הזה.</string>
+    <string name="ssh_agent_setup_android_termux_text">ב־Android, סוכן SSH של KeyVault זמין באמצעות חבילת עזר ייעודית. יש להפעיל את סוכן SSH ב־KeyVault, להתקין ולהגדיר את החבילה ולאשר בקשות כאשר לקוח SSH מתחבר.</string>
     <string name="ssh_agent_setup_android_termux_step_1_title">התקנת Termux</string>
     <string name="ssh_agent_setup_android_termux_step_1_text">Termux הוא יישום מסוף וסביבת Linux ל־Android.</string>
     <string name="ssh_agent_setup_android_termux_step_2_title">התקנת החבילה</string>
@@ -2168,17 +2168,17 @@
     <string name="ssh_agent_setup_android_termux_step_4_title">בדיקה</string>
     <string name="ssh_agent_setup_android_termux_step_4_text">יש להריץ את הפקודות האלה באותה סביבת shell שבה הוגדר הסוכן.</string>
     <string name="ssh_agent_setup_android_how_does_it_work_title">איך זה עובד</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_1">סוכן SSH מקבל בקשות מכלי SSH ומעביר אותן ליישום Keyguard במקום לבצע בעצמו את הפעולה הרגישה.</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_2">התקשורת מתבצעת בשני שלבים: תחילה הסוכן מאותת ליישום להתחיל הפעלה, ולאחר מכן שני הצדדים מתחברים בערוץ TCP מקומי ומחליפים הודעות מוצפנות. סוכן SSH משמש כמתווך, ויישום Keyguard מבצע את הפעולות עצמן.</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_1">סוכן SSH מקבל בקשות מכלי SSH ומעביר אותן ליישום KeyVault במקום לבצע בעצמו את הפעולה הרגישה.</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_2">התקשורת מתבצעת בשני שלבים: תחילה הסוכן מאותת ליישום להתחיל הפעלה, ולאחר מכן שני הצדדים מתחברים בערוץ TCP מקומי ומחליפים הודעות מוצפנות. סוכן SSH משמש כמתווך, ויישום KeyVault מבצע את הפעולות עצמן.</string>
     <string name="ssh_agent_setup_client_socket_note">יש להפנות את לקוח ה-SSH לסוכן הזה:</string>
     <string name="ssh_agent_setup_environment_variable_title">משתנה סביבה</string>
     <string name="ssh_agent_setup_ssh_config_title">תצורת SSH</string>
-    <string name="ssh_agent_setup_enable_step_text">יש להפעיל את סוכן SSH בהגדרות ▸ למפתחים. לאחר מכן Keyguard יאפשר גישה למפתחות דרך ה-socket הזה:</string>
+    <string name="ssh_agent_setup_enable_step_text">יש להפעיל את סוכן SSH בהגדרות ▸ למפתחים. לאחר מכן KeyVault יאפשר גישה למפתחות דרך ה-socket הזה:</string>
     <string name="ssh_agent_setup_shell_profile_hint">יש להוסיף לקובץ הפרופיל של ה-shell (למשל ~/.zshrc):</string>
     <string name="ssh_agent_setup_ssh_config_hint">לחלופין, יש להפנות את ssh לסוכן עבור כל המארחים:</string>
     <string name="ssh_agent_setup_test_connection_hint">יש להציג את רשימת המפתחות הזמינים דרך הסוכן, ולאחר מכן לנסות חיבור SSH:</string>
     <string name="agent_request_approval_sign_title">בקשת חתימה באמצעות <xliff:g id="protocol" example="SSH">%1$s</xliff:g></string>
-    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g> מבקש להשתמש במפתח <xliff:g id="protocol" example="SSH">%2$s</xliff:g> הבא כדי לחתום על נתונים:</string>
+    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g> מבקש להשתמש במפתח <xliff:g id="protocol" example="SSH">%2$s</xliff:g> הבא כדי לחתום על נתונים:</string>
     <string name="agent_request_approval_sign_message_unknown_app">יישום כלשהו מבקש להשתמש במפתח <xliff:g id="protocol" example="SSH">%1$s</xliff:g> הבא כדי לחתום על נתונים:</string>
     <string name="ssh_agent_approval_sign_text">יישום כלשהו מבקש לחתום באמצעות אחד ממפתחות ה-SSH שבכספת.</string>
     <string name="ssh_agent_approval_approve_hint">חתימה על בקשת ה-SSH באמצעות מפתח זה</string>
@@ -2202,13 +2202,13 @@
     <string name="connected_crypto_apps_last_used">שימוש אחרון</string>
     <string name="connected_crypto_apps_revoke">ביטול הרשאה</string>
     <string name="connected_crypto_apps_revoke_title">לבטל את ההרשאה של %1$s?</string>
-    <string name="connected_crypto_apps_revoke_message">יש לרשום את היישום מחדש כדי שיוכל להשתמש ב-Keyguard כספק.</string>
+    <string name="connected_crypto_apps_revoke_message">יש לרשום את היישום מחדש כדי שיוכל להשתמש ב-KeyVault כספק.</string>
     <string name="connected_crypto_apps_unknown">לא ידוע</string>
     <string name="ipc_approval_title">בקשה מיישום חיצוני</string>
     <string name="ipc_approval_auth_reason">אישור בקשה קריפטוגרפית חיצונית</string>
     <string name="ipc_approval_unavailable">תוקף בקשת האישור פג או שהיא אינה זמינה עוד.</string>
     <string name="ipc_approval_message">היישום <xliff:g id="app" example="Termux">%1$s</xliff:g> מבקש להשתמש ב-<xliff:g id="protocol" example="GPG agent">%2$s</xliff:g> כדי <xliff:g id="operation" example="encrypt a message">%3$s</xliff:g>.</string>
-    <string name="ipc_approval_registration_note">זו הבקשה הראשונה של היישום. אישור הבקשה ירשום אותו ב-Keyguard.</string>
+    <string name="ipc_approval_registration_note">זו הבקשה הראשונה של היישום. אישור הבקשה ירשום אותו ב-KeyVault.</string>
     <string name="ipc_approval_no_keys">אין מפתחות מתאימים זמינים.</string>
     <string name="ipc_approval_no_keys_continue">אין מפתחות מתאימים זמינים. ניתן להמשיך כדי לבדוק אם החותם חסר.</string>
     <string name="ipc_approval_deny">דחייה</string>
@@ -2317,7 +2317,7 @@
     <string name="vault_view_navigate_action">הוראות הגעה</string>
     <string name="vault_view_open_in_browser_action">פתיחה בדפדפן</string>
     <string name="vault_status_no_vault_title">עדיין אין כספת</string>
-    <string name="vault_setup_open_keyguard_hint">יש לפתוח את Keyguard כדי ליצור כספת.</string>
+    <string name="vault_setup_open_keyvault_hint">יש לפתוח את KeyVault כדי ליצור כספת.</string>
     <string name="vault_recents_title">אחרונים</string>
     <string name="vault_recents_description">פריטים שנפתחו לאחרונה ולעיתים קרובות</string>
     <string name="vault_view_no_item_selected_title">לא נבחר פריט</string>
@@ -2457,7 +2457,7 @@
     <string name="watchtower_item_inactive_2fa_title">אימות דו־שלבי לא פעיל</string>
     <string name="watchtower_item_inactive_2fa_text">אתרים שבהם זמין אימות דו־שלבי שטרם הוגדר.</string>
     <string name="watchtower_item_unusable_2fa_title">אימות דו־שלבי שאינו ניתן לשימוש</string>
-    <string name="watchtower_item_unusable_2fa_text">פריטים עם סיסמה חד־פעמית ש־Keyguard אינו יכול ליצור ממנה קודים.</string>
+    <string name="watchtower_item_unusable_2fa_text">פריטים עם סיסמה חד־פעמית ש־KeyVault אינו יכול ליצור ממנה קודים.</string>
     <string name="watchtower_item_inactive_passkey_title">מפתחות גישה זמינים</string>
     <string name="watchtower_item_inactive_passkey_text">אתרים שתומכים במפתחות גישה אך טרם הוגדר בהם מפתח גישה. השימוש במפתח גישה פשוט ובטוח יותר משימוש בסיסמה.</string>
     <string name="watchtower_item_incomplete_items_title">פריטים עם מידע חסר</string>
@@ -2479,7 +2479,7 @@
     <string name="watchtower_notification_new_alerts_title">התראות חדשות ממגדל השמירה</string>
     <string name="update_available_title">עדכון זמין</string>
     <!-- Describes a new release of the app: the text of the notification and of the "Update available" item at the top of Settings. The placeholder is the version, e.g. 3.8.2. -->
-    <string name="update_available_version_text">Keyguard %1$s</string>
+    <string name="update_available_version_text">KeyVault %1$s</string>
     <string name="notification_app_update_channel_name">עדכוני יישום</string>
     <string name="watchtower_alerts_header_title">התרעות חדשות ממגדל השמירה</string>
     <string name="watchtower_alerts_new_title">התרעות חדשות</string>
@@ -2509,7 +2509,7 @@
     <string name="exportaccount_format_title">פורמט</string>
     <string name="exportaccount_format_zip">ארכיון ZIP</string>
     <string name="exportaccount_format_zip_age">ארכיון ZIP + age</string>
-    <string name="exportaccount_format_zip_age_note">ייצוא הכספת כארכיון ZIP מוצפן באמצעות age. אפשר לייבא אותו אל Keyguard, או לפענח אותו באמצעות age ולחלץ את קובץ ה־ZIP.</string>
+    <string name="exportaccount_format_zip_age_note">ייצוא הכספת כארכיון ZIP מוצפן באמצעות age. אפשר לייבא אותו אל KeyVault, או לפענח אותו באמצעות age ולחלץ את קובץ ה־ZIP.</string>
     <string name="exportaccount_format_kdbx">מסד נתונים של KeePass (KDBX)</string>
     <string name="exportaccount_kdbx_password_label">סיסמת מסד הנתונים</string>
     <string name="exportaccount_format_kdbx_note">ייצוא הכספת כמסד נתונים של KeePass. התיקיות הופכות לקבוצות. ארגונים ואוספים אינם מיוצאים.</string>
@@ -2524,7 +2524,7 @@
     <string name="exportaccount_wizard_items_title">בחירת פריטים</string>
     <string name="exportaccount_wizard_items_detail">ניתן להשתמש במסננים כדי לבחור אילו פריטים לייצא.</string>
     <string name="exportaccount_wizard_password_title">הגנה על הקובץ</string>
-    <string name="exportaccount_wizard_password_detail">Keyguard מצפין את הקובץ באמצעות סיסמה זו. היא נדרשת לפתיחת הקובץ.</string>
+    <string name="exportaccount_wizard_password_detail">KeyVault מצפין את הקובץ באמצעות סיסמה זו. היא נדרשת לפתיחת הקובץ.</string>
     <string name="exportaccount_wizard_review_title">בדיקת הייצוא</string>
     <string name="exportaccount_wizard_review_detail">יש לבדוק את הבחירות ולאחר מכן לייצא את הקובץ.</string>
     <string name="exportaccount_review_attachments_enabled">מופעל, <xliff:g id="size" example="12 MB">%1$s</xliff:g></string>
@@ -2564,12 +2564,12 @@
     <string name="credential_exchange_import_error_parse">לא ניתן לקרוא את הנתונים שהתקבלו.</string>
     <string name="credential_exchange_import_error_unknown">אירעה שגיאה במהלך ייבוא הפריטים.</string>
     <string name="import_error_review_item">פריט <xliff:g id="position" example="12">%1$d</xliff:g> בסקירה</string>
-    <string name="import_error_prepare_item">Keyguard לא הצליח להכין את הפריט הזה. שום דבר לא יובא. יש לבטל את הבחירה בו ולנסות שוב.</string>
+    <string name="import_error_prepare_item">KeyVault לא הצליח להכין את הפריט הזה. שום דבר לא יובא. יש לבטל את הבחירה בו ולנסות שוב.</string>
     <string name="import_error_start">הייבוא לא התחיל. יש לחזור לחשבון ולנסות שוב.</string>
-    <string name="import_error_destination">Keyguard לא הצליח לבדוק את חשבון היעד. שום דבר לא יובא. יש לוודא שיש לך הרשאה לערוך את החשבון ולנסות שוב.</string>
-    <string name="import_error_prepare">Keyguard לא הצליח להכין את הפריטים שנבחרו. שום דבר לא יובא. כדאי לנסות לייבא פחות פריטים בכל פעם.</string>
-    <string name="import_error_folders">Keyguard לא הצליח להשלים את יצירת התיקיות. לא נשמרו פריטים. לפני שמנסים שוב, יש לבדוק אם נוצרו תיקיות חדשות בחשבון היעד.</string>
-    <string name="import_error_save_unconfirmed">Keyguard לא הצליח לוודא שהייבוא נשמר. כדי להימנע מכפילויות, יש לבדוק את חשבון היעד לפני שמנסים שוב.</string>
+    <string name="import_error_destination">KeyVault לא הצליח לבדוק את חשבון היעד. שום דבר לא יובא. יש לוודא שיש לך הרשאה לערוך את החשבון ולנסות שוב.</string>
+    <string name="import_error_prepare">KeyVault לא הצליח להכין את הפריטים שנבחרו. שום דבר לא יובא. כדאי לנסות לייבא פחות פריטים בכל פעם.</string>
+    <string name="import_error_folders">KeyVault לא הצליח להשלים את יצירת התיקיות. לא נשמרו פריטים. לפני שמנסים שוב, יש לבדוק אם נוצרו תיקיות חדשות בחשבון היעד.</string>
+    <string name="import_error_save_unconfirmed">KeyVault לא הצליח לוודא שהייבוא נשמר. כדי להימנע מכפילויות, יש לבדוק את חשבון היעד לפני שמנסים שוב.</string>
     <string name="import_success_title">הייבוא הושלם</string>
     <string name="untitled">ללא כותרת</string>
     <string name="import_header_text">יש להעביר פריטים ממנהל סיסמאות אחר. דבר לא יישמר עד שהפריטים ייבדקו והייבוא יאושר.</string>
@@ -2581,24 +2581,24 @@
     <string name="import_error_parse">הקובץ אינו ייצוא של <xliff:g id="format" example="Chrome">%1$s</xliff:g>.</string>
     <string name="import_error_too_large">הקובץ גדול מכדי לייבא.</string>
     <string name="import_error_attachment_too_large">קובץ מצורף גדול מכדי לייבא.</string>
-    <string name="import_error_attachment_unreadable">Keyguard לא הצליח לקרוא או לשמור קובץ מצורף. שום דבר לא יובא. יש לבדוק את המקור ואת שטח האחסון הפנוי, או לבטל את הבחירה בפריט ולנסות שוב.</string>
+    <string name="import_error_attachment_unreadable">KeyVault לא הצליח לקרוא או לשמור קובץ מצורף. שום דבר לא יובא. יש לבדוק את המקור ואת שטח האחסון הפנוי, או לבטל את הבחירה בפריט ולנסות שוב.</string>
     <string name="import_error_unreadable">לא ניתן היה לקרוא את הקובץ.</string>
-    <string name="import_error_premium">ייבוא פריטים דורש Keyguard Premium.</string>
+    <string name="import_error_premium">ייבוא פריטים דורש KeyVault Premium.</string>
     <string name="import_error_wrong_password">סיסמה שגויה</string>
-    <string name="import_error_unsupported_encryption">Keyguard אינו תומך בהצפנת הקובץ הזה. יש לייצא אותו שוב ללא הצפנה או בפורמט נתמך המוגן בסיסמה.</string>
+    <string name="import_error_unsupported_encryption">KeyVault אינו תומך בהצפנת הקובץ הזה. יש לייצא אותו שוב ללא הצפנה או בפורמט נתמך המוגן בסיסמה.</string>
     <string name="import_error_gpg_key_required">אין בכספת מפתח GPG שיכול לפענח את מאגר הסיסמאות הזה. יש להוסיף את המפתח הפרטי שהמאגר מוצפן עבורו כפריט מפתח GPG, ואז לנסות שוב.</string>
     <string name="import_error_gpg_key_required_recipients">אין בכספת מפתח GPG שיכול לפענח את מאגר הסיסמאות הזה. יש להוסיף את המפתח הפרטי שהמאגר מוצפן עבורו כפריט מפתח GPG, ואז לנסות שוב. המאגר מוצפן עבור: <xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
     <string name="import_password_text">הייצוא של <xliff:g id="format" example="Bitwarden">%1$s</xliff:g> מוגן בסיסמה. יש להזין את הסיסמה שהוגדרה בעת הייצוא.</string>
-    <string name="import_source_backup_section">גיבוי Keyguard</string>
+    <string name="import_source_backup_section">גיבוי KeyVault</string>
     <string name="import_key_file_password_text">מסד הנתונים של <xliff:g id="format" example="KeePass">%1$s</xliff:g> נעול. יש להזין את הסיסמה שלו, לבחור את קובץ המפתח שלו, או את שניהם.</string>
     <string name="import_error_wrong_password_or_key_file">סיסמה או קובץ מפתח שגויים</string>
     <string name="import_backup_password_text">הגיבוי מוצפן. הזן את סיסמת הגיבוי.</string>
     <string name="import_backup_snapshots_text">בחר את תמונת המצב לייבוא.</string>
     <string name="import_backup_empty_label">בתמונת המצב אין פריטים שניתן לייבא.</string>
-    <string name="import_backup_error_not_found">במיקום הזה אין גיבוי של Keyguard.</string>
+    <string name="import_backup_error_not_found">במיקום הזה אין גיבוי של KeyVault.</string>
     <string name="import_backup_error_access_denied">המיקום דחה את פרטי הכניסה או שלל גישה.</string>
     <string name="import_backup_error_unreachable">לא ניתן היה להגיע למיקום.</string>
-    <string name="import_backup_error_unreadable">לא ניתן היה לקרוא את הגיבוי. ייתכן שהוא פגום, או שנוצר בגרסה חדשה יותר של Keyguard.</string>
+    <string name="import_backup_error_unreadable">לא ניתן היה לקרוא את הגיבוי. ייתכן שהוא פגום, או שנוצר בגרסה חדשה יותר של KeyVault.</string>
     <string name="import_backup_error_empty">בגיבוי אין תמונות מצב.</string>
     <string name="import_source_authenticator_section">יישום אימות</string>
     <string name="import_source_google_authenticator_text">יש לסרוק את קודי ה־QR של ייצוא.</string>
@@ -2627,7 +2627,7 @@
     <string name="account_not_found_title">החשבון לא נמצא</string>
     <string name="account_actions_title">פעולות בחשבון</string>
     <string name="team_header_title">הצוות שמאחורי היישום</string>
-    <string name="team_artem_whoami_text">אני מהנדס תוכנה מאוקראינה. אני מתמחה בעיצוב ובפיתוח יישומים.</string>
+    <string name="team_wafy_whoami_text">Indie developer building KeyVault.</string>
     <string name="team_follow_me_section">מעקב אחריי</string>
     <string name="settingssearch_header_title">חיפוש</string>
     <string name="settingssearch_header_subtitle">הגדרות</string>
@@ -2663,7 +2663,7 @@
     <string name="settings_other_header_title">אחר</string>
     <string name="settings_permissions_header_title">הרשאות</string>
     <string name="settings_security_header_title">אבטחה</string>
-    <string name="settings_subscriptions_header_title">Keyguard Premium</string>
+    <string name="settings_subscriptions_header_title">KeyVault Premium</string>
     <string name="settings_developer_header_title">למפתחים</string>
     <string name="settings_watchtower_header_title">מגדל השמירה</string>
     <string name="settings_automatic_backups_header_title">גיבויים</string>
@@ -2686,7 +2686,7 @@
     <string name="menu_bar_status_unlocked">פתוחה</string>
     <string name="menu_bar_status_locked">נעולה</string>
     <string name="menu_bar_status_set_up">נדרשת הגדרה</string>
-    <string name="menu_bar_unlock_vault_hint">כדי לפתוח את הכספת, יש לפתוח את Keyguard.</string>
+    <string name="menu_bar_unlock_vault_hint">כדי לפתוח את הכספת, יש לפתוח את KeyVault.</string>
     <string name="menu_bar_search_hint">יש להקליד כדי למצוא פרטי כניסה, ואז להעתיק את הסיסמה.</string>
     <string name="menu_bar_search_no_matches_text">אין תוצאות התואמות ל־"%s".</string>
     <string name="menu_bar_generate_password_hint">יצירת סיסמה חזקה והעתקתה</string>
@@ -2701,7 +2701,7 @@
     <string name="pref_item_security_text">ביומטריה, שינוי סיסמה, זמן המתנה לנעילת הכספת</string>
     <string name="pref_item_developer_title">למפתחים</string>
     <string name="pref_item_developer_text">סוכן SSH</string>
-    <string name="pref_item_subscription_title">Keyguard Premium</string>
+    <string name="pref_item_subscription_title">KeyVault Premium</string>
     <string name="pref_item_subscription_text">פתיחת תכונות ותמיכה בפיתוח היישום</string>
     <string name="pref_item_watchtower_title">מגדל השמירה</string>
     <string name="pref_item_watchtower_text">שירותים שנפרצו, סיסמאות פגיעות</string>
@@ -2717,7 +2717,7 @@
     <string name="pref_item_behavior_desktop_text">הפעלה, חלון וקיצורי דרך</string>
     <string name="pref_item_behavior_mobile_text">קישורים ומסך</string>
     <string name="pref_item_behavior_portable_text">מזעור בעת העתקה, קיצורי מקשים והקלדה אוטומטית</string>
-    <string name="pref_item_appearance_restart_note">השינוי ייכנס לתוקף לאחר הפעלה מחדש של Keyguard.</string>
+    <string name="pref_item_appearance_restart_note">השינוי ייכנס לתוקף לאחר הפעלה מחדש של KeyVault.</string>
     <string name="pref_item_dev_title">פיתוח</string>
     <string name="pref_item_dev_text">הגדרות בדיקה לצורכי פיתוח</string>
     <string name="pref_item_debug_premium_title">אילוץ מצב Premium</string>
@@ -2748,7 +2748,7 @@
     <string name="pref_item_automatic_backups_status_upgrade_pending_text">שדרוג הצפנת הגיבוי הופסק. הפעל את השדרוג שוב כדי להשלים אותו.</string>
     <string name="pref_item_automatic_backups_status_skipped_title">בוצע דילוג על הגיבוי האחרון</string>
     <string name="pref_item_automatic_backups_status_skipped_text">%1$s</string>
-    <string name="pref_item_automatic_backups_status_first_pending">הגיבוי הראשון ממתין. יש להשאיר את Keyguard פתוח ולא נעול עד שהגיבוי יסתיים.</string>
+    <string name="pref_item_automatic_backups_status_first_pending">הגיבוי הראשון ממתין. יש להשאיר את KeyVault פתוח ולא נעול עד שהגיבוי יסתיים.</string>
     <string name="pref_item_automatic_backups_status_never_title">עדיין אין גיבוי</string>
     <string name="pref_item_automatic_backups_status_never_text">יש להגדיר גיבויים אוטומטיים, ואז להפעיל את הגיבוי הראשון ידנית או להמתין לשינויים בכספת.</string>
     <string name="pref_item_automatic_backups_status_reason_vault_locked">הכספת הייתה נעולה.</string>
@@ -2776,7 +2776,7 @@
     <string name="pref_item_automatic_backups_unsupported_title">פלטפורמה לא נתמכת</string>
     <string name="pref_item_automatic_backups_unsupported_text">גיבויים אוטומטיים זמינים ב־Android, במחשבים שולחניים, ב־macOS וב־iOS.</string>
     <string name="pref_item_automatic_backups_enable_button">הפעלת גיבויים</string>
-    <string name="pref_item_automatic_backups_setup_intro">הגיבויים שומרים תמונות מצב של הכספת במיקום לבחירתך. Keyguard יוצר אותן כשיש שינויים בכספת, וניתן ליצור תמונת מצב ידנית בכל עת.</string>
+    <string name="pref_item_automatic_backups_setup_intro">הגיבויים שומרים תמונות מצב של הכספת במיקום לבחירתך. KeyVault יוצר אותן כשיש שינויים בכספת, וניתן ליצור תמונת מצב ידנית בכל עת.</string>
     <string name="pref_item_automatic_backups_details_321_title">כלל הגיבוי 3-2-1</string>
     <string name="pref_item_automatic_backups_details_321_text">יש לשמור לפחות שלושה עותקים של נתוני הכספת: הכספת הפעילה ושני גיבויים. יש לאחסן את העותקים בשני מקומות בלתי תלויים או בשני סוגי אחסון לפחות, ולשמור עותק אחד מחוץ למכשיר הזה או באתר אחר. תיקייה מסונכרנת יכולה לעזור, אך אין להסתמך עליה כגיבוי היחיד, כי גם מחיקות, שיבוש נתונים ושינויים לא רצויים עלולים להסתנכרן.</string>
     <string name="pref_item_automatic_backups_details_321_three">כספת פעילה ושני גיבויים</string>
@@ -2785,7 +2785,7 @@
     <string name="pref_item_automatic_backups_details_repository_structure_title">מבנה המאגר</string>
     <string name="pref_item_automatic_backups_details_repository_structure_text">מאגרים מוצפנים משתמשים ב־age עבור מטא־נתונים ואינדקסים, וב־ZIP AES-256 עבור תמונות מצב וגושי נתונים. יש לפענח את repo.zip.age באמצעות סיסמת הגיבוי בכל כלי age ואז לחלץ אותו; הקובץ repo.json שומר את מפתח האינדקס בשדה keys.index. יש לפענח באמצעות מפתח זה את הקובץ העדכני ביותר indexes/*.zip.age. האינדקס מפנה לכל ארכיון snapshots/*.zip ו־blobs/**/*.zip ושומר את סיסמת ה־ZIP שלו בשדה encryption.keyBase64. הקובץ repo.zip הוא קובץ סימון ללא מפתחות. מאגרים ישנים יותר משתמשים ב־ZIP AES-256 בכל המבנה: יש לפתוח את repo.zip ואת indexes/*.zip באמצעות סיסמת הגיבוי. אם לא הוגדרה סיסמת גיבוי, הקבצים האלה הם ארכיוני ZIP רגילים.</string>
     <string name="pref_item_automatic_backups_details_retention_title">מדיניות שמירת תמונות מצב</string>
-    <string name="pref_item_automatic_backups_details_retention_text">תמונות המצב נשמרות לפי קבוצות זמן, כך שההיסטוריה אינה רק רצף של תמונות המצב האחרונות. Keyguard שומר את תמונת המצב החדשה ביותר, ואז מעדיף נקודות גיבוי יומיות מהשבוע האחרון ונקודות גיבוי שבועיות מהחודש האחרון; המקומות שנותרו מוקצים לתמונות המצב החדשות ביותר שזמינות.</string>
+    <string name="pref_item_automatic_backups_details_retention_text">תמונות המצב נשמרות לפי קבוצות זמן, כך שההיסטוריה אינה רק רצף של תמונות המצב האחרונות. KeyVault שומר את תמונת המצב החדשה ביותר, ואז מעדיף נקודות גיבוי יומיות מהשבוע האחרון ונקודות גיבוי שבועיות מהחודש האחרון; המקומות שנותרו מוקצים לתמונות המצב החדשות ביותר שזמינות.</string>
     <string name="pref_item_automatic_backups_details_sync_title">סנכרון בענן</string>
     <string name="pref_item_automatic_backups_details_sync_text">יש לסנכרן את תיקיית הגיבוי כולה. יש להשתמש באותה סיסמת גיבוי בכל מכשיר שקורא ארכיונים מוצפנים.</string>
     <string name="pref_item_automatic_backups_location_title">מיקום הגיבוי</string>
@@ -2805,10 +2805,10 @@
     <string name="pref_item_automatic_backups_retention_label">מדיניות שמירה</string>
     <string name="pref_item_automatic_backups_retention_prune_note">תמונות מצב ישנות מעבר למספר זה נמחקות. הערך אפס משאיר את כולן.</string>
     <string name="pref_item_automatic_backups_disable_title">כיבוי הגיבויים האוטומטיים</string>
-    <string name="pref_item_automatic_backups_disable_message">פעולה זו מכבה רק גיבויים אוטומטיים עתידיים. היא מסירה מ־Keyguard את הגדרת התיקייה המקומית, הסיסמה והבחירה אם לכלול קבצים מצורפים. מאגר הגיבויים הקיים והקבצים שבתיקייה אינם נמחקים.</string>
+    <string name="pref_item_automatic_backups_disable_message">פעולה זו מכבה רק גיבויים אוטומטיים עתידיים. היא מסירה מ־KeyVault את הגדרת התיקייה המקומית, הסיסמה והבחירה אם לכלול קבצים מצורפים. מאגר הגיבויים הקיים והקבצים שבתיקייה אינם נמחקים.</string>
     <string name="pref_item_automatic_backups_disable_action">השבתה…</string>
     <string name="pref_item_automatic_backups_upgrade_title">שדרוג הצפנת הגיבוי</string>
-    <string name="pref_item_automatic_backups_upgrade_message">הפסק גיבויים במכשירים אחרים ועדכן תחילה את Keyguard בכולם. גרסאות ישנות יותר לא יוכלו לפתוח את המאגר ששודרג. השדרוג מעביר את מטא־נתוני המאגר ואת האינדקסים העתידיים להצפנת age; אינדקסים, תמונות מצב וקבצים מצורפים קיימים נשמרים. אינדקסים ישנים נשארים בהגנה חלשה יותר, ולכן מי שיפצח את סיסמת הגיבוי דרכם יוכל לפענח גם את הארכיונים החדשים. אם התהליך יופסק, הפעל את השדרוג שוב.</string>
+    <string name="pref_item_automatic_backups_upgrade_message">הפסק גיבויים במכשירים אחרים ועדכן תחילה את KeyVault בכולם. גרסאות ישנות יותר לא יוכלו לפתוח את המאגר ששודרג. השדרוג מעביר את מטא־נתוני המאגר ואת האינדקסים העתידיים להצפנת age; אינדקסים, תמונות מצב וקבצים מצורפים קיימים נשמרים. אינדקסים ישנים נשארים בהגנה חלשה יותר, ולכן מי שיפצח את סיסמת הגיבוי דרכם יוכל לפענח גם את הארכיונים החדשים. אם התהליך יופסק, הפעל את השדרוג שוב.</string>
     <string name="pref_item_nav_items_title">פריטי ניווט</string>
     <string name="pref_item_nav_label_title">הצגת תוויות על כפתורי הניווט</string>
     <string name="pref_item_nav_label_short_title">הצגת תוויות ניווט</string>
@@ -2858,7 +2858,7 @@
     <string name="pref_item_open_links_in_external_browser_title">פתיחת קישורים בדפדפן חיצוני</string>
     <string name="pref_item_close_to_tray_title">סגירה למגש המערכת</string>
     <!-- Shown under Close to system tray while it is off, above the list of services that are turned on -->
-    <string name="pref_item_close_to_tray_services_text">סגירת החלון סוגרת את Keyguard ועוצרת שירותים אלה עד שתפתח אותו שוב.</string>
+    <string name="pref_item_close_to_tray_services_text">סגירת החלון סוגרת את KeyVault ועוצרת שירותים אלה עד שתפתח אותו שוב.</string>
     <string name="pref_item_close_to_menu_bar_title">סגירה לשורת התפריטים</string>
     <string name="pref_item_minimize_on_copy_title">מזעור בעת העתקה</string>
     <string name="pref_item_ui_scale_title">קנה המידה של הממשק</string>
@@ -2988,7 +2988,7 @@
     <string name="pref_item_agent_status_failed">נכשל</string>
     <string name="pref_item_agent_approval_window_title">זכירת אישורים לשימוש במפתחות</string>
     <string name="pref_item_agent_local_storage_title">אחסון מקומי</string>
-    <string name="pref_item_agent_local_storage_text">כאשר סוכן <xliff:g id="protocol" example="SSH">%1$s</xliff:g> מופעל, Keyguard שומר עותק לא מוצפן של המפתחות הציבוריים בדיסק כדי שלקוחות יוכלו להציג את המפתחות כשהכספת נעולה. המפתחות הפרטיים אינם נחשפים לעולם; שמות המפתחות נשמרים רק אם מפעילים את האפשרות המתאימה.</string>
+    <string name="pref_item_agent_local_storage_text">כאשר סוכן <xliff:g id="protocol" example="SSH">%1$s</xliff:g> מופעל, KeyVault שומר עותק לא מוצפן של המפתחות הציבוריים בדיסק כדי שלקוחות יוכלו להציג את המפתחות כשהכספת נעולה. המפתחות הפרטיים אינם נחשפים לעולם; שמות המפתחות נשמרים רק אם מפעילים את האפשרות המתאימה.</string>
     <string name="pref_item_agent_display_key_names_title">הצגת שמות המפתחות לפני פתיחת הכספת</string>
     <string name="pref_item_agent_display_key_names_note">עותק לא מוצפן של שם הפריט יישמר באופן מקומי</string>
     <string name="pref_item_ssh_agent_bookmarks_config_title">יצירת תצורת SSH למארחים שבסימניות</string>
@@ -3013,7 +3013,7 @@
     <string name="pref_item_agent_history_retention_title">מחיקת יומני בקשות לאחר</string>
     <string name="pref_item_agent_history_retention_note">חל על יומני הבקשות של סוכן SSH, סוכן GPG ושורת הפקודה.</string>
     <string name="pref_item_ssh_agent_enable_title">הפעלת סוכן SSH</string>
-    <string name="pref_item_ssh_agent_description">Keyguard מספק את מפתחות ה־SSH שבכספת לכלי ssh/git. כל חתימה דורשת אישור ממך.</string>
+    <string name="pref_item_ssh_agent_description">KeyVault מספק את מפתחות ה־SSH שבכספת לכלי ssh/git. כל חתימה דורשת אישור ממך.</string>
     <string name="pref_item_license_key_title">קישור אסימון זכאות קיים</string>
     <string name="pref_item_license_key_field_label">אסימון זכאות</string>
     <string name="pref_item_license_key_message_redeemed">אסימון הזכאות קושר בהצלחה</string>
@@ -3053,7 +3053,7 @@
     <string name="pref_item_auto_unlock_method_title">בקשה אוטומטית של</string>
     <string name="pref_item_auto_unlock_method_text">בחירת השיטה שתופעל עם פתיחת מסך הנעילה. בחר “ללא” כדי לפתוח ידנית.</string>
     <string name="pref_item_auto_unlock_fallback_title">חזרה לפתיחה ביומטרית</string>
-    <string name="pref_item_auto_unlock_fallback_text">בקשת אימות ביומטרי אם Keyguard אינו מזהה מפתח USB יחיד עבור השיטה שנבחרה.</string>
+    <string name="pref_item_auto_unlock_fallback_text">בקשת אימות ביומטרי אם KeyVault אינו מזהה מפתח USB יחיד עבור השיטה שנבחרה.</string>
     <string name="pref_item_yubikey_unlock_title">פתיחה באמצעות YubiKey</string>
     <string name="pref_item_yubikey_unlock_text_on_slot_n">מוגדר לשימוש בחריץ <xliff:g id="slot_number" example="1">%1$s</xliff:g></string>
     <string name="pref_item_yubikey_unlock_provision_slot_title">הגדרת חריץ</string>
@@ -3061,7 +3061,7 @@
     <string name="pref_item_yubikey_unlock_confirm_title">להגדיר חריץ ב-YubiKey?</string>
     <string name="pref_item_yubikey_unlock_confirm_message_empty">להגדיר את חריץ <xliff:g id="slot_number" example="1">%1$s</xliff:g> לפתיחת הכספת?</string>
     <string name="pref_item_yubikey_unlock_confirm_message_configured">חריץ <xliff:g id="slot_number" example="1">%1$s</xliff:g> כבר מוגדר. הגדרה מחדש תחליף את הגדרות החריץ הנוכחיות.</string>
-    <string name="pref_item_yubikey_unlock_note">ניתן לפתוח את הכספת בנגיעה במפתח YubiKey שהוגדר לאימות מסוג אתגר-תגובה ב־HMAC-SHA1. Keyguard יכול להגדיר חריץ פנוי או להשתמש בחריץ שהוגדר באמצעות YubiKey Manager.</string>
+    <string name="pref_item_yubikey_unlock_note">ניתן לפתוח את הכספת בנגיעה במפתח YubiKey שהוגדר לאימות מסוג אתגר-תגובה ב־HMAC-SHA1. KeyVault יכול להגדיר חריץ פנוי או להשתמש בחריץ שהוגדר באמצעות YubiKey Manager.</string>
     <!--
         A title of the system popup that asks a user to use his biometric to later
         be able to use it to unlock the vault. -->
@@ -3073,15 +3073,15 @@
     <string name="pref_item_autofill_service_text">שימוש במנגנון המילוי האוטומטי של Android לסיוע במילוי פרטי כניסה ביישומים אחרים במכשיר</string>
     <string name="pref_item_autofill_service_xiaomi_permission_note">בחלק ממכשירי Xiaomi יש להעניק ידנית את ההרשאה "הצגת חלונות קופצים בזמן פעולה ברקע". יש לפתוח את ההגדרות ולוודא שההרשאה ניתנה.</string>
     <string name="pref_item_autofill_service_browser_autofill_v2_title">שירותי מילוי אוטומטי של צד שלישי בדפדפנים</string>
-    <string name="pref_item_autofill_service_browser_autofill_v2_text">יש להפעיל מילוי אוטומטי של צד שלישי בכל אחד מהדפדפנים שברשימה כדי לאפשר ל־Keyguard למלא בהם פרטי כניסה.</string>
+    <string name="pref_item_autofill_service_browser_autofill_v2_text">יש להפעיל מילוי אוטומטי של צד שלישי בכל אחד מהדפדפנים שברשימה כדי לאפשר ל־KeyVault למלא בהם פרטי כניסה.</string>
     <string name="pref_item_autofill_service_browser_autofill_settings_error">פתיחת הגדרות המילוי האוטומטי בדפדפן נכשלה</string>
     <string name="pref_item_autofill_service_enable_action">הפעלת מילוי אוטומטי</string>
-    <string name="pref_item_autofill_service_enabled_text">Keyguard מופעל למילוי אוטומטי.</string>
-    <string name="pref_item_autofill_service_disabled_text">יש להפעיל את Keyguard כדי למלא סיסמאות, מפתחות גישה וקודי אימות ביישומים אחרים.</string>
+    <string name="pref_item_autofill_service_enabled_text">KeyVault מופעל למילוי אוטומטי.</string>
+    <string name="pref_item_autofill_service_disabled_text">יש להפעיל את KeyVault כדי למלא סיסמאות, מפתחות גישה וקודי אימות ביישומים אחרים.</string>
     <string name="pref_item_autofill_service_updating_text">הצעות המילוי האוטומטי מתעדכנות…</string>
     <string name="pref_item_autofill_service_current_text">הצעות המילוי האוטומטי מעודכנות.</string>
-    <string name="pref_item_autofill_service_index_failed_text">לא ניתן לעדכן את הצעות המילוי האוטומטי. יש לפתוח את Keyguard ולנסות שוב.</string>
-    <string name="pref_item_autofill_service_locked_text">יש לפתוח את Keyguard כדי לעדכן את הצעות המילוי האוטומטי.</string>
+    <string name="pref_item_autofill_service_index_failed_text">לא ניתן לעדכן את הצעות המילוי האוטומטי. יש לפתוח את KeyVault ולנסות שוב.</string>
+    <string name="pref_item_autofill_service_locked_text">יש לפתוח את KeyVault כדי לעדכן את הצעות המילוי האוטומטי.</string>
     <string name="pref_item_autofill_service_refresh_action">רענון ההצעות</string>
     <string name="pref_item_autofill_service_open_settings_action">פתיחת הגדרות המילוי האוטומטי</string>
     <string name="pref_item_autofill_auto_copy_otp_title">העתקה אוטומטית של סיסמאות חד־פעמיות</string>
@@ -3091,10 +3091,10 @@
     <string name="pref_item_autofill_locked_suggestions_text">שומר במכשיר זה, מחוץ לכספת, שמות של פרטי כניסה, שמות משתמש מוסתרים חלקית, סימון מועדפים ונתוני התאמה ליישומים או לאתרים. יש לפתוח את הנעילה כדי למלא.</string>
     <string name="pref_item_autofill_inline_suggestions_title">הצעות משולבות</string>
     <string name="pref_item_autofill_inline_suggestions_text">שילוב הצעות מילוי אוטומטי ישירות במקלדות תואמות</string>
-    <!-- Keyguard keyboard, Android: the name of Keyguard's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
-    <string name="pref_item_autofill_keyboard_title">מקלדת Keyguard</string>
+    <!-- KeyVault keyboard, Android: the name of KeyVault's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
+    <string name="pref_item_autofill_keyboard_title">מקלדת KeyVault</string>
     <string name="pref_item_autofill_keyboard_move_to_next_field_title">מעבר לשדה הבא לאחר המילוי</string>
-    <!-- Keyguard keyboard: "Next" is the action key of the field, as on a regular keyboard -->
+    <!-- KeyVault keyboard: "Next" is the action key of the field, as on a regular keyboard -->
     <string name="pref_item_autofill_keyboard_move_to_next_field_text">לאחר מילוי שדה עם פעולת “הבא”, עובר לשדה הבא</string>
     <string name="pref_item_autofill_keyboard_switch_back_title">חזרה לאחר מילוי הסיסמה</string>
     <string name="pref_item_autofill_keyboard_switch_back_text">חוזר למקלדת שלך לאחר מילוי הסיסמה, אלא אם בפריט יש סיסמה חד־פעמית</string>
@@ -3121,21 +3121,21 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">בעת מילוי אוטומטי של פריט כניסה הכולל סיסמה חד־פעמית, תוצג התראה עם קוד האימות לפחות למשך הזמן שהוגדר</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">אף פעם</string>
     <string name="pref_item_clipboard_notification_settings_title">הגדרות התראות של סיסמה חד־פעמית</string>
-    <string name="pref_item_premium_membership_title">על החברות ב־Keyguard</string>
+    <string name="pref_item_premium_membership_title">על החברות ב־KeyVault</string>
     <string name="pref_item_premium_membership_text">Premium מעניק גישה לתכונות נוספות ומממן את פיתוח היישום. תודה על התמיכה! ❤️</string>
     <string name="pref_item_premium_membership_section_subscriptions_title">מינויים</string>
     <string name="pref_item_premium_membership_section_subscriptions_note">המינוי יתחדש 24 שעות לפני תום תוקפו, וחשבון Google Play יחויב אוטומטית במועד זה. ניתן להפעיל או להשבית את החידוש האוטומטי ולבטל את המינוי בכל עת ב־Google Play. אם זהו המינוי הראשון, ייתכן שתהיה זכאות לתקופת ניסיון בחינם. ביטול לפני סיום תקופת הניסיון ימנע חיוב.</string>
     <string name="pref_item_premium_membership_section_products_title">מוצרים</string>
     <string name="pref_item_premium_membership_failed_to_load_subscriptions">טעינת רשימת המינויים נכשלה</string>
     <string name="pref_item_premium_membership_failed_to_load_products">טעינת רשימת המוצרים נכשלה</string>
-    <string name="pref_item_premium_membership_active_title">Keyguard Premium פעיל</string>
+    <string name="pref_item_premium_membership_active_title">KeyVault Premium פעיל</string>
     <string name="pref_item_premium_membership_benefit_create_edit_items">יצירה ועריכה של פריטים בכספת</string>
     <string name="pref_item_premium_membership_benefit_multiple_accounts">שימוש במספר חשבונות</string>
     <string name="pref_item_premium_membership_benefit_support_development">תמיכה בפיתוח עצמאי</string>
     <string name="pref_item_premium_membership_footer">מינוי או רכישה חד־פעמית מעניקים גישה לכל התכונות. רכישה לכל החיים היא בתשלום יחיד.</string>
     <string name="pref_item_premium_membership_direct_note">גרסה זו כוללת את כל תכונות Premium.</string>
     <string name="pref_item_premium_membership_included_note">מסיבות היסטוריות, גרסה זו כוללת חלק מתכונות Premium.</string>
-    <string name="pref_item_premium_membership_relay_note">עריכת המאגר וריבוי חשבונות כלולים. כדי לקשר מכשירים דרך שרת הממסר של Keyguard, רכוש רישיון או קשר אסימון זכאות קיים.</string>
+    <string name="pref_item_premium_membership_relay_note">עריכת המאגר וריבוי חשבונות כלולים. כדי לקשר מכשירים דרך שרת הממסר של KeyVault, רכוש רישיון או קשר אסימון זכאות קיים.</string>
     <string name="pref_item_premium_membership_buy_license_title">רכישת רישיון</string>
     <string name="pref_item_premium_status_active">פעיל</string>
     <string name="pref_item_premium_status_free_trial_n">תקופת ניסיון בחינם למשך <xliff:g id="period" example="1 month">%1$s</xliff:g></string>
@@ -3148,7 +3148,7 @@
     <string name="premium_purchase_product_unavailable_text">רכישות מסוימות אינן זמינות. יש לנסות שוב מאוחר יותר.</string>
     <string name="premium_purchase_unverified_text">לא ניתן לאמת את הרכישה. יש לנסות לשחזר רכישות.</string>
     <string name="premium_purchase_failed_text">לא ניתן להשלים את הפעולה. יש לנסות שוב.</string>
-    <string name="premium_purchase_success_text">Keyguard Premium פעיל.</string>
+    <string name="premium_purchase_success_text">KeyVault Premium פעיל.</string>
     <string name="premium_purchase_pending_text">הרכישה ממתינה לאישור. Premium יופעל לאחר האישור.</string>
     <string name="premium_purchase_restore_empty_text">לא נמצאו רכישות פעילות עבור חשבון Apple זה.</string>
     <string name="premium_purchase_restore_success_text">הרכישות שוחזרו.</string>
@@ -3174,7 +3174,7 @@
     <string name="pref_item_gpg_keyserver_url_text">השרת המשמש לאיתור ולרענון של מפתחות GPG ציבוריים</string>
     <string name="pref_item_gpg_keyserver_protocol_title">פרוטוקול שרת המפתחות</string>
     <string name="pref_item_gpg_keyserver_auto_refresh_title">רענון אוטומטי של מפתחות ציבוריים</string>
-    <string name="pref_item_gpg_keyserver_auto_refresh_note">כשהיישום פעיל והכספת פתוחה, Keyguard פונה לשרת מפתחות ה־GPG שהוגדר, במרווח הזמן שנבחר, באמצעות טביעת האצבע של כל פריט GPG שמכיל מפתח ציבורי בלבד. אם נמצא מפתח ציבורי תואם, Keyguard מעדכן את המפתח הציבורי השמור, את מטא־נתוני המפתח ואת מצב שרת המפתחות.</string>
+    <string name="pref_item_gpg_keyserver_auto_refresh_note">כשהיישום פעיל והכספת פתוחה, KeyVault פונה לשרת מפתחות ה־GPG שהוגדר, במרווח הזמן שנבחר, באמצעות טביעת האצבע של כל פריט GPG שמכיל מפתח ציבורי בלבד. אם נמצא מפתח ציבורי תואם, KeyVault מעדכן את המפתח הציבורי השמור, את מטא־נתוני המפתח ואת מצב שרת המפתחות.</string>
     <string name="pref_item_gpg_keyserver_refresh_interval_title">מרווח בין רענונים</string>
     <string name="theme_dark">כהה</string>
     <string name="theme_light">בהיר</string>
@@ -3183,7 +3183,7 @@
     <string name="nav_animation_crossfade">מעבר בעמעום</string>
     <string name="font_atkinson_hyperlegible_text">פותח במיוחד כדי להקל על הקריאה עבור אנשים עם ראייה ירודה ולשפר את ההבנה</string>
     <string name="feat_header_title">סקירת התכונות</string>
-    <string name="feat_keyguard_premium_label">Keyguard Premium</string>
+    <string name="feat_keyvault_premium_label">KeyVault Premium</string>
     <string name="feat_item_multiple_accounts_title">חשבונות מרובים</string>
     <string name="feat_item_multiple_accounts_text">כניסה לכמה חשבונות בו־זמנית.</string>
     <string name="feat_item_two_way_sync_title">סנכרון דו־כיווני</string>
@@ -3225,7 +3225,7 @@
     <string name="feat_item_export_text">ייצוא נתוני הכספת, כולל קבצים מצורפים.</string>
     <string name="datasafety_header_title">בטיחות הנתונים</string>
     <string name="datasafety_local_section">נתונים מקומיים</string>
-    <string name="datasafety_local_text">הנתונים המקומיים כוללים הורדות, הגדרות משתמש וכספת. הם נשמרים באחסון הפנימי של המכשיר, והגישה אליו מוגבלת למערכת Android ול־Keyguard.</string>
+    <string name="datasafety_local_text">הנתונים המקומיים כוללים הורדות, הגדרות משתמש וכספת. הם נשמרים באחסון הפנימי של המכשיר, והגישה אליו מוגבלת למערכת Android ול־KeyVault.</string>
     <string name="datasafety_local_downloads_section">הורדות</string>
     <string name="datasafety_local_settings_section">הגדרות משתמש</string>
     <string name="datasafety_local_settings_note">הגדרות המשתמש מוצפנות באמצעות מפתח ייחודי למכשיר.</string>
@@ -3271,23 +3271,23 @@
     <string name="s3_settings_path_style_text">ממקם את שם הדלי בנתיב כתובת ה־URL במקום בשם המארח. רוב השרתים באירוח עצמי זקוקים לכך.</string>
     <string name="s3_picker_header_title">עיון בדלי S3</string>
     <string name="google_drive_settings_header_title">Google Drive</string>
-    <string name="google_drive_settings_note">Keyguard רואה ב-Google Drive רק קבצים ותיקיות שיצר בעצמו, וקבצים שנבחרו עבורו במפורש.</string>
+    <string name="google_drive_settings_note">KeyVault רואה ב-Google Drive רק קבצים ותיקיות שיצר בעצמו, וקבצים שנבחרו עבורו במפורש.</string>
     <string name="google_drive_settings_sign_in">כניסה ל-Google Drive</string>
     <string name="google_drive_settings_switch_account">החלפת חשבון</string>
-    <string name="google_drive_settings_folder_note">אם התיקייה לא קיימת, Keyguard יוצר אותה ישירות ב״האחסון שלי״.</string>
+    <string name="google_drive_settings_folder_note">אם התיקייה לא קיימת, KeyVault יוצר אותה ישירות ב״האחסון שלי״.</string>
     <string name="google_drive_settings_folder_required">יש להזין שם תיקייה.</string>
-    <string name="google_drive_settings_folder_default_backups">גיבויי Keyguard</string>
-    <string name="google_drive_settings_folder_default_databases">Keyguard</string>
-    <string name="google_drive_settings_folders_title">תיקיות ש-Keyguard יצר</string>
-    <string name="google_drive_settings_folders_empty">Keyguard עדיין לא יצר תיקיות.</string>
-    <string name="google_drive_settings_databases_title">מסדי נתונים ש-Keyguard יכול לפתוח</string>
+    <string name="google_drive_settings_folder_default_backups">גיבויי KeyVault</string>
+    <string name="google_drive_settings_folder_default_databases">KeyVault</string>
+    <string name="google_drive_settings_folders_title">תיקיות ש-KeyVault יצר</string>
+    <string name="google_drive_settings_folders_empty">KeyVault עדיין לא יצר תיקיות.</string>
+    <string name="google_drive_settings_databases_title">מסדי נתונים ש-KeyVault יכול לפתוח</string>
     <string name="google_drive_settings_databases_empty">אין כאן עדיין מסדי נתונים. אפשר לבחור אחד מ-Google Drive או ליצור חדש.</string>
     <string name="google_drive_settings_pick_file">בחירה מ-Google Drive</string>
     <string name="google_drive_settings_pick_file_text">פתיחת מסד נתונים שנוצר באפליקציה אחרת</string>
     <string name="google_drive_settings_picker_waiting">יש להמשיך בדפדפן</string>
     <string name="google_drive_picker_title">בחירת מסד נתונים של KeePass</string>
     <string name="google_drive_picker_loading">פתיחת Google Drive…</string>
-    <string name="google_drive_picker_failed">Google Drive לא הצליח להציג את בורר הקבצים שלו. יש לחזור אל Keyguard ולנסות שוב.</string>
+    <string name="google_drive_picker_failed">Google Drive לא הצליח להציג את בורר הקבצים שלו. יש לחזור אל KeyVault ולנסות שוב.</string>
     <string name="s3_location_summary">%1$s ב־%2$s</string>
     <string name="google_drive_location_summary">%1$s ב-Google Drive של %2$s</string>
     <!-- Title of the 'Localization contributors' screen -->
@@ -3303,30 +3303,30 @@
     <string name="logs_empty_note">ייתכן שהרישום בזיכרון מושבת.</string>
     <string name="gpg_client_request">בקשת לקוח GPG</string>
     <string name="gpg_agent_request_approval_decrypt_title">בקשת פענוח באמצעות GPG</string>
-    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g> מבקש להשתמש במפתח GPG הבא כדי לפענח נתונים:</string>
+    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g> מבקש להשתמש במפתח GPG הבא כדי לפענח נתונים:</string>
     <string name="gpg_agent_request_approval_decrypt_message_unknown_app">יישום כלשהו מבקש להשתמש במפתח GPG הבא כדי לפענח נתונים:</string>
-    <string name="gpg_agent_setup_intro">ניתן להגדיר את GnuPG לשימוש בסוכן GPG של Keyguard לצורך חתימה ופענוח, בלי לחשוף את נתוני המפתח הפרטי.</string>
+    <string name="gpg_agent_setup_intro">ניתן להגדיר את GnuPG לשימוש בסוכן GPG של KeyVault לצורך חתימה ופענוח, בלי לחשוף את נתוני המפתח הפרטי.</string>
     <string name="gpg_agent_setup_unsupported_text">סוכן GPG אינו זמין במכשיר זה.</string>
-    <string name="gpg_agent_setup_step_1_title">1. הפעלת סוכן GPG ב-Keyguard</string>
+    <string name="gpg_agent_setup_step_1_title">1. הפעלת סוכן GPG ב-KeyVault</string>
     <string name="gpg_agent_setup_step_1_text">יש לפתוח את הגדרות GPG, להפעיל את סוכן GPG ולוודא שהכספת מכילה מפתח GPG שהסוכן מורשה להשתמש בו.</string>
     <string name="gpg_agent_setup_step_2_title">2. הגדרת GNUPGHOME</string>
-    <string name="gpg_agent_setup_step_2_text">יש להריץ פקודות GnuPG מסביבת shell שמפנה לתיקיית הבית של הסוכן של Keyguard. Keyguard מאזין ב־socket של הסוכן ש־GnuPG מאתר עבור תיקיית בית זו.</string>
+    <string name="gpg_agent_setup_step_2_text">יש להריץ פקודות GnuPG מסביבת shell שמפנה לתיקיית הבית של הסוכן של KeyVault. KeyVault מאזין ב־socket של הסוכן ש־GnuPG מאתר עבור תיקיית בית זו.</string>
     <string name="gpg_agent_setup_step_3_title">3. ייבוא המפתח הציבורי</string>
-    <string name="gpg_agent_setup_step_3_text">יש לייצא את המפתח הציבורי מפריט מפתח GPG ב-Keyguard, ולאחר מכן לייבא אותו לתיקיית הבית הזו של GnuPG. פעולה זו חושפת רק נתוני מפתח ציבוריים.</string>
+    <string name="gpg_agent_setup_step_3_text">יש לייצא את המפתח הציבורי מפריט מפתח GPG ב-KeyVault, ולאחר מכן לייבא אותו לתיקיית הבית הזו של GnuPG. פעולה זו חושפת רק נתוני מפתח ציבוריים.</string>
     <string name="gpg_agent_setup_step_4_title">4. אימות</string>
-    <string name="gpg_agent_setup_step_4_text">יש להציג את רשימת המפתחות הזמינים דרך Keyguard, ולאחר מכן לחתום על הודעה קצרה. יש להחליף את YOUR_KEY_FINGERPRINT בטביעת האצבע של המפתח שיובא.</string>
+    <string name="gpg_agent_setup_step_4_text">יש להציג את רשימת המפתחות הזמינים דרך KeyVault, ולאחר מכן לחתום על הודעה קצרה. יש להחליף את YOUR_KEY_FINGERPRINT בטביעת האצבע של המפתח שיובא.</string>
     <string name="gpg_agent_setup_step_5_title">5. חתימה על שינויי Git (commits)</string>
     <string name="gpg_agent_setup_step_5_text">כאשר Git חותם על שינויים (commits), יש להשתמש באותו GNUPGHOME. ניתן להשאיר את ההגדרה מקומית למאגר אחד, או להחליף את --local ב־--global.</string>
     <string name="gpg_agent_setup_windows_native_gnupg_note">ב-Windows נדרשת התקנה של GnuPG בגרסה ייעודית למערכת. גרסת GPG המצורפת ל-Git for Windows אינה תואמת להגדרה זו.</string>
-    <string name="gpg_agent_setup_macos_step_2_text">יש להריץ את הפקודות האלה ב-Terminal כש-Keyguard פועל. הן יכינו את <xliff:g id="path" example="~/.keyguard/gnupg">%1$s</xliff:g> ויחברו את GnuPG המותקן ל-Keyguard. לאחר מכן יש להגדיר את GNUPGHOME באותה סביבת shell לפני ייבוא מפתחות או חתימה.</string>
-    <string name="gpg_agent_setup_android_termux_text">ב־Android, סוכן GPG של Keyguard זמין באמצעות חבילת עזר ייעודית. יש להפעיל את סוכן GPG ב־Keyguard, להתקין ולהגדיר את החבילה ולאשר בקשות כאשר GnuPG מתחבר.</string>
+    <string name="gpg_agent_setup_macos_step_2_text">יש להריץ את הפקודות האלה ב-Terminal כש-KeyVault פועל. הן יכינו את <xliff:g id="path" example="~/.keyvault/gnupg">%1$s</xliff:g> ויחברו את GnuPG המותקן ל-KeyVault. לאחר מכן יש להגדיר את GNUPGHOME באותה סביבת shell לפני ייבוא מפתחות או חתימה.</string>
+    <string name="gpg_agent_setup_android_termux_text">ב־Android, סוכן GPG של KeyVault זמין באמצעות חבילת עזר ייעודית. יש להפעיל את סוכן GPG ב־KeyVault, להתקין ולהגדיר את החבילה ולאשר בקשות כאשר GnuPG מתחבר.</string>
     <string name="gpg_agent_setup_android_termux_step_3_title">הגדרת GnuPG</string>
     <string name="gpg_agent_setup_android_termux_step_3_shell_current">יש להפעיל את חבילת העזר ולייצא את GNUPGHOME לסביבת ה־shell הנוכחית:</string>
     <string name="gpg_agent_setup_android_termux_import_title">ייבוא המפתח הציבורי</string>
-    <string name="gpg_agent_setup_android_termux_import_text">יש לייצא את המפתח הציבורי מפריט מפתח GPG ב־Keyguard. הקובץ יישמר בתיקיית ההורדות. יש לתת ל־Termux גישה לאחסון המשותף פעם אחת, ולאחר מכן לייבא את המפתח. פעולה זו חושפת רק נתוני מפתח ציבוריים.</string>
+    <string name="gpg_agent_setup_android_termux_import_text">יש לייצא את המפתח הציבורי מפריט מפתח GPG ב־KeyVault. הקובץ יישמר בתיקיית ההורדות. יש לתת ל־Termux גישה לאחסון המשותף פעם אחת, ולאחר מכן לייבא את המפתח. פעולה זו חושפת רק נתוני מפתח ציבוריים.</string>
     <string name="gpg_agent_setup_android_termux_git_title">חתימה על שינויי Git (commits)</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_1">סוכן GPG מקבל בקשות מ־GnuPG ומעביר אותן ליישום Keyguard במקום לבצע בעצמו את הפעולה הרגישה.</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_2">התקשורת מתבצעת בשני שלבים: תחילה הסוכן מאותת ליישום להתחיל הפעלה, ולאחר מכן שני הצדדים מתחברים בערוץ TCP מקומי ומחליפים הודעות מוצפנות. סוכן GPG משמש כמתווך, ויישום Keyguard מבצע את הפעולות עצמן.</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_1">סוכן GPG מקבל בקשות מ־GnuPG ומעביר אותן ליישום KeyVault במקום לבצע בעצמו את הפעולה הרגישה.</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_2">התקשורת מתבצעת בשני שלבים: תחילה הסוכן מאותת ליישום להתחיל הפעלה, ולאחר מכן שני הצדדים מתחברים בערוץ TCP מקומי ומחליפים הודעות מוצפנות. סוכן GPG משמש כמתווך, ויישום KeyVault מבצע את הפעולות עצמן.</string>
     <string name="gpg_keys_capability_sign">חתימה</string>
     <string name="gpg_key_status">מצב מפתח GPG</string>
     <string name="gpg_key_status_revoked_text">מפתח GPG זה בוטל ואין להשתמש בו.</string>
@@ -3461,19 +3461,19 @@
     <string name="pref_item_automatic_backups_webdav_keep_password">יש להשאיר את שדה הסיסמה ריק כדי להמשיך להשתמש בסיסמה השמורה.</string>
     <string name="pref_item_automatic_backups_s3_keep_secret">כדי לשמור על המפתח השמור, יש להשאיר את השדה של מפתח הגישה הסודי ריק.</string>
     <string name="pref_item_start_in_background_title">הפעלה ברקע בכניסה</string>
-    <string name="pref_item_start_in_background_text">השארת החלון הראשי סגור כש־Keyguard מופעל בכניסה. פתח את Keyguard ממפעיל היישומים או מאזור ההודעות.</string>
+    <string name="pref_item_start_in_background_text">השארת החלון הראשי סגור כש־KeyVault מופעל בכניסה. פתח את KeyVault ממפעיל היישומים או מאזור ההודעות.</string>
     <string name="pref_item_launch_at_login_failed_text">לא ניתן לעדכן את ההפעלה בכניסה למערכת. נסה שוב.</string>
     <string name="pref_item_launch_at_login_disabled_text">ההפעלה בכניסה למערכת מושבתת בהגדרות המערכת. הפעל אותה שם.</string>
     <string name="pref_item_launch_at_login_policy_text">מנוהל על ידי מדיניות המערכת.</string>
     <string name="pref_item_launch_at_login_stale_text">רשומת ההפעלה מצביעה על יישום שאינו קיים. הפעל אותה שוב כדי לעדכן את הרשומה.</string>
-    <string name="pref_item_launch_at_login_state_unknown_text">Keyguard אינו יכול לקרוא את מצב ההפעלה.</string>
+    <string name="pref_item_launch_at_login_state_unknown_text">KeyVault אינו יכול לקרוא את מצב ההפעלה.</string>
     <string name="pref_item_launch_at_login_open_settings">פתיחת הגדרות ההפעלה</string>
-    <string name="pref_item_launch_at_login_reason">הפעלת Keyguard בכניסה למערכת כדי להפוך את שילובי שולחן העבודה שלו לזמינים.</string>
-    <string name="pref_item_launch_at_login_title">הפעלת Keyguard בעת ההתחברות</string>
+    <string name="pref_item_launch_at_login_reason">הפעלת KeyVault בכניסה למערכת כדי להפוך את שילובי שולחן העבודה שלו לזמינים.</string>
+    <string name="pref_item_launch_at_login_title">הפעלת KeyVault בעת ההתחברות</string>
     <string name="pref_item_launch_at_login_approval_note">נדרש אישור בהגדרות המערכת ▸ פריטי התחברות.</string>
     <string name="pref_item_launch_at_login_unavailable_text">הפעלה בעת ההתחברות אינה זמינה בגרסה זו.</string>
     <string name="pref_item_menu_bar_only_title">הצגה בשורת התפריטים בלבד</string>
-    <string name="pref_item_menu_bar_only_text">סמל ה־Dock והחלון הראשי מוסתרים; Keyguard נשאר זמין דרך הסמל בשורת התפריטים.</string>
+    <string name="pref_item_menu_bar_only_text">סמל ה־Dock והחלון הראשי מוסתרים; KeyVault נשאר זמין דרך הסמל בשורת התפריטים.</string>
     <string name="pref_item_vault_lock_timeout_never_title">השארת הכספת פתוחה</string>
     <string name="pref_item_vault_lock_timeout_title">נעילה אוטומטית לאחר</string>
     <string name="pref_item_render_markdown_title">הצגת עיצוב Markdown</string>
@@ -3507,7 +3507,7 @@
     <string name="pref_item_automatic_backups_wizard_contents_detail">יש לבחור אם לכלול קבצים מצורפים וכמה תמונות מצב לשמור.</string>
     <string name="pref_item_automatic_backups_wizard_shared_retention">אם כמה מכשירים משתמשים באותו מיקום גיבוי, כל מכשיר יכול למחוק תמונות מצב ישנות של המכשירים האחרים לפי המגבלה שלו.</string>
     <string name="pref_item_automatic_backups_wizard_review_title">בדיקת ההגדרות</string>
-    <string name="pref_item_automatic_backups_wizard_review_detail">לפני שמירת ההגדרות, Keyguard יבדוק שניתן לקרוא ולכתוב קבצים ביעד.</string>
+    <string name="pref_item_automatic_backups_wizard_review_detail">לפני שמירת ההגדרות, KeyVault יבדוק שניתן לקרוא ולכתוב קבצים ביעד.</string>
     <string name="pref_item_automatic_backups_wizard_exclusions">הגיבויים אינם כוללים שליחות וקבצים מצורפים שממתינים להעלאה.</string>
     <string name="pref_item_automatic_backups_wizard_step_label">שלב %1$d מתוך %2$d</string>
     <string name="pref_item_automatic_backups_wizard_folder_detail">יש לבחור תיקייה במכשיר הזה או אצל ספק אחסון מחובר.</string>
@@ -3526,32 +3526,32 @@
     <string name="pref_item_automatic_backups_wizard_ready_detail">יש לבחור היכן לשמור את תמונות המצב, להגן עליהן בסיסמה ולהחליט מה לשמור.</string>
     <string name="yubikey_error_title">השימוש ב־YubiKey נכשל</string>
     <string name="yubikey_inspect_title">בדיקת YubiKey, חריץ <xliff:g id="slot" example="2">%1$d</xliff:g></string>
-    <string name="yubikey_inspect_note">יש לחבר את ה־YubiKey באמצעות USB. Keyguard יבדוק אם החריץ מוגדר.</string>
+    <string name="yubikey_inspect_note">יש לחבר את ה־YubiKey באמצעות USB. KeyVault יבדוק אם החריץ מוגדר.</string>
     <string name="yubikey_touch_note">יש לחבר את ה־YubiKey באמצעות USB ולגעת בו כשהוא מהבהב.</string>
     <string name="yubikey_error_inspect">לא ניתן היה לבדוק את החריץ של ה־YubiKey</string>
     <string name="yubikey_error_provision">לא ניתן היה להשלים את הגדרת ה־YubiKey</string>
     <string name="yubikey_error_challenge">לא ניתן היה לאמת את ה־YubiKey</string>
-    <string name="yubikey_error_permission">ל־Keyguard אין הרשאה לגשת לממשק ה־OTP של ה־YubiKey.</string>
+    <string name="yubikey_error_permission">ל־KeyVault אין הרשאה לגשת לממשק ה־OTP של ה־YubiKey.</string>
     <string name="yubikey_error_permission_linux">מערכת ההפעלה Linux חסמה את הגישה לממשק ה־OTP של ה־YubiKey. יש לבדוק את כללי udev של YubiKey במארח ולאחר מכן לחבר את המפתח מחדש.</string>
-    <string name="yubikey_error_open">Keyguard לא הצליח לפתוח את ה־YubiKey. יש לחבר אותו מחדש ולנסות שוב.</string>
-    <string name="yubikey_error_io">Keyguard לא הצליח לתקשר עם ה־YubiKey. יש לבדוק את החיבור ולנסות שוב.</string>
+    <string name="yubikey_error_open">KeyVault לא הצליח לפתוח את ה־YubiKey. יש לחבר אותו מחדש ולנסות שוב.</string>
+    <string name="yubikey_error_io">KeyVault לא הצליח לתקשר עם ה־YubiKey. יש לבדוק את החיבור ולנסות שוב.</string>
     <string name="yubikey_error_timeout">ה־YubiKey לא הגיב בזמן. יש לחבר את המפתח מחדש ולנסות שוב.</string>
-    <string name="yubikey_error_protocol">Keyguard קיבל תגובה לא צפויה מה־YubiKey. יש לחבר אותו מחדש ולנסות שוב.</string>
-    <string name="yubikey_error_internal">שגיאה פנימית מנעה מ־Keyguard להשתמש ב־YubiKey. יש להפעיל מחדש את Keyguard ולנסות שוב.</string>
+    <string name="yubikey_error_protocol">KeyVault קיבל תגובה לא צפויה מה־YubiKey. יש לחבר אותו מחדש ולנסות שוב.</string>
+    <string name="yubikey_error_internal">שגיאה פנימית מנעה מ־KeyVault להשתמש ב־YubiKey. יש להפעיל מחדש את KeyVault ולנסות שוב.</string>
     <string name="yubikey_error_unconfigured">החריץ הזה אינו מוגדר לאתגר-תגובה. יש לוודא שנבחרו המפתח והחריץ הנכונים.</string>
     <string name="yubikey_error_confirmation">החריץ הזה כבר מוגדר. יש לבדוק את תוכנו לפני אישור ההחלפה.</string>
     <string name="yubikey_error_rejected">ה־YubiKey דחה את הבקשה. יש לוודא שהחריץ תומך באתגר-תגובה של HMAC-SHA1.</string>
     <string name="yubikey_error_provision_rejected">ה־YubiKey דחה את ההגדרה או את האימות. ייתכן שהחריץ כבר השתנה. יש לבדוק את אותו החריץ לפני שמנסים שוב.</string>
     <string name="yubikey_error_save">לא ניתן היה לשמור את הפתיחה באמצעות YubiKey</string>
-    <string name="yubikey_error_save_text">Keyguard אימת את ה־YubiKey אך לא הצליח לשמור את הגדרות הפתיחה. יש לנסות שוב עם אותו מפתח כדי להשתמש בחריץ הזה בלי להחליף אותו.</string>
-    <string name="yubikey_error_save_after_write">החריץ הוגדר, אך Keyguard לא הצליח לשמור את הגדרות הפתיחה. יש לנסות שוב עם אותו מפתח כדי להשתמש בחריץ הזה בלי להחליף אותו.</string>
+    <string name="yubikey_error_save_text">KeyVault אימת את ה־YubiKey אך לא הצליח לשמור את הגדרות הפתיחה. יש לנסות שוב עם אותו מפתח כדי להשתמש בחריץ הזה בלי להחליף אותו.</string>
+    <string name="yubikey_error_save_after_write">החריץ הוגדר, אך KeyVault לא הצליח לשמור את הגדרות הפתיחה. יש לנסות שוב עם אותו מפתח כדי להשתמש בחריץ הזה בלי להחליף אותו.</string>
     <string name="yubikey_unlock_error_unconfigured">החריץ השמור אינו מוגדר לאתגר-תגובה. יש לנסות את ה־YubiKey המקורי או לפתוח את הנעילה באמצעות סיסמת היישום ולהגדיר מחדש פתיחה באמצעות YubiKey.</string>
-    <string name="yubikey_provision_warning">Keyguard כותב לחריץ לפני האימות. ביטול או כשל באימות לא יבטלו את השינוי.</string>
+    <string name="yubikey_provision_warning">KeyVault כותב לחריץ לפני האימות. ביטול או כשל באימות לא יבטלו את השינוי.</string>
     <string name="yubikey_copy_details">העתקת פרטים</string>
     <string name="yubikey_error_no_device">יש לחבר YubiKey שממשק ה־OTP שלו מופעל ולנסות שוב.</string>
     <string name="yubikey_error_multiple_devices">יש לחבר רק את ה־YubiKey שבו ברצונך להשתמש ולנסות שוב.</string>
     <string name="yubikey_error_busy">פעולה אחרת משתמשת ב־YubiKey. יש להמתין לסיומה ולנסות שוב.</string>
-    <string name="error_flatpak_device_access">ל־Keyguard נדרשת גישה להתקנים כדי להשתמש במפתחות אבטחה. יש להריץ פקודה זו במסוף במערכת המארחת, ולאחר מכן להפעיל מחדש את Keyguard:\n%1$s</string>
+    <string name="error_flatpak_device_access">ל־KeyVault נדרשת גישה להתקנים כדי להשתמש במפתחות אבטחה. יש להריץ פקודה זו במסוף במערכת המארחת, ולאחר מכן להפעיל מחדש את KeyVault:\n%1$s</string>
     <string name="fido2_unlock_title">מפתח אבטחה (FIDO2)</string>
     <string name="fido2_unlock_description">ביטול הנעילה באמצעות מפתח אבטחה בחיבור USB שתומך ב־PRF. סיסמת היישום נשארת זמינה לשחזור.</string>
     <string name="fido2_touch_prompt">יש לחבר את מפתח האבטחה ולגעת בו כשהוא מהבהב.</string>
@@ -3563,36 +3563,36 @@
     <string name="fido2_error_title">לא ניתן להשתמש במפתח האבטחה</string>
     <string name="fido2_error_unsupported">המפתח או הפלטפורמה אינם תומכים ב־FIDO2 PRF עם אימות משתמש.</string>
     <string name="fido2_error_pin_not_set">יש להגדיר קוד PIN ל־FIDO2 באמצעות היישום של יצרן המפתח ולנסות שוב.</string>
-    <string name="fido2_error_pin_blocked">המפתח חסם את אימות קוד ה־PIN. יש לחבר אותו מחדש ולבדוק את מצבו ביישום הניהול שלו. עדיין ניתן לבטל את נעילת Keyguard באמצעות סיסמת היישום.</string>
+    <string name="fido2_error_pin_blocked">המפתח חסם את אימות קוד ה־PIN. יש לחבר אותו מחדש ולבדוק את מצבו ביישום הניהול שלו. עדיין ניתן לבטל את נעילת KeyVault באמצעות סיסמת היישום.</string>
     <string name="fido2_error_invalid_pin">קוד ה־PIN שגוי. יש לבדוק את הקוד לפני ניסיון נוסף; ניסיונות כושלים חוזרים עלולים לחסום את המפתח.</string>
     <string name="fido2_error_timeout">מפתח האבטחה לא הגיב בזמן. יש לחבר אותו מחדש ולנסות שוב.</string>
     <string name="fido2_error_retry">יש לנסות שוב עם מפתח האבטחה שנרשם, או לבטל את הנעילה באמצעות סיסמת היישום.</string>
     <string name="storage_error_title">האחסון אינו זמין</string>
     <string name="storage_missing_configuration">תצורת האחסון המשותף חסרה בגרסה זו. כדי להמשיך, יש להתקין גרסה שהוגדרה כראוי.</string>
-    <string name="storage_unavailable">ל־Keyguard אין גישה למכל האחסון שלו. יש לנסות שוב. אם הבעיה נמשכת, יש לבדוק את חתימת היישום ואת תצורת App Group.</string>
-    <string name="storage_unwritable">Keyguard אינו יכול לכתוב למכל האחסון שלו. יש לבדוק את השטח הפנוי ואת הגישה לאחסון ולנסות שוב.</string>
-    <string name="portable_data_error_text">Keyguard אינו יכול לפתוח את תיקיית הנתונים של הגרסה הניידת. יש להפעיל את היישום מתיקייה עם הרשאת כתיבה, בכונן מקומי שתומך בהרשאות קבצים. אם תיקיית הנתונים כבר קיימת, יש להשתמש בחשבון המשתמש שיצר אותה.</string>
+    <string name="storage_unavailable">ל־KeyVault אין גישה למכל האחסון שלו. יש לנסות שוב. אם הבעיה נמשכת, יש לבדוק את חתימת היישום ואת תצורת App Group.</string>
+    <string name="storage_unwritable">KeyVault אינו יכול לכתוב למכל האחסון שלו. יש לבדוק את השטח הפנוי ואת הגישה לאחסון ולנסות שוב.</string>
+    <string name="portable_data_error_text">KeyVault אינו יכול לפתוח את תיקיית הנתונים של הגרסה הניידת. יש להפעיל את היישום מתיקייה עם הרשאת כתיבה, בכונן מקומי שתומך בהרשאות קבצים. אם תיקיית הנתונים כבר קיימת, יש להשתמש בחשבון המשתמש שיצר אותה.</string>
     <string name="sso_login">כניסה באמצעות SSO</string>
     <string name="sso_unlock">המשך</string>
     <string name="sso_unlock_note">יש להזין את הסיסמה הראשית של Bitwarden כדי לפענח את החשבון שלך.</string>
-    <string name="sso_browser_note">יש להשלים את הכניסה בדפדפן ולחזור ל־Keyguard.</string>
-    <string name="sso_browser_success">ניתן לסגור את הדף הזה ולחזור ל־Keyguard.</string>
+    <string name="sso_browser_note">יש להשלים את הכניסה בדפדפן ולחזור ל־KeyVault.</string>
+    <string name="sso_browser_success">ניתן לסגור את הדף הזה ולחזור ל־KeyVault.</string>
     <string name="sso_error_callback">תגובת ה־SSO אינה תואמת לניסיון הכניסה הזה. יש לנסות שוב.</string>
     <string name="sso_error_authentication">לא ניתן היה להשלים את הכניסה באמצעות SSO. יש לנסות שוב.</string>
-    <string name="sso_error_unsupported">החשבון הזה דורש שיטת פענוח או הגדרת חשבון שאינן נתמכות ב־Keyguard. כדי להמשיך, יש לפתוח את כספת האינטרנט.</string>
+    <string name="sso_error_unsupported">החשבון הזה דורש שיטת פענוח או הגדרת חשבון שאינן נתמכות ב־KeyVault. כדי להמשיך, יש לפתוח את כספת האינטרנט.</string>
     <string name="sso_error_password">הסיסמה הראשית שגויה עבור חשבון Bitwarden הזה. יש לנסות שוב.</string>
     <string name="sso_error_key_connector">לא ניתן היה לקבל את מפתח הפענוח מ־Key Connector. יש לנסות שוב.</string>
-    <string name="sso_error_account">SSO החזיר חשבון אחר. יש להיכנס עם כתובת הדוא״ל והשרת שנבחרו ב־Keyguard.</string>
+    <string name="sso_error_account">SSO החזיר חשבון אחר. יש להיכנס עם כתובת הדוא״ל והשרת שנבחרו ב־KeyVault.</string>
     <string name="sso_error_ports">יציאות ה־SSO המקומיות לקבלת התגובה החוזרת תפוסות. יש לסגור ניסיונות כניסה אחרים ולנסות שוב.</string>
-    <string name="passkey_provider_consent">המערכת תשמור את האתרים ואת שמות החשבונות של מפתחות הגישה שלך, כדי שתוכל להציע אותם כאשר Keyguard נעול. המפתחות הפרטיים יישארו בכספת המוצפנת שלך.</string>
-    <string name="passkey_provider_unsupported">יש לעדכן את מערכת ההפעלה כדי להשתמש ב־Keyguard כספק מפתחות גישה.</string>
-    <string name="passkey_provider_unpackaged">יש להתקין את Keyguard דרך Microsoft Store או מחבילת MSIX כדי להשתמש במפתחות גישה.</string>
-    <string name="passkey_provider_unregistered">יש לרשום את Keyguard כדי לשמור מפתחות גישה ולהשתמש בהם ביישומים ובדפדפנים.</string>
-    <string name="passkey_provider_disabled">הרישום הושלם. יש להפעיל את Keyguard בהגדרות מפתחות הגישה של המערכת.</string>
-    <string name="passkey_provider_enabled">Keyguard יכול לשמור מפתחות גישה ולהשתמש בהם.</string>
+    <string name="passkey_provider_consent">המערכת תשמור את האתרים ואת שמות החשבונות של מפתחות הגישה שלך, כדי שתוכל להציע אותם כאשר KeyVault נעול. המפתחות הפרטיים יישארו בכספת המוצפנת שלך.</string>
+    <string name="passkey_provider_unsupported">יש לעדכן את מערכת ההפעלה כדי להשתמש ב־KeyVault כספק מפתחות גישה.</string>
+    <string name="passkey_provider_unpackaged">יש להתקין את KeyVault דרך Microsoft Store או מחבילת MSIX כדי להשתמש במפתחות גישה.</string>
+    <string name="passkey_provider_unregistered">יש לרשום את KeyVault כדי לשמור מפתחות גישה ולהשתמש בהם ביישומים ובדפדפנים.</string>
+    <string name="passkey_provider_disabled">הרישום הושלם. יש להפעיל את KeyVault בהגדרות מפתחות הגישה של המערכת.</string>
+    <string name="passkey_provider_enabled">KeyVault יכול לשמור מפתחות גישה ולהשתמש בהם.</string>
     <string name="passkey_provider_error">לא ניתן היה להשלים את הבקשה למפתח הגישה</string>
-    <string name="passkey_provider_unavailable">ספק מפתחות הגישה אינו זמין. יש להפעיל מחדש את Keyguard ולנסות שוב.</string>
-    <string name="passkey_provider_cache_error">לא ניתן היה לעדכן את ההצעות למפתחות גישה. Keyguard ינסה שוב כאשר הכספת שלך פתוחה.</string>
+    <string name="passkey_provider_unavailable">ספק מפתחות הגישה אינו זמין. יש להפעיל מחדש את KeyVault ולנסות שוב.</string>
+    <string name="passkey_provider_cache_error">לא ניתן היה לעדכן את ההצעות למפתחות גישה. KeyVault ינסה שוב כאשר הכספת שלך פתוחה.</string>
     <string name="passkey_provider_open_settings">פתיחת הגדרות מפתחות הגישה</string>
     <string name="attachment_archive_empty">התיקייה הזו ריקה.</string>
     <string name="attachment_archive_encrypted">מוצפן</string>
@@ -3640,7 +3640,7 @@
     <string name="environments_create">סביבה חדשה</string>
     <string name="environments_search">חיפוש סביבות</string>
     <string name="environments_empty">אין סביבות</string>
-    <string name="environments_locked">יש לפתוח את Keyguard כדי לנהל סביבות.</string>
+    <string name="environments_locked">יש לפתוח את KeyVault כדי לנהל סביבות.</string>
     <string name="environments_name">שם הסביבה</string>
     <string name="environments_variables">משתנים</string>
     <string name="environments_add_variable">הוספת משתנה</string>
@@ -3654,11 +3654,11 @@
     <string name="environments_unset">לא מוגדר</string>
     <string name="environments_variable_unsupported">ערך שאינו נתמך</string>
     <string name="environments_read_only">ניתן להציג את הסביבה הזו, אך לא לערוך אותה.</string>
-    <string name="environments_error_unsupported_format">גרסה זו של Keyguard אינה יכולה לקרוא חלק מנתוני הסביבה הזו, ולכן היא זמינה לקריאה בלבד. יש לעדכן את Keyguard, או לערוך את הסביבה ביישום ששינה אותה לאחרונה.</string>
+    <string name="environments_error_unsupported_format">גרסה זו של KeyVault אינה יכולה לקרוא חלק מנתוני הסביבה הזו, ולכן היא זמינה לקריאה בלבד. יש לעדכן את KeyVault, או לערוך את הסביבה ביישום ששינה אותה לאחרונה.</string>
     <string name="environments_error_limits_exceeded">יש יותר מדי משתנים, או ששם כלשהו ארוך מדי. יש להסיר חלק מהמשתנים או לקצר את שמותיהם.</string>
     <string name="environments_import">ייבוא .env</string>
     <string name="environments_import_drop_here">יש לשחרר קובץ .env כדי לייבא את המשתנים שבו</string>
-    <string name="environments_import_note">הייבוא מחליף את משתני הסביבה הזו. Keyguard אינו מוחק את קובץ המקור.</string>
+    <string name="environments_import_note">הייבוא מחליף את משתני הסביבה הזו. KeyVault אינו מוחק את קובץ המקור.</string>
     <string name="environments_import_text">הדבקת תוכן .env</string>
     <string name="environments_import_file">בחירת קובץ .env</string>
     <string name="environments_import_error_parse">תוכן .env זה אינו תקין</string>
@@ -3670,12 +3670,12 @@
     <string name="environments_mount_note">כל קובץ הוא צינור בעל שם, ולכן כל קריאה מחזירה את הערכים העדכניים. יש לקרוא אותו מתהליך אחד בכל פעם. האישורים תקפים למשך חלון הזמן לאישורי MCP, ופוקעים כשהסביבה משתנה.</string>
     <string name="environments_mount_create">יצירת קובץ .env מקומי</string>
     <string name="environments_mount_path">הנתיב המוחלט של קובץ ה־.env החדש</string>
-    <string name="environments_flatpak_note">ל־Keyguard נדרשת הרשאה של Flatpak כדי להשתמש בתיקייה זו. יש להריץ פקודה זו במערכת המארחת, ואז להפעיל מחדש את Keyguard. התיקייה חייבת להיות ניתנת לכתיבה.</string>
+    <string name="environments_flatpak_note">ל־KeyVault נדרשת הרשאה של Flatpak כדי להשתמש בתיקייה זו. יש להריץ פקודה זו במערכת המארחת, ואז להפעיל מחדש את KeyVault. התיקייה חייבת להיות ניתנת לכתיבה.</string>
     <string name="environments_mount_status_error">לא זמין. יש לוודא שאין שימוש אחר בנתיב זה ושהתיקייה שלו ניתנת לכתיבה.</string>
     <string name="environments_mount_disable">השבתת קובץ .env מקומי</string>
     <string name="environments_mount_open_environment">פתיחת הסביבה</string>
     <string name="environments_mount_unsupported">קובצי .env מקומיים אינם נתמכים בפלטפורמה זו.</string>
-    <string name="environments_mounts_error_unavailable">קובצי .env מקומיים אינם זמינים. יש להפעיל מחדש את Keyguard ולנסות שוב.</string>
+    <string name="environments_mounts_error_unavailable">קובצי .env מקומיים אינם זמינים. יש להפעיל מחדש את KeyVault ולנסות שוב.</string>
     <string name="environments_mcp_enable">הפעלת גישה דרך MCP</string>
     <string name="environments_mcp_setup">תצורת לקוח MCP</string>
     <string name="environments_mcp_note">לקוחות MCP יכולים ליצור ולערוך סביבות. אין להם גישה לערכי משתנים או לפריטים אחרים בכספת. יש לאשר אילו פעולות כל לקוח רשאי לבצע.</string>
@@ -3684,7 +3684,7 @@
     <string name="environments_approval_message_unknown_app">תהליך מקומי מבקש גישה לסביבות שלך:</string>
     <string name="environments_local_process">תהליך מקומי</string>
     <string name="environments_approval_client">שם הלקוח (לא מאומת): <xliff:g id="client" example="Claude Code">%1$s</xliff:g></string>
-    <string name="environments_capability_authenticate">התחברות ל־Keyguard</string>
+    <string name="environments_capability_authenticate">התחברות ל־KeyVault</string>
     <string name="environments_capability_list">הצגת רשימת הסביבות</string>
     <string name="environments_capability_create">יצירת סביבה</string>
     <string name="environments_capability_rename">שינוי שם של סביבה</string>
@@ -3695,11 +3695,11 @@
     <string name="environments_capability_read">קריאת קובץ ה־.env המקומי הזה</string>
     <string name="environments_grant_directory">כדי לאפשר גישה, יש לבחור את התיקייה שמכילה את הקובץ המבוקש.</string>
     <string name="environments_grant_error_wrong_folder">התיקייה שגויה. יש לבחור את התיקייה שמוצגת בבקשה זו.</string>
-    <string name="environments_approval_note">Keyguard זוכר את האישור הזה למשך חלון הזמן לאישורי MCP, או עד לנעילת הכספת.</string>
+    <string name="environments_approval_note">KeyVault זוכר את האישור הזה למשך חלון הזמן לאישורי MCP, או עד לנעילת הכספת.</string>
     <string name="environments_approval_local_file_note">כל עוד האישור בתוקף, כל תהליך שפועל בחשבון שלך יכול לקרוא את הקובץ הזה.</string>
     <string name="cli_title">שורת הפקודה</string>
     <string name="cli_enable">הפעלת גישה משורת הפקודה</string>
-    <string name="cli_note">ניתן להשתמש ב־Keyguard מהמסוף, למשל כדי להריץ פקודה עם המשתנים של סביבה. Keyguard יבקש אישור תחילה.</string>
+    <string name="cli_note">ניתן להשתמש ב־KeyVault מהמסוף, למשל כדי להריץ פקודה עם המשתנים של סביבה. KeyVault יבקש אישור תחילה.</string>
     <string name="cli_usage">שימוש</string>
     <string name="cli_path">מיקום הכלי לשורת הפקודה</string>
     <string name="cli_capability_run">הרצת פקודה עם הסביבה הזו</string>
@@ -3720,11 +3720,11 @@
     <string name="keyboard_shortcuts_error_unavailable">קיצור המקשים הזה אינו זמין. ייתכן שיישום אחר משתמש בו.</string>
     <string name="keyboard_shortcuts_error_registration">לא ניתן לרשום את קיצור המקשים. יש לנסות שוב.</string>
     <string name="keyboard_shortcuts_error_persistence">לא ניתן לשמור את קיצור המקשים. יש לנסות שוב.</string>
-    <string name="keyboard_shortcuts_error_persistence_restoration">לא ניתן לשמור את קיצור המקשים או לבטל את השינוי. יש להפעיל מחדש את Keyguard ולאחר מכן לבדוק את קיצורי המקשים.</string>
+    <string name="keyboard_shortcuts_error_persistence_restoration">לא ניתן לשמור את קיצור המקשים או לבטל את השינוי. יש להפעיל מחדש את KeyVault ולאחר מכן לבדוק את קיצורי המקשים.</string>
     <string name="agent_auto_setup_title">הגדרה אוטומטית</string>
-    <string name="agent_auto_setup_intro">חיבור המסופים ל־Keyguard. יש לבחור את ההגדרות, לבדוק את השינויים ולאחר מכן לבדוק את החיבור.</string>
-    <string name="agent_auto_setup_unavailable">הגדרה אוטומטית מחייבת את כלי שורת הפקודה של Keyguard המצורף ליישום. אם הוא אינו זמין, יש לפעול לפי הוראות ההגדרה הידנית.</string>
-    <string name="agent_auto_setup_unavailable_flatpak">Flatpak אינו יכול לערוך את הגדרות המסוף או ה־SSH במערכת המארחת. יש להריץ את הפקודות הבאות במסוף במערכת המארחת. ניתן גם להשתמש בכלי שורת הפקודה של Keyguard שהותקן בנפרד כדי לבדוק ולהחיל את ההגדרות באמצעות <xliff:g id="command" example="keyguard agents setup">%1$s</xliff:g>.</string>
+    <string name="agent_auto_setup_intro">חיבור המסופים ל־KeyVault. יש לבחור את ההגדרות, לבדוק את השינויים ולאחר מכן לבדוק את החיבור.</string>
+    <string name="agent_auto_setup_unavailable">הגדרה אוטומטית מחייבת את כלי שורת הפקודה של KeyVault המצורף ליישום. אם הוא אינו זמין, יש לפעול לפי הוראות ההגדרה הידנית.</string>
+    <string name="agent_auto_setup_unavailable_flatpak">Flatpak אינו יכול לערוך את הגדרות המסוף או ה־SSH במערכת המארחת. יש להריץ את הפקודות הבאות במסוף במערכת המארחת. ניתן גם להשתמש בכלי שורת הפקודה של KeyVault שהותקן בנפרד כדי לבדוק ולהחיל את ההגדרות באמצעות <xliff:g id="command" example="keyvault agents setup">%1$s</xliff:g>.</string>
     <string name="agent_auto_setup_enable_required">יש להפעיל את סוכן <xliff:g id="protocol" example="SSH">%1$s</xliff:g> בהגדרות לפני הגדרתו האוטומטית.</string>
     <string name="agent_auto_setup_configure_action">הגדרה אוטומטית</string>
     <string name="agent_auto_setup_undo_action">ביטול ההגדרה</string>
@@ -3734,12 +3734,12 @@
     <string name="agent_auto_setup_discard_message">הבחירות שלך לא יישמרו.</string>
     <string name="agent_auto_setup_discard_action">ביטול</string>
     <string name="agent_auto_setup_step_settings_title">בחירת הגדרות</string>
-    <string name="agent_auto_setup_step_settings_detail">יש לבחור את החיבורים והמסופים שישתמשו ב־Keyguard.</string>
+    <string name="agent_auto_setup_step_settings_detail">יש לבחור את החיבורים והמסופים שישתמשו ב־KeyVault.</string>
     <string name="agent_auto_setup_step_review_title">בדיקת השינויים</string>
     <string name="agent_auto_setup_step_review_detail">יש לבדוק את הקבצים שלהלן לפני החלת השינויים.</string>
     <string name="agent_auto_setup_step_review_no_changes_detail">אין צורך לשנות קבצים. יש לבדוק את החיבור לסוכן כדי להמשיך.</string>
     <string name="agent_auto_setup_step_undo_title">בדיקת ההסרה</string>
-    <string name="agent_auto_setup_step_undo_detail">יש להסיר את ההגדרות שתועדו על ידי Keyguard. יש לבדוק את הקבצים לפני ההמשך.</string>
+    <string name="agent_auto_setup_step_undo_detail">יש להסיר את ההגדרות שתועדו על ידי KeyVault. יש לבדוק את הקבצים לפני ההמשך.</string>
     <string name="agent_auto_setup_step_run_title">ביצוע ההגדרה</string>
     <string name="agent_auto_setup_step_run_detail">יש להריץ את הפקודה במסוף. היא מציגה את השינויים ומבקשת אישור לפני החלתם.</string>
     <string name="agent_auto_setup_step_check_title">בדיקת החיבור</string>
@@ -3763,20 +3763,20 @@
     <string name="agent_auto_setup_file_update_label">עדכון קובץ</string>
     <string name="agent_auto_setup_file_remove_label">הסרת קובץ</string>
     <string name="agent_auto_setup_ssh_note">הגדרות SSH חלות על לקוחות OpenSSH. ייתכן שגם לקוחות אחרים ו־ssh-add יצריכו בחירת סביבת shell בשלב הקודם.</string>
-    <string name="agent_auto_setup_gpg_note">המסופים שנבחרו ישתמשו בתיקיית הבית הנפרדת של GnuPG של Keyguard. מפתחות ציבוריים והגדרות אמון קיימים לא יועתקו. יש לייבא את התעודה הציבורית של כל מפתח שרוצים להשתמש בו.</string>
+    <string name="agent_auto_setup_gpg_note">המסופים שנבחרו ישתמשו בתיקיית הבית הנפרדת של GnuPG של KeyVault. מפתחות ציבוריים והגדרות אמון קיימים לא יועתקו. יש לייבא את התעודה הציבורית של כל מפתח שרוצים להשתמש בו.</string>
     <string name="agent_auto_setup_overrides_title">יש לבדוק את השורות האלה</string>
-    <string name="agent_auto_setup_overrides_note">השורות האלה מציינות את אותה הגדרה ועשויות לקבל עדיפות על פני ההגדרה של Keyguard. יש לוודא שהן אינן בוחרות סוכן אחר. בעת ביטול ההגדרות, שורות אלה נשארות במקומן.</string>
+    <string name="agent_auto_setup_overrides_note">השורות האלה מציינות את אותה הגדרה ועשויות לקבל עדיפות על פני ההגדרה של KeyVault. יש לוודא שהן אינן בוחרות סוכן אחר. בעת ביטול ההגדרות, שורות אלה נשארות במקומן.</string>
     <string name="agent_auto_setup_conflicts_title">נדרשת פעולה</string>
     <string name="agent_auto_setup_conflict_zdotdir"><xliff:g id="path" example="~/.zshenv">%1$s</xliff:g> מגדיר את ZDOTDIR, ולכן Zsh עשוי לקרוא קובץ .zshrc אחר. יש להגדיר את Zsh ידנית או לבטל את הבחירה בו.</string>
     <string name="agent_auto_setup_conflict_compiled_startup">לקובץ <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> יש עותק מהודר עם תאריך עתידי, ש־Zsh טוען במקומו. יש למחוק או להדר אותו מחדש, או לבטל את הבחירה ב־Zsh.</string>
-    <string name="agent_auto_setup_conflict_changed_block">ההגדרות של Keyguard בקובץ <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> נערכו. יש להסיר אותן ידנית או לשחזר את ההגדרות שתועדו.</string>
-    <string name="agent_auto_setup_conflict_unrecorded_block">אין תיעוד לביטול ההגדרות של Keyguard בקובץ <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>. יש להסיר אותן ידנית.</string>
+    <string name="agent_auto_setup_conflict_changed_block">ההגדרות של KeyVault בקובץ <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> נערכו. יש להסיר אותן ידנית או לשחזר את ההגדרות שתועדו.</string>
+    <string name="agent_auto_setup_conflict_unrecorded_block">אין תיעוד לביטול ההגדרות של KeyVault בקובץ <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>. יש להסיר אותן ידנית.</string>
     <string name="agent_auto_setup_error_files_changed">הקבצים השתנו לאחר הבדיקה. יש לרענן את הבדיקה.</string>
     <string name="agent_auto_setup_error_busy">תהליך אחר של הגדרת סוכן פועל כעת. יש לנסות שוב לאחר שיסתיים.</string>
-    <string name="agent_auto_setup_error_unsafe_file">Keyguard אינו יכול לערוך בבטחה את <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>. יש לבדוק את הפרטים, ולאחר מכן לתקן את הקובץ או להגדיר אותו ידנית.</string>
-    <string name="agent_auto_setup_error_managed_block">ההגדרות של Keyguard בקובץ <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> אינן תואמות לתיעוד שלו. יש לתקן או להסיר אותן ידנית, ולאחר מכן לרענן את הבדיקה.</string>
+    <string name="agent_auto_setup_error_unsafe_file">KeyVault אינו יכול לערוך בבטחה את <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>. יש לבדוק את הפרטים, ולאחר מכן לתקן את הקובץ או להגדיר אותו ידנית.</string>
+    <string name="agent_auto_setup_error_managed_block">ההגדרות של KeyVault בקובץ <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> אינן תואמות לתיעוד שלו. יש לתקן או להסיר אותן ידנית, ולאחר מכן לרענן את הבדיקה.</string>
     <string name="agent_auto_setup_error_no_powershell">לא נמצא פרופיל PowerShell. יש להתקין את PowerShell או לבטל את הבחירה בו.</string>
-    <string name="agent_auto_setup_error_update_required">הגרסאות של Keyguard CLI ושל היישום שונות. יש לעדכן את Keyguard ולנסות שוב.</string>
+    <string name="agent_auto_setup_error_update_required">הגרסאות של KeyVault CLI ושל היישום שונות. יש לעדכן את KeyVault ולנסות שוב.</string>
     <string name="agent_auto_setup_error_failed">הגדרת הסוכן נכשלה. יש לבדוק את הפרטים.</string>
     <string name="agent_auto_setup_error_details_title">פרטים</string>
     <string name="agent_auto_setup_no_changes">אין צורך בשינויים בקבצים.</string>
@@ -3784,7 +3784,7 @@
     <string name="agent_auto_setup_macos_shell_note">יש להריץ את הפקודות האלה במסוף Bash או Zsh.</string>
     <string name="agent_auto_setup_macos_gpg_prepare_title">הכנת תיקיית הבית של GnuPG</string>
     <string name="agent_auto_setup_macos_gpg_prepare_detail">תחילה יש להריץ את הפקודה הזו כשסוכן GPG מופעל, ולאחר מכן להריץ את פקודת ההגדרה שלהלן.</string>
-    <string name="agent_auto_setup_external_unverified_note">Keyguard אינו יכול לבדוק פקודות שהורצו במסוף אחר. המשך התהליך אינו מאשר שההגדרה הצליחה.</string>
+    <string name="agent_auto_setup_external_unverified_note">KeyVault אינו יכול לבדוק פקודות שהורצו במסוף אחר. המשך התהליך אינו מאשר שההגדרה הצליחה.</string>
     <string name="agent_auto_setup_external_check_text">לאחר השלמת ההגדרה, יש לפתוח מסוף חדש ולהריץ את הפקודה הזו כדי לבדוק את החיבור.</string>
     <string name="agent_auto_setup_applied">ההגדרות הוחלו.</string>
     <string name="agent_auto_setup_undone">ההגדרות שתועדו הוסרו. יש לפתוח מסוף חדש.</string>
@@ -3818,7 +3818,7 @@
     <string name="client_certificate_remove">הסרת תעודה</string>
     <string name="client_certificate_remove_title">להסיר את תעודת הלקוח?</string>
     <string name="client_certificate_remove_note">ייתכן שהחשבון הזה יפסיק להסתנכרן אם השרת דורש תעודת לקוח.</string>
-    <string name="client_certificate_note">Keyguard מציג תעודה זו בעת ההתחברות לשרת הזה. המפתח הפרטי שלה נשמר בכספת המוצפנת שלך.</string>
+    <string name="client_certificate_note">KeyVault מציג תעודה זו בעת ההתחברות לשרת הזה. המפתח הפרטי שלה נשמר בכספת המוצפנת שלך.</string>
     <string name="client_certificate_saved">תעודת הלקוח נשמרה</string>
     <string name="client_certificate_removed">תעודת הלקוח הוסרה</string>
     <string name="client_certificate_conflict">התעודה השתנתה במקום אחר. פתחו שוב את המסך כדי לערוך את התעודה העדכנית.</string>
@@ -3839,7 +3839,7 @@
     <!-- Opens the certificate chooser of the operating system. -->
     <string name="client_certificate_system_choose">בחירה מהמכשיר</string>
     <string name="client_certificate_system_choose_text">תעודה שמותקנת במכשיר הזה</string>
-    <string name="client_certificate_system_note">Keyguard מציג תעודה זו בעת ההתחברות לשרת הזה. המפתח הפרטי שלה נשאר במאגר התעודות של המכשיר הזה.</string>
+    <string name="client_certificate_system_note">KeyVault מציג תעודה זו בעת ההתחברות לשרת הזה. המפתח הפרטי שלה נשאר במאגר התעודות של המכשיר הזה.</string>
     <!-- Status of a certificate that was removed from the operating system. -->
     <string name="client_certificate_system_missing">לא זמין במכשיר הזה</string>
     <string name="client_certificate_system_missing_note">התעודה הזו כבר אינה זמינה במכשיר הזה. בחרו אותה שוב.</string>
@@ -3848,7 +3848,7 @@
     <!-- Compact counts. %1$s is an already localized number with at most one decimal place. -->
     <string name="passkey_hybrid_title">שימוש במפתחות גישה במכשיר אחר</string>
     <string name="passkey_hybrid_intro_title">כניסה במחשב קרוב</string>
-    <string name="passkey_hybrid_intro_text">היכנסו או צרו מפתח גישה בדפדפן במכשיר אחר. אין צורך ש-Keyguard יותקן שם.</string>
+    <string name="passkey_hybrid_intro_text">היכנסו או צרו מפתח גישה בדפדפן במכשיר אחר. אין צורך ש-KeyVault יותקן שם.</string>
     <string name="passkey_hybrid_step_1_title">בחירת מכשיר אחר</string>
     <string name="passkey_hybrid_step_1_text">בהנחיית מפתח הגישה של המחשב, בחרו “שימוש במכשיר אחר”.</string>
     <string name="passkey_hybrid_step_2_title">סריקת קוד QR</string>
@@ -3895,7 +3895,7 @@
     <string name="passkey_hybrid_error_connection_title">החיבור הסתיים</string>
     <string name="passkey_hybrid_error_connection">ודאו שיש גישה לאינטרנט ו-Bluetooth פועל בשני המכשירים, ואז סרקו קוד QR חדש.</string>
     <string name="app_link_hero_title">סנכרון בין המכשירים שלך</string>
-    <string name="app_link_hero_text">קישור Keyguard במכשירים שלך מאפשר לסנכרן ביניהם הגדרות יישום, כגון העברת דוא"ל ורשימות מילים.</string>
+    <string name="app_link_hero_text">קישור KeyVault במכשירים שלך מאפשר לסנכרן ביניהם הגדרות יישום, כגון העברת דוא"ל ורשימות מילים.</string>
     <string name="app_link_premium_note">כדי לקשר מכשירים, יש לרכוש Premium או לארח שרת ממסר באופן עצמאי.</string>
     <string name="app_link_link_device_title">קישור מכשיר</string>
     <string name="app_link_link_device_text">הצגת קוד כאן, או סריקת הקוד של המכשיר האחר.</string>
@@ -3935,7 +3935,7 @@
     <string name="app_link_removed_relink_text">מכשיר זה הוסר. כדי להתחבר מחדש, יש לנתק את מכשיר זה ואז לקשר אותו שוב.</string>
     <string name="app_link_authority_password_title">יש להזין את סיסמת היישום</string>
     <string name="app_link_connection_title">שרת ממסר</string>
-    <string name="app_link_connection_default_relay">ממסר של Keyguard</string>
+    <string name="app_link_connection_default_relay">ממסר של KeyVault</string>
     <string name="app_link_connection_lan_off">הרשת המקומית כבויה</string>
     <string name="app_link_connection_relay_url_label">כתובת URL של הממסר</string>
     <string name="app_link_connection_relay_url_hint">כדי להשתמש בממסר ברירת המחדל, יש להשאיר את כתובת ה-URL של הממסר ריקה. כתובת URL מותאמת אישית מתחילה ב-wss:// או ב-https://.</string>
@@ -3954,7 +3954,7 @@
     <string name="app_link_status_relay_connecting">מתחבר לממסר</string>
     <string name="app_link_status_relay_connected">מחובר לממסר</string>
     <string name="app_link_status_relay_failed">לא ניתן להגיע לממסר</string>
-    <string name="app_link_status_relay_incompatible">הממסר אינו תומך בגרסה זו של Keyguard</string>
+    <string name="app_link_status_relay_incompatible">הממסר אינו תומך בגרסה זו של KeyVault</string>
     <string name="app_link_status_relay_storage_active">האחסון בממסר פועל</string>
     <string name="app_link_status_relay_storage_unsupported">הממסר אינו תומך באחסון בממסר</string>
     <string name="app_link_status_relay_storage_starting">מפעיל אחסון בממסר…</string>
@@ -3964,7 +3964,7 @@
     <string name="app_link_how_pair_title">צימוד</string>
     <string name="app_link_how_pair_text">יש להציג קוד במכשיר אחד ולסרוק אותו במכשיר השני. לאחר מכן יש לוודא ששניהם מציגים את אותן 6 ספרות.</string>
     <string name="app_link_how_sync_title">סנכרון</string>
-    <string name="app_link_how_sync_text">המכשירים מסתנכרנים כש-Keyguard פתוח ולא נעול בשניהם, או דרך אחסון בממסר. כל מכשיר בוחר מה לסנכרן, ומה שכבוי נשאר במכשיר.</string>
+    <string name="app_link_how_sync_text">המכשירים מסתנכרנים כש-KeyVault פתוח ולא נעול בשניהם, או דרך אחסון בממסר. כל מכשיר בוחר מה לסנכרן, ומה שכבוי נשאר במכשיר.</string>
     <string name="app_link_how_privacy_title">פרטיות</string>
     <string name="app_link_how_privacy_text">הכול מוצפן מקצה לקצה, כך שרק המכשירים שלך יכולים לקרוא אותו.</string>
     <string name="app_link_how_security_title">אבטחה</string>
@@ -3973,7 +3973,7 @@
     <string name="app_link_pairing_method_scan_text">שימוש במצלמה, או הדבקת הקוד כטקסט.</string>
     <string name="app_link_pairing_method_show_title">הצגת קוד</string>
     <string name="app_link_pairing_method_show_text">המכשיר האחר סורק אותו במצלמה שלו.</string>
-    <string name="app_link_pairing_as">צימוד בתור <xliff:g id="device" example="Pixel 9">%1$s</xliff:g> דרך <xliff:g id="relay" example="Keyguard relay">%2$s</xliff:g></string>
+    <string name="app_link_pairing_as">צימוד בתור <xliff:g id="device" example="Pixel 9">%1$s</xliff:g> דרך <xliff:g id="relay" example="KeyVault relay">%2$s</xliff:g></string>
     <string name="app_link_pairing_starting_text">מתכונן…</string>
     <string name="app_link_pairing_show_code_text">יש לסרוק קוד זה במכשיר האחר, או להעתיק אותו אליו.</string>
     <string name="app_link_pairing_code_sensitive_note">יש להציג קוד זה רק במכשיר שלך. כל מכשיר טעון אישור שלך לפני שהוא מצטרף.</string>
@@ -4000,11 +4000,11 @@
     <string name="app_link_pairing_error_expired">תוקף הקוד פג.</string>
     <string name="app_link_pairing_error_rejected">המכשיר האחר דחה את הצימוד.</string>
     <string name="app_link_pairing_error_mismatch">הספרות לא תאמו. דבר לא שותף.</string>
-    <string name="app_link_pairing_error_update_required">יש לעדכן את Keyguard במכשיר זה ולבצע צימוד שוב.</string>
-    <string name="app_link_pairing_error_peer_update_required">יש לעדכן את Keyguard במכשיר האחר ולבצע צימוד שוב.</string>
+    <string name="app_link_pairing_error_update_required">יש לעדכן את KeyVault במכשיר זה ולבצע צימוד שוב.</string>
+    <string name="app_link_pairing_error_peer_update_required">יש לעדכן את KeyVault במכשיר האחר ולבצע צימוד שוב.</string>
     <string name="app_link_pairing_error_network">המכשירים לא הצליחו להתחבר זה לזה.</string>
     <string name="app_link_pairing_error_cancelled">הצימוד בוטל.</string>
-    <string name="app_link_pairing_error_invalid_code">זה אינו קוד צימוד של Keyguard.</string>
+    <string name="app_link_pairing_error_invalid_code">זה אינו קוד צימוד של KeyVault.</string>
     <string name="app_link_pairing_error_wrong_kind">קוד זה מיועד לסוג צימוד אחר. יש להשתמש באותה אפשרות בשני המכשירים.</string>
     <string name="app_link_pairing_error_already_linked">שני המכשירים מקושרים למכשירים אחרים. יש לנתק אחד מהם קודם.</string>
     <string name="app_link_pairing_error_linked_together">מכשירים אלה כבר מקושרים זה לזה.</string>
@@ -4020,30 +4020,30 @@
     <string name="app_link_alert_removed_with_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> הוסר יחד עם המכשיר שהוסיף אותו.</string>
     <string name="app_link_alert_left_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> עזב.</string>
     <!-- Temporary browser access and one-time web transfers. The phone displays the digits. -->
-    <string name="vault_share_password_safety_note">יש להזין את סיסמת היישום רק ב־Keyguard במכשיר זה.</string>
+    <string name="vault_share_password_safety_note">יש להזין את סיסמת היישום רק ב־KeyVault במכשיר זה.</string>
     <string name="vault_share_confirm_button">כן, להמשיך</string>
     <string name="vault_share_cancel_button">לא, לבטל</string>
     <string name="vault_share_time_remaining">נותרו <xliff:g id="time" example="2:59">%1$s</xliff:g></string>
     <string name="vault_share_encryption_title">מוצפן מקצה לקצה</string>
     <string name="vault_share_verify_step_title">אימות החיבור</string>
-    <string name="vault_share_relay_note">מתחבר דרך שרת הממסר של Keyguard</string>
+    <string name="vault_share_relay_note">מתחבר דרך שרת הממסר של KeyVault</string>
     <!-- Share with a browser. The phone reviews each login request, even during timed access. -->
     <string name="phone_share_title">שיתוף עם דפדפן</string>
     <string name="phone_share_scan_title">מילוי פרטי כניסה מהטלפון</string>
-    <string name="phone_share_intro_text">חיבור זמני של התוסף של Keyguard. כל מילוי מאושר בטלפון.</string>
-    <string name="phone_share_scan_step_title">פתיחת התוסף של Keyguard</string>
+    <string name="phone_share_intro_text">חיבור זמני של התוסף של KeyVault. כל מילוי מאושר בטלפון.</string>
+    <string name="phone_share_scan_step_title">פתיחת התוסף של KeyVault</string>
     <string name="phone_share_scan_text">במחשב מהימן, יש לבחור “<xliff:g id="action" example="Use phone">%1$s</xliff:g>”, ואז “<xliff:g id="show" example="Show QR code">%2$s</xliff:g>” אם תופיע בקשה לכך.</string>
     <string name="phone_share_check_step_title">בדיקת קוד ה־QR</string>
     <string name="phone_share_verify_step_text">יש לסרוק את קוד ה־QR, להקליד את שש הספרות בתוסף ואז לאשר בטלפון.</string>
     <string name="phone_share_scanned_verify_step_text">יש להקליד את שש הספרות בתוסף ואז לאשר בטלפון.</string>
     <string name="phone_share_fill_step_text">בדף הכניסה יש לבקש מילוי. יש לבדוק את הכתובת ולבחור פרטי כניסה בטלפון.</string>
-    <string name="phone_share_encryption_text">שרת הממסר של Keyguard אינו יכול לקרוא את פרטי הכניסה. הדפדפן יכול להחזיק בסיסמה גם אחרי שהגישה מסתיימת.</string>
-    <string name="phone_share_scan_warning">יש לסרוק רק קוד מהתוסף של Keyguard. אין להשתמש לעולם בקוד מאתר או מהודעה.</string>
-    <string name="phone_share_code_title">יש להקליד את הספרות האלה בתוסף של Keyguard.</string>
+    <string name="phone_share_encryption_text">שרת הממסר של KeyVault אינו יכול לקרוא את פרטי הכניסה. הדפדפן יכול להחזיק בסיסמה גם אחרי שהגישה מסתיימת.</string>
+    <string name="phone_share_scan_warning">יש לסרוק רק קוד מהתוסף של KeyVault. אין להשתמש לעולם בקוד מאתר או מהודעה.</string>
+    <string name="phone_share_code_title">יש להקליד את הספרות האלה בתוסף של KeyVault.</string>
     <string name="phone_share_confirm_title">האם התוסף קיבל את הקוד שהוזן?</string>
     <string name="phone_share_ready_title">מוכן לבקשות</string>
-    <string name="phone_share_ready_text">יש להשאיר את המסך הזה פתוח. בדף הכניסה, יש לבקש מהתוסף של Keyguard למלא מהטלפון.</string>
-    <string name="phone_share_ready_background_text">בדף הכניסה, יש לבקש מהתוסף של Keyguard למלא מהטלפון. יש להקיש על ההתראה כדי לבדוק כל בקשה. נעילת הכספת מסיימת את הגישה.</string>
+    <string name="phone_share_ready_text">יש להשאיר את המסך הזה פתוח. בדף הכניסה, יש לבקש מהתוסף של KeyVault למלא מהטלפון.</string>
+    <string name="phone_share_ready_background_text">בדף הכניסה, יש לבקש מהתוסף של KeyVault למלא מהטלפון. יש להקיש על ההתראה כדי לבדוק כל בקשה. נעילת הכספת מסיימת את הגישה.</string>
     <string name="phone_share_fill">מילוי מהטלפון</string>
     <string name="phone_share_origin_warning">יש לבדוק את הכתובת בשורת הכתובת של הדפדפן. הטלפון אינו יכול לאמת את הכתובת שהתוסף מדווח עליה.</string>
     <string name="phone_share_choose_login_title">בחירת פרטי כניסה</string>
@@ -4061,7 +4061,7 @@
     <!-- Send to web. Send is a one-time action here, separate from Bitwarden Send. -->
     <string name="web_share_title">שליחה לאינטרנט</string>
     <string name="web_share_scan_title">שליחת פריט לדפדפן</string>
-    <string name="web_share_intro_text">שיתוף עותק חד־פעמי של שדות וקבצים מצורפים נבחרים. אין צורך להתקין את Keyguard במחשב.</string>
+    <string name="web_share_intro_text">שיתוף עותק חד־פעמי של שדות וקבצים מצורפים נבחרים. אין צורך להתקין את KeyVault במחשב.</string>
     <string name="web_share_scan_step_title">פתיחת דף הקבלה</string>
     <string name="web_share_address_step_title">בדיקת הכתובת</string>
     <string name="web_share_verify_step_text">יש לסרוק את קוד ה־QR, להזין בדף את שש הספרות מהטלפון ואז לאשר בטלפון.</string>
@@ -4069,10 +4069,10 @@
     <string name="web_share_send_step_title">בדיקה ושליחה</string>
     <string name="web_share_send_step_text">יש לבחור פריט אחד, לבדוק את השדות והקבצים המצורפים לשיתוף, ואז להקיש על “שליחה חד־פעמית”.</string>
     <string name="web_share_selected_step_text">יש לבדוק את הבחירה ולהקיש על “שליחה חד־פעמית”.</string>
-    <string name="web_share_encryption_text">הטלפון מצפין את הבחירה, ולשונית הדפדפן מפענחת אותה. שרת הממסר של Keyguard אינו יכול לקרוא אותה.</string>
-    <string name="web_share_scan_text">במחשב מהימן, יש לפתוח את <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> ולהציג את קוד ה־QR.</string>
-    <string name="web_share_code_title">יש להזין את שש הספרות האלה בכתובת <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g>.</string>
-    <string name="web_share_confirm_title">האם הדף בכתובת <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> קיבל את הקוד?</string>
+    <string name="web_share_encryption_text">הטלפון מצפין את הבחירה, ולשונית הדפדפן מפענחת אותה. שרת הממסר של KeyVault אינו יכול לקרוא אותה.</string>
+    <string name="web_share_scan_text">במחשב מהימן, יש לפתוח את <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> ולהציג את קוד ה־QR.</string>
+    <string name="web_share_code_title">יש להזין את שש הספרות האלה בכתובת <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g>.</string>
+    <string name="web_share_confirm_title">האם הדף בכתובת <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> קיבל את הקוד?</string>
     <string name="web_share_pick_text">יש לבחור פריט אחד. בשלב הבא בוחרים אילו שדות וקבצים מצורפים לשלוח.</string>
     <string name="web_share_search_placeholder">חיפוש פריטים</string>
     <string name="web_share_unlock_text">יש לאמת את הזהות כדי לבחור מה לשתף מהפריט הזה.</string>
@@ -4087,9 +4087,9 @@
     <string name="web_share_empty_note">יש לבחור לפחות שדה אחד או קובץ מצורף אחד.</string>
     <string name="web_share_selection_summary"><xliff:g id="fields" example="2 fields">%1$s</xliff:g> · <xliff:g id="attachments" example="1 attachment">%2$s</xliff:g></string>
     <string name="web_share_size_estimate">גודל קובץ משוער · <xliff:g id="size" example="2.5 MiB">%1$s</xliff:g></string>
-    <string name="web_share_size_warning">הקבצים עשויים לחרוג מ־<xliff:g id="size" example="10 MiB">%1$s</xliff:g>. Keyguard בודק את הגודל בפועל לפני השליחה.</string>
+    <string name="web_share_size_warning">הקבצים עשויים לחרוג מ־<xliff:g id="size" example="10 MiB">%1$s</xliff:g>. KeyVault בודק את הגודל בפועל לפני השליחה.</string>
     <string name="web_share_review_title">בדיקת הבחירה</string>
-    <string name="web_share_review_warning">יש לוודא ששורת הכתובת מציגה <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g>.</string>
+    <string name="web_share_review_warning">יש לוודא ששורת הכתובת מציגה <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g>.</string>
     <string name="web_share_copy_note">הדפדפן יכול להחזיק עותק של כל מה שנשלח.</string>
     <string name="web_share_send_button">שליחה חד־פעמית</string>
     <string name="web_share_background_button">המשך ברקע</string>
@@ -4108,23 +4108,23 @@
     <string name="web_share_uncertain_text">ייתכן שהפריט הגיע. יש לבדוק בדפדפן לפני ניסיון חוזר.</string>
     <!-- Browser extension: the name and description in the browser's extension list -->
     <!-- Only the desktop app can fill one-time passwords and payment cards. -->
-    <string name="browser_extension_description">מילוי פרטי כניסה, סיסמאות חד־פעמיות וכרטיסי תשלום מיישום Keyguard השולחני.</string>
+    <string name="browser_extension_description">מילוי פרטי כניסה, סיסמאות חד־פעמיות וכרטיסי תשלום מיישום KeyVault השולחני.</string>
     <!-- Browser extension. The toolbar popup, form suggestions and setup tab connect to a phone temporarily. -->
-    <string name="browser_extension_phone_setup_title">שימוש ב־Keyguard בדפדפן הזה</string>
-    <string name="browser_extension_phone_setup_text">צימוד עם היישום השולחני או חיבור זמני של הטלפון דרך שרת הממסר של Keyguard.</string>
+    <string name="browser_extension_phone_setup_title">שימוש ב־KeyVault בדפדפן הזה</string>
+    <string name="browser_extension_phone_setup_text">צימוד עם היישום השולחני או חיבור זמני של הטלפון דרך שרת הממסר של KeyVault.</string>
     <string name="browser_extension_phone_use_button">שימוש בטלפון</string>
     <string name="browser_extension_phone_show_qr_button">הצגת קוד QR</string>
-    <string name="browser_extension_phone_inline_setup_text">תיפתח לשונית של Keyguard. יש לסרוק בטלפון את קוד ה־QR שבה ואז לחזור לדף הזה.</string>
+    <string name="browser_extension_phone_inline_setup_text">תיפתח לשונית של KeyVault. יש לסרוק בטלפון את קוד ה־QR שבה ואז לחזור לדף הזה.</string>
     <string name="browser_extension_phone_connecting_title">מתחבר לטלפון…</string>
     <string name="browser_extension_phone_scan_title">סריקה בטלפון</string>
-    <string name="browser_extension_phone_scan_text">ב־Keyguard בטלפון, יש לפתוח את סורק ה־QR בכספת ולסרוק את הקוד הזה.</string>
-    <string name="browser_extension_phone_scan_warning">יש להשתמש בתוסף של Keyguard רק במחשב מהימן. אין לסרוק לעולם קוד מאתר או מהודעה. הדפדפן יכול להחזיק בסיסמה גם אחרי שהגישה מסתיימת.</string>
+    <string name="browser_extension_phone_scan_text">ב־KeyVault בטלפון, יש לפתוח את סורק ה־QR בכספת ולסרוק את הקוד הזה.</string>
+    <string name="browser_extension_phone_scan_warning">יש להשתמש בתוסף של KeyVault רק במחשב מהימן. אין לסרוק לעולם קוד מאתר או מהודעה. הדפדפן יכול להחזיק בסיסמה גם אחרי שהגישה מסתיימת.</string>
     <string name="browser_extension_phone_code_title">יש להזין את שש הספרות שמוצגות בטלפון.</string>
     <string name="browser_extension_phone_confirm_title">יש לאשר את החיבור בטלפון.</string>
-    <string name="browser_extension_phone_confirm_text">הקוד התקבל. יש לאשר את החיבור ב־Keyguard בטלפון.</string>
+    <string name="browser_extension_phone_confirm_text">הקוד התקבל. יש לאשר את החיבור ב־KeyVault בטלפון.</string>
     <string name="browser_extension_phone_connected_title">הטלפון מחובר</string>
-    <string name="browser_extension_phone_connected_text">יש לחזור לדף הכניסה ולבחור מילוי מהטלפון בהצעות או בחלון הקופץ של Keyguard בסרגל הכלים.</string>
-    <string name="browser_extension_phone_close_tab_note">יש להשאיר את Keyguard פתוח בטלפון. סגירת הלשונית הזו משאירה את החיבור פעיל.</string>
+    <string name="browser_extension_phone_connected_text">יש לחזור לדף הכניסה ולבחור מילוי מהטלפון בהצעות או בחלון הקופץ של KeyVault בסרגל הכלים.</string>
+    <string name="browser_extension_phone_close_tab_note">יש להשאיר את KeyVault פתוח בטלפון. סגירת הלשונית הזו משאירה את החיבור פעיל.</string>
     <string name="browser_extension_phone_close_tab_button">סגירת הלשונית</string>
     <string name="browser_extension_phone_url_note">הטלפון מקבל את כתובת הדף המלאה כשמבקשים מילוי.</string>
     <string name="browser_extension_phone_fill_site_text">מילוי פרטי כניסה באתר <xliff:g id="site" example="https://example.com">%1$s</xliff:g></string>
@@ -4136,7 +4136,7 @@
     <string name="browser_extension_phone_filled_title">פרטי הכניסה מולאו</string>
     <string name="browser_extension_phone_fill_error">לא ניתן היה למלא את הדף הזה.</string>
     <string name="browser_extension_phone_failed_title">החיבור נכשל</string>
-    <string name="browser_extension_phone_disconnected_text">כדי להתחבר מחדש, יש לפתוח את התוסף של Keyguard מסרגל הכלים של הדפדפן ולבחור שוב להשתמש בטלפון.</string>
+    <string name="browser_extension_phone_disconnected_text">כדי להתחבר מחדש, יש לפתוח את התוסף של KeyVault מסרגל הכלים של הדפדפן ולבחור שוב להשתמש בטלפון.</string>
     <string name="browser_extension_phone_new_code_button">קוד חדש</string>
     <!-- These countdowns describe different deadlines. The time is formatted as minutes and seconds. -->
     <string name="browser_extension_phone_code_timer">תוקף הקוד יפוג בעוד <xliff:g id="time" example="1:30">%1$s</xliff:g></string>
@@ -4144,66 +4144,66 @@
     <string name="browser_extension_phone_review_timer">יש לבדוק תוך <xliff:g id="time" example="1:30">%1$s</xliff:g></string>
     <string name="browser_extension_phone_access_timer">הגישה תסתיים בעוד <xliff:g id="time" example="1:30">%1$s</xliff:g></string>
     <string name="browser_extension_connector_missing_title">המחבר אינו מותקן</string>
-    <string name="browser_extension_connector_missing_text">ביישום Keyguard השולחני, יש להפעיל את הגדרות → מילוי אוטומטי → תוסף דפדפן.</string>
-    <string name="browser_extension_app_unavailable_title">Keyguard אינו פועל</string>
-    <string name="browser_extension_app_unavailable_text">יש לפתוח את יישום Keyguard השולחני.</string>
+    <string name="browser_extension_connector_missing_text">ביישום KeyVault השולחני, יש להפעיל את הגדרות → מילוי אוטומטי → תוסף דפדפן.</string>
+    <string name="browser_extension_app_unavailable_title">KeyVault אינו פועל</string>
+    <string name="browser_extension_app_unavailable_text">יש לפתוח את יישום KeyVault השולחני.</string>
     <string name="browser_extension_integration_disabled_title">תוסף הדפדפן כבוי</string>
-    <string name="browser_extension_integration_disabled_text">יש להפעיל אותו ביישום Keyguard: הגדרות → מילוי אוטומטי → תוסף דפדפן.</string>
+    <string name="browser_extension_integration_disabled_text">יש להפעיל אותו ביישום KeyVault: הגדרות → מילוי אוטומטי → תוסף דפדפן.</string>
     <string name="browser_extension_update_required_title">המחבר דורש עדכון</string>
-    <string name="browser_extension_update_required_text">יש לעדכן את יישום Keyguard ואז לפתוח אותו.</string>
-    <string name="browser_extension_extension_update_required_title">יש לעדכן את התוסף של Keyguard</string>
-    <string name="browser_extension_extension_update_required_text">יישום Keyguard אינו תומך עוד בגרסה זו של התוסף. יש לעדכן את התוסף.</string>
-    <string name="browser_extension_app_update_required_title">יש לעדכן את יישום Keyguard</string>
+    <string name="browser_extension_update_required_text">יש לעדכן את יישום KeyVault ואז לפתוח אותו.</string>
+    <string name="browser_extension_extension_update_required_title">יש לעדכן את התוסף של KeyVault</string>
+    <string name="browser_extension_extension_update_required_text">יישום KeyVault אינו תומך עוד בגרסה זו של התוסף. יש לעדכן את התוסף.</string>
+    <string name="browser_extension_app_update_required_title">יש לעדכן את יישום KeyVault</string>
     <string name="browser_extension_app_update_required_text">היישום השולחני אינו יכול לקרוא את צימודי הדפדפנים שלו. יש לעדכן את היישום ולנסות שוב כדי להשתמש בצימוד הקיים.</string>
     <string name="browser_extension_unverified_host_title">המחבר לא אומת</string>
-    <string name="browser_extension_unverified_host_text">Keyguard דחה את מחבר הדפדפן: זה אינו המחבר שנכלל ביישום. יש לפתוח את יישום Keyguard כדי לתקן אותו.</string>
+    <string name="browser_extension_unverified_host_text">KeyVault דחה את מחבר הדפדפן: זה אינו המחבר שנכלל ביישום. יש לפתוח את יישום KeyVault כדי לתקן אותו.</string>
     <string name="browser_extension_too_many_sessions_title">יותר מדי דפדפנים מחוברים</string>
-    <string name="browser_extension_too_many_sessions_text">יש לסגור את Keyguard בדפדפן אחר ולנסות שוב.</string>
+    <string name="browser_extension_too_many_sessions_text">יש לסגור את KeyVault בדפדפן אחר ולנסות שוב.</string>
     <string name="browser_extension_wasm_unavailable_title">WebAssembly חסום</string>
-    <string name="browser_extension_wasm_unavailable_text">Keyguard זקוק ל־WebAssembly להצפנה. יש לאפשר אותו לתוסף הזה בהגדרות הדפדפן ואז להפעיל מחדש את הדפדפן.</string>
-    <string name="browser_extension_websocket_unavailable_title">אין אפשרות להגיע אל Keyguard</string>
-    <string name="browser_extension_websocket_unavailable_text">יש לפתוח את יישום Keyguard השולחני ולהפעיל את חיבור דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן.</string>
-    <string name="browser_extension_not_paired_title">צימוד עם Keyguard</string>
+    <string name="browser_extension_wasm_unavailable_text">KeyVault זקוק ל־WebAssembly להצפנה. יש לאפשר אותו לתוסף הזה בהגדרות הדפדפן ואז להפעיל מחדש את הדפדפן.</string>
+    <string name="browser_extension_websocket_unavailable_title">אין אפשרות להגיע אל KeyVault</string>
+    <string name="browser_extension_websocket_unavailable_text">יש לפתוח את יישום KeyVault השולחני ולהפעיל את חיבור דרך WebSocket בהגדרות → מילוי אוטומטי → תוסף דפדפן.</string>
+    <string name="browser_extension_not_paired_title">צימוד עם KeyVault</string>
     <string name="browser_extension_verify_pairing_title">אימות צימוד דפדפן</string>
-    <string name="browser_extension_verify_pairing_code">האם Keyguard מציג אותו קוד עבור הדפדפן הזה?</string>
+    <string name="browser_extension_verify_pairing_code">האם KeyVault מציג אותו קוד עבור הדפדפן הזה?</string>
     <string name="browser_extension_verify_pairing_mismatch">הקודים לא תאמו. האימות הופסק.</string>
-    <string name="browser_extension_not_paired_text">יש לבצע צימוד בין הדפדפן הזה ליישום Keyguard השולחני כדי למלא פרטי כניסה.</string>
+    <string name="browser_extension_not_paired_text">יש לבצע צימוד בין הדפדפן הזה ליישום KeyVault השולחני כדי למלא פרטי כניסה.</string>
     <string name="browser_extension_pair_button">צימוד</string>
     <string name="browser_extension_pairing_code_title">השוואת הקוד</string>
-    <string name="browser_extension_pairing_code_text">Keyguard מציג בקשת צימוד. יש לאשר אותה רק אם מוצג אותו קוד.</string>
-    <string name="browser_extension_pairing_code_websocket_text">Keyguard מציג בקשת צימוד. האם מוצג אותו קוד?</string>
-    <string name="browser_extension_pairing_code_match_button">Keyguard מציג את הקוד הזה</string>
+    <string name="browser_extension_pairing_code_text">KeyVault מציג בקשת צימוד. יש לאשר אותה רק אם מוצג אותו קוד.</string>
+    <string name="browser_extension_pairing_code_websocket_text">KeyVault מציג בקשת צימוד. האם מוצג אותו קוד?</string>
+    <string name="browser_extension_pairing_code_match_button">KeyVault מציג את הקוד הזה</string>
     <string name="browser_extension_pairing_code_mismatch_button">הוא אינו תואם</string>
     <string name="browser_extension_error_pairing_mismatch">הקודים לא תאמו. הדפדפן הזה אינו מצומד.</string>
-    <string name="browser_extension_key_mismatch_title">המפתח של Keyguard השתנה</string>
-    <string name="browser_extension_provisional_key_mismatch_text">המפתח של Keyguard השתנה בזמן החיבור. יש לוודא שהיישום הנכון פועל לפני ניסיון נוסף.</string>
-    <string name="browser_extension_key_mismatch_text">היישום שענה אינו היישום שהדפדפן הזה צומד איתו. אם Keyguard לא הותקן מחדש והדפדפן הזה לא הוסר ממנו, ייתכן שמישהו מיירט את החיבור.</string>
+    <string name="browser_extension_key_mismatch_title">המפתח של KeyVault השתנה</string>
+    <string name="browser_extension_provisional_key_mismatch_text">המפתח של KeyVault השתנה בזמן החיבור. יש לוודא שהיישום הנכון פועל לפני ניסיון נוסף.</string>
+    <string name="browser_extension_key_mismatch_text">היישום שענה אינו היישום שהדפדפן הזה צומד איתו. אם KeyVault לא הותקן מחדש והדפדפן הזה לא הוסר ממנו, ייתכן שמישהו מיירט את החיבור.</string>
     <string name="browser_extension_pair_again_button">צימוד מחדש</string>
     <string name="browser_extension_locked_text">הכספת נעולה. יש לפתוח את נעילתה כדי למלא פרטי כניסה.</string>
-    <string name="browser_extension_unlock_pending_text">יש לפתוח את הכספת ביישום Keyguard.</string>
-    <string name="browser_extension_page_unsupported_text">Keyguard אינו יכול למלא בדף הזה.</string>
-    <string name="browser_extension_site_blocked_text">האתר הזה תואם ל־URI חסום. Keyguard אינו ממלא כאן.</string>
+    <string name="browser_extension_unlock_pending_text">יש לפתוח את הכספת ביישום KeyVault.</string>
+    <string name="browser_extension_page_unsupported_text">KeyVault אינו יכול למלא בדף הזה.</string>
+    <string name="browser_extension_site_blocked_text">האתר הזה תואם ל־URI חסום. KeyVault אינו ממלא כאן.</string>
     <string name="browser_extension_fill_button">מילוי</string>
     <string name="browser_extension_open_new_tab">פתיחה בלשונית חדשה</string>
     <string name="browser_extension_more_links">הצגת עוד</string>
-    <string name="browser_extension_no_favorites">יש לסמן פרטי כניסה עם כתובת אתר כמועדפים ב־Keyguard כדי לראות אותם כאן.</string>
+    <string name="browser_extension_no_favorites">יש לסמן פרטי כניסה עם כתובת אתר כמועדפים ב־KeyVault כדי לראות אותם כאן.</string>
     <!-- Browser extension: goes back from an item's details to the list in a narrow popup -->
     <string name="browser_extension_back">חזרה</string>
-    <string name="browser_extension_error_user_denied">נדחה ב־Keyguard.</string>
-    <string name="browser_extension_error_approval_timeout">תם הזמן הקצוב לבקשה ב־Keyguard.</string>
+    <string name="browser_extension_error_user_denied">נדחה ב־KeyVault.</string>
+    <string name="browser_extension_error_approval_timeout">תם הזמן הקצוב לבקשה ב־KeyVault.</string>
     <string name="browser_extension_error_vault_locked">הכספת נעולה.</string>
-    <string name="browser_extension_error_not_supported">גרסה זו של Keyguard אינה תומכת בכך.</string>
-    <string name="browser_extension_error_not_allowed">Keyguard דחה את הבקשה.</string>
-    <string name="browser_extension_error_busy">Keyguard עסוק. יש לנסות שוב.</string>
+    <string name="browser_extension_error_not_supported">גרסה זו של KeyVault אינה תומכת בכך.</string>
+    <string name="browser_extension_error_not_allowed">KeyVault דחה את הבקשה.</string>
+    <string name="browser_extension_error_busy">KeyVault עסוק. יש לנסות שוב.</string>
     <string name="browser_extension_key_exchange">אבטחת החיבור · %1$s</string>
-    <string name="browser_extension_suite_error_text">לא ניתן היה להסכים על שיטת הצפנה. יש לוודא ש־Keyguard והתוסף מעודכנים ולנסות שוב.</string>
-    <string name="browser_extension_error_disconnected">החיבור ל־Keyguard אבד.</string>
-    <string name="browser_extension_pair_locked_text">יש לפתוח את נעילת Keyguard ביישום ואז לבצע צימוד.</string>
+    <string name="browser_extension_suite_error_text">לא ניתן היה להסכים על שיטת הצפנה. יש לוודא ש־KeyVault והתוסף מעודכנים ולנסות שוב.</string>
+    <string name="browser_extension_error_disconnected">החיבור ל־KeyVault אבד.</string>
+    <string name="browser_extension_pair_locked_text">יש לפתוח את נעילת KeyVault ביישום ואז לבצע צימוד.</string>
     <string name="browser_extension_unconfirmed_title">אישור הדפדפן הזה</string>
-    <string name="browser_extension_unconfirmed_text">Keyguard מבקש לאשר את הדפדפן הזה בכל הפעלה שלו.</string>
+    <string name="browser_extension_unconfirmed_text">KeyVault מבקש לאשר את הדפדפן הזה בכל הפעלה שלו.</string>
     <string name="browser_extension_confirm_button">אישור</string>
-    <string name="browser_extension_confirm_code_text">Keyguard מציג בקשת אישור. יש לאשר אותה רק אם מוצג אותו קוד.</string>
-    <string name="browser_extension_error_unauthorized">יש לאשר את הדפדפן הזה תחילה בחלון הקופץ של Keyguard.</string>
+    <string name="browser_extension_confirm_code_text">KeyVault מציג בקשת אישור. יש לאשר אותה רק אם מוצג אותו קוד.</string>
+    <string name="browser_extension_error_unauthorized">יש לאשר את הדפדפן הזה תחילה בחלון הקופץ של KeyVault.</string>
     <!-- Browser extension: the description of the keyboard shortcut in the browser's shortcut settings -->
     <string name="browser_extension_command_fill_login">מילוי פרטי הכניסה</string>
     <string name="browser_extension_alias_create">יצירת כינוי דוא״ל</string>
@@ -4213,16 +4213,16 @@
     <string name="browser_extension_alias_recent">כינוי דוא״ל אחרון</string>
     <string name="browser_extension_alias_providers">ספקי כינויי דוא״ל</string>
     <string name="browser_extension_alias_empty">לא נוספו ספקי כינויי דוא״ל</string>
-    <string name="browser_extension_alias_setup">ב־Keyguard, יש לפתוח את תפריט המחולל ולהוסיף שילוב עבור ספק הכינויים.</string>
+    <string name="browser_extension_alias_setup">ב־KeyVault, יש לפתוח את תפריט המחולל ולהוסיף שילוב עבור ספק הכינויים.</string>
     <string name="browser_extension_alias_private">כינויי דוא״ל נשארים פעילים לאחר סגירת חלון פרטי.</string>
     <string name="browser_extension_alias_failure">לא ניתן היה לאשר את היצירה. יש לבדוק את ספק הכינויים לפני יצירת כינוי נוסף.</string>
     <string name="browser_extension_alias_copy">יצירה והעתקה של כינוי דוא״ל</string>
     <string name="browser_extension_alias_creating">יוצר כינוי דוא״ל…</string>
     <string name="browser_extension_menu_generate_password">יצירת סיסמה</string>
     <string name="browser_extension_show_all_items">הצגת כל הפריטים</string>
-    <string name="browser_extension_filtered_logins_truncated">רק ההצעות שנטענו מסוננות. יש לפתוח את Keyguard כדי לחפש בכל פרטי הכניסה.</string>
-    <string name="browser_extension_suggestions_shown">הצעות Keyguard מוצגות. יש ללחוץ על חץ למטה כדי לדפדף.</string>
-    <string name="browser_extension_menu_available">המילוי האוטומטי של Keyguard זמין. יש ללחוץ על חץ למטה כדי לפתוח את התפריט.</string>
+    <string name="browser_extension_filtered_logins_truncated">רק ההצעות שנטענו מסוננות. יש לפתוח את KeyVault כדי לחפש בכל פרטי הכניסה.</string>
+    <string name="browser_extension_suggestions_shown">הצעות KeyVault מוצגות. יש ללחוץ על חץ למטה כדי לדפדף.</string>
+    <string name="browser_extension_menu_available">המילוי האוטומטי של KeyVault זמין. יש ללחוץ על חץ למטה כדי לפתוח את התפריט.</string>
     <string name="browser_extension_menu_fill_totp">מילוי סיסמה חד־פעמית</string>
     <string name="browser_extension_menu_no_totp">אין סיסמאות חד־פעמיות תואמות</string>
     <!-- Browser extension: the popup button and the inline menu row that open the app's window with a new login for the page -->
@@ -4231,13 +4231,13 @@
     <string name="browser_extension_last_used">בשימוש לאחרונה</string>
     <!-- Browser extension: the popup searches the whole vault -->
     <string name="browser_extension_search_empty">לא נמצאו פרטי כניסה</string>
-    <!-- Browser extension: marks a search result whose URIs don’t match the page; Keyguard asks before it fills it -->
+    <!-- Browser extension: marks a search result whose URIs don’t match the page; KeyVault asks before it fills it -->
     <string name="browser_extension_search_unmatched">לא שמור עבור האתר הזה</string>
-    <string name="browser_extension_save_title">לשמור את פרטי הכניסה האלה ב־Keyguard?</string>
+    <string name="browser_extension_save_title">לשמור את פרטי הכניסה האלה ב־KeyVault?</string>
     <string name="browser_extension_save_not_now">לא עכשיו</string>
     <string name="browser_extension_save_never">לעולם לא עבור האתר הזה</string>
     <!-- Browser extension options: the menu that the extension shows next to login and payment fields -->
-    <string name="browser_extension_options_inline_menu_title">הצגת הסמל של Keyguard בשדות טופס</string>
+    <string name="browser_extension_options_inline_menu_title">הצגת הסמל של KeyVault בשדות טופס</string>
     <string name="browser_extension_options_auto_menu_title">הצגת הצעות מילוי אוטומטי כשהמיקוד בשדה בטופס</string>
     <string name="browser_extension_options_filter_menu_title">סינון הצעות בזמן ההקלדה</string>
     <!-- Browser extension options: a sign-in that asks for the username on one page and for the password on the next -->
@@ -4254,16 +4254,16 @@
     <string name="browser_extension_options_favorites_row_text">מציג שורה של אתרים מועדפים מעל פרטי הכניסה בחלון הקופץ בסרגל הכלים.</string>
     <string name="browser_extension_identity_missing_title">זהות הדפדפן אינה זמינה</string>
     <string name="browser_extension_identity_bad_pin">הצימוד הזה אינו קריא. יש לבחור בצימוד מחדש כדי לנקות אותו. שיטת החיבור האחרת אינה מושפעת.</string>
-    <string name="browser_extension_identity_bad_key">המפתח המשותף של התוסף הזה אינו קריא. איפוס שלו מסיר את כל הצימודים שלו. יש להסיר את הצימודים האלה גם ב־Keyguard, ואז לבצע צימוד מחדש לכל דפדפן.</string>
-    <string name="browser_extension_identity_missing_text">איפוס המפתח מסיר את הצימודים הפוסט־קוונטיים של התוסף הזה בשתי שיטות החיבור. יש להסיר את הצימודים המושפעים גם ב־Keyguard, ואז להשוות קודים שוב.</string>
+    <string name="browser_extension_identity_bad_key">המפתח המשותף של התוסף הזה אינו קריא. איפוס שלו מסיר את כל הצימודים שלו. יש להסיר את הצימודים האלה גם ב־KeyVault, ואז לבצע צימוד מחדש לכל דפדפן.</string>
+    <string name="browser_extension_identity_missing_text">איפוס המפתח מסיר את הצימודים הפוסט־קוונטיים של התוסף הזה בשתי שיטות החיבור. יש להסיר את הצימודים המושפעים גם ב־KeyVault, ואז להשוות קודים שוב.</string>
     <string name="browser_extension_identity_conflict_title">התנגשות בצימוד הדפדפן</string>
-    <string name="browser_extension_identity_conflict_text">יש לוודא שהעותק הנכון של Keyguard פועל. יש להסיר ב־Keyguard את הצימוד של הדפדפן הזה לשיטת החיבור הזו, ואז לנסות שוב ולהשוות קודים שוב.</string>
-    <string name="browser_extension_identity_interrupted">החיבור נסגר במהלך אימות הדפדפן. יש לוודא ש־Keyguard פועל ומעודכן. אם זה ממשיך לקרות, יש לבדוק את צימודי הדפדפנים ב־Keyguard.</string>
+    <string name="browser_extension_identity_conflict_text">יש לוודא שהעותק הנכון של KeyVault פועל. יש להסיר ב־KeyVault את הצימוד של הדפדפן הזה לשיטת החיבור הזו, ואז לנסות שוב ולהשוות קודים שוב.</string>
+    <string name="browser_extension_identity_interrupted">החיבור נסגר במהלך אימות הדפדפן. יש לוודא ש־KeyVault פועל ומעודכן. אם זה ממשיך לקרות, יש לבדוק את צימודי הדפדפנים ב־KeyVault.</string>
     <string name="browser_extension_identity_other_native">הצימוד של מחבר הדפדפן אינו קריא. יש לבצע צימוד מחדש כדי לנקות רק את הצימוד הזה. WebSocket אינו מושפע.</string>
     <string name="browser_extension_identity_other_websocket">הצימוד של WebSocket אינו קריא. יש לבצע צימוד מחדש כדי לנקות רק את הצימוד הזה. מחבר הדפדפן אינו מושפע.</string>
     <string name="browser_extension_identity_reset">איפוס המפתח והסרת הצימודים</string>
-    <string name="browser_extension_identity_migrate">יש לפתוח את נעילת Keyguard ולהשוות קוד חדש כדי לאמת את חיבור הדפדפן הזה.</string>
-    <!-- Browser extension options: how the extension reaches the Keyguard app, a choice between the browser connector and WebSocket -->
+    <string name="browser_extension_identity_migrate">יש לפתוח את נעילת KeyVault ולהשוות קוד חדש כדי לאמת את חיבור הדפדפן הזה.</string>
+    <!-- Browser extension options: how the extension reaches the KeyVault app, a choice between the browser connector and WebSocket -->
     <string name="browser_extension_options_connection_title">חיבור</string>
     <string name="browser_extension_options_connection_native">מחבר דפדפן</string>
     <string name="browser_extension_options_connection_native_text">מומלץ. משתמש ב־Native Messaging של הדפדפן עם מחבר מאומת.</string>
@@ -4282,23 +4282,23 @@
     <string name="browser_extension_site_access_missing_text">מוגבל לאתרים שהותרו. באתרים אחרים אין תפריט מוטבע או הצעות לשמירה.</string>
     <string name="browser_extension_site_access_popup_text">אין גישה לאתר הזה</string>
     <!-- Browser extension popup: the hint of "No access to this website", why the access matters -->
-    <string name="browser_extension_site_access_popup_hint">Keyguard צריך גישה לאתר כדי להציג בו תפריט מוטבע בשדות כניסה ולהציע לשמור פרטי כניסה חדשים. הדפדפן לא העניק לו גישה לאתר הזה. מילוי מהחלון הקופץ הזה עדיין פועל.</string>
+    <string name="browser_extension_site_access_popup_hint">KeyVault צריך גישה לאתר כדי להציג בו תפריט מוטבע בשדות כניסה ולהציע לשמור פרטי כניסה חדשים. הדפדפן לא העניק לו גישה לאתר הזה. מילוי מהחלון הקופץ הזה עדיין פועל.</string>
     <string name="browser_extension_site_access_allow_all_button">מותר בכל האתרים</string>
     <string name="browser_extension_site_access_allow_site_button">רק האתר הזה</string>
     <!-- Browser extension options: how to allow one website instead of all -->
-    <string name="browser_extension_site_access_guide">כדי לאפשר אתר יחיד, יש לפתוח אותו ולבחור ב־Keyguard בתפריט התוספים של הדפדפן.</string>
-    <string name="browser_extension_error_no_form">Keyguard לא מצא טופס כניסה בדף הזה.</string>
+    <string name="browser_extension_site_access_guide">כדי לאפשר אתר יחיד, יש לפתוח אותו ולבחור ב־KeyVault בתפריט התוספים של הדפדפן.</string>
+    <string name="browser_extension_error_no_form">KeyVault לא מצא טופס כניסה בדף הזה.</string>
     <string name="browser_extension_error_nothing_to_fill">בפרטי הכניסה האלה אין מה למלא בטופס הזה.</string>
-    <string name="browser_extension_error_no_otp_field">Keyguard לא מצא שדה קוד חד־פעמי בדף הזה.</string>
-    <string name="browser_extension_error_not_editable">השדה הוא לקריאה בלבד, ולכן Keyguard לא מילא אותו.</string>
+    <string name="browser_extension_error_no_otp_field">KeyVault לא מצא שדה קוד חד־פעמי בדף הזה.</string>
+    <string name="browser_extension_error_not_editable">השדה הוא לקריאה בלבד, ולכן KeyVault לא מילא אותו.</string>
     <string name="browser_extension_error_field_opted_out">הדף מבקש ממנהלי סיסמאות לא למלא את השדה הזה.</string>
-    <string name="browser_extension_error_field_hidden">הדף מסתיר את השדה, ולכן Keyguard לא מילא אותו.</string>
+    <string name="browser_extension_error_field_hidden">הדף מסתיר את השדה, ולכן KeyVault לא מילא אותו.</string>
     <string name="browser_extension_error_field_off_screen">השדה מחוץ למסך. יש לגלול אליו ולנסות שוב.</string>
-    <string name="browser_extension_error_field_covered">משהו בדף מכסה את השדה, ולכן Keyguard לא מילא אותו.</string>
-    <string name="browser_extension_error_popup_covered">הדף מכסה את Keyguard. יש לסגור את מה שפתוח בדף ולנסות שוב.</string>
-    <string name="browser_extension_error_popup_unavailable">יש לפתוח את Keyguard מסרגל הכלים של הדפדפן או מתפריט התוספים.</string>
+    <string name="browser_extension_error_field_covered">משהו בדף מכסה את השדה, ולכן KeyVault לא מילא אותו.</string>
+    <string name="browser_extension_error_popup_covered">הדף מכסה את KeyVault. יש לסגור את מה שפתוח בדף ולנסות שוב.</string>
+    <string name="browser_extension_error_popup_unavailable">יש לפתוח את KeyVault מסרגל הכלים של הדפדפן או מתפריט התוספים.</string>
     <string name="browser_extension_error_frame_hidden">הדף מסתיר או מכסה את המסגרת שבה נמצא השדה הזה.</string>
-    <string name="browser_extension_error_frame_unchecked">Keyguard לא הצליח לבדוק את הדף סביב המסגרת הזו, ולכן לא מילא אותה.</string>
+    <string name="browser_extension_error_frame_unchecked">KeyVault לא הצליח לבדוק את הדף סביב המסגרת הזו, ולכן לא מילא אותה.</string>
     <string name="browser_extension_error_page_changed">הדף השתנה. יש לנסות שוב.</string>
     <!-- Browser extension: the integration in the app's settings and request log -->
     <string name="browser_extension_title">תוסף דפדפן</string>
@@ -4326,18 +4326,18 @@
     <string name="browser_extension_pairing_conflict">זהויות הדפדפן השמורות אינן תואמות. יש להסיר את הצימוד הזה ולהשוות קודים שוב.</string>
     <string name="browser_extension_pairing_pending">האימות לא הושלם. יש להשוות קודים שוב באותו דפדפן. אם המפתח שלו אופס, יש להסיר קודם את הצימוד הזה.</string>
     <string name="browser_extension_approval_pair_title">צימוד דפדפן</string>
-    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g> מבקש לבצע צימוד עם Keyguard.</string>
-    <string name="browser_extension_approval_pair_message_unknown_app">דפדפן מבקש לבצע צימוד עם Keyguard.</string>
+    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g> מבקש לבצע צימוד עם KeyVault.</string>
+    <string name="browser_extension_approval_pair_message_unknown_app">דפדפן מבקש לבצע צימוד עם KeyVault.</string>
     <string name="browser_extension_approval_pair_code_note">יש לאשר רק אם הדפדפן מציג אותו קוד.</string>
     <string name="browser_extension_approval_pair_name_label">שם הדפדפן</string>
     <string name="browser_extension_approval_authorize_title">אישור דפדפן</string>
-    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g> הופעל מחדש ומבקש להשתמש ב־Keyguard.</string>
-    <string name="browser_extension_approval_authorize_message_unknown_app">דפדפן מצומד הופעל מחדש ומבקש להשתמש ב־Keyguard.</string>
-    <string name="browser_extension_approval_unverified">מחבר לא מאומת: Keyguard לא הצליח לבדוק את התוכנית שהתחברה.</string>
+    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g> הופעל מחדש ומבקש להשתמש ב־KeyVault.</string>
+    <string name="browser_extension_approval_authorize_message_unknown_app">דפדפן מצומד הופעל מחדש ומבקש להשתמש ב־KeyVault.</string>
+    <string name="browser_extension_approval_unverified">מחבר לא מאומת: KeyVault לא הצליח לבדוק את התוכנית שהתחברה.</string>
     <!-- Browser extension: the prompt line for an extension that connected over WebSocket, without the browser connector -->
-    <string name="browser_extension_approval_websocket">מחובר דרך WebSocket. Keyguard אינו יכול לאמת את הדפדפן.</string>
+    <string name="browser_extension_approval_websocket">מחובר דרך WebSocket. KeyVault אינו יכול לאמת את הדפדפן.</string>
     <!-- Browser extension: Firefox gives each extension a random origin over WebSocket, and Safari one origin for all extensions, so the origin names no extension -->
-    <string name="browser_extension_approval_unidentified_extension">Keyguard אינו יכול לזהות את התוסף.</string>
+    <string name="browser_extension_approval_unidentified_extension">KeyVault אינו יכול לזהות את התוסף.</string>
     <string name="browser_extension_approval_origin">תוסף: <xliff:g id="origin" example="chrome-extension://abcdefghijklmnop/">%1$s</xliff:g></string>
     <string name="browser_extension_approval_fill_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> מבקש למלא פרטי כניסה באתר <xliff:g id="site" example="https://example.com">%2$s</xliff:g>:</string>
     <string name="browser_extension_approval_identity_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> מבקש למלא זהות באתר <xliff:g id="site" example="https://example.com">%2$s</xliff:g>.</string>
@@ -4351,7 +4351,7 @@
     <string name="browser_extension_more_cards">הצגת עוד כרטיסים</string>
     <string name="browser_extension_vault_search_empty">אין פריטים תואמים</string>
     <string name="browser_extension_identities">זהויות</string>
-    <string name="browser_extension_identities_text">מילוי שמות, פרטי קשר וכתובות בדפי HTTPS. יש לאשר כל מילוי ב־Keyguard.</string>
+    <string name="browser_extension_identities_text">מילוי שמות, פרטי קשר וכתובות בדפי HTTPS. יש לאשר כל מילוי ב־KeyVault.</string>
     <string name="browser_extension_identities_empty">אין זהויות זמינות לטופס הזה.</string>
     <string name="browser_extension_more_identities">הצגת זהויות נוספות</string>
     <string name="browser_extension_identity_focus">יש להעביר את המיקוד לשדה בקטע הכתובת או פרטי הקשר שברצונך למלא.</string>
@@ -4362,8 +4362,8 @@
     <string name="browser_extension_gpg_keys_empty">אין מפתחות GPG זמינים.</string>
     <string name="browser_extension_card_incomplete">לא ניתן היה למלא חלק משדות התשלום. יש לבדוק את הטופס לפני התשלום.</string>
     <string name="browser_extension_approval_totp_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> מבקש סיסמה חד־פעמית עבור <xliff:g id="site" example="https://example.com">%2$s</xliff:g>:</string>
-    <string name="browser_extension_approval_remember_note">Keyguard זוכר את האישור הזה עבור הפריט והאתר האלה: <xliff:g id="duration" example="1 hour">%1$s</xliff:g>.</string>
-    <string name="browser_extension_approval_always_ask_note">Keyguard שואל בכל פעם.</string>
+    <string name="browser_extension_approval_remember_note">KeyVault זוכר את האישור הזה עבור הפריט והאתר האלה: <xliff:g id="duration" example="1 hour">%1$s</xliff:g>.</string>
+    <string name="browser_extension_approval_always_ask_note">KeyVault שואל בכל פעם.</string>
     <string name="browser_extension_approval_reprompt_note">פריט זה דורש אימות זהות בכל פעם.</string>
     <string name="browser_extension_approval_top_site_note">האתר מוטמע בדף של <xliff:g id="site" example="https://example.net">%1$s</xliff:g>.</string>
     <!-- Browser extension: the page that asks, when its host isn't the site that the prompt names -->
@@ -4385,8 +4385,8 @@
     <!-- Browser extension: the time left to pair over WebSocket, such as 4:59 or 42 (seconds) -->
     <string name="browser_extension_websocket_pair_open_text">הצימוד פתוח. הזמן שנותר: <xliff:g id="time" example="4:59">%1$s</xliff:g></string>
     <string name="browser_extension_connectors_title">מחברי דפדפן</string>
-    <string name="browser_extension_connectors_note">Keyguard מתקין מחבר לכל דפדפן שהוא מוצא. כיבוי דפדפן מסיר את המחבר שלו.</string>
-    <string name="browser_extension_connectors_flatpak_note">דפדפנים שהותקנו כ־Snap אינם נתמכים. בתוך Flatpak, Keyguard מתקין מחבר לכל דפדפן שאת תיקיית ה־Native Messaging שלו הוא רואה.</string>
+    <string name="browser_extension_connectors_note">KeyVault מתקין מחבר לכל דפדפן שהוא מוצא. כיבוי דפדפן מסיר את המחבר שלו.</string>
+    <string name="browser_extension_connectors_flatpak_note">דפדפנים שהותקנו כ־Snap אינם נתמכים. בתוך Flatpak, KeyVault מתקין מחבר לכל דפדפן שאת תיקיית ה־Native Messaging שלו הוא רואה.</string>
     <string name="browser_extension_connectors_windows_note">ב־Windows הדפדפנים חולקים את המחברים שלהם, ולכן מתג אחד מכסה את כולם.</string>
     <string name="browser_extension_connector_all_browsers">כל הדפדפנים</string>
     <string name="browser_extension_connector_installed">מותקן</string>
@@ -4394,23 +4394,23 @@
     <string name="browser_extension_connector_needs_repair">דרוש תיקון</string>
     <!-- Browser extension: a note after the list of browser connectors, on macOS. "Connect over WebSocket" is the name of the switch below the list; Safari → Settings → Extensions is a path in Safari -->
     <string name="browser_extension_safari_note">Safari אינו צריך מחבר: התוסף שלו מתחבר דרך WebSocket. יש להפעיל את חיבור דרך WebSocket למטה, ואת התוסף ב־Safari → הגדרות → הרחבות.</string>
-    <string name="browser_extension_connector_error_host_missing">בעותק הזה של Keyguard אין מחבר דפדפן. יש להתקין מחדש את Keyguard.</string>
-    <!-- Windows doesn't start Keyguard's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
-    <string name="browser_extension_connector_error_host_alias">Windows אינה מפעילה את מחבר הדפדפן של Keyguard. בהגדרות Windows יש לפתוח את כינויי ביצוע של אפליקציות ולהפעיל את <xliff:g id="alias" example="keyguard-browser-host.exe">%1$s</xliff:g> עבור Keyguard, ואז לנסות שוב.</string>
-    <string name="browser_extension_connector_error_browser_absent">Keyguard לא מצא את הדפדפן. יש לפתוח אותו פעם אחת ולנסות שוב.</string>
-    <string name="browser_extension_connector_error_foreign_file">Keyguard לא כתב את <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json">%1$s</xliff:g>, ולכן השאיר את הקובץ כמות שהוא. יש להסיר את הקובץ ולנסות שוב.</string>
-    <string name="browser_extension_connector_error_unsupported">המהדורה הזו של Keyguard אינה יכולה להתקין מחברי דפדפן.</string>
-    <string name="browser_extension_connector_error_unsafe_file">Keyguard לא שינה את <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g>: זהו קישור, הוא שייך למשתמש אחר, או שמשתמשים אחרים יכולים לשנות אותו.</string>
-    <string name="browser_extension_connector_error_update_required">כלי שורת הפקודה אינו תואם לגרסה הזו של Keyguard. יש להתקין מחדש את Keyguard.</string>
-    <string name="browser_extension_connector_error_failed">Keyguard לא הצליח לשנות את מחבר הדפדפן: <xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
+    <string name="browser_extension_connector_error_host_missing">בעותק הזה של KeyVault אין מחבר דפדפן. יש להתקין מחדש את KeyVault.</string>
+    <!-- Windows doesn't start KeyVault's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
+    <string name="browser_extension_connector_error_host_alias">Windows אינה מפעילה את מחבר הדפדפן של KeyVault. בהגדרות Windows יש לפתוח את כינויי ביצוע של אפליקציות ולהפעיל את <xliff:g id="alias" example="keyvault-browser-host.exe">%1$s</xliff:g> עבור KeyVault, ואז לנסות שוב.</string>
+    <string name="browser_extension_connector_error_browser_absent">KeyVault לא מצא את הדפדפן. יש לפתוח אותו פעם אחת ולנסות שוב.</string>
+    <string name="browser_extension_connector_error_foreign_file">KeyVault לא כתב את <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json">%1$s</xliff:g>, ולכן השאיר את הקובץ כמות שהוא. יש להסיר את הקובץ ולנסות שוב.</string>
+    <string name="browser_extension_connector_error_unsupported">המהדורה הזו של KeyVault אינה יכולה להתקין מחברי דפדפן.</string>
+    <string name="browser_extension_connector_error_unsafe_file">KeyVault לא שינה את <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g>: זהו קישור, הוא שייך למשתמש אחר, או שמשתמשים אחרים יכולים לשנות אותו.</string>
+    <string name="browser_extension_connector_error_update_required">כלי שורת הפקודה אינו תואם לגרסה הזו של KeyVault. יש להתקין מחדש את KeyVault.</string>
+    <string name="browser_extension_connector_error_failed">KeyVault לא הצליח לשנות את מחבר הדפדפן: <xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
     <string name="browser_extension_pairings_title">דפדפנים מצומדים</string>
-    <string name="browser_extension_pairings_error">Keyguard לא הצליח לשנות את הדפדפן המצומד.</string>
+    <string name="browser_extension_pairings_error">KeyVault לא הצליח לשנות את הדפדפן המצומד.</string>
     <string name="browser_extension_pairing_paired_at">תאריך צימוד: <xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_last_used_at">שימוש אחרון: <xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_connected">מחובר</string>
     <string name="browser_extension_pairing_remove_title">להסיר את הדפדפן המצומד?</string>
     <string name="browser_extension_autofill_windows_text">תוסף דפדפן ומפתחות גישה</string>
-    <string name="browser_extension_pairing_remove_text"><xliff:g id="name" example="Work laptop">%1$s</xliff:g> לא יוכל להשתמש ב־Keyguard עד שיבוצע צימוד מחדש. החיבורים הפתוחים שלו ייסגרו.</string>
+    <string name="browser_extension_pairing_remove_text"><xliff:g id="name" example="Work laptop">%1$s</xliff:g> לא יוכל להשתמש ב־KeyVault עד שיבוצע צימוד מחדש. החיבורים הפתוחים שלו ייסגרו.</string>
     <!-- The Flathub build of a browser, on Linux -->
     <string name="browser_name_flatpak"><xliff:g id="browser" example="Google Chrome">%1$s</xliff:g> (Flatpak)</string>
     <!-- Browser extension: the passkeys that the desktop app serves to the browser -->
@@ -4421,7 +4421,7 @@
     <string name="browser_extension_passkey_rp_id">צד מסתמך: <xliff:g id="rp_id" example="example.com">%1$s</xliff:g></string>
     <string name="browser_extension_approval_passkey_get_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> מבקש להיכנס אל <xliff:g id="site" example="https://example.com">%2$s</xliff:g> עם מפתח גישה:</string>
     <string name="browser_extension_approval_passkey_create_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g> מבקש לשמור מפתח גישה עבור <xliff:g id="site" example="https://example.com">%2$s</xliff:g> בתוך:</string>
-    <string name="browser_extension_approval_user_verification_note">האתר מבקש מ־Keyguard לאמת את זהות המשתמש.</string>
+    <string name="browser_extension_approval_user_verification_note">האתר מבקש מ־KeyVault לאמת את זהות המשתמש.</string>
     <!-- Browser extension: the relying party of the passkey, when it is of another site than the page -->
     <string name="browser_extension_approval_rp_id_note">מפתח הגישה שייך ל־<xliff:g id="rp_id" example="example.org">%1$s</xliff:g>.</string>
     <string name="cli_agent_history_request_browser_passkey_get">כניסה עם מפתח גישה</string>
@@ -4447,7 +4447,7 @@
     <string name="secret_scan_chip_in_vault">בכספת</string>
     <string name="secret_scan_empty_title">לא נמצאו סודות לא מוצפנים</string>
     <string name="secret_scan_scanned_folders">תיקיות שנסרקו:</string>
-    <string name="secret_scan_flatpak_note">Keyguard לא רואה כאן את תיקיית הבית שלכם. השתמשו ב״בחירת תיקייה לסריקה״ כדי לבחור היכן לחפש.</string>
+    <string name="secret_scan_flatpak_note">KeyVault לא רואה כאן את תיקיית הבית שלכם. השתמשו ב״בחירת תיקייה לסריקה״ כדי לבחור היכן לחפש.</string>
     <string name="secret_scan_import_account_title">ייבוא אל</string>
     <string name="secret_scan_passphrase_message"><xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> מוצפן. בטלו כדי לדלג על המפתח הזה.</string>
     <string name="secret_scan_passphrase_wrong_message">ביטוי הסיסמה של <xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> שגוי. בטלו כדי לדלג על המפתח הזה.</string>

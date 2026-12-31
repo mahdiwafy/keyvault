@@ -84,12 +84,12 @@ pub fn plan(environment: &Environment, request: Request) -> Result<Plan> {
                 && agent.0 < bookmarks.1
                 && bookmarks.0 < agent.1
             {
-                return Err(anyhow!("Keyguard's SSH setup blocks overlap")
+                return Err(anyhow!("KeyVault's SSH setup blocks overlap")
                     .context(SetupError::ManagedBlock { path }));
             }
             // OpenSSH uses the first IdentityAgent that applies to a host, so
-            // only lines before Keyguard's block can take precedence over it.
-            // The include block before it is Keyguard's own.
+            // only lines before KeyVault's block can take precedence over it.
+            // The include block before it is KeyVault's own.
             let end = agent.map_or(text.len(), |(start, _)| start);
             let ranges = match bookmarks {
                 Some((start, stop)) if stop <= end => [0..start, stop..end],
@@ -159,7 +159,7 @@ pub fn plan(environment: &Environment, request: Request) -> Result<Plan> {
 
 pub(crate) fn marker(id: &str, end: bool) -> String {
     format!(
-        "# {} Keyguard {id} agent setup",
+        "# {} KeyVault {id} agent setup",
         if end { "End" } else { "Begin" }
     )
 }
@@ -181,18 +181,18 @@ pub(crate) fn block(text: &str, id: &str) -> Result<Option<(usize, usize)>> {
         if value == begin {
             ensure!(
                 start.is_none() && range.is_none(),
-                "duplicate or nested Keyguard setup markers"
+                "duplicate or nested KeyVault setup markers"
             );
             start = Some(offset + bom);
         } else if value == end {
             let start = start
                 .take()
-                .ok_or_else(|| anyhow::anyhow!("unmatched Keyguard setup marker"))?;
+                .ok_or_else(|| anyhow::anyhow!("unmatched KeyVault setup marker"))?;
             range = Some((start, offset + line.len()));
         }
         offset += line.len();
     }
-    ensure!(start.is_none(), "unterminated Keyguard setup block");
+    ensure!(start.is_none(), "unterminated KeyVault setup block");
     Ok(range)
 }
 
@@ -303,7 +303,7 @@ fn has_parent_dir(path: &Path) -> bool {
     path.components().any(|c| matches!(c, Component::ParentDir))
 }
 
-/// The `Include` line for Keyguard's SSH bookmarks configuration at `path`.
+/// The `Include` line for KeyVault's SSH bookmarks configuration at `path`.
 fn include_body(environment: &Environment, path: &Path) -> Result<String> {
     let text = path.to_string_lossy();
     validate_value(&text)?;

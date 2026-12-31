@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/WearCredentialProviderTestTheme">
         <activity
-            android:name="com.artemchep.keyguard.integration.wearcredentialproviderapp.MainActivity"
+            android:name="com.mahdiwafy.keyvault.integration.wearcredentialproviderapp.MainActivity"
             android:exported="true"
             android:taskAffinity=":wear_credential_test"
             android:theme="@style/WearCredentialProviderTestTheme.Splash"

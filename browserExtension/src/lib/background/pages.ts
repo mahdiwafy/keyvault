@@ -92,7 +92,7 @@ import { filterSuggestions, otpChoices, type MenuFilter } from "./menuSuggestion
 import { EmailAliases } from "./aliases";
 import type { CallHandlers, ExtensionStatus, PageCallMethod, PageSearch, PageSuggestions } from "./api";
 import type { InlinePhoneTarget, PhoneController } from "./phoneController";
-import type { PhoneSession } from "@keyguard/browser-shared/fill";
+import type { PhoneSession } from "@keyvault/browser-shared/fill";
 import { CallFailure, callErrorOf } from "./calls";
 import {
   frameOf,
@@ -1449,7 +1449,7 @@ export class PageController {
     } catch (error) {
       if (latest()) {
         if (menu.automatic) return this.end(menu, { notify: true });
-        console.warn("Keyguard: the menu's suggest failed", error);
+        console.warn("KeyVault: the menu's suggest failed", error);
         this.post(menu.port, { kind: "error", error: callErrorOf(error) });
       }
       return;
@@ -1953,7 +1953,7 @@ export class PageController {
     } catch (error) {
       // A cancelled request is no failure: the page closed.
       if (!signal.aborted && callErrorOf(error) !== "cancelled") {
-        console.warn(`Keyguard: an action in the ${session.kind} failed`, error);
+        console.warn(`KeyVault: an action in the ${session.kind} failed`, error);
         this.post(session.port, { kind: "error", error: callErrorOf(error) });
       }
     } finally {
@@ -2141,7 +2141,7 @@ export class PageController {
     try {
       await this.deps.copyText(totp, this.deps.app.vaultGuard());
     } catch (error) {
-      console.warn("Keyguard: the one-time password's copy failed", error);
+      console.warn("KeyVault: the one-time password's copy failed", error);
     } finally {
       this.copying--;
     }
@@ -2280,7 +2280,7 @@ export class PageController {
    * doesn't open, it tries the popup, which lists the suggested ones. See
    * [openPicker]. An email, card or key field opens its menu at once.
    *
-   * Without a vault to fill from, as when Keyguard isn't paired or running,
+   * Without a vault to fill from, as when KeyVault isn't paired or running,
    * it opens the popup instead: at once, before anything awaits, so call it
    * from the command's handler. A locked vault asks to unlock first.
    */

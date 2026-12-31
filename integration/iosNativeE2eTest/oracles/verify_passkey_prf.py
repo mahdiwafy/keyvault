@@ -2,11 +2,11 @@
 """Check captured WebAuthn PRF outputs against the leased passkey's stored secret.
 
 Reads the leased main-account Login with lib.bitwarden, takes the PRF secret of
-its one passkey from the hidden `keyguard.passkeys` field, and recomputes every
+its one passkey from the hidden `keyvault.passkeys` field, and recomputes every
 expected output as HMAC-SHA256(secret, SHA-256("WebAuthn PRF" || 0x00 || input))
 with the inputs of `e2e passkey_prf_web`. Compares them with the responses that
 the relying party recorded (--responses). The calculation is checked first
-against the W3C WebAuthn Level 3 PRF test vector. Never uses Keyguard code.
+against the W3C WebAuthn Level 3 PRF test vector. Never uses KeyVault code.
 An `invalid-map` response that still returns a signed credential is recorded
 as a client contract violation; a registration without PRF results is recorded
 as capability-only.
@@ -69,9 +69,9 @@ def verify(item_id, credential_id, responses_path):
     assert cipher["type"] == 1 and text(cipher["name"]) == lease["fixtureName"]
     entries = [(text(x.get("name")), text(x.get("value")), x.get("type"), x.get("linkedId"))
                for x in cipher.get("fields") or []]
-    transport = [x for x in entries if x[0] == "keyguard.passkeys"]
+    transport = [x for x in entries if x[0] == "keyvault.passkeys"]
     assert len(transport) == 1 and transport[0][2:] == (1, None)
-    assert not any(x[0].startswith("keyguard.passkeys.v1.") for x in entries)
+    assert not any(x[0].startswith("keyvault.passkeys.v1.") for x in entries)
     document = json.loads(transport[0][1])
     assert document["version"] == 1 and len(document["credentials"]) == 1
     credential = document["credentials"][0]
@@ -83,7 +83,7 @@ def verify(item_id, credential_id, responses_path):
     assert len(passkeys) == 1
     assert credential_bytes(text(passkeys[0]["credentialId"])) == wire_id
     assert text(passkeys[0]["rpId"]) == "localhost"
-    assert text(passkeys[0]["userName"]) == "ios-prf@keyguard.test"
+    assert text(passkeys[0]["userName"]) == "ios-prf@keyvault.test"
     expected = {name: hmac.digest(secret, hashlib.sha256(b"WebAuthn PRF\0" + data).digest(), "sha256")
                 for name, data in INPUTS.items()}
     responses = [json.loads(line) for line in responses_path.read_text().splitlines()]

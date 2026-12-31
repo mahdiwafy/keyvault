@@ -27,7 +27,7 @@ def main():
     args.directory.mkdir(parents=True, exist_ok=False, mode=0o700)
     database = args.directory / "e2e-icon-network.kdbx"
     vault = create_database(str(database), password="Icon-Network-E2E-2026!")
-    # PyKeePass's blank template has a stable root UUID. Keyguard uses that UUID
+    # PyKeePass's blank template has a stable root UUID. KeyVault uses that UUID
     # to reject duplicate accounts, so every independent fixture needs a new one.
     vault.root_group.uuid = uuid.uuid4()
     vault.database_name = "E2E Icon Network"
@@ -38,7 +38,7 @@ def main():
     vault.save()
     database.chmod(0o600)
     manifest = {
-        "owner": "keyguard-ios-native-e2e-icons",
+        "owner": "keyvault-ios-native-e2e-icons",
         "database": database.name,
         "rootUuid": str(vault.root_group.uuid),
         "entryUuid": str(entry.uuid),

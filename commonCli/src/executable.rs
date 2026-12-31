@@ -1,5 +1,5 @@
 //! Whether a file is a bundled executable or a copy of it, such as the
-//! connector that `keyguard browsers install` copies into a Flatpak
+//! connector that `keyvault browsers install` copies into a Flatpak
 //! browser's folder.
 use sha2::{Digest, Sha256};
 use std::{

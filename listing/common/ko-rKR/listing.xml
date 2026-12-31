@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">비밀번호 관리</string>
     <string name="listing_summary_long">비밀번호를 손쉽게 관리하세요</string>
-    <string name="listing_description_title">Keyguard는 사용하기 편한 안전한 비밀번호 관리자입니다. 오프라인에서도 작동하며 Bitwarden® 및 KeePass (KDBX)와 동기화됩니다.</string>
+    <string name="listing_description_title">KeyVault는 사용하기 편한 안전한 비밀번호 관리자입니다. 오프라인에서도 작동하며 Bitwarden® 및 KeePass (KDBX)와 동기화됩니다.</string>
     <string name="listing_description_disclaimer_bitwarden_legal">모든 Bitwarden® 설치 환경에서 사용할 수 있습니다. 이 제품은 Bitwarden 프로젝트 및 Bitwarden, Inc.와 관련이 없습니다. Bitwarden®은 Bitwarden Inc.의 등록 상표입니다.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">주요 기능</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">빠른 검색: 어느 앱에서든 전역 단축키로 항목을 찾아 값을 복사합니다.</string>
     <string name="listing_description_highlight_watchtower">감시탑: 유출되거나 재사용되거나 취약한 비밀번호, 침해된 계정, 2단계 인증 누락, 안전하지 않은 웹사이트, 중복되거나 만료 예정인 항목을 찾습니다.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">잠금 해제: 앱 비밀번호 또는 생체 인증, YubiKey, 보안 키 같은 빠른 방법을 사용합니다.</string>
     <string name="listing_description_highlight_ssh_agent">SSH 에이전트: 보관함 밖으로 내보내지 않는 SSH 키로 서버와 Git 호스트에서 인증합니다.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG 에이전트 및 도구: 보관함 밖으로 내보내지 않는 GPG 키로 다른 앱이나 Keyguard에서 서명하고 복호화합니다.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG 에이전트 및 도구: 보관함 밖으로 내보내지 않는 GPG 키로 다른 앱이나 KeyVault에서 서명하고 복호화합니다.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">환경(베타): API 키 같은 환경 변수를 보관함에 저장하고 로컬 도구와 코딩 에이전트에 전달합니다.</string>
     <string name="listing_description_highlight_multiple_accounts">여러 계정: 여러 Bitwarden 및 KeePass 계정에 로그인하고 한 보관함에서 모든 계정의 항목을 확인합니다.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">가져오기: 브라우저와 다른 비밀번호 관리자에서 비밀번호를 옮겨 옵니다.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">자격 증명 교환: 기기 내에서 Keyguard와 다른 앱 간에 비밀번호와 패스키를 직접 옮깁니다.</string>
+    <string name="listing_description_highlight_credential_exchange_android">자격 증명 교환: 기기 내에서 KeyVault와 다른 앱 간에 비밀번호와 패스키를 직접 옮깁니다.</string>
     <string name="listing_description_highlight_export">내보내기: 항목과 첨부 파일을 암호화된 ZIP 파일이나 KeePass 데이터베이스에 저장합니다.</string>
     <string name="listing_description_highlight_backup">백업: 버전별 보관함 스냅샷을 폴더, WebDAV 서버 또는 S3 호환 저장소에 보관합니다.</string>
     <string name="listing_description_highlight_attachment_preview">첨부 파일: 보관함에 파일을 업로드하고 디스크에 저장하지 않고도 이미지, 텍스트, ZIP 파일을 미리 봅니다.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">고급 기능: 일괄 작업, 필드 플레이스홀더, URL 덮어쓰기를 지원합니다.</string>
     <string name="listing_description_highlight_design">인터페이스: 밝은 테마, 어두운 테마, 검은색 테마를 갖춘 Material You 디자인.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard는 Linux, macOS 및 Windows에서도 사용할 수 있습니다.</string>
+    <string name="listing_description_platforms_android">KeyVault는 Linux, macOS 및 Windows에서도 사용할 수 있습니다.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">소스 코드:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

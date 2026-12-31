@@ -1,5 +1,5 @@
 plugins {
-    id("keyguard.ktlint")
+    id("keyvault.ktlint")
     alias(libs.plugins.kotlin.jvm)
 }
 

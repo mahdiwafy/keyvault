@@ -1,0 +1,90 @@
+package com.mahdiwafy.keyvault.feature.colorpicker
+
+import androidx.compose.runtime.Composable
+import com.mahdiwafy.keyvault.common.model.ArgbColor
+import com.mahdiwafy.keyvault.common.model.Loadable
+import com.mahdiwafy.keyvault.common.util.hue
+import com.mahdiwafy.keyvault.feature.navigation.RouteResultTransmitter
+import com.mahdiwafy.keyvault.feature.navigation.state.RememberStateFlowScope
+import com.mahdiwafy.keyvault.feature.navigation.state.navigatePopSelf
+import com.mahdiwafy.keyvault.feature.navigation.state.produceScreenState
+import com.mahdiwafy.keyvault.common.model.generateAccentColors
+import kotlinx.collections.immutable.toPersistentList
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlin.math.roundToInt
+
+@Composable
+fun produceColorPickerState(
+    args: ColorPickerRoute.Args,
+    transmitter: RouteResultTransmitter<ColorPickerResult>,
+): Loadable<ColorPickerState> = produceScreenState(
+    key = "color_picker",
+    initial = Loadable.Loading,
+    args = arrayOf(),
+) {
+    colorPickerStateProducer(args, transmitter)
+}
+
+suspend fun RememberStateFlowScope.colorPickerStateProducer(
+    args: ColorPickerRoute.Args,
+    transmitter: RouteResultTransmitter<ColorPickerResult>,
+): Flow<Loadable<ColorPickerState>> {
+    // Give a user a bunch of different colors
+    // to choose from. This should be enough for
+    // most of the users.
+    val length = 64
+
+    val indexSink = mutablePersistedFlow("index") {
+        val color = args.color
+            ?: return@mutablePersistedFlow -1
+        colorPickerSelectedIndex(color, length)
+    }
+
+    val hues = 0 until length
+    val items = hues
+        .asSequence()
+        .map { index ->
+            val hue = 360f * index.toFloat() / length.toFloat()
+            generateAccentColors(hue = hue)
+        }
+        .mapIndexed { index, colors ->
+            ColorPickerState.Item(
+                key = index,
+                color = colors,
+                onClick = {
+                    indexSink.value = index
+                },
+            )
+        }
+        .toPersistentList()
+
+    return indexSink
+        .map { index ->
+            val content = ColorPickerState.Content(
+                index = index.takeIf { it in items.indices },
+                items = items,
+            )
+            val state = ColorPickerState(
+                content = content,
+                onDeny = {
+                    transmitter(ColorPickerResult.Deny)
+                    navigatePopSelf()
+                },
+                onConfirm = items.getOrNull(index)?.let { item ->
+                    {
+                        transmitter(ColorPickerResult.Confirm(color = item.color.dark))
+                        navigatePopSelf()
+                    }
+                },
+            )
+            Loadable.Ok(state)
+        }
+}
+
+// RGB persistence slightly shifts hues around palette boundaries. Choose the
+// nearest swatch so opening and confirming the picker does not change the color.
+internal fun colorPickerSelectedIndex(color: ArgbColor, length: Int): Int =
+    (color.hue() / FULL_HUE_ROTATION * length).roundToInt().mod(length)
+
+private const val FULL_HUE_ROTATION = 360f

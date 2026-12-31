@@ -3,8 +3,8 @@
 //! checks the same files: each fixture decodes to its message, and the
 //! message encodes back to it.
 use super::*;
-use keyguard_agent_identity::IPC_PROTOCOL_REVISION;
-use keyguard_agent_proto::fixtures::{check, verified_caller};
+use keyvault_agent_identity::IPC_PROTOCOL_REVISION;
+use keyvault_agent_proto::fixtures::{check, verified_caller};
 
 const REQUESTS: &str = include_str!("../../proto/fixtures/gpg_agent_requests.pbhex");
 const RESPONSES: &str = include_str!("../../proto/fixtures/gpg_agent_responses.pbhex");

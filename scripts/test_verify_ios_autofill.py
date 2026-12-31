@@ -14,21 +14,21 @@ class AutofillPackagingTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.app = Path(self.temp.name) / "Keyguard.app"
-        self.extension = self.app / "PlugIns/KeyguardAutofill.appex"
+        self.app = Path(self.temp.name) / "KeyVault.app"
+        self.extension = self.app / "PlugIns/KeyVaultAutofill.appex"
         self.extension.mkdir(parents=True)
-        self.parent = {"CFBundleIdentifier": "test.keyguard", "CFBundleVersion": "1",
-                       "CFBundleShortVersionString": "1.0", "KeyguardAppGroupIdentifier": "group.test.keyguard"}
-        self.child = dict(self.parent, CFBundleIdentifier="test.keyguard.autofill", NSExtension={
+        self.parent = {"CFBundleIdentifier": "test.keyvault", "CFBundleVersion": "1",
+                       "CFBundleShortVersionString": "1.0", "KeyVaultAppGroupIdentifier": "group.test.keyvault"}
+        self.child = dict(self.parent, CFBundleIdentifier="test.keyvault.autofill", NSExtension={
             "NSExtensionPointIdentifier": "com.apple.authentication-services-credential-provider-ui",
-            "NSExtensionPrincipalClass": "KeyguardAutofill.CredentialProviderViewController",
+            "NSExtensionPrincipalClass": "KeyVaultAutofill.CredentialProviderViewController",
             "NSExtensionAttributes": {"ASCredentialProviderExtensionCapabilities": dict.fromkeys(
                 ["ProvidesPasswords", "ProvidesPasskeys", "ProvidesOneTimeCodes"], True)}})
         self.signing = {
             "com.apple.developer.authentication-services.autofill-credential-provider": True,
-            "com.apple.security.application-groups": ["group.test.keyguard"],
+            "com.apple.security.application-groups": ["group.test.keyvault"],
             "com.apple.developer.team-identifier": "TEAM",
-            "keychain-access-groups": ["TEAM.keyguard.shared"], "get-task-allow": False}
+            "keychain-access-groups": ["TEAM.keyvault.shared"], "get-task-allow": False}
         self.write()
 
     def write(self):
@@ -43,13 +43,13 @@ class AutofillPackagingTests(unittest.TestCase):
         self.verify(unsigned=True)
 
     def test_unresolved_group_rejected(self):
-        self.parent["KeyguardAppGroupIdentifier"] = "$(KEYGUARD_APP_GROUP_ID)"
+        self.parent["KeyVaultAppGroupIdentifier"] = "$(KEYVAULT_APP_GROUP_ID)"
         self.write()
         with self.assertRaisesRegex(ValueError, "unresolved"):
             self.verify()
 
     def test_group_mismatch_rejected(self):
-        self.child["KeyguardAppGroupIdentifier"] = "group.other"
+        self.child["KeyVaultAppGroupIdentifier"] = "group.other"
         self.write()
         with self.assertRaisesRegex(ValueError, "differ"):
             self.verify()

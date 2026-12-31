@@ -1,4 +1,4 @@
-//! Commands of the `keyguard` CLI that the agent passes on to Keyguard.
+//! Commands of the `keyvault` CLI that the agent passes on to KeyVault.
 //! Each command states how the agent treats it, so that a new command
 //! needs no new dispatch code in the agent.
 use crate::json::PrivateJson;

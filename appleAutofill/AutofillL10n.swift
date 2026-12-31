@@ -2,7 +2,7 @@ import Foundation
 
 /// Localized string from the appex's own bundle.
 ///
-/// The AutoFill extensions deliberately do not link the KeyguardUI package (that
+/// The AutoFill extensions deliberately do not link the KeyVaultUI package (that
 /// would drag the whole screen layer into the appex), so they cannot use its
 /// generated `L10n` / `Bundle.module`. The same String Catalog is bundled directly
 /// into each appex instead and resolved against `Bundle.main` here.

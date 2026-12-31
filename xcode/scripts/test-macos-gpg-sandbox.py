@@ -56,8 +56,8 @@ def await_manifest(process):
                 raise RuntimeError("Native sandbox probe exceeded output limit")
             while b"\n" in pending:
                 line, pending = pending.split(b"\n", 1)
-                if line.startswith(b"KEYGUARD_GPG_PROBE "):
-                    return json.loads(line[len(b"KEYGUARD_GPG_PROBE "):])
+                if line.startswith(b"KEYVAULT_GPG_PROBE "):
+                    return json.loads(line[len(b"KEYVAULT_GPG_PROBE "):])
     raise TimeoutError("Native sandbox probe did not become ready")
 
 
@@ -81,7 +81,7 @@ def main():
         app = work / "GpgSandboxProbe.app"
         contents = app / "Contents"
         executable = contents / "MacOS" / "GpgSandboxProbe"
-        helper = contents / "Resources" / "keyguard-gpg-agent"
+        helper = contents / "Resources" / "keyvault-gpg-agent"
         executable.parent.mkdir(parents=True)
         helper.parent.mkdir()
         shutil.copy2(args.native_tests, executable)
@@ -93,7 +93,7 @@ def main():
             "CFBundleName": "GpgSandboxProbe",
             "CFBundlePackageType": "APPL",
             "CFBundleVersion": "1",
-            "KeyguardAppGroupIdentifier": args.app_group,
+            "KeyVaultAppGroupIdentifier": args.app_group,
         }))
         helper_entitlements = work / "helper.plist"
         helper_entitlements.write_bytes(plistlib.dumps({
@@ -109,7 +109,7 @@ def main():
             run(["codesign", "--force", "--options", "runtime", "--timestamp=none",
                  "--sign", args.signing_identity, "--entitlements", str(entitlements), str(target)])
         run(["codesign", "--verify", "--deep", "--strict", str(app)])
-        env = dict(os.environ, KEYGUARD_GPG_SANDBOX_PROBE="1")
+        env = dict(os.environ, KEYVAULT_GPG_SANDBOX_PROBE="1")
         process = subprocess.Popen([str(executable), "--ktest_filter=*GpgAgentSandboxProbeTest*"],
                                    env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT)
@@ -120,7 +120,7 @@ def main():
             # shell metacharacters too, exercising the copied command's quoting.
             home = work / "home with spaces ' and $(literal)"
             home.mkdir(mode=0o700)
-            client_env = dict(os.environ, HOME=str(home), GNUPGHOME=str(home / ".keyguard" / "gnupg"))
+            client_env = dict(os.environ, HOME=str(home), GNUPGHOME=str(home / ".keyvault" / "gnupg"))
             if args.gpg_bin_dir:
                 client_env["PATH"] = str(args.gpg_bin_dir) + os.pathsep + client_env.get("PATH", "")
             for _ in range(2):

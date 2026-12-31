@@ -1,4 +1,4 @@
-//! Shared Unix domain socket lifecycle hardening for Keyguard agents.
+//! Shared Unix domain socket lifecycle hardening for KeyVault agents.
 //!
 //! Owns the security-critical socket setup and teardown sequence used by the
 //! desktop agents: path validation, the persistent `flock`-based lifecycle
@@ -8,7 +8,7 @@
 //! cleanup. Every operation is parameterized by an agent label (for example
 //! `"GPG agent"`) so diagnostics stay agent-specific while the TOCTOU and
 //! symlink defenses exist in exactly one place. Lifecycle lock files live
-//! under the owner-only Keyguard directory `/tmp/keyguard-<uid>/agent-locks`,
+//! under the owner-only KeyVault directory `/tmp/keyvault-<uid>/agent-locks`,
 //! outside socket directories managed by GnuPG. Sandboxed hosts can select an
 //! equivalent private lock directory within their application container.
 
@@ -32,7 +32,7 @@ const UNIX_SOCKET_PATH_MAX_BYTES: usize = 103;
 const UNIX_SOCKET_PATH_MAX_BYTES: usize = 107;
 const LIFECYCLE_LOCK_MODE: u32 = 0o600;
 const LIFECYCLE_LOCK_DIRECTORY_NAME: &str = "agent-locks";
-const LIFECYCLE_LOCK_HASH_DOMAIN: &[u8] = b"keyguard-agent-lifecycle-lock-v1\0";
+const LIFECYCLE_LOCK_HASH_DOMAIN: &[u8] = b"keyvault-agent-lifecycle-lock-v1\0";
 const STALE_SOCKET_PROBE_TIMEOUT: Duration = Duration::from_millis(250);
 const SOCKET_ATTESTATION_TIMEOUT: Duration = Duration::from_millis(250);
 
@@ -94,7 +94,7 @@ pub fn lifecycle_lock_path(socket_path: &Path, uid: libc::uid_t) -> Result<PathB
 }
 
 fn lifecycle_lock_directory(uid: libc::uid_t) -> PathBuf {
-    PathBuf::from(format!("/tmp/keyguard-{uid}")).join(LIFECYCLE_LOCK_DIRECTORY_NAME)
+    PathBuf::from(format!("/tmp/keyvault-{uid}")).join(LIFECYCLE_LOCK_DIRECTORY_NAME)
 }
 
 fn lifecycle_lock_path_in(socket_path: &Path, lock_directory: &Path) -> Result<PathBuf> {
@@ -184,7 +184,7 @@ impl SocketLifecycle {
     /// # Errors
     ///
     /// Fails when the socket's absolute address cannot be resolved, the
-    /// Keyguard lock directory cannot be created and secured, another agent
+    /// KeyVault lock directory cannot be created and secured, another agent
     /// process holds the lock, or the lock file is unsafe (symlink, non-file,
     /// or foreign owner).
     pub fn acquire_lifecycle_lock(
@@ -344,7 +344,7 @@ impl SocketLifecycle {
             }
             if error.kind() == ErrorKind::WouldBlock {
                 anyhow::bail!(
-                    "another Keyguard {} process is already using socket {}",
+                    "another KeyVault {} process is already using socket {}",
                     self.label,
                     socket_path.display()
                 );
@@ -366,13 +366,13 @@ impl SocketLifecycle {
         lock_directory: &Path,
         uid: libc::uid_t,
     ) -> Result<()> {
-        let keyguard_root = lock_directory.parent().with_context(|| {
+        let keyvault_root = lock_directory.parent().with_context(|| {
             format!(
-                "Keyguard lifecycle lock directory has no parent: {}",
+                "KeyVault lifecycle lock directory has no parent: {}",
                 lock_directory.display()
             )
         })?;
-        self.ensure_safe_managed_parent_dir(keyguard_root, uid)?;
+        self.ensure_safe_managed_parent_dir(keyvault_root, uid)?;
         self.ensure_safe_managed_parent_dir(lock_directory, uid)
     }
 
@@ -985,10 +985,10 @@ mod tests {
     use tokio::net::UnixSocket;
 
     const LIFECYCLE: SocketLifecycle = SocketLifecycle::new("test agent");
-    const LIFECYCLE_LOCK_SUBPROCESS_ENV: &str = "KEYGUARD_AGENT_LOCK_TEST_SOCKET";
-    const LIFECYCLE_LOCK_DIRECTORY_SUBPROCESS_ENV: &str = "KEYGUARD_AGENT_LOCK_TEST_DIRECTORY";
-    const PEER_LISTENER_SUBPROCESS_ENV: &str = "KEYGUARD_AGENT_PEER_TEST_SOCKET";
-    const PEER_LISTENER_READY_SUBPROCESS_ENV: &str = "KEYGUARD_AGENT_PEER_TEST_READY";
+    const LIFECYCLE_LOCK_SUBPROCESS_ENV: &str = "KEYVAULT_AGENT_LOCK_TEST_SOCKET";
+    const LIFECYCLE_LOCK_DIRECTORY_SUBPROCESS_ENV: &str = "KEYVAULT_AGENT_LOCK_TEST_DIRECTORY";
+    const PEER_LISTENER_SUBPROCESS_ENV: &str = "KEYVAULT_AGENT_PEER_TEST_SOCKET";
+    const PEER_LISTENER_READY_SUBPROCESS_ENV: &str = "KEYVAULT_AGENT_PEER_TEST_READY";
 
     #[test]
     fn socket_lifecycle_lock_subprocess() {
@@ -1361,7 +1361,7 @@ mod tests {
         assert_eq!(
             lifecycle_lock_path(Path::new("/S.gpg-agent"), 1000).expect("derive fixed lock path"),
             Path::new(
-                "/tmp/keyguard-1000/agent-locks/\
+                "/tmp/keyvault-1000/agent-locks/\
                 sha256-726ffbd842a6e633e5a83228ebb1a4b8c8e4267626c128114559baf2cd7432ea.lock"
             )
         );
@@ -1416,7 +1416,7 @@ mod tests {
     fn gpg_socket_directory_is_removable_while_lifecycle_lock_persists_elsewhere() {
         let tmp = tempdir().expect("tempdir");
         let gpg_socket_directory = tmp.path().join("gnupg-sockets");
-        let lock_directory = tmp.path().join("keyguard-locks");
+        let lock_directory = tmp.path().join("keyvault-locks");
         fs::create_dir(&gpg_socket_directory).expect("create GPG socket directory");
         let socket_path = gpg_socket_directory.join("S.gpg-agent");
         let listener = StdUnixListener::bind(&socket_path).expect("bind GPG socket");

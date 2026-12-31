@@ -2,12 +2,12 @@
 // where content scripts can't read them.
 import { IDBFactory } from "fake-indexeddb";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { NativeCryptoNoise } from "@keyguard/browser-shared/noise";
-import { loadNoise } from "@keyguard/browser-shared/wasm";
+import type { NativeCryptoNoise } from "@keyvault/browser-shared/noise";
+import { loadNoise } from "@keyvault/browser-shared/wasm";
 import { RunTokenStore } from "../src/lib/pairing/runToken";
 import { PairingStore, UnsupportedStoreVersion } from "../src/lib/pairing/store";
 import { IndexedDbArea } from "../src/lib/storage/indexedDb";
-import { toBase64 } from "@keyguard/browser-shared/bytes";
+import { toBase64 } from "@keyvault/browser-shared/bytes";
 
 function classical(appKey: Uint8Array, minimumSecurityGeneration = 1) {
   return { kind: "classical", appKey, minimumSecurityGeneration } as const;
@@ -56,10 +56,10 @@ describe("PairingStore", () => {
     const keys = await store.staticKey(noise);
     const appKey = noise.generateKeyPair().publicKey;
     const record = { version: 1, privateKey: toBase64(keys.privateKey), publicKey: toBase64(keys.publicKey) };
-    await secrets.set({ keyguard: { ...record, pairing: { appKey: toBase64(appKey), pairingId: "pairing-9" } } });
+    await secrets.set({ keyvault: { ...record, pairing: { appKey: toBase64(appKey), pairingId: "pairing-9" } } });
     expect(await store.load(noise, "native")).toEqual({ keys, pairing: classical(appKey) });
     await store.setPairing(classical(appKey), "native");
-    expect((await secrets.get("keyguard")).keyguard).toEqual({ ...record, pairing: { appKey: toBase64(appKey) } });
+    expect((await secrets.get("keyvault")).keyvault).toEqual({ ...record, pairing: { appKey: toBase64(appKey) } });
   });
 
   it("keeps a pin per transport, in the same record and version", async () => {
@@ -73,7 +73,7 @@ describe("PairingStore", () => {
     await store.setPairing(classical(webSocketKey), "websocket");
     expect(await store.load(noise, "native")).toEqual({ keys, pairing: classical(nativeKey) });
     expect(await store.load(noise, "websocket")).toEqual({ keys, pairing: classical(webSocketKey) });
-    expect((await secrets.get("keyguard")).keyguard).toEqual({
+    expect((await secrets.get("keyvault")).keyvault).toEqual({
       version: 1,
       privateKey: toBase64(keys.privateKey),
       publicKey: toBase64(keys.publicKey),
@@ -103,7 +103,7 @@ describe("PairingStore", () => {
   it("neither uses nor replaces the record of a newer version", async () => {
     const secrets = new IndexedDbArea(factory);
     const newer = { version: 4, identity: { key: "opaque" } };
-    await secrets.set({ keyguard: newer });
+    await secrets.set({ keyvault: newer });
     const store = new PairingStore(secrets);
     const appKey = noise.generateKeyPair().publicKey;
     for (const call of [
@@ -121,7 +121,7 @@ describe("PairingStore", () => {
     ]) {
       await expect(call()).rejects.toBeInstanceOf(UnsupportedStoreVersion);
     }
-    expect(await secrets.get("keyguard")).toEqual({ keyguard: newer });
+    expect(await secrets.get("keyvault")).toEqual({ keyvault: newer });
   });
 
   it("keeps both pins, enforces the saved minimum and rejects unknown policies", async () => {
@@ -133,7 +133,7 @@ describe("PairingStore", () => {
     const pin = { ...classical(appKey, 2), lastSuccessfulSuite: 5 };
     await expect(store.setPairing(pin, "native")).rejects.toThrow();
     await area.set({
-      keyguard: {
+      keyvault: {
         ...record,
         pairing: { appKey: toBase64(appKey), minimumSecurityGeneration: 2, lastSuccessfulSuite: 5 },
         webSocketPairing: { appKey: toBase64(appKey), minimumSecurityGeneration: 1 },
@@ -145,11 +145,11 @@ describe("PairingStore", () => {
     await expect(restarted.setPairing(classical(appKey), "native")).rejects.toThrow();
     for (const minimumSecurityGeneration of [null, false, 0, 99, "2", undefined]) {
       const pairing = { appKey: toBase64(appKey), minimumSecurityGeneration, lastSuccessfulSuite: 5 };
-      await area.set({ keyguard: { ...record, pairing } });
+      await area.set({ keyvault: { ...record, pairing } });
       await expect(store.load(noise, "native")).rejects.toThrow();
     }
     const legacy = { appKey: toBase64(appKey), hybridRequired: true };
-    await area.set({ keyguard: { ...record, version: 1, pairing: legacy } });
+    await area.set({ keyvault: { ...record, version: 1, pairing: legacy } });
     expect(await store.pairing("native")).toEqual(classical(appKey, 2));
   });
 
@@ -159,7 +159,7 @@ describe("PairingStore", () => {
     const keys = await store.staticKey(noise);
     const webSocketPairing = { appKey: "broken", minimumSecurityGeneration: 2, lastSuccessfulSuite: 5 };
     await area.set({
-      keyguard: {
+      keyvault: {
         version,
         privateKey: toBase64(keys.privateKey),
         publicKey: toBase64(keys.publicKey),
@@ -178,7 +178,7 @@ describe("PairingStore", () => {
       identity: toBase64(new Uint8Array(32)),
     };
     await store.setPairing(signed, "native");
-    expect((await area.get("keyguard")).keyguard).toMatchObject({ webSocketPairing });
+    expect((await area.get("keyvault")).keyvault).toMatchObject({ webSocketPairing });
     await expect(store.load(noise, "websocket")).rejects.toMatchObject({ damage: "pin", transport: "websocket" });
     await store.resetDamagedIdentity("pin", "websocket", noise);
     expect(await store.load(noise, "native")).toEqual({ keys, pairing: signed });
@@ -188,18 +188,18 @@ describe("PairingStore", () => {
     const area = new IndexedDbArea(factory);
     const store = new PairingStore(area);
     const keys = await store.staticKey(noise);
-    const good = await area.get("keyguard");
+    const good = await area.get("keyvault");
     const broken = {
       version: 1,
       privateKey: toBase64(keys.privateKey),
       publicKey: toBase64(noise.generateKeyPair().publicKey),
     };
-    await area.set({ keyguard: broken });
+    await area.set({ keyvault: broken });
     await expect(store.load(noise, "native")).rejects.toMatchObject({ damage: "static_key" });
     await area.set(good);
     await expect(store.resetDamagedIdentity("static_key", "native", noise)).rejects.toThrow("Identity changed");
     expect(await store.staticKey(noise)).toEqual(keys);
-    await area.set({ keyguard: broken });
+    await area.set({ keyvault: broken });
     expect(await store.resetDamagedIdentity("static_key", "native", noise)).toEqual(["native", "websocket"]);
     expect((await store.staticKey(noise)).publicKey).not.toEqual(keys.publicKey);
   });
@@ -212,7 +212,7 @@ describe("PairingStore", () => {
     await store.setPairing(classical(appKey), "websocket");
     const pending = { appKey, minimumSecurityGeneration: 3, kind: "pending" as const };
     await store.setPairing(pending, "native");
-    expect((await area.get("keyguard")).keyguard).toMatchObject({
+    expect((await area.get("keyvault")).keyvault).toMatchObject({
       pairing: { appKey: toBase64(appKey), minimumSecurityGeneration: 3, pendingIdentity: true },
     });
     const seed = await store.signingSeed();
@@ -231,14 +231,14 @@ describe("PairingStore", () => {
     await expect(restarted.setPairing(pending, "native")).rejects.toThrow();
     await expect(restarted.setPairing(classical(appKey), "native")).rejects.toThrow();
     expect(await store.pairing("native")).toEqual(pin);
-    const record = (await area.get("keyguard")).keyguard as Record<string, unknown>;
+    const record = (await area.get("keyvault")).keyvault as Record<string, unknown>;
     expect(record.pairing).toEqual({
       appKey: toBase64(appKey),
       minimumSecurityGeneration: 3,
       identity: pin.identity,
       lastSuccessfulSuite: 6,
     });
-    await area.set({ keyguard: { ...record, signingSeed: null } });
+    await area.set({ keyvault: { ...record, signingSeed: null } });
     await expect(store.load(noise, "native")).rejects.toThrow();
     await expect(store.signingSeed()).rejects.toThrow();
     expect((await store.load(noise, "websocket")).pairing).toEqual(classical(appKey));
@@ -257,9 +257,9 @@ describe("PairingStore", () => {
       { version: 1, privateKey: "AA==", publicKey: "AA==" },
       { version: 0 },
     ]) {
-      await secrets.set({ keyguard: record });
+      await secrets.set({ keyvault: record });
       const keys = await new PairingStore(secrets).staticKey(noise);
-      expect((await secrets.get("keyguard")).keyguard, JSON.stringify(record)).toMatchObject({
+      expect((await secrets.get("keyvault")).keyvault, JSON.stringify(record)).toMatchObject({
         version: 1,
         publicKey: toBase64(keys.publicKey),
       });
@@ -288,7 +288,7 @@ describe("RunTokenStore", () => {
     const get = vi
       .fn()
       .mockResolvedValueOnce({
-        keyguardRun: { version: 1, publicKey: toBase64(key), token },
+        keyvaultRun: { version: 1, publicKey: toBase64(key), token },
       })
       .mockRejectedValue(new Error("session storage unavailable"));
     const store = new RunTokenStore({ get, set: vi.fn(), remove: vi.fn() });

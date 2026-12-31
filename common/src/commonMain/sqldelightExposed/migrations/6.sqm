@@ -2,7 +2,7 @@
 -- label an account before unlock.
 --
 -- The table is rebuilt rather than emptied. An empty mirror is what unregisters
--- Keyguard from the credential-transfer picker, so the rows have to survive the
+-- KeyVault from the credential-transfer picker, so the rows have to survive the
 -- upgrade until the next unlocked sync rewrites them. Rebuilding also avoids
 -- `ALTER TABLE ... DROP COLUMN`, which needs SQLite 3.35.
 CREATE TABLE account_new (

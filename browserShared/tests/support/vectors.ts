@@ -8,7 +8,7 @@ export interface VectorMessage {
   text?: string;
 }
 
-export interface KeyguardVector {
+export interface KeyVaultVector {
   protocol_name: string;
   origin: string;
   init_prologue: string;
@@ -32,7 +32,7 @@ export interface CodeVector {
   code: string;
 }
 
-/** A handshake of a WebSocket origin, with the keys of {@link KeyguardVector}. */
+/** A handshake of a WebSocket origin, with the keys of {@link KeyVaultVector}. */
 export interface WebSocketVector {
   origin: string;
   init_prologue: string;
@@ -50,6 +50,6 @@ export function readVectors(name: string): unknown {
 
 /** protocol/vectors/noise_xx.json. */
 export const vectors = readVectors("noise_xx.json") as {
-  keyguard: KeyguardVector;
-  keyguard_websocket: WebSocketVector[];
+  keyvault: KeyVaultVector;
+  keyvault_websocket: WebSocketVector[];
 };

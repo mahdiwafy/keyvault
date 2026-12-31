@@ -1,0 +1,80 @@
+package com.mahdiwafy.keyvault.feature.home.settings.component
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.dp
+import com.mahdiwafy.keyvault.common.io.launchIn
+import com.mahdiwafy.keyvault.common.model.LockReason
+import com.mahdiwafy.keyvault.common.usecase.ClearVaultSession
+import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
+import com.mahdiwafy.keyvault.feature.home.settings.KgAction
+import com.mahdiwafy.keyvault.feature.home.settings.LocalSettingPaneComponents
+import com.mahdiwafy.keyvault.feature.home.vault.component.FlatItemSimpleExpressive
+import com.mahdiwafy.keyvault.feature.home.vault.component.VaultViewButtonItem
+import com.mahdiwafy.keyvault.feature.localization.TextHolder
+import com.mahdiwafy.keyvault.res.*
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.ui.icons.Stub
+import com.mahdiwafy.keyvault.ui.icons.icon
+import kotlinx.coroutines.flow.flowOf
+import org.jetbrains.compose.resources.stringResource
+import org.koin.core.scope.Scope
+
+fun settingVaultLockProvider(
+    koinScope: Scope,
+) = settingVaultLockProvider(
+    clearVaultSession = koinScope.get(),
+    windowCoroutineScope = koinScope.get(),
+)
+
+fun settingVaultLockProvider(
+    clearVaultSession: ClearVaultSession,
+    windowCoroutineScope: WindowCoroutineScope,
+): SettingComponent = kotlin.run {
+    val item = SettingIi(
+        search = SettingIi.Search(
+            group = "lock",
+            tokens = listOf(
+                "vault",
+                "lock",
+            ),
+        ),
+    ) {
+        SettingVaultLock(
+            onClick = {
+                val reason = TextHolder.Res(Res.string.lock_reason_manually)
+                clearVaultSession(LockReason.LOCK, reason)
+                    .launchIn(windowCoroutineScope)
+            },
+        )
+    }
+    flowOf(item)
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun SettingVaultLock(
+    onClick: () -> Unit,
+) {
+    LocalSettingPaneComponents.current.KgAction(
+        icon = Icons.Outlined.Lock,
+        title = stringResource(Res.string.pref_item_lock_vault_title),
+        onClick = onClick,
+    )
+}

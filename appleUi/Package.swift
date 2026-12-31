@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "KeyguardUI",
+    name: "KeyVaultUI",
     // The development region for the bundled `Localizable.xcstrings` String
     // Catalog (Resources/). Required for SPM to localize `Bundle.module`.
     defaultLocalization: "en",
@@ -12,11 +12,11 @@ let package = Package(
         .iOS("18.5"),
     ],
     products: [
-        .library(name: "KeyguardUI", targets: ["KeyguardUI"]),
+        .library(name: "KeyVaultUI", targets: ["KeyVaultUI"]),
         // The Kotlin bridge on its own, without the SwiftUI screen layer. Lets the
         // AutoFill extensions link the exact artifact the apps link, instead of
         // reaching into `:appleApp`'s build directory by hand.
-        .library(name: "KeyguardShared", targets: ["KeyguardShared"]),
+        .library(name: "KeyVaultShared", targets: ["KeyVaultShared"]),
     ],
     dependencies: [
         // Block-level Markdown rendering for note bodies (used by MarkdownTextView).
@@ -26,13 +26,13 @@ let package = Package(
     ],
     targets: [
         .binaryTarget(
-            name: "KeyguardShared",
-            path: "../appleApp/build/XCFrameworks/swiftpm/KeyguardShared.xcframework"
+            name: "KeyVaultShared",
+            path: "../appleApp/build/XCFrameworks/swiftpm/KeyVaultShared.xcframework"
         ),
         .target(
-            name: "KeyguardUI",
+            name: "KeyVaultUI",
             dependencies: [
-                "KeyguardShared",
+                "KeyVaultShared",
                 .product(name: "MarkdownUI", package: "swift-markdown-ui"),
             ],
             resources: [
@@ -55,9 +55,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "KeyguardUITests",
+            name: "KeyVaultUITests",
             dependencies: [
-                "KeyguardUI",
+                "KeyVaultUI",
                 // Match the apps. SQLiter references extension APIs absent from system SQLite.
                 .product(name: "SQLCipher", package: "SQLCipher.swift"),
             ]

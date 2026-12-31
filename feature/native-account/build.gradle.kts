@@ -1,9 +1,9 @@
-import com.artemchep.keyguard.buildplugins.cargo.configureNativeLibraryTests
+import com.mahdiwafy.keyvault.buildplugins.cargo.configureNativeLibraryTests
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.compose-free")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.compose-free")
 }
 
 // The byte format's tests with real cryptography run the native library on the JVM, through
@@ -41,8 +41,8 @@ tasks.named<Test>("desktopTest") {
     inputs.files(fileTree(formatVectors) { include("vectors.json") })
         .withPropertyName("formatVectors")
         .withPathSensitivity(PathSensitivity.RELATIVE)
-    systemProperty("keyguard.nativeAccount.traces", modelTraces.asFile.absolutePath)
-    systemProperty("keyguard.nativeAccount.vectors", formatVectors.asFile.absolutePath)
+    systemProperty("keyvault.nativeAccount.traces", modelTraces.asFile.absolutePath)
+    systemProperty("keyvault.nativeAccount.vectors", formatVectors.asFile.absolutePath)
     testLogging {
         showStandardStreams = true
     }

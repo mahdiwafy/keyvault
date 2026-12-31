@@ -70,7 +70,7 @@ def prepare(device):
         def gpg(*args, data=None, check=True):
             return subprocess.run([*command, *args], input=data, capture_output=True, check=check)
 
-        uid = f"Native GPG {kind.title()} E2E <gpg-{kind}@keyguard.test>"
+        uid = f"Native GPG {kind.title()} E2E <gpg-{kind}@keyvault.test>"
         fake = ["--faked-system-time", "1735689600!"] if kind == "expired" else []
         try:
             gpg(*fake, "--quick-generate-key", uid, "rsa" + str(bits), "sign,cert,encr", "1d" if kind == "expired" else "0")

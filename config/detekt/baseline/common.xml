@@ -134,8 +134,8 @@
     <ID>CyclomaticComplexMethod:KeePassTotpCodec.kt:KeePassTotpCodec$private fun decodeTimeOtp: DecodedTotpSource?</ID>
     <ID>CyclomaticComplexMethod:KeePassTreeSyncExecutor.kt:private fun EntitySyncPlan&lt;BitwardenFolder, KeePassFolder&gt;.orderedByTreeDepth: EntitySyncPlan&lt;BitwardenFolder, KeePassFolder&gt;</ID>
     <ID>CyclomaticComplexMethod:KeePassUrlCodec.kt:KeePassUrlCodec$private fun extract: List&lt;DecodedUri&gt;</ID>
-    <ID>CyclomaticComplexMethod:KeyguardAutofillService.kt:KeyguardAutofillService$private fun getAutofillResponseIo</ID>
-    <ID>CyclomaticComplexMethod:KeyguardClipboardService.kt:KeyguardClipboardService$private suspend fun createNotification: Notification</ID>
+    <ID>CyclomaticComplexMethod:KeyVaultAutofillService.kt:KeyVaultAutofillService$private fun getAutofillResponseIo</ID>
+    <ID>CyclomaticComplexMethod:KeyVaultClipboardService.kt:KeyVaultClipboardService$private suspend fun createNotification: Notification</ID>
     <ID>CyclomaticComplexMethod:LazyColumnScrollbar.kt:@Composable fun InternalLazyColumnScrollbar</ID>
     <ID>CyclomaticComplexMethod:LinkedIdTypeEntity.kt:fun LinkedIdTypeEntity.Companion.of</ID>
     <ID>CyclomaticComplexMethod:LinkedIdTypeEntity.kt:fun LinkedIdTypeEntity.domain</ID>
@@ -172,7 +172,7 @@
     <ID>CyclomaticComplexMethod:SyncDiffer.kt:SyncDiffer$private fun diffExistingPair: DiffPairVerdict</ID>
     <ID>CyclomaticComplexMethod:SyncStateProducer.kt:@Composable fun produceSyncState: Loadable&lt;SyncState&gt;</ID>
     <ID>CyclomaticComplexMethod:SyncV2UploadTestFixtures.kt:UploadTestServer$private fun MockRequestHandleScope.handle</ID>
-    <ID>CyclomaticComplexMethod:Theme.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun KeyguardTheme</ID>
+    <ID>CyclomaticComplexMethod:Theme.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun KeyVaultTheme</ID>
     <ID>CyclomaticComplexMethod:ToastComposable.kt:@Composable fun ToastMessage</ID>
     <ID>CyclomaticComplexMethod:UnlockStateProducer.kt:suspend fun RememberStateFlowScope.unlockStateProducer: Flow&lt;Loadable&lt;UnlockState&gt;&gt;</ID>
     <ID>CyclomaticComplexMethod:UrlBlockListStateProducer.kt:suspend fun RememberStateFlowScope.urlBlockListStateProducer: Flow&lt;Loadable&lt;UrlBlockListState&gt;&gt;</ID>
@@ -228,10 +228,10 @@
     <ID>EmptyFunctionBlock:UploadAttachmentManager.kt:UploadAttachmentManager${ }</ID>
     <ID>EmptyFunctionBlock:WordlistViewStateProducer.kt:{ }</ID>
     <ID>EmptyFunctionBlock:recordException.kt:{ }</ID>
-    <ID>EmptyKotlinFile:ContextItem.kt:com.artemchep.keyguard.ui.items.ContextItem.kt</ID>
-    <ID>EmptyKotlinFile:LeAddRoute.kt:com.artemchep.keyguard.feature.home.vault.add.LeAddRoute.kt</ID>
-    <ID>EmptyKotlinFile:rememberYubiKey.kt:com.artemchep.keyguard.feature.yubikey.rememberYubiKey.kt</ID>
-    <ID>EmptyKotlinFile:widen.kt:com.artemchep.keyguard.common.util.flow.widen.kt</ID>
+    <ID>EmptyKotlinFile:ContextItem.kt:com.mahdiwafy.keyvault.ui.items.ContextItem.kt</ID>
+    <ID>EmptyKotlinFile:LeAddRoute.kt:com.mahdiwafy.keyvault.feature.home.vault.add.LeAddRoute.kt</ID>
+    <ID>EmptyKotlinFile:rememberYubiKey.kt:com.mahdiwafy.keyvault.feature.yubikey.rememberYubiKey.kt</ID>
+    <ID>EmptyKotlinFile:widen.kt:com.mahdiwafy.keyvault.common.util.flow.widen.kt</ID>
     <ID>ExplicitItLambdaMultipleParameters:SyncScreen.kt:{ _, it -&gt; it.key }</ID>
     <ID>ForbiddenComment:AccountPwnageRepositoryImpl.kt:AccountPwnageRepositoryImpl$// TODO: dfsdf</ID>
     <ID>ForbiddenComment:AccountViewStateProducer.kt:// TODO:</ID>
@@ -303,10 +303,10 @@
     <ID>FunctionParameterNaming:AddCipher.kt:_username: String? = old?.login?.username</ID>
     <ID>InvalidPackageDeclaration:Getter.kt:package arrow.optics</ID>
     <ID>InvalidPackageDeclaration:SecureKeysetFailure.kt:package db_key_value.encrypted</ID>
-    <ID>InvalidPackageDeclaration:UploadAttachmentManager.kt:package com.artemchep.keyguard.android.uploader</ID>
-    <ID>InvalidPackageDeclaration:UploadAttachmentRepository.kt:package com.artemchep.keyguard.android.uploader</ID>
-    <ID>InvalidPackageDeclaration:UploadAttachmentRepositoryInMemory.kt:package com.artemchep.keyguard.android.uploader</ID>
-    <ID>InvalidPackageDeclaration:UploadAttachmentRequest.kt:package com.artemchep.keyguard.android.uploader</ID>
+    <ID>InvalidPackageDeclaration:UploadAttachmentManager.kt:package com.mahdiwafy.keyvault.android.uploader</ID>
+    <ID>InvalidPackageDeclaration:UploadAttachmentRepository.kt:package com.mahdiwafy.keyvault.android.uploader</ID>
+    <ID>InvalidPackageDeclaration:UploadAttachmentRepositoryInMemory.kt:package com.mahdiwafy.keyvault.android.uploader</ID>
+    <ID>InvalidPackageDeclaration:UploadAttachmentRequest.kt:package com.mahdiwafy.keyvault.android.uploader</ID>
     <ID>InvalidPackageDeclaration:Widen.kt:package arrow.core</ID>
     <ID>InvalidRange:NativeCryptoGeneratorTest.kt:NativeCryptoGeneratorTest$1 until 1</ID>
     <ID>LargeClass:BackupRunner.kt:BackupRunner</ID>
@@ -323,7 +323,7 @@
     <ID>LargeClass:GpgOpenPgpServiceJvmTest.kt:GpgOpenPgpServiceJvmTest</ID>
     <ID>LargeClass:KeePassCipherCodec.kt:KeePassCipherCodec</ID>
     <ID>LargeClass:KeePassTotpCodec.kt:KeePassTotpCodec</ID>
-    <ID>LargeClass:KeyguardAutofillService.kt:KeyguardAutofillService : AutofillServiceKeyguardKoinOwner</ID>
+    <ID>LargeClass:KeyVaultAutofillService.kt:KeyVaultAutofillService : AutofillServiceKeyVaultKoinOwner</ID>
     <ID>LargeClass:SendSyncOps.kt:SendSyncOps : EntitySyncOps</ID>
     <ID>LargeClass:SendUtil.kt:SendUtil</ID>
     <ID>LargeClass:SettingsRepositoryImpl.kt:SettingsRepositoryImpl : SettingsReadWriteRepository</ID>
@@ -578,9 +578,9 @@
     <ID>LongMethod:KeePassSyncCoordinator.kt:KeePassSyncCoordinator$private suspend fun stageSyncPipeline: PipelineResult</ID>
     <ID>LongMethod:KeePassTotpCodec.kt:KeePassTotpCodec$private fun decodeTimeOtp: DecodedTotpSource?</ID>
     <ID>LongMethod:KeePassUrlCodec.kt:KeePassUrlCodec$private fun extract: List&lt;DecodedUri&gt;</ID>
-    <ID>LongMethod:KeyguardAutofillService.kt:KeyguardAutofillService$@SuppressLint("NewApi") override fun onFillRequest</ID>
-    <ID>LongMethod:KeyguardAutofillService.kt:KeyguardAutofillService$private fun getAutofillResponseIo</ID>
-    <ID>LongMethod:KeyguardClipboardService.kt:KeyguardClipboardService$private suspend fun createNotification: Notification</ID>
+    <ID>LongMethod:KeyVaultAutofillService.kt:KeyVaultAutofillService$@SuppressLint("NewApi") override fun onFillRequest</ID>
+    <ID>LongMethod:KeyVaultAutofillService.kt:KeyVaultAutofillService$private fun getAutofillResponseIo</ID>
+    <ID>LongMethod:KeyVaultClipboardService.kt:KeyVaultClipboardService$private suspend fun createNotification: Notification</ID>
     <ID>LongMethod:LargeTypeScreen.kt:@Composable private fun SymbolItem</ID>
     <ID>LongMethod:LazyColumnScrollbar.kt:@Composable fun InternalLazyColumnScrollbar</ID>
     <ID>LongMethod:LicenseManagerImpl.kt:LicenseManagerImpl$private suspend fun refreshRedeemedIfNeededLocked: LicenseEntitlement?</ID>
@@ -717,7 +717,7 @@
     <ID>LongMethod:SyncV2UploadTestFixtures.kt:UploadTestServer$private fun MockRequestHandleScope.handle</ID>
     <ID>LongMethod:SyncV2UploadTestFixtures.kt:internal fun BitwardenCipher.toEncryptedCipherEntity: CipherEntity</ID>
     <ID>LongMethod:TagsConfirmationScreen.kt:@Composable fun TagsConfirmationScreen</ID>
-    <ID>LongMethod:Theme.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun KeyguardTheme</ID>
+    <ID>LongMethod:Theme.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun KeyVaultTheme</ID>
     <ID>LongMethod:TldServiceBenchmarkTest.kt:TldServiceBenchmarkTest$@OptIn(ExperimentalResourceApi::class) @Test fun `benchmark cold load and hot lookup`</ID>
     <ID>LongMethod:ToastComposable.kt:@Composable fun ToastMessage</ID>
     <ID>LongMethod:ToastComposable.kt:@Composable fun ToastMessageHost</ID>
@@ -1003,8 +1003,8 @@
     <ID>MagicNumber:KeyPairGenerator.kt:KeyPairGenerator.RsaLength.B2048$2048</ID>
     <ID>MagicNumber:KeyPairGenerator.kt:KeyPairGenerator.RsaLength.B3072$3072</ID>
     <ID>MagicNumber:KeyPairGenerator.kt:KeyPairGenerator.RsaLength.B4096$4096</ID>
-    <ID>MagicNumber:KeyguardAutofillService.kt:KeyguardAutofillService$28</ID>
-    <ID>MagicNumber:KeyguardClipboardService.kt:KeyguardClipboardService$500L</ID>
+    <ID>MagicNumber:KeyVaultAutofillService.kt:KeyVaultAutofillService$28</ID>
+    <ID>MagicNumber:KeyVaultClipboardService.kt:KeyVaultClipboardService$500L</ID>
     <ID>MagicNumber:Kg2LicenseKeyDecoder.kt:0xff</ID>
     <ID>MagicNumber:Kg2LicenseKeyDecoder.kt:4</ID>
     <ID>MagicNumber:Kg2LicenseKeyDecoder.kt:5</ID>
@@ -1420,8 +1420,8 @@
     <ID>MaxLineLength:KeePassTreeSyncExecutor.kt:private</ID>
     <ID>MaxLineLength:LazyColumnScrollbar.kt:.</ID>
     <ID>MaxLineLength:LazyColumnScrollbar.kt:translationX = with(LocalDensity.current) { (if (rightSide) displacement.dp else -displacement.dp).toPx() }</ID>
-    <ID>MaxLineLength:NotificationsBanner.kt:// text = "Grant the notification permission to allow Keyguard to show one-time passwords when autofilling &amp; more.",</ID>
-    <ID>MaxLineLength:OnboardingBanner.kt:// // text = "Grant the notification permission to allow Keyguard to show one-time passwords when autofilling &amp; more.",</ID>
+    <ID>MaxLineLength:NotificationsBanner.kt:// text = "Grant the notification permission to allow KeyVault to show one-time passwords when autofilling &amp; more.",</ID>
+    <ID>MaxLineLength:OnboardingBanner.kt:// // text = "Grant the notification permission to allow KeyVault to show one-time passwords when autofilling &amp; more.",</ID>
     <ID>MaxLineLength:PasskeyBeginGetRequest.kt:PasskeyBeginGetRequest$requestOptions.userVerification == PublicKeyCredentialRequestOptions.UserVerification.PREFERRED</ID>
     <ID>MaxLineLength:PasskeyBeginGetRequest.kt:PasskeyBeginGetRequest$requestOptions.userVerification == PublicKeyCredentialRequestOptions.UserVerification.REQUIRED</ID>
     <ID>MaxLineLength:PasskeyCompose.kt:note = "Trusting an app allows it to request credentials for any service. A malicious app could use this to try to steal your credentials."</ID>
@@ -1429,7 +1429,7 @@
     <ID>MaxLineLength:PasskeyCompose.kt:title = getComposeString(Res.string.error_credential_calling_app_not_privileged_add_as_privileged_app_title)</ID>
     <ID>MaxLineLength:PasskeyCreateActivity.kt:PasskeyCreateActivity$(preparedCreateCredentialData as? PasskeyCreateRequest.PreparedCreateCredentialRequest.PublicKey)</ID>
     <ID>MaxLineLength:PlatformUserAgent.kt:get() = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/$CHROME_FULL_VERSION Safari/537.36"</ID>
-    <ID>MaxLineLength:QuickSearchStateProducer.kt:QuickSearchContentInput$val queryQualifierSuggestion: com.artemchep.keyguard.feature.home.vault.search.query.VaultSearchQualifierSuggestion?</ID>
+    <ID>MaxLineLength:QuickSearchStateProducer.kt:QuickSearchContentInput$val queryQualifierSuggestion: com.mahdiwafy.keyvault.feature.home.vault.search.query.VaultSearchQualifierSuggestion?</ID>
     <ID>MaxLineLength:SecureStorageFailureClassifier.kt:private</ID>
     <ID>MaxLineLength:ServerEnvApiCipherBulkTest.kt:ServerEnvApiCipherBulkTest$RecordedRequest(HttpMethod.Post, "$baseApiUrl/ciphers/bulk-collections", "post-bulk-cipher-collections")</ID>
     <ID>MaxLineLength:SettingListScreen.kt:if (isPurchased) MaterialTheme.colorScheme.primary else LocalContentColor.current</ID>
@@ -1458,7 +1458,7 @@
     <ID>MaxLineLength:ValidatorUri.kt:"(?:\\.(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)*"</ID>
     <ID>MaxLineLength:VaultViewStateProducer.kt:)</ID>
     <ID>MaxLineLength:stateIn.kt:/* * Conditional start: in the case when sharing and subscribing happens in the same dispatcher, we want to * have the following invariants preserved: * * Delayed sharing strategies have a chance to immediately observe consecutive subscriptions. * E.g. in the cases like `flow.shareIn(...); flow.take(1)` we want sharing strategy to see the initial subscription * * Eager sharing does not start immediately, so the subscribers have actual chance to subscribe _prior_ to sharing. */</ID>
-    <ID>MayBeConstant:DataDirectory.kt:DataDirectory.Companion$private val APP_AUTHOR = "ArtemChepurnyi"</ID>
+    <ID>MayBeConstant:DataDirectory.kt:DataDirectory.Companion$private val APP_AUTHOR = "MahdiWafy"</ID>
     <ID>MayBeConstant:Emphasis.kt:val DefaultEmphasisAlpha = 1f</ID>
     <ID>MayBeConstant:Emphasis.kt:val DisabledEmphasisAlpha = 0.38f</ID>
     <ID>MayBeConstant:Emphasis.kt:val HighEmphasisAlpha = 0.87f</ID>
@@ -1492,55 +1492,55 @@
     <ID>NestedBlockDepth:NativeGpgWrite.kt:NativeGpgKeyImportService$override fun import: GpgKeyImportResult</ID>
     <ID>NestedBlockDepth:SecureStorageCoordinator.kt:SecureStorageCoordinator$private suspend fun &lt;P : Any&gt; probeStore: P</ID>
     <ID>NestedBlockDepth:VaultListDecorators.kt:suspend fun decorateVaultItems: List&lt;VaultItem2&gt;</ID>
-    <ID>NewLineAtEndOfFile:AccountListSelection.kt:com.artemchep.keyguard.feature.home.settings.accounts.AccountListSelection.kt</ID>
-    <ID>NewLineAtEndOfFile:AndroidAppFDroidParser.kt:com.artemchep.keyguard.common.service.app.parser.AndroidAppFDroidParser.kt</ID>
-    <ID>NewLineAtEndOfFile:BackupConfigRepositoryImpl.kt:com.artemchep.keyguard.common.service.backup.BackupConfigRepositoryImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:BiometricKeyDecryptUseCaseImpl.kt:com.artemchep.keyguard.common.usecase.impl.BiometricKeyDecryptUseCaseImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:BiometricKeyEncryptUseCaseImpl.kt:com.artemchep.keyguard.common.usecase.impl.BiometricKeyEncryptUseCaseImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:BitwardenLoginEvent.kt:com.artemchep.keyguard.feature.auth.bitwarden.BitwardenLoginEvent.kt</ID>
-    <ID>NewLineAtEndOfFile:BitwardenLoginRegion.kt:com.artemchep.keyguard.feature.auth.bitwarden.BitwardenLoginRegion.kt</ID>
-    <ID>NewLineAtEndOfFile:BitwardenLoginRegionItem.kt:com.artemchep.keyguard.feature.auth.bitwarden.BitwardenLoginRegionItem.kt</ID>
-    <ID>NewLineAtEndOfFile:BitwardenLoginRoute.kt:com.artemchep.keyguard.feature.auth.bitwarden.BitwardenLoginRoute.kt</ID>
-    <ID>NewLineAtEndOfFile:BitwardenLoginTwofaRoute.kt:com.artemchep.keyguard.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaRoute.kt</ID>
-    <ID>NewLineAtEndOfFile:BitwardenLoginTwofaState.kt:com.artemchep.keyguard.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaState.kt</ID>
-    <ID>NewLineAtEndOfFile:BitwardenPersona.kt:com.artemchep.keyguard.provider.bitwarden.api.BitwardenPersona.kt</ID>
-    <ID>NewLineAtEndOfFile:BreachesLocalDataSource.kt:com.artemchep.keyguard.common.service.hibp.breaches.all.BreachesLocalDataSource.kt</ID>
-    <ID>NewLineAtEndOfFile:BreachesLocalDataSourceImpl.kt:com.artemchep.keyguard.common.service.hibp.breaches.all.impl.BreachesLocalDataSourceImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:BreachesRemoteDataSource.kt:com.artemchep.keyguard.common.service.hibp.breaches.all.BreachesRemoteDataSource.kt</ID>
-    <ID>NewLineAtEndOfFile:CipherFilterViewState.kt:com.artemchep.keyguard.feature.filter.view.CipherFilterViewState.kt</ID>
-    <ID>NewLineAtEndOfFile:DeeplinkServiceImpl.kt:com.artemchep.keyguard.common.service.deeplink.impl.DeeplinkServiceImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:EmailRelayListState.kt:com.artemchep.keyguard.feature.generator.emailrelay.EmailRelayListState.kt</ID>
-    <ID>NewLineAtEndOfFile:GenerateMasterSaltUseCaseImpl.kt:com.artemchep.keyguard.common.usecase.impl.GenerateMasterSaltUseCaseImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:InMemoryLogRepositoryImpl.kt:com.artemchep.keyguard.common.service.logging.inmemory.InMemoryLogRepositoryImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:KeePassCipher.kt:com.artemchep.keyguard.provider.bitwarden.sync.v2.keepass.entity.KeePassCipher.kt</ID>
-    <ID>NewLineAtEndOfFile:KeePassFolder.kt:com.artemchep.keyguard.provider.bitwarden.sync.v2.keepass.entity.KeePassFolder.kt</ID>
-    <ID>NewLineAtEndOfFile:KeyboardShortcutsServiceImpl.kt:com.artemchep.keyguard.common.service.keyboard.KeyboardShortcutsServiceImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseClaim.kt:com.artemchep.keyguard.common.service.licensekey.model.LicenseClaim.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseClaimSource.kt:com.artemchep.keyguard.common.service.licensekey.LicenseClaimSource.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseEntitlementEntity.kt:com.artemchep.keyguard.common.service.licensekey.entity.LicenseEntitlementEntity.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseManager.kt:com.artemchep.keyguard.common.service.licensekey.LicenseManager.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseManagerImpl.kt:com.artemchep.keyguard.common.service.licensekey.impl.LicenseManagerImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseRepository.kt:com.artemchep.keyguard.common.service.licensekey.LicenseRepository.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseServerConfig.kt:com.artemchep.keyguard.common.service.licensekey.LicenseServerConfig.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseSource.kt:com.artemchep.keyguard.common.service.licensekey.model.LicenseSource.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseStatus.kt:com.artemchep.keyguard.common.service.licensekey.model.LicenseStatus.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenseSyncer.kt:com.artemchep.keyguard.common.service.licensekey.impl.LicenseSyncer.kt</ID>
-    <ID>NewLineAtEndOfFile:OtpMigrationServiceImpl.kt:com.artemchep.keyguard.common.service.googleauthenticator.impl.OtpMigrationServiceImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:PasskeysCredentialViewState.kt:com.artemchep.keyguard.feature.passkeys.PasskeysCredentialViewState.kt</ID>
-    <ID>NewLineAtEndOfFile:Password.kt:com.artemchep.keyguard.common.model.Password.kt</ID>
-    <ID>NewLineAtEndOfFile:PasswordGeneratorDiceware.kt:com.artemchep.keyguard.common.usecase.impl.PasswordGeneratorDiceware.kt</ID>
-    <ID>NewLineAtEndOfFile:PasswordPwnage.kt:com.artemchep.keyguard.common.model.PasswordPwnage.kt</ID>
-    <ID>NewLineAtEndOfFile:PrivilegedAppListState.kt:com.artemchep.keyguard.feature.privilegedapp.PrivilegedAppListState.kt</ID>
-    <ID>NewLineAtEndOfFile:ReconnectBackoffTest.kt:com.artemchep.keyguard.common.util.ReconnectBackoffTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncEntity.kt:com.artemchep.keyguard.provider.bitwarden.entity.SyncEntity.kt</ID>
-    <ID>NewLineAtEndOfFile:TwoFactorProviderItem.kt:com.artemchep.keyguard.feature.auth.bitwarden.twofactor.TwoFactorProviderItem.kt</ID>
-    <ID>NewLineAtEndOfFile:TwoFactorState.kt:com.artemchep.keyguard.feature.auth.bitwarden.twofactor.TwoFactorState.kt</ID>
-    <ID>NewLineAtEndOfFile:UrlBlockListState.kt:com.artemchep.keyguard.feature.urlblock.UrlBlockListState.kt</ID>
-    <ID>NewLineAtEndOfFile:UrlOverrideListState.kt:com.artemchep.keyguard.feature.urloverride.UrlOverrideListState.kt</ID>
-    <ID>NewLineAtEndOfFile:Visibility.kt:com.artemchep.keyguard.feature.home.vault.model.Visibility.kt</ID>
-    <ID>NewLineAtEndOfFile:WebDavCredentials.kt:com.artemchep.keyguard.common.model.WebDavCredentials.kt</ID>
-    <ID>NewLineAtEndOfFile:WithBiometric.kt:com.artemchep.keyguard.common.model.WithBiometric.kt</ID>
-    <ID>NewLineAtEndOfFile:WordlistListState.kt:com.artemchep.keyguard.feature.generator.wordlist.list.WordlistListState.kt</ID>
+    <ID>NewLineAtEndOfFile:AccountListSelection.kt:com.mahdiwafy.keyvault.feature.home.settings.accounts.AccountListSelection.kt</ID>
+    <ID>NewLineAtEndOfFile:AndroidAppFDroidParser.kt:com.mahdiwafy.keyvault.common.service.app.parser.AndroidAppFDroidParser.kt</ID>
+    <ID>NewLineAtEndOfFile:BackupConfigRepositoryImpl.kt:com.mahdiwafy.keyvault.common.service.backup.BackupConfigRepositoryImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:BiometricKeyDecryptUseCaseImpl.kt:com.mahdiwafy.keyvault.common.usecase.impl.BiometricKeyDecryptUseCaseImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:BiometricKeyEncryptUseCaseImpl.kt:com.mahdiwafy.keyvault.common.usecase.impl.BiometricKeyEncryptUseCaseImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:BitwardenLoginEvent.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:BitwardenLoginRegion.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginRegion.kt</ID>
+    <ID>NewLineAtEndOfFile:BitwardenLoginRegionItem.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginRegionItem.kt</ID>
+    <ID>NewLineAtEndOfFile:BitwardenLoginRoute.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginRoute.kt</ID>
+    <ID>NewLineAtEndOfFile:BitwardenLoginTwofaRoute.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaRoute.kt</ID>
+    <ID>NewLineAtEndOfFile:BitwardenLoginTwofaState.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaState.kt</ID>
+    <ID>NewLineAtEndOfFile:BitwardenPersona.kt:com.mahdiwafy.keyvault.provider.bitwarden.api.BitwardenPersona.kt</ID>
+    <ID>NewLineAtEndOfFile:BreachesLocalDataSource.kt:com.mahdiwafy.keyvault.common.service.hibp.breaches.all.BreachesLocalDataSource.kt</ID>
+    <ID>NewLineAtEndOfFile:BreachesLocalDataSourceImpl.kt:com.mahdiwafy.keyvault.common.service.hibp.breaches.all.impl.BreachesLocalDataSourceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:BreachesRemoteDataSource.kt:com.mahdiwafy.keyvault.common.service.hibp.breaches.all.BreachesRemoteDataSource.kt</ID>
+    <ID>NewLineAtEndOfFile:CipherFilterViewState.kt:com.mahdiwafy.keyvault.feature.filter.view.CipherFilterViewState.kt</ID>
+    <ID>NewLineAtEndOfFile:DeeplinkServiceImpl.kt:com.mahdiwafy.keyvault.common.service.deeplink.impl.DeeplinkServiceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:EmailRelayListState.kt:com.mahdiwafy.keyvault.feature.generator.emailrelay.EmailRelayListState.kt</ID>
+    <ID>NewLineAtEndOfFile:GenerateMasterSaltUseCaseImpl.kt:com.mahdiwafy.keyvault.common.usecase.impl.GenerateMasterSaltUseCaseImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:InMemoryLogRepositoryImpl.kt:com.mahdiwafy.keyvault.common.service.logging.inmemory.InMemoryLogRepositoryImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:KeePassCipher.kt:com.mahdiwafy.keyvault.provider.bitwarden.sync.v2.keepass.entity.KeePassCipher.kt</ID>
+    <ID>NewLineAtEndOfFile:KeePassFolder.kt:com.mahdiwafy.keyvault.provider.bitwarden.sync.v2.keepass.entity.KeePassFolder.kt</ID>
+    <ID>NewLineAtEndOfFile:KeyboardShortcutsServiceImpl.kt:com.mahdiwafy.keyvault.common.service.keyboard.KeyboardShortcutsServiceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseClaim.kt:com.mahdiwafy.keyvault.common.service.licensekey.model.LicenseClaim.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseClaimSource.kt:com.mahdiwafy.keyvault.common.service.licensekey.LicenseClaimSource.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseEntitlementEntity.kt:com.mahdiwafy.keyvault.common.service.licensekey.entity.LicenseEntitlementEntity.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseManager.kt:com.mahdiwafy.keyvault.common.service.licensekey.LicenseManager.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseManagerImpl.kt:com.mahdiwafy.keyvault.common.service.licensekey.impl.LicenseManagerImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseRepository.kt:com.mahdiwafy.keyvault.common.service.licensekey.LicenseRepository.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseServerConfig.kt:com.mahdiwafy.keyvault.common.service.licensekey.LicenseServerConfig.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseSource.kt:com.mahdiwafy.keyvault.common.service.licensekey.model.LicenseSource.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseStatus.kt:com.mahdiwafy.keyvault.common.service.licensekey.model.LicenseStatus.kt</ID>
+    <ID>NewLineAtEndOfFile:LicenseSyncer.kt:com.mahdiwafy.keyvault.common.service.licensekey.impl.LicenseSyncer.kt</ID>
+    <ID>NewLineAtEndOfFile:OtpMigrationServiceImpl.kt:com.mahdiwafy.keyvault.common.service.googleauthenticator.impl.OtpMigrationServiceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:PasskeysCredentialViewState.kt:com.mahdiwafy.keyvault.feature.passkeys.PasskeysCredentialViewState.kt</ID>
+    <ID>NewLineAtEndOfFile:Password.kt:com.mahdiwafy.keyvault.common.model.Password.kt</ID>
+    <ID>NewLineAtEndOfFile:PasswordGeneratorDiceware.kt:com.mahdiwafy.keyvault.common.usecase.impl.PasswordGeneratorDiceware.kt</ID>
+    <ID>NewLineAtEndOfFile:PasswordPwnage.kt:com.mahdiwafy.keyvault.common.model.PasswordPwnage.kt</ID>
+    <ID>NewLineAtEndOfFile:PrivilegedAppListState.kt:com.mahdiwafy.keyvault.feature.privilegedapp.PrivilegedAppListState.kt</ID>
+    <ID>NewLineAtEndOfFile:ReconnectBackoffTest.kt:com.mahdiwafy.keyvault.common.util.ReconnectBackoffTest.kt</ID>
+    <ID>NewLineAtEndOfFile:SyncEntity.kt:com.mahdiwafy.keyvault.provider.bitwarden.entity.SyncEntity.kt</ID>
+    <ID>NewLineAtEndOfFile:TwoFactorProviderItem.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.twofactor.TwoFactorProviderItem.kt</ID>
+    <ID>NewLineAtEndOfFile:TwoFactorState.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.twofactor.TwoFactorState.kt</ID>
+    <ID>NewLineAtEndOfFile:UrlBlockListState.kt:com.mahdiwafy.keyvault.feature.urlblock.UrlBlockListState.kt</ID>
+    <ID>NewLineAtEndOfFile:UrlOverrideListState.kt:com.mahdiwafy.keyvault.feature.urloverride.UrlOverrideListState.kt</ID>
+    <ID>NewLineAtEndOfFile:Visibility.kt:com.mahdiwafy.keyvault.feature.home.vault.model.Visibility.kt</ID>
+    <ID>NewLineAtEndOfFile:WebDavCredentials.kt:com.mahdiwafy.keyvault.common.model.WebDavCredentials.kt</ID>
+    <ID>NewLineAtEndOfFile:WithBiometric.kt:com.mahdiwafy.keyvault.common.model.WithBiometric.kt</ID>
+    <ID>NewLineAtEndOfFile:WordlistListState.kt:com.mahdiwafy.keyvault.feature.generator.wordlist.list.WordlistListState.kt</ID>
     <ID>PackageNaming:DataStoreFileLocation.kt:package db_key_value.datastore</ID>
     <ID>PackageNaming:DataStoreKeyValuePreference.kt:package db_key_value.datastore</ID>
     <ID>PackageNaming:DataStoreKeyValuePreferenceTest.kt:package db_key_value.datastore</ID>
@@ -1706,7 +1706,7 @@
     <ID>ReturnCount:KeePassTotpCodec.kt:KeePassTotpCodec$private fun parseOtpFieldValue: ParsedOtpField?</ID>
     <ID>ReturnCount:KeePassTotpCodec.kt:KeePassTotpCodec$private fun parseTotpSettings: TotpSettings?</ID>
     <ID>ReturnCount:KeePassUrlCodec.kt:KeePassUrlCodec$private fun decodeAndroidAppSignatures: DecodedSignatures?</ID>
-    <ID>ReturnCount:KeyguardAutofillService.kt:KeyguardAutofillService$@SuppressLint("RestrictedApi") @RequiresApi(Build.VERSION_CODES.R) private inline fun tryCreateInlinePresentation: InlinePresentation?</ID>
+    <ID>ReturnCount:KeyVaultAutofillService.kt:KeyVaultAutofillService$@SuppressLint("RestrictedApi") @RequiresApi(Build.VERSION_CODES.R) private inline fun tryCreateInlinePresentation: InlinePresentation?</ID>
     <ID>ReturnCount:Kg2LicenseKeyDecoder.kt:private fun yearMonthFromExpiryCode: String?</ID>
     <ID>ReturnCount:LicenseManagerImpl.kt:LicenseManagerImpl$private fun LocalLicenseClaimFailureEntity.isRecentFor: Boolean</ID>
     <ID>ReturnCount:LicenseManagerImpl.kt:LicenseManagerImpl$private suspend fun refreshRedeemedIfNeededLocked: LicenseEntitlement?</ID>
@@ -1843,7 +1843,7 @@
     <ID>TooGenericExceptionCaught:KeePassSyncCoordinator.kt:KeePassSyncCoordinator$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:KeePassSyncCoordinator.kt:KeePassSyncCoordinator$recordError: Throwable</ID>
     <ID>TooGenericExceptionCaught:KeePassTreeSyncExecutor.kt:KeePassTreeSyncExecutor$e: Throwable</ID>
-    <ID>TooGenericExceptionCaught:KeyguardAutofillService.kt:KeyguardAutofillService$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:KeyVaultAutofillService.kt:KeyVaultAutofillService$e: Exception</ID>
     <ID>TooGenericExceptionCaught:LocalFolderBackupObjectStore.kt:LocalFolderBackupObjectStore$e: Exception</ID>
     <ID>TooGenericExceptionCaught:MarkdownJvm.kt:&lt;no name provided&gt;$e: Exception</ID>
     <ID>TooGenericExceptionCaught:NativeSshKeyImportService.kt:NativeSshKeyImportService$failure: Throwable</ID>
@@ -1877,33 +1877,33 @@
     <ID>TooGenericExceptionCaught:PlatformVaultModule.kt:DatabaseSqlManagerInFileApple$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:http.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:http.kt:f: Exception</ID>
-    <ID>TooManyFunctions:AddCipher.kt:com.artemchep.keyguard.provider.bitwarden.usecase.AddCipher.kt</ID>
+    <ID>TooManyFunctions:AddCipher.kt:com.mahdiwafy.keyvault.provider.bitwarden.usecase.AddCipher.kt</ID>
     <ID>TooManyFunctions:AddKeePassAccountImplTest.kt:AddKeePassAccountImplTest</ID>
     <ID>TooManyFunctions:AgentCallerAuthorizationTest.kt:AgentCallerAuthorizationTest</ID>
     <ID>TooManyFunctions:AndroidTreeBackupObjectStore.kt:AndroidTreeBackupObjectStore : BackupObjectStore</ID>
     <ID>TooManyFunctions:AndroidTreeBackupObjectStore.kt:AndroidTreeDocumentsContractClient : AndroidTreeDocumentClient</ID>
     <ID>TooManyFunctions:AppleFolderBackupObjectStore.kt:AppleFolderBackupObjectStore : BackupObjectStore</ID>
     <ID>TooManyFunctions:AppleVaultListSource.kt:AppleVaultListSource</ID>
-    <ID>TooManyFunctions:AttachmentPreviewScreen.kt:com.artemchep.keyguard.feature.attachmentpreview.AttachmentPreviewScreen.kt</ID>
-    <ID>TooManyFunctions:AttachmentPreviewStateProducer.kt:com.artemchep.keyguard.feature.attachmentpreview.AttachmentPreviewStateProducer.kt</ID>
-    <ID>TooManyFunctions:AuthApi.kt:com.artemchep.keyguard.provider.bitwarden.api.AuthApi.kt</ID>
-    <ID>TooManyFunctions:AutoSizeText.kt:com.artemchep.keyguard.ui.text.AutoSizeText.kt</ID>
-    <ID>TooManyFunctions:AutomaticBackupsStatusSection.kt:com.artemchep.keyguard.feature.home.settings.backups.AutomaticBackupsStatusSection.kt</ID>
+    <ID>TooManyFunctions:AttachmentPreviewScreen.kt:com.mahdiwafy.keyvault.feature.attachmentpreview.AttachmentPreviewScreen.kt</ID>
+    <ID>TooManyFunctions:AttachmentPreviewStateProducer.kt:com.mahdiwafy.keyvault.feature.attachmentpreview.AttachmentPreviewStateProducer.kt</ID>
+    <ID>TooManyFunctions:AuthApi.kt:com.mahdiwafy.keyvault.provider.bitwarden.api.AuthApi.kt</ID>
+    <ID>TooManyFunctions:AutoSizeText.kt:com.mahdiwafy.keyvault.ui.text.AutoSizeText.kt</ID>
+    <ID>TooManyFunctions:AutomaticBackupsStatusSection.kt:com.mahdiwafy.keyvault.feature.home.settings.backups.AutomaticBackupsStatusSection.kt</ID>
     <ID>TooManyFunctions:BackupConfigRepositoryImpl.kt:BackupConfigRepositoryImpl : BackupConfigRepository</ID>
     <ID>TooManyFunctions:BackupDiagnostics.kt:BackupDiagnostics</ID>
     <ID>TooManyFunctions:BackupRepositoryZipImpl.kt:BackupRepositoryZipImpl : BackupRepository</ID>
     <ID>TooManyFunctions:BackupRunner.kt:BackupRunner</ID>
-    <ID>TooManyFunctions:BaseActivity.kt:BaseActivity : AppCompatActivityKeyguardKoinOwner</ID>
+    <ID>TooManyFunctions:BaseActivity.kt:BaseActivity : AppCompatActivityKeyVaultKoinOwner</ID>
     <ID>TooManyFunctions:BcGpgOpenPgpServiceTestOracle.kt:BcGpgOpenPgpServiceTestOracle : GpgOpenPgpService</ID>
     <ID>TooManyFunctions:BiometricPromptHostLinuxTest.kt:BiometricPromptHostLinuxTest</ID>
-    <ID>TooManyFunctions:BitwardenLoginScreen.kt:com.artemchep.keyguard.feature.auth.bitwarden.BitwardenLoginScreen.kt</ID>
-    <ID>TooManyFunctions:BitwardenLoginTwofaScreen.kt:com.artemchep.keyguard.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaScreen.kt</ID>
-    <ID>TooManyFunctions:BitwardenLoginTwofaStateProducer.kt:com.artemchep.keyguard.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaStateProducer.kt</ID>
+    <ID>TooManyFunctions:BitwardenLoginScreen.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginScreen.kt</ID>
+    <ID>TooManyFunctions:BitwardenLoginTwofaScreen.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaScreen.kt</ID>
+    <ID>TooManyFunctions:BitwardenLoginTwofaStateProducer.kt:com.mahdiwafy.keyvault.feature.auth.bitwarden.twofactor.BitwardenLoginTwofaStateProducer.kt</ID>
     <ID>TooManyFunctions:BitwardenSyncDiagnostics.kt:BitwardenSyncDiagnostics : SyncDiagnostics</ID>
-    <ID>TooManyFunctions:ChangePasswordScreen.kt:com.artemchep.keyguard.feature.changepassword.ChangePasswordScreen.kt</ID>
-    <ID>TooManyFunctions:CipherSecrets.kt:com.artemchep.keyguard.provider.bitwarden.codec.CipherSecrets.kt</ID>
+    <ID>TooManyFunctions:ChangePasswordScreen.kt:com.mahdiwafy.keyvault.feature.changepassword.ChangePasswordScreen.kt</ID>
+    <ID>TooManyFunctions:CipherSecrets.kt:com.mahdiwafy.keyvault.provider.bitwarden.codec.CipherSecrets.kt</ID>
     <ID>TooManyFunctions:CipherDuplicatesCheck.kt:CipherDuplicatesCheckImpl : CipherDuplicatesCheck</ID>
-    <ID>TooManyFunctions:CipherMapping.kt:com.artemchep.keyguard.provider.bitwarden.mapper.CipherMapping.kt</ID>
+    <ID>TooManyFunctions:CipherMapping.kt:com.mahdiwafy.keyvault.provider.bitwarden.mapper.CipherMapping.kt</ID>
     <ID>TooManyFunctions:CipherSnapshotBenchmarkTest.kt:CipherSnapshotBenchmarkTest</ID>
     <ID>TooManyFunctions:CipherSshKeyWeakCheckTest.kt:CipherSshKeyWeakCheckTest</ID>
     <ID>TooManyFunctions:CipherSyncOps.kt:CipherSyncOps : EntitySyncOpsBulkRemoteOps</ID>
@@ -1917,8 +1917,8 @@
     <ID>TooManyFunctions:CompanionAuthSecurityAndroid.kt:CompanionAuthSecurityAndroid</ID>
     <ID>TooManyFunctions:CompanionAuthTransportAndroid.kt:CompanionAuthTransportAndroid</ID>
     <ID>TooManyFunctions:CryptoGenerator.kt:CryptoGenerator</ID>
-    <ID>TooManyFunctions:DSecret.kt:com.artemchep.keyguard.common.model.DSecret.kt</ID>
-    <ID>TooManyFunctions:DbUtils.kt:com.artemchep.keyguard.common.service.keepass.DbUtils.kt</ID>
+    <ID>TooManyFunctions:DSecret.kt:com.mahdiwafy.keyvault.common.model.DSecret.kt</ID>
+    <ID>TooManyFunctions:DbUtils.kt:com.mahdiwafy.keyvault.common.service.keepass.DbUtils.kt</ID>
     <ID>TooManyFunctions:DefaultVaultSearchIndex.kt:DefaultVaultSearchIndex : SurfaceAwareVaultSearchIndex</ID>
     <ID>TooManyFunctions:DownloadManagerImpl.kt:DownloadManagerImpl : DownloadManager</ID>
     <ID>TooManyFunctions:EncryptedTemporarySpillStorageJvmTest.kt:EncryptedTemporarySpillStorageJvmTest</ID>
@@ -1927,13 +1927,13 @@
     <ID>TooManyFunctions:FileServiceApple.kt:FileServiceApple : FileService</ID>
     <ID>TooManyFunctions:FileServiceImplTest.kt:FileServiceImplTest</ID>
     <ID>TooManyFunctions:FolderSyncOps.kt:FolderSyncOps : EntitySyncOps</ID>
-    <ID>TooManyFunctions:GeneratorScreen.kt:com.artemchep.keyguard.feature.generator.GeneratorScreen.kt</ID>
+    <ID>TooManyFunctions:GeneratorScreen.kt:com.mahdiwafy.keyvault.feature.generator.GeneratorScreen.kt</ID>
     <ID>TooManyFunctions:GetAttachmentPreviewImplTest.kt:GetAttachmentPreviewImplTest</ID>
     <ID>TooManyFunctions:GpgAgentCryptoJvm.kt:GpgAgentCryptoJvm : GpgAgentCrypto</ID>
     <ID>TooManyFunctions:GpgAgentDecryptTest.kt:GpgAgentDecryptTest</ID>
     <ID>TooManyFunctions:GpgAgentRequestProcessorImpl.kt:GpgAgentRequestProcessorImpl : GpgAgentRequestProcessor</ID>
     <ID>TooManyFunctions:GpgCertificateInspectorJvm.kt:GpgCertificateInspectorJvm</ID>
-    <ID>TooManyFunctions:GpgCertificateInspectorJvm.kt:com.artemchep.keyguard.crypto.GpgCertificateInspectorJvm.kt</ID>
+    <ID>TooManyFunctions:GpgCertificateInspectorJvm.kt:com.mahdiwafy.keyvault.crypto.GpgCertificateInspectorJvm.kt</ID>
     <ID>TooManyFunctions:GpgCertificateInspectorJvmTest.kt:GpgCertificateInspectorJvmTest</ID>
     <ID>TooManyFunctions:GpgKeyExpirationServiceJvm.kt:GpgKeyExpirationServiceJvm : GpgKeyExpirationService</ID>
     <ID>TooManyFunctions:GpgKeyExpirationServiceJvmTest.kt:GpgKeyExpirationServiceJvmTest</ID>
@@ -1941,10 +1941,10 @@
     <ID>TooManyFunctions:GpgKeyserverClientImpl.kt:GpgKeyserverClientImpl : GpgKeyserverClient</ID>
     <ID>TooManyFunctions:GpgKeyserverClientImplTest.kt:GpgKeyserverClientImplTest</ID>
     <ID>TooManyFunctions:GpgOpenPgpServiceJvmTest.kt:GpgOpenPgpServiceJvmTest</ID>
-    <ID>TooManyFunctions:GpgPgpUtils.kt:com.artemchep.keyguard.crypto.GpgPgpUtils.kt</ID>
-    <ID>TooManyFunctions:GpgToolsScreen.kt:com.artemchep.keyguard.feature.gpgagent.tools.GpgToolsScreen.kt</ID>
-    <ID>TooManyFunctions:GpgToolsStateProducer.kt:com.artemchep.keyguard.feature.gpgagent.tools.GpgToolsStateProducer.kt</ID>
-    <ID>TooManyFunctions:HomeScreen.kt:com.artemchep.keyguard.feature.home.HomeScreen.kt</ID>
+    <ID>TooManyFunctions:GpgPgpUtils.kt:com.mahdiwafy.keyvault.crypto.GpgPgpUtils.kt</ID>
+    <ID>TooManyFunctions:GpgToolsScreen.kt:com.mahdiwafy.keyvault.feature.gpgagent.tools.GpgToolsScreen.kt</ID>
+    <ID>TooManyFunctions:GpgToolsStateProducer.kt:com.mahdiwafy.keyvault.feature.gpgagent.tools.GpgToolsStateProducer.kt</ID>
+    <ID>TooManyFunctions:HomeScreen.kt:com.mahdiwafy.keyvault.feature.home.HomeScreen.kt</ID>
     <ID>TooManyFunctions:JsonKeyValueStore.kt:JsonKeyValueStore : KeyValueStoreSecureKeyValueStore</ID>
     <ID>TooManyFunctions:KeePassCardCodec.kt:KeePassCardCodec</ID>
     <ID>TooManyFunctions:KeePassDatabasePreparationTest.kt:KeePassDatabasePreparationTest</ID>
@@ -1957,55 +1957,55 @@
     <ID>TooManyFunctions:KeePassTotpCodecTest.kt:KeePassTotpCodecTest</ID>
     <ID>TooManyFunctions:KeePassUrlCodec.kt:KeePassUrlCodec</ID>
     <ID>TooManyFunctions:KeePassWriteBackBuffer.kt:KeePassWriteBackBuffer</ID>
-    <ID>TooManyFunctions:KeyguardAutofillService.kt:KeyguardAutofillService : AutofillServiceKeyguardKoinOwner</ID>
-    <ID>TooManyFunctions:KeyguardClipboardService.kt:KeyguardClipboardService : ServiceKeyguardKoinOwner</ID>
+    <ID>TooManyFunctions:KeyVaultAutofillService.kt:KeyVaultAutofillService : AutofillServiceKeyVaultKoinOwner</ID>
+    <ID>TooManyFunctions:KeyVaultClipboardService.kt:KeyVaultClipboardService : ServiceKeyVaultKoinOwner</ID>
     <ID>TooManyFunctions:Kg2LicenseKeyDecoderTest.kt:Kg2LicenseKeyDecoderTest</ID>
     <ID>TooManyFunctions:LicenseManagerImpl.kt:LicenseManagerImpl : LicenseManager</ID>
     <ID>TooManyFunctions:LocalFolderBackupObjectStore.kt:LocalFolderBackupObjectStore : BackupObjectStore</ID>
-    <ID>TooManyFunctions:OpenPgpReadBouncyCastleDifferentialTest.kt:com.artemchep.keyguard.crypto.OpenPgpReadBouncyCastleDifferentialTest.kt</ID>
+    <ID>TooManyFunctions:OpenPgpReadBouncyCastleDifferentialTest.kt:com.mahdiwafy.keyvault.crypto.OpenPgpReadBouncyCastleDifferentialTest.kt</ID>
     <ID>TooManyFunctions:OpenPgpWriteBouncyCastleDifferentialTest.kt:OpenPgpWriteBouncyCastleDifferentialTest</ID>
     <ID>TooManyFunctions:OrganizationSyncOps.kt:OrganizationSyncOps : EntitySyncOps</ID>
-    <ID>TooManyFunctions:PasswordGeneratorConfigBuilder.kt:com.artemchep.keyguard.common.model.PasswordGeneratorConfigBuilder.kt</ID>
+    <ID>TooManyFunctions:PasswordGeneratorConfigBuilder.kt:com.mahdiwafy.keyvault.common.model.PasswordGeneratorConfigBuilder.kt</ID>
     <ID>TooManyFunctions:QuickSearchStateTest.kt:QuickSearchStateTest</ID>
     <ID>TooManyFunctions:RememberStateFlowScopeImpl.kt:RememberStateFlowScopeImpl : RememberStateFlowScopeZygoteTranslatorScopeCoroutineScope</ID>
     <ID>TooManyFunctions:ReorderableLazyList.kt:ReorderableLazyListState</ID>
-    <ID>TooManyFunctions:RichResult.kt:com.artemchep.keyguard.common.model.RichResult.kt</ID>
+    <ID>TooManyFunctions:RichResult.kt:com.mahdiwafy.keyvault.common.model.RichResult.kt</ID>
     <ID>TooManyFunctions:SendSyncOps.kt:SendSyncOps : EntitySyncOps</ID>
     <ID>TooManyFunctions:SendUtil.kt:SendUtil</ID>
-    <ID>TooManyFunctions:ServerEnvApi.kt:com.artemchep.keyguard.provider.bitwarden.api.builder.ServerEnvApi.kt</ID>
+    <ID>TooManyFunctions:ServerEnvApi.kt:com.mahdiwafy.keyvault.provider.bitwarden.api.builder.ServerEnvApi.kt</ID>
     <ID>TooManyFunctions:SettingsReadRepository.kt:SettingsReadRepository</ID>
     <ID>TooManyFunctions:SettingsReadWriteRepository.kt:SettingsReadWriteRepository : SettingsReadRepository</ID>
     <ID>TooManyFunctions:SettingsRepositoryImpl.kt:SettingsRepositoryImpl : SettingsReadWriteRepository</ID>
     <ID>TooManyFunctions:AgentBridgeNotifications.kt:AgentBridgeNotifications</ID>
     <ID>TooManyFunctions:SshAgentRequestProcessingTest.kt:SshAgentRequestProcessingTest</ID>
-    <ID>TooManyFunctions:AgentBridgeService.kt:AgentBridgeService : ServiceKeyguardKoinOwner</ID>
-    <ID>TooManyFunctions:SshAgentTcpProxyBridge.kt:com.artemchep.keyguard.common.service.sshagent.SshAgentTcpProxyBridge.kt</ID>
+    <ID>TooManyFunctions:AgentBridgeService.kt:AgentBridgeService : ServiceKeyVaultKoinOwner</ID>
+    <ID>TooManyFunctions:SshAgentTcpProxyBridge.kt:com.mahdiwafy.keyvault.common.service.sshagent.SshAgentTcpProxyBridge.kt</ID>
     <ID>TooManyFunctions:SshImportCompatibilityCorpusTest.kt:SshImportCompatibilityCorpusTest</ID>
     <ID>TooManyFunctions:SshKeyImportServiceJvmTest.kt:SshKeyImportServiceJvmTest</ID>
     <ID>TooManyFunctions:SubscriptionServiceAndroid.kt:SubscriptionServiceAndroid : SubscriptionServiceLicenseClaimSource</ID>
-    <ID>TooManyFunctions:SyncByBitwardenTokenV2Impl.kt:com.artemchep.keyguard.provider.bitwarden.sync.v2.bitwarden.SyncByBitwardenTokenV2Impl.kt</ID>
+    <ID>TooManyFunctions:SyncByBitwardenTokenV2Impl.kt:com.mahdiwafy.keyvault.provider.bitwarden.sync.v2.bitwarden.SyncByBitwardenTokenV2Impl.kt</ID>
     <ID>TooManyFunctions:SyncDiagnostics.kt:SyncDiagnostics</ID>
     <ID>TooManyFunctions:SyncV2CipherUploadIntegrationTest.kt:SyncV2CipherUploadIntegrationTest</ID>
     <ID>TooManyFunctions:SyncV2PipelineIntegrationTest.kt:SyncV2PipelineIntegrationTest</ID>
     <ID>TooManyFunctions:SyncV2SendUploadIntegrationTest.kt:SyncV2SendUploadIntegrationTest</ID>
-    <ID>TooManyFunctions:SyncV2UploadTestFixtures.kt:com.artemchep.keyguard.provider.bitwarden.sync.v2.SyncV2UploadTestFixtures.kt</ID>
-    <ID>TooManyFunctions:Theme.kt:com.artemchep.keyguard.ui.theme.Theme.kt</ID>
+    <ID>TooManyFunctions:SyncV2UploadTestFixtures.kt:com.mahdiwafy.keyvault.provider.bitwarden.sync.v2.SyncV2UploadTestFixtures.kt</ID>
+    <ID>TooManyFunctions:Theme.kt:com.mahdiwafy.keyvault.ui.theme.Theme.kt</ID>
     <ID>TooManyFunctions:VaultFilterEnablementGoldenTest.kt:VaultFilterEnablementGoldenTest</ID>
-    <ID>TooManyFunctions:VaultListFilter.kt:com.artemchep.keyguard.feature.home.vault.screen.VaultListFilter.kt</ID>
+    <ID>TooManyFunctions:VaultListFilter.kt:com.mahdiwafy.keyvault.feature.home.vault.screen.VaultListFilter.kt</ID>
     <ID>TooManyFunctions:VaultListParityTest.kt:VaultListParityTest</ID>
-    <ID>TooManyFunctions:VaultListShared.kt:com.artemchep.keyguard.feature.home.vault.screen.VaultListShared.kt</ID>
+    <ID>TooManyFunctions:VaultListShared.kt:com.mahdiwafy.keyvault.feature.home.vault.screen.VaultListShared.kt</ID>
     <ID>TooManyFunctions:VaultSearchBenchmarkTest.kt:VaultSearchBenchmarkTest</ID>
-    <ID>TooManyFunctions:VaultSearchTrace.kt:com.artemchep.keyguard.feature.home.vault.search.engine.VaultSearchTrace.kt</ID>
-    <ID>TooManyFunctions:WatchtowerScreen.kt:com.artemchep.keyguard.feature.watchtower.WatchtowerScreen.kt</ID>
-    <ID>TooManyFunctions:changePasswordAction.kt:com.artemchep.keyguard.feature.home.vault.util.changePasswordAction.kt</ID>
+    <ID>TooManyFunctions:VaultSearchTrace.kt:com.mahdiwafy.keyvault.feature.home.vault.search.engine.VaultSearchTrace.kt</ID>
+    <ID>TooManyFunctions:WatchtowerScreen.kt:com.mahdiwafy.keyvault.feature.watchtower.WatchtowerScreen.kt</ID>
+    <ID>TooManyFunctions:changePasswordAction.kt:com.mahdiwafy.keyvault.feature.home.vault.util.changePasswordAction.kt</ID>
     <ID>TopLevelPropertyNaming:AttachmentPreviewMinimapModel.kt:private const val AttachmentPreviewMinimapExactRowBucketLimit = 128</ID>
     <ID>TopLevelPropertyNaming:AttachmentPreviewMinimapModel.kt:private const val AttachmentPreviewMinimapRowBucketSize = 16</ID>
-    <ID>TopLevelPropertyNaming:AutomaticBackupsDetailsSection.kt:private const val AutomaticBackupsRepositoryTreeSample = "Keyguard Backups/\n" + "├─ repo.zip\n" + "├─ indexes/\n" + "│ ├─ 000000000001-a1b2.zip\n" + "│ └─ 000000000002-c3d4.zip\n" + "├─ snapshots/\n" + "│ ├─ 2026-05-28T10-42-11Z-a1b2.zip\n" + "│ └─ 2026-05-28T12-18-04Z-c3d4.zip\n" + "└─ blobs/\n" + " └─ 4f/\n" + " └─ 9a/\n" + " └─ 4f9a...e7.zip"</ID>
+    <ID>TopLevelPropertyNaming:AutomaticBackupsDetailsSection.kt:private const val AutomaticBackupsRepositoryTreeSample = "KeyVault Backups/\n" + "├─ repo.zip\n" + "├─ indexes/\n" + "│ ├─ 000000000001-a1b2.zip\n" + "│ └─ 000000000002-c3d4.zip\n" + "├─ snapshots/\n" + "│ ├─ 2026-05-28T10-42-11Z-a1b2.zip\n" + "│ └─ 2026-05-28T12-18-04Z-c3d4.zip\n" + "└─ blobs/\n" + " └─ 4f/\n" + " └─ 9a/\n" + " └─ 4f9a...e7.zip"</ID>
     <ID>TopLevelPropertyNaming:EmptyView.kt:private const val PixelEmptyArtworkDurationMillis = 2200</ID>
     <ID>TopLevelPropertyNaming:EmptyView.kt:private const val PixelEmptyArtworkGridSize = 48</ID>
     <ID>TopLevelPropertyNaming:GetSuggestionsImpl.kt:private const val ignoreLength = 3</ID>
     <ID>TopLevelPropertyNaming:GetSuggestionsImpl.kt:private const val scoreThreshold = 0.1f</ID>
-    <ID>TopLevelPropertyNaming:KeyguardIcons.kt:private var __AllIcons: ____KtList&lt;ImageVector&gt;? = null</ID>
+    <ID>TopLevelPropertyNaming:KeyVaultIcons.kt:private var __AllIcons: ____KtList&lt;ImageVector&gt;? = null</ID>
     <ID>TopLevelPropertyNaming:Kg2LicenseKeyDecoderTest.kt:private const val lifetimeToken = "KG2A.AgBEMhTHQlS2NdAS__8" + ".BeXEYQf63KWXTca_xvHTgQuR1BNqNKA6khJ8S_s8WKgU0ZfKGC8tibGRYGXHroK8RvkUH_A5HacAhTh8NvMSJw"</ID>
     <ID>TopLevelPropertyNaming:Kg2LicenseKeyDecoderTest.kt:private const val subscriptionToken = "KG2A.AgBEMhTHQlS2Nc8RAT4" + ".YjxsLYGEaqm1sc6ygG-c4OQqM2tC50YzduTLsXd8_yfoFJGpr-lO_E43boe8RgOcd_5HG54UhQZCo2DXjiZ_Xw"</ID>
     <ID>TopLevelPropertyNaming:NavigationAnimation.kt:const val ah2 = 0.5f</ID>
@@ -2062,8 +2062,8 @@
     <ID>UnusedParameter:JustGetMyDataServicesRoute.kt:JustGetMyDataServicesRoute$translator: TranslatorScope</ID>
     <ID>UnusedParameter:JustGetMyDataViewDialogRoute.kt:JustGetMyDataViewDialogRoute.Companion$translator: TranslatorScope</ID>
     <ID>UnusedParameter:KeePassFolderCodec.kt:KeePassFolderCodec$local: BitwardenFolder?</ID>
-    <ID>UnusedParameter:KeyguardAutofillService.kt:KeyguardAutofillService$context: Context</ID>
-    <ID>UnusedParameter:KeyguardAutofillService.kt:KeyguardAutofillService$request: SaveRequest</ID>
+    <ID>UnusedParameter:KeyVaultAutofillService.kt:KeyVaultAutofillService$context: Context</ID>
+    <ID>UnusedParameter:KeyVaultAutofillService.kt:KeyVaultAutofillService$request: SaveRequest</ID>
     <ID>UnusedParameter:LargeTypeRoute.kt:LargeTypeRoute.Companion$translator: TranslatorScope</ID>
     <ID>UnusedParameter:LoadQrStateProducer.kt:windowCoroutineScope: WindowCoroutineScope</ID>
     <ID>UnusedParameter:LogsStateProducer.kt:clipboardService: ClipboardService</ID>
@@ -2175,13 +2175,13 @@
     <ID>WildcardImport:CredentialGetUnlockActivity.kt:import androidx.compose.runtime.*</ID>
     <ID>WildcardImport:FileWatcherServiceAndroid.kt:import kotlinx.coroutines.*</ID>
     <ID>WildcardImport:GeneratorActivity.kt:import androidx.compose.runtime.*</ID>
-    <ID>WildcardImport:KeyguardAutofillService.kt:import android.service.autofill.*</ID>
-    <ID>WildcardImport:KeyguardAutofillService.kt:import arrow.core.*</ID>
-    <ID>WildcardImport:KeyguardAutofillService.kt:import com.artemchep.keyguard.common.io.*</ID>
-    <ID>WildcardImport:KeyguardAutofillService.kt:import com.artemchep.keyguard.common.model.*</ID>
-    <ID>WildcardImport:KeyguardAutofillService.kt:import com.artemchep.keyguard.common.usecase.*</ID>
-    <ID>WildcardImport:KeyguardAutofillService.kt:import io.ktor.http.*</ID>
-    <ID>WildcardImport:KeyguardAutofillService.kt:import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:KeyVaultAutofillService.kt:import android.service.autofill.*</ID>
+    <ID>WildcardImport:KeyVaultAutofillService.kt:import arrow.core.*</ID>
+    <ID>WildcardImport:KeyVaultAutofillService.kt:import com.mahdiwafy.keyvault.common.io.*</ID>
+    <ID>WildcardImport:KeyVaultAutofillService.kt:import com.mahdiwafy.keyvault.common.model.*</ID>
+    <ID>WildcardImport:KeyVaultAutofillService.kt:import com.mahdiwafy.keyvault.common.usecase.*</ID>
+    <ID>WildcardImport:KeyVaultAutofillService.kt:import io.ktor.http.*</ID>
+    <ID>WildcardImport:KeyVaultAutofillService.kt:import kotlinx.coroutines.flow.*</ID>
     <ID>WildcardImport:OtpMigrationConverter.kt:import io.ktor.http.*</ID>
     <ID>WildcardImport:OtpMigrationParser.kt:import io.ktor.http.*</ID>
     <ID>WildcardImport:PasskeyCreateActivity.kt:import androidx.compose.material3.*</ID>

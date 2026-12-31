@@ -13,7 +13,7 @@ import { isObject } from "../util/json";
 
 /**
  * The color tokens of theme.css, without `--`. All of them, so that none of
- * Keyguard's colors is left next to the theme's.
+ * KeyVault's colors is left next to the theme's.
  */
 export const THEME_TOKENS = [
   "primary",
@@ -140,7 +140,7 @@ export function applyTheme(root: HTMLElement, stored: StoredTheme | null, pageDa
   }
 }
 
-/** The color under an embedded page's frame, for a light and for a dark page; null for Keyguard's. */
+/** The color under an embedded page's frame, for a light and for a dark page; null for KeyVault's. */
 export interface FrameColors {
   light: string | null;
   dark: string | null;

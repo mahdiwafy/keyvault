@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bitwarden test servers for Keyguard, and account commands that run the CLI in
+# Bitwarden test servers for KeyVault, and account commands that run the CLI in
 # integration/bitwardenE2eTest against any of them.
 #
 # BW_DRY_RUN=1 prints the Gradle command line of an account command, one
@@ -10,7 +10,7 @@ script_dir="$(cd "$(dirname "$0")" && pwd)"
 repo_root="$(cd "$script_dir/../.." && pwd)"
 prog=server/bw/bw
 # The label of the Vaultwarden containers, see vaultwarden/server.
-label=com.artemchep.keyguard.bw
+label=com.mahdiwafy.keyvault.bw
 
 usage() {
   cat <<USAGE
@@ -136,7 +136,7 @@ cmd_account() {
     # Gradle may print configuration notes first; the JSON is the last line.
     "${gradle[@]}" | tail -n 1
   else
-    echo "Running through Gradle; the first run compiles Keyguard (minutes)." >&2
+    echo "Running through Gradle; the first run compiles KeyVault (minutes)." >&2
     exec "${gradle[@]}"
   fi
 }

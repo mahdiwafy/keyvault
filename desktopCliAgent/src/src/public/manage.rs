@@ -9,9 +9,9 @@ use crate::{
     transport::Accepted,
 };
 use anyhow::{Context, Result, ensure};
-use keyguard_agent_identity::ConnectionPrincipal;
-use keyguard_agent_proto::CallerIdentity;
-use keyguard_cli_protocol::{
+use keyvault_agent_identity::ConnectionPrincipal;
+use keyvault_agent_proto::CallerIdentity;
+use keyvault_cli_protocol::{
     errors::{INVALID_RESPONSE, failure, stable_code},
     manage::{PublicRequest, public_result_is_metadata, validate_public_request},
 };

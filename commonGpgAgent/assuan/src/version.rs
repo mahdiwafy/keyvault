@@ -1,10 +1,10 @@
 //! GnuPG's version check compares release numbers, not agent capabilities.
-//! Keep the selected client's version separate from the Keyguard build version.
+//! Keep the selected client's version separate from the KeyVault build version.
 
 use anyhow::Result;
 use tracing::warn;
 
-pub const KEYGUARD_VERSION: &str = env!("CARGO_PKG_VERSION");
+pub const KEYVAULT_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Reported when the host could not detect the client version, e.g. in a sandbox.
 /// GnuPG warns when the agent is older than the client, so stay above every 2.x

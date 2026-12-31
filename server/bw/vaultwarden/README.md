@@ -1,6 +1,6 @@
 # Vaultwarden
 
-A Bitwarden-compatible server for testing Keyguard: [Vaultwarden](https://github.com/dani-garcia/vaultwarden)
+A Bitwarden-compatible server for testing KeyVault: [Vaultwarden](https://github.com/dani-garcia/vaultwarden)
 in Docker, API only. Its database lives on a tmpfs, so it is in RAM and is gone when the container
 stops. [`vaultwarden.env`](vaultwarden.env) holds the image pin and every server setting.
 [`mtls/`](mtls/README.md) runs it behind a proxy that requires a client certificate.
@@ -9,9 +9,9 @@ stops. [`vaultwarden.env`](vaultwarden.env) holds the image pin and every server
 
 ```bash
 server/bw/bw vaultwarden start  # http://127.0.0.1:8000
-server/bw/bw register --email me@keyguard.test --password 'test password'
-server/bw/bw seed --email me@keyguard.test --password 'test password'
-# Keyguard: add a Bitwarden account, pick Custom (self-hosted), enter http://127.0.0.1:8000
+server/bw/bw register --email me@keyvault.test --password 'test password'
+server/bw/bw seed --email me@keyvault.test --password 'test password'
+# KeyVault: add a Bitwarden account, pick Custom (self-hosted), enter http://127.0.0.1:8000
 server/bw/bw vaultwarden stop
 ```
 
@@ -29,7 +29,7 @@ Run each as `server/bw/bw vaultwarden <command>`.
 | `status` |                          | Lists servers and probes `/alive`. Exits 1 when none run.                  |
 | `logs`   | `[--port N] [-f]`        | Prints the server log.                                                     |
 
-Containers are named `keyguard-bw-<port>` and carry the `com.artemchep.keyguard.bw` label. Several
+Containers are named `keyvault-bw-<port>` and carry the `com.mahdiwafy.keyvault.bw` label. Several
 servers can run on different ports.
 
 Server options for `run` and `start`:
@@ -120,7 +120,7 @@ multi-arch index digest, not a per-platform one. It is the same on Docker Hub
 ## Limits
 
 - No SMTP, so no email 2FA and no invite emails.
-- Keyguard refuses PBKDF2 below 600000 iterations and Argon2id below 2 iterations or 16 MiB. The
+- KeyVault refuses PBKDF2 below 600000 iterations and Argon2id below 2 iterations or 16 MiB. The
   `register` defaults pass; a lower `--pbkdf2-iterations` does not.
 - CI runs the suite on Linux only. GitHub macOS runners have no Docker.
 - Vaultwarden is AGPL-3.0. This repo only runs the published image and does not vendor its code.

@@ -21,8 +21,8 @@ pub(super) const SSH2_MSG_USERAUTH_REQUEST: u8 = 50;
 pub(super) const SSH_CONNECTION_SERVICE: &[u8] = b"ssh-connection";
 pub(super) const PUBLICKEY_METHOD: &[u8] = b"publickey";
 pub(super) const HOSTBOUND_PUBLICKEY_METHOD: &[u8] = b"publickey-hostbound-v00@openssh.com";
-const BINDING_DIGEST_DOMAIN: &[u8] = b"keyguard-ssh-session-bind-v1\0";
-const BINDING_CACHE_CONTEXT_DOMAIN: &[u8] = b"keyguard-ssh-session-bind-cache-context-v1\0";
+const BINDING_DIGEST_DOMAIN: &[u8] = b"keyvault-ssh-session-bind-v1\0";
+const BINDING_CACHE_CONTEXT_DOMAIN: &[u8] = b"keyvault-ssh-session-bind-cache-context-v1\0";
 
 /// Stable, domain-separated summary of a verified OpenSSH session-binding path.
 ///

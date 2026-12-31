@@ -1,9 +1,9 @@
 //! Peer identity of a client connected to the helper's Unix socket.
 
-use keyguard_agent_identity::unix_caller_identity::{
+use keyvault_agent_identity::unix_caller_identity::{
     caller_from_unix_stream as shared_caller_from_unix_stream, UnixCallerIdentity,
 };
-use keyguard_agent_proto::CallerIdentity as ProtoCallerIdentity;
+use keyvault_agent_proto::CallerIdentity as ProtoCallerIdentity;
 use tokio::net::UnixStream;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -39,7 +39,7 @@ impl From<&CallerIdentity> for ProtoCallerIdentity {
             app_name: String::new(),
             app_bundle_path: String::new(),
             // Android authorization is replaced with framework-derived
-            // evidence by the Keyguard app bridge, never trusted from this
+            // evidence by the KeyVault app bridge, never trusted from this
             // transport payload.
             authorization: None,
         }

@@ -86,7 +86,7 @@
 
   globalThis.chrome = {
     runtime: {
-      id: "keyguard-store-screenshots",
+      id: "keyvault-store-screenshots",
       connect,
       getManifest: () => ({ permissions: [] }),
       getURL: (path) => new URL(path, location.origin).href,

@@ -121,6 +121,6 @@ when no journey needs their data.
   files, `bitwarden` for server access, `journey` for UI scripts.
 - Never hardcode server-generated IDs, dates or session paths. Look IDs up from
   the server or from a lease.
-- Oracles stay independent of Keyguard: Python, OpenSSL and the pinned
+- Oracles stay independent of KeyVault: Python, OpenSSL and the pinned
   `requirements.txt` only.
 - Add a short section to README.md for each new command.

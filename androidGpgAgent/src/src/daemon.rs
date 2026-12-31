@@ -1,13 +1,13 @@
 //! The agent's Unix socket server.
 
 use anyhow::{Context, Result};
-use keyguard_agent_identity::caller_guard::CallerGuard;
-use keyguard_android_agent_bridge::bridge::BridgeConfig;
-use keyguard_android_agent_bridge::caller_identity::caller_from_unix_stream;
-use keyguard_android_agent_bridge::log_debug;
-use keyguard_android_agent_bridge::server::{self, serve_clients, wait_for_shutdown_signal};
-use keyguard_gpg_agent_assuan::ipc::IpcClient;
-use keyguard_gpg_agent_assuan::{serve_connection, AgentInfo};
+use keyvault_agent_identity::caller_guard::CallerGuard;
+use keyvault_android_agent_bridge::bridge::BridgeConfig;
+use keyvault_android_agent_bridge::caller_identity::caller_from_unix_stream;
+use keyvault_android_agent_bridge::log_debug;
+use keyvault_android_agent_bridge::server::{self, serve_clients, wait_for_shutdown_signal};
+use keyvault_gpg_agent_assuan::ipc::IpcClient;
+use keyvault_gpg_agent_assuan::{serve_connection, AgentInfo};
 use std::sync::Arc;
 use tokio::net::{UnixListener, UnixStream};
 
@@ -76,7 +76,7 @@ async fn handle_client_connection(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use keyguard_android_agent_bridge::broadcast::BroadcastCommandSpec;
+    use keyvault_android_agent_bridge::broadcast::BroadcastCommandSpec;
     use std::ffi::OsString;
     use std::path::Path;
     use tokio::io::{AsyncReadExt, AsyncWriteExt};

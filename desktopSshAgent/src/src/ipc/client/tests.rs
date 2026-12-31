@@ -1,16 +1,16 @@
 //! Tests of the SSH agent's requests over the shared client, with a duplex
 //! stream in place of the app's server. The client's own transport,
-//! reconnect and timeout tests live in `keyguard-agent-ipc`.
+//! reconnect and timeout tests live in `keyvault-agent-ipc`.
 
 use super::*;
 use crate::ipc::messages::{
     AuthenticateResponse, CallerAuthorization, CallerAuthorizationEvidenceSource,
     CallerAuthorizationSubject, CallerAuthorizationSubjectKind, IpcRequest, IpcResponse, SshKey,
 };
-use keyguard_agent_identity::{IPC_PROTOCOL_REVISION, PRINCIPAL_FINGERPRINT_LEN};
-use keyguard_agent_ipc::client::{BoxFuture, Connect};
-use keyguard_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
-use keyguard_agent_ipc::stream::BoxStream;
+use keyvault_agent_identity::{IPC_PROTOCOL_REVISION, PRINCIPAL_FINGERPRINT_LEN};
+use keyvault_agent_ipc::client::{BoxFuture, Connect};
+use keyvault_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
+use keyvault_agent_ipc::stream::BoxStream;
 use prost::Message;
 use tokio::io::{AsyncRead, AsyncWrite, DuplexStream};
 

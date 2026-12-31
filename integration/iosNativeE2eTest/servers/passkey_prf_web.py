@@ -24,9 +24,9 @@ original_verify = base.verify
 
 PAGE = r'''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keyguard E2E Passkey PRF</title>
+<title>KeyVault E2E Passkey PRF</title>
 <style>body{font:18px system-ui;margin:24px;max-width:40rem}button{display:block;font:inherit;padding:10px;width:100%;margin:8px 0}output{display:block;white-space:pre-wrap}</style>
-<h1>Keyguard E2E Passkey PRF</h1><p>Synthetic loopback requests only.</p>
+<h1>KeyVault E2E Passkey PRF</h1><p>Synthetic loopback requests only.</p>
 <button data-mode="register">Register PRF with two inputs</button>
 <button data-mode="same">Assert same PRF inputs</button>
 <button data-mode="changed">Assert changed first input</button>
@@ -99,7 +99,7 @@ class Handler(base.Handler):
         if self.path == "/":
             return self.reply(PAGE, html=True)
         if self.path == "/health":
-            return self.reply(dict(owner="keyguard-ios-native-e2e-passkey-prf", credentials=len(base.CREDENTIALS)))
+            return self.reply(dict(owner="keyvault-ios-native-e2e-passkey-prf", credentials=len(base.CREDENTIALS)))
         mode = self.path.removeprefix("/options/")
         if not self.path.startswith("/options/") or mode not in MODES:
             return self.reply(dict(error="Not found"), 404)
@@ -110,8 +110,8 @@ class Handler(base.Handler):
         base.CHALLENGES[challenge] = dict(kind=kind, mode=mode, uv="required", expires=time.time() + 300)
         options = dict(challenge=challenge, timeout=45000)
         if kind == "register":
-            options.update(rp=dict(id="localhost", name="Keyguard local PRF E2E"),
-                user=dict(id=base.encode(base.USER), name="ios-prf@keyguard.test", displayName="iPhone E2E Passkey PRF"),
+            options.update(rp=dict(id="localhost", name="KeyVault local PRF E2E"),
+                user=dict(id=base.encode(base.USER), name="ios-prf@keyvault.test", displayName="iPhone E2E Passkey PRF"),
                 pubKeyCredParams=[dict(type="public-key", alg=-7)], attestation="none",
                 authenticatorSelection=dict(residentKey="required", userVerification="required"))
         else:
@@ -157,7 +157,7 @@ def main():
     arguments = parser.parse_args()
     base.ORIGIN = f"https://localhost:{arguments.port}"
     base.ALTERNATE_ORIGIN = base.ORIGIN
-    base.USER = b"keyguard-native-e2e-passkey-prf-user"
+    base.USER = b"keyvault-native-e2e-passkey-prf-user"
     base.verify = verify
     base.serve(Handler, arguments.port, arguments,
                arguments.directory or session.path("passkey-prf-web"), "Passkey PRF fixture")

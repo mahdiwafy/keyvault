@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Jelszavak kezelése</string>
     <string name="listing_summary_long">Jelszavak egyszerű kezelése</string>
-    <string name="listing_description_title">A Keyguard biztonságos, kényelmesen használható jelszókezelő. Offline is működik, és a Bitwarden® és a KeePass (KDBX) adatait is szinkronizálja.</string>
+    <string name="listing_description_title">A KeyVault biztonságos, kényelmesen használható jelszókezelő. Offline is működik, és a Bitwarden® és a KeePass (KDBX) adatait is szinkronizálja.</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Bármely Bitwarden® telepítéssel használható. Ez a termék nem áll kapcsolatban a Bitwarden projekttel, sem a Bitwarden, Inc. vállalattal. A Bitwarden® a Bitwarden Inc. bejegyzett védjegye.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Alapfunkciók</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Gyorskeresés: Elemek keresése és értékeik másolása bármely alkalmazásból, globális billentyűparanccsal.</string>
     <string name="listing_description_highlight_watchtower">Őrtorony: Kiszivárgott, újrahasznált és gyenge jelszavak, feltört fiókok, hiányzó kétfaktoros hitelesítés, nem biztonságos webhelyek, ismétlődő vagy lejáró elemek keresése.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Feloldás: Az alkalmazásjelszóval vagy gyorsabban, például biometrikus azonosítással, YubiKey vagy biztonsági kulcs használatával.</string>
     <string name="listing_description_highlight_ssh_agent">SSH-ügynök: Hitelesítés szervereken és Git-tárhelyeken olyan SSH-kulcsokkal, amelyek soha nem hagyják el a széfet.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG-ügynök és eszközök: Aláírás és visszafejtés más alkalmazásokból vagy a Keyguardban, a széfet soha el nem hagyó GPG-kulcsokkal.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG-ügynök és eszközök: Aláírás és visszafejtés más alkalmazásokból vagy a KeyVaultban, a széfet soha el nem hagyó GPG-kulcsokkal.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Környezetek (béta): Környezeti változók, például API-kulcsok tárolása a széfben, átadásuk helyi eszközöknek és programozó AI-ügynököknek.</string>
     <string name="listing_description_highlight_multiple_accounts">Több fiók: Bejelentkezés több Bitwarden- és KeePass-fiókba, elemeik megjelenítése egy közös széfben.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Importálás: Jelszavak átvitele böngészőkből és más jelszókezelőkből.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Hitelesítő adatok cseréje: Jelszavak és hozzáférési kulcsok közvetlen átvitele a Keyguard és az eszköz más alkalmazásai között.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Hitelesítő adatok cseréje: Jelszavak és hozzáférési kulcsok közvetlen átvitele a KeyVault és az eszköz más alkalmazásai között.</string>
     <string name="listing_description_highlight_export">Exportálás: Elemek és mellékleteik mentése titkosított ZIP-archívumba vagy KeePass-adatbázisba.</string>
     <string name="listing_description_highlight_backup">Biztonsági mentés: A széf verziózott pillanatképeinek tárolása mappában, WebDAV-szerveren vagy S3-kompatibilis tárhelyen.</string>
     <string name="listing_description_highlight_attachment_preview">Mellékletek: Fájlok feltöltése a széfbe, képek, szövegek és ZIP-archívumok megtekintése lemezre mentés nélkül.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Haladó funkciók: Tömeges műveletek, mezőhelyőrzők és URL-felülbírálások.</string>
     <string name="listing_description_highlight_design">Felület: Material You dizájn világos, sötét és fekete témával.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">A Keyguard Linux, macOS és Windows rendszeren is elérhető.</string>
+    <string name="listing_description_platforms_android">A KeyVault Linux, macOS és Windows rendszeren is elérhető.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Forráskód:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

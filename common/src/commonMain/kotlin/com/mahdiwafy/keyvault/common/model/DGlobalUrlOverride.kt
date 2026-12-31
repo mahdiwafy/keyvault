@@ -1,0 +1,22 @@
+package com.mahdiwafy.keyvault.common.model
+
+import com.mahdiwafy.keyvault.feature.home.vault.search.sort.AlphabeticalSort
+import kotlin.time.Instant
+
+data class DGlobalUrlOverride(
+    val id: String? = null,
+    val name: String,
+    val regex: Regex,
+    val command: String,
+    val createdDate: Instant,
+    val enabled: Boolean,
+) : Comparable<DGlobalUrlOverride> {
+    val accentColor = run {
+        val colors = generateAccentColors(name)
+        colors
+    }
+
+    override fun compareTo(other: DGlobalUrlOverride): Int {
+        return AlphabeticalSort.compareStr(name, other.name)
+    }
+}

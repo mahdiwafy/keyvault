@@ -1,0 +1,303 @@
+package com.mahdiwafy.keyvault.feature.passkeys.directory
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.dp
+import com.mahdiwafy.keyvault.common.model.Loadable
+import com.mahdiwafy.keyvault.common.model.getOrNull
+import com.mahdiwafy.keyvault.common.service.passkey.PassKeyServiceInfo
+import com.mahdiwafy.keyvault.feature.dialog.Dialog
+import com.mahdiwafy.keyvault.feature.home.vault.component.Section
+import com.mahdiwafy.keyvault.feature.navigation.NavigationIcon
+import com.mahdiwafy.keyvault.feature.servicedirectory.ServiceDirectoryViewState
+import com.mahdiwafy.keyvault.feature.tfa.directory.FlatLaunchBrowserItem
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.res.*
+import com.mahdiwafy.keyvault.ui.DisabledEmphasisAlpha
+import com.mahdiwafy.keyvault.ui.MediumEmphasisAlpha
+import com.mahdiwafy.keyvault.ui.ProvideScaffoldLocalValues
+import com.mahdiwafy.keyvault.ui.ScaffoldColumn
+import com.mahdiwafy.keyvault.ui.icons.icon
+import com.mahdiwafy.keyvault.ui.markdown.MarkdownText
+import com.mahdiwafy.keyvault.ui.poweredby.PoweredByPasskeys
+import com.mahdiwafy.keyvault.ui.skeleton.SkeletonText
+import com.mahdiwafy.keyvault.ui.theme.Dimens
+import com.mahdiwafy.keyvault.ui.theme.combineAlpha
+import com.mahdiwafy.keyvault.ui.theme.monoFontFamily
+import com.mahdiwafy.keyvault.ui.toolbar.LargeToolbar
+import com.mahdiwafy.keyvault.ui.toolbar.util.ToolbarBehavior
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun PasskeysViewDialogScreen(
+    args: PasskeysServiceViewDialogRoute.Args,
+) {
+    val loadableState = producePasskeysServiceViewState(
+        args = args,
+    )
+    PasskeysViewDialogScreen(
+        loadableState = loadableState,
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun PasskeysViewDialogScreen(
+    loadableState: Loadable<ServiceDirectoryViewState<PassKeyServiceInfo>>,
+) {
+    Dialog(
+        icon = icon(Icons.Outlined.Key),
+        title = {
+            when (loadableState) {
+                is Loadable.Loading -> {
+                    SkeletonText(
+                        modifier = Modifier
+                            .width(72.dp),
+                    )
+                }
+
+                is Loadable.Ok -> {
+                    Text(
+                        text = loadableState.value.model.name,
+                    )
+                }
+            }
+
+            Text(
+                text = stringResource(Res.string.passkeys_directory_title),
+                style = MaterialTheme.typography.titleSmall,
+                color = LocalContentColor.current
+                    .combineAlpha(MediumEmphasisAlpha),
+            )
+
+            HeaderChips(
+                modifier = Modifier
+                    .padding(top = 4.dp),
+                loadableState = loadableState,
+            )
+        },
+        content = {
+            // The rows of a dialog are not cards.
+            ProvideScaffoldLocalValues(expressive = false) {
+                Column {
+                    Content(
+                        loadableState = loadableState,
+                    )
+                }
+            }
+        },
+        contentScrollable = true,
+        actions = {
+            val updatedOnClose by rememberUpdatedState(loadableState.getOrNull()?.onClose)
+            TextButton(
+                enabled = updatedOnClose != null,
+                onClick = {
+                    updatedOnClose?.invoke()
+                },
+            ) {
+                Text(stringResource(Res.string.close))
+            }
+        },
+    )
+}
+
+@Composable
+fun PasskeysViewFullScreen(
+    args: PasskeysServiceViewDialogRoute.Args,
+) {
+    val loadableState = producePasskeysServiceViewState(
+        args = args,
+    )
+    PasskeysViewFullScreen(
+        loadableState = loadableState,
+    )
+}
+
+@Composable
+fun PasskeysViewFullScreen(
+    loadableState: Loadable<ServiceDirectoryViewState<PassKeyServiceInfo>>,
+) {
+    val scrollBehavior = ToolbarBehavior.behavior()
+    ScaffoldColumn(
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
+        topAppBarScrollBehavior = scrollBehavior,
+        topBar = {
+            LargeToolbar(
+                title = {
+                    when (loadableState) {
+                        is Loadable.Loading -> {
+                            SkeletonText(
+                                modifier = Modifier
+                                    .width(72.dp),
+                            )
+                        }
+
+                        is Loadable.Ok -> {
+                            Text(
+                                text = loadableState.value.model.name,
+                            )
+                        }
+                    }
+                },
+                navigationIcon = {
+                    NavigationIcon()
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+    ) {
+        HeaderChips(
+            modifier = Modifier
+                .padding(
+                    horizontal = Dimens.textHorizontalPadding,
+                ),
+            loadableState = loadableState,
+        )
+        Spacer(
+            modifier = Modifier
+                .height(8.dp),
+        )
+        Content(
+            loadableState = loadableState,
+        )
+    }
+}
+
+@Composable
+fun ColumnScope.Content(
+    loadableState: Loadable<ServiceDirectoryViewState<PassKeyServiceInfo>>,
+) {
+    val model = loadableState.getOrNull()?.model
+    val notes = model?.notes
+    if (notes != null) {
+        MarkdownText(
+            modifier = Modifier
+                .padding(horizontal = Dimens.textHorizontalPadding),
+            markdown = notes,
+        )
+    }
+
+    val category = model?.category
+    if (category != null) {
+        Section(
+            text = stringResource(Res.string.category),
+        )
+        Text(
+            modifier = Modifier
+                .padding(horizontal = Dimens.textHorizontalPadding),
+            text = category,
+        )
+    }
+
+    val documentationUrl = model?.documentation
+    if (documentationUrl != null) {
+        Spacer(
+            modifier = Modifier
+                .height(16.dp),
+        )
+        FlatLaunchBrowserItem(
+            title = stringResource(Res.string.uri_action_launch_docs_title),
+            url = documentationUrl,
+        )
+    }
+
+    Spacer(
+        modifier = Modifier
+            .height(8.dp),
+    )
+
+    PoweredByPasskeys(
+        modifier = Modifier
+            .padding(horizontal = Dimens.textHorizontalPadding)
+            .fillMaxWidth(),
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HeaderChips(
+    modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
+    loadableState: Loadable<ServiceDirectoryViewState<PassKeyServiceInfo>>,
+) {
+    HeaderChipContainer(
+        modifier = modifier,
+        horizontalAlignment = horizontalAlignment,
+    ) {
+        val chipModifier = Modifier
+            .background(
+                color = LocalContentColor.current
+                    .combineAlpha(DisabledEmphasisAlpha)
+                    .combineAlpha(DisabledEmphasisAlpha),
+                shape = MaterialTheme.shapes.small,
+            )
+            .padding(
+                horizontal = 4.dp,
+                vertical = 2.dp,
+            )
+        val chipTextStyle = MaterialTheme.typography.labelSmall
+        when (loadableState) {
+            is Loadable.Loading -> {
+                repeat(2) {
+                    SkeletonText(
+                        modifier = chipModifier
+                            .width(48.dp),
+                        style = chipTextStyle,
+                    )
+                }
+            }
+
+            is Loadable.Ok -> {
+                val types = loadableState.value.model.features
+                types.forEach { type ->
+                    Text(
+                        modifier = chipModifier,
+                        text = type,
+                        style = chipTextStyle,
+                        fontFamily = monoFontFamily,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HeaderChipContainer(
+    modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal,
+    content: @Composable FlowRowScope.() -> Unit,
+) {
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, horizontalAlignment),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        content()
+    }
+}

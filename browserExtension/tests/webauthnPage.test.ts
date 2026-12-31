@@ -242,7 +242,7 @@ describe("main-world wrappers", () => {
     expect(native.gets[0]).toBe(password);
     const other = new (win.CredentialsContainer as unknown as new () => CredentialsContainer)();
     await other.get(getOptions());
-    // A mediation Keyguard doesn't know, options it can't read, or a signal that already fired.
+    // A mediation KeyVault doesn't know, options it can't read, or a signal that already fired.
     await win.navigator.credentials.get(getOptions({ mediation: "immediate" }) as CredentialRequestOptions);
     await win.navigator.credentials.get({ publicKey: { rpId: "example.com" } } as unknown as CredentialRequestOptions);
     const aborted = new (win.AbortController as typeof AbortController)();
@@ -257,7 +257,7 @@ describe("main-world wrappers", () => {
     expect(ports).toHaveLength(0);
   });
 
-  it("answers a modal get with Keyguard's credential, on the browser's prototypes", async () => {
+  it("answers a modal get with KeyVault's credential, on the browser's prototypes", async () => {
     const { win, native, ports, classes, requests } = setup();
     const credential = (await win.navigator.credentials.get(getOptions())) as PublicKeyCredential;
     expect(native.gets).toEqual([]);
@@ -293,7 +293,7 @@ describe("main-world wrappers", () => {
     });
   });
 
-  it("lets the browser handle what Keyguard passes on, with the page's own options", async () => {
+  it("lets the browser handle what KeyVault passes on, with the page's own options", async () => {
     const { win, native } = setup({ background: (_request, port) => port.reply({ kind: "fallback" }) });
     const options = getOptions();
     await expect(win.navigator.credentials.get(options)).resolves.toBe("native credential");
@@ -306,7 +306,7 @@ describe("main-world wrappers", () => {
 
   it("hands a fallback to the browser once the page has focus again, unless the page aborts first", async () => {
     let focused = true;
-    // Keyguard's prompt took focus, then passed: the browser would refuse the call now.
+    // KeyVault's prompt took focus, then passed: the browser would refuse the call now.
     const background: Background = (_request, port) => {
       focused = false;
       port.reply({ kind: "fallback" });
@@ -365,7 +365,7 @@ describe("main-world wrappers", () => {
     expect(native.gets).toHaveLength(2);
   });
 
-  it("falls back when the background goes away or Keyguard's answer is malformed", async () => {
+  it("falls back when the background goes away or KeyVault's answer is malformed", async () => {
     const closing = setup({ background: (_request, port) => port.close() });
     await expect(closing.win.navigator.credentials.get(getOptions())).resolves.toBe("native credential");
     const malformed = setup({
@@ -562,7 +562,7 @@ describe("conditional mediation", () => {
     };
   }
 
-  it("runs the browser's own conditional UI next to Keyguard's; Keyguard's pick wins", async () => {
+  it("runs the browser's own conditional UI next to KeyVault's; KeyVault's pick wins", async () => {
     let answer: (() => void) | null = null;
     const context = conditionalSetup((request, port) => {
       answer = () => port.reply({ kind: "credential", credential: authenticationJSON(ORIGIN, challengeOf(request)) });
@@ -581,7 +581,7 @@ describe("conditional mediation", () => {
     expect(context.browserSignal()!.aborted).toBe(true);
   });
 
-  it("takes the browser's credential and cancels Keyguard's request", async () => {
+  it("takes the browser's credential and cancels KeyVault's request", async () => {
     const context = conditionalSetup(() => undefined);
     const pending = context.win.navigator.credentials.get(getOptions({ mediation: "conditional" }));
     await settle();
@@ -591,7 +591,7 @@ describe("conditional mediation", () => {
     expect(context.ports[0]!.disconnected).toBe(true);
   });
 
-  it("keeps waiting for Keyguard when the browser fails, and fails when both do", async () => {
+  it("keeps waiting for KeyVault when the browser fails, and fails when both do", async () => {
     let fallback: (() => void) | null = null;
     const context = conditionalSetup((_request, port) => (fallback = () => port.reply({ kind: "fallback" })));
     let outcome: unknown = null;
@@ -626,7 +626,7 @@ describe("conditional mediation", () => {
 });
 
 describe("feature checks", () => {
-  it("says yes when the browser or Keyguard does", async () => {
+  it("says yes when the browser or KeyVault does", async () => {
     let available = true;
     const context = setup({ background: (_request, port) => port.reply({ kind: "available", available }) });
     const PublicKeyCredential = context.win.PublicKeyCredential;
@@ -641,7 +641,7 @@ describe("feature checks", () => {
     expect(context.requests()).toHaveLength(3);
   });
 
-  it("adds Keyguard to the browser's client capabilities", async () => {
+  it("adds KeyVault to the browser's client capabilities", async () => {
     let available = true;
     const context = setup({ background: (_request, port) => port.reply({ kind: "available", available }) });
     const getClientCapabilities = (

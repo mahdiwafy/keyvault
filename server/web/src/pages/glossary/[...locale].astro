@@ -19,17 +19,17 @@ const policy = {
   platform: 'Follow platform wording',
   context: 'Check the context',
 };
-const crowdin = 'https://crowdin.com/project/keyguard' + (locale === 'en' ? '' : '/' + locale);
+const crowdin = 'https://crowdin.com/project/keyvault' + (locale === 'en' ? '' : '/' + locale);
 ---
 
-<BaseLayout title={`Translator glossary · ${language}`} description={`Look up Keyguard terms, definitions and translation guidance for ${language}.`}>
+<BaseLayout title={`Translator glossary · ${language}`} description={`Look up KeyVault terms, definitions and translation guidance for ${language}.`}>
   <meta slot="head" name="robots" content="noindex" />
   <div class="relative isolate overflow-hidden py-10 text-center sm:py-14">
     <HeroKeystream />
     <div data-keystream-quiet class="mx-auto w-fit px-5">
       <h1 class="opsz-text text-4xl font-medium tracking-tight sm:text-6xl">Translator glossary</h1>
       <p class="mt-4 text-balance text-on-surface-variant">
-        Look up preferred Keyguard terms in {languages.length} languages.{' '}
+        Look up preferred KeyVault terms in {languages.length} languages.{' '}
         <a href={crowdin} class="inline-flex items-center gap-1 font-medium text-on-surface underline decoration-outline underline-offset-4 hover:decoration-primary">
           Translate on Crowdin <Icon name="arrow-up-right" class="size-4" />
         </a>

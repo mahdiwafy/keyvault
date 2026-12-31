@@ -1,10 +1,10 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/keyguard-crypto-c",
-    "crates/keyguard-crypto-core",
-    "crates/keyguard-crypto-jni",
-    "crates/keyguard-crypto-sensitive",
+    "crates/keyvault-crypto-c",
+    "crates/keyvault-crypto-core",
+    "crates/keyvault-crypto-jni",
+    "crates/keyvault-crypto-sensitive",
     "fuzz",
 ]
 
@@ -13,7 +13,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.94.0"
 license-file = "../../../LICENSE"
-repository = "https://github.com/AChep/keyguard-app"
+repository = "https://github.com/mahdiwafy/keyvault"
 
 [workspace.dependencies]
 aes = { version = "=0.8.4", features = ["zeroize"] }
@@ -69,16 +69,16 @@ x25519-dalek = { version = "=2.0.1", default-features = false, features = ["allo
 zeroize = { version = "=1.9.0", features = ["alloc"] }
 
 [patch.crates-io]
-# Keyguard uses checksum-locked upstream aes-gcm 0.10.3. The ssh-cipher fork
+# KeyVault uses checksum-locked upstream aes-gcm 0.10.3. The ssh-cipher fork
 # explicitly enables zeroization across its AES-GCM dependency graph.
 # These local forks add the remaining reviewed zeroization closures documented
-# in each fork's KEYGUARD-PROVENANCE.md.
-ocb3 = { path = "../../../thirdParty/rust/ocb3-0.1.0-keyguard" }
-polyval = { path = "../../../thirdParty/rust/polyval-0.6.2-keyguard" }
-ssh-cipher = { path = "../../../thirdParty/rust/ssh-cipher-0.2.0-keyguard" }
-# Keyguard backports nested-length validation while remaining wire-compatible
+# in each fork's KEYVAULT-PROVENANCE.md.
+ocb3 = { path = "../../../thirdParty/rust/ocb3-0.1.0-keyvault" }
+polyval = { path = "../../../thirdParty/rust/polyval-0.6.2-keyvault" }
+ssh-cipher = { path = "../../../thirdParty/rust/ssh-cipher-0.2.0-keyvault" }
+# KeyVault backports nested-length validation while remaining wire-compatible
 # with ssh-encoding 0.2.0. Keep this paired with the patched ssh-key below.
-ssh-encoding = { path = "../../../thirdParty/rust/ssh-encoding-0.2.0-keyguard" }
+ssh-encoding = { path = "../../../thirdParty/rust/ssh-encoding-0.2.0-keyvault" }
 
 [workspace.lints.rust]
 missing_docs = "warn"

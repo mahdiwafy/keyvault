@@ -147,7 +147,7 @@ static X11_ERROR_LOCK: Mutex<()> = Mutex::new(());
 static X11_PREVIOUS_ERROR_HANDLER: Mutex<XErrorHandler> = Mutex::new(None);
 
 fn log_linux_hotkey(message: &str) {
-    eprintln!("keyguard-lib::linuxHotKey {message}");
+    eprintln!("keyvault-lib::linuxHotKey {message}");
 }
 
 fn hotkey_thread_slot() -> &'static Mutex<Option<HotKeyThread>> {
@@ -185,12 +185,12 @@ impl HotKeyThread {
 
         let (ready_tx, ready_rx) = mpsc::sync_channel(1);
         let (command_tx, command_rx) = mpsc::channel();
-        let callback_dispatcher = CallbackDispatcher::start("keyguard-hotkey-linux-callback")
+        let callback_dispatcher = CallbackDispatcher::start("keyvault-hotkey-linux-callback")
             .ok_or(REGISTER_STATUS_INTERNAL_ERROR)?;
         let generation = Generation::new(callback_dispatcher);
         let worker_generation = generation.clone();
         thread::Builder::new()
-            .name("keyguard-hotkey-linux".to_owned())
+            .name("keyvault-hotkey-linux".to_owned())
             .spawn(move || hotkey_thread_main(command_rx, ready_tx, worker_generation))
             .map_err(|_| REGISTER_STATUS_INTERNAL_ERROR)?;
 

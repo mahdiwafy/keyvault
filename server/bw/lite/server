@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bitwarden Lite, the official Bitwarden server and web vault, in Docker for
-# testing Keyguard. Run it as `server/bw/bw lite <command>`. Settings come from
+# testing KeyVault. Run it as `server/bw/bw lite <command>`. Settings come from
 # lite.env next to this script. Accounts live until `stop`.
 set -euo pipefail
 umask 077
@@ -11,7 +11,7 @@ session_dir="$script_dir/.session"
 certificate="$session_dir/tls/server.pem"
 prog="server/bw/bw lite"
 web_url=https://localhost:8001
-keyguard_url=https://127.0.0.1:8001
+keyvault_url=https://127.0.0.1:8001
 mail_url=http://127.0.0.1:8026
 
 usage() {
@@ -27,12 +27,12 @@ Commands:
   stop                     Delete the server and every account on it.
   status                   Show the containers and check that the API answers.
   logs [-f]                Print the server and mail logs.
-  desktop                  Run this worktree's Keyguard Desktop, trusting the
+  desktop                  Run this worktree's KeyVault Desktop, trusting the
                            server's certificate.
   help                     Show this help.
 
 Web vault:       $web_url
-Keyguard server: $keyguard_url
+KeyVault server: $keyvault_url
 Mailpit:         $mail_url
 USAGE
 }
@@ -79,7 +79,7 @@ prepare_session() {
   printf '%s\n' ${overrides[@]+"${overrides[@]}"} >"$session_dir/overrides.env"
   if [ ! -f "$certificate" ]; then
     openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 365 \
-      -subj '/CN=Keyguard Bitwarden Lite localhost' \
+      -subj '/CN=KeyVault Bitwarden Lite localhost' \
       -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' \
       -addext 'basicConstraints=critical,CA:false' \
       -addext 'keyUsage=critical,digitalSignature,keyEncipherment' \
@@ -129,7 +129,7 @@ cmd_start() {
     sleep 2
   done
   echo "Web vault:       $web_url"
-  echo "Keyguard server: $keyguard_url"
+  echo "KeyVault server: $keyvault_url"
   echo "Mailpit:         $mail_url"
   echo "Certificate (accept it for localhost in the browser):"
   openssl x509 -in "$certificate" -noout -fingerprint -sha256

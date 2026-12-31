@@ -22,11 +22,11 @@ use std::os::unix::fs::MetadataExt;
 use std::path::{Component, Path, PathBuf};
 use thiserror::Error;
 
-const LINUX_PROCESS_FINGERPRINT_DOMAIN: &[u8] = b"keyguard-agent-linux-process-subject-v2\0";
+const LINUX_PROCESS_FINGERPRINT_DOMAIN: &[u8] = b"keyvault-agent-linux-process-subject-v2\0";
 const LINUX_APPLICATION_PROCESS_FINGERPRINT_DOMAIN: &[u8] =
-    b"keyguard-agent-linux-application-process-subject-v1\0";
+    b"keyvault-agent-linux-application-process-subject-v1\0";
 const LINUX_TERMINAL_SESSION_FINGERPRINT_DOMAIN: &[u8] =
-    b"keyguard-agent-linux-terminal-session-subject-v1\0";
+    b"keyvault-agent-linux-terminal-session-subject-v1\0";
 const MAX_BOOT_ID_LEN: usize = 64;
 const MAX_ANCESTRY_DEPTH: usize = 16;
 const MAX_CGROUP_PATH_LEN: usize = 4 * 1024;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print a synthetic KDBX database's groups and entries as JSON with PyKeePass.
 
-Independent of Keyguard. The output includes decrypted values and attachment
+Independent of KeyVault. The output includes decrypted values and attachment
 sizes and SHA-256 hashes: use synthetic databases only. Runs with the harness
 virtualenv that `e2e bootstrap` creates.
 """

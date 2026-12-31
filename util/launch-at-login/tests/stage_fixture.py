@@ -21,7 +21,7 @@ def png(size: int) -> bytes:
 
 def stage(platform: str, output: Path, identity: str, helper: Path, entry: Path,
           publisher: str | None = None, architecture: str = "x64") -> Path:
-    pattern = r"Keyguard\.Test\.[0-9a-fA-F]{32}" if platform == "msix" else r"com\.artemchep\.keyguard\.startuptest\.[0-9a-fA-F]{32}"
+    pattern = r"KeyVault\.Test\.[0-9a-fA-F]{32}" if platform == "msix" else r"com\.mahdiwafy\.keyvault\.startuptest\.[0-9a-fA-F]{32}"
     if not re.fullmatch(pattern, identity):
         raise ValueError("a unique startup fixture identity is required")
     if not helper.is_file() or not entry.is_file():
@@ -54,7 +54,7 @@ def stage(platform: str, output: Path, identity: str, helper: Path, entry: Path,
         (assets / f"Logo{size}.png").write_bytes(png(size))
     apps = []
     for app_id, executable, extension in (
-        ("Entry", "entrypoint.exe", '<Extensions><uap5:Extension Category="windows.startupTask" Executable="entrypoint.exe" EntryPoint="Windows.FullTrustApplication" uap10:Parameters="--launch-at-login"><uap5:StartupTask TaskId="KeyguardStartup" Enabled="false" DisplayName="Startup Fixture" /></uap5:Extension></Extensions>'),
+        ("Entry", "entrypoint.exe", '<Extensions><uap5:Extension Category="windows.startupTask" Executable="entrypoint.exe" EntryPoint="Windows.FullTrustApplication" uap10:Parameters="--launch-at-login"><uap5:StartupTask TaskId="KeyVaultStartup" Enabled="false" DisplayName="Startup Fixture" /></uap5:Extension></Extensions>'),
         ("Registration", "registration_fixture.exe", ""),
     ):
         apps.append(f'<Application Id="{app_id}" Executable="{executable}" EntryPoint="Windows.FullTrustApplication"><uap:VisualElements DisplayName="Startup Fixture" Description="Disposable registration test" BackgroundColor="transparent" Square150x150Logo="Assets/Logo150.png" Square44x44Logo="Assets/Logo44.png" />{extension}</Application>')

@@ -1,7 +1,7 @@
 package app.keemobile.kotpass.database
 
 import app.keemobile.kotpass.models.BinaryData
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
 

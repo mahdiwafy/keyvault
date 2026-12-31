@@ -5,8 +5,8 @@ import app.keemobile.kotpass.common.runKotpassSpec
 import app.keemobile.kotpass.io.decodeHexToArray
 import app.keemobile.kotpass.io.encodeHex
 import app.keemobile.kotpass.resources.Salsa20Res
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
-import com.artemchep.keyguard.nativecrypto.NativeStreamCipherAlgorithm
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeStreamCipherAlgorithm
 import kotlin.test.Test
 
 class Salsa20Spec {

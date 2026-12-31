@@ -26,14 +26,14 @@ def load_table(table):
 
 
 def verify_literal_lookups(root, source_keys):
-    # AutoFill uses its own bundle and cannot depend on KeyguardUI's typed L10n.
+    # AutoFill uses its own bundle and cannot depend on KeyVaultUI's typed L10n.
     # Capture both sides of conditional calls such as L(useA ? "a" : "b").
     keys = set()
     for source in (root / "appleAutofill").glob("*.swift"):
         for call in re.finditer(r"\bL\(([^)]*)\)", source.read_text()):
             keys.update(re.findall(r'"([a-z][a-z0-9_]*)"', call.group(1)))
 
-    biometry = root / "appleUi/Sources/KeyguardUI/Apple/AppleBiometry.swift"
+    biometry = root / "appleUi/Sources/KeyVaultUI/Apple/AppleBiometry.swift"
     keys.update(re.findall(r'\bkey\s*=\s*"([a-z][a-z0-9_]*)"', biometry.read_text()))
     missing = keys - source_keys
     if missing:
@@ -44,7 +44,7 @@ def verify_literal_lookups(root, source_keys):
 def verify_no_prefixed_references(root):
     patterns = (r"\bL10n\.apple[A-Z0-9]", r"\bRes\.(?:string|plurals)\.apple_")
     stale = []
-    for directory in (root / "appleUi/Sources/KeyguardUI", root / "appleApp/src"):
+    for directory in (root / "appleUi/Sources/KeyVaultUI", root / "appleApp/src"):
         for suffix in ("*.swift", "*.kt"):
             for source in directory.rglob(suffix):
                 if ".build" in source.parts or "build" in source.parts or "Generated" in source.parts:
@@ -80,7 +80,7 @@ def verify(catalog_path, resources, source_dir):
     locales = {locale for entry in entries.values() for locale in entry.get("localizations", {})}
     # SwiftPM nests its bundle on macOS; the AutoFill catalog lives directly in
     # the extension's resources directory.
-    package = resources / "KeyguardUI_KeyguardUI.bundle"
+    package = resources / "KeyVaultUI_KeyVaultUI.bundle"
     if package.is_dir():
         resources = package
         if (resources / "Contents/Resources").is_dir():
@@ -105,7 +105,7 @@ if __name__ == "__main__":
     resources = Path(os.environ["BUILT_PRODUCTS_DIR"]) / os.environ["UNLOCALIZED_RESOURCES_FOLDER_PATH"]
     try:
         verify(
-            root / "appleUi/Sources/KeyguardUI/Resources/Localizable.xcstrings",
+            root / "appleUi/Sources/KeyVaultUI/Resources/Localizable.xcstrings",
             resources,
             root / "common/src/commonMain/composeResources/values",
         )

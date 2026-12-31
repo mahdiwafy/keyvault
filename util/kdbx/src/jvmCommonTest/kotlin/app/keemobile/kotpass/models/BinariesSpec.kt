@@ -14,7 +14,7 @@ import app.keemobile.kotpass.database.modifiers.removeUnusedBinaries
 import app.keemobile.kotpass.database.referencedBinaries
 import app.keemobile.kotpass.common.renderTestXmlString
 import app.keemobile.kotpass.extensions.parseAsXmlReader
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 import app.keemobile.kotpass.io.encodeBase64
 import app.keemobile.kotpass.xml.marshalTo
 import app.keemobile.kotpass.xml.readElementTextOrNull

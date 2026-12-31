@@ -1,4 +1,4 @@
-# Response encodings that Keyguard sends and the agent receives, one `<name> <hex>` per line.
+# Response encodings that KeyVault sends and the agent receives, one `<name> <hex>` per line.
 # Each decodes to the message its name stands for. Rust encodes that message back to it.
 # Both test suites check this file: src/src/protocol/fixtures.rs and CliAgentProtocolTest.kt.
 authenticate 0a0408011001

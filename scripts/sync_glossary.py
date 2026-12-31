@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan Keyguard glossary additions. Only --apply-reviewed can write to Crowdin."""
+"""Plan KeyVault glossary additions. Only --apply-reviewed can write to Crowdin."""
 
 import argparse
 import csv
@@ -19,11 +19,11 @@ else:
 PROJECT = 610073
 GLOSSARY = 398731
 PATH = f"/glossaries/{GLOSSARY}"
-MARKER = "Keyguard ID: "
+MARKER = "KeyVault ID: "
 PILOT = (
     "account.source", "account.service", "transfer.source_account",
     "action.send", "sharing.send", "access.passkey", "access.security_key",
-    "access.authenticator_key", "access.otp", "brand.keyguard",
+    "access.authenticator_key", "access.otp", "brand.keyvault",
     "feature.watchtower", "identity.ssn", "report.pwned",
 )
 
@@ -124,7 +124,7 @@ def validate_snapshot(state, codes):
     if (project["id"] != PROJECT or glossary["id"] != GLOSSARY
             or project["defaultGlossaryId"] != GLOSSARY or GLOSSARY not in project["assignedGlossaries"]
             or glossary["isShared"] or glossary["projectIds"] != [PROJECT]):
-        raise ValueError("Expected Keyguard's dedicated default glossary")
+        raise ValueError("Expected KeyVault's dedicated default glossary")
     actual = {lang["id"]: lang["androidCode"] for lang in project["targetLanguages"]}
     if (actual != codes or set(project["targetLanguageIds"]) != codes.keys()
             or project["sourceLanguageId"] != "en" or glossary["languageId"] != "en"):

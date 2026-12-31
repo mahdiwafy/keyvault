@@ -1,14 +1,14 @@
-import com.artemchep.keyguard.buildplugins.cargo.configureNativeLibraryTests
-import com.artemchep.keyguard.buildplugins.testing.E2eToolchain
-import com.artemchep.keyguard.buildplugins.testing.forwardSystemProperties
+import com.mahdiwafy.keyvault.buildplugins.cargo.configureNativeLibraryTests
+import com.mahdiwafy.keyvault.buildplugins.testing.E2eToolchain
+import com.mahdiwafy.keyvault.buildplugins.testing.forwardSystemProperties
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.jvm-e2e")
-    id("keyguard.native-crypto-consumer")
+    id("keyvault.quality")
+    id("keyvault.jvm-e2e")
+    id("keyvault.native-crypto-consumer")
 }
 
-keyguardE2e {
+keyvaultE2e {
     toolchain = E2eToolchain.GPG
 }
 
@@ -23,7 +23,7 @@ dependencies {
 }
 
 tasks.named<Test>("gpgE2eTest") {
-    description = "Drives a real gpg client against the real Keyguard GPG agent (Rust binary + " +
+    description = "Drives a real gpg client against the real KeyVault GPG agent (Rust binary + " +
         "Kotlin IPC server), validating signing and decryption end to end."
-    forwardSystemProperties(listOf("keyguard.gpgE2e.verbose", "keyguard.gpg.binDir"))
+    forwardSystemProperties(listOf("keyvault.gpgE2e.verbose", "keyvault.gpg.binDir"))
 }

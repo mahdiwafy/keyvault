@@ -182,7 +182,7 @@ def main():
             "tag": args.tag_version,
         },
         "changelog": changelog,
-        "url": f"https://github.com/AChep/keyguard-app/releases/tag/{args.tag_version}",
+        "url": f"https://github.com/mahdiwafy/keyvault/releases/tag/{args.tag_version}",
     }
 
     items.insert(0, new_item)

@@ -44,7 +44,7 @@ fn provider() -> FakeKeyProvider {
 #[tokio::test]
 async fn openssh_host_bindings_are_verified() {
     for details in [HOST_KEY_BINDING, HOST_CERT_BINDING] {
-        let mut agent = KeyguardAgent::new(FakeKeyProvider::new(vec![]));
+        let mut agent = KeyVaultAgent::new(FakeKeyProvider::new(vec![]));
         assert!(matches!(agent.extension(captured(details)).await, Ok(None)));
         let context = agent.verified_session_binding_context().unwrap();
         assert_eq!(context.binding_count(), 1);
@@ -172,7 +172,7 @@ async fn a_small_order_ed25519_half_is_rejected() {
     let genuine = composite_binding(ed25519.verifying_key().to_bytes(), |m_prime| {
         ed25519_dalek::Signer::sign(&ed25519, m_prime).to_bytes()
     });
-    let mut agent = KeyguardAgent::new(FakeKeyProvider::new(vec![]));
+    let mut agent = KeyVaultAgent::new(FakeKeyProvider::new(vec![]));
     assert!(matches!(
         agent.extension(genuine.extension()).await,
         Ok(None)
@@ -198,7 +198,7 @@ async fn a_small_order_ed25519_half_is_rejected() {
 
 #[tokio::test]
 async fn keys_and_certificates_are_listed() {
-    let mut agent = KeyguardAgent::new(provider());
+    let mut agent = KeyVaultAgent::new(provider());
     let identities = agent.request_identities().await.unwrap();
 
     assert_eq!(identities.len(), 2);

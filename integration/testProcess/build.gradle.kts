@@ -1,5 +1,5 @@
 plugins {
-    id("keyguard.quality")
+    id("keyvault.quality")
     id("org.jetbrains.kotlin.jvm")
 }
 

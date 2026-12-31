@@ -35,8 +35,8 @@ class Evidence:
         directory.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.path = directory / "state.json"
         self.lock = threading.Lock()
-        self.state = session.read_json(self.path) if self.path.exists() else {"owner": "keyguard-ios-native-e2e-icons", "requests": []}
-        assert self.state["owner"] == "keyguard-ios-native-e2e-icons"
+        self.state = session.read_json(self.path) if self.path.exists() else {"owner": "keyvault-ios-native-e2e-icons", "requests": []}
+        assert self.state["owner"] == "keyvault-ios-native-e2e-icons"
         self.save()
 
     def save(self):

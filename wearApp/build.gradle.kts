@@ -1,17 +1,17 @@
-import com.artemchep.keyguard.buildplugins.android.configureKeyguardApplication
+import com.mahdiwafy.keyvault.buildplugins.android.configureKeyVaultApplication
 
 plugins {
-    id("keyguard.application-root")
-    id("keyguard.crypto-dependency-check")
-    id("keyguard.wear-dependency-check")
-    id("keyguard.android-application")
+    id("keyvault.application-root")
+    id("keyvault.crypto-dependency-check")
+    id("keyvault.wear-dependency-check")
+    id("keyvault.android-application")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
     alias(libs.plugins.kotlin.plugin.parcelize)
     alias(libs.plugins.kotlin.plugin.serialization)
     alias(libs.plugins.google.services)
     alias(libs.plugins.crashlytics)
-    id("keyguard.detekt-custom-rules")
+    id("keyvault.detekt-custom-rules")
 }
 
 // The flavors share src/main/java, so one production variant covers every call site.
@@ -20,7 +20,7 @@ detektCustomRules {
 }
 
 android {
-    configureKeyguardApplication(project)
+    configureKeyVaultApplication(project)
 
     defaultConfig {
         minSdk = 30

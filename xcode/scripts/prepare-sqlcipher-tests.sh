@@ -20,7 +20,7 @@ root, expected = Path(sys.argv[1]), sys.argv[2]
 workspace_lock = "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
 for lock in (
     root / "iosApp/iosApp.xcodeproj" / workspace_lock,
-    root / "macosApp/Keyguard.xcodeproj" / workspace_lock,
+    root / "macosApp/KeyVault.xcodeproj" / workspace_lock,
     root / "appleUi/Package.resolved",
 ):
     pins = json.loads(lock.read_text())["pins"]

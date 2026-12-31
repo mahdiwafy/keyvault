@@ -10,7 +10,7 @@ related: [environments, cli, agent-approvals]
 ---
 
 To let a coding agent manage your environments without seeing their values,
-connect it to Keyguard's MCP server.
+connect it to KeyVault's MCP server.
 
 ### Before you begin
 
@@ -24,13 +24,13 @@ connect it to Keyguard's MCP server.
    **Enable MCP access**. The status shows **Ready**.
 2. Under **MCP client configuration**, copy the configuration.
 
-The configuration starts `keyguard mcp` with the path of the bundled tool. On
+The configuration starts `keyvault mcp` with the path of the bundled tool. On
 Flatpak and the native macOS app, it adds the arguments those builds need.
 
-## Add Keyguard to the agent
+## Add KeyVault to the agent
 
 Paste the configuration into the agent's MCP settings. If the file already
-lists servers, add the `keyguard` entry to its `mcpServers`.
+lists servers, add the `keyvault` entry to its `mcpServers`.
 
 | Agent | Where the configuration goes |
 | --- | --- |
@@ -43,7 +43,7 @@ Codex takes the command and arguments of the configuration in TOML. For most
 builds:
 
 ```toml
-[mcp_servers.keyguard]
+[mcp_servers.keyvault]
 command = "<CLI_PATH>"
 args = ["mcp"]
 ```
@@ -52,18 +52,18 @@ You can also add the server from the agent's command line. Use the command and
 arguments from the configuration:
 
 ```sh
-claude mcp add keyguard -- "<CLI_PATH>" mcp
-codex mcp add keyguard -- "<CLI_PATH>" mcp
+claude mcp add keyvault -- "<CLI_PATH>" mcp
+codex mcp add keyvault -- "<CLI_PATH>" mcp
 ```
 
 ## Approve the agent's requests
 
-1. Restart the agent, and ask it to list your Keyguard environments.
-2. In Keyguard, select **Approve** for **Connect to Keyguard**.
+1. Restart the agent, and ask it to list your KeyVault environments.
+2. In KeyVault, select **Approve** for **Connect to KeyVault**.
 
 Each new request names what the agent wants, such as **Create an environment**
 or **Add or update environment variables**, and asks again.
-[Agent approvals](/docs/agent-approvals/) covers how long Keyguard remembers
+[Agent approvals](/docs/agent-approvals/) covers how long KeyVault remembers
 an approval. [MCP tools](/docs/cli/#mcp-tools) lists what the agent can do.
 
 To review what the agent asked for, open
@@ -76,8 +76,8 @@ The agent never gets values through MCP. To run its code with them, use either:
 
 - A local .env file. Ask the agent to create one in the project, then approve
   the request. The app's dotenv library reads it.
-- `keyguard run`. Ask the agent to start commands with
-  `keyguard run --environment <ENVIRONMENT_ID> -- <COMMAND>`.
+- `keyvault run`. Ask the agent to start commands with
+  `keyvault run --environment <ENVIRONMENT_ID> -- <COMMAND>`.
 
 A program running as you can read an approved .env file, and an approved
 terminal tab serves every command in it. The agent can use both to see values.

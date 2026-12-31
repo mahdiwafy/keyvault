@@ -5,7 +5,7 @@
     <application android:requestLegacyExternalStorage="true" />
 
     <queries>
-        <package android:name="com.artemchep.keyguard" />
+        <package android:name="com.mahdiwafy.keyvault" />
     </queries>
 
 </manifest>

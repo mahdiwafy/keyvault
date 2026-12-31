@@ -197,7 +197,7 @@ impl Metrics {
         family(&mut out, "build_info", "Relay package version.", "gauge");
         _ = writeln!(
             out,
-            "keyguard_relay_build_info{{version=\"{}\"}} 1",
+            "keyvault_relay_build_info{{version=\"{}\"}} 1",
             env!("CARGO_PKG_VERSION")
         );
 
@@ -369,7 +369,7 @@ fn render_mailbox(out: &mut String, mailbox: &Mailbox) {
         for kind in Kind::ALL {
             _ = writeln!(
                 out,
-                "keyguard_relay_{name}{{kind=\"{}\"}} {}",
+                "keyvault_relay_{name}{{kind=\"{}\"}} {}",
                 kind.as_str(),
                 values[kind as usize]
             );
@@ -424,18 +424,18 @@ fn render_mailbox(out: &mut String, mailbox: &Mailbox) {
 fn family(out: &mut String, name: &str, help: &str, kind: &str) {
     _ = writeln!(
         out,
-        "# HELP keyguard_relay_{name} {help}\n# TYPE keyguard_relay_{name} {kind}"
+        "# HELP keyvault_relay_{name} {help}\n# TYPE keyvault_relay_{name} {kind}"
     );
 }
 
 fn sample(out: &mut String, name: &str, labels: &str, counter: &Counter) {
-    _ = writeln!(out, "keyguard_relay_{name}{{{labels}}} {}", counter.value());
+    _ = writeln!(out, "keyvault_relay_{name}{{{labels}}} {}", counter.value());
 }
 
 /// A family of one sample without labels.
 fn single(out: &mut String, name: &str, help: &str, kind: &str, value: impl Display) {
     family(out, name, help, kind);
-    _ = writeln!(out, "keyguard_relay_{name} {value}");
+    _ = writeln!(out, "keyvault_relay_{name} {value}");
 }
 
 /// A counter family with the one label `key`.

@@ -9,8 +9,8 @@ use crate::{
     transport::{self, Endpoint},
 };
 use anyhow::{Context, Result, ensure};
-use keyguard_agent_ipc::launch::{self, Launch};
-use keyguard_cli_protocol::{
+use keyvault_agent_ipc::launch::{self, Launch};
+use keyvault_cli_protocol::{
     browser::Channel,
     errors::failure,
     frame::{read_frame, write_frame},

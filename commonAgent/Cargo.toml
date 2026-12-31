@@ -1,9 +1,9 @@
 [package]
-name = "keyguard-agent-identity"
+name = "keyvault-agent-identity"
 version.workspace = true
 edition = "2021"
 rust-version.workspace = true
-description = "Shared, protocol-neutral caller identity primitives for Keyguard agents"
+description = "Shared, protocol-neutral caller identity primitives for KeyVault agents"
 license-file.workspace = true
 repository.workspace = true
 publish = false

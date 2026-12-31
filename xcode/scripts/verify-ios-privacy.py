@@ -3,7 +3,7 @@
 
 Without --app, check the source manifests. With --app, also compare both
 executable bundles with source and verify the SQLCipher vendor manifest survives.
-An .xcarchive's Products/Applications/Keyguard.app can be passed directly.
+An .xcarchive's Products/Applications/KeyVault.app can be passed directly.
 """
 
 import argparse
@@ -15,8 +15,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {
     Path("PrivacyInfo.xcprivacy"): ROOT / "iosApp/iosApp/PrivacyInfo.xcprivacy",
-    Path("PlugIns/KeyguardAutofill.appex/PrivacyInfo.xcprivacy"):
-        ROOT / "iosApp/KeyguardAutofill/PrivacyInfo.xcprivacy",
+    Path("PlugIns/KeyVaultAutofill.appex/PrivacyInfo.xcprivacy"):
+        ROOT / "iosApp/KeyVaultAutofill/PrivacyInfo.xcprivacy",
 }
 
 
@@ -60,7 +60,7 @@ def verify(app=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--app", type=Path, help="built or archived Keyguard.app")
+    parser.add_argument("--app", type=Path, help="built or archived KeyVault.app")
     args = parser.parse_args()
     try:
         verify(args.app)

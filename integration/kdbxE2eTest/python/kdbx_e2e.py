@@ -18,8 +18,8 @@ from lxml import etree
 
 EXPECTED_PYKEEPASS_VERSION = "4.1.1.post1"
 SEED_PASSWORD = "1"
-EXTENSION_NAMESPACE = "urn:keyguard:kdbx-e2e"
-ATTRIBUTE_NAMESPACE = "urn:keyguard:kdbx-e2e:attributes"
+EXTENSION_NAMESPACE = "urn:keyvault:kdbx-e2e"
+ATTRIBUTE_NAMESPACE = "urn:keyvault:kdbx-e2e:attributes"
 BASE_TIME = datetime(2024, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
 KEYFILE_BYTES = bytes(range(32))
 
@@ -185,7 +185,7 @@ def reset_database(kp):
 def configure_meta(kp):
     meta = kp._xpath("/KeePassFile/Meta", first=True)
     values = {
-        "Generator": "Keyguard pykeepass E2E",
+        "Generator": "KeyVault pykeepass E2E",
         "SettingsChanged": kp._encode_time(BASE_TIME),
         "DatabaseName": "Interoperability & Unicode 🔐",
         "DatabaseNameChanged": kp._encode_time(BASE_TIME + timedelta(seconds=1)),
@@ -923,7 +923,7 @@ def command_verify(args):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(description="KDBX interoperability oracle for Keyguard")
+    parser = argparse.ArgumentParser(description="KDBX interoperability oracle for KeyVault")
     commands = parser.add_subparsers(dest="command", required=True)
 
     doctor = commands.add_parser("doctor", help="Validate the pinned pykeepass runtime")

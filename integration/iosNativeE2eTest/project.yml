@@ -1,4 +1,4 @@
-name: KeyguardNativeE2e
+name: KeyVaultNativeE2e
 options:
   deploymentTarget:
     iOS: '18.5'
@@ -10,7 +10,7 @@ settings:
     DEVELOPMENT_TEAM: ''
     GENERATE_INFOPLIST_FILE: YES
 packages:
-  KeyguardUI:
+  KeyVaultUI:
     path: ../../appleUi
 targets:
   Fixtures:
@@ -19,35 +19,35 @@ targets:
     sources: [Host]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.e2e.fixtures
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.e2e.fixtures
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
   NativeE2e:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - path: Tests
-      - path: ../../xcode/Keyguard.storekit
+      - path: ../../xcode/KeyVault.storekit
         buildPhase: resources
     dependencies:
       - target: Fixtures
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.e2e.runner
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.e2e.runner
         TEST_TARGET_NAME: Fixtures
   SwiftBridgeTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - ../../appleUi/Tests/KeyguardUITests/FilePickerSessionTests.swift
-      - ../../appleUi/Tests/KeyguardUITests/AccountClientCertificateModelTests.swift
+      - ../../appleUi/Tests/KeyVaultUITests/FilePickerSessionTests.swift
+      - ../../appleUi/Tests/KeyVaultUITests/AccountClientCertificateModelTests.swift
     dependencies:
       - target: Fixtures
-      - package: KeyguardUI
-        product: KeyguardUI
+      - package: KeyVaultUI
+        product: KeyVaultUI
       - sdk: libsqlite3.tbd
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.artemchep.keyguard.e2e.swiftbridge.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.e2e.swiftbridge.tests
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/Fixtures.app/Fixtures
         BUNDLE_LOADER: $(TEST_HOST)
 schemes:

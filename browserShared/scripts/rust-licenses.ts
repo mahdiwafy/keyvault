@@ -20,7 +20,7 @@ interface AboutLicense {
 // depends on Cargo.lock only. Its `cargo metadata` needs every crate of the
 // workspace downloaded.
 execFileSync("cargo", ["fetch", "--locked"], { cwd: workspace, stdio: "inherit" });
-// The crates of `buildNativeCryptoWasmNoise`: keyguard-crypto-c without default
+// The crates of `buildNativeCryptoWasmNoise`: keyvault-crypto-c without default
 // features (util/crypto/build.gradle.kts). The config is that of the app's
 // notices, .github/workflows/check_native.yml.
 const output = execFileSync(
@@ -29,7 +29,7 @@ const output = execFileSync(
     "about",
     "generate",
     "--format=json",
-    "--manifest-path=crates/keyguard-crypto-c/Cargo.toml",
+    "--manifest-path=crates/keyvault-crypto-c/Cargo.toml",
     "--config=about.toml",
     "--no-default-features",
     "--target=wasm32-unknown-emscripten",

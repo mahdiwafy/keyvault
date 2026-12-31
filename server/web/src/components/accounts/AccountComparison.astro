@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import bitwardenLogo from '../../../../../common/src/commonMain/composeResources/drawable-xxxhdpi/ic_logo_bitwarden.png';
 import keepassLogo from '../../../../../common/src/commonMain/composeResources/drawable-xxxhdpi/ic_logo_keepass.png';
-import keyguardLogo from '../../assets/logo.png';
+import keyvaultLogo from '../../assets/logo.png';
 import FeatureCard from '../FeatureCard.astro';
 
 interface Props {
@@ -35,7 +35,7 @@ const { id, title, description, links, class: className } = Astro.props;
       class="relative overflow-hidden"
     >
       <Fragment slot="icon">
-        <Image src={keyguardLogo} alt="Keyguard" width={40} height={40} densities={[2, 3]} class="rounded-xl" />
+        <Image src={keyvaultLogo} alt="KeyVault" width={40} height={40} densities={[2, 3]} class="rounded-xl" />
         <div class="@container pointer-events-none absolute inset-0">
           <svg class="network absolute top-0 right-0 text-primary opacity-65" aria-hidden="true" viewBox="0 0 116 60" fill="none">
             <path d="M8 9 44 34 80 12 108 41M44 34 54-6M80 12l42 8" stroke="currentColor" stroke-opacity=".4" stroke-width="1.5"/>

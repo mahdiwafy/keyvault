@@ -1,0 +1,3 @@
+A development build of KeyVault. On macOS its agents listen in /tmp/keyvault-<uid>/.
+On every OS its browser connector uses the registration com.mahdiwafy.keyvault.keyvault.mahdiwafy.my.id.
+The bundled programs read this file's presence, not its text. Release builds never bundle it.

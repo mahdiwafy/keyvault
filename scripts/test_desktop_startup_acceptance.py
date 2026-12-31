@@ -17,7 +17,7 @@ class LoginReceiptTests(unittest.TestCase):
     def test_requires_two_distinct_real_login_sessions(self):
         report = self.receipt()
         acceptance.advance(report, "armed", "boot1/login1", [], registration_observation="enabled")
-        acceptance.advance(report, "login-enabled", "boot1/login2", [{"pid": 100, "argv": ["Keyguard", "--launch-at-login"]}], "hidden", launch_provenance="no-manual-launch")
+        acceptance.advance(report, "login-enabled", "boot1/login2", [{"pid": 100, "argv": ["KeyVault", "--launch-at-login"]}], "hidden", launch_provenance="no-manual-launch")
         self.assertEqual("BLOCKED", report["status"])
         acceptance.advance(report, "disabled", "boot1/login2", [], registration_observation="disabled")
         acceptance.advance(report, "login-disabled", "boot1/login3", [], launch_provenance="no-manual-launch")
@@ -47,9 +47,9 @@ class LoginReceiptTests(unittest.TestCase):
     def test_zero_or_duplicate_processes_and_manual_launch_fail(self):
         report = self.receipt()
         acceptance.advance(report, "armed", "boot1/login1", [], registration_observation="enabled")
-        for processes in ([], [{"pid": 1}, {"pid": 2}], [{"pid": 1, "argv": ["Keyguard"]}],
-                          [{"pid": 1, "argv": ["Keyguard --launch-at-login"]}],
-                          [{"pid": 1, "argv": ["Keyguard", "--launch-at-login --x"]}],
+        for processes in ([], [{"pid": 1}, {"pid": 2}], [{"pid": 1, "argv": ["KeyVault"]}],
+                          [{"pid": 1, "argv": ["KeyVault --launch-at-login"]}],
+                          [{"pid": 1, "argv": ["KeyVault", "--launch-at-login --x"]}],
                           [{"pid": 1, "argv": ["--launch-at-login"]}]):
             for platform in ("Linux", "Windows"):
                 with self.subTest(processes=processes, platform=platform), self.assertRaises(AssertionError):
@@ -60,7 +60,7 @@ class LoginReceiptTests(unittest.TestCase):
         report = self.receipt()
         acceptance.advance(report, "armed", "boot1/login1", [], registration_observation="enabled")
         with self.assertRaisesRegex(AssertionError, "Window behavior"):
-            acceptance.advance(report, "login-enabled", "boot1/login2", [{"pid": 1, "argv": ["Keyguard", "--launch-at-login"]}], "visible")
+            acceptance.advance(report, "login-enabled", "boot1/login2", [{"pid": 1, "argv": ["KeyVault", "--launch-at-login"]}], "visible")
 
     def test_sentinel_mutation_is_detected(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -96,7 +96,7 @@ class LoginReceiptTests(unittest.TestCase):
         for provenance in (None, "manual-launch", "unknown"):
             with self.subTest(provenance=provenance), self.assertRaises(acceptance.Blocked):
                 acceptance.advance(copy.deepcopy(report), "login-enabled", "boot1/login2",
-                                   [{"pid": 1, "argv": ["Keyguard", "--launch-at-login"]}],
+                                   [{"pid": 1, "argv": ["KeyVault", "--launch-at-login"]}],
                                    "hidden", launch_provenance=provenance)
 
     def test_external_receipt_claims_cannot_verify_missing_acceptance_gates(self):
@@ -108,9 +108,9 @@ class LoginReceiptTests(unittest.TestCase):
         self.assertEqual(acceptance.UNVERIFIED_ACCEPTANCE_GATES, report["unverified_acceptance_gates"])
 
     def test_windows_matches_only_the_current_token_session(self):
-        launcher = Path("/fixture/Keyguard.exe")
-        rows = [{"ProcessId": 10, "ExecutablePath": str(launcher), "CommandLine": "Keyguard --launch-at-login", "SessionId": 2},
-                {"ProcessId": 11, "ExecutablePath": str(launcher), "CommandLine": "Keyguard --launch-at-login", "SessionId": 3}]
+        launcher = Path("/fixture/KeyVault.exe")
+        rows = [{"ProcessId": 10, "ExecutablePath": str(launcher), "CommandLine": "KeyVault --launch-at-login", "SessionId": 2},
+                {"ProcessId": 11, "ExecutablePath": str(launcher), "CommandLine": "KeyVault --launch-at-login", "SessionId": 3}]
         with patch.object(acceptance.platform, "system", return_value="Windows"), patch.object(acceptance, "command", side_effect=["2", json.dumps(rows)]) as invoke:
             processes = acceptance.matching_processes(launcher)
         self.assertEqual([10], [process["pid"] for process in processes])
@@ -120,7 +120,7 @@ class LoginReceiptTests(unittest.TestCase):
     def test_linux_rejects_other_users_and_known_other_login_sessions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            launcher = root / "Keyguard"
+            launcher = root / "KeyVault"
             launcher.write_bytes(b"fixture")
             (root / "self").mkdir()
             (root / "self/sessionid").write_text("101")
@@ -129,7 +129,7 @@ class LoginReceiptTests(unittest.TestCase):
                 proc.mkdir()
                 (proc / "status").write_text(f"Uid:\t{uid}\t{uid}\t{uid}\t{uid}\n")
                 (proc / "sessionid").write_text(session)
-                (proc / "cmdline").write_bytes(b"Keyguard\0--launch-at-login\0")
+                (proc / "cmdline").write_bytes(b"KeyVault\0--launch-at-login\0")
                 (proc / "exe").symlink_to(launcher)
             real_path = Path
             def proc_path(value):
@@ -137,14 +137,14 @@ class LoginReceiptTests(unittest.TestCase):
             with patch.object(acceptance.platform, "system", return_value="Linux"), patch.object(acceptance, "Path", side_effect=proc_path), patch.object(acceptance.os, "getuid", return_value=1001), patch.object(acceptance.os, "geteuid", return_value=1001):
                 processes = acceptance.matching_processes(launcher)
             self.assertEqual([10, 13], sorted(process["pid"] for process in processes))
-            self.assertEqual(["Keyguard", "--launch-at-login"], processes[0]["argv"])
+            self.assertEqual(["KeyVault", "--launch-at-login"], processes[0]["argv"])
             unscoped = next(process for process in processes if process["pid"] == 13)
             self.assertIn("unverified", unscoped["session_evidence"])
 
     def test_windows_argv_follows_command_line_to_argv_w(self):
         cases = {
-            '"C:/K/Keyguard.exe" "--launch-at-login"': ["C:/K/Keyguard.exe", "--launch-at-login"],
-            "C:\\K\\Keyguard.exe --launch-at-login": ["C:\\K\\Keyguard.exe", "--launch-at-login"],
+            '"C:/K/KeyVault.exe" "--launch-at-login"': ["C:/K/KeyVault.exe", "--launch-at-login"],
+            "C:\\K\\KeyVault.exe --launch-at-login": ["C:\\K\\KeyVault.exe", "--launch-at-login"],
             '"C:\\Program Files\\K\\" --x': ["C:\\Program Files\\K\\", "--x"],
             'app "a b"  c\td': ["app", "a b", "c", "d"],
             'app "" x': ["app", "", "x"],
@@ -161,12 +161,12 @@ class LoginReceiptTests(unittest.TestCase):
                 self.assertEqual(argv, acceptance.windows_argv(command_line))
 
     def test_linux_argv_keeps_argument_boundaries(self):
-        self.assertEqual(["Keyguard", "--launch-at-login"], acceptance.linux_argv(b"Keyguard\0--launch-at-login\0"))
-        self.assertEqual(["Keyguard", "a b", ""], acceptance.linux_argv(b"Keyguard\0a b\0\0"))
+        self.assertEqual(["KeyVault", "--launch-at-login"], acceptance.linux_argv(b"KeyVault\0--launch-at-login\0"))
+        self.assertEqual(["KeyVault", "a b", ""], acceptance.linux_argv(b"KeyVault\0a b\0\0"))
         self.assertEqual([], acceptance.linux_argv(b""))
 
     def test_macos_filters_both_real_and_effective_user_and_records_session_gap(self):
-        launcher = Path("/fixture/Keyguard")
+        launcher = Path("/fixture/KeyVault")
         class Library:
             pass
         library = Library()
@@ -174,7 +174,7 @@ class LoginReceiptTests(unittest.TestCase):
             buffer.value = str(launcher).encode()
             return len(buffer.value)
         library.proc_pidpath = path_for_pid
-        with patch.object(acceptance.platform, "system", return_value="Darwin"), patch.object(acceptance.ctypes, "CDLL", return_value=library), patch.object(acceptance.os, "getuid", return_value=1001), patch.object(acceptance.os, "geteuid", return_value=1001), patch.object(acceptance, "command", return_value="10 1001 1001 Keyguard\n11 1002 1002 Keyguard\n12 1001 1002 Keyguard"):
+        with patch.object(acceptance.platform, "system", return_value="Darwin"), patch.object(acceptance.ctypes, "CDLL", return_value=library), patch.object(acceptance.os, "getuid", return_value=1001), patch.object(acceptance.os, "geteuid", return_value=1001), patch.object(acceptance, "command", return_value="10 1001 1001 KeyVault\n11 1002 1002 KeyVault\n12 1001 1002 KeyVault"):
             processes = acceptance.matching_processes(launcher)
         self.assertEqual([10], [process["pid"] for process in processes])
         self.assertIn("unverified", processes[0]["session_evidence"])

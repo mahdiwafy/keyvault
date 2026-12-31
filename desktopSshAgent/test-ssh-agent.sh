@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# test-ssh-agent.sh — Integration smoke-test for the Keyguard SSH agent.
+# test-ssh-agent.sh — Integration smoke-test for the KeyVault SSH agent.
 #
 # Exercises the SSH agent socket with standard OpenSSH tools to verify that
 # key listing and signing work end-to-end.
 #
 # Prerequisites:
-#   - Keyguard desktop app is running with the vault unlocked and at least
+#   - KeyVault desktop app is running with the vault unlocked and at least
 #     one SSH key stored.
 #   - ssh-add and ssh-keygen are available on PATH.
 #
@@ -15,7 +15,7 @@
 #   ./test-ssh-agent.sh /path/to/sock  # explicit socket path
 #
 # NOTE: The signing test (Test 2) triggers an approval dialog inside the
-#       Keyguard app. You have 60 seconds to click "Approve" before the
+#       KeyVault app. You have 60 seconds to click "Approve" before the
 #       request is auto-denied.
 
 set -euo pipefail
@@ -67,19 +67,19 @@ detect_socket() {
     # 2. Platform defaults
     case "$(uname -s)" in
         Darwin)
-            add_candidate_socket "/tmp/keyguard-$(id -u)/ssh-agent.sock"
-            add_candidate_socket "$HOME/.keyguard/ssh-agent.sock"
+            add_candidate_socket "/tmp/keyvault-$(id -u)/ssh-agent.sock"
+            add_candidate_socket "$HOME/.keyvault/ssh-agent.sock"
             # The native (sandboxed) macOS app still binds inside its app group.
-            add_candidate_socket "$HOME/Library/Group Containers/group.com.artemchep.keyguard/ssh-agent.sock"
+            add_candidate_socket "$HOME/Library/Group Containers/group.com.mahdiwafy.keyvault/ssh-agent.sock"
             ;;
         Linux)
             if [ "${container:-}" = "flatpak" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
-                add_candidate_socket "${XDG_RUNTIME_DIR}/app/${FLATPAK_ID:-com.artemchep.keyguard}/ssh-agent.sock"
+                add_candidate_socket "${XDG_RUNTIME_DIR}/app/${FLATPAK_ID:-com.mahdiwafy.keyvault}/ssh-agent.sock"
             fi
             if [ -n "${XDG_RUNTIME_DIR:-}" ]; then
-                add_candidate_socket "${XDG_RUNTIME_DIR}/keyguard-ssh-agent.sock"
+                add_candidate_socket "${XDG_RUNTIME_DIR}/keyvault-ssh-agent.sock"
             fi
-            add_candidate_socket "/tmp/keyguard-$(id -u)/ssh-agent.sock"
+            add_candidate_socket "/tmp/keyvault-$(id -u)/ssh-agent.sock"
             ;;
         *)
             echo ""
@@ -117,7 +117,7 @@ info "Socket path: ${SOCKET_PATH}"
 
 if [ ! -e "$SOCKET_PATH" ]; then
     fail "Socket does not exist at: ${SOCKET_PATH}"
-    info "Make sure the Keyguard desktop app is running."
+    info "Make sure the KeyVault desktop app is running."
     exit 1
 fi
 
@@ -137,7 +137,7 @@ done
 
 pass "ssh-add and ssh-keygen are available."
 
-# Point all subsequent SSH operations at the Keyguard agent.
+# Point all subsequent SSH operations at the KeyVault agent.
 export SSH_AUTH_SOCK="$SOCKET_PATH"
 
 # ── Test 1: List identities ─────────────────────────────────────────────────
@@ -200,24 +200,24 @@ else
     SIGNATURE_FILE="${TMPDIR_TEST}/message.txt.sig"
 
     echo "$FIRST_PUBKEY" > "$PUBKEY_FILE"
-    echo "test@keyguard $FIRST_PUBKEY" > "$ALLOWED_SIGNERS"
-    echo "Hello from Keyguard SSH agent integration test!" > "$MESSAGE_FILE"
+    echo "test@keyvault $FIRST_PUBKEY" > "$ALLOWED_SIGNERS"
+    echo "Hello from KeyVault SSH agent integration test!" > "$MESSAGE_FILE"
 
     echo ""
-    info "${YELLOW}>>> An approval dialog should appear in the Keyguard app. <<<${RESET}"
+    info "${YELLOW}>>> An approval dialog should appear in the KeyVault app. <<<${RESET}"
     info "${YELLOW}>>> Click 'Approve' within 60 seconds to continue.       <<<${RESET}"
     echo ""
 
     if ssh-keygen -Y sign \
         -f "$PUBKEY_FILE" \
-        -n "test-keyguard" \
+        -n "test-keyvault" \
         < "$MESSAGE_FILE" \
         > "$SIGNATURE_FILE" 2>/dev/null; then
         record_pass "Signing succeeded."
         SIGN_OK=1
     else
         record_fail "Signing failed (denied or timed out?)."
-        info "Make sure you approved the request in the Keyguard app."
+        info "Make sure you approved the request in the KeyVault app."
         SIGN_OK=0
     fi
 
@@ -232,8 +232,8 @@ else
     else
         if ssh-keygen -Y verify \
             -f "$ALLOWED_SIGNERS" \
-            -I "test@keyguard" \
-            -n "test-keyguard" \
+            -I "test@keyvault" \
+            -n "test-keyvault" \
             -s "$SIGNATURE_FILE" \
             < "$MESSAGE_FILE" 2>/dev/null; then
             record_pass "Signature verification succeeded."

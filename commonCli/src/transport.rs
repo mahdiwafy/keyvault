@@ -1,12 +1,12 @@
 //! The client side of the owner-only local transport. The CLI connects to
 //! the agent, and the agent to the app, through it.
-pub use keyguard_agent_ipc::stream::{BoxStream, CONNECT_TIMEOUT, Stream};
+pub use keyvault_agent_ipc::stream::{BoxStream, CONNECT_TIMEOUT, Stream};
 
 #[cfg(windows)]
 pub mod windows;
 
 /// Connects to the server at `path` as
-/// [`keyguard_agent_ipc::stream::connect`] does. On Linux, a path too long
+/// [`keyvault_agent_ipc::stream::connect`] does. On Linux, a path too long
 /// for a socket address is reached through its folder.
 ///
 /// # Errors
@@ -19,8 +19,8 @@ pub async fn connect(
     #[cfg(target_os = "linux")]
     {
         let address = crate::socket::ShortPath::new(path)?;
-        keyguard_agent_ipc::stream::connect(address.path(), expected_pid).await
+        keyvault_agent_ipc::stream::connect(address.path(), expected_pid).await
     }
     #[cfg(not(target_os = "linux"))]
-    keyguard_agent_ipc::stream::connect(path, expected_pid).await
+    keyvault_agent_ipc::stream::connect(path, expected_pid).await
 }

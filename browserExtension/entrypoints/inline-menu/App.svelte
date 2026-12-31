@@ -588,7 +588,7 @@
     </div>
     <div class="actions">
       <button class="btn btn-text btn-xs" disabled={busy} onclick={(event) => act(event, { kind: "open_popup" })}>
-        {t("autofill_open_keyguard")}
+        {t("autofill_open_keyvault")}
       </button>
     </div>
   {:else if view.kind === "locked"}
@@ -605,7 +605,7 @@
         onclick={(event) => act(event, { kind: "unlock" })}
       >
         <Icon name="lock_open" />
-        {t("autofill_unlock_keyguard")}
+        {t("autofill_unlock_keyvault")}
       </button>
     </div>
   {:else if view.kind === "blocked"}

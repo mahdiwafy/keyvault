@@ -35,11 +35,11 @@ async fn version_transcript(info: Arc<AgentInfo>, commands: &str) -> String {
 async fn gnupg_version_is_independent_of_build_version_and_survives_reset() {
     let response = version_transcript(
         AgentInfo::for_test(),
-        "GETINFO version\nRESET\nGETINFO version\nGETINFO keyguard_version\nBYE\n",
+        "GETINFO version\nRESET\nGETINFO version\nGETINFO keyvault_version\nBYE\n",
     )
     .await;
     assert_eq!(response.matches("D 2.5.24\nOK\n").count(), 2);
-    assert!(response.contains(&format!("D {}\nOK\n", crate::version::KEYGUARD_VERSION)));
+    assert!(response.contains(&format!("D {}\nOK\n", crate::version::KEYVAULT_VERSION)));
 }
 
 #[tokio::test]
@@ -47,7 +47,7 @@ async fn getinfo_s2k_count_reports_decimal_work_factor() {
     let response = version_transcript(AgentInfo::for_test(), "GETINFO s2k_count\nBYE\n").await;
     assert_eq!(
         response,
-        "OK Keyguard GPG agent ready\nD 65011712\nOK\nOK closing connection\n",
+        "OK KeyVault GPG agent ready\nD 65011712\nOK\nOK closing connection\n",
     );
 }
 
@@ -61,7 +61,7 @@ async fn startup_tty_is_accepted_and_smartcard_commands_are_not_supported() {
     .await;
     assert_eq!(
         response,
-        "OK Keyguard GPG agent ready\nOK\nERR 60 not supported\nERR 60 not supported\nOK closing connection\n",
+        "OK KeyVault GPG agent ready\nOK\nERR 60 not supported\nERR 60 not supported\nOK closing connection\n",
     );
 }
 
@@ -87,7 +87,7 @@ async fn exited_macos_peer_cannot_reach_sign_or_decrypt_ipc_on_repeated_requests
         .await
         .unwrap()
         .unwrap();
-    let (caller, caller_guard) = keyguard_agent_proto_adapter::caller_from_unix_stream(&stream);
+    let (caller, caller_guard) = keyvault_agent_proto_adapter::caller_from_unix_stream(&stream);
     assert!(caller.is_some(), "authenticated test peer");
     assert!(caller_guard.macos().is_some());
     peer.kill().await.unwrap();
@@ -176,7 +176,7 @@ async fn run_oversized_pkdecrypt_inquiry(inquiry: &[u8]) -> Vec<u8> {
     let mut line = Vec::new();
 
     client_read.read_until(b'\n', &mut line).await.unwrap();
-    assert_eq!(line, b"OK Keyguard GPG agent ready\n");
+    assert_eq!(line, b"OK KeyVault GPG agent ready\n");
 
     client_write.write_all(b"PKDECRYPT\n").await.unwrap();
     line.clear();

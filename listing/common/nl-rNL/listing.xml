@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Wachtwoorden beheren</string>
     <string name="listing_summary_long">Beheer wachtwoorden met gemak</string>
-    <string name="listing_description_title">Keyguard is een veilige, gebruiksvriendelijke wachtwoordmanager. Werkt offline en synchroniseert met Bitwarden® en KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault is een veilige, gebruiksvriendelijke wachtwoordmanager. Werkt offline en synchroniseert met Bitwarden® en KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Kan worden gebruikt met elke Bitwarden®-installatie. Dit product is niet verbonden met het Bitwarden-project of Bitwarden, Inc. Bitwarden® is een geregistreerd handelsmerk van Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Basisfuncties</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Snel zoeken: Vind vanuit elke app een item met een algemene sneltoets en kopieer de waarden.</string>
     <string name="listing_description_highlight_watchtower">Watchtower: Vind gelekte, hergebruikte en zwakke wachtwoorden, gehackte accounts, ontbrekende tweefactorauthenticatie, onveilige websites en dubbele of binnenkort verlopen items.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Ontgrendelen: Gebruik het app-wachtwoord of een snellere methode, zoals biometrie, een YubiKey of een beveiligingssleutel.</string>
     <string name="listing_description_highlight_ssh_agent">SSH-agent: Meld u aan bij servers en Git-hosts met SSH-sleutels die uw kluis nooit verlaten.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG-agent en tools: Onderteken en ontsleutel vanuit andere apps of in Keyguard met GPG-sleutels die uw kluis nooit verlaten.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG-agent en tools: Onderteken en ontsleutel vanuit andere apps of in KeyVault met GPG-sleutels die uw kluis nooit verlaten.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Omgevingen (bèta): Bewaar omgevingsvariabelen, zoals API-sleutels, in uw kluis en geef ze door aan lokale tools en AI-programmeeragenten.</string>
     <string name="listing_description_highlight_multiple_accounts">Meerdere accounts: Meld u aan bij meerdere Bitwarden- en KeePass-accounts en bekijk hun items in één kluis.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Importeren: Zet wachtwoorden over uit browsers en andere wachtwoordmanagers.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Inloggegevens uitwisselen: Verplaats wachtwoorden en passkeys rechtstreeks tussen Keyguard en andere apps op uw apparaat.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Inloggegevens uitwisselen: Verplaats wachtwoorden en passkeys rechtstreeks tussen KeyVault en andere apps op uw apparaat.</string>
     <string name="listing_description_highlight_export">Exporteren: Sla items met bijlagen op in een versleuteld ZIP-archief of een KeePass-database.</string>
     <string name="listing_description_highlight_backup">Back-ups: Bewaar momentopnamen van uw kluis met versiebeheer in een map, op een WebDAV-server of in S3-compatibele opslag.</string>
     <string name="listing_description_highlight_attachment_preview">Bijlagen: Upload bestanden naar uw kluis en bekijk afbeeldingen, tekst en ZIP-archieven zonder ze op schijf op te slaan.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Geavanceerde functies: Bulkacties, veldplaatshouders en URL-overschrijvingen.</string>
     <string name="listing_description_highlight_design">Interface: Material You-ontwerp met lichte, donkere en zwarte thema\'s.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard is ook beschikbaar voor Linux, macOS en Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault is ook beschikbaar voor Linux, macOS en Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Broncode:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

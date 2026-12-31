@@ -1,7 +1,7 @@
 //! `/v1/mailbox/queue`: slots that hold many small items until their receiver deletes
 //! them.
 //!
-//! A slot is named by the 32 bytes of `X-Keyguard-Item`, a capability as an item id is.
+//! A slot is named by the 32 bytes of `X-KeyVault-Item`, a capability as an item id is.
 //! An item's name in its slot, its entry, is the first 16 bytes of the SHA-256 of its
 //! body. An identical `PUT` keeps the original item while it is live. Requests take the
 //! ticket of an open connection, in a room or not: a device may have no room left.
@@ -37,7 +37,7 @@ mod batch;
 
 use batch::Batch;
 
-const ENTRY: HeaderName = HeaderName::from_static("x-keyguard-entry");
+const ENTRY: HeaderName = HeaderName::from_static("x-keyvault-entry");
 
 /// The entry of a queue path, after the mailbox prefix: `Some(None)` for `queue`,
 /// `Some(Some(entry))` for `queue/<entry>`, `None` for the paths of other kinds.

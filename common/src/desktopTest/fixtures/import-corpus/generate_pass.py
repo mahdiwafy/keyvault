@@ -41,18 +41,18 @@ CORPUS = DESKTOP_TEST / "resources" / "import-corpus"
 KEYS = CORPUS / "pass-keys"
 SEED = HERE / "seed"
 
-IMAGE = "keyguard-import-corpus-pass"
+IMAGE = "keyvault-import-corpus-pass"
 CONTAINER_DESKTOP_TEST = "/desktopTest"
 
 KEY_SPECS = {
     "ed25519": {
-        "uid": "Keyguard import corpus (pass, ed25519) <pass-ed25519@example.com>",
+        "uid": "KeyVault import corpus (pass, ed25519) <pass-ed25519@example.com>",
         "email": "pass-ed25519@example.com",
         "algorithms": ("ed25519", "cv25519"),
         "aead": True,
     },
     "rsa3072": {
-        "uid": "Keyguard import corpus (pass, rsa3072) <pass-rsa3072@example.org>",
+        "uid": "KeyVault import corpus (pass, rsa3072) <pass-rsa3072@example.org>",
         "email": "pass-rsa3072@example.org",
         "algorithms": ("rsa3072", "rsa3072"),
         "aead": False,
@@ -60,7 +60,7 @@ KEY_SPECS = {
 }
 # Made on every run and thrown away: the files for it cannot be decrypted.
 MISSING_KEY = {
-    "uid": "Keyguard import corpus (pass, missing key) <pass-missing@example.net>",
+    "uid": "KeyVault import corpus (pass, missing key) <pass-missing@example.net>",
     "email": "pass-missing@example.net",
     "algorithms": ("ed25519", "cv25519"),
 }
@@ -460,7 +460,7 @@ def isolated_env(work, **extra):
     gitconfig = home / ".gitconfig"
     gitconfig.write_text(
         "[user]\n"
-        "\tname = Keyguard import corpus\n"
+        "\tname = KeyVault import corpus\n"
         "\temail = corpus@example.com\n"
         "[commit]\n"
         "\tgpgsign = false\n"

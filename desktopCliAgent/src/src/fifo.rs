@@ -1,7 +1,7 @@
 //! Crash-recoverable FIFO ownership; never replace a user's file or follow a
 //! replacement path. Every write and cleanup revalidates the pinned parent/inode.
 use anyhow::{Context, Result, ensure};
-use keyguard_agent_identity::socket_lifecycle::current_euid;
+use keyvault_agent_identity::socket_lifecycle::current_euid;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -242,7 +242,7 @@ pub(crate) fn private_directory(path: &Path) -> Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
     }
-    keyguard_agent_identity::socket_lifecycle::SocketLifecycle::new("cli")
+    keyvault_agent_identity::socket_lifecycle::SocketLifecycle::new("cli")
         .ensure_safe_managed_parent_dir(path, current_euid())
 }
 
@@ -534,7 +534,7 @@ impl Fifo {
         self.revalidate_identity(&state.identities.current)?;
         let mut random = [0u8; 16];
         getrandom::fill(&mut random).map_err(|_| anyhow::anyhow!("random_unavailable"))?;
-        let name = CString::new(format!(".keyguard-fifo-{}", hex::encode(random)))?;
+        let name = CString::new(format!(".keyvault-fifo-{}", hex::encode(random)))?;
         let path = self.canonical_parent.join(name.to_str()?);
         state.identities.pending = Some(Identity::make(&self.parent, &name, path)?);
         // The record must name the new inode before the exchange publishes it.

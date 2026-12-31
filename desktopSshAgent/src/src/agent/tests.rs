@@ -7,7 +7,7 @@ use crate::ipc::messages::{
     CallerAuthorization, CallerAuthorizationEvidenceSource, CallerAuthorizationSubject,
     CallerAuthorizationSubjectKind, SignDataRequest, SshKey,
 };
-use keyguard_agent_identity::PRINCIPAL_FINGERPRINT_LEN;
+use keyvault_agent_identity::PRINCIPAL_FINGERPRINT_LEN;
 use signature::Signer;
 use ssh_agent_lib::proto::extension::SessionBind;
 use ssh_key::private::Ed25519Keypair;
@@ -35,14 +35,14 @@ async fn capture_logs<T>(action: impl std::future::Future<Output = T>) -> (T, St
 
 // A well-known Ed25519 test public key (generated for testing).
 const TEST_ED25519_PUBKEY: &str =
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHLbRWVjaj0MMLgFjoxGc8TFfDfb8rVIeONrdiZpigKW test@keyguard";
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHLbRWVjaj0MMLgFjoxGc8TFfDfb8rVIeONrdiZpigKW test@keyvault";
 
 #[cfg(windows)]
 #[test]
 fn windows_fallback_authorization_is_connection_scoped() {
     assert_eq!(unverified_windows_caller().app_name, "Unverified caller");
     let authorization = connection_only_authorization(
-        keyguard_agent_identity::ConnectionFingerprint::from_bytes([0xA5; 32]),
+        keyvault_agent_identity::ConnectionFingerprint::from_bytes([0xA5; 32]),
     );
 
     assert_eq!(authorization.connection_fingerprint, vec![0xA5; 32]);
@@ -57,12 +57,12 @@ async fn windows_factory_supplies_process_evidence_to_the_key_provider() {
     use tokio::net::windows::named_pipe::{ClientOptions, ServerOptions};
 
     let provider = FakeKeyProvider::new(Vec::new());
-    let mut factory = KeyguardAgentFactory::new(provider.clone());
+    let mut factory = KeyVaultAgentFactory::new(provider.clone());
     let mut authorizations = Vec::new();
     for _ in 0..2 {
-        let nonce = keyguard_agent_identity::ConnectionFingerprint::generate().unwrap();
+        let nonce = keyvault_agent_identity::ConnectionFingerprint::generate().unwrap();
         let name = format!(
-            r"\\.\pipe\keyguard-factory-test-{}",
+            r"\\.\pipe\keyvault-factory-test-{}",
             hex::encode(nonce.as_bytes())
         );
         let server = ServerOptions::new()
@@ -71,7 +71,7 @@ async fn windows_factory_supplies_process_evidence_to_the_key_provider() {
             .unwrap();
         let _client = ClientOptions::new().open(&name).unwrap();
         server.connect().await.unwrap();
-        let mut session = <KeyguardAgentFactory<_> as Agent<NamedPipeListener>>::new_session(
+        let mut session = <KeyVaultAgentFactory<_> as Agent<NamedPipeListener>>::new_session(
             &mut factory,
             &server,
         );
@@ -123,11 +123,11 @@ async fn exited_macos_peer_is_rejected_before_key_provider_on_repeated_requests(
         .await
         .unwrap()
         .unwrap();
-    let (caller, guard) = keyguard_agent_proto_adapter::caller_from_unix_stream(&stream);
+    let (caller, guard) = keyvault_agent_proto_adapter::caller_from_unix_stream(&stream);
     assert!(caller.is_some(), "authenticated test peer");
     assert!(guard.macos().is_some());
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::with_caller_guard(provider.clone(), caller, guard);
+    let mut agent = KeyVaultAgent::with_caller_guard(provider.clone(), caller, guard);
     peer.kill().await.unwrap();
 
     for _ in 0..2 {
@@ -294,7 +294,7 @@ fn captured(details: &[u8]) -> Extension {
 
 async fn assert_rejected(extension: Extension) {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
     let result = agent.extension(extension).await;
     assert!(matches!(result, Err(AgentError::ExtensionFailure)));
     assert!(agent.session_bindings.is_poisoned());
@@ -355,14 +355,14 @@ fn authorized_caller() -> CallerIdentity {
     }
 }
 
-fn authorized_agent(provider: FakeKeyProvider) -> KeyguardAgent<FakeKeyProvider> {
-    KeyguardAgent::with_caller(provider, Some(authorized_caller()))
+fn authorized_agent(provider: FakeKeyProvider) -> KeyVaultAgent<FakeKeyProvider> {
+    KeyVaultAgent::with_caller(provider, Some(authorized_caller()))
 }
 
 /// Asserts that the agent signs `request` and that the approval can be
 /// remembered for the bound destination.
 async fn assert_signs_rememberable(
-    agent: &mut KeyguardAgent<FakeKeyProvider>,
+    agent: &mut KeyVaultAgent<FakeKeyProvider>,
     request: SignRequest,
     label: &str,
 ) -> Signature {
@@ -380,7 +380,7 @@ async fn assert_signs_rememberable(
 /// Asserts that the agent signs `request`, but that the approval can't be
 /// remembered. The caller keeps its display fields.
 async fn assert_signs_unrememberable(
-    agent: &mut KeyguardAgent<FakeKeyProvider>,
+    agent: &mut KeyVaultAgent<FakeKeyProvider>,
     request: SignRequest,
     label: &str,
 ) -> Signature {
@@ -392,7 +392,7 @@ async fn assert_signs_unrememberable(
 }
 
 async fn assert_signs_for(
-    agent: &mut KeyguardAgent<FakeKeyProvider>,
+    agent: &mut KeyVaultAgent<FakeKeyProvider>,
     request: SignRequest,
     expected_caller: CallerIdentity,
     label: &str,
@@ -511,7 +511,7 @@ impl KeyProvider for FakeKeyProvider {
 }
 
 // ================================================================
-// KeyguardAgent::request_identities tests
+// KeyVaultAgent::request_identities tests
 // ================================================================
 
 #[tokio::test]
@@ -530,7 +530,7 @@ async fn request_identities_skips_unparseable_keys() {
             fingerprint: "".to_string(),
         },
     ]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     let (result, logs) = capture_logs(agent.request_identities()).await;
     let identities = result.unwrap();
@@ -545,23 +545,23 @@ async fn request_identities_skips_unparseable_keys() {
 async fn request_identities_ipc_error_returns_failure() {
     let provider = FakeKeyProvider::new(vec![]);
     provider.set_list_failure(true);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     let (result, logs) = capture_logs(agent.request_identities()).await;
     assert!(result.is_err(), "Should return AgentError on IPC failure");
-    assert!(logs.contains("Failed to list keys from Keyguard"), "{logs}");
+    assert!(logs.contains("Failed to list keys from KeyVault"), "{logs}");
     assert!(!logs.contains("Simulated list_keys failure"), "{logs}");
 }
 
 // ================================================================
-// KeyguardAgent::sign tests
+// KeyVaultAgent::sign tests
 // ================================================================
 
 #[tokio::test]
 async fn sign_no_matching_key_returns_failure() {
     // Provide one key but request signing with a different pubkey.
     let provider = test_key_provider();
-    let mut agent = KeyguardAgent::new(provider.clone());
+    let mut agent = KeyVaultAgent::new(provider.clone());
 
     // Build a SignRequest with a pubkey that doesn't match any key.
     let request = SignRequest {
@@ -591,7 +591,7 @@ async fn sign_ipc_error_returns_failure() {
     });
     provider.set_sign_failure(true);
 
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     // Parse the real pubkey to get the matching KeyData.
     let pubkey = ssh_key::PublicKey::from_openssh(TEST_ED25519_PUBKEY).unwrap();
@@ -612,7 +612,7 @@ async fn sign_preserves_legacy_and_sha2_rsa_wire_signatures() {
     use ssh_encoding::{Decode, Encode};
 
     let public_key = include_str!(
-        "../../../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/id_rsa_3072.pub"
+        "../../../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/id_rsa_3072.pub"
     );
     let pubkey = ssh_key::PublicKey::from_openssh(public_key).unwrap();
     for (flags, algorithm) in [(0, "ssh-rsa"), (2, "rsa-sha2-256"), (4, "rsa-sha2-512")] {
@@ -627,7 +627,7 @@ async fn sign_preserves_legacy_and_sha2_rsa_wire_signatures() {
             signature: raw_signature.clone(),
             algorithm: algorithm.to_owned(),
         });
-        let signature = KeyguardAgent::new(provider)
+        let signature = KeyVaultAgent::new(provider)
             .sign(SignRequest {
                 credential: PublicCredential::Key(pubkey.key_data().clone()),
                 data: vec![1, 2, 3],
@@ -657,7 +657,7 @@ async fn sign_returns_valid_signature() {
         algorithm: "ssh-ed25519".to_string(),
     });
 
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     let pubkey = ssh_key::PublicKey::from_openssh(TEST_ED25519_PUBKEY).unwrap();
     let request = SignRequest {
@@ -671,7 +671,7 @@ async fn sign_returns_valid_signature() {
     let sig = result.unwrap();
     assert_eq!(sig.algorithm(), Algorithm::Ed25519);
     assert!(
-        logs.contains("Requesting signature from Keyguard"),
+        logs.contains("Requesting signature from KeyVault"),
         "{logs}"
     );
     assert!(!logs.contains("test-key"), "{logs}");
@@ -701,7 +701,7 @@ async fn sign_with_ecdsa(
         algorithm: curve.algorithm.to_owned(),
     });
     let pubkey = ssh_key::PublicKey::from_openssh(curve.user_key).unwrap();
-    KeyguardAgent::new(provider)
+    KeyVaultAgent::new(provider)
         .sign(SignRequest {
             credential: PublicCredential::Key(pubkey.key_data().clone()),
             data: vec![1, 2, 3],
@@ -779,7 +779,7 @@ async fn caller_identity_is_forwarded_to_provider() {
         authorization: None,
     };
 
-    let mut agent = KeyguardAgent::with_caller(provider.clone(), Some(caller.clone()));
+    let mut agent = KeyVaultAgent::with_caller(provider.clone(), Some(caller.clone()));
 
     // List keys should forward identity.
     agent.request_identities().await.unwrap();
@@ -842,7 +842,7 @@ async fn session_binding_preserves_subject_and_sets_separate_cache_context() {
             authorization_context_fingerprint: Vec::new(),
         }),
     };
-    let mut agent = KeyguardAgent::with_caller(provider.clone(), Some(caller));
+    let mut agent = KeyVaultAgent::with_caller(provider.clone(), Some(caller));
     agent
         .extension(session_bind_extension(32, b"v2-bound-session", false))
         .await
@@ -900,7 +900,7 @@ async fn request_identities_without_usable_keys_returns_empty() {
     ];
     // An empty list is not a failure: `ssh-add -l` tells them apart.
     for (label, keys) in [("no keys", vec![]), ("invalid keys", invalid_keys)] {
-        let mut agent = KeyguardAgent::new(FakeKeyProvider::new(keys));
+        let mut agent = KeyVaultAgent::new(FakeKeyProvider::new(keys));
 
         let identities = agent.request_identities().await.unwrap();
         assert!(identities.is_empty(), "{label}");
@@ -924,7 +924,7 @@ async fn sign_list_keys_failure_during_sign_returns_error() {
     // Fail the list_keys call that sign() makes internally.
     provider.set_list_failure(true);
 
-    let mut agent = KeyguardAgent::new(provider.clone());
+    let mut agent = KeyVaultAgent::new(provider.clone());
 
     let pubkey = ssh_key::PublicKey::from_openssh(TEST_ED25519_PUBKEY).unwrap();
     let request = SignRequest {
@@ -957,7 +957,7 @@ async fn sign_skips_invalid_keys() {
         }],
     );
 
-    let result = KeyguardAgent::new(provider.clone())
+    let result = KeyVaultAgent::new(provider.clone())
         .sign(test_key_request(vec![1, 2, 3]))
         .await;
     assert!(
@@ -968,7 +968,7 @@ async fn sign_skips_invalid_keys() {
 
     // One bad key in the vault must not block the keys after it.
     provider.keys.extend(valid_keys);
-    KeyguardAgent::new(provider.clone())
+    KeyVaultAgent::new(provider.clone())
         .sign(test_key_request(vec![1, 2, 3]))
         .await
         .unwrap();
@@ -981,7 +981,7 @@ async fn sign_skips_invalid_keys() {
 #[tokio::test]
 async fn extension_query_returns_supported_extensions() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     let request = Extension {
         name: "query".to_string(),
@@ -1010,7 +1010,7 @@ async fn extension_query_returns_supported_extensions() {
 async fn session_bind_digests_identify_the_ordered_path() {
     /// Binds two hops, given their host keys and the forwarding flag of the last.
     async fn context(hosts: [u8; 2], final_is_forwarding: bool) -> VerifiedSessionBindingContext {
-        let mut agent = KeyguardAgent::new(FakeKeyProvider::new(vec![]));
+        let mut agent = KeyVaultAgent::new(FakeKeyProvider::new(vec![]));
         for request in [
             session_bind_extension(hosts[0], b"first-hop", true),
             session_bind_extension(hosts[1], b"last-hop", final_is_forwarding),
@@ -1046,8 +1046,8 @@ async fn session_bind_digests_identify_the_ordered_path() {
 #[tokio::test]
 async fn session_bind_cache_context_is_stable_across_ephemeral_session_ids() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut first_agent = KeyguardAgent::new(provider.clone());
-    let mut second_agent = KeyguardAgent::new(provider);
+    let mut first_agent = KeyVaultAgent::new(provider.clone());
+    let mut second_agent = KeyVaultAgent::new(provider);
 
     first_agent
         .extension(session_bind_extension(31, b"session-one", false))
@@ -1089,7 +1089,7 @@ async fn session_bind_invalid_signature_poisoned_connection_signs_unrememberable
 #[tokio::test]
 async fn session_bind_duplicate_is_idempotent_and_preserves_connection() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
     let binding = session_bind_extension(11, b"duplicate-session-id", true);
 
     assert!(agent.extension(binding.clone()).await.is_ok());
@@ -1104,7 +1104,7 @@ async fn session_bind_duplicate_is_idempotent_and_preserves_connection() {
 #[tokio::test]
 async fn session_bind_same_id_with_different_host_key_is_rejected() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     assert!(agent
         .extension(session_bind_extension(12, b"conflicting-session-id", true))
@@ -1123,7 +1123,7 @@ async fn session_bind_same_id_with_different_host_key_is_rejected() {
 #[tokio::test]
 async fn session_bind_authentication_binding_is_final() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     assert!(agent
         .extension(session_bind_extension(14, b"authentication", false))
@@ -1145,7 +1145,7 @@ async fn session_bind_authentication_binding_is_final() {
 #[tokio::test]
 async fn session_bind_multiple_forwarded_hops_then_authentication_is_accepted() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     for request in [
         session_bind_extension(15, b"forward-one", true),
@@ -1200,7 +1200,7 @@ async fn forwarded_path_is_rememberable_only_with_the_final_hostbound_key() {
 #[tokio::test]
 async fn session_bind_trailing_bytes_are_rejected() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
     let request = session_bind_extension(18, b"session-id", false);
     let mut details = request.details.into_bytes();
     details.push(0xaa);
@@ -1219,7 +1219,7 @@ async fn session_bind_trailing_bytes_are_rejected() {
 #[tokio::test]
 async fn session_bind_nonzero_forwarding_flag_is_true() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut canonical_agent = KeyguardAgent::new(provider.clone());
+    let mut canonical_agent = KeyVaultAgent::new(provider.clone());
     canonical_agent
         .extension(session_bind_extension(19, b"session-id", true))
         .await
@@ -1227,7 +1227,7 @@ async fn session_bind_nonzero_forwarding_flag_is_true() {
     let canonical = canonical_agent.verified_session_binding_context().unwrap();
 
     for flag in [2, 0xff] {
-        let mut agent = KeyguardAgent::new(provider.clone());
+        let mut agent = KeyVaultAgent::new(provider.clone());
         let request = with_forwarding_flag(session_bind_extension(19, b"session-id", false), flag);
 
         let result = agent.extension(request).await;
@@ -1267,7 +1267,7 @@ async fn extension_response_frames_distinguish_unsupported_from_failed() {
     ];
 
     for (case, extension, response_type) in cases {
-        let mut agent = KeyguardAgent::new(FakeKeyProvider::new(vec![]));
+        let mut agent = KeyVaultAgent::new(FakeKeyProvider::new(vec![]));
         let frame = crate::socket::response_frame(
             &mut agent,
             ssh_agent_lib::proto::Request::Extension(extension),
@@ -1280,7 +1280,7 @@ async fn extension_response_frames_distinguish_unsupported_from_failed() {
 #[tokio::test]
 async fn session_bind_caps_session_identifier_length() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
     let request = session_bind_extension(20, &[0x55; MAX_SESSION_ID_LEN + 1], false);
 
     let result = agent.extension(request).await;
@@ -1291,7 +1291,7 @@ async fn session_bind_caps_session_identifier_length() {
 #[tokio::test]
 async fn session_bind_caps_number_of_bindings() {
     let provider = FakeKeyProvider::new(vec![]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     for index in 0..MAX_SESSION_BINDINGS {
         let session_id = index.to_be_bytes();

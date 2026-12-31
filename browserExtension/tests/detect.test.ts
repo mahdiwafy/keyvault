@@ -402,7 +402,7 @@ describe("detect", () => {
   it("leaves fields and forms the page opts out of password managers alone", () => {
     render(`
       <form id="a"><input id="u1" name="email" data-1p-ignore><input id="p1" type="password" data-lpignore="true"></form>
-      <form id="b" data-keyguard-ignore><input id="u2" name="username"><input id="p2" type="password"></form>
+      <form id="b" data-keyvault-ignore><input id="u2" name="username"><input id="p2" type="password"></form>
       <form id="c"><input id="u3" name="email" data-bwignore=""><input id="p3" type="password"></form>
       <form id="d"><input id="u4" name="email"><input id="p4" type="password" data-protonpass-ignore="true"></form>
       <form id="e"><input id="u5" name="email" data-lpignore="false"><input id="p5" type="password" data-1p-ignore="FALSE"></form>`);

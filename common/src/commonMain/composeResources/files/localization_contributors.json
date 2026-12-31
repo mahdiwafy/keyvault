@@ -1,148 +1,6 @@
 [
   {
     "user": {
-      "id": "12344867",
-      "username": "AChep",
-      "fullName": "Artem Chepurnyi (AChep)",
-      "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/12344867/medium/e865cf9c3b81537357e01f46ac7421d8.png",
-      "joined": "2023-08-24 10:35:31"
-    },
-    "languages": [
-      {
-        "id": "af",
-        "name": "Afrikaans"
-      },
-      {
-        "id": "ar",
-        "name": "Arabic"
-      },
-      {
-        "id": "bn",
-        "name": "Bengali"
-      },
-      {
-        "id": "ca",
-        "name": "Catalan"
-      },
-      {
-        "id": "zh-CN",
-        "name": "Chinese Simplified"
-      },
-      {
-        "id": "zh-TW",
-        "name": "Chinese Traditional"
-      },
-      {
-        "id": "cs",
-        "name": "Czech"
-      },
-      {
-        "id": "da",
-        "name": "Danish"
-      },
-      {
-        "id": "nl",
-        "name": "Dutch"
-      },
-      {
-        "id": "en-GB",
-        "name": "English, United Kingdom"
-      },
-      {
-        "id": "fi",
-        "name": "Finnish"
-      },
-      {
-        "id": "fr",
-        "name": "French"
-      },
-      {
-        "id": "de",
-        "name": "German"
-      },
-      {
-        "id": "el",
-        "name": "Greek"
-      },
-      {
-        "id": "he",
-        "name": "Hebrew"
-      },
-      {
-        "id": "hu",
-        "name": "Hungarian"
-      },
-      {
-        "id": "it",
-        "name": "Italian"
-      },
-      {
-        "id": "ja",
-        "name": "Japanese"
-      },
-      {
-        "id": "ko",
-        "name": "Korean"
-      },
-      {
-        "id": "no",
-        "name": "Norwegian"
-      },
-      {
-        "id": "pl",
-        "name": "Polish"
-      },
-      {
-        "id": "pt-PT",
-        "name": "Portuguese"
-      },
-      {
-        "id": "pt-BR",
-        "name": "Portuguese, Brazilian"
-      },
-      {
-        "id": "ro",
-        "name": "Romanian"
-      },
-      {
-        "id": "ru",
-        "name": "Russian"
-      },
-      {
-        "id": "sr",
-        "name": "Serbian (Cyrillic)"
-      },
-      {
-        "id": "es-ES",
-        "name": "Spanish"
-      },
-      {
-        "id": "sv-SE",
-        "name": "Swedish"
-      },
-      {
-        "id": "tr",
-        "name": "Turkish"
-      },
-      {
-        "id": "uk",
-        "name": "Ukrainian"
-      },
-      {
-        "id": "vi",
-        "name": "Vietnamese"
-      }
-    ],
-    "translated": 804891,
-    "target": 911314,
-    "approved": 1236,
-    "voted": 0,
-    "positiveVotes": 90,
-    "negativeVotes": 1,
-    "winning": 726
-  },
-  {
-    "user": {
       "id": "12380486",
       "username": "Uz4ever",
       "fullName": "uz4ever (Uz4ever)",
@@ -255,7 +113,7 @@
     "user": {
       "id": "12673562",
       "username": "VoynovAR",
-      "fullName": "\u0410\u0440\u0442\u0451\u043c \u0412\u043e\u0439\u043d\u043e\u0432 (VoynovAR)",
+      "fullName": "Артём Войнов (VoynovAR)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/12673562/medium/90872c575205cd09360fa53999f372a9_default.png",
       "joined": "2026-11-30 04:33:28"
     },
@@ -497,7 +355,7 @@
     "user": {
       "id": "13842283",
       "username": "Dzenan",
-      "fullName": "D\u017eenan (Dzenan)",
+      "fullName": "Dženan (Dzenan)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/13842283/medium/7f97b7d62a4cd790592d11780e624bef_default.png",
       "joined": "2023-09-02 18:21:53"
     },
@@ -541,7 +399,7 @@
     "user": {
       "id": "13901945",
       "username": "tabtomi",
-      "fullName": "Tam\u00e1s Porcsin (tabtomi)",
+      "fullName": "Tamás Porcsin (tabtomi)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/13901945/medium/628d039c43035b2dfcbd78d28c5cd38b.jpg",
       "joined": "2024-07-09 18:56:28"
     },
@@ -673,7 +531,7 @@
     "user": {
       "id": "14443372",
       "username": "marat2509",
-      "fullName": "\u041c\u0430\u0440\u0430\u0442 \u0411\u0443\u0434\u043a\u0435\u0432\u0438\u0447 (marat2509)",
+      "fullName": "Марат Будкевич (marat2509)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/14443372/medium/24cebc3ac198e146b4edc9c1a94ddd7f_default.png",
       "joined": "2024-06-26 08:46:48"
     },
@@ -761,7 +619,7 @@
     "user": {
       "id": "15004407",
       "username": "wqk317226700",
-      "fullName": "\u03b4 Delta (wqk317226700)",
+      "fullName": "δ Delta (wqk317226700)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/15004407/medium/12773344da1df2ab83e7958e1cbb3ab9.jpeg",
       "joined": "2024-04-26 11:11:19"
     },
@@ -927,7 +785,7 @@
     "user": {
       "id": "15702713",
       "username": "ngocanh.tve",
-      "fullName": "Ng\u1ecdc Anh TVE (ngocanh.tve)",
+      "fullName": "Ngọc Anh TVE (ngocanh.tve)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/15702713/medium/5345702dee7e7d1745c56fb739d76af2.png",
       "joined": "2024-03-06 19:50:14"
     },
@@ -1015,7 +873,7 @@
     "user": {
       "id": "15917181",
       "username": "oscfdezdz",
-      "fullName": "\u00d3scar Fern\u00e1ndez D\u00edaz (oscfdezdz)",
+      "fullName": "Óscar Fernández Díaz (oscfdezdz)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/15917181/medium/c20316e631f03143e956c1da49042290.png",
       "joined": "2025-12-28 19:01:29"
     },
@@ -1037,7 +895,7 @@
     "user": {
       "id": "15972315",
       "username": "mikropsoft",
-      "fullName": "\ud835\udddb\ud835\uddfc\ud835\uddf9\ud835\uddf6 (mikropsoft)",
+      "fullName": "𝗛𝗼𝗹𝗶 (mikropsoft)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/15972315/medium/23948a4df1f365f3bd7accc92c87bc4e.jpg",
       "joined": "2024-03-03 10:01:05"
     },
@@ -1129,7 +987,7 @@
     "user": {
       "id": "16006523",
       "username": "als3bas",
-      "fullName": "\u00c1lvaro Sebasti\u00e1n (als3bas)",
+      "fullName": "Álvaro Sebastián (als3bas)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/16006523/medium/9b7ec36cf5923ff9015509bb61c0fd88.jpeg",
       "joined": "2023-09-12 01:08:14"
     },
@@ -1353,7 +1211,7 @@
     "user": {
       "id": "16155212",
       "username": "OskarKarpinski",
-      "fullName": "Oskar Karpi\u0144ski (OskarKarpinski)",
+      "fullName": "Oskar Karpiński (OskarKarpinski)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/16155212/medium/1ef30f95766c646ce5e5f21317320371_default.png",
       "joined": "2025-02-18 05:13:09"
     },
@@ -1463,7 +1321,7 @@
     "user": {
       "id": "16271182",
       "username": "qnqelle",
-      "fullName": "Ana\u00eblle (qnqelle)",
+      "fullName": "Anaëlle (qnqelle)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/16271182/medium/5bf6a630acd692aa55fed444852f28ff.png",
       "joined": "2024-03-31 12:20:38"
     },
@@ -1485,7 +1343,7 @@
     "user": {
       "id": "16286420",
       "username": "xdws",
-      "fullName": "Martin Krycht\u00e1lek (xdws)",
+      "fullName": "Martin Krychtálek (xdws)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/16286420/medium/eeb6366dab8b11c9f4c2359463b77803.png",
       "joined": "2024-03-19 06:06:58"
     },
@@ -1573,7 +1431,7 @@
     "user": {
       "id": "16360498",
       "username": "outeiroDev",
-      "fullName": "Joel Outeiro P\u00e9rez (joelop3) (outeiroDev)",
+      "fullName": "Joel Outeiro Pérez (joelop3) (outeiroDev)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/16360498/medium/86d99b89b3704b6688be270ef5d0469a.jpeg",
       "joined": "2024-05-07 10:32:59"
     },
@@ -1863,7 +1721,7 @@
     "user": {
       "id": "16765387",
       "username": "VodoLast",
-      "fullName": "\u0410\u043b\u0435\u043a\u0441\u0435\u0439 \u0421\u043c\u0438\u0440\u043d\u043e\u0432 (VodoLast)",
+      "fullName": "Алексей Смирнов (VodoLast)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/16765387/medium/27bd5e44515aff119b6c2a681d7ee194.png",
       "joined": "2026-02-20 02:37:24"
     },
@@ -1951,7 +1809,7 @@
     "user": {
       "id": "17286384",
       "username": "Hakuin123",
-      "fullName": "\u767d\u9690Hakuin (Hakuin123)",
+      "fullName": "白隐Hakuin (Hakuin123)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/17286384/medium/019a85995a579462f1d6846efe1753f5.jpg",
       "joined": "2025-08-23 05:22:52"
     },
@@ -2149,7 +2007,7 @@
     "user": {
       "id": "17939841",
       "username": "kelsuita",
-      "fullName": "\u66dc\u6822 (kelsuita)",
+      "fullName": "曜栢 (kelsuita)",
       "avatarUrl": "https://crowdin-static.cf-downloads.crowdin.com/avatar/17939841/medium/c822504d3ad26e33d83168a9a3a40442.jpeg",
       "joined": "2026-10-14 10:00:52"
     },

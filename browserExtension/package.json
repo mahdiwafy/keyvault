@@ -1,11 +1,11 @@
 {
-  "name": "keyguard-browser-extension",
+  "name": "keyvault-browser-extension",
   "type": "module",
   "version": "0.0.0",
   "private": true,
-  "description": "Keyguard browser extension: talks to the Keyguard desktop app over native messaging",
+  "description": "KeyVault browser extension: talks to the KeyVault desktop app over native messaging",
   "scripts": {
-    "generate": "pnpm --filter @keyguard/browser-shared generate && pnpm generate:strings",
+    "generate": "pnpm --filter @keyvault/browser-shared generate && pnpm generate:strings",
     "generate:strings": "node scripts/gradlew.ts :common:generateBrowserExtensionStrings",
     "postinstall": "wxt prepare",
     "dev": "wxt",
@@ -33,7 +33,7 @@
     "render:screenshots": "pnpm build && node scripts/render-screenshots.ts"
   },
   "dependencies": {
-    "@keyguard/browser-shared": "workspace:*",
+    "@keyvault/browser-shared": "workspace:*",
     "@material/material-color-utilities": "0.3.0"
   },
   "devDependencies": {
@@ -54,7 +54,7 @@
     "fake-indexeddb": "6.2.6",
     "globals": "17.14.0",
     "happy-dom": "21.0.4",
-    "keyguard-crypto-wasm": "link:../util/crypto/build/wasm/npm-noise",
+    "keyvault-crypto-wasm": "link:../util/crypto/build/wasm/npm-noise",
     "prettier": "3.10.1",
     "prettier-plugin-svelte": "4.1.1",
     "react": "19.3.1",

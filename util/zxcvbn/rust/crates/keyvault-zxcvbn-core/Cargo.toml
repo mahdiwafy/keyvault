@@ -1,0 +1,16 @@
+[package]
+name = "keyvault-zxcvbn-core"
+description = "Native password strength estimation for KeyVault"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+keyvault-ffi.workspace = true
+zxcvbn.workspace = true
+
+[lints]
+workspace = true

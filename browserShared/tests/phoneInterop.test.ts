@@ -18,7 +18,7 @@ interopTest("fills a synthetic login approved by the Kotlin owner", async () => 
   );
   expect(result).toEqual({ username: "alice", password: "secret-work" });
   session.delivered();
-  if (process.env.KEYGUARD_TEST_TIMED === "true") {
+  if (process.env.KEYVAULT_TEST_TIMED === "true") {
     expect(session.status.stage).toBe("ready");
     const request = async (site: string) => {
       // The minimum interval between interactive prompts, on both peers.

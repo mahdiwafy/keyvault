@@ -182,7 +182,7 @@ const FRAME_COLOR = /^#[0-9a-f]{6}$/;
 
 /**
  * The background of the frames, after SHADOW_CSS: [colors] for a light and a
- * dark page, Keyguard's where they have none. Only `#rrggbb` goes into the
+ * dark page, KeyVault's where they have none. Only `#rrggbb` goes into the
  * style sheet.
  */
 function frameCss(colors: FrameColors): string {
@@ -440,7 +440,7 @@ export class ContentUi {
   /**
    * The color under the frames of the menu, its card and the save bar until
    * their pages draw, for a light and a dark page: the browser theme's, which
-   * the pages take too (../ui/storedTheme.ts), or null for Keyguard's. In the
+   * the pages take too (../ui/storedTheme.ts), or null for KeyVault's. In the
    * closed shadow root, where the page can't change it.
    */
   setFrameColors(colors: FrameColors): void {

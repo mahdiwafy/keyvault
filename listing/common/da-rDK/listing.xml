@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Administrer adgangskoder</string>
     <string name="listing_summary_long">Administrer adgangskoder nemt</string>
-    <string name="listing_description_title">Keyguard er en sikker adgangskodeadministrator, der er nem at bruge. Den virker offline og synkroniserer med Bitwarden® og KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault er en sikker adgangskodeadministrator, der er nem at bruge. Den virker offline og synkroniserer med Bitwarden® og KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Kan bruges med enhver Bitwarden®-installation. Dette produkt er ikke forbundet med Bitwarden-projektet eller Bitwarden, Inc. Bitwarden® er et registreret varemærke tilhørende Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Grundfunktioner</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Hurtig søgning: Find et element fra enhver app med en global genvej, og kopiér dets værdier.</string>
     <string name="listing_description_highlight_watchtower">Watchtower: Find lækkede, genbrugte og svage adgangskoder, kompromitterede konti, manglende tofaktorgodkendelse, usikre websteder og dubletter eller udløbende elementer.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Oplåsning: Brug appens adgangskode eller en hurtigere metode som biometri, en YubiKey eller en sikkerhedsnøgle.</string>
     <string name="listing_description_highlight_ssh_agent">SSH-agent: Bekræft din identitet over for servere og Git-værter med SSH-nøgler, der aldrig forlader din boks.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG-agent og værktøjer: Signér og dekryptér med GPG-nøgler, der aldrig forlader din boks, fra andre apps eller i Keyguard.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG-agent og værktøjer: Signér og dekryptér med GPG-nøgler, der aldrig forlader din boks, fra andre apps eller i KeyVault.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Miljøer (beta): Gem miljøvariabler som API-nøgler i din boks, og giv dem videre til lokale værktøjer og kodeagenter.</string>
     <string name="listing_description_highlight_multiple_accounts">Flere konti: Log ind på flere Bitwarden- og KeePass-konti, og se deres elementer i én boks.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Import: Flyt dine adgangskoder fra browsere og andre adgangskodeadministratorer.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Udveksling af loginoplysninger: Flyt adgangskoder og adgangsnøgler direkte mellem Keyguard og andre apps på din enhed.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Udveksling af loginoplysninger: Flyt adgangskoder og adgangsnøgler direkte mellem KeyVault og andre apps på din enhed.</string>
     <string name="listing_description_highlight_export">Eksport: Gem elementer og deres vedhæftede filer i et krypteret ZIP-arkiv eller en KeePass-database.</string>
     <string name="listing_description_highlight_backup">Sikkerhedskopier: Gem versioner af din boks i en mappe, på en WebDAV-server eller i S3-kompatibelt lager.</string>
     <string name="listing_description_highlight_attachment_preview">Vedhæftede filer: Upload filer til din boks, og forhåndsvis billeder, tekst og ZIP-arkiver uden at gemme dem på disken.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Avancerede funktioner: Massehandlinger, feltpladsholdere og URL-tilsidesættelser.</string>
     <string name="listing_description_highlight_design">Grænseflade: Material You-design med lyse, mørke og sorte temaer.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard fås også til Linux, macOS og Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault fås også til Linux, macOS og Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Kildekode:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

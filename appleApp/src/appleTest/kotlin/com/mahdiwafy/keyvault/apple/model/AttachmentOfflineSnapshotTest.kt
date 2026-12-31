@@ -1,0 +1,35 @@
+package com.mahdiwafy.keyvault.apple.model
+
+import com.mahdiwafy.keyvault.common.service.attachment.offline.OfflineAttachmentStatus
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class AttachmentOfflineSnapshotTest {
+    @Test
+    fun savingCarriesTheSavedFraction() {
+        assertEquals(
+            AttachmentOfflineSnapshot(AttachmentOfflineStatusKind.SAVING, progress = 0.25f),
+            OfflineAttachmentStatus.Saving(downloaded = 1L, total = 4L).toSnapshotOrNull(),
+        )
+    }
+
+    @Test
+    fun savingWithoutTotalIsIndeterminate() {
+        assertEquals(
+            AttachmentOfflineSnapshot(AttachmentOfflineStatusKind.SAVING, progress = -1f),
+            OfflineAttachmentStatus.Saving().toSnapshotOrNull(),
+        )
+        assertEquals(
+            AttachmentOfflineSnapshot(AttachmentOfflineStatusKind.SAVING, progress = -1f),
+            OfflineAttachmentStatus.Saving(downloaded = 1L, total = 0L).toSnapshotOrNull(),
+        )
+    }
+
+    @Test
+    fun waitingForNetworkIsAStatusWithoutProgress() {
+        assertEquals(
+            AttachmentOfflineSnapshot(AttachmentOfflineStatusKind.WAITING, progress = 0f),
+            OfflineAttachmentStatus.WaitingForNetwork.toSnapshotOrNull(),
+        )
+    }
+}

@@ -1,4 +1,4 @@
-# Run only on a disposable Windows ARM64 CI runner: this installs/uninstalls Keyguard.
+# Run only on a disposable Windows ARM64 CI runner: this installs/uninstalls KeyVault.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$X64Msi,
@@ -17,16 +17,16 @@ New-Item -ItemType Directory -Force -Path $LogDirectory | Out-Null
 $logs = (Resolve-Path -LiteralPath $LogDirectory).Path
 $installer = New-Object -ComObject WindowsInstaller.Installer
 $upgradeCode = '{846C6281-F349-4833-9E0E-AAE1C06006A0}'
-$installDirectory = Join-Path $env:ProgramFiles 'Keyguard'
-$shortcut = Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'Keyguard.lnk'
+$installDirectory = Join-Path $env:ProgramFiles 'KeyVault'
+$shortcut = Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'KeyVault.lnk'
 $registrationHelper = (Resolve-Path -LiteralPath $RegistrationFixture).Path
 $startupFixture = $null
-$previousAttestation = $env:KEYGUARD_STARTUP_DISPOSABLE_ACCOUNT
+$previousAttestation = $env:KEYVAULT_STARTUP_DISPOSABLE_ACCOUNT
 $startupOperation = 0
 
 function Initialize-StartupFixture {
     $nonce = [guid]::NewGuid().ToString('N')
-    $identity = "com.artemchep.keyguard.startuptest.$nonce"
+    $identity = "com.mahdiwafy.keyvault.startuptest.$nonce"
     $account = (& whoami).Trim()
     if ($LASTEXITCODE -ne 0 -or -not $account) { throw 'Could not identify the disposable account.' }
     $root = Join-Path $logs "startup-$nonce"
@@ -35,7 +35,7 @@ function Initialize-StartupFixture {
     $config = Join-Path $root 'config.json'
     $configuration = @{
         run_id = $nonce; account = $account; backend = 'windows'; id = $identity
-        launcher = (Join-Path $installDirectory 'Keyguard.exe')
+        launcher = (Join-Path $installDirectory 'KeyVault.exe')
         arguments = @('--launch-at-login')
     } | ConvertTo-Json -Depth 4
     [IO.File]::WriteAllText($config, $configuration, $utf8)
@@ -65,7 +65,7 @@ function Initialize-StartupFixture {
         [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($shell)
     }
     $startupFixture.Hash = (Get-FileHash -LiteralPath $startupFixture.Sentinel).Hash
-    $env:KEYGUARD_STARTUP_DISPOSABLE_ACCOUNT = $account
+    $env:KEYVAULT_STARTUP_DISPOSABLE_ACCOUNT = $account
 }
 
 function Invoke-StartupFixture([string]$Operation) {
@@ -102,7 +102,7 @@ function Assert-StaleStartupAndClean {
     Assert-StartupState 1
 }
 
-function Get-InstalledKeyguard {
+function Get-InstalledKeyVault {
     $products = $installer.RelatedProducts($upgradeCode)
     try {
         # Enumerate the COM StringList through the pipeline. Its Count property
@@ -123,7 +123,7 @@ function Invoke-Msi([string]$Operation, [string]$Package, [string]$Label) {
 }
 
 function Assert-InstalledArm64 {
-    $products = @(Get-InstalledKeyguard)
+    $products = @(Get-InstalledKeyVault)
     if ($products.Count -ne 1 -or $products[0] -ne $script:arm64Product) {
         throw "Expected only the release ARM64 product to be installed; found $products."
     }
@@ -134,7 +134,7 @@ function Assert-InstalledArm64 {
     try {
         if ($target.StringData(1) -ne $script:arm64Product -or
             $installer.ComponentPath($target.StringData(1), $target.StringData(3)) -ne
-                (Join-Path $installDirectory 'Keyguard.exe')) {
+                (Join-Path $installDirectory 'KeyVault.exe')) {
             throw 'Desktop shortcut does not resolve to the installed ARM64 launcher.'
         }
     } finally {
@@ -145,8 +145,8 @@ function Assert-InstalledArm64 {
 }
 
 function Assert-Uninstalled {
-    if (@(Get-InstalledKeyguard).Count -ne 0 -or
-        (Test-Path -LiteralPath (Join-Path $installDirectory 'Keyguard.exe')) -or
+    if (@(Get-InstalledKeyVault).Count -ne 0 -or
+        (Test-Path -LiteralPath (Join-Path $installDirectory 'KeyVault.exe')) -or
         (Test-Path -LiteralPath $shortcut)) {
         throw 'Uninstall left an installed product, launcher, or desktop shortcut.'
     }
@@ -158,8 +158,8 @@ function Assert-Uninstalled {
     }
 }
 
-if (@(Get-InstalledKeyguard).Count -ne 0 -or (Test-Path -LiteralPath $installDirectory)) {
-    throw 'Keyguard already exists on this runner; refusing to run destructive installer tests.'
+if (@(Get-InstalledKeyVault).Count -ne 0 -or (Test-Path -LiteralPath $installDirectory)) {
+    throw 'KeyVault already exists on this runner; refusing to run destructive installer tests.'
 }
 $database = $installer.OpenDatabase((Resolve-Path -LiteralPath $Arm64Msi).Path, 0)
 $view = $database.OpenView('SELECT `Value` FROM `Property` WHERE `Property` = ''ProductCode''')
@@ -172,7 +172,7 @@ foreach ($object in @($record, $view, $database)) {
 # AppDirs stores the vault in LocalAppData and configuration in roaming AppData.
 $sentinelValue = [guid]::NewGuid().ToString()
 $sentinels = @($env:LOCALAPPDATA, $env:APPDATA) | ForEach-Object {
-    $directory = Join-Path $_ 'ArtemChepurnyi/keyguard'
+    $directory = Join-Path $_ 'MahdiWafy/keyvault'
     New-Item -ItemType Directory -Force -Path $directory | Out-Null
     $path = Join-Path $directory 'msi-test-vault-sentinel'
     Set-Content -LiteralPath $path -Value $sentinelValue -NoNewline
@@ -206,14 +206,14 @@ try {
         }
     } finally {
         try {
-            foreach ($product in @(Get-InstalledKeyguard)) {
+            foreach ($product in @(Get-InstalledKeyVault)) {
                 Invoke-Msi '/x' $product 'cleanup'
             }
         } finally {
             if ($startupFixture -and (Test-Path -LiteralPath $startupFixture.Sentinel)) {
                 Remove-Item -LiteralPath $startupFixture.Sentinel
             }
-            $env:KEYGUARD_STARTUP_DISPOSABLE_ACCOUNT = $previousAttestation
+            $env:KEYVAULT_STARTUP_DISPOSABLE_ACCOUNT = $previousAttestation
             [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($installer)
         }
     }

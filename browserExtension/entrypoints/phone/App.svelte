@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { invitationMatrix } from "@keyguard/browser-shared/qr";
+  import { invitationMatrix } from "@keyvault/browser-shared/qr";
   import { onMount } from "svelte";
   import { browser } from "wxt/browser";
-  import type { ShareStatus } from "@keyguard/browser-shared/fill";
+  import type { ShareStatus } from "@keyvault/browser-shared/fill";
   import { t } from "../../src/lib/i18n";
 
   import Icon from "../../src/lib/ui/components/Icon.svelte";

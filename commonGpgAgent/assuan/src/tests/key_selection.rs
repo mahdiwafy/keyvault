@@ -6,7 +6,7 @@ use common_gpg_agent_rust::messages::{
     ipc_request::Request, ipc_response::Response, ErrorCode, ErrorResponse, GpgKey, IpcRequest,
     IpcResponse, ListKeysResponse, PkdecryptResponse, SignHashResponse,
 };
-use keyguard_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
+use keyvault_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
 use prost::Message;
 use std::collections::VecDeque;
 use std::time::Duration;

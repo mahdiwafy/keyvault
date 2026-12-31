@@ -5,14 +5,14 @@ use common_gpg_agent_rust::messages::{
     ipc_request, ipc_response, CallerIdentity, ListKeysRequest, ListKeysResponse, PkdecryptRequest,
     PkdecryptResponse, SignHashRequest, SignHashResponse,
 };
-pub use keyguard_agent_ipc::client::BoxFuture;
-pub use keyguard_agent_ipc::error::IpcError;
+pub use keyvault_agent_ipc::client::BoxFuture;
+pub use keyvault_agent_ipc::error::IpcError;
 use std::sync::Arc;
 
 #[cfg(test)]
 pub(crate) use framed::FramedStream;
 
-/// Carries one protobuf request to the Keyguard app and returns its response.
+/// Carries one protobuf request to the KeyVault app and returns its response.
 /// The transport puts `request` in an envelope and pairs the response to it.
 pub trait IpcTransport: Send + Sync + 'static {
     /// Sends `request` and waits for the response to it. An error that the
@@ -109,7 +109,7 @@ mod framed {
     use super::{BoxFuture, IpcTransport};
     use anyhow::{Context, Result};
     use common_gpg_agent_rust::messages::{ipc_request, ipc_response, IpcRequest, IpcResponse};
-    use keyguard_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
+    use keyvault_agent_ipc::frame::{read_frame, write_frame, MAX_AGENT_FRAME};
     use prost::Message;
     use tokio::io::{AsyncRead, AsyncWrite};
     use tokio::sync::Mutex;

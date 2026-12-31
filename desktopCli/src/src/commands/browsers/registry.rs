@@ -1,4 +1,4 @@
-//! The Windows registry keys that point browsers at Keyguard's manifests,
+//! The Windows registry keys that point browsers at KeyVault's manifests,
 //! behind a trait so the installer runs in tests on any OS.
 use anyhow::Result;
 
@@ -152,7 +152,7 @@ mod windows {
         use windows_sys::Win32::System::Registry::REG_DWORD;
 
         /// The parent of the test's keys, which the first write creates.
-        const TESTS_KEY: &str = "Software\\Keyguard\\Tests";
+        const TESTS_KEY: &str = "Software\\KeyVault\\Tests";
 
         /// Deletes the test's key, then its parent unless another test's key
         /// is in it, even if the test fails.

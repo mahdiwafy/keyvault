@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vaultwarden in Docker, API only, for testing Keyguard. Run it as
+# Vaultwarden in Docker, API only, for testing KeyVault. Run it as
 # `server/bw/bw vaultwarden <command>`. Settings and the image pin come from
 # vaultwarden.env next to this script.
 set -euo pipefail
@@ -7,7 +7,7 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 env_file="$script_dir/vaultwarden.env"
 prog="server/bw/bw vaultwarden"
-label=com.artemchep.keyguard.bw
+label=com.mahdiwafy.keyvault.bw
 
 usage() {
   cat <<USAGE
@@ -61,7 +61,7 @@ check_port() {
 }
 
 container_name() {
-  echo "keyguard-bw-$1"
+  echo "keyvault-bw-$1"
 }
 
 container_exists() {

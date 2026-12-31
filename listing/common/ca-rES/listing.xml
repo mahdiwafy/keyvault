@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Gestiona contrasenyes</string>
     <string name="listing_summary_long">Gestiona les contrasenyes fàcilment</string>
-    <string name="listing_description_title">Keyguard és un gestor de contrasenyes segur i agradable d\'utilitzar. Funciona sense connexió i se sincronitza amb Bitwarden® i KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault és un gestor de contrasenyes segur i agradable d\'utilitzar. Funciona sense connexió i se sincronitza amb Bitwarden® i KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Es pot utilitzar amb qualsevol instal·lació de Bitwarden®. Aquest producte no està associat amb el projecte Bitwarden ni amb Bitwarden, Inc. Bitwarden® és una marca registrada de Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Funcions bàsiques</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Cerca ràpida: Troba un element des de qualsevol app amb una drecera global i copia\'n els valors.</string>
     <string name="listing_description_highlight_watchtower">Watchtower: Detecta contrasenyes filtrades, reutilitzades i febles, comptes afectats per filtracions de dades, manca d\'autenticació de dos factors, webs insegures i elements duplicats o que caduquen.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Desbloqueig: Fes servir la contrasenya de l\'app o un mètode més ràpid, com la biometria, una YubiKey o una clau de seguretat.</string>
     <string name="listing_description_highlight_ssh_agent">Agent SSH: Autentica\'t en servidors i allotjaments Git amb claus SSH que no surten mai de la caixa forta.</string>
-    <string name="listing_description_highlight_gpg_agent">Agent i eines GPG: Signa i desxifra des d\'altres apps o a Keyguard amb claus GPG que no surten mai de la caixa forta.</string>
+    <string name="listing_description_highlight_gpg_agent">Agent i eines GPG: Signa i desxifra des d\'altres apps o a KeyVault amb claus GPG que no surten mai de la caixa forta.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Entorns (beta): Desa variables d\'entorn, com claus API, a la caixa forta i passa-les a eines locals i agents de programació.</string>
     <string name="listing_description_highlight_multiple_accounts">Diversos comptes: Inicia sessió en diversos comptes de Bitwarden i KeePass i consulta\'n els elements en una sola caixa forta.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Importació: Transfereix les contrasenyes de navegadors i altres gestors de contrasenyes.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Intercanvi de credencials: Transfereix contrasenyes i claus d\'accés directament entre Keyguard i altres apps del dispositiu.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Intercanvi de credencials: Transfereix contrasenyes i claus d\'accés directament entre KeyVault i altres apps del dispositiu.</string>
     <string name="listing_description_highlight_export">Exportació: Desa elements i fitxers adjunts en un arxiu ZIP xifrat o una base de dades KeePass.</string>
     <string name="listing_description_highlight_backup">Còpies de seguretat: Desa instantànies versionades de la caixa forta en una carpeta, un servidor WebDAV o emmagatzematge compatible amb S3.</string>
     <string name="listing_description_highlight_attachment_preview">Fitxers adjunts: Puja fitxers a la caixa forta i previsualitza imatges, text i arxius ZIP sense desar-los al disc.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Funcions avançades: Accions en bloc, marcadors de posició de camps i substitucions d\'URL.</string>
     <string name="listing_description_highlight_design">Interfície: Disseny Material You amb temes clar, fosc i negre.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard també està disponible per a Linux, macOS i Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault també està disponible per a Linux, macOS i Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Codi font:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

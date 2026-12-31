@@ -1,14 +1,14 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.koin")
-    id("keyguard.android-library")
+    id("keyvault.quality")
+    id("keyvault.koin")
+    id("keyvault.android-library")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
     alias(libs.plugins.kotlin.plugin.parcelize)
 }
 
 android {
-    namespace = "com.artemchep.keyguard.feature.autofill.keyboard"
+    namespace = "com.mahdiwafy.keyvault.feature.autofill.keyboard"
 }
 
 composeCompiler {

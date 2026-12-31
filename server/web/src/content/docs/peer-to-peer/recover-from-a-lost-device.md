@@ -13,7 +13,7 @@ To protect your peer-to-peer accounts, check each vault separately.
 
 ### Before you begin
 
-- **If Keyguard was unlocked**, change exposed passwords on the affected sites now.
+- **If KeyVault was unlocked**, change exposed passwords on the affected sites now.
   Removing a device can't erase its copy.
 - **If you're a guest**, report the loss and ask the owner to block edits. See
   [Cut off a guest's device](#cut-off-a-guests-device).
@@ -53,7 +53,7 @@ If you still control the old device, see
 6. Select **Continue**, then approve the removal.
 
 Each device stops syncing with the lost device when it receives the report.
-If you own the vault, the report also blocks its new edits. Keyguard syncs
+If you own the vault, the report also blocks its new edits. KeyVault syncs
 first. Edits it doesn't receive can disappear.
 
 To sync a replacement, see [Add a device](/docs/peer-to-peer/vaults/#add-a-device).
@@ -66,7 +66,7 @@ You can still do this after the guest reports the loss or replaces the device.
 1. In **Settings**, open the shared account.
 2. Select the card with the number of people.
 3. In **People**, open the three-dot menu next to the guest's missing device.
-4. Select **Cut off**. Keyguard syncs first.
+4. Select **Cut off**. KeyVault syncs first.
 5. Review the device ID and the latest change shown.
 6. Select **Continue**, then approve the cut-off.
 
@@ -91,7 +91,7 @@ guests. Recovery skips the relay purchase requirement. See [Premium](/docs/premi
 8. Compare the six digits in person or by phone. If any differ, select **No** and stop.
 9. On both devices, select **Yes, they match**.
 10. When **Devices linked** appears, select **Done** on both devices.
-11. Keep Keyguard open and unlocked on both devices until the first sync finishes.
+11. Keep KeyVault open and unlocked on both devices until the first sync finishes.
 
 If recovery stalls, see
 [The new device is waiting for confirmation](/docs/troubleshoot-peer-to-peer-sync/#the-new-device-is-waiting-for-confirmation).

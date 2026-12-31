@@ -21,17 +21,17 @@
         android:networkSecurityConfig="@xml/network_configuration"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Keyguard.Splash"
+        android:theme="@style/Theme.KeyVault.Splash"
         tools:ignore="CredentialDependency,Instantiatable"
         tools:targetApi="tiramisu">
 
         <service
-            android:name="com.artemchep.keyguard.android.sharing.VaultShareService"
+            android:name="com.mahdiwafy.keyvault.android.sharing.VaultShareService"
             android:exported="false"
             android:foregroundServiceType="dataSync"
             android:stopWithTask="true" />
         <receiver
-            android:name="com.artemchep.keyguard.android.sharing.VaultShareStopReceiver"
+            android:name="com.mahdiwafy.keyvault.android.sharing.VaultShareStopReceiver"
             android:exported="false" />
 
         <provider

@@ -1,4 +1,4 @@
-use keyguard_agent_setup::{
+use keyvault_agent_setup::{
     Agent, AgentKind, Conflict, Request, Shell, apply, plan, review_and_apply, undo,
 };
 use std::fs;
@@ -29,7 +29,7 @@ fn plan_is_read_only_and_apply_is_idempotent() {
     ]);
     let first = plan(&env, request.clone()).unwrap();
     assert!(!env.home.join(".ssh").exists());
-    assert!(!env.home.join(".keyguard").exists());
+    assert!(!env.home.join(".keyvault").exists());
     assert_eq!(first.edits.len(), 6);
     apply(&env, &first).unwrap();
     assert!(plan(&env, request).unwrap().edits.is_empty());
@@ -74,7 +74,7 @@ fn undo_preserves_unrelated_edits_and_other_agent_settings() {
     let gpg = Request {
         launcher: None,
         agent: Agent::Gpg {
-            home: env.home.join(".keyguard/gnupg"),
+            home: env.home.join(".keyvault/gnupg"),
         },
         shells: vec![Shell::Zsh],
     };
@@ -120,7 +120,7 @@ fn ssh_configuration_reports_identity_agents_that_take_precedence() {
         ),
         ("IdentityAgent=/other\n", vec![1]),
         (
-            "Host *\n  identityagent \"${HOME}/.keyguard/ssh-agent.sock\"\n",
+            "Host *\n  identityagent \"${HOME}/.keyvault/ssh-agent.sock\"\n",
             vec![2],
         ),
     ] {
@@ -137,7 +137,7 @@ fn ssh_configuration_reports_identity_agents_that_take_precedence() {
                 .starts_with(config)
         );
     }
-    // OpenSSH uses the first value, so lines after Keyguard's block lose.
+    // OpenSSH uses the first value, so lines after KeyVault's block lose.
     let (_dir, env) = fixture();
     apply(&env, &plan(&env, ssh(vec![])).unwrap()).unwrap();
     let path = env.home.join(".ssh/config");
@@ -175,7 +175,7 @@ fn windows_pipe_uses_forward_slashes_in_ssh_configuration() {
     let request = Request {
         launcher: None,
         agent: Agent::Ssh {
-            socket: r"\\.\pipe\keyguard-ssh-agent".into(),
+            socket: r"\\.\pipe\keyvault-ssh-agent".into(),
             host: Some("github.com".into()),
             include: None,
         },
@@ -187,7 +187,7 @@ fn windows_pipe_uses_forward_slashes_in_ssh_configuration() {
             .after
             .as_ref()
             .unwrap()
-            .contains("IdentityAgent \"//./pipe/keyguard-ssh-agent\"")
+            .contains("IdentityAgent \"//./pipe/keyvault-ssh-agent\"")
     );
 }
 
@@ -255,7 +255,7 @@ fn bash_keeps_forwarded_socket_and_quotes_values() {
     let (_dir, env) = fixture();
     let mut request = ssh(vec![Shell::Bash]);
     request.agent = Agent::Ssh {
-        socket: "/tmp/keyguard's agent.sock".into(),
+        socket: "/tmp/keyvault's agent.sock".into(),
         host: None,
         include: None,
     };
@@ -284,7 +284,7 @@ fn bash_keeps_forwarded_socket_and_quotes_values() {
         assert!(output.status.success());
         String::from_utf8(output.stdout).unwrap()
     };
-    assert_eq!(probe(false), "/tmp/keyguard's agent.sock");
+    assert_eq!(probe(false), "/tmp/keyvault's agent.sock");
     assert_eq!(probe(true), "/forwarded");
 }
 
@@ -330,7 +330,7 @@ fn blocks_without_an_undo_record_are_conflicts() {
     let (_dir, env) = fixture();
     apply(&env, &plan(&env, ssh(vec![Shell::Zsh])).unwrap()).unwrap();
     // Dotfiles copied from another computer, without its undo record.
-    fs::remove_file(env.home.join(".keyguard/agent-setup/ssh.json")).unwrap();
+    fs::remove_file(env.home.join(".keyvault/agent-setup/ssh.json")).unwrap();
     let reviewed = plan(&env, ssh(vec![Shell::Zsh])).unwrap();
     assert!(reviewed.edits.is_empty());
     assert_eq!(
@@ -345,14 +345,14 @@ fn blocks_without_an_undo_record_are_conflicts() {
         ]
     );
     assert!(apply(&env, &reviewed).is_err());
-    assert!(!env.home.join(".keyguard/agent-setup/ssh.json").exists());
+    assert!(!env.home.join(".keyvault/agent-setup/ssh.json").exists());
 }
 
 #[cfg(unix)]
 #[test]
 fn termux_launches_without_evaluating_helper_output() {
     let (_dir, mut env) = fixture();
-    let launcher = env.home.join("user's bin/keyguard-android-ssh-agent");
+    let launcher = env.home.join("user's bin/keyvault-android-ssh-agent");
     env.termux_launcher = Some(launcher.clone());
     let mut request = ssh(vec![Shell::Bash, Shell::Fish]);
     request.launcher = Some(launcher.clone());
@@ -361,7 +361,7 @@ fn termux_launches_without_evaluating_helper_output() {
     let fish = plan
         .edits
         .iter()
-        .find(|edit| edit.path.ends_with("keyguard-agents.fish"))
+        .find(|edit| edit.path.ends_with("keyvault-agents.fish"))
         .unwrap()
         .after
         .as_ref()
@@ -483,7 +483,7 @@ fn windows_powershell_profile_has_a_bom_only_for_non_ascii_settings() {
     assert!(
         fs::read_to_string(&profile)
             .unwrap()
-            .starts_with("\u{feff}# Begin Keyguard gpg agent setup")
+            .starts_with("\u{feff}# Begin KeyVault gpg agent setup")
     );
     assert!(plan(&env, gpg("Jürgen")).unwrap().edits.is_empty());
     apply(&env, &undo(&env, AgentKind::Gpg).unwrap()).unwrap();
@@ -512,7 +512,7 @@ fn undo_after_changed_setup_keeps_later_edits_and_other_agents() {
     let gpg = Request {
         launcher: None,
         agent: Agent::Gpg {
-            home: env.home.join(".keyguard/gnupg"),
+            home: env.home.join(".keyvault/gnupg"),
         },
         shells: vec![Shell::Fish],
     };
@@ -532,7 +532,7 @@ fn undo_after_changed_setup_keeps_later_edits_and_other_agents() {
         "\nHost work\n  User me\n"
     );
     let fish =
-        fs::read_to_string(env.home.join(".config/fish/conf.d/keyguard-agents.fish")).unwrap();
+        fs::read_to_string(env.home.join(".config/fish/conf.d/keyvault-agents.fish")).unwrap();
     assert!(fish.contains("GNUPGHOME"));
     assert!(!fish.contains("SSH_AUTH_SOCK"));
 }

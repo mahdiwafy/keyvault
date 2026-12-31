@@ -1,4 +1,4 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.android-gpg-agent")
+    id("keyvault.quality")
+    id("keyvault.android-gpg-agent")
 }

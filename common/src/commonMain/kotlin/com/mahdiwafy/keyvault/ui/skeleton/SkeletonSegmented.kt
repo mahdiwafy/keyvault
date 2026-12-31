@@ -1,0 +1,30 @@
+package com.mahdiwafy.keyvault.ui.skeleton
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import com.mahdiwafy.keyvault.ui.DisabledEmphasisAlpha
+import com.mahdiwafy.keyvault.ui.shimmer.shimmer
+import com.mahdiwafy.keyvault.ui.theme.combineAlpha
+
+@Composable
+fun SkeletonSegmented(
+    modifier: Modifier = Modifier,
+) {
+    val contentColor = LocalContentColor.current
+        .combineAlpha(DisabledEmphasisAlpha)
+    Box(
+        modifier = modifier
+            .shimmer()
+            .height(40.dp)
+            .clip(CircleShape)
+            .background(contentColor),
+    ) {
+    }
+}

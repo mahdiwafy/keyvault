@@ -1,5 +1,5 @@
 [package]
-name = "keyguard-crypto-fuzz"
+name = "keyvault-crypto-fuzz"
 version = "0.0.0"
 edition = "2024"
 rust-version.workspace = true
@@ -15,8 +15,8 @@ undocumented_unsafe_blocks = "deny"
 
 [dependencies]
 base64ct = { version = "=1.8.3", features = ["alloc"] }
-keyguard-crypto-sensitive = { path = "../crates/keyguard-crypto-sensitive" }
-keyguard-crypto-core = { path = "../crates/keyguard-crypto-core", features = ["fuzzing"] }
+keyvault-crypto-sensitive = { path = "../crates/keyvault-crypto-sensitive" }
+keyvault-crypto-core = { path = "../crates/keyvault-crypto-core", features = ["fuzzing"] }
 libfuzzer-sys = "=0.4.13"
 prost = { version = "=0.14.4", default-features = false, features = ["derive", "std"] }
 

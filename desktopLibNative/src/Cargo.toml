@@ -1,15 +1,15 @@
 [package]
-name = "keyguard-lib"
+name = "keyvault-lib"
 version.workspace = true
 edition = "2021"
 rust-version.workspace = true
-description = "Native desktop helper library for Keyguard"
+description = "Native desktop helper library for KeyVault"
 license-file.workspace = true
 repository.workspace = true
 publish = false
 
 [lib]
-name = "keyguard"
+name = "keyvault"
 crate-type = ["cdylib"]
 
 [dependencies]
@@ -18,7 +18,7 @@ zeroize.workspace = true
 
 [target.'cfg(target_os = "macos")'.dependencies]
 jni.workspace = true
-keyguard-ffi = { workspace = true, features = ["jni"] }
+keyvault-ffi = { workspace = true, features = ["jni"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 serde = { workspace = true, features = ["derive"] }
@@ -26,7 +26,7 @@ zbus = { workspace = true, features = ["default-rt", "proxy"] }
 
 [target.'cfg(windows)'.dependencies]
 jni.workspace = true
-keyguard-ffi = { workspace = true, features = ["jni"] }
+keyvault-ffi = { workspace = true, features = ["jni"] }
 subtle.workspace = true
 windows = { workspace = true, features = [
     "Foundation",

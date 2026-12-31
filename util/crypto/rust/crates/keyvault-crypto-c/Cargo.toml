@@ -1,0 +1,28 @@
+[package]
+name = "keyvault-crypto-c"
+description = "Stable C ABI for KeyVault native cryptography"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[features]
+default = ["full"]
+# See the `full` feature of keyvault-crypto-core. The browser extension's Wasm
+# builds without it.
+full = ["keyvault-crypto-core/full"]
+
+[dependencies]
+keyvault-crypto-core = { path = "../keyvault-crypto-core", default-features = false }
+zeroize.workspace = true
+
+[dev-dependencies]
+prost.workspace = true
+
+[lints]
+workspace = true

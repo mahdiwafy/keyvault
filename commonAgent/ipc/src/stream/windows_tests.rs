@@ -1,5 +1,5 @@
 use super::*;
-use keyguard_agent_identity::windows::create_owner_only_pipe;
+use keyvault_agent_identity::windows::create_owner_only_pipe;
 use std::time::Duration;
 use tokio::net::windows::named_pipe::{ClientOptions, NamedPipeClient, NamedPipeServer};
 use windows_sys::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_PIPE_BUSY};
@@ -10,7 +10,7 @@ const BUSY_WAIT: Duration = Duration::from_millis(150);
 fn pipe_path() -> std::path::PathBuf {
     let mut random = [0u8; 16];
     getrandom::fill(&mut random).unwrap();
-    format!(r"\\.\pipe\keyguard-transport-test-{}", hex::encode(random)).into()
+    format!(r"\\.\pipe\keyvault-transport-test-{}", hex::encode(random)).into()
 }
 
 struct BusyPipe {

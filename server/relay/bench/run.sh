@@ -13,7 +13,7 @@
 #   RESTART     for the storm scenario: "graceful" (docker restart) or "kill".
 #   STORM_TIMEOUT_SECS  how long to wait for readiness and again for recovery (default 900).
 #   RESULTS     results root. Default bench/results.
-#   RELAY_IMAGE relay image. Default keyguard-relay:perf, built from server/relay.
+#   RELAY_IMAGE relay image. Default keyvault-relay:perf, built from server/relay.
 #   DATA        relay storage: "volume" (a Docker volume, default) or
 #               "tmpfs:<size>[:<inodes>]" (no fsync cost; size and inode limits for
 #               disk-full runs), or "named:<volume>" (an existing volume, emptied
@@ -33,7 +33,7 @@ relay_dir=$(dirname "$here")
 tier=${TIER:-spark}
 results=${RESULTS:-$here/results}
 out="$results/$name"
-image=${RELAY_IMAGE:-keyguard-relay:perf}
+image=${RELAY_IMAGE:-keyvault-relay:perf}
 network=kg-perf
 subnet=172.30.0.0/16
 storm_timeout=${STORM_TIMEOUT_SECS:-900}
@@ -53,8 +53,8 @@ host_cpus=$(docker info --format '{{.NCPU}}')
 gen_cpus="$cpus-$((host_cpus - 1))"
 
 if [[ -z ${NO_BUILD:-} ]]; then
-  docker build -q --platform linux/arm64 -t keyguard-relay:perf "$relay_dir" >/dev/null
-  docker build -q -t keyguard-relay-loadgen:perf -f "$here/loadgen/Dockerfile" "$here" >/dev/null
+  docker build -q --platform linux/arm64 -t keyvault-relay:perf "$relay_dir" >/dev/null
+  docker build -q -t keyvault-relay-loadgen:perf -f "$here/loadgen/Dockerfile" "$here" >/dev/null
 fi
 docker network inspect $network >/dev/null 2>&1 || docker network create --subnet $subnet $network >/dev/null
 
@@ -159,7 +159,7 @@ if [[ -n ${PROXY:-} ]]; then
   run_step docker run -d --name kg-proxy-sampler --cidfile "$helpers/sampler" \
     --stop-signal SIGINT --network $network --pid host --cgroupns host \
     -v /sys/fs/cgroup:/sys/fs/cgroup:ro -v "$out/proxy:/out" --cpuset-cpus "$gen_cpus" \
-    keyguard-relay-loadgen:perf --pid "$proxy_pid" --out /out sample --secs 100000 --report-secs 3600 >/dev/null
+    keyvault-relay-loadgen:perf --pid "$proxy_pid" --out /out sample --secs 100000 --report-secs 3600 >/dev/null
   relay_url=http://relay.test:7500
   echo "proxy=$PROXY" >> "$out/run.txt"
 fi
@@ -169,7 +169,7 @@ gen=(docker run --name kg-loadgen --cidfile "$helpers/generator"
   -v /sys/fs/cgroup:/sys/fs/cgroup:ro -v "$out:/out"
   --cpuset-cpus "$gen_cpus" --ulimit nofile=1048576:1048576
   --sysctl net.ipv4.ip_local_port_range="1024 65000"
-  keyguard-relay-loadgen:perf
+  keyvault-relay-loadgen:perf
   --relay "$relay_url" --metrics http://kg-relay:7401/metrics --pid "$pid" --out /out "$@")
 
 finish_storm() {

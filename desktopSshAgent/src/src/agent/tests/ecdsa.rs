@@ -4,9 +4,9 @@
 //! ```text
 //! ssh-keygen -q -t ecdsa -b N -N '' -C host -f host_N
 //! ssh-keygen -q -t ecdsa -b N -N '' -C ca -f ca_N
-//! ssh-keygen -q -s ca_N -h -I keyguard-host -n 127.0.0.1,localhost -z 1 host_N.pub
+//! ssh-keygen -q -s ca_N -h -I keyvault-host -n 127.0.0.1,localhost -z 1 host_N.pub
 //! ssh-keygen -q -t ecdsa -b N -N '' -C user -f user_N
-//! ssh-keygen -q -s ca_N -I keyguard-ecdsa-nistpN-user -n test-user -z 3 user_N.pub
+//! ssh-keygen -q -s ca_N -I keyvault-ecdsa-nistpN-user -n test-user -z 3 user_N.pub
 //! ```
 //!
 //! `nistpN/user_key.pub` and `nistpN/user_cert.pub` are `user_N.pub` and
@@ -130,7 +130,7 @@ fn provider(curve: &Curve) -> FakeKeyProvider {
 async fn openssh_host_bindings_are_verified() {
     for curve in &CURVES {
         for details in curve.bindings() {
-            let mut agent = KeyguardAgent::new(FakeKeyProvider::new(vec![]));
+            let mut agent = KeyVaultAgent::new(FakeKeyProvider::new(vec![]));
             let result = agent.extension(captured(details)).await;
             assert!(
                 matches!(result, Ok(None)),
@@ -169,7 +169,7 @@ async fn tampered_bindings_are_rejected() {
 #[tokio::test]
 async fn keys_and_certificates_are_listed() {
     for curve in &CURVES {
-        let mut agent = KeyguardAgent::new(provider(curve));
+        let mut agent = KeyVaultAgent::new(provider(curve));
         let identities = agent.request_identities().await.unwrap();
 
         assert_eq!(identities.len(), 2);

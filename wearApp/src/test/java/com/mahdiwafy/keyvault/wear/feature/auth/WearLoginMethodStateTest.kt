@@ -1,0 +1,147 @@
+package com.mahdiwafy.keyvault.wear.feature.auth
+
+import com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthError
+import com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthPhoneDevice
+import com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthPhoneDiscovery
+import com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthRequestState
+import com.mahdiwafy.keyvault.feature.home.settings.accounts.model.AccountType
+import com.mahdiwafy.keyvault.feature.localization.TextHolder
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.res.addaccount_method_keepass_wear_note
+import com.mahdiwafy.keyvault.res.addaccount_method_phone_cancelled
+import com.mahdiwafy.keyvault.res.addaccount_method_phone_checking
+import com.mahdiwafy.keyvault.res.addaccount_method_phone_error_timeout
+import com.mahdiwafy.keyvault.res.addaccount_method_phone_importing
+import com.mahdiwafy.keyvault.res.addaccount_method_phone_services_unavailable
+import com.mahdiwafy.keyvault.res.addaccount_method_phone_unavailable
+import com.mahdiwafy.keyvault.res.addaccount_method_phone_waiting
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.test.runTest
+import org.junit.Test
+
+class WearLoginMethodStateTest {
+    private val phone = CompanionAuthPhoneDevice("phone", "Phone")
+
+    @Test
+    fun `manual login is usable while discovery is suspended`() = runTest {
+        var manualLoginCount = 0
+        val state = wearLoginMethodStateFlow(
+            accountType = AccountType.BITWARDEN,
+            phoneDiscoveryFlow = flow {
+                emit(CompanionAuthPhoneDiscovery.Loading)
+                awaitCancellation()
+            },
+            onPhoneLoginClick = {},
+            onManualLoginClick = { manualLoginCount++ },
+        ).first()
+
+        assertNull(state.infoText)
+        assertTrue(state.isManualLoginVisible)
+        requireNotNull(state.onManualLoginClick).invoke()
+        assertEquals(1, manualLoginCount)
+        assertFalse(state.isPhoneLoginEnabled)
+        assertEquals(TextHolder.Res(Res.string.addaccount_method_phone_checking), state.phoneStatusText)
+    }
+
+    @Test
+    fun `unavailable services leave manual login usable and explain phone failure`() = runTest {
+        var manualLoginCount = 0
+        val state = wearLoginMethodStateFlow(
+            accountType = AccountType.BITWARDEN,
+            phoneDiscoveryFlow = flowOf(CompanionAuthPhoneDiscovery.Unavailable),
+            onPhoneLoginClick = {},
+            onManualLoginClick = { manualLoginCount++ },
+        ).toList().last()
+
+        requireNotNull(state.onManualLoginClick).invoke()
+        assertEquals(1, manualLoginCount)
+        assertFalse(state.isPhoneLoginEnabled)
+        assertNull(state.onPhoneLoginClick)
+        assertEquals(TextHolder.Res(Res.string.addaccount_method_phone_services_unavailable), state.phoneStatusText)
+    }
+
+    @Test
+    fun `keepass has no manual action while discovery loads or fails`() = runTest {
+        val states = wearLoginMethodStateFlow(
+            accountType = AccountType.KEEPASS,
+            phoneDiscoveryFlow = flowOf(
+                CompanionAuthPhoneDiscovery.Loading,
+                CompanionAuthPhoneDiscovery.Unavailable,
+            ),
+            onPhoneLoginClick = {},
+            onManualLoginClick = { error("KeePass cannot use manual login") },
+        ).toList()
+
+        states.forEach { state ->
+            assertFalse(state.isManualLoginVisible)
+            assertNull(state.onManualLoginClick)
+            assertEquals(TextHolder.Res(Res.string.addaccount_method_keepass_wear_note), state.infoText)
+        }
+    }
+
+    @Test
+    fun `phone connectivity updates preserve manual login`() = runTest {
+        val states = wearLoginMethodStateFlow(
+            accountType = AccountType.BITWARDEN,
+            phoneDiscoveryFlow = flowOf(
+                CompanionAuthPhoneDiscovery.Ready(listOf(phone)),
+                CompanionAuthPhoneDiscovery.Ready(emptyList()),
+            ),
+            onPhoneLoginClick = {},
+            onManualLoginClick = {},
+        ).toList()
+
+        assertEquals(listOf(true, false), states.map { it.isPhoneLoginEnabled })
+        assertTrue(states.all { it.onManualLoginClick != null })
+        assertEquals(TextHolder.Res(Res.string.addaccount_method_phone_unavailable), states.last().phoneStatusText)
+    }
+
+    @Test
+    fun `phone status text reflects availability and request state`() {
+        assertEquals(
+            TextHolder.Res(Res.string.addaccount_method_phone_waiting),
+            phoneStatusTextOf(
+                phoneDiscovery = CompanionAuthPhoneDiscovery.Ready(listOf(phone)),
+                requestState = CompanionAuthRequestState.WaitingForPhone,
+            ),
+        )
+        assertEquals(
+            TextHolder.Res(Res.string.addaccount_method_phone_importing),
+            phoneStatusTextOf(
+                phoneDiscovery = CompanionAuthPhoneDiscovery.Ready(listOf(phone)),
+                requestState = CompanionAuthRequestState.Importing,
+            ),
+        )
+        assertEquals(
+            TextHolder.Res(Res.string.addaccount_method_phone_unavailable),
+            phoneStatusTextOf(
+                phoneDiscovery = CompanionAuthPhoneDiscovery.Ready(emptyList()),
+                requestState = null,
+            ),
+        )
+        assertEquals(
+            TextHolder.Res(Res.string.addaccount_method_phone_error_timeout),
+            phoneStatusTextOf(
+                phoneDiscovery = CompanionAuthPhoneDiscovery.Ready(listOf(phone)),
+                requestState = CompanionAuthRequestState.Failed(
+                    error = CompanionAuthError.TIMEOUT,
+                ),
+            ),
+        )
+        assertEquals(
+            TextHolder.Res(Res.string.addaccount_method_phone_cancelled),
+            phoneStatusTextOf(
+                phoneDiscovery = CompanionAuthPhoneDiscovery.Ready(listOf(phone)),
+                requestState = CompanionAuthRequestState.Cancelled,
+            ),
+        )
+    }
+}

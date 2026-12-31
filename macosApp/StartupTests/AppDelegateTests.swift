@@ -1,9 +1,9 @@
 import AppKit
-import KeyguardShared
-import KeyguardUI
+import KeyVaultShared
+import KeyVaultUI
 import XCTest
 import SwiftUI
-@testable import KeyguardStartupHost
+@testable import KeyVaultStartupHost
 
 @MainActor
 final class AppDelegateTests: XCTestCase {
@@ -41,7 +41,7 @@ final class AppDelegateTests: XCTestCase {
     }
 
     func testOtherFlavorRequestWaitsForOwnershipCoalescesAndThenReopens() async {
-        let group = "keyguard.startup.test.\(UUID())"
+        let group = "keyvault.startup.test.\(UUID())"
         var acquisition: CheckedContinuation<(any AppProcessInstance)?, any Error>?
         var opens = 0
         var delivered = 0
@@ -71,7 +71,7 @@ final class AppDelegateTests: XCTestCase {
     }
 
     func testFailedProcessWithoutOwnershipNeverOpensForAnotherProcessActivation() async {
-        let group = "keyguard.startup.test.\(UUID())"
+        let group = "keyvault.startup.test.\(UUID())"
         var acquisition: CheckedContinuation<(any AppProcessInstance)?, any Error>?
         var opens = 0
         var delivered = 0
@@ -104,7 +104,7 @@ final class AppDelegateTests: XCTestCase {
 
     func testUserLaunchedSecondaryActivatesOtherFlavorAndBackgroundStaysQuiet() async {
         for (arguments, requests) in [([String](), 1), (["--background"], 0)] {
-            let group = "keyguard.startup.test.\(UUID())"
+            let group = "keyvault.startup.test.\(UUID())"
             var received = 0
             var exits = 0
             var starts = 0
@@ -113,7 +113,7 @@ final class AppDelegateTests: XCTestCase {
             var services = isolatedServices()
             services.arguments = arguments
             services.appGroup = group
-            services.siblingBundleIdentifier = "com.artemchep.keyguard.startuptest.sibling"
+            services.siblingBundleIdentifier = "com.mahdiwafy.keyvault.startuptest.sibling"
             services.acquireInstance = { _ in nil }
             services.startCore = { _ in starts += 1 }
             services.awaitSiblingActivation = { events.append("await \($0)") }
@@ -129,7 +129,7 @@ final class AppDelegateTests: XCTestCase {
             XCTAssertEqual(received, requests)
             XCTAssertEqual(starts, 0)
             // Only a user launch waits for the owner to take focus before exiting.
-            let waits = requests > 0 ? ["await com.artemchep.keyguard.startuptest.sibling"] : []
+            let waits = requests > 0 ? ["await com.mahdiwafy.keyvault.startuptest.sibling"] : []
             XCTAssertEqual(events, waits + ["exit"])
             delegate.applicationWillTerminate(notification())
             withExtendedLifetime(owner) {}
@@ -214,7 +214,7 @@ final class AppDelegateTests: XCTestCase {
     }
 
     func testPendingActivationOpensOnceAfterFailedAcquisitionIsRetried() async {
-        let group = "keyguard.startup.test.\(UUID())"
+        let group = "keyvault.startup.test.\(UUID())"
         var acquisition: CheckedContinuation<(any AppProcessInstance)?, any Error>?
         var attempts = 0
         var starts = 0

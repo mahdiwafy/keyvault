@@ -1,6 +1,6 @@
 #![no_main]
 
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     PROTOCOL_VERSION,
     protocol::{
         NativeRequest, NativeResponse, NativeStreamOpenRequest,
@@ -15,16 +15,16 @@ use prost::Message;
 const MAX_FUZZ_INPUT_BYTES: usize = 256 * 1024;
 const REFERENCE_TIME: u64 = 1_783_944_100;
 const PUBLIC_KEY: &[u8] =
-    include_bytes!("../../crates/keyguard-crypto-core/tests/fixtures/openpgp/cv25519-public.asc");
+    include_bytes!("../../crates/keyvault-crypto-core/tests/fixtures/openpgp/cv25519-public.asc");
 const SECRET_KEY: &[u8] =
-    include_bytes!("../../crates/keyguard-crypto-core/tests/fixtures/openpgp/cv25519-secret.asc");
+    include_bytes!("../../crates/keyvault-crypto-core/tests/fixtures/openpgp/cv25519-secret.asc");
 const DETACHED_BODY: &[u8] =
-    include_bytes!("../../crates/keyguard-crypto-core/tests/fixtures/openpgp/detached-body.txt");
+    include_bytes!("../../crates/keyvault-crypto-core/tests/fixtures/openpgp/detached-body.txt");
 const DETACHED_SIGNATURE: &[u8] = include_bytes!(
-    "../../crates/keyguard-crypto-core/tests/fixtures/openpgp/detached-signature.asc"
+    "../../crates/keyvault-crypto-core/tests/fixtures/openpgp/detached-signature.asc"
 );
 const CLEAR_SIGNED: &[u8] =
-    include_bytes!("../../crates/keyguard-crypto-core/tests/fixtures/openpgp/clear-signed.asc");
+    include_bytes!("../../crates/keyvault-crypto-core/tests/fixtures/openpgp/clear-signed.asc");
 
 fuzz_target!(|input: &[u8]| {
     let input = &input[..input.len().min(MAX_FUZZ_INPUT_BYTES)];
@@ -149,8 +149,8 @@ fn call(operation: native_request::Operation) {
         protocol_version: PROTOCOL_VERSION,
         operation: Some(operation),
     };
-    let response = keyguard_crypto_core::call(&request.encode_to_vec());
-    assert!(response.len() <= keyguard_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
+    let response = keyvault_crypto_core::call(&request.encode_to_vec());
+    assert!(response.len() <= keyvault_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
 }
 
 fn fuzz_stream(operation: native_stream_open_request::Operation, content: Vec<u8>) {
@@ -158,7 +158,7 @@ fn fuzz_stream(operation: native_stream_open_request::Operation, content: Vec<u8
         protocol_version: PROTOCOL_VERSION,
         operation: Some(operation),
     };
-    let response = keyguard_crypto_core::stream_open(&request.encode_to_vec());
+    let response = keyvault_crypto_core::stream_open(&request.encode_to_vec());
     let Ok(response) = NativeResponse::decode(response.as_slice()) else {
         return;
     };
@@ -166,11 +166,11 @@ fn fuzz_stream(operation: native_stream_open_request::Operation, content: Vec<u8
         return;
     };
 
-    for chunk in content.chunks(keyguard_crypto_core::MAX_STREAM_CHUNK_BYTES) {
-        let response = keyguard_crypto_core::stream_update(handle, chunk);
-        assert!(response.len() <= keyguard_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
+    for chunk in content.chunks(keyvault_crypto_core::MAX_STREAM_CHUNK_BYTES) {
+        let response = keyvault_crypto_core::stream_update(handle, chunk);
+        assert!(response.len() <= keyvault_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
     }
-    let response = keyguard_crypto_core::stream_finish(handle);
-    assert!(response.len() <= keyguard_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
-    let _ = keyguard_crypto_core::stream_close(handle);
+    let response = keyvault_crypto_core::stream_finish(handle);
+    assert!(response.len() <= keyvault_crypto_core::MAX_CONTROL_ENVELOPE_BYTES);
+    let _ = keyvault_crypto_core::stream_close(handle);
 }

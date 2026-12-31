@@ -4,7 +4,7 @@ import XCTest
 /// direct database writes. The host broker binds only to loopback.
 final class NativeE2e: XCTestCase {
     private let broker = "http://127.0.0.1:8233"
-    private var app = XCUIApplication(bundleIdentifier: "com.artemchep.keyguard.ios.e2e")
+    private var app = XCUIApplication(bundleIdentifier: "com.mahdiwafy.keyvault.ios.e2e")
     @MainActor private var storeKitFixture: StoreKitFixture?
 
     @MainActor

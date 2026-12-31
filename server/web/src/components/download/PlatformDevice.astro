@@ -22,23 +22,23 @@ const sizes = hero ? '(min-width: 1152px) 520px, (min-width: 768px) 45vw, 75vw' 
 {id === 'android' && hero ? (
   <div class="relative mx-auto flex aspect-[1.55] w-[92%] items-center">
     <div class="w-[92%]">
-      <TabletFrame src={tablet} alt="Keyguard on an Android tablet" sizes={sizes} />
+      <TabletFrame src={tablet} alt="KeyVault on an Android tablet" sizes={sizes} />
     </div>
     <div class="absolute right-0 bottom-0 w-[26%]">
-      <PhoneFrame src={phone} alt="Keyguard on an Android phone" sizes="(min-width: 768px) 135px, 20vw" />
+      <PhoneFrame src={phone} alt="KeyVault on an Android phone" sizes="(min-width: 768px) 135px, 20vw" />
     </div>
   </div>
 ) : id === 'android' ? (
   <div class="w-40"><PhoneFrame src={phone} /></div>
 ) : id === 'wear-os' ? (
   <div class={hero ? 'mx-auto w-28 sm:w-40 lg:w-44' : 'w-44'}>
-    <WatchFrame src={watch} sizes="176px" alt="Keyguard on a Wear OS watch" />
+    <WatchFrame src={watch} sizes="176px" alt="KeyVault on a Wear OS watch" />
   </div>
 ) : (
   <LaptopFrame
     variant={id === 'linux' || id === 'windows' ? id : 'mac'}
     src={id === 'browser' ? browser : desktop}
-    alt={id === 'browser' ? 'The Keyguard browser extension filling a login' : `Keyguard on ${platform.name}`}
+    alt={id === 'browser' ? 'The KeyVault browser extension filling a login' : `KeyVault on ${platform.name}`}
     sizes={sizes}
   />
 )}

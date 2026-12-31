@@ -1,6 +1,6 @@
 ---
 title: Behavior settings
-description: "Startup, window, link and input settings that change how Keyguard behaves."
+description: "Startup, window, link and input settings that change how KeyVault behaves."
 section: reference
 type: reference
 order: 70
@@ -13,14 +13,14 @@ shows them.
 
 ## Startup
 
-### Launch Keyguard at login
+### Launch KeyVault at login
 
-Starts Keyguard when you sign in. Linux, macOS and Windows only.
+Starts KeyVault when you sign in. Linux, macOS and Windows only.
 
 ### Start in background at login
 
-Keeps the main window closed when Keyguard starts at login. Shown once
-**Launch Keyguard at login** is on.
+Keeps the main window closed when KeyVault starts at login. Shown once
+**Launch KeyVault at login** is on.
 
 ## Window
 
@@ -30,9 +30,9 @@ Minimizes the window after you copy a value. Linux, macOS and Windows only.
 
 ### Close to system tray
 
-Closing the window keeps Keyguard running in the system tray.
+Closing the window keeps KeyVault running in the system tray.
 On Linux, the tray must support StatusNotifierItem. Without one, closing the
-window quits Keyguard. Linux, macOS and Windows only.
+window quits KeyVault. Linux, macOS and Windows only.
 
 ## Links and screen
 

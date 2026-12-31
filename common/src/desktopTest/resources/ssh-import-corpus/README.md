@@ -47,19 +47,19 @@ from the checked-in test-only generator.
 
 OpenSSH fixtures originate in the repository's pinned, patched `ssh-key`
 0.6.7 test corpus at
-`thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples`. The
+`thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples`. The
 encrypted RSA case is a fixed `ssh-keygen` AES-256-CTR conversion of that
 upstream RSA key. Its test passphrase is `hunter42`. The
 `id_mldsa44_ed25519*` keys come from the same corpus and were generated with
 OpenSSH 10.6p1 `ssh-keygen -t mldsa44-ed25519`; the AES-256-CTR copy uses the
-passphrase `keyguard`.
+passphrase `keyvault`.
 
-The ECDSA rows whose provenance is `keyguard-crypto-core-ssh-ecdsa` are
+The ECDSA rows whose provenance is `keyvault-crypto-core-ssh-ecdsa` are
 verbatim copies from
-`util/crypto/rust/crates/keyguard-crypto-core/tests/fixtures/ssh-ecdsa`,
+`util/crypto/rust/crates/keyvault-crypto-core/tests/fixtures/ssh-ecdsa`,
 renamed to this layout. Its README records the OpenSSH 10.6p1, OpenSSL 4.1.0
 and PuTTY 0.85 commands that generated them. Their passphrase is
-`keyguard-test`. The ECDSA goldens come from `ssh-keygen -y` and
+`keyvault-test`. The ECDSA goldens come from `ssh-keygen -y` and
 `ssh-keygen -l -E sha256` (OpenSSH_10.6p1), and from
 `puttygen -O public-openssh` (PuTTY 0.85) for the upstream PPK file.
 

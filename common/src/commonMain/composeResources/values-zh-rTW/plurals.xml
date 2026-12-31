@@ -246,16 +246,16 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 個附件</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="other">顯示前 <xliff:g id="count" example="50">%1$d</xliff:g> 筆登入資料。開啟 Keyguard 以查看其餘項目。</item>
+        <item quantity="other">顯示前 <xliff:g id="count" example="50">%1$d</xliff:g> 筆登入資料。開啟 KeyVault 以查看其餘項目。</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="other">顯示前 <xliff:g id="count" example="20">%1$d</xliff:g> 筆登入資料。輸入更多字詞以縮小搜尋範圍。</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="other">在 Keyguard 桌面應用程式中，選取「設定 → 自動填充 → 瀏覽器擴充功能」中的「透過 WebSocket 配對」。然後在 <xliff:g id="count" example="5">%1$d</xliff:g> 分鐘內於此處配對。</item>
+        <item quantity="other">在 KeyVault 桌面應用程式中，選取「設定 → 自動填充 → 瀏覽器擴充功能」中的「透過 WebSocket 配對」。然後在 <xliff:g id="count" example="5">%1$d</xliff:g> 分鐘內於此處配對。</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="other">解鎖 Keyguard，並選取「設定 → 自動填充 → 瀏覽器擴充功能」中的「透過 WebSocket 配對」。然後在 <xliff:g id="count" example="5">%1$d</xliff:g> 分鐘內於此處選取「驗證」。</item>
+        <item quantity="other">解鎖 KeyVault，並選取「設定 → 自動填充 → 瀏覽器擴充功能」中的「透過 WebSocket 配對」。然後在 <xliff:g id="count" example="5">%1$d</xliff:g> 分鐘內於此處選取「驗證」。</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 個已配對的瀏覽器</item>
@@ -301,7 +301,7 @@
         <item quantity="other">已掃描 <xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> 個 QR 碼</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="other">已略過 <xliff:g id="number">%1$d</xliff:g> 個帳戶：Keyguard 無法產生其驗證碼。</item>
+        <item quantity="other">已略過 <xliff:g id="number">%1$d</xliff:g> 個帳戶：KeyVault 無法產生其驗證碼。</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="other">建立 <xliff:g id="number">%1$d</xliff:g> 個新項目。</item>
@@ -384,7 +384,7 @@
     <plurals name="native_sync_mailbox_refused_plural">
         <item quantity="other">已拒絕 <xliff:g id="count" example="2">%1$d</xliff:g> 則</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 則留待較新版本處理</item>
     </plurals>

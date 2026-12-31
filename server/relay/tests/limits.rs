@@ -6,8 +6,8 @@ use std::time::Duration;
 
 use common::*;
 use futures_util::{SinkExt, StreamExt};
-use keyguard_relay::config::Timeouts;
-use keyguard_relay::{Config, MAX_FRAME_BYTES};
+use keyvault_relay::config::Timeouts;
+use keyvault_relay::{Config, MAX_FRAME_BYTES};
 use serde_json::json;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
@@ -166,15 +166,15 @@ async fn unsolicited_pongs_share_the_message_budget_and_are_counted_once() {
     assert!(started.elapsed() >= Duration::from_millis(1800));
     let metrics = relay.metrics().await;
     assert_eq!(
-        metrics.metric("keyguard_relay_websocket_received_control_frames_total{type=\"pong\"}"),
+        metrics.metric("keyvault_relay_websocket_received_control_frames_total{type=\"pong\"}"),
         2.0
     );
     assert_eq!(
-        metrics.metric("keyguard_relay_websocket_received_control_bytes_total{type=\"pong\"}"),
+        metrics.metric("keyvault_relay_websocket_received_control_bytes_total{type=\"pong\"}"),
         8.0
     );
     assert_eq!(
-        metrics.metric("keyguard_relay_websocket_heartbeat_replies_total"),
+        metrics.metric("keyvault_relay_websocket_heartbeat_replies_total"),
         0.0
     );
 }
@@ -202,7 +202,7 @@ async fn a_heartbeat_reply_is_free_once_and_its_replay_is_charged() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_websocket_heartbeat_replies_total")
+            .metric("keyvault_relay_websocket_heartbeat_replies_total")
             >= 1.0
     );
 }
@@ -295,7 +295,7 @@ async fn silent_sockets_are_closed_when_idle() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_websocket_closes_total{reason=\"idle\"}"),
+            .metric("keyvault_relay_websocket_closes_total{reason=\"idle\"}"),
         1.0
     );
 }
@@ -386,7 +386,7 @@ async fn frames_over_the_egress_budget_wait_for_it() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_rate_limits_total{reason=\"egress\"}"),
+            .metric("keyvault_relay_rate_limits_total{reason=\"egress\"}"),
         1.0
     );
 }
@@ -429,11 +429,11 @@ async fn frames_that_wait_too_long_are_dropped() {
     assert_eq!(recv_json(&mut a).await, json!({ "t": "pong" }));
     let metrics = relay.metrics().await;
     assert_eq!(
-        metrics.metric("keyguard_relay_rate_limits_total{reason=\"egress\"}"),
+        metrics.metric("keyvault_relay_rate_limits_total{reason=\"egress\"}"),
         1.0
     );
     assert_eq!(
-        metrics.metric("keyguard_relay_websocket_sent_bytes_total{format=\"binary\"}"),
+        metrics.metric("keyvault_relay_websocket_sent_bytes_total{format=\"binary\"}"),
         forward_frame(1, &b.peer, &payload).len() as f64
     );
 }
@@ -615,7 +615,7 @@ async fn room_count_is_capped() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_rate_limits_total{reason=\"rooms\"}"),
+            .metric("keyvault_relay_rate_limits_total{reason=\"rooms\"}"),
         1.0
     );
 }
@@ -655,7 +655,7 @@ async fn rooms_per_address_are_capped() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_rate_limits_total{reason=\"address_rooms\"}"),
+            .metric("keyvault_relay_rate_limits_total{reason=\"address_rooms\"}"),
         3.0
     );
 }
@@ -683,7 +683,7 @@ async fn connections_per_ipv6_network_are_capped() {
     let _other = relay.connect_from("2001:db8:2::1").await;
     assert_eq!(
         relay.metrics().await.metric(
-            "keyguard_relay_connection_refusals_total{transport=\"websocket\",reason=\"per_network\"}"
+            "keyvault_relay_connection_refusals_total{transport=\"websocket\",reason=\"per_network\"}"
         ),
         1.0
     );
@@ -723,7 +723,7 @@ async fn rooms_per_ipv6_network_are_capped() {
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_rate_limits_total{reason=\"network_rooms\"}"),
+            .metric("keyvault_relay_rate_limits_total{reason=\"network_rooms\"}"),
         1.0
     );
 }
@@ -745,13 +745,13 @@ async fn a_non_reading_ping_client_is_disconnected() {
     let (_reader, writer) = flood_non_reading_client(client.socket).await;
     // The writer timeout must act before the next server heartbeat.
     relay
-        .wait_for_metric("keyguard_relay_websocket_connections", 0.0)
+        .wait_for_metric("keyvault_relay_websocket_connections", 0.0)
         .await;
     assert_eq!(
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_websocket_send_failures_total{reason=\"timeout\"}"),
+            .metric("keyvault_relay_websocket_send_failures_total{reason=\"timeout\"}"),
         1.0
     );
     writer.abort();
@@ -786,27 +786,27 @@ async fn a_client_that_stops_reading_is_closed_once_its_queued_bytes_overflow() 
     }
     relay
         .wait_for_metric(
-            "keyguard_relay_websocket_queue_overflows_total{reason=\"bytes\"}",
+            "keyvault_relay_websocket_queue_overflows_total{reason=\"bytes\"}",
             1.0,
         )
         .await;
     // Its frames are dropped at once, and it is gone.
     relay
-        .wait_for_metric("keyguard_relay_queued_bytes", 0.0)
+        .wait_for_metric("keyvault_relay_queued_bytes", 0.0)
         .await;
     relay.wait_for_metrics(1, 1).await;
     assert_eq!(
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_websocket_closes_total{reason=\"slow_consumer\"}"),
+            .metric("keyvault_relay_websocket_closes_total{reason=\"slow_consumer\"}"),
         1.0
     );
     assert_eq!(
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_websocket_send_failures_total{reason=\"timeout\"}"),
+            .metric("keyvault_relay_websocket_send_failures_total{reason=\"timeout\"}"),
         0.0
     );
     // The sender stays, and sees the leave.

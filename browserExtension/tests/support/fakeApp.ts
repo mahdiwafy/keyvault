@@ -1,24 +1,24 @@
-// A stand-in for the Keyguard app's side of the protocol: a Noise XX responder
+// A stand-in for the KeyVault app's side of the protocol: a Noise XX responder
 // through the same Wasm, with the pairing code derived independently with
 // node:crypto, that answers with the shapes in the protocol snapshots. Plus a fake
 // native messaging port and host, and their WebSocket twins.
-import { NoisePattern } from "@keyguard/browser-shared/noise";
+import { NoisePattern } from "@keyvault/browser-shared/noise";
 import nodeCrypto from "node:crypto";
-import type { NativeCryptoNoise, NoiseHandshake, NoiseKeyPair, NoiseTransport } from "@keyguard/browser-shared/noise";
+import type { NativeCryptoNoise, NoiseHandshake, NoiseKeyPair, NoiseTransport } from "@keyvault/browser-shared/noise";
 import type { NativePort } from "../../src/lib/native/connection";
 import { fragmentMessage, Reassembler, type JsonObject } from "../../src/lib/protocol/framing";
 import type { VaultState } from "../../src/lib/protocol/messages";
 import { ProtocolError } from "../../src/lib/protocol/session";
 import type { WebSocketLike } from "../../src/lib/transport/webSocket";
-import { concatBytes, fromBase64, toBase64, toHex, utf8 } from "@keyguard/browser-shared/bytes";
+import { concatBytes, fromBase64, toBase64, toHex, utf8 } from "@keyvault/browser-shared/bytes";
 import { exchanges, responseFields } from "./fixtures";
 
 // The wire values (protocol/README.md §2), pinned independently of the
 // extension's, like the pairing code: a change there fails the handshake.
 const SUITE_ID = 0x03;
 const SIGNED_SUITE_ID = 0x06;
-const PROLOGUE_PREFIX = "keyguard-browser/v1\n";
-const SIGNED_PROLOGUE_PREFIX = "keyguard-browser/v3\n";
+const PROLOGUE_PREFIX = "keyvault-browser/v1\n";
+const SIGNED_PROLOGUE_PREFIX = "keyvault-browser/v3\n";
 
 export type Reply = JsonObject | { error: string };
 /** `undefined`, now or later, falls through to the defaults. */
@@ -65,8 +65,8 @@ export function nodePairingCode(input: {
   const info = Buffer.concat([
     Buffer.from(
       input.authorize === true
-        ? "keyguard-browser-authorize-sas/v1"
-        : "keyguard-browser-" + (input.purpose ?? "") + "sas/v1",
+        ? "keyvault-browser-authorize-sas/v1"
+        : "keyvault-browser-" + (input.purpose ?? "") + "sas/v1",
     ),
     first!,
     second!,
@@ -205,7 +205,7 @@ export class FakeApp {
           .createHash("sha256")
           .update(
             Buffer.concat([
-              Buffer.from("keyguard-browser-identity/v1\n"),
+              Buffer.from("keyvault-browser-identity/v1\n"),
               Buffer.from([this.suiteId, 2, ws ? 1 : 0, 0, origin.length]),
               Buffer.from(origin),
               this.handshakeHash!,
@@ -220,7 +220,7 @@ export class FakeApp {
           .digest();
         const proof = nodeCrypto.sign(
           null,
-          Buffer.concat([Buffer.from("keyguard-browser-proof/v1\n\x00"), this.handshakeHash]),
+          Buffer.concat([Buffer.from("keyvault-browser-proof/v1\n\x00"), this.handshakeHash]),
           signer,
         );
         if (this.options.corruptProof) proof[0] = proof[0]! ^ 1;
@@ -229,7 +229,7 @@ export class FakeApp {
         return;
       }
       case "proof": {
-        const message = Buffer.concat([Buffer.from("keyguard-browser-proof/v1\n\x01"), this.handshakeHash!]);
+        const message = Buffer.concat([Buffer.from("keyvault-browser-proof/v1\n\x01"), this.handshakeHash!]);
         if (!nodeCrypto.verify(null, message, this.peerIdentity!, this.transport!.readMessage(frame)))
           throw new Error("Wrong extension signature");
         this.stage = "transport";
@@ -382,8 +382,8 @@ export class FakeApp {
     this[purpose] = null;
     const authorize = purpose === "authorization";
     const domain = authorize
-      ? "keyguard-browser-authorize-commit/v1\n"
-      : "keyguard-browser-" + this.identityPurpose + "commit/v1\n";
+      ? "keyvault-browser-authorize-commit/v1\n"
+      : "keyvault-browser-" + this.identityPurpose + "commit/v1\n";
     const expected = nodeCrypto
       .createHash("sha256")
       .update(Buffer.concat([Buffer.from(domain), extensionNonce]))

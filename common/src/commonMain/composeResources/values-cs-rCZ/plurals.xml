@@ -489,10 +489,10 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> příloh</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Zobrazeno prvních <xliff:g id="count" example="1">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření Keyguardu.</item>
-        <item quantity="few">Zobrazeno prvních <xliff:g id="count" example="50">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření Keyguardu.</item>
-        <item quantity="many">Zobrazeno prvních <xliff:g id="count" example="50">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření Keyguardu.</item>
-        <item quantity="other">Zobrazeno prvních <xliff:g id="count" example="50">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření Keyguardu.</item>
+        <item quantity="one">Zobrazeno prvních <xliff:g id="count" example="1">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření KeyVaultu.</item>
+        <item quantity="few">Zobrazeno prvních <xliff:g id="count" example="50">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření KeyVaultu.</item>
+        <item quantity="many">Zobrazeno prvních <xliff:g id="count" example="50">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření KeyVaultu.</item>
+        <item quantity="other">Zobrazeno prvních <xliff:g id="count" example="50">%1$d</xliff:g> přihlášení. Zbytek uvidíte po otevření KeyVaultu.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Zobrazeno prvních <xliff:g id="count" example="1">%1$d</xliff:g> přihlášení. Zúžit hledání můžete zadáním dalších znaků.</item>
@@ -501,16 +501,16 @@
         <item quantity="other">Zobrazeno prvních <xliff:g id="count" example="20">%1$d</xliff:g> přihlášení. Zúžit hledání můžete zadáním dalších znaků.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">V desktopové aplikaci Keyguard vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="1">%1$d</xliff:g> min.</item>
-        <item quantity="few">V desktopové aplikaci Keyguard vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
-        <item quantity="many">V desktopové aplikaci Keyguard vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
-        <item quantity="other">V desktopové aplikaci Keyguard vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
+        <item quantity="one">V desktopové aplikaci KeyVault vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="1">%1$d</xliff:g> min.</item>
+        <item quantity="few">V desktopové aplikaci KeyVault vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
+        <item quantity="many">V desktopové aplikaci KeyVault vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
+        <item quantity="other">V desktopové aplikaci KeyVault vyberte Spárovat přes WebSocket v nabídce Nastavení → Automatické vyplňování → Rozšíření prohlížeče. Poté se zde spárujte do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Odemkněte Keyguard a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="1">%1$d</xliff:g> min.</item>
-        <item quantity="few">Odemkněte Keyguard a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
-        <item quantity="many">Odemkněte Keyguard a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
-        <item quantity="other">Odemkněte Keyguard a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
+        <item quantity="one">Odemkněte KeyVault a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="1">%1$d</xliff:g> min.</item>
+        <item quantity="few">Odemkněte KeyVault a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
+        <item quantity="many">Odemkněte KeyVault a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
+        <item quantity="other">Odemkněte KeyVault a v Nastavení → Automatické vyplňování → Rozšíření prohlížeče vyberte Spárovat přes WebSocket. Poté zde vyberte Ověřit do <xliff:g id="count" example="5">%1$d</xliff:g> min.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> spárovaný prohlížeč</item>
@@ -598,10 +598,10 @@
         <item quantity="other">Naskenováno QR kódů: <xliff:g id="scanned">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Přeskočen <xliff:g id="number" example="1">%1$d</xliff:g> účet: Keyguard nedokáže generovat jeho kódy.</item>
-        <item quantity="few">Přeskočeno <xliff:g id="number">%1$d</xliff:g> účty: Keyguard nedokáže generovat jejich kódy.</item>
-        <item quantity="many">Přeskočeno <xliff:g id="number">%1$d</xliff:g> účtu: Keyguard nedokáže generovat jeho kódy.</item>
-        <item quantity="other">Přeskočeno <xliff:g id="number">%1$d</xliff:g> účtů: Keyguard nedokáže generovat jejich kódy.</item>
+        <item quantity="one">Přeskočen <xliff:g id="number" example="1">%1$d</xliff:g> účet: KeyVault nedokáže generovat jeho kódy.</item>
+        <item quantity="few">Přeskočeno <xliff:g id="number">%1$d</xliff:g> účty: KeyVault nedokáže generovat jejich kódy.</item>
+        <item quantity="many">Přeskočeno <xliff:g id="number">%1$d</xliff:g> účtu: KeyVault nedokáže generovat jeho kódy.</item>
+        <item quantity="other">Přeskočeno <xliff:g id="number">%1$d</xliff:g> účtů: KeyVault nedokáže generovat jejich kódy.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Vytvořit <xliff:g id="number" example="1">%1$d</xliff:g> novou položku.</item>
@@ -750,12 +750,12 @@
         <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> odmítnuté zprávy</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> odmítnutých zpráv</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
-        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> zpráva ponechána pro novější verzi Keyguard</item>
-        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> zprávy ponechány pro novější verzi Keyguard</item>
-        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> zprávy ponecháno pro novější verzi Keyguard</item>
-        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> zpráv ponecháno pro novější verzi Keyguard</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> zpráva ponechána pro novější verzi KeyVault</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> zprávy ponechány pro novější verzi KeyVault</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> zprávy ponecháno pro novější verzi KeyVault</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> zpráv ponecháno pro novější verzi KeyVault</item>
     </plurals>
     <!-- Storage -->
     <plurals name="native_storage_elsewhere_plural">

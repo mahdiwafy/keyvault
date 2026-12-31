@@ -2,7 +2,7 @@
 """Capture mail from the mail server over local SMTP, with a read-only HTTP API.
 
 Binds only to loopback. A sink: it never relays, forwards or opens an outbound
-connection. Accepts only keyguard.test recipients. Raw messages and parsed
+connection. Accepts only keyvault.test recipients. Raw messages and parsed
 bodies stay in the data folder; the message list omits bodies.
 """
 
@@ -71,12 +71,12 @@ class MailSink:
         sender = None
         recipients = []
         try:
-            await reply("220 keyguard.test E2E capture only")
+            await reply("220 keyvault.test E2E capture only")
             while line := await read_line():
                 command = line.decode("utf-8", errors="replace").strip()
                 verb = command.split(" ", 1)[0].upper()
                 if verb in ("EHLO", "HELO"):
-                    await reply("250-keyguard.test\r\n250-SIZE 4194304\r\n250-8BITMIME\r\n250 SMTPUTF8")
+                    await reply("250-keyvault.test\r\n250-SIZE 4194304\r\n250-8BITMIME\r\n250 SMTPUTF8")
                 elif command.upper().startswith("MAIL FROM:"):
                     sender = command.partition(":")[2].strip().split(" ", 1)[0].strip("<>")
                     recipients = []
@@ -85,8 +85,8 @@ class MailSink:
                     recipient = command.partition(":")[2].strip().split(" ", 1)[0].strip("<>")
                     if sender is None:
                         await reply("503 MAIL required")
-                    elif recipient.rsplit("@", 1)[-1].lower() != "keyguard.test" or "@" not in recipient:
-                        await reply("550 Only synthetic keyguard.test recipients are accepted")
+                    elif recipient.rsplit("@", 1)[-1].lower() != "keyvault.test" or "@" not in recipient:
+                        await reply("550 Only synthetic keyvault.test recipients are accepted")
                     else:
                         recipients.append(recipient)
                         await reply("250 Synthetic recipient accepted")

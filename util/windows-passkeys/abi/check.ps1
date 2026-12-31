@@ -28,7 +28,7 @@ foreach ($line in Get-Content "$PSScriptRoot/headers.sha256") {
 }
 
 # Keep the C++ signature checks connected to the production name/type pairs.
-$loader = Get-Content "$root/util/windows-passkeys/rust/crates/keyguard-windows-passkeys-core/src/windows/mod.rs" -Raw
+$loader = Get-Content "$root/util/windows-passkeys/rust/crates/keyvault-windows-passkeys-core/src/windows/mod.rs" -Raw
 $probe = Get-Content "$PSScriptRoot/probe.cpp" -Raw
 $exports = [regex]::Matches($loader, '(?:symbol|optional)!\(\s*c"(WebAuthN\w+)"\s*,\s*(\w+)\s*\)')
 if ($exports.Count -ne 21) { throw 'Update the ABI verifier for the changed export table' }
@@ -56,7 +56,7 @@ try {
     $formatted = $generated | & rustfmt --edition 2024
     if ($LASTEXITCODE -ne 0) { throw 'Formatting the generated ABI checks failed' }
     [IO.File]::WriteAllText($generatedPath, ($formatted -join "`n") + "`n")
-    $destination = "$root/util/windows-passkeys/rust/crates/keyguard-windows-passkeys-core/src/windows/abi_layout.rs"
+    $destination = "$root/util/windows-passkeys/rust/crates/keyvault-windows-passkeys-core/src/windows/abi_layout.rs"
     if ($Update) {
         Copy-Item -LiteralPath $generatedPath -Destination $destination
     } elseif ((Get-Content $destination -Raw).Replace("`r`n", "`n") -cne (Get-Content $generatedPath -Raw).Replace("`r`n", "`n")) {

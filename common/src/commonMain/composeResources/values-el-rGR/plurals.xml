@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> συνημμένα</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Εμφάνιση του πρώτου <xliff:g id="count" example="1">%1$d</xliff:g> στοιχείου σύνδεσης. Ανοίξτε το Keyguard για να δείτε τα υπόλοιπα.</item>
-        <item quantity="other">Εμφάνιση των πρώτων <xliff:g id="count" example="50">%1$d</xliff:g> στοιχείων σύνδεσης. Ανοίξτε το Keyguard για να δείτε τα υπόλοιπα.</item>
+        <item quantity="one">Εμφάνιση του πρώτου <xliff:g id="count" example="1">%1$d</xliff:g> στοιχείου σύνδεσης. Ανοίξτε το KeyVault για να δείτε τα υπόλοιπα.</item>
+        <item quantity="other">Εμφάνιση των πρώτων <xliff:g id="count" example="50">%1$d</xliff:g> στοιχείων σύνδεσης. Ανοίξτε το KeyVault για να δείτε τα υπόλοιπα.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Εμφάνιση του πρώτου <xliff:g id="count" example="1">%1$d</xliff:g> στοιχείου σύνδεσης. Πληκτρολογήστε περισσότερα για να περιορίσετε την αναζήτηση.</item>
         <item quantity="other">Εμφάνιση των πρώτων <xliff:g id="count" example="20">%1$d</xliff:g> στοιχείων σύνδεσης. Πληκτρολογήστε περισσότερα για να περιορίσετε την αναζήτηση.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Στην εφαρμογή υπολογιστή Keyguard, επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, κάντε τη σύζευξη εδώ εντός <xliff:g id="count" example="1">%1$d</xliff:g> λεπτού.</item>
-        <item quantity="other">Στην εφαρμογή υπολογιστή Keyguard, επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, κάντε τη σύζευξη εδώ εντός <xliff:g id="count" example="5">%1$d</xliff:g> λεπτών.</item>
+        <item quantity="one">Στην εφαρμογή υπολογιστή KeyVault, επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, κάντε τη σύζευξη εδώ εντός <xliff:g id="count" example="1">%1$d</xliff:g> λεπτού.</item>
+        <item quantity="other">Στην εφαρμογή υπολογιστή KeyVault, επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, κάντε τη σύζευξη εδώ εντός <xliff:g id="count" example="5">%1$d</xliff:g> λεπτών.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Ξεκλειδώστε το Keyguard και επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, επιλέξτε Επαλήθευση εδώ εντός <xliff:g id="count" example="1">%1$d</xliff:g> λεπτού.</item>
-        <item quantity="other">Ξεκλειδώστε το Keyguard και επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, επιλέξτε Επαλήθευση εδώ εντός <xliff:g id="count" example="5">%1$d</xliff:g> λεπτών.</item>
+        <item quantity="one">Ξεκλειδώστε το KeyVault και επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, επιλέξτε Επαλήθευση εδώ εντός <xliff:g id="count" example="1">%1$d</xliff:g> λεπτού.</item>
+        <item quantity="other">Ξεκλειδώστε το KeyVault και επιλέξτε Σύζευξη μέσω WebSocket στις Ρυθμίσεις → Αυτόματη συμπλήρωση → Επέκταση προγράμματος περιήγησης. Στη συνέχεια, επιλέξτε Επαλήθευση εδώ εντός <xliff:g id="count" example="5">%1$d</xliff:g> λεπτών.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> συζευγμένο πρόγραμμα περιήγησης</item>
@@ -400,8 +400,8 @@
         <item quantity="other">Σαρωμένοι κωδικοί QR: <xliff:g id="scanned">%1$d</xliff:g> από <xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Παραλείφθηκε <xliff:g id="number" example="1">%1$d</xliff:g> λογαριασμός: το Keyguard δεν μπορεί να δημιουργήσει τους κωδικούς του.</item>
-        <item quantity="other">Παραλείφθηκαν <xliff:g id="number">%1$d</xliff:g> λογαριασμοί: το Keyguard δεν μπορεί να δημιουργήσει τους κωδικούς τους.</item>
+        <item quantity="one">Παραλείφθηκε <xliff:g id="number" example="1">%1$d</xliff:g> λογαριασμός: το KeyVault δεν μπορεί να δημιουργήσει τους κωδικούς του.</item>
+        <item quantity="other">Παραλείφθηκαν <xliff:g id="number">%1$d</xliff:g> λογαριασμοί: το KeyVault δεν μπορεί να δημιουργήσει τους κωδικούς τους.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Δημιουργία <xliff:g id="number" example="1">%1$d</xliff:g> νέου στοιχείου.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> μήνυμα απορρίφθηκε</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> μηνύματα απορρίφθηκαν</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> έμεινε για νεότερη έκδοση</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> έμειναν για νεότερη έκδοση</item>

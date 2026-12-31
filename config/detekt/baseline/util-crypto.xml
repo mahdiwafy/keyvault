@@ -36,7 +36,7 @@
     <ID>TooManyFunctions:NativeCrypto.kt:NativeCryptoClient</ID>
     <ID>TooManyFunctions:NativeCryptoLayerBenchmarkTest.kt:NativeCryptoLayerBenchmarkTest</ID>
     <ID>TooManyFunctions:NativeCryptoOpenPgp.kt:NativeCryptoOpenPgp</ID>
-    <ID>TooManyFunctions:NativeCryptoOpenPgp.kt:com.artemchep.keyguard.nativecrypto.NativeCryptoOpenPgp.kt</ID>
+    <ID>TooManyFunctions:NativeCryptoOpenPgp.kt:com.mahdiwafy.keyvault.nativecrypto.NativeCryptoOpenPgp.kt</ID>
     <ID>TooManyFunctions:NativeCryptoOpenPgpGnuPgInteropTest.kt:NativeCryptoOpenPgpGnuPgInteropTest</ID>
     <ID>TooManyFunctions:NativeCryptoPlatform.apple.kt:NativeCryptoPlatform : NativeCryptoBridge</ID>
     <ID>TooManyFunctions:NativeCryptoPrimitives.kt:NativeCryptoPrimitives</ID>

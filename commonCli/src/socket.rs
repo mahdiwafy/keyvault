@@ -8,39 +8,39 @@ pub fn default_socket() -> Result<PathBuf> {
     #[cfg(windows)]
     {
         use sha2::{Digest, Sha256};
-        let sid = keyguard_agent_identity::windows::current_user_sid_string()?;
+        let sid = keyvault_agent_identity::windows::current_user_sid_string()?;
         let suffix = hex::encode(Sha256::digest(sid.as_bytes()));
-        Ok(PathBuf::from(format!(r"\\.\pipe\keyguard-cli-{suffix}")))
+        Ok(PathBuf::from(format!(r"\\.\pipe\keyvault-cli-{suffix}")))
     }
     #[cfg(target_os = "macos")]
     return Ok(dirs::home_dir()
         .context("home directory unavailable")?
-        .join(".keyguard/cli.sock"));
+        .join(".keyvault/cli.sock"));
     #[cfg(target_os = "linux")]
     {
         // Without a runtime directory, fall back to the SSH agent's /tmp directory.
         let Some(runtime) = dirs::runtime_dir() else {
-            let uid = keyguard_agent_identity::socket_lifecycle::current_uid();
-            return Ok(PathBuf::from(format!("/tmp/keyguard-{uid}/cli.sock")));
+            let uid = keyvault_agent_identity::socket_lifecycle::current_uid();
+            return Ok(PathBuf::from(format!("/tmp/keyvault-{uid}/cli.sock")));
         };
         if std::env::var("container").as_deref() == Ok("flatpak") {
             let app_id =
-                std::env::var("FLATPAK_ID").unwrap_or_else(|_| "com.artemchep.keyguard".into());
+                std::env::var("FLATPAK_ID").unwrap_or_else(|_| "com.mahdiwafy.keyvault".into());
             return Ok(runtime.join("app").join(app_id).join("cli.sock"));
         }
-        Ok(runtime.join("keyguard/cli.sock"))
+        Ok(runtime.join("keyvault/cli.sock"))
     }
 }
 
-/// Socket of the running Keyguard for a client: an explicit path, then
-/// `KEYGUARD_CLI_SOCKET`, then the native macOS app that bundles
+/// Socket of the running KeyVault for a client: an explicit path, then
+/// `KEYVAULT_CLI_SOCKET`, then the native macOS app that bundles
 /// this executable, then a development build of the desktop app on macOS
 /// that bundles it, then the platform default.
 pub fn client_socket(explicit: Option<PathBuf>) -> Result<PathBuf> {
     if let Some(path) = explicit {
         return Ok(path);
     }
-    if let Some(path) = std::env::var_os("KEYGUARD_CLI_SOCKET").filter(|path| !path.is_empty()) {
+    if let Some(path) = std::env::var_os("KEYVAULT_CLI_SOCKET").filter(|path| !path.is_empty()) {
         return Ok(path.into());
     }
     #[cfg(target_os = "macos")]
@@ -82,7 +82,7 @@ impl ShortPath {
             .read(true)
             .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_NONBLOCK)
             .open(folder)?;
-        let path = keyguard_agent_identity::socket_lifecycle::fd_path(&folder).join(name);
+        let path = keyvault_agent_identity::socket_lifecycle::fd_path(&folder).join(name);
         Ok(Self {
             path,
             _folder: Some(folder),
@@ -102,9 +102,9 @@ impl ShortPath {
 }
 
 /// Development builds of the desktop app on macOS run their agents in
-/// `/tmp/keyguard-<uid>/`, apart from an installed Keyguard
+/// `/tmp/keyvault-<uid>/`, apart from an installed KeyVault
 /// (`macosDevAgentSocketPath` of the app). The browser starts the browser
-/// connector without `KEYGUARD_CLI_SOCKET`, so the marker
+/// connector without `KEYVAULT_CLI_SOCKET`, so the marker
 /// ([`DEV_BUILD_MARKER`](crate::browser::DEV_BUILD_MARKER)) is what leads it
 /// there.
 #[cfg(target_os = "macos")]
@@ -112,7 +112,7 @@ fn dev_build_socket() -> Option<PathBuf> {
     let executable = std::env::current_exe().ok()?.canonicalize().ok()?;
     dev_build_socket_for(
         &executable,
-        keyguard_agent_identity::socket_lifecycle::current_uid(),
+        keyvault_agent_identity::socket_lifecycle::current_uid(),
     )
 }
 
@@ -120,7 +120,7 @@ fn dev_build_socket() -> Option<PathBuf> {
 fn dev_build_socket_for(executable: &std::path::Path, uid: u32) -> Option<PathBuf> {
     use crate::browser::Channel;
     (Channel::of_build(executable.parent()?) == Channel::Dev)
-        .then(|| PathBuf::from(format!("/tmp/keyguard-{uid}/cli.sock")))
+        .then(|| PathBuf::from(format!("/tmp/keyvault-{uid}/cli.sock")))
 }
 
 /// The native macOS app records its App Group next to the bundled CLI. Its
@@ -133,7 +133,7 @@ fn app_group_socket() -> Option<PathBuf> {
 
 #[cfg(target_os = "macos")]
 fn app_group_socket_for(executable: &std::path::Path, home: &std::path::Path) -> Option<PathBuf> {
-    let group = std::fs::read_to_string(executable.with_file_name("keyguard-app-group")).ok()?;
+    let group = std::fs::read_to_string(executable.with_file_name("keyvault-group")).ok()?;
     let group = group.trim();
     let valid = !group.is_empty()
         && group.len() <= 255
@@ -204,11 +204,11 @@ mod tests {
     #[test]
     fn the_native_app_group_names_the_socket() {
         let bundle = tempfile::tempdir().unwrap();
-        let executable = bundle.path().join("keyguard");
+        let executable = bundle.path().join("keyvault");
         let home = std::path::Path::new("/Users/me");
         assert_eq!(app_group_socket_for(&executable, home), None);
         std::fs::write(
-            bundle.path().join("keyguard-app-group"),
+            bundle.path().join("keyvault-group"),
             "group.com.example\n",
         )
         .unwrap();
@@ -218,19 +218,19 @@ mod tests {
                 "/Users/me/Library/Group Containers/group.com.example/cli/s"
             )),
         );
-        std::fs::write(bundle.path().join("keyguard-app-group"), "../escape").unwrap();
+        std::fs::write(bundle.path().join("keyvault-group"), "../escape").unwrap();
         assert_eq!(app_group_socket_for(&executable, home), None);
     }
 
     #[test]
     fn a_development_build_names_its_socket() {
         let bundle = tempfile::tempdir().unwrap();
-        let executable = bundle.path().join("keyguard-browser-host");
+        let executable = bundle.path().join("keyvault-browser-host");
         assert_eq!(dev_build_socket_for(&executable, 501), None);
         std::fs::write(bundle.path().join(DEV_BUILD_MARKER), "").unwrap();
         assert_eq!(
             dev_build_socket_for(&executable, 501),
-            Some(PathBuf::from("/tmp/keyguard-501/cli.sock")),
+            Some(PathBuf::from("/tmp/keyvault-501/cli.sock")),
         );
     }
 }

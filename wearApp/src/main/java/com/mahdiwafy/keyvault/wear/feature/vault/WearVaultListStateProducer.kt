@@ -1,0 +1,701 @@
+package com.mahdiwafy.keyvault.wear.feature.vault
+
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.runtime.Composable
+import arrow.core.identity
+import arrow.core.partially1
+import com.mahdiwafy.keyvault.AppMode
+import com.mahdiwafy.keyvault.common.io.attempt
+import com.mahdiwafy.keyvault.common.io.bind
+import com.mahdiwafy.keyvault.common.io.nullable
+import com.mahdiwafy.keyvault.common.model.CipherFilterContext
+import com.mahdiwafy.keyvault.common.model.DFilter
+import com.mahdiwafy.keyvault.common.model.DSecret
+import com.mahdiwafy.keyvault.common.model.getShapeState
+import com.mahdiwafy.keyvault.common.service.clipboard.ClipboardService
+import com.mahdiwafy.keyvault.common.service.deeplink.DeeplinkService
+import com.mahdiwafy.keyvault.common.service.filter.AddCipherFilter
+import com.mahdiwafy.keyvault.common.service.filter.GetCipherFilters
+import com.mahdiwafy.keyvault.common.usecase.DateFormatter
+import com.mahdiwafy.keyvault.common.usecase.GetAccounts
+import com.mahdiwafy.keyvault.common.usecase.GetAppIcons
+import com.mahdiwafy.keyvault.common.usecase.GetCanWrite
+import com.mahdiwafy.keyvault.common.usecase.GetCiphers
+import com.mahdiwafy.keyvault.common.usecase.GetCollections
+import com.mahdiwafy.keyvault.common.usecase.GetConcealFields
+import com.mahdiwafy.keyvault.common.usecase.GetFolders
+import com.mahdiwafy.keyvault.common.usecase.GetOrganizations
+import com.mahdiwafy.keyvault.common.usecase.GetProfiles
+import com.mahdiwafy.keyvault.common.usecase.GetTags
+import com.mahdiwafy.keyvault.common.usecase.GetTotpCode
+import com.mahdiwafy.keyvault.common.usecase.GetWebsiteIcons
+import com.mahdiwafy.keyvault.common.usecase.PasskeyTargetCheck
+import com.mahdiwafy.keyvault.common.usecase.SupervisorRead
+import com.mahdiwafy.keyvault.common.usecase.filterHiddenProfiles
+import com.mahdiwafy.keyvault.common.util.flow.EventFlow
+import com.mahdiwafy.keyvault.common.util.flow.persistingStateIn
+import com.mahdiwafy.keyvault.feature.attachments.SelectableItemState
+import com.mahdiwafy.keyvault.feature.attachments.SelectableItemStateRaw
+import com.mahdiwafy.keyvault.feature.confirmation.ConfirmationRouteFactory
+import com.mahdiwafy.keyvault.feature.generator.history.mapLatestScoped
+import com.mahdiwafy.keyvault.feature.home.settings.accounts.model.AccountType
+import com.mahdiwafy.keyvault.feature.home.vault.VaultRoute
+import com.mahdiwafy.keyvault.feature.home.vault.model.VaultItem2
+import com.mahdiwafy.keyvault.feature.home.vault.screen.ComparatorHolder
+import com.mahdiwafy.keyvault.feature.home.vault.screen.FilterParams
+import com.mahdiwafy.keyvault.feature.home.vault.screen.OurFilterResult
+import com.mahdiwafy.keyvault.feature.home.vault.screen.ScrollPositionState
+import com.mahdiwafy.keyvault.feature.home.vault.screen.VaultListState
+import com.mahdiwafy.keyvault.feature.home.vault.screen.createFilter
+import com.mahdiwafy.keyvault.feature.home.vault.screen.createFilterItemsFlow
+import com.mahdiwafy.keyvault.feature.home.vault.screen.decorateVaultItems
+import com.mahdiwafy.keyvault.feature.home.vault.screen.createVaultSortStateFlow
+import com.mahdiwafy.keyvault.feature.home.vault.screen.filterVaultItems
+import com.mahdiwafy.keyvault.feature.home.vault.screen.toVaultListItem
+import com.mahdiwafy.keyvault.feature.home.vault.search.filter.FilterHolder
+import com.mahdiwafy.keyvault.feature.home.vault.search.sort.AlphabeticalSort
+import com.mahdiwafy.keyvault.feature.home.vault.search.sort.PasswordLastModifiedSort
+import com.mahdiwafy.keyvault.feature.home.vault.search.sort.PasswordStrengthSort
+import com.mahdiwafy.keyvault.feature.largetype.LargeTypeRoute
+import com.mahdiwafy.keyvault.feature.largetype.LargeTypeRoute.Args
+import com.mahdiwafy.keyvault.feature.navigation.NavigationIntent
+import com.mahdiwafy.keyvault.feature.navigation.registerRouteResultReceiver
+import com.mahdiwafy.keyvault.feature.navigation.state.PersistedStorage
+import com.mahdiwafy.keyvault.feature.navigation.state.produceScreenState
+import com.mahdiwafy.keyvault.feature.passkeys.PasskeysCredentialViewRoute
+import com.mahdiwafy.keyvault.feature.passkeys.PasskeysCredentialViewRouteFactory
+import com.mahdiwafy.keyvault.res.*
+import com.mahdiwafy.keyvault.wear.feature.auth.WearLoginMethodRoute
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toPersistentList
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.stateIn
+import org.koin.compose.currentKoinScope
+
+@Composable
+internal fun wearVaultListScreenState(
+    args: VaultRoute.Args,
+): WearVaultListState = with(currentKoinScope()) {
+    wearVaultListScreenState(
+        filterContext = get(),
+        addCipherFilter = get(),
+        confirmationRouteFactory = get(),
+        getCipherFilters = get(),
+        args = args,
+        deeplinkService = get(),
+        getAccounts = get(),
+        getProfiles = get(),
+        getCanWrite = get(),
+        getCiphers = get(),
+        getFolders = get(),
+        getTags = get(),
+        getCollections = get(),
+        getOrganizations = get(),
+        getTotpCode = get(),
+        getConcealFields = get(),
+        getAppIcons = get(),
+        getWebsiteIcons = get(),
+        passkeyTargetCheck = get(),
+        syncSupervisor = get(),
+        dateFormatter = get(),
+        clipboardService = get(),
+        passkeysCredentialViewRouteFactory = get(),
+    )
+}
+
+@Composable
+internal fun wearVaultListScreenState(
+    filterContext: CipherFilterContext,
+    addCipherFilter: AddCipherFilter,
+    confirmationRouteFactory: ConfirmationRouteFactory,
+    getCipherFilters: GetCipherFilters,
+    args: VaultRoute.Args,
+    deeplinkService: DeeplinkService,
+    getAccounts: GetAccounts,
+    getProfiles: GetProfiles,
+    getCanWrite: GetCanWrite,
+    getCiphers: GetCiphers,
+    getFolders: GetFolders,
+    getTags: GetTags,
+    getCollections: GetCollections,
+    getOrganizations: GetOrganizations,
+    getTotpCode: GetTotpCode,
+    getConcealFields: GetConcealFields,
+    getAppIcons: GetAppIcons,
+    getWebsiteIcons: GetWebsiteIcons,
+    passkeyTargetCheck: PasskeyTargetCheck,
+    syncSupervisor: SupervisorRead,
+    dateFormatter: DateFormatter,
+    clipboardService: ClipboardService,
+    passkeysCredentialViewRouteFactory: PasskeysCredentialViewRouteFactory,
+): WearVaultListState = produceScreenState(
+    key = "vault_list",
+    initial = WearVaultListState(),
+    args = arrayOf(
+        getAccounts,
+        getCiphers,
+        getTotpCode,
+        dateFormatter,
+        clipboardService,
+    ),
+) {
+    val storage = run {
+        val disk = loadDiskHandle("vault.list")
+        PersistedStorage.InDisk(disk)
+    }
+
+    val fffFilter = args.filter ?: DFilter.All
+//    val fffAccountId = DFilter
+//        .findOne<DFilter.ById>(fffFilter) { f ->
+//            f.what == DFilter.ById.What.ACCOUNT
+//        }
+//        ?.id
+    val fffFolderId = DFilter
+        .findOne<DFilter.ById>(fffFilter) { f ->
+            f.what == DFilter.ById.What.FOLDER
+        }
+        ?.id
+//    val fffCollectionId = DFilter
+//        .findOne<DFilter.ById>(fffFilter) { f ->
+//            f.what == DFilter.ById.What.COLLECTION
+//        }
+//        ?.id
+//    val fffOrganizationId = DFilter
+//        .findOne<DFilter.ById>(fffFilter) { f ->
+//            f.what == DFilter.ById.What.ORGANIZATION
+//        }
+//        ?.id
+
+    val copy = copier()
+
+    val ciphersRawFlow = filterHiddenProfiles(
+        getProfiles = getProfiles,
+        getCiphers = getCiphers,
+        filter = args.filter,
+    )
+
+    val cipherSink = EventFlow<DSecret>()
+
+    val itemSink = mutablePersistedFlow("lole") { "" }
+
+    val rememberSortSink = mutablePersistedFlow(
+        key = "sort_persistent_enabled",
+        storage = if (args.canAlwaysShowKeyboard) {
+            storage
+        } else PersistedStorage.InMemory,
+    ) { false }
+
+    val sortDefault = ComparatorHolder(
+        comparator = AlphabeticalSort,
+        favourites = true,
+    )
+    // Alternative sort sink that is stored on the
+    // disk storage. Mirrored from the in-memory sink.
+    val sortPersistentSink = mutablePersistedFlow(
+        key = "sort_persistent",
+        storage = storage,
+        serialize = ComparatorHolder::serialize,
+        deserialize = ComparatorHolder::deserialize,
+    ) {
+        sortDefault
+    }
+    val sortSink = mutablePersistedFlow(
+        key = "sort",
+        serialize = ComparatorHolder::serialize,
+        deserialize = ComparatorHolder::deserialize,
+    ) {
+        val sort = args.sort
+        if (sort != null) {
+            ComparatorHolder(
+                comparator = sort,
+            )
+        } else {
+            if (rememberSortSink.value) {
+                sortPersistentSink.value
+            } else {
+                sortDefault
+            }
+        }
+    }
+    // Copy the in-memory sorting method into
+    // the persistent storage. We need it for
+    // 'Remember sorting method' option to work.
+    sortSink
+        .onEach { value ->
+            sortPersistentSink.value = value
+        }
+        .launchIn(screenScope)
+
+    var scrollPositionKey: Any? = null
+    val scrollPositionSink = mutablePersistedFlow<ScrollPositionState>("scroll_state") { ScrollPositionState() }
+
+    val filterResult = createFilter(addCipherFilter, confirmationRouteFactory)
+
+    data class ConfigMapper(
+        val concealFields: Boolean,
+        val appIcons: Boolean,
+        val websiteIcons: Boolean,
+        val canWrite: Boolean,
+    )
+
+    val configFlow = combine(
+        getConcealFields(),
+        getAppIcons(),
+        getWebsiteIcons(),
+        getCanWrite(),
+    ) { concealFields, appIcons, websiteIcons, canWrite ->
+        ConfigMapper(
+            concealFields = concealFields,
+            appIcons = appIcons,
+            websiteIcons = websiteIcons,
+            canWrite = canWrite,
+        )
+    }.distinctUntilChanged()
+    val organizationsByIdFlow = getOrganizations()
+        .map { organizations ->
+            organizations
+                .associateBy { it.id }
+        }
+
+    val ciphersFlow = combine(
+        ciphersRawFlow,
+        organizationsByIdFlow,
+        configFlow,
+    ) { secrets, organizationsById, cfg -> Triple(secrets, organizationsById, cfg) }
+        .mapLatestScoped { (secrets, organizationsById, cfg) ->
+            val items = secrets
+                .filter {
+                    val passesTrashFilter = when (args.trash) {
+                        true -> it.deletedDate != null
+                        false -> it.deletedDate == null
+                        null -> true
+                    }
+                    val passesArchiveFilter = when (args.archive) {
+                        true -> it.archivedDate != null
+                        false -> it.archivedDate == null
+                        null -> true
+                    }
+                    passesTrashFilter && passesArchiveFilter
+                }
+                .map { secret ->
+                    val selectableFlow = flowOf(
+                        SelectableItemState(
+                            selecting = false,
+                            selected = false,
+                            can = true, // clickable
+                            onClick = null,
+                            onLongClick = null,
+                        ),
+                    )
+                    val openedStateFlow = itemSink
+                        .map {
+                            val isOpened = it == secret.id
+                            VaultItem2.Item.OpenedState(isOpened)
+                        }
+                    val sharing = SharingStarted.WhileSubscribed(1000L)
+                    val localStateFlow = combine(
+                        selectableFlow,
+                        openedStateFlow,
+                    ) { selectableState, openedState ->
+                        VaultItem2.Item.LocalState(
+                            openedState,
+                            selectableState,
+                        )
+                    }.persistingStateIn(this, sharing)
+                    val item = secret.toVaultListItem(
+                        copy = copy,
+                        translator = this@produceScreenState,
+                        getTotpCode = getTotpCode,
+                        concealFields = cfg.concealFields,
+                        appIcons = cfg.appIcons,
+                        websiteIcons = cfg.websiteIcons,
+                        organizationsById = organizationsById,
+                        localStateFlow = localStateFlow,
+                        onClick = { actions ->
+                            VaultItem2.Item.Action.Go(
+                                onClick = { cipherSink.emit(secret) },
+                            )
+                        },
+                        onClickAttachment = { attachment ->
+                            // lambda
+                            {
+                                // Do nothing
+                            }
+                        },
+                        onClickPasskey = { credential ->
+                            // lambda
+                            {
+                                val route = passkeysCredentialViewRouteFactory.create(
+                                    args = PasskeysCredentialViewRoute.Args(
+                                        cipherId = secret.id,
+                                        credentialId = credential.credentialId,
+                                        model = credential,
+                                    ),
+                                )
+                                val intent = NavigationIntent.NavigateToRoute(route)
+                                navigate(intent)
+                            }
+                        },
+                        onClickPassword = { credential ->
+                            // lambda
+                            {
+                                val password = credential.password
+                                    .orEmpty()
+                                val route = LargeTypeRoute(
+                                    args = Args(
+                                        phrases = listOf(password),
+                                        colorize = true,
+                                    ),
+                                )
+                                val intent = NavigationIntent.NavigateToRoute(route)
+                                navigate(intent)
+                            }
+                        },
+                    )
+                    item
+                }
+                .run { filterVaultItems(filterContext, this, args.filter) }
+            items
+        }
+        .flowOn(Dispatchers.Default)
+        .shareIn(this, SharingStarted.WhileSubscribed(5000L), replay = 1)
+
+    val comparatorStateFlow = createVaultSortStateFlow(sortSink)
+
+    data class Rev<T>(
+        val count: Int,
+        val list: List<T>,
+        val revision: Int = 0,
+    )
+
+    val ciphersFilteredStateFlow = createFilteredCiphersFlow(
+        filterContext = filterContext,
+        ciphersFlow = ciphersFlow,
+        orderFlow = sortSink,
+        filterFlow = filterResult.filterFlow,
+        dateFormatter = dateFormatter,
+    )
+        .shareIn(this, SharingStarted.WhileSubscribed(), replay = 1)
+
+    val ciphersFilteredFlow = ciphersFilteredStateFlow
+        .map {
+            val keepOtp = it.filterConfig?.filter
+                ?.let {
+                    DFilter.findAny<DFilter.ByOtp>(it)
+                } != null
+            val keepAttachment = it.filterConfig?.filter
+                ?.let {
+                    DFilter.findAny<DFilter.ByAttachments>(it)
+                } != null
+            val keepPasskey = it.filterConfig?.filter
+                ?.let {
+                    DFilter.findAny<DFilter.ByPasskeys>(it)
+                } != null
+            val keepPassword = it.orderConfig
+                ?.let {
+                    // Regular password sort is not included here intentionally,
+                    // because if that is selected then the password will be
+                    // previewed as a section.
+                    val sort = it.comparator
+                    sort is PasswordLastModifiedSort ||
+                            sort is PasswordStrengthSort
+                } != false
+            val l = if (keepOtp && keepPasskey && keepPassword) {
+                it.list
+            } else {
+                it.list
+                    .mapIndexed { index, item ->
+                        when (item) {
+                            is VaultItem2.Item -> {
+                                val shapeState = getShapeState(
+                                    list = it.list,
+                                    index = index,
+                                    predicate = { el, _ -> el is VaultItem2.Item },
+                                )
+                                item.copy(
+                                    shapeState = shapeState,
+                                    token = item.token.takeIf { keepOtp },
+                                    passwords = item.passwords.takeIf { keepPassword }
+                                        ?: persistentListOf(),
+                                    passkeys = item.passkeys.takeIf { keepPasskey }
+                                        ?: persistentListOf(),
+                                    attachments2 = item.attachments2.takeIf { keepAttachment }
+                                        ?: persistentListOf(),
+                                )
+                            }
+
+                            else -> item
+                        }
+                    }
+            }
+
+            Rev(
+                count = it.count,
+                list = l,
+                revision = (it.filterConfig?.id ?: 0) xor
+                        (it.orderConfig?.hashCode() ?: 0),
+            )
+        }
+        .flowOn(Dispatchers.Default)
+        .shareIn(this, SharingStarted.WhileSubscribed(), replay = 1)
+
+    val deeplinkCustomFilterFlow = if (args.main) {
+        val customFilterKey = DeeplinkService.CUSTOM_FILTER
+        deeplinkService
+            .getFlow(customFilterKey)
+            .filterNotNull()
+            .onEach {
+                deeplinkService.clear(customFilterKey)
+            }
+    } else {
+        null
+    }
+    val filterListFlow = createFilterItemsFlow(
+        getCipherFilters = getCipherFilters,
+        outputGetter = { it.source },
+        outputFlow = ciphersFilteredFlow
+            .map { state ->
+                state.list.mapNotNull { it as? VaultItem2.Item }
+            },
+        accountGetter = ::identity,
+        accountFlow = getAccounts(),
+        profileFlow = getProfiles(),
+        cipherGetter = {
+            it.source
+        },
+        cipherFlow = ciphersFlow,
+        folderGetter = ::identity,
+        folderFlow = getFolders(),
+        tagGetter = ::identity,
+        tagFlow = getTags(),
+        collectionGetter = ::identity,
+        collectionFlow = getCollections(),
+        organizationGetter = ::identity,
+        organizationFlow = getOrganizations(),
+        input = filterResult,
+        params = FilterParams(
+            deeplinkCustomFilterFlow = deeplinkCustomFilterFlow,
+        ),
+    )
+        .stateIn(this, SharingStarted.WhileSubscribed(), OurFilterResult())
+
+    val itemsFlow = ciphersFilteredFlow
+        .map {
+            val list = it.list
+                .toMutableList()
+            if (args.canQuickFilter) {
+                list.add(
+                    0,
+                    VaultItem2.QuickFilters(
+                        id = "quick_filters",
+                        items = persistentListOf(),
+                    ),
+                )
+            }
+            it.copy(list = list)
+        }
+        .map { ciphers ->
+            val items = ciphers.list
+
+            @Suppress("UnnecessaryVariable")
+            val localScrollPositionKey = items
+            scrollPositionKey = localScrollPositionKey
+
+            val lastScrollState = scrollPositionSink.value
+            val (firstVisibleItemIndex, firstVisibleItemScrollOffset) =
+                if (lastScrollState.revision == ciphers.revision) {
+                    val index = items
+                        .indexOfFirst { it.id == lastScrollState.id }
+                        .takeIf { it >= 0 }
+                    index?.let { it to lastScrollState.offset }
+                } else {
+                    null
+                }
+                // otherwise start with a first item
+                    ?: (0 to 0)
+
+            val a = object : WearVaultListState.Content.Items.Revision.Mutable<Pair<Int, Int>> {
+                override val value: Pair<Int, Int>
+                    get() {
+                        val lastScrollState = scrollPositionSink.value
+                        val v = if (lastScrollState.revision == ciphers.revision) {
+                            val index = items
+                                .indexOfFirst { it.id == lastScrollState.id }
+                                .takeIf { it >= 0 }
+                            index?.let { it to lastScrollState.offset }
+                        } else {
+                            null
+                        } ?: (firstVisibleItemIndex to firstVisibleItemScrollOffset)
+                        return v
+                    }
+            }
+            val b = object : WearVaultListState.Content.Items.Revision.Mutable<Int> {
+                override val value: Int
+                    get() = a.value.first
+            }
+            val c = object : WearVaultListState.Content.Items.Revision.Mutable<Int> {
+                override val value: Int
+                    get() = a.value.second
+            }
+            WearVaultListState.Content.Items(
+                onSelected = { key ->
+                    itemSink.value = key.orEmpty()
+                },
+                revision = WearVaultListState.Content.Items.Revision(
+                    id = ciphers.revision,
+                    firstVisibleItemIndex = b,
+                    firstVisibleItemScrollOffset = c,
+                    onScroll = { index, offset ->
+                        if (localScrollPositionKey !== scrollPositionKey) {
+                            return@Revision
+                        }
+
+                        val item = items.getOrNull(index)
+                            ?: return@Revision
+                        scrollPositionSink.value = ScrollPositionState(
+                            id = item.id,
+                            offset = offset,
+                            revision = ciphers.revision,
+                        )
+                    },
+                ),
+                list = items.toPersistentList(),
+                count = ciphers.count,
+            )
+        }
+
+    val itemsNullableFlow = itemsFlow
+        // First search might take some time, but we want to provide
+        // initial state as fast as we can.
+        .nullable()
+        .persistingStateIn(this, SharingStarted.WhileSubscribed(), null)
+    combine(
+        itemsNullableFlow,
+        filterListFlow,
+        comparatorStateFlow,
+        getAccounts()
+            .map { it.isNotEmpty() }
+            .distinctUntilChanged(),
+    ) { itemsContent, filters, comparatorState, hasAccounts ->
+        val (comparators, sort) = comparatorState
+        val revision = filters.rev xor sort.hashCode()
+        val content = if (hasAccounts) {
+            itemsContent
+                ?: WearVaultListState.Content.Skeleton
+        } else {
+            WearVaultListState.Content.AddAccount(
+                onAddAccount = { type ->
+                    val route = registerRouteResultReceiver(
+                        route = WearLoginMethodRoute(type),
+                    ) {
+                        // Close the login screen.
+                        navigate(NavigationIntent.Pop)
+                    }
+                    navigate(NavigationIntent.NavigateToRoute(route))
+                },
+            )
+        }
+
+        WearVaultListState(
+            revision = revision,
+            filters = filters.items.toPersistentList(),
+            sort = comparators.toPersistentList(),
+            saveFilters = filters.onSave,
+            clearFilters = filters.onClear,
+            clearSort = if (sortDefault != sort) {
+                {
+                    sortSink.value = sortDefault
+                }
+            } else {
+                null
+            },
+            selectCipher = cipherSink::emit,
+            content = content,
+            sideEffects = VaultListState.SideEffects(cipherSink),
+        )
+    }
+}
+
+private data class FilteredList<T>(
+    val count: Int,
+    val list: List<T>,
+    val orderConfig: ComparatorHolder? = null,
+    val filterConfig: FilterHolder? = null,
+)
+
+private fun createFilteredCiphersFlow(
+    filterContext: CipherFilterContext,
+    ciphersFlow: Flow<List<VaultItem2.Item>>,
+    orderFlow: Flow<ComparatorHolder>,
+    filterFlow: Flow<FilterHolder>,
+    dateFormatter: DateFormatter,
+) = ciphersFlow
+    .map { items ->
+        FilteredList(
+            count = items.size,
+            list = items,
+        )
+    }
+    .combine(
+        flow = orderFlow
+            .map { orderConfig ->
+                val orderComparator = Comparator<VaultItem2.Item> { aModel, bModel ->
+
+                    var r = 0
+                    if (r == 0 && orderConfig.favourites) {
+                        // Place favourite items on top of the list.
+                        r = -compareValues(aModel.favourite, bModel.favourite)
+                    }
+                    if (r == 0) {
+                        r = orderConfig.comparator.compare(aModel, bModel)
+                        r = if (orderConfig.reversed) -r else r
+                    }
+                    if (r == 0) {
+                        r = aModel.id.compareTo(bModel.id)
+                        r = if (orderConfig.reversed) -r else r
+                    }
+                    r
+                }
+                orderConfig to orderComparator
+            },
+    ) { state, (orderConfig, orderComparator) ->
+        val sortedAllItems = state.list.sortedWith(orderComparator)
+        state.copy(
+            list = sortedAllItems,
+            orderConfig = orderConfig,
+        )
+    }
+    .combine(
+        flow = filterFlow,
+    ) { state, filterConfig ->
+        state.copy(
+            list = filterVaultItems(filterContext, state.list, filterConfig.activeFilter),
+            filterConfig = filterConfig,
+        )
+    }
+    .map { state ->
+        val items = decorateVaultItems(
+            list = state.list,
+            preferredList = null,
+            orderConfig = state.orderConfig,
+            queryConfig = null,
+            dateFormatter = dateFormatter,
+        )
+        FilteredList(
+            count = state.list.size,
+            list = items,
+            orderConfig = state.orderConfig,
+            filterConfig = state.filterConfig,
+        )
+    }

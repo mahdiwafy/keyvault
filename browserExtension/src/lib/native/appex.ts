@@ -5,7 +5,7 @@
 import { isObject } from "../util/json";
 
 /** The application name of `runtime.sendNativeMessage`. Safari ignores it. */
-export const APPEX_APPLICATION = "com.artemchep.keyguard";
+export const APPEX_APPLICATION = "com.mahdiwafy.keyvault";
 
 /** The messages the handler takes. */
 export type AppexMessage = { command: "copy"; text: string } | { command: "showPopover" };
@@ -21,9 +21,9 @@ export async function sendToAppex(send: SendNativeMessage, message: AppexMessage
   try {
     const reply = await send(APPEX_APPLICATION, message);
     if (isObject(reply) && reply.ok === true) return true;
-    console.warn(`Keyguard: the app extension refused "${message.command}"`, reply);
+    console.warn(`KeyVault: the app extension refused "${message.command}"`, reply);
   } catch (error) {
-    console.warn(`Keyguard: the app extension didn't answer "${message.command}"`, error);
+    console.warn(`KeyVault: the app extension didn't answer "${message.command}"`, error);
   }
   return false;
 }

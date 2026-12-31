@@ -6,7 +6,7 @@ import { scripted } from "./expansion.ts";
 const changes = [
   ["disabled", "this.disabled=true"],
   ["collapsed", "this.hidden=true"],
-  ["opt-out", "this.setAttribute('data-keyguard-ignore','')"],
+  ["opt-out", "this.setAttribute('data-keyvault-ignore','')"],
   ["owner", "this.setAttribute('form','delivery')"],
   ["replacement", "this.replaceWith(this.cloneNode())"],
   ["role", "this.autocomplete='postal-code'"],

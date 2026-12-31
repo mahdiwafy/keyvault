@@ -1,16 +1,16 @@
 import AppKit
 import Foundation
-import KeyguardUI
+import KeyVaultUI
 
-/// Compiled only into the isolated startup test application, never into Keyguard.
+/// Compiled only into the isolated startup test application, never into KeyVault.
 @MainActor
 enum StartupTestSupport {
     static weak var delegate: AppDelegate?
     static let instance = StartupTestInstance()
     static var preferences = StartupPreferences(
-        loaded: ProcessInfo.processInfo.environment["KEYGUARD_TEST_DELAY_PREFERENCES"] != "1",
-        startInBackground: ProcessInfo.processInfo.environment["KEYGUARD_TEST_SHOW_LOGIN"] != "1",
-        closeToTray: ProcessInfo.processInfo.environment["KEYGUARD_TEST_CLOSE_TO_TRAY"] == "1")
+        loaded: ProcessInfo.processInfo.environment["KEYVAULT_TEST_DELAY_PREFERENCES"] != "1",
+        startInBackground: ProcessInfo.processInfo.environment["KEYVAULT_TEST_SHOW_LOGIN"] != "1",
+        closeToTray: ProcessInfo.processInfo.environment["KEYVAULT_TEST_CLOSE_TO_TRAY"] == "1")
 
     /// The delegate's production preference observer, fired by the test command.
     static var preferencesChanged: (@MainActor () -> Void)?
@@ -19,7 +19,7 @@ enum StartupTestSupport {
         var services = AppDelegateServices()
         // A login launch is selected by the flag; never by the ambient launch AppleEvent.
         services.loginActivation = false
-        if ProcessInfo.processInfo.environment["KEYGUARD_TEST_USER_LAUNCH"] != "1",
+        if ProcessInfo.processInfo.environment["KEYVAULT_TEST_USER_LAUNCH"] != "1",
             !services.arguments.contains("--launch-at-login")
         {
             services.arguments.append("--background")
@@ -40,12 +40,12 @@ enum StartupTestSupport {
                 open()
             }
         }
-        services.menuBarOnly = { ProcessInfo.processInfo.environment["KEYGUARD_TEST_MENU_BAR_ONLY"] == "1" }
+        services.menuBarOnly = { ProcessInfo.processInfo.environment["KEYVAULT_TEST_MENU_BAR_ONLY"] == "1" }
         return services
     }
 
     static func record(_ event: String) {
-        guard let path = ProcessInfo.processInfo.environment["KEYGUARD_TEST_EVENTS"] else { return }
+        guard let path = ProcessInfo.processInfo.environment["KEYVAULT_TEST_EVENTS"] else { return }
         let url = URL(fileURLWithPath: path)
         let data = Data("\(event)\n".utf8)
         if !FileManager.default.fileExists(atPath: path) { FileManager.default.createFile(atPath: path, contents: nil) }

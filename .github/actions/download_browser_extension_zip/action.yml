@@ -38,7 +38,7 @@ runs:
             ;;
         esac
         shopt -s nullglob
-        zips=("$PWD"/artifacts-browser-extension/keyguard-*-"$BROWSER".zip)
+        zips=("$PWD"/artifacts-browser-extension/keyvault-*-"$BROWSER".zip)
         if [ "${#zips[@]}" -ne 1 ]; then
           echo "::error::Expected one $name zip, found ${#zips[@]}."
           exit 1

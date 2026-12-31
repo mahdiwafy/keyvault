@@ -8,10 +8,10 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.edit
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
-import com.artemchep.keyguard.common.service.keyvalue.KeyValueStore
-import com.artemchep.keyguard.common.service.keyvalue.SecureKeyValueStore
-import com.artemchep.keyguard.common.service.logging.LogRepository
-import com.artemchep.keyguard.platform.recordLog
+import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValueStore
+import com.mahdiwafy.keyvault.common.service.keyvalue.SecureKeyValueStore
+import com.mahdiwafy.keyvault.common.service.logging.LogRepository
+import com.mahdiwafy.keyvault.platform.recordLog
 import db_key_value.encrypted.isMalformedTinkKeyset
 import db_key_value.shared_prefs.SharedPrefsKeyValueStore
 import db_key_value.shared_prefs.getSharedPrefsFile

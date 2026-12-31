@@ -1,4 +1,4 @@
-name: keyguard-bw-lite
+name: keyvault-bw-lite
 
 services:
   bitwarden:

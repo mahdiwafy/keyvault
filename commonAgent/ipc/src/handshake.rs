@@ -1,8 +1,8 @@
 //! The first request of every private connection.
 use crate::launch::AuthToken;
 use anyhow::{Result, bail};
-use keyguard_agent_identity::IPC_PROTOCOL_REVISION;
-use keyguard_agent_proto::{AuthenticateRequest, AuthenticateResponse};
+use keyvault_agent_identity::IPC_PROTOCOL_REVISION;
+use keyvault_agent_proto::{AuthenticateRequest, AuthenticateResponse};
 use zeroize::Zeroize;
 
 /// The request that authenticates the agent with its launch `token`, at the

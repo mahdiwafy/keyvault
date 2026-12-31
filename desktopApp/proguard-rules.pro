@@ -116,13 +116,13 @@
 # Preserve Kotlin's sealed-subclass metadata for the persisted vault filters.
 # ProGuard 7.8 otherwise rewrites the permitted-subclasses relationship into
 # an invalid hierarchy when the vault screen initializes.
--keep class com.artemchep.keyguard.common.model.DFilter { *; }
--keep class com.artemchep.keyguard.common.model.DFilter$** { *; }
+-keep class com.mahdiwafy.keyvault.common.model.DFilter { *; }
+-keep class com.mahdiwafy.keyvault.common.model.DFilter$** { *; }
 
 # ProGuard 7.8 drops App from VaultUriIcon's permitted subclasses while
 # retaining the interface, so loading it crashes the vault item details screen.
--keep class com.artemchep.keyguard.feature.home.vault.model.VaultUriIcon { *; }
--keep class com.artemchep.keyguard.feature.home.vault.model.VaultUriIcon$** { *; }
+-keep class com.mahdiwafy.keyvault.feature.home.vault.model.VaultUriIcon { *; }
+-keep class com.mahdiwafy.keyvault.feature.home.vault.model.VaultUriIcon$** { *; }
 
 # ProGuard 7.8 can produce invalid return bytecode when optimizing Compose's
 # generated Desktop paragraph factory. Keep shrinking enabled for the class,
@@ -137,31 +137,31 @@
 # The SSH and GPG helper processes share this desktop IPC transport. ProGuard
 # 7.8 changes its authentication/session behavior when optimizing the package.
 # This protects 205 shared transport classes instead of all 545 agent classes.
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.common.service.agent.** { *; }
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.common.service.sshagent.SshAgentPacketSessionKt { *; }
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.common.service.sshagent.SshAgentPacketSessionKt$* { *; }
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.common.service.sshagent.SshAgentProtoCodec { *; }
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.common.service.gpgagent.GpgAgentPacketSessionKt { *; }
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.common.service.gpgagent.GpgAgentPacketSessionKt$* { *; }
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.common.service.gpgagent.GpgAgentProtoCodec { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.common.service.agent.** { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.common.service.sshagent.SshAgentPacketSessionKt { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.common.service.sshagent.SshAgentPacketSessionKt$* { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.common.service.sshagent.SshAgentProtoCodec { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentPacketSessionKt { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentPacketSessionKt$* { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentProtoCodec { *; }
 
 # The native channel under that transport. Its JNI library binds to
 # NativeAgentIpcJni by name, and its calls block, cancel and close across
 # threads. Keep its method bodies as written, as for the transport above.
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.util.agentipc.** { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.util.agentipc.** { *; }
 
 # The native drag bridges call these back by JNI name and signature, so no
 # bytecode calls them. Keep each method and its exact signature.
--keepclassmembers class * implements com.artemchep.desktop.NativeDragCallbacks { <methods>; }
--keepclassmembers class * implements com.artemchep.desktop.MacFilePromiseReader { <methods>; }
--keepclassmembers class * implements com.artemchep.desktop.WindowsVirtualFileReader { <methods>; }
--keepclassmembers class com.artemchep.desktop.WindowsVirtualFileEntry { <methods>; }
+-keepclassmembers class * implements com.mahdiwafy.keyvault.desktop.NativeDragCallbacks { <methods>; }
+-keepclassmembers class * implements com.mahdiwafy.keyvault.desktop.MacFilePromiseReader { <methods>; }
+-keepclassmembers class * implements com.mahdiwafy.keyvault.desktop.WindowsVirtualFileReader { <methods>; }
+-keepclassmembers class com.mahdiwafy.keyvault.desktop.WindowsVirtualFileEntry { <methods>; }
 # The Windows package identity bridge is looked up by its JNI export name.
--keepclasseswithmembernames class com.artemchep.desktop.WindowsPackageIdentityJni { native <methods>; }
+-keepclasseswithmembernames class com.mahdiwafy.keyvault.desktop.WindowsPackageIdentityJni { native <methods>; }
 # The native library of device-to-device sync binds to NativeWebrtcJni by
 # name, and WebRTC calls block, poll and close across threads. Keep its method
 # bodies as written, as for agent IPC above.
--keep,allowshrinking,allowobfuscation class com.artemchep.keyguard.util.webrtc.** { *; }
+-keep,allowshrinking,allowobfuscation class com.mahdiwafy.keyvault.util.webrtc.** { *; }
 # Nucleus native libraries (tray, dark mode) call back into these by JNI name
 # and signature, so no bytecode calls them. The first two rules follow
 # Nucleus's own ProGuard defaults; the rest are the tray's callback interfaces.

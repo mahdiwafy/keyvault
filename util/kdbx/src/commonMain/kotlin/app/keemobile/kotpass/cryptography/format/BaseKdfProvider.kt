@@ -4,9 +4,9 @@ import app.keemobile.kotpass.database.header.KdfParameters
 import app.keemobile.kotpass.database.header.KdfParameters.Aes
 import app.keemobile.kotpass.database.header.KdfParameters.Argon2
 import app.keemobile.kotpass.errors.FormatError
-import com.artemchep.keyguard.nativecrypto.NativeArgon2Mode
-import com.artemchep.keyguard.nativecrypto.NativeArgon2Version
-import com.artemchep.keyguard.util.foundation.crypto.KdfLimits
+import com.mahdiwafy.keyvault.nativecrypto.NativeArgon2Mode
+import com.mahdiwafy.keyvault.nativecrypto.NativeArgon2Version
+import com.mahdiwafy.keyvault.util.foundation.crypto.KdfLimits
 
 internal object BaseKdfProvider : KdfProvider {
     override fun transformKey(

@@ -16,7 +16,7 @@ import type { JsonObject } from "../protocol/framing";
 import type { PasskeyMediation } from "../protocol/messages";
 
 /** The `tag` of envelopes; other messages on the window are someone else's. */
-export const BRIDGE_TAG = "keyguard-webauthn";
+export const BRIDGE_TAG = "keyvault-webauthn";
 export const WEBAUTHN_PORT = "webauthn";
 /** The longest JSON text of an envelope or request, in characters. */
 export const MAX_REQUEST_LENGTH = 64 * 1024;
@@ -56,11 +56,11 @@ export const ERROR_NAMES: readonly WebAuthnErrorName[] = [
 ];
 
 export type WebAuthnResult =
-  /** Whether Keyguard answers passkey requests of this frame now. */
+  /** Whether KeyVault answers passkey requests of this frame now. */
   | { kind: "available"; available: boolean }
   /** `RegistrationResponseJSON` or `AuthenticationResponseJSON`. */
   | { kind: "credential"; credential: JsonObject }
-  /** The browser handles the request, as without Keyguard. */
+  /** The browser handles the request, as without KeyVault. */
   | { kind: "fallback" }
   | { kind: "error"; name: WebAuthnErrorName };
 

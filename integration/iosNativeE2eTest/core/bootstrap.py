@@ -3,7 +3,7 @@
 
 Safe to rerun: every step skips what already exists. Running servers are
 reused, never restarted. Accounts are created with server/bw/bw, which runs
-Gradle; the first account command compiles Keyguard and takes minutes.
+Gradle; the first account command compiles KeyVault and takes minutes.
 """
 
 import argparse
@@ -23,7 +23,7 @@ VENV = session.BUILD / "venv"
 REQUIREMENTS = session.HARNESS / "requirements.txt"
 SERVER_NAMES = (
     "DNS:localhost", "DNS:ios-native-e2e.localhost", "DNS:*.ios-native-e2e.localhost",
-    "DNS:keyguard-native-e2e.127.0.0.1.nip.io", "DNS:*.keyguard-native-e2e.127.0.0.1.nip.io",
+    "DNS:keyvault-native-e2e.127.0.0.1.nip.io", "DNS:*.keyvault-native-e2e.127.0.0.1.nip.io",
     "DNS:" + ACCOUNTS["login-branches"].email.split("@", 1)[1],
     "IP:127.0.0.1", "IP:::1",
 )
@@ -100,9 +100,9 @@ authorityKeyIdentifier = keyid,issuer
     run("openssl", "genpkey", "-quiet", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:3072",
         "-out", path("ca.key"))
     run("openssl", "req", "-x509", "-new", "-key", path("ca.key"), "-sha256", "-days", days,
-        "-subj", "/CN=Keyguard native E2E test CA", "-config", extensions,
+        "-subj", "/CN=KeyVault native E2E test CA", "-config", extensions,
         "-extensions", "ca", "-out", path("ca.pem"))
-    for name, subject in (("server", "localhost"), ("client", "Keyguard native E2E client")):
+    for name, subject in (("server", "localhost"), ("client", "KeyVault native E2E client")):
         run("openssl", "genpkey", "-quiet", "-algorithm", "RSA",
             "-pkeyopt", "rsa_keygen_bits:3072", "-out", path(f"{name}.key"))
         run("openssl", "req", "-new", "-key", path(f"{name}.key"), "-subj", f"/CN={subject}",
@@ -113,7 +113,7 @@ authorityKeyIdentifier = keyid,issuer
         path(f"{name}.csr").unlink()
     # 3DES/SHA-1 PKCS#12 encryption imports into Apple's keychain.
     run("openssl", "pkcs12", "-export", "-inkey", path("client.key"), "-in", path("client.pem"),
-        "-certfile", path("ca.pem"), "-name", "Keyguard native E2E client",
+        "-certfile", path("ca.pem"), "-name", "KeyVault native E2E client",
         "-keypbe", "PBE-SHA1-3DES", "-certpbe", "PBE-SHA1-3DES", "-macalg", "sha1",
         "-passout", f"pass:{P12_PASSWORD}", "-out", path("client.p12"))
     run("openssl", "verify", "-CAfile", path("ca.pem"), "-purpose", "sslserver", path("server.pem"))

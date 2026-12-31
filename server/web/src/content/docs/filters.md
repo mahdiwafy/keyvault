@@ -18,7 +18,7 @@ set of filters under a name, so you can apply it with one selection.
 3. Enter a **Name** and confirm.
 
 To apply a custom filter, select it in the side panel or above the vault list.
-Select it again to reset the filters. Keyguard starts with custom filters for
+Select it again to reset the filters. KeyVault starts with custom filters for
 **Login**, **Card**, **Identity**, **Note** and **One-time password**.
 
 Custom filters stay on this device and don't sync.

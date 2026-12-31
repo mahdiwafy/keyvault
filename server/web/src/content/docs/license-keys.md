@@ -1,6 +1,6 @@
 ---
 title: License keys
-description: "Activate Keyguard Premium with a lifetime license bought on the web or a key from an existing purchase."
+description: "Activate KeyVault Premium with a lifetime license bought on the web or a key from an existing purchase."
 section: get-started
 type: feature
 order: 30
@@ -19,14 +19,14 @@ private.
 
 ## Offline use
 
-Keyguard verifies a license key on the device, so the key works offline.
+KeyVault verifies a license key on the device, so the key works offline.
 
 - A lifetime key unlocks premium with no end date.
 - A subscription key unlocks premium until its paid-through month ends.
 
-When online, Keyguard checks the license status with the license server. If the
-check fails, Keyguard keeps the last known status. After a subscription renews,
-the check can return an updated key, and Keyguard stores it.
+When online, KeyVault checks the license status with the license server. If the
+check fails, KeyVault keeps the last known status. After a subscription renews,
+the check can return an updated key, and KeyVault stores it.
 
 ## Privacy
 
@@ -53,32 +53,32 @@ If payment is still being confirmed, select **Check payment status**.
 
 On the device with the purchase, while online:
 
-1. Open **Settings > Keyguard Premium**.
-2. Select **Obtain entitlement token**. Keyguard verifies the purchase with
+1. Open **Settings > KeyVault Premium**.
+2. Select **Obtain entitlement token**. KeyVault verifies the purchase with
    Google Play and shows the key under the option.
 3. Copy the key.
 
 ## Use a license key on another device
 
-1. Open **Settings > Keyguard Premium**.
+1. Open **Settings > KeyVault Premium**.
 2. Select **Link existing entitlement token**.
 3. In **Entitlement token**, paste the key.
 4. Select **OK**. If the key is valid and active, premium unlocks.
 
 ## Remove a license key
 
-1. Open **Settings > Keyguard Premium**.
+1. Open **Settings > KeyVault Premium**.
 2. Select **Link existing entitlement token**.
 3. Clear **Entitlement token**.
-4. Select **OK**. Keyguard removes the key from the vault.
+4. Select **OK**. KeyVault removes the key from the vault.
 
 Removing a key doesn't cancel a subscription or refund a purchase.
 Manage a subscription in the store where you bought it.
 
 ## License status
 
-Keyguard shows the status of a key next to it in
-**Settings > Keyguard Premium**.
+KeyVault shows the status of a key next to it in
+**Settings > KeyVault Premium**.
 
 | Status | Meaning |
 | --- | --- |
@@ -88,7 +88,7 @@ Keyguard shows the status of a key next to it in
 | Revoked | The purchase no longer grants premium. |
 | Refunded | The purchase was refunded and no longer grants premium. |
 | Pending | The purchase isn't fully active yet. |
-| Invalid | Keyguard couldn't verify the key. |
+| Invalid | KeyVault couldn't verify the key. |
 
 ## Troubleshooting
 
@@ -99,7 +99,7 @@ the account that bought premium, then select **Obtain entitlement token** again.
 
 ### "Could not obtain entitlement token"
 
-Keyguard couldn't verify the purchase. Check the internet connection, then try
+KeyVault couldn't verify the purchase. Check the internet connection, then try
 again.
 
 ### "Invalid or expired key"
@@ -111,5 +111,5 @@ expired. Copy the whole key again. For a Google Play purchase, select
 ### Lost web purchase key
 
 If you lost the key or closed the checkout tab before saving it, contact
-[keyguard@artemchep.com](mailto:keyguard@artemchep.com) with your Paddle receipt.
+[keyvault@mahdiwafy.my.id](mailto:keyvault@mahdiwafy.my.id) with your Paddle receipt.
 Support can help recover your purchase.

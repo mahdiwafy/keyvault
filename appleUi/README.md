@@ -1,8 +1,8 @@
-# KeyguardUI
+# KeyVaultUI
 
-`KeyguardUI` is the shared SwiftUI package for the iOS and macOS apps. It contains
+`KeyVaultUI` is the shared SwiftUI package for the iOS and macOS apps. It contains
 screens, reusable components, and the bridge to shared app logic.
-The Kotlin bridge, `KeyguardShared.xcframework`, is built by [appleApp](../appleApp/).
+The Kotlin bridge, `KeyVaultShared.xcframework`, is built by [appleApp](../appleApp/).
 
 ## Build
 
@@ -12,7 +12,7 @@ Before opening an Xcode project for the first time, build the shared framework s
 Swift Package Manager can find it:
 
 ```sh
-./gradlew :appleApp:assembleKeyguardSharedDebugXCFramework
+./gradlew :appleApp:assembleKeyVaultSharedDebugXCFramework
 ```
 
 The Xcode projects are not committed. Generate them with
@@ -26,8 +26,8 @@ Run it again after you pull, or after you change either app's `project.yml` or t
 shared specifications in `xcode/`. It also generates the localized strings from the
 shared Compose resources; `swift test --package-path appleUi` needs them too.
 
-Open `iosApp/iosApp.xcodeproj` or `macosApp/Keyguard.xcodeproj` in Xcode. Select the
-`Keyguard` scheme and your device or simulator, then build and run. The scheme's
+Open `iosApp/iosApp.xcodeproj` or `macosApp/KeyVault.xcodeproj` in Xcode. Select the
+`KeyVault` scheme and your device or simulator, then build and run. The scheme's
 build steps rebuild the shared framework and generate the strings.
 They build only the slice for the selected destination. After an iOS build, run the
 Gradle command above again before `swift test --package-path appleUi`.

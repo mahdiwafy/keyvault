@@ -29,7 +29,7 @@ import { siteIconSource, siteIconUrl, type SiteIconEnv } from "../src/lib/backgr
 import { ThemeSync, type FirefoxThemeApi } from "../src/lib/background/theme";
 import { ExtensionUpdater, reinjectContentScripts } from "../src/lib/background/update";
 import { extensionWasmOptions } from "../src/lib/crypto/wasm";
-import { loadNoise } from "@keyguard/browser-shared/wasm";
+import { loadNoise } from "@keyvault/browser-shared/wasm";
 import { openActionPopup, type SendNativeMessage } from "../src/lib/native/appex";
 import type { NativePort } from "../src/lib/native/connection";
 import { hasSiteAccess, WEB_PAGES } from "../src/lib/options/siteAccess";
@@ -342,7 +342,7 @@ export default defineBackground(() => {
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (sender.tab === undefined) return false;
     updater.track(pages.onContentMessage(message, sender)).then(sendResponse, (error: unknown) => {
-      console.warn("Keyguard: a content script request failed", error);
+      console.warn("KeyVault: a content script request failed", error);
       sendResponse(null);
     });
     return true;
@@ -353,7 +353,7 @@ export default defineBackground(() => {
     // At once, in the handler of the user's key: it may open the popup, see PageController.fillCommand.
     pages.fillCommand(tab.id).catch((error: unknown) => {
       // The tab closed or left the page while the app asked.
-      if (!isCancelled(error)) console.warn("Keyguard: the fill shortcut failed", error);
+      if (!isCancelled(error)) console.warn("KeyVault: the fill shortcut failed", error);
     });
   });
 
@@ -392,7 +392,7 @@ export default defineBackground(() => {
   browser.runtime.onInstalled.addListener(({ reason }) => {
     if (reason === "install") void options.initializeInstall().catch(() => undefined);
     // The extension creates its static key on install (protocol §2).
-    controller.ensureStaticKey().catch((error: unknown) => console.error("Keyguard: no static key", error));
+    controller.ensureStaticKey().catch((error: unknown) => console.error("KeyVault: no static key", error));
     // Open tabs get this version's content scripts in place of the copies the
     // update orphaned. Firefox starts the manifest's content scripts in open
     // tabs itself as the extension starts.

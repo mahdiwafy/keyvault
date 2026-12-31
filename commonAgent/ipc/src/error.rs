@@ -1,8 +1,8 @@
 //! The errors that the app answers SSH and GPG agent requests with.
-use keyguard_agent_proto::{ErrorCode, ErrorResponse};
+use keyvault_agent_proto::{ErrorCode, ErrorResponse};
 use std::fmt;
 
-/// Typed error reported by the Keyguard app.
+/// Typed error reported by the KeyVault app.
 #[derive(Clone, Debug)]
 pub struct IpcError {
     code: ErrorCode,

@@ -9,7 +9,7 @@ use crate::{
 use anyhow::ensure;
 use anyhow::{Result, bail};
 #[cfg(unix)]
-use keyguard_cli_protocol::bounds::MAX_CONTENT;
+use keyvault_cli_protocol::bounds::MAX_CONTENT;
 #[cfg(unix)]
 use std::collections::BTreeMap;
 use std::{path::PathBuf, sync::Arc, time::Duration};

@@ -80,17 +80,17 @@ Any item can hold files, such as a recovery code image. See [Attachments](/docs/
 ## Per-item protection
 
 An item with **Auth re-prompt** turned on asks you to authenticate again
-before Keyguard reveals, copies or autofills its secrets. You confirm with
+before KeyVault reveals, copies or autofills its secrets. You confirm with
 your app password, or with biometrics if you turned them on. The secrets then
 stay available until you close the item.
 
-Auth re-prompt is a check in Keyguard's interface, not extra encryption. The
+Auth re-prompt is a check in KeyVault's interface, not extra encryption. The
 item is encrypted like the rest of the vault, and an unlocked vault decrypts it
 like any other item. The check stops someone who picks up your unlocked
 device. It doesn't stop malware, or anyone who knows your app password.
 
 The setting is a flag saved with the item, and each app decides whether to
-honor it. Keyguard on Wear OS doesn't ask. Other Bitwarden and KeePass apps can
+honor it. KeyVault on Wear OS doesn't ask. Other Bitwarden and KeePass apps can
 show the item without asking.
 
 ## Password history
@@ -101,7 +101,7 @@ item's **View password history** action lists them.
 ## Type from memory
 
 The menu of a login's password has **Type from memory**. You enter the password
-without looking at it, and Keyguard compares it with the saved one on the
+without looking at it, and KeyVault compares it with the saved one on the
 device. Nothing is stored or sent.
 
 ## Field actions
@@ -126,7 +126,7 @@ Most fields' menus can show the value as a scannable code or in large type,
 for another device or person to read. Both keep the screen on.
 
 **Show as Barcode** shows a QR code, or a **Code 39 1D**, **Code 93 1D**,
-**Code 128 1D** or **PDF417** barcode. Keyguard remembers the format. An
+**Code 128 1D** or **PDF417** barcode. KeyVault remembers the format. An
 authenticator key offers only a QR code.
 
 **Show in Large Type** shows each character large and numbered, with digits

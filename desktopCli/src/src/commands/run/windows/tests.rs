@@ -16,8 +16,8 @@ use windows_sys::Win32::{
     },
 };
 
-const MODE: &str = "KEYGUARD_JOB_TEST_MODE";
-const DIRECTORY: &str = "KEYGUARD_JOB_TEST_DIRECTORY";
+const MODE: &str = "KEYVAULT_JOB_TEST_MODE";
+const DIRECTORY: &str = "KEYVAULT_JOB_TEST_DIRECTORY";
 const FIXTURE: &str = "commands::run::windows::tests::subprocess_fixture";
 const WAIT: Duration = Duration::from_secs(10);
 

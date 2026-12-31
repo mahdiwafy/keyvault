@@ -3,7 +3,7 @@
 //! `SshAgentTcpProtocolVectorsTest` checks the same file against the app's
 //! `SshAgentTcpProtocol`.
 use super::*;
-use keyguard_agent_proto::fixtures::{check_bytes, fixtures};
+use keyvault_agent_proto::fixtures::{check_bytes, fixtures};
 use tokio::io::duplex;
 
 const VECTORS: &str = include_str!("../../tests/fixtures/secure_transport.hex");
@@ -12,17 +12,17 @@ const SESSION_ID: [u8; SESSION_ID_LEN] = [0x11; SESSION_ID_LEN];
 const SESSION_SECRET: [u8; SESSION_SECRET_LEN] = [0x22; SESSION_SECRET_LEN];
 const TOOL_CHALLENGE: [u8; CHALLENGE_LEN] = [0x33; CHALLENGE_LEN];
 const APP_CHALLENGE: [u8; CHALLENGE_LEN] = [0x44; CHALLENGE_LEN];
-const TOOL_PACKET_1: &[u8] = b"keyguard-request-1";
-const TOOL_PACKET_2: &[u8] = b"keyguard-request-2";
-const APP_PACKET_1: &[u8] = b"keyguard-response-1";
+const TOOL_PACKET_1: &[u8] = b"keyvault-request-1";
+const TOOL_PACKET_2: &[u8] = b"keyvault-request-2";
+const APP_PACKET_1: &[u8] = b"keyvault-response-1";
 
 fn key(direction: &str) -> [u8; SESSION_SECRET_LEN] {
-    let label = format!("keyguard-android-ssh-agent:{direction}:key");
+    let label = format!("keyvault-android-ssh-agent:{direction}:key");
     derive_bytes(&SESSION_SECRET, &SESSION_ID, &label).unwrap()
 }
 
 fn nonce_prefix(direction: &str) -> [u8; 4] {
-    let label = format!("keyguard-android-ssh-agent:{direction}:nonce");
+    let label = format!("keyvault-android-ssh-agent:{direction}:nonce");
     derive_bytes(&SESSION_SECRET, &SESSION_ID, &label).unwrap()
 }
 

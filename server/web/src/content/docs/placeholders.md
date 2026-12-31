@@ -8,7 +8,7 @@ platforms: all
 related: [url-overrides]
 ---
 
-Placeholders are tokens that Keyguard replaces with an item's data when you
+Placeholders are tokens that KeyVault replaces with an item's data when you
 open the item. Copying or opening a URI uses the result. The syntax follows
 the [KeePass placeholder specification](https://keepass.info/help/base/placeholders.html).
 
@@ -30,7 +30,7 @@ Other fields, autofill and Quick search use the text as written.
 - Placeholders can be nested. The innermost resolves first.
 - A known placeholder with no value resolves to an empty string. `{otp}`
   becomes nothing if the item has no one-time password.
-- An unknown placeholder stays as it is. `{keyguard}` stays `{keyguard}`.
+- An unknown placeholder stays as it is. `{keyvault}` stays `{keyvault}`.
 
 ## Item fields
 

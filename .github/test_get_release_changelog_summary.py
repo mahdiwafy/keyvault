@@ -43,7 +43,7 @@ class PrepareCommitsTest(unittest.TestCase):
             text, updates = prepare_commits([
                 "fix: Preserve `code` (#12) #13 (#12)",
                 "fix: Read entry #1 twice",
-            ], "AChep/keyguard-app", "token")
+            ], "mahdiwafy/keyvault", "token")
         self.assertEqual([call.args[2] for call in lookup.call_args_list], [12, 13])
         self.assertIn("- fix: Preserve `code` (#12) #13 (#12)\n  - Issue metadata", text)
         self.assertIn("- fix: Read entry #1 twice", text)
@@ -57,7 +57,7 @@ class PrepareCommitsTest(unittest.TestCase):
                 "[AUTO] Update passkeys library",
                 "Merge pull request #13 from achep/feature",
                 "Contributor has signed the CLA in #14",
-            ], "AChep/keyguard-app", None)
+            ], "mahdiwafy/keyvault", None)
         self.assertEqual(text, "")
         self.assertEqual(updates, ["localization library", "passkeys library"])
         lookup.assert_not_called()
@@ -66,8 +66,8 @@ class PrepareCommitsTest(unittest.TestCase):
         description = "#42 pull request by @contributor: Fix startup"
         subject = "Merge pull request #42 from contributor/fix"
         with patch("get_release_changelog_summary.describe_reference", return_value=description) as lookup:
-            text, _ = prepare_commits([subject], "AChep/keyguard-app", None)
-        lookup.assert_called_once_with("AChep/keyguard-app", None, 42)
+            text, _ = prepare_commits([subject], "mahdiwafy/keyvault", None)
+        lookup.assert_called_once_with("mahdiwafy/keyvault", None, 42)
         self.assertEqual(text, f"- {subject}\n  - {description}")
 
 
@@ -78,31 +78,31 @@ class CommitInputTest(unittest.TestCase):
         self.directory = Path(directory.name)
         self.path = self.directory / "commits.json"
 
-    def write(self, commits, repo="AChep/keyguard-app"):
+    def write(self, commits, repo="mahdiwafy/keyvault"):
         self.path.write_text(json.dumps({"repository": repo, "commits": commits}), encoding="utf-8")
 
     def test_rejects_other_repository(self):
         self.write([], repo="someone/else")
         with self.assertRaisesRegex(ValueError, "must belong"):
-            read_commit_subjects(self.path, "AChep/keyguard-app")
+            read_commit_subjects(self.path, "mahdiwafy/keyvault")
 
     def test_accepts_the_repository_in_any_case(self):
-        self.write([{"sha": "a" * 40, "subject": "fix: Case"}], repo="achep/KEYGUARD-app")
-        self.assertEqual(read_commit_subjects(self.path, "AChep/keyguard-app"), ["fix: Case"])
+        self.write([{"sha": "a" * 40, "subject": "fix: Case"}], repo="achep/KEYVAULT-app")
+        self.assertEqual(read_commit_subjects(self.path, "mahdiwafy/keyvault"), ["fix: Case"])
 
     def test_rejects_malformed_commits(self):
         for commits in (None, {}, [None], [{}], [{"subject": 123}]):
             with self.subTest(commits=commits):
                 self.write(commits)
                 with self.assertRaisesRegex(ValueError, "commits array"):
-                    read_commit_subjects(self.path, "AChep/keyguard-app")
+                    read_commit_subjects(self.path, "mahdiwafy/keyvault")
 
     def test_cli_rejects_missing_empty_and_non_json_input(self):
         for content in (None, "", "No Changes."):
             with self.subTest(content=content):
                 if content is not None:
                     self.path.write_text(content)
-                with patch("sys.argv", ["summarize", str(self.path), "--repo", "AChep/keyguard-app", "--print-prompt"]):
+                with patch("sys.argv", ["summarize", str(self.path), "--repo", "mahdiwafy/keyvault", "--print-prompt"]):
                     with self.assertRaises(SystemExit) as error:
                         main()
                 self.assertEqual(error.exception.code, 1)
@@ -114,7 +114,7 @@ class CommitInputTest(unittest.TestCase):
     def test_data_only_release_writes_all_outputs_without_calling_gemini(self):
         self.write([
             {"sha": "a" * 40, "subject": "[AUTO] Update localization library (#12)"},
-            {"sha": "b" * 40, "subject": "Merge pull request #13 from AChep/feature"},
+            {"sha": "b" * 40, "subject": "Merge pull request #13 from mahdiwafy/feature"},
         ])
         self.assertEqual(self.run_main_without_gemini(), "### Improvements\n- Data: Updated translations.")
 
@@ -124,7 +124,7 @@ class CommitInputTest(unittest.TestCase):
         full = self.directory / "full.md"
         platforms = self.directory / "platforms"
         with patch("sys.argv", [
-            "summarize", str(self.path), "--repo", "AChep/keyguard-app", "--token", "unused",
+            "summarize", str(self.path), "--repo", "mahdiwafy/keyvault", "--token", "unused",
             "--output", str(output), "--full-output", str(full), "--platform-output-dir", str(platforms),
         ]), patch("get_release_changelog_summary.GeminiSummarizer") as gemini:
             main()

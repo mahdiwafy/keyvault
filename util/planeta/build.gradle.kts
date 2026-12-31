@@ -1,8 +1,8 @@
-import com.artemchep.keyguard.buildplugins.kotlin.configureComposeIosSwiftRuntime
+import com.mahdiwafy.keyvault.buildplugins.kotlin.configureComposeIosSwiftRuntime
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
 }

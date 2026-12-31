@@ -1,8 +1,8 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform")
-    id("keyguard.compose-free")
-    id("keyguard.rust-jni-library")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform")
+    id("keyvault.compose-free")
+    id("keyvault.rust-jni-library")
     alias(libs.plugins.kotlin.plugin.serialization)
 }
 

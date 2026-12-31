@@ -1,5 +1,5 @@
 #!/bin/sh
-# Assembles the KeyguardShared.xcframework from the :appleApp Kotlin module and
+# Assembles the KeyVaultShared.xcframework from the :appleApp Kotlin module and
 # publishes it to the stable SwiftPM path consumed by appleUi/Package.swift's
 # binaryTarget. Xcode builds one SDK at a time, so the framework only carries the
 # slice for $SDK_NAME; switching the destination publishes that SDK's slice instead.
@@ -8,8 +8,8 @@
 # Kotlin of their own. The assemble task is finalized by a sync task that ditto's the
 # artifact to build/XCFrameworks/swiftpm/ (see appleApp/build.gradle.kts).
 #
-# Runs once in the build pre-action of the shared "Keyguard" scheme (both platforms,
-# xcode/keyguard-common.yml) and of the macOS "Keyguard App Store" scheme
+# Runs once in the build pre-action of the shared "KeyVault" scheme (both platforms,
+# xcode/keyvault-common.yml) and of the macOS "KeyVault App Store" scheme
 # (macosApp/project.yml), before Xcode copies the SwiftPM binary target and builds
 # the app + AutoFill extension.
 set -eu
@@ -17,11 +17,11 @@ set -eu
 # Xcode ignores a failing pre-action and would go on to build the Swift sources
 # against the previously published framework. Remove it instead, so the build
 # fails at the SwiftPM binary target rather than running stale Kotlin.
-PUBLISHED_FRAMEWORK="$SRCROOT/../appleApp/build/XCFrameworks/swiftpm/KeyguardShared.xcframework"
+PUBLISHED_FRAMEWORK="$SRCROOT/../appleApp/build/XCFrameworks/swiftpm/KeyVaultShared.xcframework"
 remove_stale_framework() {
     status=$?
     if [ "$status" -ne 0 ]; then
-        echo "error: building KeyguardShared failed (exit $status); removed $PUBLISHED_FRAMEWORK" >&2
+        echo "error: building KeyVaultShared failed (exit $status); removed $PUBLISHED_FRAMEWORK" >&2
         rm -rf "$PUBLISHED_FRAMEWORK"
     fi
 }
@@ -62,7 +62,7 @@ case "$SDK_NAME" in
   iphoneos*)        SLICE="IosArm64" ;;
   macosx*)          SLICE="MacosArm64" ;;
   *)
-    echo "error: unsupported SDK_NAME '$SDK_NAME' for KeyguardShared"
+    echo "error: unsupported SDK_NAME '$SDK_NAME' for KeyVaultShared"
     exit 1
     ;;
 esac
@@ -78,10 +78,10 @@ if [ "$FRAMEWORK_BUILD" = Release ]; then
     --max-workers=1 \
     -Pbuildkonfig.flavor="$KONFIG_FLAVOR" \
     ":appleApp:licensee$SLICE" \
-    ":appleApp:assembleKeyguardShared${SLICE}${FRAMEWORK_BUILD}XCFramework"
+    ":appleApp:assembleKeyVaultShared${SLICE}${FRAMEWORK_BUILD}XCFramework"
 else
   ./gradlew \
     -Pbuildkonfig.flavor="$KONFIG_FLAVOR" \
     ":appleApp:licensee$SLICE" \
-    ":appleApp:assembleKeyguardShared${SLICE}${FRAMEWORK_BUILD}XCFramework"
+    ":appleApp:assembleKeyVaultShared${SLICE}${FRAMEWORK_BUILD}XCFramework"
 fi

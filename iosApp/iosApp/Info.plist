@@ -2,10 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>KeyguardDistribution</key>
-	<string>$(KEYGUARD_DISTRIBUTION)</string>
-	<key>KeyguardAppGroupIdentifier</key>
-	<string>$(KEYGUARD_APP_GROUP_ID)</string>
+	<key>KeyVaultDistribution</key>
+	<string>$(KEYVAULT_DISTRIBUTION)</string>
+	<key>KeyVaultAppGroupIdentifier</key>
+	<string>$(KEYVAULT_APP_GROUP_ID)</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>NSFaceIDUsageDescription</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Keyguard</string>
+	<string>KeyVault</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -60,10 +60,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.artemchep.keyguard</string>
+			<string>com.mahdiwafy.keyvault</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>keyguard</string>
+				<string>keyvault</string>
 			</array>
 		</dict>
 	</array>

@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bilagor</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Visar den första inloggningen (<xliff:g id="count" example="1">%1$d</xliff:g>). Öppna Keyguard för att se resten.</item>
-        <item quantity="other">Visar de första <xliff:g id="count" example="50">%1$d</xliff:g> inloggningarna. Öppna Keyguard för att se resten.</item>
+        <item quantity="one">Visar den första inloggningen (<xliff:g id="count" example="1">%1$d</xliff:g>). Öppna KeyVault för att se resten.</item>
+        <item quantity="other">Visar de första <xliff:g id="count" example="50">%1$d</xliff:g> inloggningarna. Öppna KeyVault för att se resten.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Visar den första inloggningen (<xliff:g id="count" example="1">%1$d</xliff:g>). Skriv mer för att begränsa sökningen.</item>
         <item quantity="other">Visar de första <xliff:g id="count" example="20">%1$d</xliff:g> inloggningarna. Skriv mer för att begränsa sökningen.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg i Keyguards skrivbordsapp. Parkoppla sedan här inom <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
-        <item quantity="other">Välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg i Keyguards skrivbordsapp. Parkoppla sedan här inom <xliff:g id="count" example="5">%1$d</xliff:g> minuter.</item>
+        <item quantity="one">Välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg i KeyVaults skrivbordsapp. Parkoppla sedan här inom <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg i KeyVaults skrivbordsapp. Parkoppla sedan här inom <xliff:g id="count" example="5">%1$d</xliff:g> minuter.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Lås upp Keyguard och välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg. Välj sedan Verifiera här inom <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
-        <item quantity="other">Lås upp Keyguard och välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg. Välj sedan Verifiera här inom <xliff:g id="count" example="5">%1$d</xliff:g> minuter.</item>
+        <item quantity="one">Lås upp KeyVault och välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg. Välj sedan Verifiera här inom <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Lås upp KeyVault och välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg. Välj sedan Verifiera här inom <xliff:g id="count" example="5">%1$d</xliff:g> minuter.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> parkopplad webbläsare</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> av <xliff:g id="total">%2$d</xliff:g> QR-koder skannade</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Hoppade över <xliff:g id="number" example="1">%1$d</xliff:g> konto: Keyguard kan inte generera dess koder.</item>
-        <item quantity="other">Hoppade över <xliff:g id="number">%1$d</xliff:g> konton: Keyguard kan inte generera deras koder.</item>
+        <item quantity="one">Hoppade över <xliff:g id="number" example="1">%1$d</xliff:g> konto: KeyVault kan inte generera dess koder.</item>
+        <item quantity="other">Hoppade över <xliff:g id="number">%1$d</xliff:g> konton: KeyVault kan inte generera deras koder.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Skapa <xliff:g id="number" example="1">%1$d</xliff:g> nytt objekt.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> avvisat meddelande</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> avvisade meddelanden</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> kvar för en nyare version</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> kvar för en nyare version</item>

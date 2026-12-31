@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-source = root / "appleUi/Sources/KeyguardUI/Resources/Localizable.xcstrings"
+source = root / "appleUi/Sources/KeyVaultUI/Resources/Localizable.xcstrings"
 destination = root / "iosApp/Resources/InfoPlist.xcstrings"
 catalog = json.loads(source.read_text(encoding="utf-8"))
 # Info.plist key -> shared string key. Keep the English fallbacks in Info.plist equal

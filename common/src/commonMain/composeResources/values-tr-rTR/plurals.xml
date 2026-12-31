@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ek</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">İlk <xliff:g id="count" example="1">%1$d</xliff:g> giriş kaydı gösteriliyor. Geri kalanını görmek için Keyguard’ı açın.</item>
-        <item quantity="other">İlk <xliff:g id="count" example="50">%1$d</xliff:g> giriş kaydı gösteriliyor. Geri kalanını görmek için Keyguard’ı açın.</item>
+        <item quantity="one">İlk <xliff:g id="count" example="1">%1$d</xliff:g> giriş kaydı gösteriliyor. Geri kalanını görmek için KeyVault’ı açın.</item>
+        <item quantity="other">İlk <xliff:g id="count" example="50">%1$d</xliff:g> giriş kaydı gösteriliyor. Geri kalanını görmek için KeyVault’ı açın.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">İlk <xliff:g id="count" example="1">%1$d</xliff:g> giriş kaydı gösteriliyor. Aramayı daraltmak için daha fazla yazın.</item>
         <item quantity="other">İlk <xliff:g id="count" example="20">%1$d</xliff:g> giriş kaydı gösteriliyor. Aramayı daraltmak için daha fazla yazın.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Keyguard masaüstü uygulamasında Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="1">%1$d</xliff:g> dakika içinde burada eşleştirin.</item>
-        <item quantity="other">Keyguard masaüstü uygulamasında Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="5">%1$d</xliff:g> dakika içinde burada eşleştirin.</item>
+        <item quantity="one">KeyVault masaüstü uygulamasında Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="1">%1$d</xliff:g> dakika içinde burada eşleştirin.</item>
+        <item quantity="other">KeyVault masaüstü uygulamasında Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="5">%1$d</xliff:g> dakika içinde burada eşleştirin.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Keyguard’ın kilidini açın ve Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="1">%1$d</xliff:g> dakika içinde burada Doğrula seçeneğini seçin.</item>
-        <item quantity="other">Keyguard’ın kilidini açın ve Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="5">%1$d</xliff:g> dakika içinde burada Doğrula seçeneğini seçin.</item>
+        <item quantity="one">KeyVault’ın kilidini açın ve Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="1">%1$d</xliff:g> dakika içinde burada Doğrula seçeneğini seçin.</item>
+        <item quantity="other">KeyVault’ın kilidini açın ve Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="5">%1$d</xliff:g> dakika içinde burada Doğrula seçeneğini seçin.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> eşleştirilmiş tarayıcı</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g> QR kodu tarandı</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hesap atlandı: Keyguard kodlarını üretemiyor.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hesap atlandı: Keyguard kodlarını üretemiyor.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hesap atlandı: KeyVault kodlarını üretemiyor.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hesap atlandı: KeyVault kodlarını üretemiyor.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> yeni öğe oluştur.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ileti reddedildi</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ileti reddedildi</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ileti daha yeni bir sürüm için bırakıldı</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ileti daha yeni bir sürüm için bırakıldı</item>

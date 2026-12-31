@@ -1,0 +1,56 @@
+package com.mahdiwafy.keyvault.common.service.logging.inmemory
+
+import com.mahdiwafy.keyvault.common.io.IO
+import com.mahdiwafy.keyvault.common.io.ioEffect
+import com.mahdiwafy.keyvault.common.model.Log
+import com.mahdiwafy.keyvault.common.service.logging.LogLevel
+import kotlin.time.Clock
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
+class InMemoryLogRepositoryImpl : InMemoryLogRepository {
+    companion object {
+        private const val DEFAULT_ENABLED = false
+    }
+
+    private val switchSink = MutableStateFlow(DEFAULT_ENABLED)
+
+    private val logsSink = MutableStateFlow(persistentListOf<Log>())
+
+    override val isEnabled: Boolean get() = switchSink.value
+
+    override fun setEnabled(enabled: Boolean): IO<Unit> = ioEffect {
+        switchSink.value = enabled
+        if (!enabled) {
+            logsSink.value = persistentListOf()
+        }
+    }
+
+    override fun getEnabled(): Flow<Boolean> = switchSink
+
+    override fun get(): Flow<ImmutableList<Log>> = logsSink
+
+    override suspend fun add(
+        tag: String,
+        message: String,
+        level: LogLevel,
+    ) {
+        if (!isEnabled) {
+            return
+        }
+
+        val now = Clock.System.now()
+        val entity = Log(
+            tag = tag,
+            message = message,
+            level = level,
+            createdAt = now,
+        )
+        logsSink.update { logs ->
+            logs.add(entity)
+        }
+    }
+}

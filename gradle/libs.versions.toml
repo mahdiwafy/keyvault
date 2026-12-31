@@ -13,9 +13,9 @@ androidNdk = "27.0.12077973"
 jdk = "21"
 # After changing appVersionName, run ./gradlew generateAppVersions and commit the output.
 # @keep
-appVersionName = "4.0.0"
+appVersionName = "1.0.0"
 # @keep
-appVersionCode = "7"
+appVersionCode = "1"
 # @keep
 appleMacosDeploymentTarget = "14.0"
 # @keep
@@ -68,7 +68,7 @@ horologist = "0.8.4-alpha"
 appDirs = "1.5.0"
 # https://github.com/arrow-kt/arrow
 arrow = "2.3.0.1"
-# https://github.com/AChep/bindin
+# https://github.com/mahdiwafy/bindin
 bindIn = "1.4.0"
 # https://github.com/yshrsmz/BuildKonfig
 buildkonfigPlugin = "0.24.0"
@@ -218,7 +218,7 @@ zip4j = "2.11.6"
 zxing = "3.5.4"
 
 [libraries]
-achep-bindin = { module = "com.github.AChep:bindin", version.ref = "bindIn" }
+achep-bindin = { module = "com.github.mahdiwafy:bindin", version.ref = "bindIn" }
 android-billing = { module = "com.android.billingclient:billing", version.ref = "androidBillingClient" }
 android-billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "androidBillingClient" }
 android-desugarjdklibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "androidDesugar" }

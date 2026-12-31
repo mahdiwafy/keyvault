@@ -30,7 +30,7 @@ from oracles import organization as org
 from oracles.environment import decode_environment
 
 NAME = "iPhone E2E Org Readonly Environment"
-PREFIX = "keyguard.environment.v1."
+PREFIX = "keyvault.environment.v1."
 
 
 def state_path():

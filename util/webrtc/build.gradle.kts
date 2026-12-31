@@ -1,11 +1,11 @@
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.compose-free")
-    id("keyguard.rust-multiplatform-library")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.compose-free")
+    id("keyvault.rust-multiplatform-library")
 }
 
 // Never a Wear OS dependency: Wear does not ship WebRTC.

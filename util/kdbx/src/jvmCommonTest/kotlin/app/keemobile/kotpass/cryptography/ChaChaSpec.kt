@@ -3,8 +3,8 @@ package app.keemobile.kotpass.cryptography
 import app.keemobile.kotpass.common.matchers.shouldBe
 import app.keemobile.kotpass.common.runKotpassSpec
 import app.keemobile.kotpass.io.decodeHexToArray
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
-import com.artemchep.keyguard.nativecrypto.NativeStreamCipherAlgorithm
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeStreamCipherAlgorithm
 import kotlin.test.Test
 
 class ChaChaSpec {

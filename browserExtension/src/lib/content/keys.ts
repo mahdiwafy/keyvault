@@ -164,7 +164,7 @@ function commonAncestor(fields: readonly Element[]): Element | null {
 
 /**
  * The role of [field] when it takes a public key: `ssh-key` or `gpg-key`;
- * `null` when it's no key field, or when Keyguard can't tell which. [hints]:
+ * `null` when it's no key field, or when KeyVault can't tell which. [hints]:
  * the field's, when read already.
  */
 export function keyRole(field: TextField, options: DetectOptions = {}, hints?: FieldHint[]): KeyRole | null {

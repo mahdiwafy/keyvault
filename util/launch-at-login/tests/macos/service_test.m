@@ -1,4 +1,4 @@
-#import "../../rust/crates/keyguard-launch-at-login-core/src/macos.m"
+#import "../../rust/crates/keyvault-launch-at-login-core/src/macos.m"
 #include <assert.h>
 #include <string.h>
 

@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Gérer les mots de passe</string>
     <string name="listing_summary_long">Gérez vos mots de passe facilement</string>
-    <string name="listing_description_title">Keyguard est un gestionnaire de mots de passe sécurisé et agréable à utiliser. Il fonctionne hors ligne et se synchronise avec Bitwarden® et KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault est un gestionnaire de mots de passe sécurisé et agréable à utiliser. Il fonctionne hors ligne et se synchronise avec Bitwarden® et KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Peut être utilisé avec n\'importe quelle installation Bitwarden®. Ce produit n\'est pas associé au projet Bitwarden ni à Bitwarden, Inc. Bitwarden® est une marque déposée de Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">L’essentiel</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Recherche rapide : trouvez un élément depuis toute application avec un raccourci global et copiez ses valeurs.</string>
     <string name="listing_description_highlight_watchtower">Watchtower : repérez les mots de passe divulgués, réutilisés ou faibles, les comptes compromis, l’absence d’authentification à deux facteurs, les sites non sécurisés et les éléments en double ou arrivant à expiration.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Déverrouillage : utilisez le mot de passe de l’application ou une méthode plus rapide : biométrie, YubiKey ou clé de sécurité.</string>
     <string name="listing_description_highlight_ssh_agent">Agent SSH : authentifiez-vous auprès des serveurs et hébergeurs Git avec des clés SSH qui restent dans votre coffre.</string>
-    <string name="listing_description_highlight_gpg_agent">Agent et outils GPG : signez et déchiffrez depuis d’autres applications ou Keyguard avec des clés GPG qui restent dans votre coffre.</string>
+    <string name="listing_description_highlight_gpg_agent">Agent et outils GPG : signez et déchiffrez depuis d’autres applications ou KeyVault avec des clés GPG qui restent dans votre coffre.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Environnements (bêta) : gardez les variables d’environnement, comme les clés API, dans votre coffre et transmettez-les aux outils locaux et agents de programmation.</string>
     <string name="listing_description_highlight_multiple_accounts">Comptes multiples : connectez plusieurs comptes Bitwarden et KeePass et retrouvez leurs éléments dans un même coffre.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Importation : transférez vos mots de passe depuis les navigateurs et autres gestionnaires de mots de passe.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Échange d’identifiants : transférez mots de passe et clés d’accès entre Keyguard et d’autres applications de votre appareil, directement.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Échange d’identifiants : transférez mots de passe et clés d’accès entre KeyVault et d’autres applications de votre appareil, directement.</string>
     <string name="listing_description_highlight_export">Exportation : enregistrez éléments et pièces jointes dans une archive ZIP chiffrée ou une base KeePass.</string>
     <string name="listing_description_highlight_backup">Sauvegardes : conservez des instantanés versionnés du coffre dans un dossier, sur un serveur WebDAV ou un stockage compatible S3.</string>
     <string name="listing_description_highlight_attachment_preview">Pièces jointes : ajoutez des fichiers au coffre et prévisualisez images, textes et archives ZIP sans les enregistrer sur disque.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Fonctions avancées : actions groupées, espaces réservés de champs et substitutions d’URL.</string>
     <string name="listing_description_highlight_design">Interface : design Material You avec thèmes clair, sombre et noir.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard est aussi disponible sur Linux, macOS et Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault est aussi disponible sur Linux, macOS et Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Code source :</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

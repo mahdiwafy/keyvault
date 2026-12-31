@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> fitxers adjunts</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Es mostra el primer inici de sessió (<xliff:g id="count" example="1">%1$d</xliff:g>). Obre Keyguard per veure la resta.</item>
-        <item quantity="other">Es mostren els primers <xliff:g id="count" example="50">%1$d</xliff:g> inicis de sessió. Obre Keyguard per veure la resta.</item>
+        <item quantity="one">Es mostra el primer inici de sessió (<xliff:g id="count" example="1">%1$d</xliff:g>). Obre KeyVault per veure la resta.</item>
+        <item quantity="other">Es mostren els primers <xliff:g id="count" example="50">%1$d</xliff:g> inicis de sessió. Obre KeyVault per veure la resta.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Es mostra el primer inici de sessió (<xliff:g id="count" example="1">%1$d</xliff:g>). Escriu-ne més per afinar la cerca.</item>
         <item quantity="other">Es mostren els primers <xliff:g id="count" example="20">%1$d</xliff:g> inicis de sessió. Escriu-ne més per afinar la cerca.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">A l'aplicació d'escriptori de Keyguard, selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després aparella aquí en <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
-        <item quantity="other">A l'aplicació d'escriptori de Keyguard, selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després aparella aquí en <xliff:g id="count" example="5">%1$d</xliff:g> minuts.</item>
+        <item quantity="one">A l'aplicació d'escriptori de KeyVault, selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després aparella aquí en <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">A l'aplicació d'escriptori de KeyVault, selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després aparella aquí en <xliff:g id="count" example="5">%1$d</xliff:g> minuts.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Desbloqueja Keyguard i selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després selecciona Verifica aquí en <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
-        <item quantity="other">Desbloqueja Keyguard i selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després selecciona Verifica aquí en <xliff:g id="count" example="5">%1$d</xliff:g> minuts.</item>
+        <item quantity="one">Desbloqueja KeyVault i selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després selecciona Verifica aquí en <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Desbloqueja KeyVault i selecciona Aparella per WebSocket a Configuració → Emplenament automàtic → Extensió del navegador. Després selecciona Verifica aquí en <xliff:g id="count" example="5">%1$d</xliff:g> minuts.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> navegador aparellat</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> de <xliff:g id="total">%2$d</xliff:g> codis QR escanejats</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">S'ha omès <xliff:g id="number" example="1">%1$d</xliff:g> compte: Keyguard no en pot generar els codis.</item>
-        <item quantity="other">S'han omès <xliff:g id="number">%1$d</xliff:g> comptes: Keyguard no en pot generar els codis.</item>
+        <item quantity="one">S'ha omès <xliff:g id="number" example="1">%1$d</xliff:g> compte: KeyVault no en pot generar els codis.</item>
+        <item quantity="other">S'han omès <xliff:g id="number">%1$d</xliff:g> comptes: KeyVault no en pot generar els codis.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Crea <xliff:g id="number" example="1">%1$d</xliff:g> element nou.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> rebutjat</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> rebutjats</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> reservat per a una versió més recent</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> reservats per a una versió més recent</item>

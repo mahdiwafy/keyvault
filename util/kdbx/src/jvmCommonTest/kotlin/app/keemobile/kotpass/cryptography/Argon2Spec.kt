@@ -4,9 +4,9 @@ import app.keemobile.kotpass.common.matchers.shouldBe
 import app.keemobile.kotpass.common.runKotpassSpec
 import app.keemobile.kotpass.io.decodeHexToArray
 import app.keemobile.kotpass.resources.Argon2Res
-import com.artemchep.keyguard.nativecrypto.NativeArgon2Mode
-import com.artemchep.keyguard.nativecrypto.NativeArgon2Version
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeArgon2Mode
+import com.mahdiwafy.keyvault.nativecrypto.NativeArgon2Version
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator
 import org.bouncycastle.crypto.params.Argon2Parameters
 import kotlin.test.Test

@@ -4,21 +4,21 @@ use std::path::PathBuf;
 
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 pub(crate) fn linux_fallback_ssh_agent_socket_path(uid: libc::uid_t) -> PathBuf {
-    PathBuf::from(format!("/tmp/keyguard-{uid}/ssh-agent.sock"))
+    PathBuf::from(format!("/tmp/keyvault-{uid}/ssh-agent.sock"))
 }
 
 #[cfg(target_os = "macos")]
 pub(crate) fn macos_ssh_agent_socket_path(home: &std::path::Path) -> PathBuf {
-    // SSH clients are outside Keyguard's app group. Keep their socket outside
+    // SSH clients are outside KeyVault's app group. Keep their socket outside
     // ~/Library/Group Containers: macOS 27 blocks other developers' container access
     // by default, without prompting (users can allow it in Privacy & Security).
     // Apple, System Integrity Protection (161835690):
     // https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes
-    home.join(".keyguard").join("ssh-agent.sock")
+    home.join(".keyvault").join("ssh-agent.sock")
 }
 
 #[cfg(target_os = "linux")]
-const FLATPAK_APP_ID_FALLBACK: &str = "com.artemchep.keyguard";
+const FLATPAK_APP_ID_FALLBACK: &str = "com.mahdiwafy.keyvault";
 
 /// Returns the socket path to use inside a Flatpak sandbox, or `None`
 /// if the agent is not sandboxed or the path can not be determined.
@@ -58,9 +58,9 @@ pub(crate) fn flatpak_ssh_agent_socket_path(
 
 /// Returns the default path for the SSH agent socket.
 ///
-/// - macOS: `~/.keyguard/ssh-agent.sock`
-/// - Linux: `$XDG_RUNTIME_DIR/keyguard-ssh-agent.sock` or `/tmp/keyguard-$UID/ssh-agent.sock`
-/// - Windows: `\\.\pipe\keyguard-ssh-agent`
+/// - macOS: `~/.keyvault/ssh-agent.sock`
+/// - Linux: `$XDG_RUNTIME_DIR/keyvault-ssh-agent.sock` or `/tmp/keyvault-$UID/ssh-agent.sock`
+/// - Windows: `\\.\pipe\keyvault-ssh-agent`
 pub fn default_ssh_agent_socket_path() -> PathBuf {
     #[cfg(target_os = "macos")]
     {
@@ -83,7 +83,7 @@ pub fn default_ssh_agent_socket_path() -> PathBuf {
         // Prefer XDG_RUNTIME_DIR (typically /run/user/<uid>/) for ephemeral
         // sockets. Fall back to /tmp with the UID appended for uniqueness.
         if let Some(runtime_dir) = dirs::runtime_dir() {
-            runtime_dir.join("keyguard-ssh-agent.sock")
+            runtime_dir.join("keyvault-ssh-agent.sock")
         } else {
             // SAFETY: `getuid` has no preconditions and only reads the real
             // user ID maintained by the operating system for this process.
@@ -95,7 +95,7 @@ pub fn default_ssh_agent_socket_path() -> PathBuf {
     #[cfg(target_os = "windows")]
     {
         // Windows OpenSSH supports named pipes via SSH_AUTH_SOCK.
-        PathBuf::from(r"\\.\pipe\keyguard-ssh-agent")
+        PathBuf::from(r"\\.\pipe\keyvault-ssh-agent")
     }
 
     #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
@@ -125,7 +125,7 @@ mod tests {
         #[cfg(target_os = "linux")]
         {
             // The path depends on the environment, so set it for a child.
-            const CHILD: &str = "KEYGUARD_TEST_DEFAULT_SOCKET_PATH";
+            const CHILD: &str = "KEYVAULT_TEST_DEFAULT_SOCKET_PATH";
             if std::env::var_os(CHILD).is_none() {
                 let child = std::process::Command::new(std::env::current_exe().unwrap())
                     .args([
@@ -145,23 +145,23 @@ mod tests {
         }
 
         #[cfg(target_os = "macos")]
-        let documented = dirs::home_dir().unwrap().join(".keyguard/ssh-agent.sock");
+        let documented = dirs::home_dir().unwrap().join(".keyvault/ssh-agent.sock");
         #[cfg(target_os = "linux")]
-        let documented = PathBuf::from("/run/user/1000/keyguard-ssh-agent.sock");
+        let documented = PathBuf::from("/run/user/1000/keyvault-ssh-agent.sock");
         #[cfg(target_os = "windows")]
-        let documented = PathBuf::from(r"\\.\pipe\keyguard-ssh-agent");
+        let documented = PathBuf::from(r"\\.\pipe\keyvault-ssh-agent");
         assert_eq!(default_ssh_agent_socket_path(), documented);
     }
 
     #[cfg(target_os = "macos")]
     #[test]
-    fn macos_default_path_uses_keyguard_directory() {
+    fn macos_default_path_uses_keyvault_directory() {
         let path = default_ssh_agent_socket_path();
         assert_eq!(
             path,
             macos_ssh_agent_socket_path(&dirs::home_dir().expect("home directory"))
         );
-        assert!(path.ends_with(".keyguard/ssh-agent.sock"));
+        assert!(path.ends_with(".keyvault/ssh-agent.sock"));
     }
 
     #[cfg(target_os = "linux")]
@@ -170,12 +170,12 @@ mod tests {
         let path = flatpak_ssh_agent_socket_path(
             Some("flatpak"),
             Some("/run/user/1000"),
-            Some("com.artemchep.keyguard"),
+            Some("com.mahdiwafy.keyvault"),
         );
         assert_eq!(
             path,
             Some(PathBuf::from(
-                "/run/user/1000/app/com.artemchep.keyguard/ssh-agent.sock"
+                "/run/user/1000/app/com.mahdiwafy.keyvault/ssh-agent.sock"
             ))
         );
     }
@@ -187,7 +187,7 @@ mod tests {
         assert_eq!(
             path,
             Some(PathBuf::from(
-                "/run/user/1000/app/com.artemchep.keyguard/ssh-agent.sock"
+                "/run/user/1000/app/com.mahdiwafy.keyvault/ssh-agent.sock"
             ))
         );
     }
@@ -198,14 +198,14 @@ mod tests {
         let path = flatpak_ssh_agent_socket_path(
             None,
             Some("/run/user/1000"),
-            Some("com.artemchep.keyguard"),
+            Some("com.mahdiwafy.keyvault"),
         );
         assert_eq!(path, None);
 
         let path = flatpak_ssh_agent_socket_path(
             Some("docker"),
             Some("/run/user/1000"),
-            Some("com.artemchep.keyguard"),
+            Some("com.mahdiwafy.keyvault"),
         );
         assert_eq!(path, None);
     }
@@ -229,7 +229,7 @@ mod tests {
         let path = linux_fallback_ssh_agent_socket_path(uid);
         assert_eq!(
             path,
-            PathBuf::from(format!("/tmp/keyguard-{uid}/ssh-agent.sock"))
+            PathBuf::from(format!("/tmp/keyvault-{uid}/ssh-agent.sock"))
         );
     }
 

@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package keyguard.nativecrypto.v1;
+package keyvault.nativecrypto.v1;
 
 message NativeRequest {
   uint32 protocol_version = 1;
@@ -1257,7 +1257,7 @@ message OpenPgpUserIdInfo {
 
 message OpenPgpPublicKeyParseSuccess {
   repeated OpenPgpPublicKeyInfo keys = 1;
-  // Independent certificate entries omitted because Keyguard cannot represent
+  // Independent certificate entries omitted because KeyVault cannot represent
   // their key version, the entry is malformed, or its policy evaluation exceeds
   // the per-certificate work budget. One bad entry never invalidates later
   // recoverable entries.
@@ -1288,7 +1288,7 @@ enum OpenPgpVerificationWarning {
   OPEN_PGP_VERIFICATION_WARNING_KEY_EXPIRED = 2;
   OPEN_PGP_VERIFICATION_WARNING_SIGNATURE_EXPIRED = 3;
   OPEN_PGP_VERIFICATION_WARNING_POLICY_CONFLICT = 4;
-  // The data signature's digest algorithm is below Keyguard's verification
+  // The data signature's digest algorithm is below KeyVault's verification
   // policy (SHA-1, MD5, RIPEMD-160). The signature is reported invalid; this
   // distinguishes "uses a broken digest" from "does not verify".
   OPEN_PGP_VERIFICATION_WARNING_WEAK_DIGEST = 5;

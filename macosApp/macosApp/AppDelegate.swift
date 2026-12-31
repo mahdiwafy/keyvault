@@ -1,6 +1,6 @@
 import AppKit
-import KeyguardShared
-import KeyguardUI
+import KeyVaultShared
+import KeyVaultUI
 
 /// Owns startup and process services independently of SwiftUI window appearances.
 ///
@@ -36,7 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var nativeActivation: NativeWindowActivation?
 
     override convenience init() {
-        #if KEYGUARD_STARTUP_TESTING
+        #if KEYVAULT_STARTUP_TESTING
         self.init(startup: .shared, services: StartupTestSupport.services)
         StartupTestSupport.delegate = self
         #else

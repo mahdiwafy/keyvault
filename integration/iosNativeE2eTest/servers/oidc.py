@@ -33,7 +33,7 @@ REDIRECT = SSO.public + "/identity/connect/oidc-signin"
 CLIENT = SSO.env["SSO_CLIENT_ID"]
 CLIENT_SECRET = SSO.env["SSO_CLIENT_SECRET"]
 EMAIL = account("sso").email
-IDENTITY = {"sub": "keyguard-native-e2e-sso", "email": EMAIL, "email_verified": True,
+IDENTITY = {"sub": "keyvault-native-e2e-sso", "email": EMAIL, "email_verified": True,
             "name": account("sso").name, "preferred_username": EMAIL.split("@")[0]}
 PENDING = {}
 CODES = {}
@@ -125,8 +125,8 @@ class Handler(BaseHTTPRequestHandler):
             PENDING[request_id]["expires"] = time.time() + 300
             self.event("authorize_form")
             self.reply(200, f"""<!doctype html><html lang="en"><head>
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Keyguard E2E Identity Provider</title>
-</head><body style="font:18px system-ui;padding:24px"><h1>Keyguard E2E Identity Provider</h1>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>KeyVault E2E Identity Provider</title>
+</head><body style="font:18px system-ui;padding:24px"><h1>KeyVault E2E Identity Provider</h1>
 <p>Synthetic account: {html.escape(EMAIL)}</p><form method="post" action="/authorize">
 <input type="hidden" name="request" value="{request_id}">
 <button name="decision" value="approve" style="padding:16px">Approve test sign-in</button>

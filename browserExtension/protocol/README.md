@@ -1,12 +1,12 @@
-# Keyguard browser protocol, version 2
+# KeyVault browser protocol, version 2
 
-How the Keyguard browser extension talks to the Keyguard desktop app. This file is
+How the KeyVault browser extension talks to the KeyVault desktop app. This file is
 the specification; the Rust, Kotlin and TypeScript implementations follow it, and
 their tests read [`vectors/`](vectors/). The Kotlin and TypeScript tests also
 read the messages of [`fixtures/`](fixtures/).
 
 ```
-extension ⇄ native messaging ⇄ keyguard-browser-host ⇄ CLI agent socket ⇄ agent ⇄ app
+extension ⇄ native messaging ⇄ keyvault-browser-host ⇄ CLI agent socket ⇄ agent ⇄ app
 extension ⇄ WebSocket (127.0.0.1) ⇄ agent ⇄ app
     └──────────────── Noise XX or XXhfs, end to end ────────────────┘
 ```
@@ -52,14 +52,14 @@ The host also reports its connection to the app:
 { "type": "status", "status": "ready" }
 ```
 
-To connect, the host opens the CLI agent's socket, found as the `keyguard` CLI
-finds it (`KEYGUARD_CLI_SOCKET`, then the platform default). A copy of the host
-in a Flatpak sandbox first opens `keyguard-browser-host.sock` next to itself,
-or `keyguard-browser-host-dev.sock` for the copy `keyguard-browser-host-dev`.
+To connect, the host opens the CLI agent's socket, found as the `keyvault` CLI
+finds it (`KEYVAULT_CLI_SOCKET`, then the platform default). A copy of the host
+in a Flatpak sandbox first opens `keyvault-browser-host.sock` next to itself,
+or `keyvault-browser-host-dev.sock` for the copy `keyvault-browser-host-dev`.
 It waits up to 3 seconds for that socket to accept a connection. If it never
 does, the release copy uses the CLI's lookup, and the development copy reports
 `app_unavailable`. Once the socket accepts, the host doesn't fall back, whatever
-the agent answers. A host under `/app`, which Keyguard's own Flatpak bundles,
+the agent answers. A host under `/app`, which KeyVault's own Flatpak bundles,
 uses only the CLI's lookup. Frames on that socket are a 32-bit big-endian
 length, then the bytes. The host sends one JSON frame:
 
@@ -217,8 +217,8 @@ The frames of a session, in order:
 
 | ID     | Noise protocol                                  | Prologue prefix           |
 | ------ | ----------------------------------------------- | ------------------------- |
-| `0x03` | `Noise_XX_25519_ChaChaPoly_SHA256`              | `"keyguard-browser/v1\n"` |
-| `0x06` | `Noise_XXhfs_25519+Kyber1024_ChaChaPoly_SHA256` | `"keyguard-browser/v3\n"` |
+| `0x03` | `Noise_XX_25519_ChaChaPoly_SHA256`              | `"keyvault-browser/v1\n"` |
+| `0x06` | `Noise_XXhfs_25519+Kyber1024_ChaChaPoly_SHA256` | `"keyvault-browser/v3\n"` |
 
 The app closes on an unknown selection without a reply. Suite `0x06`
 adds ephemeral ML-KEM-1024 to X25519. The Noise library calls the KEM
@@ -342,11 +342,11 @@ native messaging and 1 for WebSocket. All numbers occupy one byte except
 the unsigned big-endian origin length. N and M count the IDs in E and A.
 
 ```
-T   = SHA-256("keyguard-browser-identity/v1\n" || 06 || 02 || transport ||
+T   = SHA-256("keyvault-browser-identity/v1\n" || 06 || 02 || transport ||
               uint16be(origin_length) || origin || h ||
               extension_static || app_static || N || E || M || A)
-msg = "keyguard-browser-proof/v1\n" || role || T
-pin = SHA-256("keyguard-browser-keys/v1\n" || extension_signing_key || app_signing_key)
+msg = "keyvault-browser-proof/v1\n" || role || T
+pin = SHA-256("keyvault-browser-keys/v1\n" || extension_signing_key || app_signing_key)
 ```
 
 Use pure ML-DSA-87 with empty context and hedged signing. Sign `msg` with
@@ -403,9 +403,9 @@ Each reconnect requires fresh proofs even with a live run token.
   `Origin`. The header check stops web pages only.
 - Any Firefox or Safari extension passes the WebSocket `Origin` check. Vault
   requests require a pairing and the [run token](#run-tokens) for the current
-  browser run. Safari extensions share one origin. Keyguard distinguishes
+  browser run. Safari extensions share one origin. KeyVault distinguishes
   their pairings by the extension's static key.
-- A program can listen on the port while Keyguard doesn't. The pinned key
+- A program can listen on the port while KeyVault doesn't. The pinned key
   protects a paired extension. An unpaired one relies on the browser-side
   confirmation of [Pairing](#8-pairing).
 
@@ -415,16 +415,16 @@ Threats to the WebSocket transport:
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Web page                               | The `Origin` allowlist. Browsers set a page's `Origin`.                                              | None known.                                                                              |
 | DNS rebinding                          | The `Origin` allowlist. A rebound page keeps its own `Origin`.                                       | None known.                                                                              |
-| Port probing                           | 403 and 404 have no body and no CORS headers.                                                        | A page may learn that something listens, so Keyguard runs.                               |
-| Another Chromium extension             | Only Keyguard's IDs pass the origin check.                                                           | Vault access still requires pairing and a current run token if this check is bypassed.   |
+| Port probing                           | 403 and 404 have no body and no CORS headers.                                                        | A page may learn that something listens, so KeyVault runs.                               |
+| Another Chromium extension             | Only KeyVault's IDs pass the origin check.                                                           | Vault access still requires pairing and a current run token if this check is bypassed.   |
 | Another Firefox extension              | An open pairing window and confirmation on both sides. Vault access also requires a run token.       | During the window, it can ask to pair and show its own copy of the code.                 |
-| Another Safari extension               | As for a Firefox extension.                                                                          | As above. It shares the origin of Keyguard's pairing, but not its static key.            |
+| Another Safari extension               | As for a Firefox extension.                                                                          | As above. It shares the origin of KeyVault's pairing, but not its static key.            |
 | Program of the same user, or sandboxed | As for a Firefox extension, and the pinned key.                                                      | It can open sessions with any `Origin` and ask to pair during the window.                |
 | Program of another OS user             | As above. The agent doesn't look up the peer process.                                                | As above: loopback has no per-user access control.                                       |
 | Pairing prompt spam                    | The pairing window, one prompt per session, and a count of 3 unseen attempts.                        | During the window, a program can show a prompt from each of its sessions.                |
 | Session slot exhaustion                | 4 WebSocket sessions and 16 WebSocket connections, counted apart from native messaging.              | A local program can block WebSocket sessions. Native messaging still works.              |
 | Port squatting                         | Exclusive bind. The app shows a port in use. The pinned key, and the browser-side code confirmation. | A program on the port blocks WebSocket and can pose as the app to an unpaired extension. |
-| No bundled-connector check             | The prompts say Keyguard can't verify the browser.                                                   | The app can't check the browser or its connector. One app switch covers all browsers.    |
+| No bundled-connector check             | The prompts say KeyVault can't verify the browser.                                                   | The app can't check the browser or its connector. One app switch covers all browsers.    |
 | Loopback sniffing                      | Noise, end to end.                                                                                   | A program that can capture loopback sees frame sizes and timing.                         |
 
 ### Handshake
@@ -567,7 +567,7 @@ and `passkey_create`.
 
 ### Blocked URIs
 
-Blocked URIs are the user's rules in the app that keep Keyguard away from
+Blocked URIs are the user's rules in the app that keep KeyVault away from
 some pages. A rule blocks autofill and saving, or saving only. A page is
 _blocked_ when an enabled rule of autofill and saving matches it. _Saving is
 blocked_ on a page when any enabled rule matches it, so on every blocked page
@@ -1405,7 +1405,7 @@ nonces that make both codes match, so it succeeds with a chance of 1 in 10^6.
    `pair_commit {commit, name}`, where:
 
    ```
-   commit = SHA-256("keyguard-browser-commit/v1\n" || extension_nonce)
+   commit = SHA-256("keyvault-browser-commit/v1\n" || extension_nonce)
    ```
 
 2. The app picks a random 32-byte `app_nonce` and answers `{nonce: app_nonce}`.
@@ -1416,12 +1416,12 @@ nonces that make both codes match, so it succeeds with a chance of 1 in 10^6.
    from the verified browser process, or else from `name`. Over WebSocket, it
    comes from `name`, and the prompt says the session came over WebSocket. For
    a `moz-extension` or `safari-web-extension` origin, it also says that
-   Keyguard can't identify the extension.
+   KeyVault can't identify the extension.
 5. The app answers:
    - `{vault, token}` once the user confirms. It stores the extension's static key and
      the name under an ID of its own, see [Storage](#storage). The extension
      pins the app's static key. Over WebSocket, it pins it only after the user
-     confirms in the browser that Keyguard shows the same code.
+     confirms in the browser that KeyVault shows the same code.
    - `not_allowed` if it can't store the pairing.
    - `user_denied` if the user declines.
    - `approval_timeout` if the prompt times out.
@@ -1430,13 +1430,13 @@ The code:
 
 ```
 first, second = the two static public keys, sorted as unsigned bytes
-info = "keyguard-browser-sas/v1" || first || second || app_nonce || extension_nonce
+info = "keyvault-browser-sas/v1" || first || second || app_nonce || extension_nonce
 okm  = HKDF-SHA256(salt = h, ikm = "" (0 bytes), info = info, length = 4)
 code = big-endian uint32(okm) mod 1,000,000, as 6 decimal digits with leading zeros
 ```
 
 On suite `0x06`, substitute `T` for `h` in all codes, including run
-confirmation. For a new pairing insert `enroll-` after `keyguard-browser-`
+confirmation. For a new pairing insert `enroll-` after `keyvault-browser-`
 in both pairing domain strings. For an existing pairing use `migrate-`
 instead. Both transports require `pair_confirm` and desktop approval.
 Migration preserves the pairing ID and name and issues a new token.
@@ -1562,7 +1562,7 @@ current token of its pairing.
 
 - The app makes a token of 32 random bytes when the user approves a pairing,
   or the confirmation of a new run. It never makes one without that prompt.
-- The app keeps `SHA-256("keyguard-browser-run-token/v1\n" || token)` in
+- The app keeps `SHA-256("keyvault-browser-run-token/v1\n" || token)` in
   memory, bound to the pairing, the extension's static key and its origin, so
   to the transport. One token per pairing: a new one replaces the old one,
   closes sessions holding the old one, and cancels their pending requests.
@@ -1578,8 +1578,8 @@ current token of its pairing.
   script. Without `storage.session`, it keeps the token in memory only.
 
 The confirmation of a new run is a [pairing](#8-pairing) of the same
-connection, with its own domain strings: `"keyguard-browser-authorize-commit/v1\n"`
-in place of the commitment's, and `"keyguard-browser-authorize-sas/v1"` in
+connection, with its own domain strings: `"keyvault-browser-authorize-commit/v1\n"`
+in place of the commitment's, and `"keyvault-browser-authorize-sas/v1"` in
 place of the code's info prefix. The code binds the handshake hash `h` of the
 session that receives the token. The app's prompt names the pairing and shows
 the code; the user approves it if the browser shows the same code. Attempts
@@ -1643,7 +1643,7 @@ hash and encrypted transport in both directions.
 
 - `cacophony`: the Cacophony vector of `Noise_XX_25519_ChaChaPoly_SHA256`, as
   shipped with snow 0.10.0. Senders alternate, starting with the initiator.
-- `keyguard`: a session of this profile with fixed keys and ephemerals: the
+- `keyvault`: a session of this profile with fixed keys and ephemerals: the
   prologue of `chrome-extension://abcdefghijklmnopabcdefghijklmnop/`, the three
   handshake messages, then `hello` and `pair_commit` with their responses, of
   protocol version 1. Each
@@ -1652,10 +1652,10 @@ hash and encrypted transport in both directions.
   nonces, the commitment, the code's `info` and HKDF output, and the code.
   `authorization` holds the same for the confirmation of a new run, see
   [Run tokens](#run-tokens), with the nonces of `pairing`.
-- `keyguard_websocket`: the handshakes of two WebSocket origins,
+- `keyvault_websocket`: the handshakes of two WebSocket origins,
   `chrome-extension://abcdefghijklmnopabcdefghijklmnop` and
   `moz-extension://01234567-89ab-4cde-8f01-23456789abcd`, with the keys and
-  ephemerals of `keyguard`: the prologue, the three handshake messages and the
+  ephemerals of `keyvault`: the prologue, the three handshake messages and the
   handshake hash.
 
 Direct handshakes use the one-byte ID outside the Noise transcript. Bytes are lowercase hex. Nothing in
@@ -1666,7 +1666,7 @@ if the file is stale. To rewrite it after a deliberate change, run from
 `util/crypto/rust`:
 
 ```sh
-cargo test -p keyguard-crypto-core --lib -- --ignored write_browser_vectors
+cargo test -p keyvault-crypto-core --lib -- --ignored write_browser_vectors
 ```
 
 [`vectors/websocket.json`](vectors/websocket.json) is written by hand. It holds

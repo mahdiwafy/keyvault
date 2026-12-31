@@ -31,7 +31,7 @@ class MsixPasskeyProviderTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "AppxManifest.xml").write_text(template.replace("@PASSKEY_CLSID@", clsid), encoding="utf-8")
-            config = root / "keyguard-passkeys.json"
+            config = root / "keyvault-passkeys.json"
             with self.assertRaises(verify.InspectionError):
                 verify.inspect_msix_passkey_provider(root)
             config.write_text('{"clsid":"' + clsid + '"}', encoding="utf-8")
@@ -52,12 +52,12 @@ class MsixBrowserHostAliasTest(unittest.TestCase):
             (root / "AppxManifest.xml").write_text(template, encoding="utf-8")
             with self.assertRaisesRegex(verify.InspectionError, "does not start a bundled"):
                 verify.inspect_msix_browser_host_alias(root)
-            host = root / "app/resources/keyguard-browser-host.exe"
+            host = root / "app/resources/keyvault-browser-host.exe"
             host.parent.mkdir(parents=True)
             host.touch()
             verify.inspect_msix_browser_host_alias(root)
             (root / "AppxManifest.xml").write_text(
-                template.replace('Alias="keyguard-browser-host.exe"', 'Alias="keyguard.exe"'), encoding="utf-8")
+                template.replace('Alias="keyvault-browser-host.exe"', 'Alias="keyvault.exe"'), encoding="utf-8")
             with self.assertRaisesRegex(verify.InspectionError, "expected one"):
                 verify.inspect_msix_browser_host_alias(root)
 
@@ -66,7 +66,7 @@ class MsixCliAliasTest(unittest.TestCase):
     def manifest(self, store: bool) -> str:
         msix = verify.REPOSITORY / "desktopApp/msix"
         template = (msix / "AppxManifest.xml").read_text(encoding="utf-8")
-        cli = "" if store else (msix / "KeyguardCli.xml.in").read_text(encoding="utf-8")
+        cli = "" if store else (msix / "KeyVaultCli.xml.in").read_text(encoding="utf-8")
         return template.replace("@CLI_APPLICATION@", cli)
 
     def test_store_rejects_a_hidden_application_or_cli_alias(self):
@@ -74,7 +74,7 @@ class MsixCliAliasTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "app").mkdir()
-            (root / "app/Keyguard.cfg").write_text("java-options=-Dkeyguard.distribution=msix-store\n", encoding="utf-8")
+            (root / "app/KeyVault.cfg").write_text("java-options=-Dkeyvault.distribution=msix-store\n", encoding="utf-8")
             manifest = root / "AppxManifest.xml"
             manifest.write_text(template, encoding="utf-8")
             verify.inspect_msix_cli_alias(root, "store")
@@ -83,7 +83,7 @@ class MsixCliAliasTest(unittest.TestCase):
             for invalid in (
                 self.manifest(store=False),
                 template.replace('<uap:VisualElements', '<uap:VisualElements AppListEntry="none"'),
-                template.replace('Alias="keyguard-browser-host.exe"', 'Alias="keyguard.exe"'),
+                template.replace('Alias="keyvault-browser-host.exe"', 'Alias="keyvault.exe"'),
             ):
                 manifest.write_text(invalid, encoding="utf-8")
                 with self.assertRaisesRegex(verify.InspectionError, "Store package must not"):
@@ -92,8 +92,8 @@ class MsixCliAliasTest(unittest.TestCase):
     def test_requires_a_hidden_full_trust_console_alias_of_the_bundled_cli(self):
         template = self.manifest(store=False)
         changes = (
-            ('Alias="keyguard.exe"', 'Alias="other.exe"'),
-            (r'Executable="app\resources\keyguard.exe"', 'Executable="Keyguard.exe"'),
+            ('Alias="keyvault.exe"', 'Alias="other.exe"'),
+            (r'Executable="app\resources\keyvault.exe"', 'Executable="KeyVault.exe"'),
             ('AppListEntry="none"', 'AppListEntry="default"'),
             ('desktop4:Subsystem="console"', 'desktop4:Subsystem="windows"'),
             ('desktop4:SupportsMultipleInstances="true"', 'desktop4:SupportsMultipleInstances="false"'),
@@ -103,12 +103,12 @@ class MsixCliAliasTest(unittest.TestCase):
             manifest = root / "AppxManifest.xml"
             manifest.write_text(template, encoding="utf-8")
             (root / "app").mkdir()
-            (root / "app/Keyguard.cfg").touch()
+            (root / "app/KeyVault.cfg").touch()
             with self.assertRaisesRegex(verify.InspectionError, "distribution"):
                 verify.inspect_msix_cli_alias(root, "store")
             with self.assertRaisesRegex(verify.InspectionError, "must start the bundled CLI"):
                 verify.inspect_msix_cli_alias(root)
-            cli = root / "app/resources/keyguard.exe"
+            cli = root / "app/resources/keyvault.exe"
             cli.parent.mkdir(parents=True)
             cli.touch()
             verify.inspect_msix_cli_alias(root, "sideload")
@@ -124,13 +124,13 @@ class StartupMetadataTest(unittest.TestCase):
         template = (verify.REPOSITORY / "desktopApp/msix/AppxManifest.xml").read_text(encoding="utf-8")
         changes = (
             ('Enabled="false"', 'Enabled="true"'),
-            ('TaskId="KeyguardStartup"', 'TaskId="AnotherTask"'),
+            ('TaskId="KeyVaultStartup"', 'TaskId="AnotherTask"'),
             ('uap10:Parameters="--launch-at-login"', 'uap10:Parameters="--background"'),
             ('uap10:Parameters="--launch-at-login"', ''),
             ('Category="windows.startupTask"', 'Category="windows.otherTask"'),
-            ('Executable="Keyguard.exe"', 'Executable="helper.exe"'),
-            ('<uap5:StartupTask TaskId="KeyguardStartup" Enabled="false" DisplayName="Keyguard" />',
-             '<uap5:StartupTask TaskId="KeyguardStartup" Enabled="false" DisplayName="Keyguard" />' * 2),
+            ('Executable="KeyVault.exe"', 'Executable="helper.exe"'),
+            ('<uap5:StartupTask TaskId="KeyVaultStartup" Enabled="false" DisplayName="KeyVault" />',
+             '<uap5:StartupTask TaskId="KeyVaultStartup" Enabled="false" DisplayName="KeyVault" />' * 2),
         )
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -226,7 +226,7 @@ def apk(path: Path, abis: tuple[str, ...] = ("arm64-v8a",),
             for name in modules:
                 if name == omit:
                     continue
-                info = zipfile.ZipInfo(f"lib/{abi}/libkeyguard_{name}_jni.so")
+                info = zipfile.ZipInfo(f"lib/{abi}/libkeyvault_{name}_jni.so")
                 info.compress_type = zipfile.ZIP_DEFLATED if compressed else zipfile.ZIP_STORED
                 if aligned:
                     offset = package.fp.tell() + 30 + len(info.filename.encode())
@@ -283,11 +283,11 @@ class NativeBundleTest(unittest.TestCase):
         for name in ("webrtc", "agent_ipc"):
             module = verify.MODULES[name]
             with self.subTest(module=name), tempfile.TemporaryDirectory() as tmp:
-                path = Path(tmp, f"libkeyguard_{name}_c.a")
+                path = Path(tmp, f"libkeyvault_{name}_c.a")
                 path.write_bytes(archive(macho()))
                 with patch.object(verify, "read_exports", return_value=set(module.exports("c"))):
                     verify.inspect_apple([path], "aarch64", False)
-                unreviewed = f"keyguard_{name}_unreviewed"
+                unreviewed = f"keyvault_{name}_unreviewed"
                 with patch.object(verify, "read_exports", return_value=set(module.exports("c")) | {unreviewed}):
                     with self.assertRaisesRegex(verify.InspectionError, f"unreviewed API exports: {unreviewed}"):
                         verify.inspect_apple([path], "aarch64", False)
@@ -430,12 +430,12 @@ class NativeBundleTest(unittest.TestCase):
             modules = ("crypto", "io", "age", "zxcvbn", "webrtc", "instance", "launch_at_login",
                        "network_cost", "yubikey", "fido2", "agent_ipc")
             names = [verify.library_filename(name, "macos") for name in modules]
-            names += ["keyguard-lib", *verify.DESKTOP_HELPERS]
+            names += ["keyvault-lib", *verify.DESKTOP_HELPERS]
             for name in names:
                 (root / name).write_bytes(macho())
                 (root / name).chmod(0o755)
 
-            exports = desktop_exports("macos", modules, "keyguard-lib")
+            exports = desktop_exports("macos", modules, "keyvault-lib")
             with patch.object(verify, "read_exports", side_effect=exports):
                 verify.inspect_desktop(root, "macos", "aarch64")
                 for name in names[1:]:
@@ -447,7 +447,7 @@ class NativeBundleTest(unittest.TestCase):
                     path.write_bytes(data)
                     path.chmod(0o755)
                 if os.name != "nt":
-                    (root / "keyguard-gpg-agent").chmod(0o644)
+                    (root / "keyvault-gpg-agent").chmod(0o644)
                     with self.assertRaisesRegex(verify.InspectionError, "not executable"):
                         verify.inspect_desktop(root, "macos", "aarch64")
 
@@ -455,10 +455,10 @@ class NativeBundleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             # Resolved, as the launcher is: macOS's temporary directory is behind a symlink.
             root = Path(tmp).resolve()
-            app = root / "Keyguard.app"
+            app = root / "KeyVault.app"
             (app / "Contents/app/resources").mkdir(parents=True)
             (app / "Contents/app/resources" / verify.library_filename("crypto", "macos")).write_bytes(b"")
-            (app / "Contents/Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "com.artemchep.keyguard"}))
+            (app / "Contents/Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "com.mahdiwafy.keyvault"}))
 
             # A package without the appex passes unless it is required, whether
             # the root holds the app or is the app.
@@ -470,8 +470,8 @@ class NativeBundleTest(unittest.TestCase):
             appex = app / verify.SAFARI_APPEX
             (appex / "Contents/Resources").mkdir(parents=True)
             info = {
-                "CFBundleIdentifier": "com.artemchep.keyguard.safari",
-                "CFBundleExecutable": "KeyguardSafari",
+                "CFBundleIdentifier": "com.mahdiwafy.keyvault.safari",
+                "CFBundleExecutable": "KeyVaultSafari",
                 "NSExtension": {"NSExtensionPointIdentifier": verify.SAFARI_EXTENSION_POINT},
             }
             (appex / "Contents/Info.plist").write_bytes(plistlib.dumps(info))
@@ -488,7 +488,7 @@ class NativeBundleTest(unittest.TestCase):
                 self.assertIn(["codesign", "--verify", "--strict", "--verbose=2", str(appex)], commands)
                 self.assertIn(["codesign", "--verify", "--strict", "--verbose=2", str(app)], commands)
                 self.assertIn([
-                    "lipo", str(appex / "Contents/MacOS/KeyguardSafari"), "-verify_arch", "arm64",
+                    "lipo", str(appex / "Contents/MacOS/KeyVaultSafari"), "-verify_arch", "arm64",
                 ], commands)
 
                 sandboxed = plistlib.dumps({})
@@ -527,23 +527,23 @@ class NativeBundleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             names = [verify.library_filename(name, "windows") for name in verify.WINDOWS_DESKTOP_MODULES]
-            names += ["keyguard-lib.dll", *(helper + ".exe" for helper in verify.DESKTOP_HELPERS)]
+            names += ["keyvault-lib.dll", *(helper + ".exe" for helper in verify.DESKTOP_HELPERS)]
             for name in names:
                 (root / name).write_bytes(b"MZ")
 
-            exports = desktop_exports("windows", verify.WINDOWS_DESKTOP_MODULES, "keyguard-lib.dll")
+            exports = desktop_exports("windows", verify.WINDOWS_DESKTOP_MODULES, "keyvault-lib.dll")
             with patch.object(verify, "inspect_windows_runtime"), \
                     patch.object(verify, "require_architecture"), \
                     patch.object(verify, "read_exports", side_effect=exports), \
                     patch.object(verify.binary, "inspect_hardening", return_value="hardened"):
                 verify.inspect_desktop(root, "windows", "x64")
                 (root / verify.library_filename("windows_passkeys", "windows")).unlink()
-                with self.assertRaisesRegex(verify.InspectionError, "missing bundled library keyguard_windows_passkeys_jni.dll"):
+                with self.assertRaisesRegex(verify.InspectionError, "missing bundled library keyvault_windows_passkeys_jni.dll"):
                     verify.inspect_desktop(root, "windows", "x64")
 
     def test_apple_archive_checks_members_and_full_module_contract(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp, "libkeyguard_io_c.a")
+            path = Path(tmp, "libkeyvault_io_c.a")
             path.write_bytes(archive(macho()))
             with patch.object(verify, "read_exports", return_value=set(verify.MODULES["io"].exports("c"))):
                 verify.inspect_apple([path], "aarch64", False)
@@ -557,14 +557,14 @@ class NativeBundleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp, "test.kexe")
             path.write_bytes(macho(file_type=2))
-            sentinels = {f"keyguard_{name}_abi_version" for name in verify.APPLE_APP_MODULES}
+            sentinels = {f"keyvault_{name}_abi_version" for name in verify.APPLE_APP_MODULES}
             with patch.object(verify, "read_exports", return_value=sentinels):
                 verify.inspect_apple([path], "aarch64", False)
                 with self.assertRaisesRegex(verify.InspectionError, "missing exports"):
                     verify.inspect_apple([path], "aarch64", True)
             with patch.object(verify, "read_exports", return_value=set(verify.MODULES["crypto"].exports("c"))):
                 verify.inspect_apple([path], "aarch64", True)
-                missing = ", ".join(f"keyguard_{name}_abi_version" for name in ("age", "io", "webrtc", "zip", "zxcvbn"))
+                missing = ", ".join(f"keyvault_{name}_abi_version" for name in ("age", "io", "webrtc", "zip", "zxcvbn"))
                 with self.assertRaisesRegex(verify.InspectionError, f"missing exports: {missing}$"):
                     verify.inspect_apple([path], "aarch64", False)
 
@@ -582,16 +582,16 @@ class NativeBundleTest(unittest.TestCase):
 
 class WindowsRuntimeTest(unittest.TestCase):
     def test_portable_requires_a_clean_zip_and_real_profile_initialization(self) -> None:
-        option = "java-options=-Dkeyguard.distribution=portable"
+        option = "java-options=-Dkeyvault.distribution=portable"
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
-            package = directory / "Keyguard-1.0-windows-x64-portable.zip"
+            package = directory / "KeyVault-1.0-windows-x64-portable.zip"
 
             def build(config: str, data: bool = False) -> None:
                 with zipfile.ZipFile(package, "w") as archive:
-                    archive.writestr("Keyguard/app/Keyguard.cfg", config)
+                    archive.writestr("KeyVault/app/KeyVault.cfg", config)
                     if data:
-                        archive.writestr("Keyguard/data/settings", "unexpected")
+                        archive.writestr("KeyVault/data/settings", "unexpected")
 
             for config, data in (("", False), (option, True)):
                 build(config, data)
@@ -609,15 +609,15 @@ class WindowsRuntimeTest(unittest.TestCase):
 
     def test_requires_matching_launcher_and_jvm(self) -> None:
         for arch, machine, wrong in (("x86_64", 0x8664, 0xAA64), ("aarch64", 0xAA64, 0x8664)):
-            for prefix in ("", "Program Files/Keyguard"):
+            for prefix in ("", "Program Files/KeyVault"):
                 with self.subTest(arch=arch, prefix=prefix), tempfile.TemporaryDirectory() as tmp:
                     root = Path(tmp)
                     app = root / prefix
                     resources = app / "app/resources"
                     resources.mkdir(parents=True)
-                    (resources / "keyguard.exe").write_bytes(pe_exports(machine=machine))
-                    (app / "app/Keyguard.cfg").touch()
-                    launcher = app / "Keyguard.exe"
+                    (resources / "keyvault.exe").write_bytes(pe_exports(machine=machine))
+                    (app / "app/KeyVault.cfg").touch()
+                    launcher = app / "KeyVault.exe"
                     runtime = app / "runtime/bin/server/jvm.dll"
                     runtime.parent.mkdir(parents=True)
                     for path in (launcher, runtime):
@@ -633,7 +633,7 @@ class WindowsRuntimeTest(unittest.TestCase):
                             verify.inspect_windows_runtime(root, arch)
                         path.write_bytes(pe_exports(machine=machine))
                     (root / "duplicate/app").mkdir(parents=True)
-                    (root / "duplicate/app/Keyguard.cfg").touch()
+                    (root / "duplicate/app/KeyVault.cfg").touch()
                     with self.assertRaisesRegex(verify.InspectionError, "Expected one Windows application root"):
                         verify.inspect_windows_runtime(root, arch)
 

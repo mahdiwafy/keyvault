@@ -1,7 +1,7 @@
 //! Package identity of the running Windows launcher.
 
 use jni::{objects::JObject, sys::jstring, EnvUnowned};
-use keyguard_ffi::{with_java_env, PanicHook};
+use keyvault_ffi::{with_java_env, PanicHook};
 use std::{ffi::OsString, os::windows::ffi::OsStringExt, path::PathBuf, ptr};
 use windows::{
     core::PWSTR,
@@ -43,11 +43,11 @@ fn family_name() -> Option<String> {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_artemchep_desktop_WindowsPackageIdentityJni_familyName(
+pub extern "system" fn Java_com_mahdiwafy_desktop_WindowsPackageIdentityJni_familyName(
     mut environment: EnvUnowned<'_>,
     _object: JObject<'_>,
 ) -> jstring {
-    keyguard_ffi::contained(PanicHook::Redact, || {
+    keyvault_ffi::contained(PanicHook::Redact, || {
         with_java_env(&mut environment, |environment| {
             family_name()
                 .and_then(|name| environment.new_string(name).ok())

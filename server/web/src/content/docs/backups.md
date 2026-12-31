@@ -8,7 +8,7 @@ platforms: all
 related: [export, migrating, peer-to-peer/recover-from-a-lost-device]
 ---
 
-Keyguard keeps versioned snapshots of your whole vault in a folder, on a WebDAV
+KeyVault keeps versioned snapshots of your whole vault in a folder, on a WebDAV
 server or in S3-compatible storage. It writes a new snapshot each time the
 vault changes.
 
@@ -25,12 +25,12 @@ vault changes.
 8. Select **Continue**.
 9. Review the setup. In the portable app, select **Check destination**.
    Check the snapshot history before accepting an existing repository.
-10. Select **Enable backups**. Keyguard checks that it
+10. Select **Enable backups**. KeyVault checks that it
     can read and write the destination.
 
 The portable app supports automatic backups to WebDAV and S3. Choose an
-existing WebDAV folder or an S3 prefix. Keyguard remembers the repository
-it verified. At the start of each backup, Keyguard stops if the repository
+existing WebDAV folder or an S3 prefix. KeyVault remembers the repository
+it verified. At the start of each backup, KeyVault stops if the repository
 is missing or has a different ID.
 Reconnect the original destination and
 select **Run backup now**, or turn off backups and set them up again.
@@ -38,24 +38,24 @@ You can still import from a local folder.
 
 ## Run a backup now
 
-In **Settings > Backups**, select **Run backup now**. Keyguard writes a
+In **Settings > Backups**, select **Run backup now**. KeyVault writes a
 snapshot right away.
 
 ## Turn off backups
 
 1. In **Settings > Backups**, select **Disable…** or **Turn off automatic backups**.
-2. Confirm. Keyguard stops future backups and forgets the destination,
+2. Confirm. KeyVault stops future backups and forgets the destination,
    password and attachment choice. The existing backup files stay in place.
 
 ## Recover data from a backup
 
-Keyguard imports a snapshot of a backup into one account.
+KeyVault imports a snapshot of a backup into one account.
 
 1. Start the import:
    - For the backup set up on this device, in **Settings > Backups**, select
      **Import from backup**. With several accounts, select the account.
    - For any other backup, open the destination account. From the toolbar
-     menu, select **Import from another app**. Under **Keyguard backup**, select
+     menu, select **Import from another app**. Under **KeyVault backup**, select
      where the backup is, then select its folder or enter its server.
 2. If the backup has a password, enter it.
 3. Select the snapshot. The newest one is selected.
@@ -98,7 +98,7 @@ To recover an attachment:
 
 ## When backups run
 
-Backups are change-triggered. After the vault changes, Keyguard waits about 5
+Backups are change-triggered. After the vault changes, KeyVault waits about 5
 seconds, so a burst of edits becomes one snapshot, then writes a backup.
 Backups run only while the vault is unlocked.
 
@@ -119,7 +119,7 @@ Sends aren't included.
 | **S3-compatible storage** | A bucket on Amazon S3 or another S3-compatible service | The service must support conditional writes |
 
 :::note
-Keyguard can't back up to Google Drive directly. The
+KeyVault can't back up to Google Drive directly. The
 [Google Drive API Terms of Service](https://developers.google.com/workspace/drive/api/terms)
 require Google's written consent to back up an app's content to Drive. To
 keep backups in Google Drive, choose **Local folder** and select a folder
@@ -146,14 +146,14 @@ must use the same password.
 
 Older encrypted repositories keep their ZIP format until you select **Upgrade backup encryption** in **Settings > Backups**.
 The action appears once a backup run finds an older repository.
-Stop backups on other devices and update Keyguard everywhere first.
+Stop backups on other devices and update KeyVault everywhere first.
 
 The upgrade creates and verifies `repo.zip.age`, then replaces `repo.zip` with a compatibility marker containing no keys or password verifier.
 A backup runs right after.
 Existing indexes, snapshots and attachments stay unchanged. Future indexes use `.zip.age`.
 
-Keyguard reads both index formats.
-If interrupted, run the action again. Older Keyguard versions cannot use the upgraded repository.
+KeyVault reads both index formats.
+If interrupted, run the action again. Older KeyVault versions cannot use the upgraded repository.
 
 Kept encrypted ZIP indexes retain weaker password protection.
 Anyone who cracks their password can also decrypt the new age archives using that password.
@@ -164,26 +164,26 @@ encrypted and unencrypted, start over with a new backup location.
 
 ## Snapshot retention
 
-**Keep snapshots** sets how many snapshots Keyguard keeps. The default is 30.
-Zero or **Never clear** keeps all snapshots. Keyguard prunes older snapshots beyond
+**Keep snapshots** sets how many snapshots KeyVault keeps. The default is 30.
+Zero or **Never clear** keeps all snapshots. KeyVault prunes older snapshots beyond
 the limit, and removes attachments that no kept snapshot uses.
 
-If several devices or copies of Keyguard write to the same repository, each
+If several devices or copies of KeyVault write to the same repository, each
 one can delete older snapshots created by the others. Use separate folders
 or prefixes to keep their histories independent.
 
 Each backup keeps the snapshot it creates, even if the device clock moves
-back or two snapshots have the same timestamp. Keyguard spreads the remaining
+back or two snapshots have the same timestamp. KeyVault spreads the remaining
 snapshots over time so a burst of edits doesn't push out older history.
 
-| Age | What Keyguard keeps |
+| Age | What KeyVault keeps |
 | --- | --- |
 | Last 24 hours | The most recent snapshots, in the room left over |
 | 1 to 7 days | About one per day: the newest snapshot of each day |
 | 1 to 4 weeks | About one per week |
 | Older than 31 days | Dropped |
 
-The current snapshot counts toward your limit. Keyguard fills the remaining
+The current snapshot counts toward your limit. KeyVault fills the remaining
 slots with weekly snapshots first, then daily ones, then the most recent
 snapshots. The default keeps about one month of history.
 
@@ -214,7 +214,7 @@ A new encrypted backup location holds these files. Upgraded repositories can als
 | `snapshots/` | One archive per snapshot, named by its local date and time, holding `vault.json` and `manifest.json` |
 | `blobs/` | One archive per attachment, under a random ID, holding `attachment.bin` |
 
-When both `.zip` and `.zip.age` exist for the same index, Keyguard uses the `.zip.age` copy.
+When both `.zip` and `.zip.age` exist for the same index, KeyVault uses the `.zip.age` copy.
 An unreadable `.zip.age` copy never causes a fallback to its `.zip` twin.
 
 An attachment is stored once as a blob and shared by every snapshot that

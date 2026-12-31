@@ -62,7 +62,7 @@ import Removal from '../components/accounts/Removal.astro';
           </p>
           <p>
             On your laptop, scan or paste the pairing code from your phone. Confirm only if all six digits
-            match on both screens. Keep Keyguard open and unlocked on both devices until the first sync finishes.
+            match on both screens. Keep KeyVault open and unlocked on both devices until the first sync finishes.
           </p>
           <details>
             <summary>Where do I start pairing?</summary>
@@ -104,7 +104,7 @@ import Removal from '../components/accounts/Removal.astro';
               <a href="/docs/peer-to-peer/shared-collections/#save-your-recovery-code">Save your recovery code</a> before you invite anyone.
               An invitation lets a guest join the vault.
               To share any items, you also need to grant
-              access to a collection. Keyguard then sends the guest an encrypted copy of its key.
+              access to a collection. KeyVault then sends the guest an encrypted copy of its key.
             </p>
             <p>
               Guests see your name, all device names and a list of permissions by ID.
@@ -120,7 +120,7 @@ import Removal from '../components/accounts/Removal.astro';
         <div class="copy">
           <h2 id="sync-title">From phone to laptop</h2>
           <p>
-            Keyguard syncs while it’s open and unlocked. When you change the Streaming password,
+            KeyVault syncs while it’s open and unlocked. When you change the Streaming password,
             your phone encrypts it with the Family collection’s key and signs the change.
           </p>
           <p>
@@ -129,11 +129,11 @@ import Removal from '../components/accounts/Removal.astro';
             change. It can’t read your password.
           </p>
           <p>
-            With <strong>Relay storage</strong> enabled on both devices, Keyguard’s relay can hold the
+            With <strong>Relay storage</strong> enabled on both devices, KeyVault’s relay can hold the
             encrypted change for up to seven days. Otherwise, both devices need to be online together.
           </p>
           <p>
-            To pair devices or invite a guest through Keyguard’s relay, both devices need a{' '}
+            To pair devices or invite a guest through KeyVault’s relay, both devices need a{' '}
             <a href="/docs/premium/#features">Premium purchase</a>. To pair without a purchase,{' '}
             <a href="/docs/self-host-relay/">set up your own relay server</a> in the vault’s relay settings.
           </p>
@@ -161,7 +161,7 @@ import Removal from '../components/accounts/Removal.astro';
             with a quantum computer.
           </p>
           <p>
-            To protect your passwords, Keyguard combines two ways of exchanging keys, one conventional
+            To protect your passwords, KeyVault combines two ways of exchanging keys, one conventional
             and one <a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">post-quantum</a>.
             Recovering the keys from a recording would require breaking both.
           </p>
@@ -169,12 +169,12 @@ import Removal from '../components/accounts/Removal.astro';
         <div class="copy">
           <h3>Two signatures for access changes</h3>
           <p>
-            When you pair a device or give someone access to a collection, Keyguard signs that decision twice.
+            When you pair a device or give someone access to a collection, KeyVault signs that decision twice.
             Your devices check both signatures, one conventional and one post-quantum.
             Even if someone could forge one, they’d still need the other.
           </p>
           <details>
-            <summary>Which cryptography does Keyguard use?</summary>
+            <summary>Which cryptography does KeyVault use?</summary>
             <p>
               Each device encrypts its copy of the vault.{' '}
               <a href="https://www.rfc-editor.org/rfc/rfc9106.html">Argon2id</a> helps derive a key from your app password
@@ -182,7 +182,7 @@ import Removal from '../components/accounts/Removal.astro';
               or, if you enabled it, biometrics.
             </p>
             <p>
-              Noise protects live connections. Keyguard combines X25519 with{' '}
+              Noise protects live connections. KeyVault combines X25519 with{' '}
               <a href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM-1024</a> to deliver keys.{' '}
               <a href="https://doc.libsodium.org/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction">XChaCha20-Poly1305</a>{' '}
               encrypts and authenticates item data.
@@ -221,11 +221,11 @@ import Removal from '../components/accounts/Removal.astro';
           <h2 id="conflicts">What if two devices edit the same login?</h2>
           <p>
             While you’re offline, you change the Streaming password on your phone and
-            the username on your laptop. Keyguard syncs each field separately, so neither edit
+            the username on your laptop. KeyVault syncs each field separately, so neither edit
             overwrites the other.
           </p>
           <p>
-            If you change the password on both devices before they sync, Keyguard keeps both
+            If you change the password on both devices before they sync, KeyVault keeps both
             versions. It shows the one with the later timestamp first, but device clocks can disagree.
           </p>
           <p>
@@ -250,7 +250,7 @@ import Removal from '../components/accounts/Removal.astro';
               clears fields has no payload. Attachments transfer separately.
             </p>
             <p>
-              Keyguard encodes the header as <code>[body, signature]</code> using{' '}
+              KeyVault encodes the header as <code>[body, signature]</code> using{' '}
               <a href="https://www.rfc-editor.org/rfc/rfc8949.html#section-4.2">deterministic CBOR</a>.
               These numbers identify fields in the signed body.
             </p>
@@ -277,7 +277,7 @@ import Removal from '../components/accounts/Removal.astro';
           </p>
           <p>
             You can revoke access to Family alone or remove Jordan from the whole vault.
-            Keyguard sends new keys for the affected collections to everyone who still has access.
+            KeyVault sends new keys for the affected collections to everyone who still has access.
           </p>
           <p>
             A laptop that was offline can still encrypt edits with the old key until it learns you removed Jordan.
@@ -296,7 +296,7 @@ import Removal from '../components/accounts/Removal.astro';
             Sync a second device in case you lose the first. Keep a separate backup, too.
             If you delete a password by mistake, that deletion can sync to both devices.
           </p>
-          <p>Keyguard hasn’t had an independent security audit.</p>
+          <p>KeyVault hasn’t had an independent security audit.</p>
           <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
             <a class="inline-flex items-center gap-1 hover:text-primary" href="/docs/backups/">Automatic backups <Icon name="arrow-right" class="size-4" /></a>
             <a class="inline-flex items-center gap-1 hover:text-primary" href="/docs/security/">Security model <Icon name="arrow-right" class="size-4" /></a>
@@ -333,7 +333,7 @@ import Removal from '../components/accounts/Removal.astro';
               Use it when you retire a device you still control.
             </p>
             <p>
-              Removing a phone can’t erase its copy. Anyone who finds it with Keyguard unlocked has
+              Removing a phone can’t erase its copy. Anyone who finds it with KeyVault unlocked has
               the same access to items as you. Change exposed passwords on the affected sites.
             </p>
           </details>
@@ -369,12 +369,12 @@ import Removal from '../components/accounts/Removal.astro';
             </p>
             <p>
               Messages on the relay can expire. Attachments and large changes need a live connection.
-              Open and unlock Keyguard on both devices at once, including one with the missing data.
+              Open and unlock KeyVault on both devices at once, including one with the missing data.
               Select <strong>Sync now</strong>.
             </p>
             <p>
               If you see <strong>Waiting for a key</strong> or <strong>Waiting for earlier changes</strong>,
-              Keyguard needs that key or earlier edit to verify and open the change.
+              KeyVault needs that key or earlier edit to verify and open the change.
               If no device has it anymore, the change can’t sync.
             </p>
             <p><a href="/docs/troubleshoot-peer-to-peer-sync/">Troubleshoot peer-to-peer sync</a></p>

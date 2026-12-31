@@ -1,6 +1,6 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform")
 }
 
 // The library itself doesn't bundle the actual native binaries

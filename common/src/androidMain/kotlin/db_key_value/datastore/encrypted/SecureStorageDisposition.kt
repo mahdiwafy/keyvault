@@ -1,6 +1,6 @@
 package db_key_value.datastore.encrypted
 
-import com.artemchep.keyguard.common.service.logging.LogLevel
+import com.mahdiwafy.keyvault.common.service.logging.LogLevel
 
 /**
  * How the coordinator should react to a failure while provisioning or reading

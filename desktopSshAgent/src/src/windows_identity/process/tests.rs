@@ -16,7 +16,7 @@ impl TestProcess {
                     "windows_identity::process::tests::process_fixture",
                     "--nocapture",
                 ])
-                .env("KEYGUARD_TEST_PROCESS_PIPE", pipe)
+                .env("KEYVAULT_TEST_PROCESS_PIPE", pipe)
                 .stdin(Stdio::piped())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
@@ -41,7 +41,7 @@ impl Drop for TestProcess {
 
 #[test]
 fn process_fixture() {
-    let Ok(path) = std::env::var("KEYGUARD_TEST_PROCESS_PIPE") else {
+    let Ok(path) = std::env::var("KEYVAULT_TEST_PROCESS_PIPE") else {
         return;
     };
     let _pipe = (!path.is_empty()).then(|| {
@@ -56,9 +56,9 @@ fn process_fixture() {
 }
 
 fn pipe_name() -> String {
-    let nonce = keyguard_agent_identity::ConnectionFingerprint::generate().unwrap();
+    let nonce = keyvault_agent_identity::ConnectionFingerprint::generate().unwrap();
     format!(
-        r"\\.\pipe\keyguard-identity-test-{}",
+        r"\\.\pipe\keyvault-identity-test-{}",
         hex::encode(nonce.as_bytes())
     )
 }
@@ -66,7 +66,7 @@ fn pipe_name() -> String {
 fn caller(identity: &WindowsCallerIdentity) -> CallerIdentity {
     let mut caller = CallerIdentity {
         authorization: Some(CallerAuthorization {
-            connection_fingerprint: keyguard_agent_identity::ConnectionFingerprint::generate()
+            connection_fingerprint: keyvault_agent_identity::ConnectionFingerprint::generate()
                 .unwrap()
                 .into_bytes()
                 .to_vec(),

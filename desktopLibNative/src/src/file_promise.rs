@@ -9,7 +9,7 @@ use jni::{
     sys::{jint, jlong},
     Env, EnvUnowned,
 };
-use keyguard_ffi::with_java_env;
+use keyvault_ffi::with_java_env;
 use std::{
     ffi::{c_char, c_void, CStr, CString, OsStr},
     fs::{self, File, OpenOptions},
@@ -42,7 +42,7 @@ unsafe extern "C" {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_artemchep_desktop_MacFilePromiseJni_abiVersion(
+pub extern "system" fn Java_com_mahdiwafy_desktop_MacFilePromiseJni_abiVersion(
     _environment: EnvUnowned<'_>,
     _object: JObject<'_>,
 ) -> jint {
@@ -51,7 +51,7 @@ pub extern "system" fn Java_com_artemchep_desktop_MacFilePromiseJni_abiVersion(
 
 /// Returns a positive offer handle, or zero when native did not take ownership.
 #[no_mangle]
-pub extern "system" fn Java_com_artemchep_desktop_MacFilePromiseJni_start(
+pub extern "system" fn Java_com_mahdiwafy_desktop_MacFilePromiseJni_start(
     mut environment: EnvUnowned<'_>,
     _object: JObject<'_>,
     window_handle: jlong,
@@ -111,7 +111,7 @@ pub extern "system" fn Java_com_artemchep_desktop_MacFilePromiseJni_start(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_artemchep_desktop_MacFilePromiseJni_revoke(
+pub extern "system" fn Java_com_mahdiwafy_desktop_MacFilePromiseJni_revoke(
     _environment: EnvUnowned<'_>,
     _object: JObject<'_>,
     handle: jlong,
@@ -158,7 +158,7 @@ fn write_destination(context: &PromiseContext, index: usize, path: &Path) -> boo
         let Some(reader) = java.open_reader(
             environment,
             index,
-            &jni::jni_sig!("(I)Lcom/artemchep/desktop/MacFilePromiseReader;"),
+            &jni::jni_sig!("(I)Lcom/mahdiwafy/keyvault/desktop/MacFilePromiseReader;"),
         ) else {
             return false;
         };

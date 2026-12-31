@@ -1,6 +1,6 @@
 ---
 name: glossary-add
-description: Add terms to Keyguard's translator glossary across all supported locales. Use when asked to add a glossary entry or extend terminology coverage. Ordinary string edits only need the glossary guidance in AGENTS.md.
+description: Add terms to KeyVault's translator glossary across all supported locales. Use when asked to add a glossary entry or extend terminology coverage. Ordinary string edits only need the glossary guidance in AGENTS.md.
 ---
 
 # Add glossary terms

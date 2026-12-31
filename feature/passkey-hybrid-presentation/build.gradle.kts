@@ -1,8 +1,8 @@
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.compose-free")
-    id("keyguard.native-crypto-consumer")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.compose-free")
+    id("keyvault.native-crypto-consumer")
 }
 
 kotlin {

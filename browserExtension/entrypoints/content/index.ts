@@ -264,7 +264,7 @@ function startContentScript(ctx: ContentScriptContext) {
   const formLayout = browserLayout(doc, guardReader, ui.host);
   const cards = new CardDocument(doc, detect, formLayout);
 
-  /** Values Keyguard filled from the vault, to tell them from typed ones. */
+  /** Values KeyVault filled from the vault, to tell them from typed ones. */
   const filled = new WeakMap<HTMLInputElement, string>();
   const filledValue: FilledValue = (input) => filled.get(input);
   /** The last field with a role that had focus. */
@@ -521,7 +521,7 @@ function startContentScript(ctx: ContentScriptContext) {
     "focusout",
     (event) => {
       if (filling?.kind === "fill_identity") return;
-      // After focus settles. A window losing focus (to Keyguard's prompt) keeps
+      // After focus settles. A window losing focus (to KeyVault's prompt) keeps
       // the UI here: the card hides on its frames' word, see `has_focus`. Focus
       // moving into the menu or between its frames lands on the host, which
       // the deepest active element is, also in a page's shadow root.
@@ -1202,7 +1202,7 @@ function startContentScript(ctx: ContentScriptContext) {
               after?.();
             },
             (error: unknown) => {
-              console.warn("Keyguard: a fill failed", error);
+              console.warn("KeyVault: a fill failed", error);
               sendResponse(null);
             },
           );
@@ -1303,7 +1303,7 @@ function startContentScript(ctx: ContentScriptContext) {
         return true;
       case "menu_open_focused":
         openFocusedMenu().then(sendResponse, (error: unknown) => {
-          console.warn("Keyguard: the menu failed to open", error);
+          console.warn("KeyVault: the menu failed to open", error);
           sendResponse(null);
         });
         return true;
@@ -1435,7 +1435,7 @@ function startContentScript(ctx: ContentScriptContext) {
               sendResponse((refusal === null ? { ok: true } : { ok: false, reason: refusal }) satisfies DocumentResult);
             },
             (error: unknown) => {
-              console.warn("Keyguard: a key fill failed", error);
+              console.warn("KeyVault: a key fill failed", error);
               sendResponse(null);
             },
           );

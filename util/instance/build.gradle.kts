@@ -1,12 +1,12 @@
-import com.artemchep.keyguard.buildplugins.cargo.CargoBuildTask
-import com.artemchep.keyguard.buildplugins.cargo.NativeLibraryPathArgumentProvider
-import com.artemchep.keyguard.buildplugins.cargo.binaryName
-import com.artemchep.keyguard.buildplugins.cargo.detectHostPlatform
+import com.mahdiwafy.keyvault.buildplugins.cargo.CargoBuildTask
+import com.mahdiwafy.keyvault.buildplugins.cargo.NativeLibraryPathArgumentProvider
+import com.mahdiwafy.keyvault.buildplugins.cargo.binaryName
+import com.mahdiwafy.keyvault.buildplugins.cargo.detectHostPlatform
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform")
-    id("keyguard.rust-desktop-library")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform")
+    id("keyvault.rust-desktop-library")
 }
 
 kotlin {
@@ -28,7 +28,7 @@ val nativeFixture = tasks.register<CargoBuildTask>("cargoBuildNativeInstanceFixt
     sourceDir.set(layout.projectDirectory.dir("rust"))
     cargoTargetDir.set(layout.buildDirectory.dir("cargo-target"))
     rustTarget.set(hostPlatform.rustTarget)
-    cargoPackage.set("keyguard-instance-core")
+    cargoPackage.set("keyvault-instance-core")
     cargoArguments.addAll("--locked", "--bin", "instance-fixture")
     outputBinary.set(
         layout.buildDirectory.file(
@@ -44,7 +44,7 @@ tasks.named { it == "compileNativeInstanceDesktop" }.configureEach {
 tasks.withType<Test>().configureEach {
     jvmArgumentProviders.add(
         NativeLibraryPathArgumentProvider(
-            "keyguard.nativeInstance.fixturePath",
+            "keyvault.nativeInstance.fixturePath",
             files(nativeFixture.flatMap { it.outputBinary }),
         ),
     )

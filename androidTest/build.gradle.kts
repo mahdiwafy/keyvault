@@ -1,12 +1,12 @@
-import com.artemchep.keyguard.buildplugins.android.accountManagementFlavors
+import com.mahdiwafy.keyvault.buildplugins.android.accountManagementFlavors
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.android-library")
+    id("keyvault.quality")
+    id("keyvault.android-library")
 }
 
 android {
-    namespace = "com.artemchep.test"
+    namespace = "com.mahdiwafy.keyvault.test"
     testOptions.targetSdk = libs.versions.androidTargetSdk.get().toInt()
 
     accountManagementFlavors()

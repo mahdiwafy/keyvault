@@ -29,8 +29,8 @@ PUBLISH = (
 class DesktopPackageSmokeTest(unittest.TestCase):
     def test_finds_each_packaged_launcher_layout(self) -> None:
         for target, relative in {
-            "macos": "Keyguard.app/Contents/MacOS/Keyguard",
-            "linux": "Keyguard/bin/Keyguard", "windows": "Keyguard/Keyguard.exe",
+            "macos": "KeyVault.app/Contents/MacOS/KeyVault",
+            "linux": "KeyVault/bin/KeyVault", "windows": "KeyVault/KeyVault.exe",
         }.items():
             with self.subTest(target=target), tempfile.TemporaryDirectory() as tmp:
                 launcher = Path(tmp, relative)
@@ -38,7 +38,7 @@ class DesktopPackageSmokeTest(unittest.TestCase):
                 launcher.touch()
                 if target == "windows":
                     (launcher.parent / "app").mkdir()
-                    (launcher.parent / "app/Keyguard.cfg").touch()
+                    (launcher.parent / "app/KeyVault.cfg").touch()
                 self.assertEqual(launcher.resolve(), smoke.find_launcher(Path(tmp), target))
 
     def test_rejects_missing_and_ambiguous_launchers(self) -> None:
@@ -46,7 +46,7 @@ class DesktopPackageSmokeTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "found none"):
                 smoke.find_launcher(Path(tmp), "linux")
             for name in ("one", "two"):
-                launcher = Path(tmp, name, "bin", "Keyguard")
+                launcher = Path(tmp, name, "bin", "KeyVault")
                 launcher.parent.mkdir(parents=True)
                 launcher.touch()
             with self.assertRaisesRegex(RuntimeError, "Expected one linux"):
@@ -68,7 +68,7 @@ class DesktopPackageSmokeTest(unittest.TestCase):
         self.assertNotIn("noise=PASS", smoke.REQUIRED_MARKERS)
         self.assertIn("webrtc=PASS", smoke.REQUIRED_MARKERS)
         source = Path(__file__).resolve().parent.parent.joinpath(
-            "desktopApp/src/jvmMain/kotlin/com/artemchep/keyguard/desktop/nativebundle/NativeBundleSmoke.kt",
+            "desktopApp/src/jvmMain/kotlin/com/mahdiwafy/keyvault/desktop/nativebundle/NativeBundleSmoke.kt",
         ).read_text(encoding="utf-8")
         for marker in smoke.REQUIRED_MARKERS:
             with self.subTest(marker=marker):
@@ -116,10 +116,10 @@ class DesktopPackageSmokeTest(unittest.TestCase):
     def test_flatpak_uses_app_private_cache_without_permission_overrides(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, patch.object(smoke.Path, "home", return_value=Path(tmp)):
             with patch.object(smoke, "_run", return_value="passed") as run, patch("builtins.print"):
-                smoke.run_smoke(Path(tmp), "linux", flatpak_app_id="com.artemchep.keyguard")
+                smoke.run_smoke(Path(tmp), "linux", flatpak_app_id="com.mahdiwafy.keyvault")
                 command, directory, *_ = run.call_args.args
-                self.assertEqual(["flatpak", "run", "--user", "com.artemchep.keyguard", smoke.SMOKE_ARGUMENT], command)
-                self.assertEqual(Path(tmp, ".var/app/com.artemchep.keyguard/cache"), directory.parent)
+                self.assertEqual(["flatpak", "run", "--user", "com.mahdiwafy.keyvault", smoke.SMOKE_ARGUMENT], command)
+                self.assertEqual(Path(tmp, ".var/app/com.mahdiwafy.keyvault/cache"), directory.parent)
                 self.assertFalse(any("--filesystem" in arg for arg in command))
 
     def test_flatpak_forwards_nonce_and_result_path_explicitly(self) -> None:
@@ -139,18 +139,18 @@ class DesktopPackageSmokeTest(unittest.TestCase):
 
 class WindowsLauncherTest(unittest.TestCase):
     def test_finds_gui_beside_config_with_cli_in_resources(self) -> None:
-        for prefix in ("", "Program Files/Keyguard"):
+        for prefix in ("", "Program Files/KeyVault"):
             # The uppercase name reproduces the collision even on a
             # case-sensitive filesystem.
-            for cli_name in ("keyguard.exe", "Keyguard.exe"):
+            for cli_name in ("keyvault.exe", "KeyVault.exe"):
                 with self.subTest(prefix=prefix, cli=cli_name), tempfile.TemporaryDirectory() as tmp:
                     root = Path(tmp)
                     app = root / prefix
                     resources = app / "app/resources"
                     resources.mkdir(parents=True)
                     (resources / cli_name).touch()
-                    (app / "app/Keyguard.cfg").touch()
-                    launcher = app / "Keyguard.exe"
+                    (app / "app/KeyVault.cfg").touch()
+                    launcher = app / "KeyVault.exe"
                     launcher.touch()
                     self.assertEqual(launcher.resolve(), smoke.find_launcher(root, "windows"))
 
@@ -159,7 +159,7 @@ class WindowsLauncherTest(unittest.TestCase):
             root = Path(tmp)
             resources = root / "app/resources"
             resources.mkdir(parents=True)
-            (resources / "keyguard.exe").touch()
+            (resources / "keyvault.exe").touch()
             with self.assertRaisesRegex(RuntimeError, "Expected one Windows application root"):
                 smoke.find_launcher(root, "windows")
 
@@ -168,8 +168,8 @@ class WindowsLauncherTest(unittest.TestCase):
             root = Path(tmp)
             resources = root / "app/resources"
             resources.mkdir(parents=True)
-            (resources / "Keyguard.exe").touch()
-            (root / "app/Keyguard.cfg").touch()
+            (resources / "KeyVault.exe").touch()
+            (root / "app/KeyVault.cfg").touch()
             with self.assertRaisesRegex(RuntimeError, "launcher is missing"):
                 smoke.find_launcher(root, "windows")
 
@@ -179,17 +179,17 @@ class WindowsLauncherTest(unittest.TestCase):
             for name in ("one", "two"):
                 app = root / name
                 (app / "app").mkdir(parents=True)
-                (app / "app/Keyguard.cfg").touch()
+                (app / "app/KeyVault.cfg").touch()
             # The second root is incomplete, but still makes the package ambiguous.
-            (root / "one/Keyguard.exe").touch()
+            (root / "one/KeyVault.exe").touch()
             with self.assertRaisesRegex(RuntimeError, "Expected one Windows application root"):
                 smoke.find_launcher(root, "windows")
 
     def test_requires_config_to_be_a_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "app/Keyguard.cfg").mkdir(parents=True)
-            (root / "Keyguard.exe").touch()
+            (root / "app/KeyVault.cfg").mkdir(parents=True)
+            (root / "KeyVault.exe").touch()
             with self.assertRaisesRegex(RuntimeError, "Expected one Windows application root"):
                 smoke.find_launcher(root, "windows")
 

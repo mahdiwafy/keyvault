@@ -1,13 +1,13 @@
 #!/bin/sh
-# Builds the Safari app extension, KeyguardSafari.appex, around the web extension
+# Builds the Safari app extension, KeyVaultSafari.appex, around the web extension
 # and signs it. desktopApp/build.gradle.kts runs it on
-# macOS, and embeds the result in Keyguard.app/Contents/PlugIns.
+# macOS, and embeds the result in KeyVault.app/Contents/PlugIns.
 #
 #   build-appex.sh [--host-bundle-id <id>] [--version <version>] [--web-extension <dir>]
 #                  <output dir> [<signing identity>]
 #
 # --host-bundle-id  the bundle ID of the app that embeds the appex, which is
-#                   `<id>.safari`. Default: com.artemchep.keyguard.
+#                   `<id>.safari`. Default: com.mahdiwafy.keyvault.
 # --version         CFBundleShortVersionString and CFBundleVersion.
 #                   Default: MARKETING_VERSION of xcode/Version.xcconfig.
 # --web-extension   the WXT output to package. Default: ../.output/safari-mv3,
@@ -25,7 +25,7 @@ usage() {
 }
 
 SAFARI_DIR=$(cd "$(dirname "$0")" && pwd)
-HOST_BUNDLE_ID=com.artemchep.keyguard
+HOST_BUNDLE_ID=com.mahdiwafy.keyvault
 VERSION=
 WEB_EXTENSION=$SAFARI_DIR/../.output/safari-mv3
 while [ $# -gt 0 ]; do
@@ -53,7 +53,7 @@ fi
 # Absolute: Xcode's copy phase runs in another directory.
 WEB_EXTENSION=$(cd "$WEB_EXTENSION" && pwd)
 
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/keyguard-safari.XXXXXX")
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/keyvault-safari.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 
 xcodegen generate --quiet --spec "$SAFARI_DIR/project.yml"
@@ -63,17 +63,17 @@ set --
 # Unsigned: Xcode would sign with the project's settings, codesign below signs
 # with the caller's identity instead.
 xcodebuild -quiet \
-    -project "$SAFARI_DIR/KeyguardSafari.xcodeproj" \
-    -target KeyguardSafari \
+    -project "$SAFARI_DIR/KeyVaultSafari.xcodeproj" \
+    -target KeyVaultSafari \
     -configuration Release \
     SYMROOT="$WORK/build" \
     OBJROOT="$WORK/obj" \
-    KEYGUARD_SAFARI_HOST_BUNDLE_ID="$HOST_BUNDLE_ID" \
-    KEYGUARD_SAFARI_WEB_EXTENSION="$WEB_EXTENSION" \
+    KEYVAULT_SAFARI_HOST_BUNDLE_ID="$HOST_BUNDLE_ID" \
+    KEYVAULT_SAFARI_WEB_EXTENSION="$WEB_EXTENSION" \
     CODE_SIGNING_ALLOWED=NO \
     "$@" \
     build
-APPEX="$WORK/build/Release/KeyguardSafari.appex"
+APPEX="$WORK/build/Release/KeyVaultSafari.appex"
 
 # Hardened runtime and a secure timestamp are notarization requirements. An ad
 # hoc signature can't have a timestamp.
@@ -83,11 +83,11 @@ else
     TIMESTAMP=--timestamp
 fi
 codesign --force --options runtime "$TIMESTAMP" \
-    --entitlements "$SAFARI_DIR/KeyguardSafari/KeyguardSafari.entitlements" \
+    --entitlements "$SAFARI_DIR/KeyVaultSafari/KeyVaultSafari.entitlements" \
     --sign "$IDENTITY" "$APPEX"
 codesign --verify --strict "$APPEX"
 
 mkdir -p "$OUT_DIR"
-rm -rf "$OUT_DIR/KeyguardSafari.appex"
-ditto "$APPEX" "$OUT_DIR/KeyguardSafari.appex"
-echo "$OUT_DIR/KeyguardSafari.appex"
+rm -rf "$OUT_DIR/KeyVaultSafari.appex"
+ditto "$APPEX" "$OUT_DIR/KeyVaultSafari.appex"
+echo "$OUT_DIR/KeyVaultSafari.appex"

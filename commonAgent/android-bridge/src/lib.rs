@@ -1,7 +1,7 @@
-//! Termux-side plumbing shared by the Keyguard Android agent helpers.
+//! Termux-side plumbing shared by the KeyVault Android agent helpers.
 //!
 //! Android's SELinux policy forbids Unix socket connections between apps, so
-//! a helper inside Termux opens a loopback TCP listener, wakes the Keyguard
+//! a helper inside Termux opens a loopback TCP listener, wakes the KeyVault
 //! app with `am broadcast`, and talks to it over an encrypted channel.
 
 #![cfg(unix)]

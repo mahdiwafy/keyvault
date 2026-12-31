@@ -1,15 +1,15 @@
 [package]
-name = "keyguard-android-ssh-agent"
+name = "keyvault-android-ssh-agent"
 version.workspace = true
 edition = "2021"
 rust-version.workspace = true
-description = "Standalone Android SSH agent bridge for Keyguard"
+description = "Standalone Android SSH agent bridge for KeyVault"
 license-file.workspace = true
 repository.workspace = true
 publish = false
 
 [[bin]]
-name = "keyguard-android-ssh-agent"
+name = "keyvault-android-ssh-agent"
 path = "src/main.rs"
 
 [dependencies]
@@ -17,8 +17,8 @@ anyhow.workspace = true
 base64 = { workspace = true, features = ["std"] }
 clap = { workspace = true, features = ["derive"] }
 common-ssh-agent-rust.workspace = true
-keyguard-android-agent-bridge.workspace = true
-keyguard-agent-setup.workspace = true
+keyvault-android-agent-bridge.workspace = true
+keyvault-agent-setup.workspace = true
 libc.workspace = true
 prost.workspace = true
 rand.workspace = true

@@ -36,11 +36,11 @@ Visible fields of a vault item, such as a username or a note, have
 
 ## Share a send
 
-Open the send and select **Copy send**. Keyguard copies its name and public
+Open the send and select **Copy send**. KeyVault copies its name and public
 link. The menu of **Public URL** also offers **Copy URL**, **Launch browser**,
 a QR code and, on Android, **Share**.
 
-A send created offline gets its public link after Keyguard syncs it.
+A send created offline gets its public link after KeyVault syncs it.
 
 ## Change a send
 
@@ -79,7 +79,7 @@ Notes are for you. Recipients don't see them.
 ## Item sends
 
 An item send shares a copy of one vault item. Other Bitwarden apps create
-item sends. Keyguard shows them, but can't create or change them.
+item sends. KeyVault shows them, but can't create or change them.
 
 The send shows the original item and the **Sent content**: the copy that
 recipients see. Changes to the item after sending don't reach the copy. Select

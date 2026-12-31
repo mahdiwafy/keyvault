@@ -1,9 +1,9 @@
 [package]
-name = "keyguard-gpg-agent-assuan"
+name = "keyvault-gpg-agent-assuan"
 version.workspace = true
 edition = "2021"
 rust-version.workspace = true
-description = "Transport-independent gpg-agent Assuan server of the Keyguard GPG agent helpers"
+description = "Transport-independent gpg-agent Assuan server of the KeyVault GPG agent helpers"
 license-file.workspace = true
 repository.workspace = true
 publish = false
@@ -12,8 +12,8 @@ publish = false
 anyhow.workspace = true
 common-gpg-agent-rust.workspace = true
 hex.workspace = true
-keyguard-agent-identity.workspace = true
-keyguard-agent-ipc = { workspace = true, features = ["proto"] }
+keyvault-agent-identity.workspace = true
+keyvault-agent-ipc = { workspace = true, features = ["proto"] }
 tokio = { workspace = true, features = ["io-util", "sync", "time"] }
 tracing.workspace = true
 
@@ -24,7 +24,7 @@ tokio = { workspace = true, features = ["io-util", "macros", "net", "process", "
 tracing-subscriber.workspace = true
 
 [target.'cfg(target_os = "macos")'.dev-dependencies]
-keyguard-agent-proto-adapter.workspace = true
+keyvault-agent-proto-adapter.workspace = true
 
 [lints.clippy]
 undocumented_unsafe_blocks = "deny"

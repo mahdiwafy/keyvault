@@ -1,0 +1,20 @@
+[package]
+name = "keyvault-agent-ipc-c"
+description = "Stable C ABI for the KeyVault agent IPC transport"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+keyvault-agent-ipc-core = { path = "../keyvault-agent-ipc-core" }
+keyvault-ffi.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

@@ -1159,7 +1159,7 @@ karma-webpack@5.0.1:
     ua-parser-js "^0.7.30"
     yargs "^16.1.1"
 
-"keyguard-crypto-wasm@file:../../util/crypto/build/wasm/npm":
+"keyvault-crypto-wasm@file:../../util/crypto/build/wasm/npm":
   version "0.1.0"
 
 kind-of@^6.0.2:

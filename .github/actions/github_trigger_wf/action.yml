@@ -7,7 +7,7 @@ inputs:
   github-wf-repo:
     description: 'GitHub Workflow Repo'
     required: true
-    default: "AChep/keyguard-app"
+    default: "mahdiwafy/keyvault"
   github-wf-branch:
     description: 'GitHub Workflow Branch'
     required: true

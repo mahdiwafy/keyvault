@@ -12,7 +12,7 @@ target="$(awk '/^MACOSX_DEPLOYMENT_TARGET = / { print $3 }' xcode/DeploymentTarg
 # Compile a temporary copy before updating either app.
 icon=macosApp/macosApp/AppIcon.icon
 cp -R "$icon" "$output/AppIcon.icon"
-python3 scripts/export_keyguard_logo.py --macos "$output/AppIcon.icon"
+python3 scripts/export_keyvault_logo.py --macos "$output/AppIcon.icon"
 xcrun actool "$output/AppIcon.icon" \
     --platform macosx --minimum-deployment-target "$target" \
     --app-icon AppIcon --standalone-icon-behavior all \

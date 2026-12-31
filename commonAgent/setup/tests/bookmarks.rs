@@ -1,6 +1,6 @@
-//! The Include block for Keyguard's SSH bookmarks, which shares
+//! The Include block for KeyVault's SSH bookmarks, which shares
 //! `~/.ssh/config` with the agent's own block.
-use keyguard_agent_setup::{
+use keyvault_agent_setup::{
     Agent, AgentKind, Conflict, Environment, Plan, Request, SetupError, Shell, apply, plan, undo,
 };
 use serde_json::json;
@@ -27,7 +27,7 @@ fn request(include: Option<PathBuf>, shells: Vec<Shell>) -> Request {
 }
 
 fn bookmarks(env: &Environment) -> Option<PathBuf> {
-    Some(env.home.join(".ssh/keyguard/config"))
+    Some(env.home.join(".ssh/keyvault/config"))
 }
 
 /// Applies the agent's setup with the include to [`ORIGINAL`].
@@ -43,11 +43,11 @@ fn config(env: &Environment) -> PathBuf {
 }
 
 fn journal(env: &Environment) -> PathBuf {
-    env.home.join(".keyguard/agent-setup/ssh.json")
+    env.home.join(".keyvault/agent-setup/ssh.json")
 }
 
 fn include_journal(env: &Environment) -> PathBuf {
-    env.home.join(".keyguard/agent-setup/ssh-bookmarks.json")
+    env.home.join(".keyvault/agent-setup/ssh-bookmarks.json")
 }
 
 fn read(path: &Path) -> String {
@@ -57,7 +57,7 @@ fn read(path: &Path) -> String {
 /// The bookmarks block as written to `~/.ssh/config`.
 fn include_block(path: &str) -> String {
     format!(
-        "# Begin Keyguard ssh-bookmarks agent setup\nInclude \"{path}\"\n# End Keyguard ssh-bookmarks agent setup\n"
+        "# Begin KeyVault ssh-bookmarks agent setup\nInclude \"{path}\"\n# End KeyVault ssh-bookmarks agent setup\n"
     )
 }
 
@@ -69,7 +69,7 @@ fn agent_block(socket: &str) -> String {
         socket.to_owned()
     };
     format!(
-        "# Begin Keyguard ssh agent setup\nHost *\n  IdentityAgent \"{socket}\"\n# End Keyguard ssh agent setup\n"
+        "# Begin KeyVault ssh agent setup\nHost *\n  IdentityAgent \"{socket}\"\n# End KeyVault ssh agent setup\n"
     )
 }
 
@@ -87,7 +87,7 @@ fn include_is_first_and_the_agent_block_last_in_one_edit() {
     let reviewed = plan(&env, request.clone()).unwrap();
     assert!(reviewed.conflicts.is_empty(), "{:?}", reviewed.conflicts);
     assert_eq!(reviewed.edits.len(), 2);
-    let expected = include_block("~/.ssh/keyguard/config") + ORIGINAL + &agent_block(socket());
+    let expected = include_block("~/.ssh/keyvault/config") + ORIGINAL + &agent_block(socket());
     assert_eq!(after(&reviewed, &config(&env)), expected);
     apply(&env, &reviewed).unwrap();
     assert_eq!(read(&config(&env)), expected);
@@ -112,12 +112,12 @@ fn include_paths_in_the_home_start_with_a_tilde() {
     for (include, rendered) in [
         (
             env.home
-                .join(".var/app/com.artemchep.keyguard/data/ssh-bookmarks/config"),
-            "~/.var/app/com.artemchep.keyguard/data/ssh-bookmarks/config".to_owned(),
+                .join(".var/app/com.mahdiwafy.keyvault/data/ssh-bookmarks/config"),
+            "~/.var/app/com.mahdiwafy.keyvault/data/ssh-bookmarks/config".to_owned(),
         ),
         (
-            env.home.join("Keyguard SSH/config"),
-            "~/Keyguard SSH/config".into(),
+            env.home.join("KeyVault SSH/config"),
+            "~/KeyVault SSH/config".into(),
         ),
         (external, absolute),
     ] {
@@ -131,12 +131,12 @@ fn include_paths_in_the_home_start_with_a_tilde() {
 #[test]
 fn windows_include_paths_use_forward_slashes() {
     let (_dir, mut env) = fixture();
-    let include = env.home.join(r".ssh\keyguard\config");
+    let include = env.home.join(r".ssh\keyvault\config");
     assert!(plan(&env, request(Some(include.clone()), vec![])).is_err());
     env.windows = true;
     for (include, rendered) in [
-        (include, "~/.ssh/keyguard/config"),
-        (r"/keyguard\ssh\config".into(), "/keyguard/ssh/config"),
+        (include, "~/.ssh/keyvault/config"),
+        (r"/keyvault\ssh\config".into(), "/keyvault/ssh/config"),
     ] {
         let reviewed = plan(&env, request(Some(include), vec![])).unwrap();
         let text = after(&reviewed, &config(&env));
@@ -150,8 +150,8 @@ fn rejects_unsafe_include_paths() {
     let home = &env.home;
     let mut rejected = vec![
         PathBuf::new(),
-        "keyguard/config".into(),
-        home.join(".ssh/keyguard/../config"),
+        "keyvault/config".into(),
+        home.join(".ssh/keyvault/../config"),
         home.join("%h/config"),
         home.join("$HOME/config"),
         home.join("bad\"config"),
@@ -162,7 +162,7 @@ fn rejects_unsafe_include_paths() {
         home.join("config\r"),
     ];
     if cfg!(unix) {
-        rejected.push(home.join(r"keyguard\config"));
+        rejected.push(home.join(r"keyvault\config"));
     }
     for include in rejected {
         assert!(
@@ -187,7 +187,7 @@ fn include_paths_in_a_home_with_metacharacters_start_with_a_tilde() {
     let reviewed = plan(&env, request(bookmarks(&env), vec![])).unwrap();
     let text = after(&reviewed, &config(&env));
     assert!(
-        text.starts_with(&include_block("~/.ssh/keyguard/config")),
+        text.starts_with(&include_block("~/.ssh/keyvault/config")),
         "{text}"
     );
 }
@@ -203,7 +203,7 @@ fn include_block_moves_back_above_host_and_match_blocks() {
         let reviewed = plan(&env, request.clone()).unwrap();
         assert!(reviewed.conflicts.is_empty(), "{:?}", reviewed.conflicts);
         let expected =
-            include_block("~/.ssh/keyguard/config") + prefix + ORIGINAL + &agent_block(socket());
+            include_block("~/.ssh/keyvault/config") + prefix + ORIGINAL + &agent_block(socket());
         assert_eq!(after(&reviewed, &config(&env)), expected, "{prefix}");
         apply(&env, &reviewed).unwrap();
         assert!(plan(&env, request).unwrap().edits.is_empty(), "{prefix}");
@@ -237,7 +237,7 @@ fn dropping_the_include_removes_only_its_block_and_record() {
     let record: serde_json::Value = serde_json::from_str(&read(&include_journal(&env))).unwrap();
     let files = record["files"].as_array().unwrap();
     assert_eq!(files.len(), 1);
-    assert_eq!(files[0]["block"], include_block("~/.ssh/keyguard/config"));
+    assert_eq!(files[0]["block"], include_block("~/.ssh/keyvault/config"));
     assert_eq!(files[0]["created"], false);
 
     let reviewed = plan(&env, request(None, vec![])).unwrap();
@@ -267,7 +267,7 @@ fn version_4_journals_without_block_ids_still_undo() {
         "files": [{ "path": config(&env), "created": false, "block": block }],
     });
     let record = serde_json::to_string_pretty(&record).unwrap();
-    put(&env, ".keyguard/agent-setup/ssh.json", &record);
+    put(&env, ".keyvault/agent-setup/ssh.json", &record);
     let reviewed = undo(&env, AgentKind::Ssh).unwrap();
     assert!(reviewed.conflicts.is_empty(), "{:?}", reviewed.conflicts);
     apply(&env, &reviewed).unwrap();
@@ -275,7 +275,7 @@ fn version_4_journals_without_block_ids_still_undo() {
 
     // The same journal, upgraded by a setup that adds the include.
     put(&env, ".ssh/config", &(ORIGINAL.to_owned() + &block));
-    put(&env, ".keyguard/agent-setup/ssh.json", &record);
+    put(&env, ".keyvault/agent-setup/ssh.json", &record);
     let reviewed = plan(&env, request(bookmarks(&env), vec![])).unwrap();
     assert!(reviewed.conflicts.is_empty(), "{:?}", reviewed.conflicts);
     apply(&env, &reviewed).unwrap();
@@ -339,7 +339,7 @@ fn older_setups_see_only_the_agent_block() {
     assert!(!record.contains("\"id\""), "{record}");
 
     // An older setup undoes only its own block and record.
-    let include = include_block("~/.ssh/keyguard/config");
+    let include = include_block("~/.ssh/keyvault/config");
     put(&env, ".ssh/config", &(include.clone() + ORIGINAL));
     fs::remove_file(journal(&env)).unwrap();
     let reviewed = plan(&env, request).unwrap();
@@ -360,7 +360,7 @@ fn interrupted_apply_keeps_replaced_and_retired_include_blocks_recorded() {
     use std::os::unix::fs::PermissionsExt;
     // The include moves, or is dropped.
     let changes: [fn(&Environment) -> Option<PathBuf>; 2] = [
-        |env| Some(env.home.join(".local/share/keyguard/ssh/config")),
+        |env| Some(env.home.join(".local/share/keyvault/ssh/config")),
         |_| None,
     ];
     for change in changes {
@@ -400,7 +400,7 @@ fn include_blocks_without_an_undo_record_are_conflicts() {
     put(&env, ".ssh/config", ORIGINAL);
     apply(&env, &plan(&env, request(None, vec![])).unwrap()).unwrap();
     // Copied from another computer's dotfiles, without its undo record.
-    let text = include_block("~/.ssh/keyguard/config") + &read(&config(&env));
+    let text = include_block("~/.ssh/keyvault/config") + &read(&config(&env));
     fs::write(config(&env), &text).unwrap();
     for include in [bookmarks(&env), None] {
         let reviewed = plan(&env, request(include, vec![])).unwrap();
@@ -424,7 +424,7 @@ fn include_blocks_without_an_undo_record_are_conflicts() {
 fn changed_include_block_requires_manual_resolution() {
     let (_dir, env) = fixture();
     let request = configured(&env);
-    let text = read(&config(&env)).replace("~/.ssh/keyguard/config", "~/.ssh/other/config");
+    let text = read(&config(&env)).replace("~/.ssh/keyvault/config", "~/.ssh/other/config");
     fs::write(config(&env), &text).unwrap();
     let reviewed = undo(&env, AgentKind::Ssh).unwrap();
     assert_eq!(
@@ -449,7 +449,7 @@ fn crlf_configuration_keeps_crlf() {
     apply(&env, &plan(&env, request.clone()).unwrap()).unwrap();
     let text = read(&config(&env));
     assert!(
-        text.starts_with(&include_block("~/.ssh/keyguard/config").replace('\n', "\r\n")),
+        text.starts_with(&include_block("~/.ssh/keyvault/config").replace('\n', "\r\n")),
         "{text:?}"
     );
     assert!(!text.replace("\r\n", "").contains('\n'), "{text:?}");
@@ -481,10 +481,10 @@ fn overlapping_blocks_are_inconsistent() {
         &env,
         ".ssh/config",
         concat!(
-            "# Begin Keyguard ssh-bookmarks agent setup\n",
-            "# Begin Keyguard ssh agent setup\n",
-            "# End Keyguard ssh-bookmarks agent setup\n",
-            "# End Keyguard ssh agent setup\n",
+            "# Begin KeyVault ssh-bookmarks agent setup\n",
+            "# Begin KeyVault ssh agent setup\n",
+            "# End KeyVault ssh-bookmarks agent setup\n",
+            "# End KeyVault ssh agent setup\n",
         ),
     );
     let error = plan(&env, request(bookmarks(&env), vec![])).unwrap_err();

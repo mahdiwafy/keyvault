@@ -10,7 +10,7 @@ class GlossaryAuditTest(unittest.TestCase):
             dict(key="credential_login_create_header", english="Create a login"),
             dict(key="autofill_no_matching_logins", english="No matching logins"),
             dict(key="addaccount_sign_in_button", english="Sign in"),
-            dict(key="pref_item_launch_at_login_title", english="Launch Keyguard at login"),
+            dict(key="pref_item_launch_at_login_title", english="Launch KeyVault at login"),
             dict(key="username", english="Username"),
         ]
         results = list(audit(dict(r, locale="uk") for r in rows))

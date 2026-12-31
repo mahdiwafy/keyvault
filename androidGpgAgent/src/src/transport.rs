@@ -1,13 +1,13 @@
-//! Protobuf IPC to the Keyguard app over the Android bridge.
+//! Protobuf IPC to the KeyVault app over the Android bridge.
 
 use anyhow::{bail, Context, Result};
 use common_gpg_agent_rust::messages::{ipc_request, ipc_response, IpcRequest, IpcResponse};
-use keyguard_android_agent_bridge::bridge::{
+use keyvault_android_agent_bridge::bridge::{
     exchange_message, open_bridge, BridgeConfig, OpenBridgeError,
 };
-use keyguard_android_agent_bridge::log_debug;
-use keyguard_android_agent_bridge::secure_transport::SecureTransport;
-use keyguard_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
+use keyvault_android_agent_bridge::log_debug;
+use keyvault_android_agent_bridge::secure_transport::SecureTransport;
+use keyvault_gpg_agent_assuan::ipc::{BoxFuture, IpcTransport};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 use tokio::net::TcpStream;
@@ -67,7 +67,7 @@ impl BridgeTransport {
                     Err(error).context("Failed to send Android GPG agent broadcast")
                 }
                 OpenBridgeError::Rejected(outcome) => {
-                    bail!("Keyguard rejected Android bridge activation: {outcome:?}")
+                    bail!("KeyVault rejected Android bridge activation: {outcome:?}")
                 }
                 OpenBridgeError::Failed(error) => Err(error),
             })?;
@@ -96,7 +96,7 @@ impl IpcTransport for BridgeTransport {
                 last_used,
             } = &mut *state
             else {
-                bail!("Keyguard app bridge is closed");
+                bail!("KeyVault app bridge is closed");
             };
             let id = self.next_id.fetch_add(1, Ordering::Relaxed);
             let request = IpcRequest {

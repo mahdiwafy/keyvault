@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি সংযুক্তি</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">প্রথম <xliff:g id="count" example="1">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। বাকিগুলো দেখতে Keyguard খুলুন।</item>
-        <item quantity="other">প্রথম <xliff:g id="count" example="50">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। বাকিগুলো দেখতে Keyguard খুলুন।</item>
+        <item quantity="one">প্রথম <xliff:g id="count" example="1">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। বাকিগুলো দেখতে KeyVault খুলুন।</item>
+        <item quantity="other">প্রথম <xliff:g id="count" example="50">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। বাকিগুলো দেখতে KeyVault খুলুন।</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">প্রথম <xliff:g id="count" example="1">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। অনুসন্ধান সীমিত করতে আরও টাইপ করুন।</item>
         <item quantity="other">প্রথম <xliff:g id="count" example="20">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। অনুসন্ধান সীমিত করতে আরও টাইপ করুন।</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Keyguard ডেস্কটপ অ্যাপে সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের মধ্যে এখানে পেয়ার করুন।</item>
-        <item quantity="other">Keyguard ডেস্কটপ অ্যাপে সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="5">%1$d</xliff:g> মিনিটের মধ্যে এখানে পেয়ার করুন।</item>
+        <item quantity="one">KeyVault ডেস্কটপ অ্যাপে সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের মধ্যে এখানে পেয়ার করুন।</item>
+        <item quantity="other">KeyVault ডেস্কটপ অ্যাপে সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="5">%1$d</xliff:g> মিনিটের মধ্যে এখানে পেয়ার করুন।</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Keyguard আনলক করুন এবং সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের মধ্যে এখানে যাচাই করুন বেছে নিন।</item>
-        <item quantity="other">Keyguard আনলক করুন এবং সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="5">%1$d</xliff:g> মিনিটের মধ্যে এখানে যাচাই করুন বেছে নিন।</item>
+        <item quantity="one">KeyVault আনলক করুন এবং সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের মধ্যে এখানে যাচাই করুন বেছে নিন।</item>
+        <item quantity="other">KeyVault আনলক করুন এবং সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="5">%1$d</xliff:g> মিনিটের মধ্যে এখানে যাচাই করুন বেছে নিন।</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি পেয়ার করা ব্রাউজার</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="total">%2$d</xliff:g>টির মধ্যে <xliff:g id="scanned">%1$d</xliff:g>টি QR কোড স্ক্যান করা হয়েছে</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি অ্যাকাউন্ট বাদ দেওয়া হয়েছে: Keyguard এর কোড তৈরি করতে পারে না।</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি অ্যাকাউন্ট বাদ দেওয়া হয়েছে: Keyguard সেগুলোর কোড তৈরি করতে পারে না।</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি অ্যাকাউন্ট বাদ দেওয়া হয়েছে: KeyVault এর কোড তৈরি করতে পারে না।</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি অ্যাকাউন্ট বাদ দেওয়া হয়েছে: KeyVault সেগুলোর কোড তৈরি করতে পারে না।</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি নতুন আইটেম তৈরি করুন।</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি প্রত্যাখ্যান করা হয়েছে</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি প্রত্যাখ্যান করা হয়েছে</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি নতুন সংস্করণের জন্য রেখে দেওয়া হয়েছে</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি নতুন সংস্করণের জন্য রেখে দেওয়া হয়েছে</item>

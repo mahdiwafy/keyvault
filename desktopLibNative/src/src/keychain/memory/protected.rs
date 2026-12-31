@@ -73,7 +73,7 @@ impl KernelSecret {
         // of pre-existing sibling threads. Keep every key operation, including
         // revocation, on its owning thread instead of expanding UID access.
         let worker = thread::Builder::new()
-            .name("keyguard-unlock-key".into())
+            .name("keyvault-unlock-key".into())
             .spawn(move || {
                 let key = KernelKey::new(&bytes);
                 drop(bytes);
@@ -159,7 +159,7 @@ impl KernelKey {
     fn new(bytes: &[u8]) -> io::Result<Self> {
         let mut random = [0; 16];
         super::random_bytes(&mut random)?;
-        let name = CString::new(format!("keyguard-unlock-{random:02x?}"))?;
+        let name = CString::new(format!("keyvault-unlock-{random:02x?}"))?;
         // Create with harmless data, restrict permissions, THEN install the
         // secret. Unique names prevent replacing a still-live key by accident.
         // SAFETY: Both strings are NUL terminated. The one-byte payload is
@@ -430,7 +430,7 @@ mod tests {
                 "--exact",
                 "keychain::memory::protected::tests::unrelated_process_cannot_read_key",
             ])
-            .env("KEYGUARD_TEST_KEY_SERIAL", secret.serial.to_string())
+            .env("KEYVAULT_TEST_KEY_SERIAL", secret.serial.to_string())
             .output()
             .unwrap();
         assert!(
@@ -453,7 +453,7 @@ mod tests {
 
     #[test]
     fn unrelated_process_cannot_read_key() {
-        let Ok(serial) = std::env::var("KEYGUARD_TEST_KEY_SERIAL") else {
+        let Ok(serial) = std::env::var("KEYVAULT_TEST_KEY_SERIAL") else {
             return;
         };
         let secret = std::mem::ManuallyDrop::new(KernelKey {

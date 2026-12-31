@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">管理密码</string>
     <string name="listing_summary_long">轻松管理密码</string>
-    <string name="listing_description_title">Keyguard 是一款安全易用的密码管理器，支持离线使用，并可与 Bitwarden® 和 KeePass (KDBX) 同步。</string>
+    <string name="listing_description_title">KeyVault 是一款安全易用的密码管理器，支持离线使用，并可与 Bitwarden® 和 KeePass (KDBX) 同步。</string>
     <string name="listing_description_disclaimer_bitwarden_legal">可与任何 Bitwarden® 安装实例配合使用。本产品与 Bitwarden 项目及 Bitwarden, Inc. 均无关联。Bitwarden® 是 Bitwarden Inc. 的注册商标。</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">常用功能</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">快速搜索：在任意应用中通过全局快捷键查找条目，并复制其字段值。</string>
     <string name="listing_description_highlight_watchtower">Watchtower：检测密码泄露、密码重复使用、弱密码、账户泄露、未启用双因素认证、不安全的网站，以及重复或即将过期的条目。</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">解锁：使用应用密码解锁，或使用生物识别、YubiKey 或安全密钥等更快捷的方式。</string>
     <string name="listing_description_highlight_ssh_agent">SSH 代理：使用 SSH 密钥向服务器和 Git 托管平台进行身份验证，密钥始终留在密码库内。</string>
-    <string name="listing_description_highlight_gpg_agent">GPG 代理和工具：在其他应用或 Keyguard 中签名和解密，GPG 密钥始终留在密码库内。</string>
+    <string name="listing_description_highlight_gpg_agent">GPG 代理和工具：在其他应用或 KeyVault 中签名和解密，GPG 密钥始终留在密码库内。</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">环境（测试版）：将 API 密钥等环境变量保存在密码库中，并传递给本地工具和编程智能体。</string>
     <string name="listing_description_highlight_multiple_accounts">多账户：登录多个 Bitwarden 和 KeePass 账户，在同一个密码库中查看各账户的条目。</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">导入：从浏览器和其他密码管理器迁移密码。</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">凭据交换：在 Keyguard 与设备上的其他应用之间直接迁移密码和通行密钥。</string>
+    <string name="listing_description_highlight_credential_exchange_android">凭据交换：在 KeyVault 与设备上的其他应用之间直接迁移密码和通行密钥。</string>
     <string name="listing_description_highlight_export">导出：将条目及其附件保存为加密 ZIP 压缩包或 KeePass 数据库。</string>
     <string name="listing_description_highlight_backup">备份：将密码库快照按版本保存到文件夹、WebDAV 服务器或兼容 S3 的存储中。</string>
     <string name="listing_description_highlight_attachment_preview">附件：将文件上传到密码库，无需保存到磁盘即可预览图片、文本和 ZIP 压缩包。</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">高级功能：批量操作、字段占位符和 URL 覆盖。</string>
     <string name="listing_description_highlight_design">界面：采用 Material You 设计，提供浅色、深色和纯黑主题。</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard 也提供 Linux、macOS 和 Windows 版本。</string>
+    <string name="listing_description_platforms_android">KeyVault 也提供 Linux、macOS 和 Windows 版本。</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">源代码：</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

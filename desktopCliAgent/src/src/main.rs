@@ -1,10 +1,10 @@
-//! Keyguard's CLI agent. The app starts it to serve the `keyguard` CLI, its
+//! KeyVault's CLI agent. The app starts it to serve the `keyvault` CLI, its
 //! MCP adapter, and the local `.env` files; it asks the app for everything.
 #[cfg(unix)]
 use anyhow::Context;
 use broker::Options;
 use clap::Parser;
-use keyguard_cli_protocol::{browser::Channel, socket};
+use keyvault_cli_protocol::{browser::Channel, socket};
 use std::path::PathBuf;
 
 mod app_client;
@@ -22,7 +22,7 @@ mod public;
 mod transport;
 
 #[derive(Parser)]
-#[command(about = "Keyguard's app-owned CLI agent")]
+#[command(about = "KeyVault's app-owned CLI agent")]
 struct Args {
     #[arg(long)]
     ipc_socket: PathBuf,
@@ -69,7 +69,7 @@ async fn main() {
     .await;
     if result.is_err() {
         // Errors can contain caller-provided paths or parser excerpts. Never print them.
-        eprintln!("Keyguard CLI agent stopped; consult Keyguard's agent status.");
+        eprintln!("KeyVault CLI agent stopped; consult KeyVault's agent status.");
         std::process::exit(1);
     }
 }
@@ -80,11 +80,11 @@ fn default_state_dir() -> anyhow::Result<PathBuf> {
     #[cfg(all(unix, not(target_os = "macos")))]
     return Ok(dirs::state_dir()
         .context("state directory unavailable")?
-        .join("keyguard/cli-state"));
+        .join("keyvault/cli-state"));
     #[cfg(target_os = "macos")]
     return Ok(dirs::home_dir()
         .context("home directory unavailable")?
-        .join(".keyguard/cli-state"));
+        .join(".keyvault/cli-state"));
     #[cfg(windows)]
     return Ok(PathBuf::new());
 }

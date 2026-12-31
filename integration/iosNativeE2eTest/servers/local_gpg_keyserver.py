@@ -23,8 +23,8 @@ from urllib.parse import unquote
 from lib import session
 from lib.config import PORTS
 
-TOKEN = "keyguard-local-vks-token"
-CONTROL = "keyguard-local-vks-control"
+TOKEN = "keyvault-local-vks-token"
+CONTROL = "keyvault-local-vks-control"
 
 
 def fingerprint(armor):
@@ -53,7 +53,7 @@ class Server(ThreadingHTTPServer):
         if self.fingerprint != args.fingerprint or not re.fullmatch(r"[A-F0-9]{40}", self.fingerprint):
             raise ValueError("Unexpected synthetic certificate fingerprint")
         self.email = args.email
-        if not self.email.endswith("@keyguard.test"):
+        if not self.email.endswith("@keyvault.test"):
             raise ValueError("Only the synthetic test address is accepted")
         self.state_path = self.directory / "state.json"
         self.state = (json.loads(self.state_path.read_text()) if self.state_path.exists() else
@@ -111,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length))
             with self.server.lock:
                 if self.path == "/control":
-                    if self.headers.get("X-Keyguard-E2E-Control") != CONTROL:
+                    if self.headers.get("X-KeyVault-E2E-Control") != CONTROL:
                         return self.reply(403, {"error": "Control token required"})
                     if set(body) - {"mode", "published"}:
                         raise ValueError("Unknown control field")
@@ -168,7 +168,7 @@ def main():
     parser.add_argument("--public-key", type=Path, required=True,
                         help="ASCII-armored public key of the synthetic certificate")
     parser.add_argument("--fingerprint", required=True, help="Its full uppercase fingerprint")
-    parser.add_argument("--email", required=True, help="Its @keyguard.test address")
+    parser.add_argument("--email", required=True, help="Its @keyvault.test address")
     parser.add_argument("--directory", type=Path, help="Evidence folder (default: <session>/gpg-keyserver)")
     parser.add_argument("--port", type=int, default=PORTS["gpg-keyserver"])
     args = parser.parse_args()

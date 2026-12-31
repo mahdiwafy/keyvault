@@ -24,7 +24,7 @@ try {
       'grep', '--untracked', '-n', '-o', '-E',
       // A POSIX bracket expression: `]` first, then `[`, both literal. A
       // backslash ends the URL too, for escapes such as `\n` in JSON strings.
-      'https://keyguard\\.dev/(docs|features|native-accounts)[^]["\'<>(){}`\\\\ \t]*',
+      'https://keyvault\\.dev/(docs|features|native-accounts)[^]["\'<>(){}`\\\\ \t]*',
       '--', '.', ':!server/web',
     ],
     { cwd: repoRoot, encoding: 'utf8' },
@@ -72,4 +72,4 @@ if (errors.length > 0) {
   console.error(errors.map((e) => `✗ ${e}`).join('\n'));
   process.exit(1);
 }
-console.log(`✓ ${urls.size} keyguard.dev URLs resolve.`);
+console.log(`✓ ${urls.size} keyvault.mahdiwafy.my.id URLs resolve.`);

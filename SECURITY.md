@@ -1,12 +1,5 @@
-# Security Policy
+# Security policy
 
-## Reporting a Vulnerability
+Report vulnerabilities to **keyvault@mahdiwafy.my.id** (or open a private GitHub security advisory on this repository). Please include reproduction steps, affected platform(s)/version and impact. Expected response time: 72 hours.
 
-Normally, issues can be filed directly in the public GitHub issue tracker, but if you believe there is a security impact, 
-please contact me at keyguard@artemchep.com instead.
-
-The email subject format should be: `[Security Vulnerability] <Title>`. 
-Please provide detailed steps to reproduce the security vulnerability and its possible impact.
-I will most likely respond within 48 hours and will make every effort to quickly resolve the issue.
-
-If you would like to encrypt your report, please use the PGP key with long ID `0x18E5090AEF7FB228A18DBD2FFAC37D0CF674043E`, available in the public keyserver pool.
+Out of scope: issues inherited from the upstream Keyguard engine that also affect upstream, bugs in third-party vault servers (Vaultwarden, KeePass files), and unlocks of the local license gate (this fork intentionally ships `Premium.PURCHASED` by default — see `docs/DECISIONS.md` D3).

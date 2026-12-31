@@ -3,7 +3,7 @@
 mod common;
 
 use common::*;
-use keyguard_relay::Config;
+use keyvault_relay::Config;
 use serde_json::json;
 
 const TOKEN: &str = "relay-token-0123456789";
@@ -136,11 +136,11 @@ async fn repeated_failures_throttle_wrong_tokens_without_locking_out_valid_token
     assert_eq!(relay.ice_servers(&elsewhere).await.status, 200);
     let metrics = relay.metrics().await;
     assert_eq!(
-        metrics.metric("keyguard_relay_auth_rejections_total{reason=\"unauthorized\"}"),
+        metrics.metric("keyvault_relay_auth_rejections_total{reason=\"unauthorized\"}"),
         10.0
     );
     assert_eq!(
-        metrics.metric("keyguard_relay_auth_rejections_total{reason=\"locked\"}"),
+        metrics.metric("keyvault_relay_auth_rejections_total{reason=\"locked\"}"),
         3.0
     );
 }

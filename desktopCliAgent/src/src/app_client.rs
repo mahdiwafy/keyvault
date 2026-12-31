@@ -3,11 +3,11 @@ use crate::protocol::{
     MountStatus, MountStatusRequest, Private, Request, Response, request, response,
 };
 use anyhow::{Context, Result, bail};
-use keyguard_agent_ipc::{
+use keyvault_agent_ipc::{
     handshake::{authenticate_request, check_authenticate_response},
     launch::AuthToken,
 };
-use keyguard_cli_protocol::{
+use keyvault_cli_protocol::{
     frame::{read_frame, write_frame},
     transport::{self, BoxStream},
 };

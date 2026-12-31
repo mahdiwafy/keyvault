@@ -6,12 +6,12 @@
     <string name="quit">나가기</string>
     <string name="yes">예</string>
     <string name="no">아니오</string>
-    <!-- Main window title for the portable edition of Keyguard -->
-    <string name="portable_window_title">Keyguard Portable</string>
-    <!-- On click brings Keyguard app to the front -->
-    <string name="show_keyguard">Keyguard 열기</string>
-    <!-- On click closes the Keyguard app -->
-    <string name="quit_keyguard">Keyguard 종료</string>
+    <!-- Main window title for the portable edition of KeyVault -->
+    <string name="portable_window_title">KeyVault Portable</string>
+    <!-- On click brings KeyVault app to the front -->
+    <string name="show_keyvault">KeyVault 열기</string>
+    <!-- On click closes the KeyVault app -->
+    <string name="quit_keyvault">KeyVault 종료</string>
     <string name="loading">불러오는 중…</string>
     <string name="select">선택</string>
     <string name="open_action">열기</string>
@@ -19,7 +19,7 @@
     <string name="more_actions">추가 작업</string>
     <string name="hide">숨기기</string>
     <string name="actions">작업</string>
-    <string name="open_in_keyguard_action">Keyguard에서 열기</string>
+    <string name="open_in_keyvault_action">KeyVault에서 열기</string>
     <string name="more">더 보기</string>
     <string name="server">서버</string>
     <string name="confirm">확인</string>
@@ -32,13 +32,13 @@
     <string name="share">공유</string>
     <string name="attachment">첨부 파일</string>
     <string name="warning">경고</string>
-    <string name="instance_service_error_title">Keyguard 인스턴스 서비스 오류</string>
-    <string name="instance_service_error_text">Keyguard가 인스턴스 서비스를 시작하거나 연결하지 못했습니다. Keyguard를 다시 시작한 후에도 문제가 계속되면 아래 세부 정보를 버그 신고에 포함하세요.</string>
-    <string name="instance_service_permission_text">Keyguard가 인스턴스 파일에 안전하게 접근할 수 없습니다. 데이터 및 런타임 디렉터리와 상위 디렉터리의 소유권과 권한을 확인하세요.</string>
-    <string name="instance_service_timeout_text">다른 Keyguard 프로세스가 제때 응답하지 않았습니다. 해당 프로세스를 닫고 다시 시도하세요.</string>
-    <string name="instance_service_unavailable_text">네이티브 인스턴스 서비스를 사용할 수 없습니다. Keyguard를 다시 시작해도 문제가 해결되지 않으면 다시 설치하세요.</string>
+    <string name="instance_service_error_title">KeyVault 인스턴스 서비스 오류</string>
+    <string name="instance_service_error_text">KeyVault가 인스턴스 서비스를 시작하거나 연결하지 못했습니다. KeyVault를 다시 시작한 후에도 문제가 계속되면 아래 세부 정보를 버그 신고에 포함하세요.</string>
+    <string name="instance_service_permission_text">KeyVault가 인스턴스 파일에 안전하게 접근할 수 없습니다. 데이터 및 런타임 디렉터리와 상위 디렉터리의 소유권과 권한을 확인하세요.</string>
+    <string name="instance_service_timeout_text">다른 KeyVault 프로세스가 제때 응답하지 않았습니다. 해당 프로세스를 닫고 다시 시도하세요.</string>
+    <string name="instance_service_unavailable_text">네이티브 인스턴스 서비스를 사용할 수 없습니다. KeyVault를 다시 시작해도 문제가 해결되지 않으면 다시 설치하세요.</string>
     <string name="instance_service_configuration_text">인스턴스 서비스 구성 또는 프로토콜이 잘못되었습니다. 아래 세부 정보를 버그 신고에 포함하세요.</string>
-    <string name="instance_service_stopped_text">인스턴스 서비스가 중지되었으며 복구할 수 없습니다. 편집을 마친 후 Keyguard를 직접 다시 시작하세요. 다시 시작하기 전까지는 이 창을 활성화할 수 없습니다.</string>
+    <string name="instance_service_stopped_text">인스턴스 서비스가 중지되었으며 복구할 수 없습니다. 편집을 마친 후 KeyVault를 직접 다시 시작하세요. 다시 시작하기 전까지는 이 창을 활성화할 수 없습니다.</string>
     <!-- A name of a thing, such as an account -->
     <string name="generic_name">이름</string>
     <!-- Two independent details shown on one line, for example a label and a short ID. -->
@@ -218,9 +218,9 @@
     <string name="expiring_soon">곧 만료</string>
     <string name="item_incomplete_title">불완전한 데이터</string>
     <string name="item_incomplete_text">중요한 정보가 비어 있는 항목입니다.</string>
-    <string name="item_content_missing_text">서버가 이 항목을 내용 없이 보냈습니다. Keyguard는 기존 사본을 유지합니다.</string>
+    <string name="item_content_missing_text">서버가 이 항목을 내용 없이 보냈습니다. KeyVault는 기존 사본을 유지합니다.</string>
     <string name="item_totp_unsupported_title">지원되지 않는 일회용 비밀번호</string>
-    <string name="item_totp_unsupported_text">Keyguard에서 이 일회용 비밀번호로 코드를 생성할 수 없습니다. 값은 그대로 유지됩니다.</string>
+    <string name="item_totp_unsupported_text">KeyVault에서 이 일회용 비밀번호로 코드를 생성할 수 없습니다. 값은 그대로 유지됩니다.</string>
     <string name="item_totp_unsupported_badge">지원 안 함</string>
     <string name="item">항목</string>
     <string name="items">항목</string>
@@ -308,7 +308,7 @@
     <string name="credential_login_create_header">로그인 항목 만들기</string>
     <string name="credential_password_create_header">비밀번호 만들기</string>
     <string name="passkey_create_header">패스키 만들기</string>
-    <string name="passkey_unlock_header">Keyguard 잠금 해제</string>
+    <string name="passkey_unlock_header">KeyVault 잠금 해제</string>
     <string name="passkey_auth_via_header">인증 요청 확인 중…</string>
     <string name="passkeys">패스키</string>
     <!--
@@ -454,12 +454,12 @@
     <string name="keepass_database_access">데이터베이스 접근 권한</string>
     <string name="keepass_restore_access">접근 권한 복원</string>
     <string name="keepass_access_busy">동기화가 끝날 때까지 기다린 후 다시 시도하세요.</string>
-    <string name="keepass_access_select">Keyguard에 읽기 및 쓰기 권한을 부여하려면 <xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g> 파일을 다시 선택하세요.</string>
-    <string name="keepass_access_folder">동기화 앱이 파일을 교체하는 경우 접근 권한을 유지하려면 파일이 있는 폴더를 선택하세요. Keyguard가 폴더 안의 모든 파일과 하위 폴더에 접근할 수 있게 됩니다.</string>
+    <string name="keepass_access_select">KeyVault에 읽기 및 쓰기 권한을 부여하려면 <xliff:g id="file" example="Vault.kdbx">%1$s</xliff:g> 파일을 다시 선택하세요.</string>
+    <string name="keepass_access_folder">동기화 앱이 파일을 교체하는 경우 접근 권한을 유지하려면 파일이 있는 폴더를 선택하세요. KeyVault가 폴더 안의 모든 파일과 하위 폴더에 접근할 수 있게 됩니다.</string>
     <string name="keepass_access_wrong_file">원래 위치에 있는 원래 데이터베이스를 선택하세요.</string>
     <string name="keepass_access_wrong_folder">데이터베이스가 바로 들어 있는 폴더를 선택하세요.</string>
-    <string name="keepass_access_read_only">Keyguard에 데이터베이스에 대한 영구적인 읽기 및 쓰기 권한이 필요합니다.</string>
-    <string name="keepass_access_invalid">Keyguard가 이 데이터베이스를 열지 못했습니다. 파일을 확인하고 다시 시도하세요.</string>
+    <string name="keepass_access_read_only">KeyVault에 데이터베이스에 대한 영구적인 읽기 및 쓰기 권한이 필요합니다.</string>
+    <string name="keepass_access_invalid">KeyVault가 이 데이터베이스를 열지 못했습니다. 파일을 확인하고 다시 시도하세요.</string>
     <!-- Shown when the user picks another database while restoring access. The storage account is the Google Drive account, WebDAV server or S3 bucket that holds the database. -->
     <string name="keepass_access_wrong_target">같은 저장 서비스 계정과 위치에 있는 원래 데이터베이스를 사용하세요.</string>
     <string name="keepass_access_unavailable">이 데이터베이스를 확인하지 못했습니다. 변경 사항이 저장되지 않았습니다.</string>
@@ -485,10 +485,10 @@
     <string name="addaccount_method_phone_cancelled">휴대전화에서 로그인이 취소되었습니다</string>
     <string name="addaccount_method_phone_error_unreachable">휴대전화에 연결할 수 없습니다</string>
     <string name="addaccount_method_phone_error_multiple_phones">연결 가능한 휴대전화가 여러 대입니다</string>
-    <string name="addaccount_method_phone_error_launch">휴대전화에서 Keyguard를 열지 못했습니다</string>
+    <string name="addaccount_method_phone_error_launch">휴대전화에서 KeyVault를 열지 못했습니다</string>
     <string name="addaccount_method_phone_error_timeout">휴대전화 로그인 시간이 초과되었습니다</string>
     <string name="addaccount_method_phone_error_too_large">시계로 전송할 데이터가 너무 많습니다</string>
-    <string name="addaccount_method_phone_error_version">휴대전화와 시계의 Keyguard 버전이 일치하지 않습니다. 둘 다 업데이트하세요.</string>
+    <string name="addaccount_method_phone_error_version">휴대전화와 시계의 KeyVault 버전이 일치하지 않습니다. 둘 다 업데이트하세요.</string>
     <string name="addaccount_method_phone_error_verification">휴대전화의 응답을 확인하지 못했습니다</string>
     <string name="addaccount_method_phone_error_on_phone">휴대전화에서 로그인하지 못했습니다. 자세한 내용은 휴대전화에서 확인하세요.</string>
     <string name="addaccount_method_phone_error_import">시계에 계정을 추가하지 못했습니다</string>
@@ -532,7 +532,7 @@
     <string name="account_action_tfa_active_status">사용 중</string>
     <string name="account_action_items_title">항목</string>
     <string name="account_action_log_out_title">로그아웃</string>
-    <string name="account_sign_in_error_no_verified_profile">Keyguard가 이 계정을 확인할 수 없습니다. 로그아웃하면 동기화되지 않은 변경 사항이 삭제됩니다. 로그아웃하고 계정을 다시 추가하기 전에 변경 사항을 저장하세요.</string>
+    <string name="account_sign_in_error_no_verified_profile">KeyVault가 이 계정을 확인할 수 없습니다. 로그아웃하면 동기화되지 않은 변경 사항이 삭제됩니다. 로그아웃하고 계정을 다시 추가하기 전에 변경 사항을 저장하세요.</string>
     <string name="account_changed_retry">계정이 변경되었습니다. 계정을 다시 연 다음 다시 시도하세요.</string>
     <string name="account_updated">계정 업데이트됨</string>
     <string name="account_updated_without_sync">계정이 업데이트되었습니다. 변경 사항을 확인하려면 직접 동기화하세요.</string>
@@ -564,7 +564,7 @@
     <string name="ciphers_copy_attachments_note">첨부 파일은 복사되지 않습니다.</string>
     <string name="ciphers_copy_warning_links">복사본에는 다른 항목으로 연결되는 링크가 유지되지 않습니다.</string>
     <string name="ciphers_copy_warning_environment_references">다른 항목을 참조하는 변수는 복사본에서 설정이 해제됩니다.</string>
-    <string name="ciphers_copy_error_unsupported_environment">일부 환경은 현재 Keyguard 버전에서 읽을 수 없는 형식을 사용합니다. 다른 계정으로 복사하려면 Keyguard를 업데이트하세요.</string>
+    <string name="ciphers_copy_error_unsupported_environment">일부 환경은 현재 KeyVault 버전에서 읽을 수 없는 형식을 사용합니다. 다른 계정으로 복사하려면 KeyVault를 업데이트하세요.</string>
     <string name="ciphers_action_export_title">내보내기…</string>
     <string name="ciphers_action_change_folder_title">폴더로 이동</string>
     <string name="ciphers_action_change_name_title">이름 바꾸기</string>
@@ -579,11 +579,11 @@
     <string name="ciphers_action_view_request_log_title">요청 로그 보기</string>
     <string name="ciphers_action_upload_gpg_public_key_title">GPG 공개 키 업로드</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_title">키 서버에 공개 키를 업로드할까요?</string>
-    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">Keyguard가 이 항목의 armored GPG 공개 키를 설정한 키 서버로 전송합니다. 공개 키에는 핑거프린트, 이름과 이메일 주소 같은 사용자 ID, 하위 키, 날짜 및 폐기 상태가 포함될 수 있습니다. 키 서버에서 이 공개 데이터를 저장하고 재배포할 수 있습니다.</string>
+    <string name="ciphers_action_upload_gpg_public_key_confirmation_text">KeyVault가 이 항목의 armored GPG 공개 키를 설정한 키 서버로 전송합니다. 공개 키에는 핑거프린트, 이름과 이메일 주소 같은 사용자 ID, 하위 키, 날짜 및 폐기 상태가 포함될 수 있습니다. 키 서버에서 이 공개 데이터를 저장하고 재배포할 수 있습니다.</string>
     <string name="ciphers_action_upload_gpg_public_key_confirmation_verify_text">키 서버에서 인증 이메일을 받을 이메일 주소를 선택하세요. 주소를 인증하기 전에는 해당 주소로 키를 찾을 수 없습니다.</string>
     <string name="ciphers_action_refresh_gpg_public_key_title">GPG 공개 키 새로 고침</string>
     <string name="ciphers_action_refresh_gpg_public_key_confirmation_title">키 서버에서 공개 키를 새로 고칠까요?</string>
-    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">Keyguard가 이 키의 핑거프린트를 사용하여 설정된 GPG 키 서버에 접속합니다. 일치하는 공개 키를 찾으면 Keyguard가 이 항목의 저장된 공개 키, 키 메타데이터, 키 서버 상태를 업데이트합니다.</string>
+    <string name="ciphers_action_refresh_gpg_public_key_confirmation_text">KeyVault가 이 키의 핑거프린트를 사용하여 설정된 GPG 키 서버에 접속합니다. 일치하는 공개 키를 찾으면 KeyVault가 이 항목의 저장된 공개 키, 키 메타데이터, 키 서버 상태를 업데이트합니다.</string>
     <string name="ciphers_action_verify_gpg_public_key_title">GPG 공개 키 검증</string>
     <string name="ciphers_action_change_gpg_key_expiry_title">GPG 키 만료 날짜 변경</string>
     <string name="ciphers_action_archive_title">아카이브</string>
@@ -697,7 +697,7 @@
     <string name="uri_action_launch_browser_title">브라우저 실행</string>
     <string name="uri_action_launch_browser_main_page_title">메인 페이지 열기</string>
     <string name="uri_action_launch_play_store_title">Play 스토어 실행</string>
-    <string name="uri_action_launch_in_app_title"><xliff:g id="app" example="Keyguard">%1$s</xliff:g> 앱으로 열기</string>
+    <string name="uri_action_launch_in_app_title"><xliff:g id="app" example="KeyVault">%1$s</xliff:g> 앱으로 열기</string>
     <string name="uri_action_launch_in_smth_title">다른 앱으로 열기…</string>
     <string name="uri_action_how_to_delete_account_title">회원 탈퇴는 어떻게 하나요?</string>
     <string name="uri_action_get_my_data_account_title">내 데이터는 어떻게 받나요?</string>
@@ -781,7 +781,7 @@
     <string name="gpg_key_import_error_resource_limit">GPG 키가 너무 크거나 복잡하여 가져올 수 없습니다.</string>
     <string name="gpg_key_import_error_reconcile">GPG 키를 안전하게 병합할 수 없습니다.</string>
     <string name="key_import_passphrase_hint"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 키 패스프레이즈 입력</string>
-    <string name="gpg_key_import_passphrase_dialog_message">이 <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> 개인 키는 암호화되어 있습니다. Keyguard는 가져온 후 키 비밀 문구 없이 저장합니다.</string>
+    <string name="gpg_key_import_passphrase_dialog_message">이 <xliff:g id="format_label" example="OpenPGP">%1$s</xliff:g> 개인 키는 암호화되어 있습니다. KeyVault는 가져온 후 키 비밀 문구 없이 저장합니다.</string>
     <string name="gpg_key_import_component_passphrases_title">하위 키 패스프레이즈 입력</string>
     <string name="gpg_key_import_component_passphrases_dialog_message">키의 이 부분들은 입력하신 패스프레이즈와 다른 패스프레이즈를 사용합니다.</string>
     <string name="gpg_key_import_component_primary_key">주 키 <xliff:g id="key_id" example="1A2B3C4D">%1$s</xliff:g></string>
@@ -920,54 +920,54 @@
     <string name="copied_otp_secret_code">비밀 키를 복사했습니다.</string>
     <string name="found_otp_code">OTP를 찾았습니다.</string>
     <string name="found_value">값을 찾았습니다.</string>
-    <string name="autofill_unlock_keyguard">Keyguard 잠금 해제</string>
+    <string name="autofill_unlock_keyvault">KeyVault 잠금 해제</string>
     <string name="autofill_unlock_subtitle">선택한 로그인을 자동 완성하려면 앱 비밀번호를 입력하세요.</string>
     <!-- Shown in the iOS AutoFill extension when the key derivation of the vault needs more memory than iOS gives the extension -->
-    <string name="autofill_unlock_password_out_of_memory">자동 완성에서 앱 비밀번호로 잠금 해제하기에 메모리가 부족합니다. Face ID 또는 Touch ID로 잠금 해제하거나 Keyguard를 여세요.</string>
-    <string name="autofill_open_keyguard">Keyguard 열기</string>
+    <string name="autofill_unlock_password_out_of_memory">자동 완성에서 앱 비밀번호로 잠금 해제하기에 메모리가 부족합니다. Face ID 또는 Touch ID로 잠금 해제하거나 KeyVault를 여세요.</string>
+    <string name="autofill_open_keyvault">KeyVault 열기</string>
     <!--
         Shows up as an entry in the system credential picker when the app
         requesting passkeys (usually a browser) is not on the privileged apps
-        list. Tapping it opens Keyguard, which offers to grant the privilege -->
+        list. Tapping it opens KeyVault, which offers to grant the privilege -->
     <string name="autofill_authorize_app">이 앱 승인</string>
     <string name="autofill_no_matching_logins">일치하는 로그인 항목 없음</string>
     <string name="autofill_passwords_section">비밀번호</string>
     <string name="autofill_verification_codes_section">인증 코드</string>
-    <string name="autofill_shared_storage_unavailable">자동 완성이 공유 보관함에 접근할 수 없습니다. Keyguard를 열고 다시 시도하세요. 문제가 계속되면 지원팀에 문의하세요.</string>
-    <string name="autofill_setup_required">자동 완성을 사용하기 전에 Keyguard를 열어 보관함을 설정하거나 동기화하세요.</string>
-    <string name="autofill_request_failed">이 자격 증명을 더 이상 사용할 수 없거나 읽을 수 없습니다. Keyguard를 열어 보관함을 확인한 다음 다시 시도하세요.</string>
+    <string name="autofill_shared_storage_unavailable">자동 완성이 공유 보관함에 접근할 수 없습니다. KeyVault를 열고 다시 시도하세요. 문제가 계속되면 지원팀에 문의하세요.</string>
+    <string name="autofill_setup_required">자동 완성을 사용하기 전에 KeyVault를 열어 보관함을 설정하거나 동기화하세요.</string>
+    <string name="autofill_request_failed">이 자격 증명을 더 이상 사용할 수 없거나 읽을 수 없습니다. KeyVault를 열어 보관함을 확인한 다음 다시 시도하세요.</string>
     <string name="autofill_choose_passkey">패스키 선택</string>
-    <string name="autofill_unsupported_algorithm">이 사이트는 Keyguard가 제공하는 패스키 알고리즘을 지원하지 않습니다.</string>
+    <string name="autofill_unsupported_algorithm">이 사이트는 KeyVault가 제공하는 패스키 알고리즘을 지원하지 않습니다.</string>
     <string name="autofill_suggested">제안</string>
     <string name="autofill_other_logins">다른 로그인</string>
-    <string name="autofill_registration_failed">이 패스키를 저장하지 못했습니다. Keyguard를 열어 이 로그인을 편집할 수 있는지 확인한 다음 다시 시도하세요.</string>
-    <string name="autofill_empty">이 요청에 사용할 수 있는 자격 증명이 없습니다. Keyguard에서 항목을 추가하거나 동기화하세요.</string>
-    <!-- Keyguard keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
+    <string name="autofill_registration_failed">이 패스키를 저장하지 못했습니다. KeyVault를 열어 이 로그인을 편집할 수 있는지 확인한 다음 다시 시도하세요.</string>
+    <string name="autofill_empty">이 요청에 사용할 수 있는 자격 증명이 없습니다. KeyVault에서 항목을 추가하거나 동기화하세요.</string>
+    <!-- KeyVault keyboard, Android: a panel without letters that fills logins into the focused field. Shown under the app or website name, says how the logins were matched -->
     <string name="autofill_keyboard_matched_by_website">웹사이트 기준으로 일치</string>
     <string name="autofill_keyboard_matched_by_app">앱 기준으로 일치</string>
-    <!-- Keyguard keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in Keyguard -->
-    <string name="autofill_keyboard_picked_in_keyguard">Keyguard에서 직접 선택</string>
-    <!-- Keyguard keyboard, in a browser: the open website is unknown, so no logins are suggested -->
+    <!-- KeyVault keyboard: shown under the browser's name instead of the match reason, when the website is unknown and the user picked the login in KeyVault -->
+    <string name="autofill_keyboard_picked_in_keyvault">KeyVault에서 직접 선택</string>
+    <!-- KeyVault keyboard, in a browser: the open website is unknown, so no logins are suggested -->
     <string name="autofill_keyboard_site_unknown">열린 웹사이트를 확인할 수 없습니다</string>
-    <string name="autofill_keyboard_site_unknown_autofill_off">웹사이트를 감지하려면 Keyguard 자동 완성을 켜세요</string>
+    <string name="autofill_keyboard_site_unknown_autofill_off">웹사이트를 감지하려면 KeyVault 자동 완성을 켜세요</string>
     <string name="autofill_keyboard_blocked">여기서는 자동 완성이 차단되었습니다</string>
-    <!-- Keyguard keyboard: shown in Keyguard's own fields and on the lock screen, where it can't help -->
+    <!-- KeyVault keyboard: shown in KeyVault's own fields and on the lock screen, where it can't help -->
     <string name="autofill_keyboard_switch_away">여기에 입력하려면 사용하던 키보드로 전환하세요</string>
     <string name="autofill_keyboard_switch_action">전환</string>
-    <!-- Keyguard keyboard: describes the key that switches to the previous keyboard -->
+    <!-- KeyVault keyboard: describes the key that switches to the previous keyboard -->
     <string name="autofill_keyboard_switch_keyboard">키보드 전환</string>
-    <!-- Keyguard keyboard: describes the long press of the switch key, which lists the keyboards -->
+    <!-- KeyVault keyboard: describes the long press of the switch key, which lists the keyboards -->
     <string name="autofill_keyboard_choose_keyboard">키보드 선택</string>
-    <!-- Keyguard keyboard: labels of the key that runs the field's action -->
+    <!-- KeyVault keyboard: labels of the key that runs the field's action -->
     <string name="autofill_keyboard_action_go">이동</string>
     <string name="autofill_keyboard_action_next">다음</string>
     <string name="autofill_keyboard_action_previous">이전</string>
     <string name="autofill_keyboard_action_search">검색</string>
-    <!-- Keyguard keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
+    <!-- KeyVault keyboard: the key that types the item's one-time code. Keep it short, it shares a row with the Username and Password keys -->
     <string name="autofill_keyboard_key_code">코드</string>
-    <!-- Keyguard keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
+    <!-- KeyVault keyboard: the key that lists all fields of the selected item, such as custom fields and card details -->
     <string name="autofill_keyboard_fields">필드</string>
-    <!-- Keyguard keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
+    <!-- KeyVault keyboard, in the list of fields: types the one-time password one digit at a time, moving to the next field after each digit, for codes split into one box per digit -->
     <string name="autofill_keyboard_field_code_digits">일회용 비밀번호, 한 자리씩</string>
     <string name="january">1월</string>
     <string name="february">2월</string>
@@ -1046,14 +1046,14 @@
     <string name="error_s3_conditional_writes_unsupported">S3 서버가 조건부 쓰기를 무시합니다</string>
     <string name="error_backup_destination_changed">백업 저장소가 변경되었습니다. 백업을 다시 설정하기 전에 저장 위치를 확인하세요.</string>
     <string name="error_backup_destination_missing">백업 저장소를 찾을 수 없습니다. 원래 저장 위치를 다시 연결한 다음 다시 시도하세요.</string>
-    <string name="error_backup_destination_not_empty">빈 폴더나 접두사, 또는 기존 Keyguard 백업을 선택하세요.</string>
+    <string name="error_backup_destination_not_empty">빈 폴더나 접두사, 또는 기존 KeyVault 백업을 선택하세요.</string>
     <string name="error_backup_destination_upgrade">암호화 업그레이드를 시작한 앱에서 업그레이드를 완료하거나 다른 저장 위치를 선택하세요.</string>
     <string name="error_backup_destination_verify">백업을 확인하지 못했습니다. 연결, 자격 증명, 백업 비밀번호를 확인하세요.</string>
     <string name="error_backup_webdav_folder_missing">WebDAV 폴더를 찾을 수 없습니다. 주소를 확인하거나 서버에 폴더를 만드세요.</string>
     <string name="error_backup_storage_full">백업 위치의 저장 공간이 부족합니다. 공간을 확보하거나 다른 위치를 선택하세요.</string>
     <string name="error_google_drive_reauthorize">Google Drive 접근 권한이 만료되었거나 제거되었습니다. Google Drive에 다시 로그인하세요.</string>
-    <string name="error_google_drive_unavailable">이 Keyguard 빌드는 Google Drive를 지원하지 않습니다</string>
-    <string name="error_google_drive_scope_denied">Keyguard가 Google Drive에 만든 파일에 접근할 수 있어야 합니다. 다시 로그인하고 허용하세요.</string>
+    <string name="error_google_drive_unavailable">이 KeyVault 빌드는 Google Drive를 지원하지 않습니다</string>
+    <string name="error_google_drive_scope_denied">KeyVault가 Google Drive에 만든 파일에 접근할 수 있어야 합니다. 다시 로그인하고 허용하세요.</string>
     <string name="error_google_drive_sign_in_failed">Google 로그인을 완료하지 못했습니다. 다시 시도하세요.</string>
     <string name="error_google_drive_backup_folder_missing">백업 폴더가 Google Drive에서 삭제되었거나 휴지통에 있습니다. 폴더를 복원하거나 다른 폴더를 선택하세요.</string>
     <string name="error_google_drive_picker_failed">Google Drive에서 파일 선택기를 표시하지 못했습니다. 다시 시도하세요.</string>
@@ -1069,7 +1069,7 @@
     <string name="error_wordlist_no_new_words">입력한 단어가 모두 이미 단어 목록에 있습니다</string>
     <string name="error_wordlist_word_too_long">단어는 <xliff:g id="length" example="512">%1$d</xliff:g>자 이하여야 합니다</string>
     <string name="error_must_not_contain_line_breaks">줄 바꿈을 포함할 수 없습니다</string>
-    <string name="error_account_already_exists">이미 Keyguard에 추가된 계정입니다</string>
+    <string name="error_account_already_exists">이미 KeyVault에 추가된 계정입니다</string>
     <string name="error_failed_generate_kdf_hash_oom">메모리가 부족하여 키를 생성하지 못했습니다. KDF 서버 설정을 확인해 보세요.</string>
     <string name="error_master_kdf_out_of_memory">키를 파생하기에 메모리가 부족합니다. 키 파생의 메모리 설정을 낮추세요.</string>
     <string name="error_master_password_changed_meanwhile">그동안 앱 비밀번호가 변경되었습니다. 다시 시도하세요.</string>
@@ -1086,13 +1086,13 @@
     <string name="error_failed_open_link">이 링크를 열지 못했습니다.</string>
     <string name="error_failed_unknown">알 수 없는 오류가 발생했습니다.</string>
     <string name="error_failed_encrypt_biometric_key">생체 정보 키를 암호화하지 못했습니다.</string>
-    <string name="biometric_error_policy_not_installed">Keyguard가 시스템 인증에 필요한 시스템 권한 규칙을 설정하지 못했습니다.</string>
-    <string name="biometric_error_policy_not_installed_flatpak">Keyguard가 시스템 인증을 사용하려면 시스템 권한 규칙을 한 번 설정해야 합니다. 호스트의 터미널에서 아래 명령을 실행한 다음 다시 시도하세요.\n%1$s</string>
+    <string name="biometric_error_policy_not_installed">KeyVault가 시스템 인증에 필요한 시스템 권한 규칙을 설정하지 못했습니다.</string>
+    <string name="biometric_error_policy_not_installed_flatpak">KeyVault가 시스템 인증을 사용하려면 시스템 권한 규칙을 한 번 설정해야 합니다. 호스트의 터미널에서 아래 명령을 실행한 다음 다시 시도하세요.\n%1$s</string>
     <string name="error_failed_decrypt_biometric_key">생체 정보 키를 복호화하지 못했습니다.</string>
     <string name="error_failed_agent_start"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 에이전트를 시작하지 못했습니다</string>
-    <string name="error_agent_ipc_unavailable">Keyguard 구성 요소가 누락되었습니다. Keyguard를 다시 설치하세요.</string>
+    <string name="error_agent_ipc_unavailable">KeyVault 구성 요소가 누락되었습니다. KeyVault를 다시 설치하세요.</string>
     <string name="error_agent_ipc_endpoint">에이전트의 전용 연결을 생성하지 못했습니다</string>
-    <string name="error_failed_power_lock_start">자동 보관함 잠금을 켤 수 없습니다. Keyguard를 다시 시작해 보세요.</string>
+    <string name="error_failed_power_lock_start">자동 보관함 잠금을 켤 수 없습니다. KeyVault를 다시 시작해 보세요.</string>
     <string name="error_quick_search_autotype_permission">손쉬운 사용 권한이 필요합니다</string>
     <string name="error_quick_search_autotype_unavailable">입력할 곳에 포커스를 둘 수 없습니다</string>
     <string name="error_quick_search_autotype_invalid_text">이 값은 자동 입력할 수 없습니다</string>
@@ -1118,16 +1118,16 @@
     <!-- Vault QR scanner. Check the source of the code before continuing a sharing session. -->
     <string name="scanqr_supported_title">스캔할 수 있는 코드</string>
     <string name="scanqr_passkey_text">가까운 기기에서 패스키로 로그인하거나 패스키를 만듭니다.</string>
-    <string name="scanqr_browser_text">Keyguard 브라우저 확장 프로그램에서 로그인 항목을 자동 완성합니다.</string>
+    <string name="scanqr_browser_text">KeyVault 브라우저 확장 프로그램에서 로그인 항목을 자동 완성합니다.</string>
     <string name="scanqr_web_text">선택한 필드와 첨부 파일을 브라우저로 보냅니다.</string>
-    <string name="scanqr_link_text">Keyguard를 실행 중인 다른 기기와 앱 설정을 동기화합니다.</string>
+    <string name="scanqr_link_text">KeyVault를 실행 중인 다른 기기와 앱 설정을 동기화합니다.</string>
     <string name="scanqr_authenticator_text">새 로그인 항목이나 기존 로그인 항목에 일회용 비밀번호를 추가합니다.</string>
     <string name="scanqr_migration_text">내보내기 QR 코드에서 계정을 가져옵니다.</string>
     <string name="scanqr_file_support_note">이미지에서 기기 연결, 인증 앱 설정 키, Google Authenticator 내보내기를 불러올 수도 있습니다.</string>
     <string name="scanqr_unsupported_error">이 QR 코드는 유효하지 않거나 만료되었거나 여기서 지원되지 않습니다.</string>
     <string name="scanqr_ios_passkey_camera_note">가까운 기기의 패스키를 사용하려면 iPhone 카메라 앱으로 이 코드를 스캔하세요.</string>
-    <string name="scanqr_confirm_browser_text">신뢰하는 컴퓨터의 Keyguard 확장 프로그램에서 휴대폰 연결을 시작한 경우에만 계속하세요.</string>
-    <string name="scanqr_confirm_web_text">신뢰하는 컴퓨터에서 <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 주소를 연 경우에만 계속하세요.</string>
+    <string name="scanqr_confirm_browser_text">신뢰하는 컴퓨터의 KeyVault 확장 프로그램에서 휴대폰 연결을 시작한 경우에만 계속하세요.</string>
+    <string name="scanqr_confirm_web_text">신뢰하는 컴퓨터에서 <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 주소를 연 경우에만 계속하세요.</string>
     <!-- An authenticator key is the setup secret used to generate one-time passwords. -->
     <string name="scanqr_authenticator_title">인증 앱 설정 키 추가</string>
     <string name="scanqr_authenticator_suggested_logins">추천 로그인 항목</string>
@@ -1213,7 +1213,7 @@
     <string name="passwordleak_occurrences_found_text">유출 데이터베이스에 포함된 비밀번호입니다. 온라인 보안을 유지하기 위해 지금 비밀번호를 변경하세요.</string>
     <string name="passwordleak_occurrences_not_found_title">유출된 비밀번호 없음</string>
     <string name="passwordleak_failed_to_load_status_text">데이터 유출을 확인하지 못했습니다. 앱이 오프라인 상태일 수 있습니다.</string>
-    <string name="password_memory_test_note">이 비밀번호를 기억해서 입력하세요. Keyguard가 이 기기에 저장된 비밀번호와 비교합니다.</string>
+    <string name="password_memory_test_note">이 비밀번호를 기억해서 입력하세요. KeyVault가 이 기기에 저장된 비밀번호와 비교합니다.</string>
     <string name="password_memory_test_success">비밀번호가 일치합니다.</string>
     <!-- Title of the 'Show in Large Type' dialog -->
     <string name="largetype_title">큰 글자</string>
@@ -1364,9 +1364,9 @@
     <string name="syncstatus_issue_sign_in_required_text">동기화를 재개하려면 다시 로그인하세요.</string>
     <string name="syncstatus_issue_sync_failed_title"><xliff:g id="account" example="me@example.com">%1$s</xliff:g> 동기화 실패</string>
     <string name="syncstatus_issue_retry_text">다시 동기화해 보세요. 문제가 계속되면 계정 설정을 확인하세요.</string>
-    <string name="syncstatus_issue_unknown_text">Keyguard가 인식하지 못하는 동기화 문제입니다. 업데이트가 있는지 확인하세요.</string>
-    <string name="syncstatus_issue_untrusted_profile_text">Keyguard가 계정 신원이나 보안 설정을 확인하지 못했습니다. 다시 시도하기 전에 서버와 계정을 확인하세요.</string>
-    <string name="syncstatus_issue_file_changed_text">Keyguard가 데이터베이스 버전을 확인하지 못했습니다. 파일이 변경되었는지 확인하세요.</string>
+    <string name="syncstatus_issue_unknown_text">KeyVault가 인식하지 못하는 동기화 문제입니다. 업데이트가 있는지 확인하세요.</string>
+    <string name="syncstatus_issue_untrusted_profile_text">KeyVault가 계정 신원이나 보안 설정을 확인하지 못했습니다. 다시 시도하기 전에 서버와 계정을 확인하세요.</string>
+    <string name="syncstatus_issue_file_changed_text">KeyVault가 데이터베이스 버전을 확인하지 못했습니다. 파일이 변경되었는지 확인하세요.</string>
     <string name="syncstatus_issue_file_denied_text">접근 권한을 복원하려면 원래 데이터베이스를 다시 선택하세요.</string>
     <string name="syncstatus_issue_file_missing_text">데이터베이스가 원래 위치에 있는지 확인하고 다시 선택하세요.</string>
     <string name="syncstatus_issue_wrong_file_text">원래 데이터베이스가 원래 위치에 있는지 확인하세요.</string>
@@ -1390,7 +1390,7 @@
     <string name="entry_icon_images">사용자 지정 아이콘</string>
     <string name="entry_icon_image">사용자 지정 아이콘 %1$d</string>
     <string name="entry_icon_invalid_image">최대 8 MiB, 해상도 최대 1600만 화소의 PNG, JPEG 또는 WebP 이미지를 선택하세요.</string>
-    <string name="entry_icon_conflict">사용자 지정 이미지를 선택하기 전에 기존 keyguard.icon.png 필드의 이름을 바꾸세요.</string>
+    <string name="entry_icon_conflict">사용자 지정 이미지를 선택하기 전에 기존 keyvault.icon.png 필드의 이름을 바꾸세요.</string>
     <string name="entry_icon_automatic">자동</string>
     <string name="entry_icon_category_accounts">계정 및 보안</string>
     <string name="entry_icon_category_internet">인터넷 및 커뮤니케이션</string>
@@ -1505,7 +1505,7 @@
     <string name="addaccount_description_short_shared_vault_text">피어 투 피어 동기화, 다른 사람과 공유.</string>
     <string name="addaccount_vaults_sync_text">개인 보관함과 공유 보관함은 기기 간에 직접 동기화됩니다. 직접 연결할 수 없으면 릴레이가 암호화된 데이터를 전달합니다.</string>
     <string name="addaccount_header_title">Bitwarden 계정 추가</string>
-    <string name="addaccount_disclaimer_bitwarden_label">Keyguard 팀은 Bitwarden, Inc. 또는 그 계열사와 제휴, 연관, 승인, 보증 또는 공식적으로 어떤 식으로든 연결되어 있지 않습니다.</string>
+    <string name="addaccount_disclaimer_bitwarden_label">KeyVault 팀은 Bitwarden, Inc. 또는 그 계열사와 제휴, 연관, 승인, 보증 또는 공식적으로 어떤 식으로든 연결되어 있지 않습니다.</string>
     <!--
         A note on top of the Client secret field, that explains why (and how)
         we need a user to get and type his client secret in a field below -->
@@ -1584,7 +1584,7 @@
     <string name="addnative_portable_copy_text">포터블 앱은 데이터를 자체 폴더에 저장합니다. 이 폴더의 사본은 하나의 기기로 간주되며 서로 동기화되지 않습니다. 다른 컴퓨터에서 이 보관함을 사용하려면 그 컴퓨터에서 새 기기로 추가하세요.</string>
     <string name="addnative_relay_storage_text">두 기기 모두 릴레이 저장소를 켜면 릴레이가 암호화된 변경 사항을 최대 <xliff:g id="retention" example="7 days">%1$s</xliff:g> 동안 보관할 수 있습니다. 켜지 않으면 두 기기가 동시에 온라인이어야 동기화됩니다. 새 기기는 이 설정을 이어받습니다.</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses Keyguard’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
+    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
     <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">다른 기기에 이 계정 추가</string>
     <string name="native_pair_join_title">다른 기기에서 추가</string>
@@ -1611,8 +1611,8 @@
     <string name="native_pair_shared_history_over_limit_text">이 기기의 계정 기록이 너무 커서 페어링하거나 복구를 도울 수 없습니다. 기록이 더 적은 다른 기기로는 가능할 수 있습니다.</string>
     <string name="native_pair_recovery_data_near_limit_text">이 기기가 복구 데이터 전송 한도에 가까워졌습니다. 곧 복구를 도울 수 없게 될 수 있습니다.</string>
     <string name="native_pair_recovery_data_over_limit_text">이 기기의 복구 데이터가 너무 많아 보낼 수 없습니다. 일치하는 암호화 키 사본이 있는 다른 기기를 사용해 보세요.</string>
-    <string name="native_account_reader_required">이 버전의 Keyguard는 이 기기에 저장된 보관함 형식을 읽을 수 없습니다. 열려면 Keyguard를 업데이트하세요.</string>
-    <string name="native_account_too_old">이 보관함을 편집하려면 Keyguard를 업데이트하세요. 이 기기에서 데이터를 보는 것은 계속 가능합니다.</string>
+    <string name="native_account_reader_required">이 버전의 KeyVault는 이 기기에 저장된 보관함 형식을 읽을 수 없습니다. 열려면 KeyVault를 업데이트하세요.</string>
+    <string name="native_account_too_old">이 보관함을 편집하려면 KeyVault를 업데이트하세요. 이 기기에서 데이터를 보는 것은 계속 가능합니다.</string>
     <!-- Pairing errors -->
     <string name="native_pair_done_history_full">페어링했습니다. 이제 이 기기의 계정 기록이 너무 많아 다른 기기를 페어링할 수 없습니다. 동기화는 계속 작동합니다.</string>
     <string name="native_pair_done_unconfirmed_history_full">이 기기에 추가되었습니다. 첫 동기화에서 연결이 확인될 때까지 두 기기를 모두 온라인 상태로 두세요. 이제 이 기기의 계정 기록이 너무 많아 다른 기기를 페어링할 수 없습니다.</string>
@@ -1794,22 +1794,22 @@
     <string name="native_sync_in_sync">동기화됨</string>
     <string name="native_sync_paused">동기화 일시 중지됨</string>
     <string name="native_sync_connecting">연결하는 중…</string>
-    <string name="native_sync_paused_text">Keyguard는 열려 있고 잠금 해제된 동안에만 동기화됩니다.</string>
+    <string name="native_sync_paused_text">KeyVault는 열려 있고 잠금 해제된 동안에만 동기화됩니다.</string>
     <string name="native_sync_removed">이 기기는 제거되었습니다</string>
     <string name="native_sync_read_only">이 기기에서 보관함은 읽기 전용입니다.</string>
-    <string name="native_sync_too_old">이 보관함을 동기화하려면 Keyguard를 업데이트하세요</string>
-    <string name="native_sync_relay_error_network">연결을 확인하세요. Keyguard가 릴레이에 다시 연결을 시도합니다.</string>
+    <string name="native_sync_too_old">이 보관함을 동기화하려면 KeyVault를 업데이트하세요</string>
+    <string name="native_sync_relay_error_network">연결을 확인하세요. KeyVault가 릴레이에 다시 연결을 시도합니다.</string>
     <string name="native_sync_relay_error_refused">릴레이가 연결을 거부했습니다.</string>
     <string name="error_native_pair_relay_token">The relay requires a valid access token. Check this vault’s Relay server settings.</string>
     <string name="native_relay_token_prompt">Enter the access token for this relay only if you recognize its address.</string>
     <string name="native_relay_token_rejected">The relay rejected the access token. Check the address and try again.</string>
-    <string name="native_sync_relay_error_busy">릴레이가 사용 중입니다. Keyguard가 다시 연결을 시도합니다.</string>
-    <string name="native_sync_relay_error_other">릴레이가 연결을 끊었습니다. Keyguard가 다시 연결을 시도합니다.</string>
+    <string name="native_sync_relay_error_busy">릴레이가 사용 중입니다. KeyVault가 다시 연결을 시도합니다.</string>
+    <string name="native_sync_relay_error_other">릴레이가 연결을 끊었습니다. KeyVault가 다시 연결을 시도합니다.</string>
     <!-- The peer may be a device name or the name of another person. -->
     <string name="native_sync_peer_connected">연결됨: <xliff:g id="peer" example="Pixel 9">%1$s</xliff:g></string>
     <string name="native_sync_last_exchange">마지막 데이터 교환: <xliff:g id="time" example="5m ago">%1$s</xliff:g></string>
     <string name="native_sync_last_exchange_just_now">마지막 데이터 교환: 방금</string>
-    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use Keyguard’s relay.</string>
+    <string name="native_sync_relay_hint">Use the same relay URL on every device in this vault. Changes apply only to this device. Leave the URL empty to use KeyVault’s relay.</string>
     <string name="native_sync_relay_storage_text">두 기기 모두 릴레이 저장소를 켜면 릴레이가 암호화된 변경 사항을 최대 <xliff:g id="retention" example="7 days">%1$s</xliff:g> 동안 보관할 수 있습니다. 끄면 두 기기가 동시에 온라인일 때만 동기화됩니다. 이 설정은 이 기기에 적용됩니다.</string>
     <!-- Activity and waiting changes -->
     <string name="native_sync_activity_title">활동</string>
@@ -1819,16 +1819,16 @@
     <string name="native_sync_oldest">가장 오래된 변경 사항: <xliff:g id="time" example="3h ago">%1$s</xliff:g></string>
     <string name="native_sync_oldest_just_now">가장 오래된 변경 사항: 방금</string>
     <string name="native_sync_waiting_key_title">키 대기 중</string>
-    <string name="native_sync_waiting_key_text">키가 도착하면 Keyguard가 변경 사항을 적용할 수 있습니다.</string>
+    <string name="native_sync_waiting_key_text">키가 도착하면 KeyVault가 변경 사항을 적용할 수 있습니다.</string>
     <string name="native_sync_waiting_removal_title">제거 정보 수신 대기 중</string>
     <string name="native_sync_waiting_removal_text">이 기기에서 아직 제거 정보를 받지 못했습니다.</string>
     <string name="native_sync_waiting_earlier_changes_title">이전 변경 사항 대기 중</string>
     <string name="native_sync_waiting_earlier_changes_text">이전 변경 사항이 먼저 도착해야 합니다.</string>
     <string name="native_sync_waiting_next_sync_title">다음 동기화 대기 중</string>
-    <string name="native_sync_waiting_next_sync_text">Keyguard가 다음 동기화 때 다시 확인합니다.</string>
+    <string name="native_sync_waiting_next_sync_text">KeyVault가 다음 동기화 때 다시 확인합니다.</string>
     <!-- Title of a row in the list of changes waiting on this device. The placeholder is a person or device name. -->
     <string name="native_sync_over_limit"><xliff:g id="sender" example="Ann">%1$s</xliff:g>의 변경 사항: 일일 한도 도달</string>
-    <string name="native_sync_over_limit_text">Keyguard가 남은 변경 사항을 내일 처리합니다.</string>
+    <string name="native_sync_over_limit_text">KeyVault가 남은 변경 사항을 내일 처리합니다.</string>
     <string name="native_sync_how_sending_text">다른 기기에 아직 도달하지 않은 변경 사항입니다. 두 기기 모두 릴레이 저장소를 사용하면, 다른 기기가 온라인이 될 때까지 릴레이가 암호화된 변경 사항을 보관할 수 있습니다.</string>
     <string name="native_sync_how_waiting_text">이 기기가 누락된 데이터를 받으면 이 변경 사항이 표시됩니다.</string>
     <!-- Mailbox -->
@@ -1836,9 +1836,9 @@
     <string name="native_sync_mailbox_section_title">마지막 사서함 확인</string>
     <string name="native_sync_mailbox_nothing">새 메시지 없음</string>
     <!-- Result of the last mailbox check. -->
-    <string name="native_sync_mailbox_retry">릴레이가 Keyguard에 대기를 요청함</string>
+    <string name="native_sync_mailbox_retry">릴레이가 KeyVault에 대기를 요청함</string>
     <!-- Result of the last mailbox check. -->
-    <string name="native_sync_mailbox_ticket">다시 연결하면 Keyguard가 다시 확인함</string>
+    <string name="native_sync_mailbox_ticket">다시 연결하면 KeyVault가 다시 확인함</string>
     <string name="native_sync_mailbox_unsupported">이 릴레이는 오프라인 기기를 위해 변경 사항을 보관하지 않음</string>
     <string name="native_sync_mailbox_limited">일부 메시지가 이 릴레이의 사서함 크기 한도를 넘음</string>
     <string name="native_sync_mailbox_incomplete">사서함 확인이 완료되지 않음</string>
@@ -1864,7 +1864,7 @@
     <string name="native_storage_cache_empty">No temporary files to clear</string>
     <string name="native_storage_cache_help">Only temporary downloads are removed.</string>
     <string name="native_storage_clear_text">Remove <xliff:g id="files_and_size" example="3 files · 15 MB">%1$s</xliff:g> from this device? The attachments stay listed in the vault. To open them again, you’ll need another device that still has the files.</string>
-    <string name="native_storage_skipped">Some files are in use or no longer eligible. Keyguard kept them.</string>
+    <string name="native_storage_skipped">Some files are in use or no longer eligible. KeyVault kept them.</string>
     <string name="native_storage_section_title">이 기기에서</string>
     <string name="native_attachment_download_title">첨부 파일 자동 다운로드</string>
     <string name="native_attachment_download_on_demand">필요할 때만</string>
@@ -1921,7 +1921,7 @@
     <string name="native_recovery_code_saved">저장했습니다</string>
     <string name="native_recovery_code_discard">코드 버리기</string>
     <string name="native_recovery_code_discard_title">복구 코드를 버릴까요?</string>
-    <string name="native_recovery_code_discard_text">Keyguard는 이 코드를 다시 표시할 수 없습니다. 이 코드가 없으면 이 보관함에 대한 접근 권한을 복구할 수 없습니다.</string>
+    <string name="native_recovery_code_discard_text">KeyVault는 이 코드를 다시 표시할 수 없습니다. 이 코드가 없으면 이 보관함에 대한 접근 권한을 복구할 수 없습니다.</string>
     <string name="error_native_recovery_code_unavailable">이 기기에 표시할 복구 코드가 없습니다.</string>
     <string name="native_recovery_code_not_saved">아직 저장하지 않음</string>
     <string name="native_recovery_code_saved_on"><xliff:g id="date" example="24 Nov 2026">%1$s</xliff:g>에 저장함</string>
@@ -1960,7 +1960,7 @@
     <string name="native_key_protection_hardware">앱 비밀번호와 하드웨어 비밀 값에서 파생된 키로 암호화됨</string>
     <!-- Row label. Its value is “App password” or “App password or biometrics”. -->
     <string name="native_key_protection_approval">변경 사항 승인 방법</string>
-    <string name="native_password_finishing">다음에 보관함을 열면 Keyguard가 키 보호 업데이트를 마칩니다.</string>
+    <string name="native_password_finishing">다음에 보관함을 열면 KeyVault가 키 보호 업데이트를 마칩니다.</string>
     <string name="native_password_repair">키 보호 업데이트</string>
     <string name="native_password_earlier">이전 앱 비밀번호</string>
     <string name="native_key_protection_repair_signing_key_text">서명 키가 아직 이전 앱 비밀번호를 사용하고 있습니다.</string>
@@ -1984,7 +1984,7 @@
     <string name="error_native_refused_no_account">이 기기에 해당 계정이 없습니다.</string>
     <string name="error_native_refused_not_enrolled">이 기기는 보관함에 추가되지 않았습니다.</string>
     <string name="error_native_refused_stopped">이 기기는 더 이상 보관함을 변경할 수 없습니다.</string>
-    <string name="error_native_refused_too_old">이 버전의 Keyguard는 너무 오래되어 이 계정을 변경할 수 없습니다. Keyguard를 업데이트하세요.</string>
+    <string name="error_native_refused_too_old">이 버전의 KeyVault는 너무 오래되어 이 계정을 변경할 수 없습니다. KeyVault를 업데이트하세요.</string>
     <string name="error_native_refused_no_edit">이 컬렉션은 보기만 가능합니다.</string>
     <string name="error_native_refused_no_key">이 기기에 이 컬렉션의 키가 없습니다.</string>
     <string name="error_native_refused_item_missing">항목이 더 이상 존재하지 않습니다.</string>
@@ -2019,7 +2019,7 @@
     <string name="yubikey_unlock_error_failed_text">YubiKey를 다시 시도하거나 비밀번호로 보관함 잠금을 해제하세요.</string>
     <string name="yubikey_slot_picker_title">사용할 YubiKey 슬롯을 선택하세요.</string>
     <string name="yubikey_slot_label">슬롯 <xliff:g id="slot" example="2">%1$d</xliff:g></string>
-    <string name="yubikey_slot_picker_note">대부분의 키에서 챌린지 응답에 쓰는 슬롯은 <xliff:g id="slot" example="2">%1$d</xliff:g>번입니다. Keyguard는 설정을 확정하기 전에 슬롯 상태를 점검합니다.</string>
+    <string name="yubikey_slot_picker_note">대부분의 키에서 챌린지 응답에 쓰는 슬롯은 <xliff:g id="slot" example="2">%1$d</xliff:g>번입니다. KeyVault는 설정을 확정하기 전에 슬롯 상태를 점검합니다.</string>
     <string name="yubikey_slot_configured_warning">%1$d번 슬롯은 이미 구성되어 있습니다.</string>
     <string name="yubikey_slot_use_existing_action">기존 구성 사용</string>
     <string name="yubikey_slot_overwrite_action">슬롯 덮어쓰기</string>
@@ -2046,7 +2046,7 @@
     <string name="send_type_text">텍스트</string>
     <string name="send_type_file">파일</string>
     <string name="send_type_item">항목</string>
-    <string name="send_item_content_unsupported">Keyguard에서 이 항목의 내용을 표시할 수 없습니다</string>
+    <string name="send_item_content_unsupported">KeyVault에서 이 항목의 내용을 표시할 수 없습니다</string>
     <string name="send_item_source_missing">원본 항목이 보관함에 없습니다.</string>
     <string name="send_item_changed_note">전송한 후 항목이 변경되었습니다. 받는 사람에게는 이전 버전이 표시됩니다.</string>
     <string name="send_item_open_action">항목 열기</string>
@@ -2113,7 +2113,7 @@
     <string name="agent_history_response_failure">실패</string>
     <string name="agent_history_response_vault_locked">보관함 잠김</string>
     <string name="agent_history_response_timed_out">시간 초과</string>
-    <!-- The client left before Keyguard answered its request -->
+    <!-- The client left before KeyVault answered its request -->
     <string name="agent_history_response_cancelled">취소됨</string>
     <string name="agent_history_unknown_caller">알 수 없는 호출자</string>
     <string name="agent_history_unknown_key">알 수 없는 키</string>
@@ -2126,9 +2126,9 @@
     <string name="agent_history_details_process_id">프로세스 ID</string>
     <!-- The vault item with the key that a request used -->
     <string name="agent_history_details_key">키</string>
-    <!-- How a request reached Keyguard: the command-line tool, an MCP client or a local .env file -->
+    <!-- How a request reached KeyVault: the command-line tool, an MCP client or a local .env file -->
     <string name="agent_history_details_client">클라이언트</string>
-    <!-- The name an MCP client reports for itself; Keyguard can not check it -->
+    <!-- The name an MCP client reports for itself; KeyVault can not check it -->
     <string name="agent_history_details_client_name">클라이언트 이름(확인되지 않음)</string>
     <string name="agent_history_details_working_directory">작업 디렉터리</string>
     <string name="agent_history_details_error">오류</string>
@@ -2143,21 +2143,21 @@
     <string name="cli_agent_history_clear_history_confirmation_title">요청 기록을 지울까요?</string>
     <string name="cli_agent_history_clear_history_confirmation_text">이 기록의 모든 요청이 삭제됩니다.</string>
     <string name="agent_setup_title"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 클라이언트 설정</string>
-    <string name="ssh_agent_setup_intro">SSH 클라이언트에서 Keyguard의 SSH 에이전트에 연결할 수 있게 설정합니다. 개인 키를 노출시키지 않고 로그인 또는 인증이 가능합니다.</string>
+    <string name="ssh_agent_setup_intro">SSH 클라이언트에서 KeyVault의 SSH 에이전트에 연결할 수 있게 설정합니다. 개인 키를 노출시키지 않고 로그인 또는 인증이 가능합니다.</string>
     <string name="ssh_agent_setup_intro_text">보관함에 저장된 SSH 키로 Git 및 SSH 클라이언트를 인증할 수 있습니다.</string>
-    <string name="ssh_agent_setup_step_1_title">1. Keyguard에서 SSH 에이전트 켜기</string>
+    <string name="ssh_agent_setup_step_1_title">1. KeyVault에서 SSH 에이전트 켜기</string>
     <string name="ssh_agent_setup_step_1_text">보안 설정을 열어 SSH 에이전트 옵션을 켭니다.</string>
     <string name="ssh_agent_setup_step_2_title">2. SSH 클라이언트 설정</string>
-    <string name="ssh_agent_setup_step_2_text">SSH 클라이언트에 Keyguard의 소켓 경로를 지정합니다.</string>
+    <string name="ssh_agent_setup_step_2_text">SSH 클라이언트에 KeyVault의 소켓 경로를 지정합니다.</string>
     <string name="ssh_agent_setup_linux_socket_fallback_note">대체 경로: 세션에서 XDG_RUNTIME_DIR을 사용할 수 없는 경우 사용하세요.</string>
     <string name="ssh_agent_setup_option_env_tab">환경 변수</string>
     <string name="ssh_agent_setup_option_identityagent_tab">설정</string>
-    <string name="ssh_agent_setup_option_env_label">SSH_AUTH_SOCK을 Keyguard의 소켓 경로로 설정하세요.</string>
+    <string name="ssh_agent_setup_option_env_label">SSH_AUTH_SOCK을 KeyVault의 소켓 경로로 설정하세요.</string>
     <string name="ssh_agent_setup_option_identityagent_label">SSH 구성에서 IdentityAgent를 설정하세요.</string>
     <string name="ssh_agent_setup_step_3_title">3. 확인</string>
     <string name="ssh_agent_setup_step_3_text">에이전트를 설정한 세션과 같은 세션에서 다음 명령어를 실행하세요.</string>
-    <string name="ssh_agent_setup_windows_text">Keyguard는 Windows 명명된 파이프에서 요청을 수신합니다. Windows OpenSSH가 이 파이프를 사용하도록 지정하세요.</string>
-    <string name="ssh_agent_setup_android_termux_text">Android에서는 Keyguard가 추가 패키지를 통해 SSH 에이전트를 사용합니다. Keyguard에서 SSH 에이전트를 켠 뒤 추가 패키지를 설치하고 설정한 다음, SSH 클라이언트를 연결할 때 요청을 승인하세요.</string>
+    <string name="ssh_agent_setup_windows_text">KeyVault는 Windows 명명된 파이프에서 요청을 수신합니다. Windows OpenSSH가 이 파이프를 사용하도록 지정하세요.</string>
+    <string name="ssh_agent_setup_android_termux_text">Android에서는 KeyVault가 추가 패키지를 통해 SSH 에이전트를 사용합니다. KeyVault에서 SSH 에이전트를 켠 뒤 추가 패키지를 설치하고 설정한 다음, SSH 클라이언트를 연결할 때 요청을 승인하세요.</string>
     <string name="ssh_agent_setup_android_termux_step_1_title">Termux 설치</string>
     <string name="ssh_agent_setup_android_termux_step_1_text">Termux는 Android 터미널 앱 및 Linux 환경을 제공합니다.</string>
     <string name="ssh_agent_setup_android_termux_step_2_title">패키지 설치</string>
@@ -2168,17 +2168,17 @@
     <string name="ssh_agent_setup_android_termux_step_4_title">확인</string>
     <string name="ssh_agent_setup_android_termux_step_4_text">에이전트를 설정한 세션과 같은 세션에서 다음 명령어를 실행하세요.</string>
     <string name="ssh_agent_setup_android_how_does_it_work_title">작동 방식</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_1">SSH 에이전트는 SSH 도구의 요청을 받아 민감한 작업을 직접 처리하는 대신 Keyguard 앱으로 전달합니다.</string>
-    <string name="ssh_agent_setup_android_how_does_it_work_2">통신은 두 단계로 이루어집니다. 먼저 에이전트가 앱에 세션 시작을 알리고, 양쪽이 로컬 TCP 채널을 통해 연결하여 암호화된 메시지를 교환합니다. SSH 에이전트는 릴레이 역할을 하며 실제 작업은 Keyguard 앱이 수행합니다.</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_1">SSH 에이전트는 SSH 도구의 요청을 받아 민감한 작업을 직접 처리하는 대신 KeyVault 앱으로 전달합니다.</string>
+    <string name="ssh_agent_setup_android_how_does_it_work_2">통신은 두 단계로 이루어집니다. 먼저 에이전트가 앱에 세션 시작을 알리고, 양쪽이 로컬 TCP 채널을 통해 연결하여 암호화된 메시지를 교환합니다. SSH 에이전트는 릴레이 역할을 하며 실제 작업은 KeyVault 앱이 수행합니다.</string>
     <string name="ssh_agent_setup_client_socket_note">SSH 클라이언트가 이 에이전트를 사용하도록 지정하세요:</string>
     <string name="ssh_agent_setup_environment_variable_title">환경 변수</string>
     <string name="ssh_agent_setup_ssh_config_title">SSH 설정</string>
-    <string name="ssh_agent_setup_enable_step_text">설정 ▸ 개발자에서 SSH 에이전트를 켜세요. SSH 에이전트를 켜면 Keyguard가 다음 소켓에서 키를 제공합니다:</string>
+    <string name="ssh_agent_setup_enable_step_text">설정 ▸ 개발자에서 SSH 에이전트를 켜세요. SSH 에이전트를 켜면 KeyVault가 다음 소켓에서 키를 제공합니다:</string>
     <string name="ssh_agent_setup_shell_profile_hint">셸 프로필에 추가하세요 (예: ~/.zshrc):</string>
     <string name="ssh_agent_setup_ssh_config_hint">또는 모든 호스트에서 ssh가 에이전트를 사용하도록 지정하세요:</string>
     <string name="ssh_agent_setup_test_connection_hint">제공된 키를 나열한 다음 SSH 연결을 시도하세요:</string>
     <string name="agent_request_approval_sign_title"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 서명 요청</string>
-    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g>에서 데이터에 서명하기 위해 다음 <xliff:g id="protocol" example="SSH">%2$s</xliff:g> 키를 사용하려고 합니다:</string>
+    <string name="agent_request_approval_sign_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g>에서 데이터에 서명하기 위해 다음 <xliff:g id="protocol" example="SSH">%2$s</xliff:g> 키를 사용하려고 합니다:</string>
     <string name="agent_request_approval_sign_message_unknown_app">애플리케이션이 데이터에 서명하기 위해 다음 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 키를 사용하려고 합니다:</string>
     <string name="ssh_agent_approval_sign_text">앱에서 SSH 키 중 하나로 서명하려고 합니다.</string>
     <string name="ssh_agent_approval_approve_hint">이 키로 SSH 요청에 서명합니다</string>
@@ -2202,13 +2202,13 @@
     <string name="connected_crypto_apps_last_used">최근 사용 일시</string>
     <string name="connected_crypto_apps_revoke">접근 권한 취소</string>
     <string name="connected_crypto_apps_revoke_title">%1$s의 접근 권한을 취소할까요?</string>
-    <string name="connected_crypto_apps_revoke_message">Keyguard를 제공자로 사용하려면 앱을 다시 등록해야 합니다.</string>
+    <string name="connected_crypto_apps_revoke_message">KeyVault를 제공자로 사용하려면 앱을 다시 등록해야 합니다.</string>
     <string name="connected_crypto_apps_unknown">알 수 없음</string>
     <string name="ipc_approval_title">외부 앱 요청</string>
     <string name="ipc_approval_auth_reason">외부 암호 연산 요청 승인</string>
     <string name="ipc_approval_unavailable">이 승인 요청은 만료되었거나 더 이상 사용할 수 없습니다.</string>
     <string name="ipc_approval_message"><xliff:g id="app" example="Termux">%1$s</xliff:g> 앱에서 <xliff:g id="protocol" example="GPG agent">%2$s</xliff:g>를 사용하여 <xliff:g id="operation" example="encrypt a message">%3$s</xliff:g>.</string>
-    <string name="ipc_approval_registration_note">이 앱의 첫 요청입니다. 승인하면 Keyguard에 앱이 등록됩니다.</string>
+    <string name="ipc_approval_registration_note">이 앱의 첫 요청입니다. 승인하면 KeyVault에 앱이 등록됩니다.</string>
     <string name="ipc_approval_no_keys">사용 가능한 키가 없습니다.</string>
     <string name="ipc_approval_no_keys_continue">사용 가능한 키가 없습니다. 계속 진행하여 서명자가 누락되었는지 확인할 수 있습니다.</string>
     <string name="ipc_approval_deny">거부</string>
@@ -2317,7 +2317,7 @@
     <string name="vault_view_navigate_action">위치</string>
     <string name="vault_view_open_in_browser_action">브라우저에서 열기</string>
     <string name="vault_status_no_vault_title">아직 보관함이 없습니다</string>
-    <string name="vault_setup_open_keyguard_hint">Keyguard를 열어 보관함을 만드세요.</string>
+    <string name="vault_setup_open_keyvault_hint">KeyVault를 열어 보관함을 만드세요.</string>
     <string name="vault_recents_title">최근 항목</string>
     <string name="vault_recents_description">최근에 열었거나 자주 여는 항목</string>
     <string name="vault_view_no_item_selected_title">선택한 항목 없음</string>
@@ -2457,7 +2457,7 @@
     <string name="watchtower_item_inactive_2fa_title">2단계 인증 꺼짐</string>
     <string name="watchtower_item_inactive_2fa_text">2단계 인증을 지원하지만 아직 설정하지 않은 사이트입니다.</string>
     <string name="watchtower_item_unusable_2fa_title">사용할 수 없는 2단계 인증</string>
-    <string name="watchtower_item_unusable_2fa_text">Keyguard에서 코드를 생성할 수 없는 일회용 비밀번호가 있는 항목입니다.</string>
+    <string name="watchtower_item_unusable_2fa_text">KeyVault에서 코드를 생성할 수 없는 일회용 비밀번호가 있는 항목입니다.</string>
     <string name="watchtower_item_inactive_passkey_title">패스키 사용 가능</string>
     <string name="watchtower_item_inactive_passkey_text">패스키를 지원하지만 아직 설정하지 않은 사이트입니다. 패스키는 비밀번호보다 간단하고 더 안전합니다.</string>
     <string name="watchtower_item_incomplete_items_title">불완전한 항목</string>
@@ -2479,7 +2479,7 @@
     <string name="watchtower_notification_new_alerts_title">새 감시탑 경고</string>
     <string name="update_available_title">업데이트 사용 가능</string>
     <!-- Describes a new release of the app: the text of the notification and of the "Update available" item at the top of Settings. The placeholder is the version, e.g. 3.8.2. -->
-    <string name="update_available_version_text">Keyguard %1$s</string>
+    <string name="update_available_version_text">KeyVault %1$s</string>
     <string name="notification_app_update_channel_name">앱 업데이트</string>
     <string name="watchtower_alerts_header_title">새 감시탑 경고</string>
     <string name="watchtower_alerts_new_title">새 경고</string>
@@ -2509,7 +2509,7 @@
     <string name="exportaccount_format_title">형식</string>
     <string name="exportaccount_format_zip">ZIP 압축 파일</string>
     <string name="exportaccount_format_zip_age">ZIP 압축 파일 + age</string>
-    <string name="exportaccount_format_zip_age_note">age로 암호화한 ZIP 압축 파일로 보관함을 내보냅니다. Keyguard로 가져오거나, age로 복호화한 뒤 ZIP을 풀 수 있습니다.</string>
+    <string name="exportaccount_format_zip_age_note">age로 암호화한 ZIP 압축 파일로 보관함을 내보냅니다. KeyVault로 가져오거나, age로 복호화한 뒤 ZIP을 풀 수 있습니다.</string>
     <string name="exportaccount_format_kdbx">KeePass 데이터베이스 (KDBX)</string>
     <string name="exportaccount_kdbx_password_label">데이터베이스 비밀번호</string>
     <string name="exportaccount_format_kdbx_note">보관함을 KeePass 데이터베이스로 내보냅니다. 폴더는 그룹으로 변환됩니다. 조직과 컬렉션은 내보내지 않습니다.</string>
@@ -2524,7 +2524,7 @@
     <string name="exportaccount_wizard_items_title">항목 선택</string>
     <string name="exportaccount_wizard_items_detail">필터를 사용하여 내보낼 항목을 선택하세요.</string>
     <string name="exportaccount_wizard_password_title">파일 보호</string>
-    <string name="exportaccount_wizard_password_detail">Keyguard는 이 비밀번호로 파일을 암호화합니다. 파일을 열려면 이 비밀번호가 필요합니다.</string>
+    <string name="exportaccount_wizard_password_detail">KeyVault는 이 비밀번호로 파일을 암호화합니다. 파일을 열려면 이 비밀번호가 필요합니다.</string>
     <string name="exportaccount_wizard_review_title">내보내기 검토</string>
     <string name="exportaccount_wizard_review_detail">선택한 내용을 확인한 다음 파일을 내보내세요.</string>
     <string name="exportaccount_review_attachments_enabled">켜짐, <xliff:g id="size" example="12 MB">%1$s</xliff:g></string>
@@ -2564,12 +2564,12 @@
     <string name="credential_exchange_import_error_parse">받은 데이터를 읽지 못했습니다.</string>
     <string name="credential_exchange_import_error_unknown">항목을 가져오는 중 문제가 발생했습니다.</string>
     <string name="import_error_review_item">검토 목록의 <xliff:g id="position" example="12">%1$d</xliff:g>번째 항목</string>
-    <string name="import_error_prepare_item">Keyguard가 이 항목을 준비하지 못했습니다. 아무것도 가져오지 않았습니다. 이 항목을 선택 해제하고 다시 시도하세요.</string>
+    <string name="import_error_prepare_item">KeyVault가 이 항목을 준비하지 못했습니다. 아무것도 가져오지 않았습니다. 이 항목을 선택 해제하고 다시 시도하세요.</string>
     <string name="import_error_start">가져오기가 시작되지 않았습니다. 계정으로 돌아가 다시 시도하세요.</string>
-    <string name="import_error_destination">Keyguard가 대상 계정을 확인하지 못했습니다. 아무것도 가져오지 않았습니다. 계정을 편집할 수 있는지 확인하고 다시 시도하세요.</string>
-    <string name="import_error_prepare">Keyguard가 선택한 항목을 준비하지 못했습니다. 아무것도 가져오지 않았습니다. 한 번에 더 적은 항목을 가져와 보세요.</string>
-    <string name="import_error_folders">Keyguard가 폴더 만들기를 완료하지 못했습니다. 저장된 항목은 없습니다. 다시 시도하기 전에 대상 계정에 새 폴더가 생겼는지 확인하세요.</string>
-    <string name="import_error_save_unconfirmed">Keyguard가 가져온 내용이 저장되었는지 확인하지 못했습니다. 중복을 피하려면 다시 시도하기 전에 대상 계정을 확인하세요.</string>
+    <string name="import_error_destination">KeyVault가 대상 계정을 확인하지 못했습니다. 아무것도 가져오지 않았습니다. 계정을 편집할 수 있는지 확인하고 다시 시도하세요.</string>
+    <string name="import_error_prepare">KeyVault가 선택한 항목을 준비하지 못했습니다. 아무것도 가져오지 않았습니다. 한 번에 더 적은 항목을 가져와 보세요.</string>
+    <string name="import_error_folders">KeyVault가 폴더 만들기를 완료하지 못했습니다. 저장된 항목은 없습니다. 다시 시도하기 전에 대상 계정에 새 폴더가 생겼는지 확인하세요.</string>
+    <string name="import_error_save_unconfirmed">KeyVault가 가져온 내용이 저장되었는지 확인하지 못했습니다. 중복을 피하려면 다시 시도하기 전에 대상 계정을 확인하세요.</string>
     <string name="import_success_title">가져오기 완료</string>
     <string name="untitled">제목 없음</string>
     <string name="import_header_text">다른 비밀번호 관리자에서 항목을 옮깁니다. 항목을 검토하고 가져오기를 확인하기 전에는 아무것도 저장되지 않습니다.</string>
@@ -2581,24 +2581,24 @@
     <string name="import_error_parse">이 파일은 <xliff:g id="format" example="Chrome">%1$s</xliff:g> 내보내기 파일이 아닙니다.</string>
     <string name="import_error_too_large">파일이 너무 커서 가져올 수 없습니다.</string>
     <string name="import_error_attachment_too_large">첨부 파일이 너무 커서 가져올 수 없습니다.</string>
-    <string name="import_error_attachment_unreadable">Keyguard가 첨부 파일을 읽거나 저장하지 못했습니다. 아무것도 가져오지 않았습니다. 원본과 사용 가능한 저장 공간을 확인하거나, 항목을 선택 해제하고 다시 시도하세요.</string>
+    <string name="import_error_attachment_unreadable">KeyVault가 첨부 파일을 읽거나 저장하지 못했습니다. 아무것도 가져오지 않았습니다. 원본과 사용 가능한 저장 공간을 확인하거나, 항목을 선택 해제하고 다시 시도하세요.</string>
     <string name="import_error_unreadable">파일을 읽을 수 없습니다.</string>
-    <string name="import_error_premium">항목을 가져오려면 Keyguard Premium이 필요합니다.</string>
+    <string name="import_error_premium">항목을 가져오려면 KeyVault Premium이 필요합니다.</string>
     <string name="import_error_wrong_password">비밀번호가 올바르지 않습니다</string>
-    <string name="import_error_unsupported_encryption">Keyguard는 이 파일의 암호화를 지원하지 않습니다. 암호화하지 않거나 지원되는 비밀번호 보호 형식으로 다시 내보내세요.</string>
+    <string name="import_error_unsupported_encryption">KeyVault는 이 파일의 암호화를 지원하지 않습니다. 암호화하지 않거나 지원되는 비밀번호 보호 형식으로 다시 내보내세요.</string>
     <string name="import_error_gpg_key_required">보관함에 있는 어떤 GPG 키로도 이 비밀번호 저장소를 복호화할 수 없습니다. 수신자의 개인 키를 GPG 키 항목으로 추가한 후 다시 시도하세요.</string>
     <string name="import_error_gpg_key_required_recipients">보관함에 있는 어떤 GPG 키로도 이 비밀번호 저장소를 복호화할 수 없습니다. 수신자의 개인 키를 GPG 키 항목으로 추가한 후 다시 시도하세요. 이 비밀번호 저장소의 암호화 수신자: <xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
     <string name="import_password_text"><xliff:g id="format" example="Bitwarden">%1$s</xliff:g> 내보내기는 비밀번호로 보호되어 있습니다. 내보낼 때 설정한 비밀번호를 입력하세요.</string>
-    <string name="import_source_backup_section">Keyguard 백업</string>
+    <string name="import_source_backup_section">KeyVault 백업</string>
     <string name="import_key_file_password_text"><xliff:g id="format" example="KeePass">%1$s</xliff:g> 데이터베이스가 잠겨 있습니다. 비밀번호를 입력하거나 키 파일을 선택하거나 둘 다 사용하세요.</string>
     <string name="import_error_wrong_password_or_key_file">비밀번호 또는 키 파일이 올바르지 않습니다</string>
     <string name="import_backup_password_text">백업이 암호화되어 있습니다. 백업 비밀번호를 입력하세요.</string>
     <string name="import_backup_snapshots_text">가져올 스냅샷을 선택하세요.</string>
     <string name="import_backup_empty_label">스냅샷에 가져올 수 있는 항목이 없습니다.</string>
-    <string name="import_backup_error_not_found">이 위치에 Keyguard 백업이 없습니다.</string>
+    <string name="import_backup_error_not_found">이 위치에 KeyVault 백업이 없습니다.</string>
     <string name="import_backup_error_access_denied">저장 위치에서 자격 증명을 받아들이지 않았거나 접근을 거부했습니다.</string>
     <string name="import_backup_error_unreachable">위치에 연결할 수 없습니다.</string>
-    <string name="import_backup_error_unreadable">백업을 읽을 수 없습니다. 백업이 손상되었거나 더 최신 버전의 Keyguard에서 생성되었을 수 있습니다.</string>
+    <string name="import_backup_error_unreadable">백업을 읽을 수 없습니다. 백업이 손상되었거나 더 최신 버전의 KeyVault에서 생성되었을 수 있습니다.</string>
     <string name="import_backup_error_empty">백업에 스냅샷이 없습니다.</string>
     <string name="import_source_authenticator_section">인증 앱</string>
     <string name="import_source_google_authenticator_text">내보내기로 생성된 QR 코드를 스캔하세요.</string>
@@ -2621,13 +2621,13 @@
     <string name="contactus_header_title">고객 지원</string>
     <string name="contactus_message_label">메시지 입력</string>
     <string name="contactus_english_note">메시지가 정확히 전달될 수 있도록 영어를 사용해 주세요.</string>
-    <string name="contactus_thanks_note">시간을 내어 메시지를 보내 주셔서 감사합니다. 입력하신 메시지는 Keyguard 팀에 직접 전달되며, 저희는 전달받은 메시지를 문제 해결 및 제품 개선에 활용합니다. 모든 신고에 답변을 드릴 수는 없지만, 최대한 빠르게 문제를 해결하고 개선 사항을 검토하기 위해 노력하고 있습니다.</string>
+    <string name="contactus_thanks_note">시간을 내어 메시지를 보내 주셔서 감사합니다. 입력하신 메시지는 KeyVault 팀에 직접 전달되며, 저희는 전달받은 메시지를 문제 해결 및 제품 개선에 활용합니다. 모든 신고에 답변을 드릴 수는 없지만, 최대한 빠르게 문제를 해결하고 개선 사항을 검토하기 위해 노력하고 있습니다.</string>
     <string name="account_main_header_title">계정</string>
     <string name="account_main_add_account_title">계정 추가</string>
     <string name="account_not_found_title">계정을 찾을 수 없음</string>
     <string name="account_actions_title">계정 작업</string>
     <string name="team_header_title">앱 개발 팀</string>
-    <string name="team_artem_whoami_text">우크라이나의 소프트웨어 엔지니어입니다. 앱 디자인과 개발이 특기입니다.</string>
+    <string name="team_wafy_whoami_text">Indie developer building KeyVault.</string>
     <string name="team_follow_me_section">소셜 미디어</string>
     <string name="settingssearch_header_title">검색</string>
     <string name="settingssearch_header_subtitle">설정</string>
@@ -2663,7 +2663,7 @@
     <string name="settings_other_header_title">기타</string>
     <string name="settings_permissions_header_title">권한</string>
     <string name="settings_security_header_title">보안</string>
-    <string name="settings_subscriptions_header_title">Keyguard 프리미엄</string>
+    <string name="settings_subscriptions_header_title">KeyVault 프리미엄</string>
     <string name="settings_developer_header_title">개발자</string>
     <string name="settings_watchtower_header_title">감시탑</string>
     <string name="settings_automatic_backups_header_title">백업</string>
@@ -2686,7 +2686,7 @@
     <string name="menu_bar_status_unlocked">잠금 해제됨</string>
     <string name="menu_bar_status_locked">잠김</string>
     <string name="menu_bar_status_set_up">설정 필요</string>
-    <string name="menu_bar_unlock_vault_hint">보관함의 잠금을 해제하려면 Keyguard를 여세요.</string>
+    <string name="menu_bar_unlock_vault_hint">보관함의 잠금을 해제하려면 KeyVault를 여세요.</string>
     <string name="menu_bar_search_hint">검색어를 입력해 로그인 항목을 찾은 다음 비밀번호를 복사하세요.</string>
     <string name="menu_bar_search_no_matches_text">"%s"와 일치하는 항목이 없습니다.</string>
     <string name="menu_bar_generate_password_hint">강력한 비밀번호를 생성하고 복사</string>
@@ -2701,7 +2701,7 @@
     <string name="pref_item_security_text">생체 정보, 비밀번호 변경, 보관함 시간 제한</string>
     <string name="pref_item_developer_title">개발자</string>
     <string name="pref_item_developer_text">SSH 에이전트</string>
-    <string name="pref_item_subscription_title">Keyguard 프리미엄</string>
+    <string name="pref_item_subscription_title">KeyVault 프리미엄</string>
     <string name="pref_item_subscription_text">추가 기능 잠금 해제, 앱 개발 지원</string>
     <string name="pref_item_watchtower_title">감시탑</string>
     <string name="pref_item_watchtower_text">유출된 서비스, 취약한 비밀번호</string>
@@ -2717,7 +2717,7 @@
     <string name="pref_item_behavior_desktop_text">시작, 창, 단축키</string>
     <string name="pref_item_behavior_mobile_text">링크 및 화면</string>
     <string name="pref_item_behavior_portable_text">복사 시 최소화, 단축키, 자동 입력</string>
-    <string name="pref_item_appearance_restart_note">Keyguard를 다시 시작하면 적용됩니다.</string>
+    <string name="pref_item_appearance_restart_note">KeyVault를 다시 시작하면 적용됩니다.</string>
     <string name="pref_item_dev_title">개발</string>
     <string name="pref_item_dev_text">개발용 테스트 설정</string>
     <string name="pref_item_debug_premium_title">프리미엄 상태 강제 적용</string>
@@ -2748,7 +2748,7 @@
     <string name="pref_item_automatic_backups_status_upgrade_pending_text">백업 암호화 업그레이드가 중단되었습니다. 업그레이드를 다시 실행해 완료하세요.</string>
     <string name="pref_item_automatic_backups_status_skipped_title">최근 백업 건너뜀</string>
     <string name="pref_item_automatic_backups_status_skipped_text">%1$s</string>
-    <string name="pref_item_automatic_backups_status_first_pending">첫 백업이 대기 중입니다. 백업이 끝날 때까지 Keyguard를 열어 두고 잠금 해제 상태로 유지하세요.</string>
+    <string name="pref_item_automatic_backups_status_first_pending">첫 백업이 대기 중입니다. 백업이 끝날 때까지 KeyVault를 열어 두고 잠금 해제 상태로 유지하세요.</string>
     <string name="pref_item_automatic_backups_status_never_title">아직 백업 없음</string>
     <string name="pref_item_automatic_backups_status_never_text">자동 백업을 설정한 다음 첫 백업을 직접 실행하거나, 보관함이 변경될 때까지 기다리세요.</string>
     <string name="pref_item_automatic_backups_status_reason_vault_locked">보관함이 잠겨 있었습니다.</string>
@@ -2776,7 +2776,7 @@
     <string name="pref_item_automatic_backups_unsupported_title">지원하지 않는 플랫폼</string>
     <string name="pref_item_automatic_backups_unsupported_text">Android, 데스크톱, macOS, iOS에서 자동 백업을 사용할 수 있습니다.</string>
     <string name="pref_item_automatic_backups_enable_button">백업 사용 설정</string>
-    <string name="pref_item_automatic_backups_setup_intro">백업은 선택한 위치에 보관함 스냅샷을 저장합니다. Keyguard는 보관함이 변경될 때 백업을 만들며, 언제든 직접 스냅샷을 생성할 수 있습니다.</string>
+    <string name="pref_item_automatic_backups_setup_intro">백업은 선택한 위치에 보관함 스냅샷을 저장합니다. KeyVault는 보관함이 변경될 때 백업을 만들며, 언제든 직접 스냅샷을 생성할 수 있습니다.</string>
     <string name="pref_item_automatic_backups_details_321_title">3-2-1 백업 규칙</string>
     <string name="pref_item_automatic_backups_details_321_text">보관함 데이터 사본을 최소 3개 유지하세요. 활성 보관함 1개와 백업 2개입니다. 사본은 서로 다른 장소나 다른 종류의 저장소에 최소 2곳에 보관하고, 사본 1개는 이 기기 외부나 다른 장소에 보관하세요. 동기화된 폴더 자체도 백업으로 사용할 수는 있지만 삭제, 손상, 원치 않는 변경 사항도 동기화될 수 있으므로 유일한 백업으로 사용해서는 안 됩니다.</string>
     <string name="pref_item_automatic_backups_details_321_three">활성 보관함 + 백업 2개</string>
@@ -2785,7 +2785,7 @@
     <string name="pref_item_automatic_backups_details_repository_structure_title">저장소 구조</string>
     <string name="pref_item_automatic_backups_details_repository_structure_text">암호화된 저장소는 메타데이터와 인덱스에 age를, 스냅샷과 블롭에 ZIP AES-256을 사용합니다. 원하는 age 도구에서 백업 비밀번호로 repo.zip.age를 복호화하고 압축을 푸세요. repo.json에는 인덱스 키가 keys.index로 저장되어 있습니다. 이 키로 최신 indexes/*.zip.age를 복호화하세요. 인덱스는 각 snapshots/*.zip 및 blobs/**/*.zip 아카이브를 가리키며 해당 ZIP 비밀번호를 encryption.keyBase64로 저장합니다. repo.zip은 키가 없는 표식 파일입니다. 이전 저장소는 전체에 ZIP AES-256을 사용합니다. 백업 비밀번호로 repo.zip과 indexes/*.zip을 여세요. 백업 비밀번호를 설정하지 않았다면 이 파일은 일반 ZIP 아카이브입니다.</string>
     <string name="pref_item_automatic_backups_details_retention_title">스냅샷 보존</string>
-    <string name="pref_item_automatic_backups_details_retention_text">각 백업은 기기 시계가 뒤로 돌아가더라도 자신이 만든 스냅샷을 보관합니다. 그런 다음 Keyguard는 설정한 한도 내에서 지난달의 주간 스냅샷, 지난주의 일일 스냅샷, 그리고 남은 공간만큼 최근 스냅샷을 보관합니다.</string>
+    <string name="pref_item_automatic_backups_details_retention_text">각 백업은 기기 시계가 뒤로 돌아가더라도 자신이 만든 스냅샷을 보관합니다. 그런 다음 KeyVault는 설정한 한도 내에서 지난달의 주간 스냅샷, 지난주의 일일 스냅샷, 그리고 남은 공간만큼 최근 스냅샷을 보관합니다.</string>
     <string name="pref_item_automatic_backups_details_sync_title">클라우드 동기화</string>
     <string name="pref_item_automatic_backups_details_sync_text">백업 폴더 전체를 동기화합니다. 암호화된 압축 파일을 읽어야 하는 모든 기기에서 동일한 백업 비밀번호를 사용해야 합니다.</string>
     <string name="pref_item_automatic_backups_location_title">백업 위치</string>
@@ -2805,10 +2805,10 @@
     <string name="pref_item_automatic_backups_retention_label">보존 정책</string>
     <string name="pref_item_automatic_backups_retention_prune_note">이 개수를 초과하는 오래된 스냅샷을 정리합니다. 0으로 설정하면 모든 스냅샷을 보관합니다.</string>
     <string name="pref_item_automatic_backups_disable_title">자동 백업 사용 중지</string>
-    <string name="pref_item_automatic_backups_disable_message">앞으로 실행될 자동 백업을 사용 중지합니다. Keyguard 백업 설정에서 로컬 폴더, 비밀번호, 첨부 파일 포함 여부를 초기화합니다. 기존 백업 저장소와 해당 폴더의 파일은 삭제하지 않습니다.</string>
+    <string name="pref_item_automatic_backups_disable_message">앞으로 실행될 자동 백업을 사용 중지합니다. KeyVault 백업 설정에서 로컬 폴더, 비밀번호, 첨부 파일 포함 여부를 초기화합니다. 기존 백업 저장소와 해당 폴더의 파일은 삭제하지 않습니다.</string>
     <string name="pref_item_automatic_backups_disable_action">사용 중지…</string>
     <string name="pref_item_automatic_backups_upgrade_title">백업 암호화 업그레이드</string>
-    <string name="pref_item_automatic_backups_upgrade_message">다른 기기의 백업을 중지하고 모든 기기에서 Keyguard를 먼저 업데이트하세요. 이전 버전은 업그레이드된 저장소를 열 수 없습니다. 저장소 메타데이터와 이후 백업 인덱스가 age 암호화로 전환되며, 기존 인덱스, 스냅샷, 첨부 파일은 유지됩니다. 기존 인덱스는 보호 수준이 더 약하므로, 이를 통해 백업 비밀번호를 알아낸 사람은 새 아카이브도 복호화할 수 있습니다. 중단된 경우 업그레이드를 다시 실행하세요.</string>
+    <string name="pref_item_automatic_backups_upgrade_message">다른 기기의 백업을 중지하고 모든 기기에서 KeyVault를 먼저 업데이트하세요. 이전 버전은 업그레이드된 저장소를 열 수 없습니다. 저장소 메타데이터와 이후 백업 인덱스가 age 암호화로 전환되며, 기존 인덱스, 스냅샷, 첨부 파일은 유지됩니다. 기존 인덱스는 보호 수준이 더 약하므로, 이를 통해 백업 비밀번호를 알아낸 사람은 새 아카이브도 복호화할 수 있습니다. 중단된 경우 업그레이드를 다시 실행하세요.</string>
     <string name="pref_item_nav_items_title">탐색 항목</string>
     <string name="pref_item_nav_label_title">내비게이션 버튼에 라벨 표시</string>
     <string name="pref_item_nav_label_short_title">탐색 라벨 표시</string>
@@ -2858,7 +2858,7 @@
     <string name="pref_item_open_links_in_external_browser_title">외부 브라우저에서 열기</string>
     <string name="pref_item_close_to_tray_title">시스템 트레이로 닫기</string>
     <!-- Shown under Close to system tray while it is off, above the list of services that are turned on -->
-    <string name="pref_item_close_to_tray_services_text">창을 닫으면 Keyguard가 종료되고, 다시 열 때까지 이 서비스가 중지됩니다.</string>
+    <string name="pref_item_close_to_tray_services_text">창을 닫으면 KeyVault가 종료되고, 다시 열 때까지 이 서비스가 중지됩니다.</string>
     <string name="pref_item_close_to_menu_bar_title">창을 닫을 때 메뉴 막대로 최소화</string>
     <string name="pref_item_minimize_on_copy_title">복사 시 최소화</string>
     <string name="pref_item_ui_scale_title">인터페이스 배율</string>
@@ -2988,7 +2988,7 @@
     <string name="pref_item_agent_status_failed">실패</string>
     <string name="pref_item_agent_approval_window_title">키 승인 기억</string>
     <string name="pref_item_agent_local_storage_title">로컬 저장소</string>
-    <string name="pref_item_agent_local_storage_text"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 에이전트가 켜져 있으면 Keyguard는 보관함이 잠겨 있을 때도 클라이언트가 키 목록을 조회할 수 있도록 공개 키의 암호화되지 않은 사본을 디스크에 저장합니다. 개인 키는 절대 노출되지 않습니다. 해당 옵션을 켠 경우에만 키 이름을 저장합니다.</string>
+    <string name="pref_item_agent_local_storage_text"><xliff:g id="protocol" example="SSH">%1$s</xliff:g> 에이전트가 켜져 있으면 KeyVault는 보관함이 잠겨 있을 때도 클라이언트가 키 목록을 조회할 수 있도록 공개 키의 암호화되지 않은 사본을 디스크에 저장합니다. 개인 키는 절대 노출되지 않습니다. 해당 옵션을 켠 경우에만 키 이름을 저장합니다.</string>
     <string name="pref_item_agent_display_key_names_title">보관함 잠금 해제 전에 키 이름 표시</string>
     <string name="pref_item_agent_display_key_names_note">항목 제목의 암호화되지 않은 사본이 기기에 저장됩니다</string>
     <string name="pref_item_ssh_agent_bookmarks_config_title">북마크한 호스트용 SSH 구성 생성</string>
@@ -3013,7 +3013,7 @@
     <string name="pref_item_agent_history_retention_title">요청 기록 삭제 시점</string>
     <string name="pref_item_agent_history_retention_note">SSH 에이전트, GPG 에이전트, 명령줄 요청 기록에 적용됩니다.</string>
     <string name="pref_item_ssh_agent_enable_title">SSH 에이전트 사용 설정</string>
-    <string name="pref_item_ssh_agent_description">Keyguard가 보관함의 SSH 키를 ssh/git에 제공합니다. 각 서명에는 승인이 필요합니다.</string>
+    <string name="pref_item_ssh_agent_description">KeyVault가 보관함의 SSH 키를 ssh/git에 제공합니다. 각 서명에는 승인이 필요합니다.</string>
     <string name="pref_item_license_key_title">기존 이용 권한 코드 연결</string>
     <string name="pref_item_license_key_field_label">이용 권한 코드</string>
     <string name="pref_item_license_key_message_redeemed">이용 권한 코드를 연결했습니다</string>
@@ -3053,7 +3053,7 @@
     <string name="pref_item_auto_unlock_method_title">자동으로 요청할 방법</string>
     <string name="pref_item_auto_unlock_method_text">잠금 해제 화면이 열릴 때 요청할 방법을 선택하세요. 직접 잠금 해제하려면 없음을 선택하세요.</string>
     <string name="pref_item_auto_unlock_fallback_title">생체 인식 잠금 해제로 대체</string>
-    <string name="pref_item_auto_unlock_fallback_text">선택한 방법에 해당하는 USB 키를 Keyguard에서 하나만 감지하지 못하면 생체 인식을 요청합니다.</string>
+    <string name="pref_item_auto_unlock_fallback_text">선택한 방법에 해당하는 USB 키를 KeyVault에서 하나만 감지하지 못하면 생체 인식을 요청합니다.</string>
     <string name="pref_item_yubikey_unlock_title">YubiKey 잠금 해제</string>
     <string name="pref_item_yubikey_unlock_text_on_slot_n">슬롯 <xliff:g id="slot_number" example="1">%1$s</xliff:g>에 구성됨</string>
     <string name="pref_item_yubikey_unlock_provision_slot_title">슬롯 구성</string>
@@ -3061,7 +3061,7 @@
     <string name="pref_item_yubikey_unlock_confirm_title">YubiKey 슬롯을 구성하시겠습니까?</string>
     <string name="pref_item_yubikey_unlock_confirm_message_empty">보관함 잠금 해제에 사용할 <xliff:g id="slot_number" example="1">%1$s</xliff:g> 슬롯을 구성하시겠습니까?</string>
     <string name="pref_item_yubikey_unlock_confirm_message_configured"><xliff:g id="slot_number" example="1">%1$s</xliff:g> 슬롯은 이미 구성되어 있습니다. 슬롯을 다시 구성하면 현재 슬롯의 설정이 덮어쓰기됩니다.</string>
-    <string name="pref_item_yubikey_unlock_note">HMAC-SHA1 챌린지-리스폰스로 구성한 YubiKey를 터치하여 보관함 잠금을 해제하세요. Keyguard가 빈 슬롯을 대신 구성하도록 하거나 YubiKey Manager로 구성한 슬롯을 사용하세요.</string>
+    <string name="pref_item_yubikey_unlock_note">HMAC-SHA1 챌린지-리스폰스로 구성한 YubiKey를 터치하여 보관함 잠금을 해제하세요. KeyVault가 빈 슬롯을 대신 구성하도록 하거나 YubiKey Manager로 구성한 슬롯을 사용하세요.</string>
     <!--
         A title of the system popup that asks a user to use his biometric to later
         be able to use it to unlock the vault. -->
@@ -3073,15 +3073,15 @@
     <string name="pref_item_autofill_service_text">Android 자동 완성 프레임워크를 사용하여 기기의 다른 앱에서 로그인 정보를 채울 수 있도록 합니다.</string>
     <string name="pref_item_autofill_service_xiaomi_permission_note">일부 샤오미 기기는 "백그라운드에서 실행되는 동안 팝업창 표시" 권한을 직접 허용해야 할 수 있습니다. 시스템 설정에서 권한이 허용되어 있는지 확인해 보세요.</string>
     <string name="pref_item_autofill_service_browser_autofill_v2_title">브라우저의 서드 파티 자동 완성 서비스</string>
-    <string name="pref_item_autofill_service_browser_autofill_v2_text">Keyguard가 로그인 정보를 채울 수 있도록 목록에 있는 각 브라우저에서 서드 파티 자동 완성을 사용 설정하세요.</string>
+    <string name="pref_item_autofill_service_browser_autofill_v2_text">KeyVault가 로그인 정보를 채울 수 있도록 목록에 있는 각 브라우저에서 서드 파티 자동 완성을 사용 설정하세요.</string>
     <string name="pref_item_autofill_service_browser_autofill_settings_error">브라우저 자동 완성 설정을 열지 못했습니다</string>
     <string name="pref_item_autofill_service_enable_action">자동 완성 사용 설정</string>
-    <string name="pref_item_autofill_service_enabled_text">자동 완성에 Keyguard를 사용하도록 설정되어 있습니다.</string>
-    <string name="pref_item_autofill_service_disabled_text">다른 앱에서 비밀번호, 패스키, 인증 코드를 자동 완성하려면 Keyguard를 사용 설정하세요.</string>
+    <string name="pref_item_autofill_service_enabled_text">자동 완성에 KeyVault를 사용하도록 설정되어 있습니다.</string>
+    <string name="pref_item_autofill_service_disabled_text">다른 앱에서 비밀번호, 패스키, 인증 코드를 자동 완성하려면 KeyVault를 사용 설정하세요.</string>
     <string name="pref_item_autofill_service_updating_text">자동 완성 제안 업데이트 중…</string>
     <string name="pref_item_autofill_service_current_text">자동 완성 제안이 최신 상태입니다.</string>
-    <string name="pref_item_autofill_service_index_failed_text">자동 완성 제안을 업데이트하지 못했습니다. Keyguard의 잠금을 해제한 후 다시 시도하세요.</string>
-    <string name="pref_item_autofill_service_locked_text">자동 완성 제안을 업데이트하려면 Keyguard의 잠금을 해제하세요.</string>
+    <string name="pref_item_autofill_service_index_failed_text">자동 완성 제안을 업데이트하지 못했습니다. KeyVault의 잠금을 해제한 후 다시 시도하세요.</string>
+    <string name="pref_item_autofill_service_locked_text">자동 완성 제안을 업데이트하려면 KeyVault의 잠금을 해제하세요.</string>
     <string name="pref_item_autofill_service_refresh_action">자동 완성 제안 새로 고침</string>
     <string name="pref_item_autofill_service_open_settings_action">자동 완성 설정 열기</string>
     <string name="pref_item_autofill_auto_copy_otp_title">OTP 자동 복사</string>
@@ -3091,10 +3091,10 @@
     <string name="pref_item_autofill_locked_suggestions_text">로그인 항목 이름, 일부 가린 사용자 이름, 즐겨찾기 상태, 앱 또는 웹사이트 일치 데이터를 이 기기의 보관함 밖에 저장합니다. 자동 완성하려면 잠금을 해제하세요.</string>
     <string name="pref_item_autofill_inline_suggestions_title">인라인 제안</string>
     <string name="pref_item_autofill_inline_suggestions_text">호환 가능한 키보드 앱에서 자동 완성을 제안합니다.</string>
-    <!-- Keyguard keyboard, Android: the name of Keyguard's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
-    <string name="pref_item_autofill_keyboard_title">Keyguard 키보드</string>
+    <!-- KeyVault keyboard, Android: the name of KeyVault's fill keyboard, a panel without letters that fills logins into the focused field. Titles its settings switch -->
+    <string name="pref_item_autofill_keyboard_title">KeyVault 키보드</string>
     <string name="pref_item_autofill_keyboard_move_to_next_field_title">채운 후 다음 필드로 이동</string>
-    <!-- Keyguard keyboard: "Next" is the action key of the field, as on a regular keyboard -->
+    <!-- KeyVault keyboard: "Next" is the action key of the field, as on a regular keyboard -->
     <string name="pref_item_autofill_keyboard_move_to_next_field_text">다음 동작이 지정된 필드를 채운 후 다음 필드로 이동합니다</string>
     <string name="pref_item_autofill_keyboard_switch_back_title">비밀번호 입력 후 돌아가기</string>
     <string name="pref_item_autofill_keyboard_switch_back_text">비밀번호를 채운 후 키보드로 돌아갑니다. 항목에 일회용 비밀번호가 있으면 돌아가지 않습니다</string>
@@ -3121,21 +3121,21 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">OTP가 있는 로그인 아이템을 자동 완성했을 때, 지정한 시간만큼 OTP 인증 코드를 알림으로 띄웁니다.</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">알림을 띄우지 않음</string>
     <string name="pref_item_clipboard_notification_settings_title">OTP 알림 설정</string>
-    <string name="pref_item_premium_membership_title">Keyguard 멤버십 정보</string>
+    <string name="pref_item_premium_membership_title">KeyVault 멤버십 정보</string>
     <string name="pref_item_premium_membership_text">프리미엄을 구매하시면 추가 기능을 사용할 수 있으며 앱 개발에 도움이 됩니다. 구매해 주셔서 감사합니다! ❤️</string>
     <string name="pref_item_premium_membership_section_subscriptions_title">구독</string>
     <string name="pref_item_premium_membership_section_subscriptions_note">구독은 만료 24시간 전에 갱신되며, 그때 Google Play 계정에 자동으로 요금이 청구됩니다. 자동 갱신을 켜거나 끌 수 있으며, Google Play에서 언제든지 구독을 취소할 수 있습니다. 구독한 적이 없다면 무료 체험판을 이용할 수 있습니다. 무료 체험판이 끝나기 전에 취소하면 요금이 청구되지 않습니다.</string>
     <string name="pref_item_premium_membership_section_products_title">상품</string>
     <string name="pref_item_premium_membership_failed_to_load_subscriptions">구독 목록을 불러오지 못했습니다.</string>
     <string name="pref_item_premium_membership_failed_to_load_products">상품 목록을 불러오지 못했습니다.</string>
-    <string name="pref_item_premium_membership_active_title">Keyguard 프리미엄을 사용 중입니다</string>
+    <string name="pref_item_premium_membership_active_title">KeyVault 프리미엄을 사용 중입니다</string>
     <string name="pref_item_premium_membership_benefit_create_edit_items">보관함 항목 만들기 및 편집</string>
     <string name="pref_item_premium_membership_benefit_multiple_accounts">여러 계정 사용</string>
     <string name="pref_item_premium_membership_benefit_support_development">독립 개발 지원</string>
     <string name="pref_item_premium_membership_footer">구독 또는 일회성 구매로 모든 기능을 사용할 수 있습니다. 영구 이용권은 한 번만 결제하면 됩니다.</string>
     <string name="pref_item_premium_membership_direct_note">이 빌드에는 모든 프리미엄 기능이 포함되어 있습니다.</string>
     <string name="pref_item_premium_membership_included_note">과거의 사정으로 이 빌드에는 일부 프리미엄 기능이 포함되어 있습니다.</string>
-    <string name="pref_item_premium_membership_relay_note">보관함 편집과 여러 계정이 포함되어 있습니다. Keyguard 릴레이를 통해 기기를 연결하려면 라이선스를 구매하거나 기존 이용 권한 코드를 연결하세요.</string>
+    <string name="pref_item_premium_membership_relay_note">보관함 편집과 여러 계정이 포함되어 있습니다. KeyVault 릴레이를 통해 기기를 연결하려면 라이선스를 구매하거나 기존 이용 권한 코드를 연결하세요.</string>
     <string name="pref_item_premium_membership_buy_license_title">라이선스 구매</string>
     <string name="pref_item_premium_status_active">사용 중</string>
     <string name="pref_item_premium_status_free_trial_n">무료 <xliff:g id="period" example="1 month">%1$s</xliff:g> 체험판</string>
@@ -3148,7 +3148,7 @@
     <string name="premium_purchase_product_unavailable_text">일부 상품을 구매할 수 없습니다. 나중에 다시 시도하세요.</string>
     <string name="premium_purchase_unverified_text">구매를 확인할 수 없습니다. 구매 내역을 복원해 보세요.</string>
     <string name="premium_purchase_failed_text">작업을 완료할 수 없습니다. 다시 시도하세요.</string>
-    <string name="premium_purchase_success_text">Keyguard 프리미엄이 활성화되었습니다.</string>
+    <string name="premium_purchase_success_text">KeyVault 프리미엄이 활성화되었습니다.</string>
     <string name="premium_purchase_pending_text">구매 승인을 기다리고 있습니다. 승인 후 프리미엄이 활성화됩니다.</string>
     <string name="premium_purchase_restore_empty_text">이 Apple 계정에서 활성 상태인 구매 내역을 찾을 수 없습니다.</string>
     <string name="premium_purchase_restore_success_text">구매 내역을 복원했습니다.</string>
@@ -3174,7 +3174,7 @@
     <string name="pref_item_gpg_keyserver_url_text">공개 GPG 키를 조회하고 새로 고치는 데 사용하는 서버</string>
     <string name="pref_item_gpg_keyserver_protocol_title">키 서버 프로토콜</string>
     <string name="pref_item_gpg_keyserver_auto_refresh_title">공개 키 자동 새로 고침</string>
-    <string name="pref_item_gpg_keyserver_auto_refresh_note">앱이 활성 상태이고 보관함이 잠금 해제된 동안, Keyguard는 공개 키만 포함된 각 GPG 항목의 핑거프린트를 사용하여 선택한 간격마다 설정된 GPG 키 서버에 접속합니다. 일치하는 공개 키를 찾으면 Keyguard가 저장된 공개 키, 키 메타데이터, 키 서버 상태를 업데이트합니다.</string>
+    <string name="pref_item_gpg_keyserver_auto_refresh_note">앱이 활성 상태이고 보관함이 잠금 해제된 동안, KeyVault는 공개 키만 포함된 각 GPG 항목의 핑거프린트를 사용하여 선택한 간격마다 설정된 GPG 키 서버에 접속합니다. 일치하는 공개 키를 찾으면 KeyVault가 저장된 공개 키, 키 메타데이터, 키 서버 상태를 업데이트합니다.</string>
     <string name="pref_item_gpg_keyserver_refresh_interval_title">새로 고침 간격</string>
     <string name="theme_dark">다크</string>
     <string name="theme_light">라이트</string>
@@ -3183,7 +3183,7 @@
     <string name="nav_animation_crossfade">크로스페이드</string>
     <string name="font_atkinson_hyperlegible_text">저시력자의 가독성을 높이고 이해를 돕기 위해 개발되었습니다.</string>
     <string name="feat_header_title">기능 살펴보기</string>
-    <string name="feat_keyguard_premium_label">Keyguard 프리미엄</string>
+    <string name="feat_keyvault_premium_label">KeyVault 프리미엄</string>
     <string name="feat_item_multiple_accounts_title">다중 계정</string>
     <string name="feat_item_multiple_accounts_text">여러 개의 계정에 동시에 로그인할 수 있습니다.</string>
     <string name="feat_item_two_way_sync_title">양방향 동기화</string>
@@ -3225,7 +3225,7 @@
     <string name="feat_item_export_text">보관함의 데이터 및 첨부 파일을 내보냅니다.</string>
     <string name="datasafety_header_title">데이터 안전성</string>
     <string name="datasafety_local_section">로컬 데이터</string>
-    <string name="datasafety_local_text">로컬 데이터는 다운로드한 파일, 유저 설정, 보관함으로 이루어집니다. 이는 Android 시스템이나 Keyguard 앱을 통해서만 접근할 수 있는 기기 내부 저장소에 저장됩니다.</string>
+    <string name="datasafety_local_text">로컬 데이터는 다운로드한 파일, 유저 설정, 보관함으로 이루어집니다. 이는 Android 시스템이나 KeyVault 앱을 통해서만 접근할 수 있는 기기 내부 저장소에 저장됩니다.</string>
     <string name="datasafety_local_downloads_section">다운로드</string>
     <string name="datasafety_local_settings_section">사용자 설정</string>
     <string name="datasafety_local_settings_note">사용자 설정은 기기별 키를 사용하여 암호화됩니다.</string>
@@ -3271,23 +3271,23 @@
     <string name="s3_settings_path_style_text">호스트 이름 대신 URL 경로에 버킷을 넣습니다. 대부분의 셀프 호스팅 서버에서 필요합니다.</string>
     <string name="s3_picker_header_title">S3 버킷 탐색</string>
     <string name="google_drive_settings_header_title">Google Drive</string>
-    <string name="google_drive_settings_note">Keyguard는 사용자의 Google Drive에서 직접 만든 파일과 폴더, 그리고 사용자가 선택한 파일만 볼 수 있습니다.</string>
+    <string name="google_drive_settings_note">KeyVault는 사용자의 Google Drive에서 직접 만든 파일과 폴더, 그리고 사용자가 선택한 파일만 볼 수 있습니다.</string>
     <string name="google_drive_settings_sign_in">Google Drive에 로그인</string>
     <string name="google_drive_settings_switch_account">계정 전환</string>
-    <string name="google_drive_settings_folder_note">내 드라이브 루트에 폴더가 없으면 Keyguard가 만듭니다.</string>
+    <string name="google_drive_settings_folder_note">내 드라이브 루트에 폴더가 없으면 KeyVault가 만듭니다.</string>
     <string name="google_drive_settings_folder_required">폴더 이름을 입력하세요.</string>
-    <string name="google_drive_settings_folder_default_backups">Keyguard 백업</string>
-    <string name="google_drive_settings_folder_default_databases">Keyguard</string>
-    <string name="google_drive_settings_folders_title">Keyguard가 만든 폴더</string>
-    <string name="google_drive_settings_folders_empty">Keyguard가 만든 폴더가 아직 없습니다.</string>
-    <string name="google_drive_settings_databases_title">Keyguard에서 열 수 있는 데이터베이스</string>
+    <string name="google_drive_settings_folder_default_backups">KeyVault 백업</string>
+    <string name="google_drive_settings_folder_default_databases">KeyVault</string>
+    <string name="google_drive_settings_folders_title">KeyVault가 만든 폴더</string>
+    <string name="google_drive_settings_folders_empty">KeyVault가 만든 폴더가 아직 없습니다.</string>
+    <string name="google_drive_settings_databases_title">KeyVault에서 열 수 있는 데이터베이스</string>
     <string name="google_drive_settings_databases_empty">여기에는 아직 데이터베이스가 없습니다. Google Drive에서 선택하거나 새로 만드세요.</string>
     <string name="google_drive_settings_pick_file">Google Drive에서 선택</string>
     <string name="google_drive_settings_pick_file_text">다른 앱에서 만든 데이터베이스 열기</string>
     <string name="google_drive_settings_picker_waiting">브라우저에서 계속하세요</string>
     <string name="google_drive_picker_title">KeePass 데이터베이스 선택</string>
     <string name="google_drive_picker_loading">Google Drive를 여는 중…</string>
-    <string name="google_drive_picker_failed">Google Drive에서 파일 선택기를 표시하지 못했습니다. Keyguard로 돌아가 다시 시도하세요.</string>
+    <string name="google_drive_picker_failed">Google Drive에서 파일 선택기를 표시하지 못했습니다. KeyVault로 돌아가 다시 시도하세요.</string>
     <string name="s3_location_summary">%2$s의 %1$s</string>
     <string name="google_drive_location_summary">%2$s의 Google Drive에 있는 %1$s</string>
     <!-- Title of the 'Localization contributors' screen -->
@@ -3303,30 +3303,30 @@
     <string name="logs_empty_note">메모리 내 로그 기록이 꺼져 있을 수 있습니다.</string>
     <string name="gpg_client_request">GPG 클라이언트 요청</string>
     <string name="gpg_agent_request_approval_decrypt_title">GPG 복호화 요청</string>
-    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="Keyguard">%1$s</xliff:g>이(가) 데이터를 복호화하기 위해 다음 GPG 키를 사용하려고 합니다:</string>
+    <string name="gpg_agent_request_approval_decrypt_message_known_app"><xliff:g id="who" example="KeyVault">%1$s</xliff:g>이(가) 데이터를 복호화하기 위해 다음 GPG 키를 사용하려고 합니다:</string>
     <string name="gpg_agent_request_approval_decrypt_message_unknown_app">애플리케이션이 데이터를 복호화하기 위해 다음 GPG 키를 사용하려고 합니다:</string>
-    <string name="gpg_agent_setup_intro">개인 키 데이터를 노출하지 않고 서명과 복호화에 Keyguard의 GPG 에이전트를 사용하도록 GnuPG를 설정합니다.</string>
-    <string name="gpg_agent_setup_unsupported_text">GPG 에이전트는 Keyguard 데스크톱 버전에서만 사용할 수 있습니다.</string>
-    <string name="gpg_agent_setup_step_1_title">1. Keyguard에서 GPG 에이전트 사용 설정</string>
+    <string name="gpg_agent_setup_intro">개인 키 데이터를 노출하지 않고 서명과 복호화에 KeyVault의 GPG 에이전트를 사용하도록 GnuPG를 설정합니다.</string>
+    <string name="gpg_agent_setup_unsupported_text">GPG 에이전트는 KeyVault 데스크톱 버전에서만 사용할 수 있습니다.</string>
+    <string name="gpg_agent_setup_step_1_title">1. KeyVault에서 GPG 에이전트 사용 설정</string>
     <string name="gpg_agent_setup_step_1_text">GPG 설정을 열어 GPG 에이전트를 켜고 에이전트가 사용할 수 있는 GPG 키가 보관함에 있는지 확인하세요.</string>
     <string name="gpg_agent_setup_step_2_title">2. GNUPGHOME 설정</string>
-    <string name="gpg_agent_setup_step_2_text">Keyguard의 에이전트 홈을 가리키는 셸에서 GnuPG 명령어를 실행하세요. Keyguard는 GnuPG가 이 홈에 대해 결정한 에이전트 소켓에서 요청을 수신합니다.</string>
+    <string name="gpg_agent_setup_step_2_text">KeyVault의 에이전트 홈을 가리키는 셸에서 GnuPG 명령어를 실행하세요. KeyVault는 GnuPG가 이 홈에 대해 결정한 에이전트 소켓에서 요청을 수신합니다.</string>
     <string name="gpg_agent_setup_step_3_title">3. 공개 키 가져오기</string>
-    <string name="gpg_agent_setup_step_3_text">Keyguard의 GPG 키 항목에서 공개 키를 내보낸 다음 이 GnuPG 홈으로 가져오세요. 이 과정에서는 공개 키 데이터만 노출됩니다.</string>
+    <string name="gpg_agent_setup_step_3_text">KeyVault의 GPG 키 항목에서 공개 키를 내보낸 다음 이 GnuPG 홈으로 가져오세요. 이 과정에서는 공개 키 데이터만 노출됩니다.</string>
     <string name="gpg_agent_setup_step_4_title">4. 확인</string>
-    <string name="gpg_agent_setup_step_4_text">Keyguard에 표시되는 키를 조회한 다음 짧은 메시지에 서명하세요. YOUR_KEY_FINGERPRINT를 가져온 키의 핑거프린트로 바꾸세요.</string>
+    <string name="gpg_agent_setup_step_4_text">KeyVault에 표시되는 키를 조회한 다음 짧은 메시지에 서명하세요. YOUR_KEY_FINGERPRINT를 가져온 키의 핑거프린트로 바꾸세요.</string>
     <string name="gpg_agent_setup_step_5_title">5. Git 커밋 서명</string>
     <string name="gpg_agent_setup_step_5_text">Git이 커밋에 서명할 때도 같은 GNUPGHOME을 사용하세요. 설정을 하나의 저장소에만 적용하려면 로컬로 두고, 전역으로 적용하려면 --local을 --global로 바꾸세요.</string>
     <string name="gpg_agent_setup_windows_native_gnupg_note">Windows에서는 기본 GnuPG 설치가 필요합니다. Git for Windows에 포함된 GPG는 이 설정과 호환되지 않습니다.</string>
-    <string name="gpg_agent_setup_macos_step_2_text">Keyguard가 실행 중일 때 터미널에서 다음 명령을 실행하세요. 이 명령은 <xliff:g id="path" example="~/.keyguard/gnupg">%1$s</xliff:g> 위치에 파일을 준비하고, 설치된 GnuPG를 Keyguard에 연결합니다. 그 후 키를 가져오거나 서명하기 전에 같은 셸에서 GNUPGHOME을 설정하세요.</string>
-    <string name="gpg_agent_setup_android_termux_text">Android에서는 Keyguard가 전용 보조 패키지를 통해 GPG 에이전트를 제공합니다. Keyguard에서 GPG 에이전트를 켜고 패키지를 설치 및 설정한 다음, GnuPG가 연결할 때 요청을 승인하세요.</string>
+    <string name="gpg_agent_setup_macos_step_2_text">KeyVault가 실행 중일 때 터미널에서 다음 명령을 실행하세요. 이 명령은 <xliff:g id="path" example="~/.keyvault/gnupg">%1$s</xliff:g> 위치에 파일을 준비하고, 설치된 GnuPG를 KeyVault에 연결합니다. 그 후 키를 가져오거나 서명하기 전에 같은 셸에서 GNUPGHOME을 설정하세요.</string>
+    <string name="gpg_agent_setup_android_termux_text">Android에서는 KeyVault가 전용 보조 패키지를 통해 GPG 에이전트를 제공합니다. KeyVault에서 GPG 에이전트를 켜고 패키지를 설치 및 설정한 다음, GnuPG가 연결할 때 요청을 승인하세요.</string>
     <string name="gpg_agent_setup_android_termux_step_3_title">GnuPG 설정</string>
     <string name="gpg_agent_setup_android_termux_step_3_shell_current">패키지를 시작하고 현재 셸에 GNUPGHOME을 내보내세요:</string>
     <string name="gpg_agent_setup_android_termux_import_title">공개 키 가져오기</string>
-    <string name="gpg_agent_setup_android_termux_import_text">Keyguard의 GPG 키 항목에서 공개 키를 내보내세요. Keyguard가 다운로드 폴더에 저장합니다. Termux에 공유 저장소 접근 권한을 한 번 부여한 다음 키를 가져오세요. 이 과정에서는 공개 키 데이터만 노출됩니다.</string>
+    <string name="gpg_agent_setup_android_termux_import_text">KeyVault의 GPG 키 항목에서 공개 키를 내보내세요. KeyVault가 다운로드 폴더에 저장합니다. Termux에 공유 저장소 접근 권한을 한 번 부여한 다음 키를 가져오세요. 이 과정에서는 공개 키 데이터만 노출됩니다.</string>
     <string name="gpg_agent_setup_android_termux_git_title">Git 커밋 서명</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_1">GPG 에이전트는 GnuPG의 요청을 받아 민감한 작업을 직접 처리하는 대신 Keyguard 앱으로 전달합니다.</string>
-    <string name="gpg_agent_setup_android_how_does_it_work_2">통신은 두 단계로 이루어집니다. 먼저 에이전트가 앱에 세션 시작을 알리고, 양쪽이 로컬 TCP 채널을 통해 연결하여 암호화된 메시지를 교환합니다. GPG 에이전트는 릴레이 역할을 하며 실제 작업은 Keyguard 앱이 수행합니다.</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_1">GPG 에이전트는 GnuPG의 요청을 받아 민감한 작업을 직접 처리하는 대신 KeyVault 앱으로 전달합니다.</string>
+    <string name="gpg_agent_setup_android_how_does_it_work_2">통신은 두 단계로 이루어집니다. 먼저 에이전트가 앱에 세션 시작을 알리고, 양쪽이 로컬 TCP 채널을 통해 연결하여 암호화된 메시지를 교환합니다. GPG 에이전트는 릴레이 역할을 하며 실제 작업은 KeyVault 앱이 수행합니다.</string>
     <string name="gpg_keys_capability_sign">서명</string>
     <string name="gpg_key_status">GPG 키 상태</string>
     <string name="gpg_key_status_revoked_text">이 GPG 키는 폐기되었으므로 사용하면 안 됩니다.</string>
@@ -3461,19 +3461,19 @@
     <string name="pref_item_automatic_backups_webdav_keep_password">비밀번호를 비워 두면 저장된 비밀번호를 유지합니다.</string>
     <string name="pref_item_automatic_backups_s3_keep_secret">비밀 액세스 키를 비워 두면 저장된 키를 유지합니다.</string>
     <string name="pref_item_start_in_background_title">로그인 시 백그라운드에서 시작</string>
-    <string name="pref_item_start_in_background_text">Keyguard가 로그인 시 시작될 때 메인 창을 닫아 둡니다. 런처나 시스템 트레이에서 Keyguard를 여세요.</string>
+    <string name="pref_item_start_in_background_text">KeyVault가 로그인 시 시작될 때 메인 창을 닫아 둡니다. 런처나 시스템 트레이에서 KeyVault를 여세요.</string>
     <string name="pref_item_launch_at_login_failed_text">로그인 시 실행 설정을 업데이트할 수 없습니다. 다시 시도하세요.</string>
     <string name="pref_item_launch_at_login_disabled_text">시스템 설정에서 사용 안 함으로 되어 있습니다. 로그인 시 실행하려면 그곳에서 사용하도록 설정하세요.</string>
     <string name="pref_item_launch_at_login_policy_text">시스템 정책으로 관리됩니다.</string>
     <string name="pref_item_launch_at_login_stale_text">시작 항목이 존재하지 않는 앱을 가리킵니다. 항목을 업데이트하려면 다시 사용하도록 설정하세요.</string>
-    <string name="pref_item_launch_at_login_state_unknown_text">Keyguard에서 시작 상태를 읽을 수 없습니다.</string>
+    <string name="pref_item_launch_at_login_state_unknown_text">KeyVault에서 시작 상태를 읽을 수 없습니다.</string>
     <string name="pref_item_launch_at_login_open_settings">시작 설정 열기</string>
-    <string name="pref_item_launch_at_login_reason">데스크톱 연동 기능을 사용할 수 있도록 로그인 시 Keyguard를 시작합니다.</string>
-    <string name="pref_item_launch_at_login_title">로그인 시 Keyguard 실행</string>
+    <string name="pref_item_launch_at_login_reason">데스크톱 연동 기능을 사용할 수 있도록 로그인 시 KeyVault를 시작합니다.</string>
+    <string name="pref_item_launch_at_login_title">로그인 시 KeyVault 실행</string>
     <string name="pref_item_launch_at_login_approval_note">시스템 설정 ▸ 로그인 항목에서 승인이 필요합니다.</string>
     <string name="pref_item_launch_at_login_unavailable_text">이 빌드에서는 로그인 시 실행 기능을 사용할 수 없습니다.</string>
     <string name="pref_item_menu_bar_only_title">메뉴 막대에만 표시</string>
-    <string name="pref_item_menu_bar_only_text">Dock 아이콘과 기본 창을 숨깁니다. 메뉴 막대 아이콘에서 Keyguard를 계속 사용할 수 있습니다.</string>
+    <string name="pref_item_menu_bar_only_text">Dock 아이콘과 기본 창을 숨깁니다. 메뉴 막대 아이콘에서 KeyVault를 계속 사용할 수 있습니다.</string>
     <string name="pref_item_vault_lock_timeout_never_title">보관함 잠금 해제 상태 유지</string>
     <string name="pref_item_vault_lock_timeout_title">자동 잠금 대기 시간</string>
     <string name="pref_item_render_markdown_title">Markdown 렌더링</string>
@@ -3505,7 +3505,7 @@
     <string name="pref_item_automatic_backups_wizard_contents_detail">첨부 파일을 포함하고 보관할 스냅샷 개수를 선택하세요.</string>
     <string name="pref_item_automatic_backups_wizard_shared_retention">여러 기기가 같은 저장 위치를 함께 쓰면, 각 기기는 자체 한도에 따라 다른 기기의 오래된 스냅샷을 삭제할 수 있습니다.</string>
     <string name="pref_item_automatic_backups_wizard_review_title">설정 검토</string>
-    <string name="pref_item_automatic_backups_wizard_review_detail">Keyguard는 이 설정을 저장하기 전에 저장 위치에서 파일을 읽고 쓸 수 있는지 확인합니다.</string>
+    <string name="pref_item_automatic_backups_wizard_review_detail">KeyVault는 이 설정을 저장하기 전에 저장 위치에서 파일을 읽고 쓸 수 있는지 확인합니다.</string>
     <string name="pref_item_automatic_backups_wizard_exclusions">백업에는 Send와 업로드 대기 중인 첨부 파일이 포함되지 않습니다.</string>
     <string name="pref_item_automatic_backups_wizard_step_label">%2$d단계 중 %1$d단계</string>
     <string name="pref_item_automatic_backups_wizard_folder_detail">이 기기 또는 연결된 저장소 제공업체에서 폴더를 선택하세요.</string>
@@ -3524,32 +3524,32 @@
     <string name="pref_item_automatic_backups_wizard_ready_detail">스냅샷을 저장할 위치를 선택하고, 비밀번호로 보호하고, 보관할 항목을 정하세요.</string>
     <string name="yubikey_error_title">YubiKey를 사용하지 못했습니다</string>
     <string name="yubikey_inspect_title">YubiKey 슬롯 <xliff:g id="slot" example="2">%1$d</xliff:g> 확인 중</string>
-    <string name="yubikey_inspect_note">YubiKey를 USB로 연결하세요. Keyguard가 슬롯이 설정되어 있는지 확인합니다.</string>
+    <string name="yubikey_inspect_note">YubiKey를 USB로 연결하세요. KeyVault가 슬롯이 설정되어 있는지 확인합니다.</string>
     <string name="yubikey_touch_note">YubiKey를 USB로 연결하고 깜빡이면 터치하세요.</string>
     <string name="yubikey_error_inspect">YubiKey 슬롯을 읽지 못했습니다</string>
     <string name="yubikey_error_provision">YubiKey 설정을 완료하지 못했습니다</string>
     <string name="yubikey_error_challenge">YubiKey를 검증하지 못했습니다</string>
-    <string name="yubikey_error_permission">Keyguard에 YubiKey의 OTP 인터페이스에 접근할 권한이 없습니다.</string>
+    <string name="yubikey_error_permission">KeyVault에 YubiKey의 OTP 인터페이스에 접근할 권한이 없습니다.</string>
     <string name="yubikey_error_permission_linux">Linux에서 YubiKey의 OTP 인터페이스 접근을 거부했습니다. 호스트에서 YubiKey udev 규칙을 확인한 후 키를 다시 연결하세요.</string>
-    <string name="yubikey_error_open">Keyguard가 YubiKey를 열지 못했습니다. 다시 연결한 후 다시 시도하세요.</string>
-    <string name="yubikey_error_io">Keyguard가 YubiKey와 통신하지 못했습니다. 연결 상태를 확인한 후 다시 시도하세요.</string>
+    <string name="yubikey_error_open">KeyVault가 YubiKey를 열지 못했습니다. 다시 연결한 후 다시 시도하세요.</string>
+    <string name="yubikey_error_io">KeyVault가 YubiKey와 통신하지 못했습니다. 연결 상태를 확인한 후 다시 시도하세요.</string>
     <string name="yubikey_error_timeout">YubiKey가 제시간에 응답하지 않았습니다. 키를 다시 연결한 후 다시 시도하세요.</string>
-    <string name="yubikey_error_protocol">Keyguard가 YubiKey로부터 예기치 않은 응답을 받았습니다. 다시 연결한 후 다시 시도하세요.</string>
-    <string name="yubikey_error_internal">내부 오류로 Keyguard에서 YubiKey를 사용할 수 없습니다. Keyguard를 다시 시작한 후 다시 시도하세요.</string>
+    <string name="yubikey_error_protocol">KeyVault가 YubiKey로부터 예기치 않은 응답을 받았습니다. 다시 연결한 후 다시 시도하세요.</string>
+    <string name="yubikey_error_internal">내부 오류로 KeyVault에서 YubiKey를 사용할 수 없습니다. KeyVault를 다시 시작한 후 다시 시도하세요.</string>
     <string name="yubikey_error_unconfigured">이 슬롯은 챌린지 응답용으로 설정되어 있지 않습니다. 올바른 키와 슬롯을 선택했는지 확인하세요.</string>
     <string name="yubikey_error_confirmation">이 슬롯은 이미 설정되어 있습니다. 덮어쓰기를 확정하기 전에 내용을 확인하세요.</string>
     <string name="yubikey_error_rejected">YubiKey가 요청을 거부했습니다. 슬롯이 HMAC-SHA1 챌린지 응답을 지원하는지 확인하세요.</string>
     <string name="yubikey_error_provision_rejected">YubiKey가 설정 또는 검증을 거부했습니다. 슬롯이 이미 변경되었을 수 있습니다. 다시 시도하기 전에 같은 슬롯을 확인하세요.</string>
     <string name="yubikey_error_save">YubiKey 잠금 해제를 저장하지 못했습니다</string>
-    <string name="yubikey_error_save_text">Keyguard가 YubiKey를 검증했지만 잠금 해제 설정을 저장하지 못했습니다. 같은 키로 다시 시도하면 이 슬롯을 덮어쓰지 않고 사용할 수 있습니다.</string>
-    <string name="yubikey_error_save_after_write">슬롯은 설정되었지만 Keyguard가 잠금 해제 설정을 저장하지 못했습니다. 같은 키로 다시 시도하면 이 슬롯을 덮어쓰지 않고 사용할 수 있습니다.</string>
+    <string name="yubikey_error_save_text">KeyVault가 YubiKey를 검증했지만 잠금 해제 설정을 저장하지 못했습니다. 같은 키로 다시 시도하면 이 슬롯을 덮어쓰지 않고 사용할 수 있습니다.</string>
+    <string name="yubikey_error_save_after_write">슬롯은 설정되었지만 KeyVault가 잠금 해제 설정을 저장하지 못했습니다. 같은 키로 다시 시도하면 이 슬롯을 덮어쓰지 않고 사용할 수 있습니다.</string>
     <string name="yubikey_unlock_error_unconfigured">저장된 슬롯이 챌린지 응답용으로 설정되어 있지 않습니다. 원래 YubiKey를 사용해 보거나 앱 비밀번호로 잠금을 해제한 다음 YubiKey 잠금 해제를 다시 설정하세요.</string>
-    <string name="yubikey_provision_warning">Keyguard는 검증 전에 슬롯에 씁니다. 검증을 취소하거나 실패해도 이 변경 사항은 되돌려지지 않습니다.</string>
+    <string name="yubikey_provision_warning">KeyVault는 검증 전에 슬롯에 씁니다. 검증을 취소하거나 실패해도 이 변경 사항은 되돌려지지 않습니다.</string>
     <string name="yubikey_copy_details">세부 정보 복사</string>
     <string name="yubikey_error_no_device">OTP 인터페이스가 활성화된 YubiKey를 연결하고 다시 시도하세요.</string>
     <string name="yubikey_error_multiple_devices">사용할 YubiKey만 연결한 다음 다시 시도하세요.</string>
     <string name="yubikey_error_busy">다른 작업에서 YubiKey를 사용하고 있습니다. 작업이 끝날 때까지 기다린 후 다시 시도하세요.</string>
-    <string name="error_flatpak_device_access">Keyguard에서 보안 키를 사용하려면 장치 접근 권한이 필요합니다. 호스트의 터미널에서 다음 명령어를 실행한 다음 Keyguard를 다시 시작하세요:\n%1$s</string>
+    <string name="error_flatpak_device_access">KeyVault에서 보안 키를 사용하려면 장치 접근 권한이 필요합니다. 호스트의 터미널에서 다음 명령어를 실행한 다음 KeyVault를 다시 시작하세요:\n%1$s</string>
     <string name="fido2_unlock_title">보안 키(FIDO2)</string>
     <string name="fido2_unlock_description">PRF를 지원하는 USB 보안 키로 잠금을 해제하세요. 복구 시에는 계속 앱 비밀번호를 사용할 수 있습니다.</string>
     <string name="fido2_touch_prompt">보안 키를 연결하고 깜박일 때 터치하세요.</string>
@@ -3561,36 +3561,36 @@
     <string name="fido2_error_title">보안 키를 사용하지 못했습니다</string>
     <string name="fido2_error_unsupported">이 키 또는 플랫폼은 사용자 확인을 포함한 FIDO2 PRF를 지원하지 않습니다.</string>
     <string name="fido2_error_pin_not_set">키 제조업체의 앱에서 FIDO2 PIN을 설정한 다음 다시 시도하세요.</string>
-    <string name="fido2_error_pin_blocked">보안 키에서 PIN 확인을 차단했습니다. 키를 다시 연결하고 관리 앱에서 상태를 확인하세요. 앱 비밀번호로 Keyguard 잠금을 계속 해제할 수 있습니다.</string>
+    <string name="fido2_error_pin_blocked">보안 키에서 PIN 확인을 차단했습니다. 키를 다시 연결하고 관리 앱에서 상태를 확인하세요. 앱 비밀번호로 KeyVault 잠금을 계속 해제할 수 있습니다.</string>
     <string name="fido2_error_invalid_pin">PIN이 올바르지 않습니다. 다시 시도하기 전에 PIN을 확인하세요. 반복해서 실패하면 키가 차단될 수 있습니다.</string>
     <string name="fido2_error_timeout">보안 키가 제한 시간 내에 응답하지 않았습니다. 키를 다시 연결하고 다시 시도하세요.</string>
     <string name="fido2_error_retry">등록된 보안 키로 다시 시도하거나 앱 비밀번호로 잠금을 해제하세요.</string>
     <string name="storage_error_title">저장소를 사용할 수 없음</string>
     <string name="storage_missing_configuration">이 빌드에는 공유 저장소 구성이 없습니다. 계속하려면 올바르게 구성된 빌드를 설치하세요.</string>
-    <string name="storage_unavailable">Keyguard가 저장소 컨테이너에 접근할 수 없습니다. 다시 시도하세요. 문제가 계속되면 앱 서명 및 App Group 구성을 확인하세요.</string>
-    <string name="storage_unwritable">Keyguard가 저장소 컨테이너에 쓸 수 없습니다. 여유 공간과 저장소 접근 권한을 확인한 후 다시 시도하세요.</string>
-    <string name="portable_data_error_text">Keyguard가 포터블 데이터 폴더를 열 수 없습니다. 파일 권한을 지원하는 로컬 드라이브의 쓰기 가능한 폴더에서 앱을 실행하세요. 데이터 폴더가 이미 있으면 그 폴더를 만든 사용자 계정을 사용하세요.</string>
+    <string name="storage_unavailable">KeyVault가 저장소 컨테이너에 접근할 수 없습니다. 다시 시도하세요. 문제가 계속되면 앱 서명 및 App Group 구성을 확인하세요.</string>
+    <string name="storage_unwritable">KeyVault가 저장소 컨테이너에 쓸 수 없습니다. 여유 공간과 저장소 접근 권한을 확인한 후 다시 시도하세요.</string>
+    <string name="portable_data_error_text">KeyVault가 포터블 데이터 폴더를 열 수 없습니다. 파일 권한을 지원하는 로컬 드라이브의 쓰기 가능한 폴더에서 앱을 실행하세요. 데이터 폴더가 이미 있으면 그 폴더를 만든 사용자 계정을 사용하세요.</string>
     <string name="sso_login">SSO로 로그인</string>
     <string name="sso_unlock">계속</string>
     <string name="sso_unlock_note">계정을 복호화하려면 Bitwarden 마스터 비밀번호를 입력하세요.</string>
-    <string name="sso_browser_note">브라우저에서 로그인을 완료한 다음 Keyguard로 돌아오세요.</string>
-    <string name="sso_browser_success">이 페이지를 닫고 Keyguard로 돌아가세요.</string>
+    <string name="sso_browser_note">브라우저에서 로그인을 완료한 다음 KeyVault로 돌아오세요.</string>
+    <string name="sso_browser_success">이 페이지를 닫고 KeyVault로 돌아가세요.</string>
     <string name="sso_error_callback">SSO 응답이 이번 로그인 시도와 일치하지 않습니다. 다시 시도하세요.</string>
     <string name="sso_error_authentication">SSO 로그인을 완료하지 못했습니다. 다시 시도하세요.</string>
-    <string name="sso_error_unsupported">이 계정에는 Keyguard가 지원하지 않는 복호화 방식이나 계정 설정이 필요합니다. 계속하려면 웹 보관함을 여세요.</string>
+    <string name="sso_error_unsupported">이 계정에는 KeyVault가 지원하지 않는 복호화 방식이나 계정 설정이 필요합니다. 계속하려면 웹 보관함을 여세요.</string>
     <string name="sso_error_password">이 Bitwarden 계정의 마스터 비밀번호가 틀렸습니다. 다시 시도하세요.</string>
     <string name="sso_error_key_connector">Key Connector에서 복호화 키를 가져오지 못했습니다. 다시 시도하세요.</string>
-    <string name="sso_error_account">SSO에서 다른 계정을 반환했습니다. Keyguard에서 선택한 이메일과 서버로 로그인하세요.</string>
+    <string name="sso_error_account">SSO에서 다른 계정을 반환했습니다. KeyVault에서 선택한 이메일과 서버로 로그인하세요.</string>
     <string name="sso_error_ports">로컬 SSO 콜백 포트가 사용 중입니다. 다른 로그인 시도를 종료한 후 다시 시도하세요.</string>
-    <string name="passkey_provider_consent">Keyguard가 잠겨 있을 때도 패스키를 제안할 수 있도록 시스템에 패스키의 웹사이트와 계정 이름을 저장합니다. 개인 키는 암호화된 보관함에 유지됩니다.</string>
-    <string name="passkey_provider_unsupported">Keyguard를 패스키 공급자로 사용하려면 운영 체제를 업데이트하세요.</string>
-    <string name="passkey_provider_unpackaged">패스키를 사용하려면 Microsoft Store나 MSIX 패키지로 Keyguard를 설치하세요.</string>
-    <string name="passkey_provider_unregistered">앱과 브라우저에서 패스키를 저장하고 사용하려면 Keyguard를 등록하세요.</string>
-    <string name="passkey_provider_disabled">등록되었습니다. 시스템의 패스키 설정에서 Keyguard를 활성화하세요.</string>
-    <string name="passkey_provider_enabled">Keyguard에서 패스키를 저장하고 사용할 수 있습니다.</string>
+    <string name="passkey_provider_consent">KeyVault가 잠겨 있을 때도 패스키를 제안할 수 있도록 시스템에 패스키의 웹사이트와 계정 이름을 저장합니다. 개인 키는 암호화된 보관함에 유지됩니다.</string>
+    <string name="passkey_provider_unsupported">KeyVault를 패스키 공급자로 사용하려면 운영 체제를 업데이트하세요.</string>
+    <string name="passkey_provider_unpackaged">패스키를 사용하려면 Microsoft Store나 MSIX 패키지로 KeyVault를 설치하세요.</string>
+    <string name="passkey_provider_unregistered">앱과 브라우저에서 패스키를 저장하고 사용하려면 KeyVault를 등록하세요.</string>
+    <string name="passkey_provider_disabled">등록되었습니다. 시스템의 패스키 설정에서 KeyVault를 활성화하세요.</string>
+    <string name="passkey_provider_enabled">KeyVault에서 패스키를 저장하고 사용할 수 있습니다.</string>
     <string name="passkey_provider_error">패스키 요청을 완료하지 못했습니다</string>
-    <string name="passkey_provider_unavailable">패스키 공급자를 사용할 수 없습니다. Keyguard를 다시 시작한 후 다시 시도하세요.</string>
-    <string name="passkey_provider_cache_error">패스키 제안을 업데이트하지 못했습니다. 보관함의 잠금이 해제된 동안 Keyguard가 다시 시도합니다.</string>
+    <string name="passkey_provider_unavailable">패스키 공급자를 사용할 수 없습니다. KeyVault를 다시 시작한 후 다시 시도하세요.</string>
+    <string name="passkey_provider_cache_error">패스키 제안을 업데이트하지 못했습니다. 보관함의 잠금이 해제된 동안 KeyVault가 다시 시도합니다.</string>
     <string name="passkey_provider_open_settings">패스키 설정 열기</string>
     <string name="attachment_archive_empty">이 폴더는 비어 있습니다.</string>
     <string name="attachment_archive_encrypted">암호화됨</string>
@@ -3638,7 +3638,7 @@
     <string name="environments_create">새 환경</string>
     <string name="environments_search">환경 검색</string>
     <string name="environments_empty">환경이 없습니다</string>
-    <string name="environments_locked">환경을 관리하려면 Keyguard의 잠금을 해제하세요.</string>
+    <string name="environments_locked">환경을 관리하려면 KeyVault의 잠금을 해제하세요.</string>
     <string name="environments_name">환경 이름</string>
     <string name="environments_variables">변수</string>
     <string name="environments_add_variable">변수 추가</string>
@@ -3652,11 +3652,11 @@
     <string name="environments_unset">설정 해제</string>
     <string name="environments_variable_unsupported">지원하지 않는 값</string>
     <string name="environments_read_only">이 환경은 볼 수만 있고 편집할 수 없습니다.</string>
-    <string name="environments_error_unsupported_format">이 버전의 Keyguard에서는 이 환경의 일부 데이터를 읽을 수 없어 읽기 전용으로 표시됩니다. Keyguard를 업데이트하거나 마지막으로 수정한 앱에서 이 환경을 편집하세요.</string>
+    <string name="environments_error_unsupported_format">이 버전의 KeyVault에서는 이 환경의 일부 데이터를 읽을 수 없어 읽기 전용으로 표시됩니다. KeyVault를 업데이트하거나 마지막으로 수정한 앱에서 이 환경을 편집하세요.</string>
     <string name="environments_error_limits_exceeded">변수가 너무 많거나 이름이 너무 깁니다. 일부 변수를 삭제하거나 이름을 줄이세요.</string>
     <string name="environments_import">.env 가져오기</string>
     <string name="environments_import_drop_here">.env 파일을 여기에 놓아 변수를 가져오세요</string>
-    <string name="environments_import_note">가져오면 이 환경의 변수가 교체됩니다. Keyguard는 원본 파일을 삭제하지 않습니다.</string>
+    <string name="environments_import_note">가져오면 이 환경의 변수가 교체됩니다. KeyVault는 원본 파일을 삭제하지 않습니다.</string>
     <string name="environments_import_text">.env 내용 붙여넣기</string>
     <string name="environments_import_file">.env 파일 선택</string>
     <string name="environments_import_error_parse">올바른 .env 내용이 아닙니다</string>
@@ -3668,12 +3668,12 @@
     <string name="environments_mount_note">각 파일은 명명된 파이프이므로 읽을 때마다 현재 값을 반환합니다. 한 번에 하나의 프로세스에서만 읽으세요. 승인은 MCP 승인 유지 시간 동안 유효하며, 환경이 변경되면 만료됩니다.</string>
     <string name="environments_mount_create">로컬 .env 파일 만들기</string>
     <string name="environments_mount_path">새 .env 파일의 절대 경로</string>
-    <string name="environments_flatpak_note">Keyguard에서 이 폴더를 사용하려면 Flatpak 권한이 필요합니다. 호스트에서 이 명령을 실행한 후 Keyguard를 다시 시작하세요. 폴더에 쓰기 권한이 있어야 합니다.</string>
+    <string name="environments_flatpak_note">KeyVault에서 이 폴더를 사용하려면 Flatpak 권한이 필요합니다. 호스트에서 이 명령을 실행한 후 KeyVault를 다시 시작하세요. 폴더에 쓰기 권한이 있어야 합니다.</string>
     <string name="environments_mount_status_error">사용할 수 없습니다. 다른 항목이 이 경로를 사용하고 있지 않은지, 해당 폴더에 쓰기 권한이 있는지 확인하세요.</string>
     <string name="environments_mount_disable">로컬 .env 파일 사용 중지</string>
     <string name="environments_mount_open_environment">환경 열기</string>
     <string name="environments_mount_unsupported">이 플랫폼에서는 로컬 .env 파일을 지원하지 않습니다.</string>
-    <string name="environments_mounts_error_unavailable">로컬 .env 파일을 사용할 수 없습니다. Keyguard를 다시 시작한 후 다시 시도하세요.</string>
+    <string name="environments_mounts_error_unavailable">로컬 .env 파일을 사용할 수 없습니다. KeyVault를 다시 시작한 후 다시 시도하세요.</string>
     <string name="environments_mcp_enable">MCP 접근 사용 설정</string>
     <string name="environments_mcp_setup">MCP 클라이언트 설정</string>
     <string name="environments_mcp_note">MCP 클라이언트는 환경을 만들고 편집할 수 있습니다. 변수 값이나 다른 보관함 항목은 볼 수 없습니다. 각 클라이언트가 수행할 수 있는 작업은 사용자가 승인합니다.</string>
@@ -3682,7 +3682,7 @@
     <string name="environments_approval_message_unknown_app">로컬 프로세스가 환경에 접근하려고 합니다:</string>
     <string name="environments_local_process">로컬 프로세스</string>
     <string name="environments_approval_client">클라이언트 이름(확인되지 않음): <xliff:g id="client" example="Claude Code">%1$s</xliff:g></string>
-    <string name="environments_capability_authenticate">Keyguard에 연결</string>
+    <string name="environments_capability_authenticate">KeyVault에 연결</string>
     <string name="environments_capability_list">환경 목록 조회</string>
     <string name="environments_capability_create">환경 만들기</string>
     <string name="environments_capability_rename">환경 이름 변경</string>
@@ -3693,11 +3693,11 @@
     <string name="environments_capability_read">이 로컬 .env 파일 읽기</string>
     <string name="environments_grant_directory">접근을 허용하려면 요청된 파일이 있는 폴더를 선택하세요.</string>
     <string name="environments_grant_error_wrong_folder">잘못된 폴더입니다. 이 요청에 표시된 폴더를 선택하세요.</string>
-    <string name="environments_approval_note">Keyguard는 MCP 승인 유지 시간이 끝나거나 보관함이 잠길 때까지 이 승인을 기억합니다.</string>
+    <string name="environments_approval_note">KeyVault는 MCP 승인 유지 시간이 끝나거나 보관함이 잠길 때까지 이 승인을 기억합니다.</string>
     <string name="environments_approval_local_file_note">승인이 유지되는 동안 사용자 계정으로 실행되는 모든 프로세스가 이 파일을 읽을 수 있습니다.</string>
     <string name="cli_title">명령줄</string>
     <string name="cli_enable">명령줄 접근 활성화</string>
-    <string name="cli_note">터미널에서 Keyguard를 사용하여 환경의 변수로 명령을 실행할 수 있습니다. Keyguard는 먼저 승인을 요청합니다.</string>
+    <string name="cli_note">터미널에서 KeyVault를 사용하여 환경의 변수로 명령을 실행할 수 있습니다. KeyVault는 먼저 승인을 요청합니다.</string>
     <string name="cli_usage">사용법</string>
     <string name="cli_path">명령줄 도구 위치</string>
     <string name="cli_capability_run">이 환경으로 명령 실행</string>
@@ -3718,11 +3718,11 @@
     <string name="keyboard_shortcuts_error_unavailable">이 단축키를 사용할 수 없습니다. 다른 앱에서 사용 중일 수 있습니다.</string>
     <string name="keyboard_shortcuts_error_registration">단축키를 등록하지 못했습니다. 다시 시도하세요.</string>
     <string name="keyboard_shortcuts_error_persistence">단축키를 저장하지 못했습니다. 다시 시도하세요.</string>
-    <string name="keyboard_shortcuts_error_persistence_restoration">단축키를 저장하거나 변경 사항을 되돌리지 못했습니다. Keyguard를 다시 시작한 다음 단축키를 확인하세요.</string>
+    <string name="keyboard_shortcuts_error_persistence_restoration">단축키를 저장하거나 변경 사항을 되돌리지 못했습니다. KeyVault를 다시 시작한 다음 단축키를 확인하세요.</string>
     <string name="agent_auto_setup_title">자동 구성</string>
-    <string name="agent_auto_setup_intro">터미널을 Keyguard에 연결합니다. 설정을 선택하고 변경 사항을 검토한 다음 연결을 확인하세요.</string>
-    <string name="agent_auto_setup_unavailable">자동 설정을 사용하려면 Keyguard에 포함된 CLI가 필요합니다. 사용할 수 없으면 수동 설정 안내를 따르세요.</string>
-    <string name="agent_auto_setup_unavailable_flatpak">Flatpak은 호스트의 터미널이나 SSH 설정을 수정할 수 없습니다. 아래 명령을 호스트 터미널에서 실행하세요. 별도로 설치한 Keyguard CLI에서도 <xliff:g id="command" example="keyguard agents setup">%1$s</xliff:g> 명령으로 설정을 검토하고 적용할 수 있습니다.</string>
+    <string name="agent_auto_setup_intro">터미널을 KeyVault에 연결합니다. 설정을 선택하고 변경 사항을 검토한 다음 연결을 확인하세요.</string>
+    <string name="agent_auto_setup_unavailable">자동 설정을 사용하려면 KeyVault에 포함된 CLI가 필요합니다. 사용할 수 없으면 수동 설정 안내를 따르세요.</string>
+    <string name="agent_auto_setup_unavailable_flatpak">Flatpak은 호스트의 터미널이나 SSH 설정을 수정할 수 없습니다. 아래 명령을 호스트 터미널에서 실행하세요. 별도로 설치한 KeyVault CLI에서도 <xliff:g id="command" example="keyvault agents setup">%1$s</xliff:g> 명령으로 설정을 검토하고 적용할 수 있습니다.</string>
     <string name="agent_auto_setup_enable_required">자동으로 설정하기 전에 설정에서 <xliff:g id="protocol" example="SSH">%1$s</xliff:g> 에이전트를 활성화하세요.</string>
     <string name="agent_auto_setup_configure_action">자동으로 설정</string>
     <string name="agent_auto_setup_undo_action">설정 되돌리기</string>
@@ -3732,12 +3732,12 @@
     <string name="agent_auto_setup_discard_message">선택한 내용이 삭제됩니다.</string>
     <string name="agent_auto_setup_discard_action">버리기</string>
     <string name="agent_auto_setup_step_settings_title">설정 선택</string>
-    <string name="agent_auto_setup_step_settings_detail">Keyguard를 사용할 연결과 터미널을 선택하세요.</string>
+    <string name="agent_auto_setup_step_settings_detail">KeyVault를 사용할 연결과 터미널을 선택하세요.</string>
     <string name="agent_auto_setup_step_review_title">변경 사항 검토</string>
     <string name="agent_auto_setup_step_review_detail">적용하기 전에 아래 파일을 확인하세요.</string>
     <string name="agent_auto_setup_step_review_no_changes_detail">파일을 변경할 필요가 없습니다. 계속하려면 에이전트 연결을 확인하세요.</string>
     <string name="agent_auto_setup_step_undo_title">설정 제거 검토</string>
-    <string name="agent_auto_setup_step_undo_detail">Keyguard가 기록한 설정을 제거합니다. 계속하기 전에 파일을 검토하세요.</string>
+    <string name="agent_auto_setup_step_undo_detail">KeyVault가 기록한 설정을 제거합니다. 계속하기 전에 파일을 검토하세요.</string>
     <string name="agent_auto_setup_step_run_title">설정 실행</string>
     <string name="agent_auto_setup_step_run_detail">터미널에서 명령을 실행하세요. 변경 사항을 보여주고 적용하기 전에 확인을 요청합니다.</string>
     <string name="agent_auto_setup_step_check_title">연결 확인</string>
@@ -3761,20 +3761,20 @@
     <string name="agent_auto_setup_file_update_label">파일 수정</string>
     <string name="agent_auto_setup_file_remove_label">파일 삭제</string>
     <string name="agent_auto_setup_ssh_note">SSH 설정은 OpenSSH 클라이언트에 적용됩니다. 다른 클라이언트와 ssh-add를 사용하려면 이전 단계에서 셸도 선택해야 할 수 있습니다.</string>
-    <string name="agent_auto_setup_gpg_note">선택한 터미널은 Keyguard의 별도 GnuPG 홈 디렉터리를 사용합니다. 기존 공개 키와 신뢰 설정은 복사되지 않습니다. 사용할 각 키의 공개 인증서를 가져오세요.</string>
+    <string name="agent_auto_setup_gpg_note">선택한 터미널은 KeyVault의 별도 GnuPG 홈 디렉터리를 사용합니다. 기존 공개 키와 신뢰 설정은 복사되지 않습니다. 사용할 각 키의 공개 인증서를 가져오세요.</string>
     <string name="agent_auto_setup_overrides_title">다음 줄 확인</string>
-    <string name="agent_auto_setup_overrides_note">이 줄들은 같은 설정 항목을 지정하며 Keyguard의 설정보다 우선 적용될 수 있습니다. 다른 에이전트를 선택하지 않는지 확인하세요. 실행 취소를 해도 이 줄들은 그대로 유지됩니다.</string>
+    <string name="agent_auto_setup_overrides_note">이 줄들은 같은 설정 항목을 지정하며 KeyVault의 설정보다 우선 적용될 수 있습니다. 다른 에이전트를 선택하지 않는지 확인하세요. 실행 취소를 해도 이 줄들은 그대로 유지됩니다.</string>
     <string name="agent_auto_setup_conflicts_title">조치 필요</string>
     <string name="agent_auto_setup_conflict_zdotdir"><xliff:g id="path" example="~/.zshenv">%1$s</xliff:g>에서 ZDOTDIR을 설정하므로 Zsh가 다른 .zshrc를 읽을 수 있습니다. Zsh를 직접 설정하거나 선택을 해제하세요.</string>
     <string name="agent_auto_setup_conflict_compiled_startup"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>의 컴파일된 사본에 미래 시각이 기록되어 있어 Zsh가 그 사본을 대신 불러옵니다. 사본을 삭제하거나 다시 컴파일하거나, Zsh 선택을 해제하세요.</string>
-    <string name="agent_auto_setup_conflict_changed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>의 Keyguard 설정이 수정되었습니다. 직접 제거하거나 기록된 설정으로 복원하세요.</string>
-    <string name="agent_auto_setup_conflict_unrecorded_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>의 Keyguard 설정에 실행 취소 기록이 없습니다. 직접 제거하세요.</string>
+    <string name="agent_auto_setup_conflict_changed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>의 KeyVault 설정이 수정되었습니다. 직접 제거하거나 기록된 설정으로 복원하세요.</string>
+    <string name="agent_auto_setup_conflict_unrecorded_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>의 KeyVault 설정에 실행 취소 기록이 없습니다. 직접 제거하세요.</string>
     <string name="agent_auto_setup_error_files_changed">검토 후 파일이 변경되었습니다. 검토 결과를 새로 고치세요.</string>
     <string name="agent_auto_setup_error_busy">다른 에이전트 설정 작업이 진행 중입니다. 완료되면 다시 시도하세요.</string>
-    <string name="agent_auto_setup_error_unsafe_file">Keyguard가 <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 파일을 안전하게 수정할 수 없습니다. 세부 정보를 확인한 다음 파일을 수정하거나 직접 설정하세요.</string>
-    <string name="agent_auto_setup_error_managed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>의 Keyguard 설정이 기록과 일치하지 않습니다. 직접 수정하거나 제거한 다음 검토 결과를 새로 고치세요.</string>
+    <string name="agent_auto_setup_error_unsafe_file">KeyVault가 <xliff:g id="path" example="~/.zshrc">%1$s</xliff:g> 파일을 안전하게 수정할 수 없습니다. 세부 정보를 확인한 다음 파일을 수정하거나 직접 설정하세요.</string>
+    <string name="agent_auto_setup_error_managed_block"><xliff:g id="path" example="~/.zshrc">%1$s</xliff:g>의 KeyVault 설정이 기록과 일치하지 않습니다. 직접 수정하거나 제거한 다음 검토 결과를 새로 고치세요.</string>
     <string name="agent_auto_setup_error_no_powershell">PowerShell 프로필을 찾을 수 없습니다. PowerShell을 설치하거나 선택을 해제하세요.</string>
-    <string name="agent_auto_setup_error_update_required">Keyguard CLI와 앱의 버전이 다릅니다. Keyguard를 업데이트한 다음 다시 시도하세요.</string>
+    <string name="agent_auto_setup_error_update_required">KeyVault CLI와 앱의 버전이 다릅니다. KeyVault를 업데이트한 다음 다시 시도하세요.</string>
     <string name="agent_auto_setup_error_failed">에이전트 설정에 실패했습니다. 세부 정보를 확인하세요.</string>
     <string name="agent_auto_setup_error_details_title">세부 정보</string>
     <string name="agent_auto_setup_no_changes">파일을 변경할 필요가 없습니다.</string>
@@ -3782,13 +3782,13 @@
     <string name="agent_auto_setup_macos_shell_note">Bash 또는 Zsh 터미널에서 다음 명령을 실행하세요.</string>
     <string name="agent_auto_setup_macos_gpg_prepare_title">GnuPG 홈 디렉터리 준비</string>
     <string name="agent_auto_setup_macos_gpg_prepare_detail">GPG 에이전트가 활성화된 상태에서 이 명령을 먼저 실행한 다음 아래 설정 명령을 실행하세요.</string>
-    <string name="agent_auto_setup_external_unverified_note">Keyguard는 다른 터미널에서 실행한 명령을 확인할 수 없습니다. 계속 진행해도 설정이 성공했는지는 확인되지 않습니다.</string>
+    <string name="agent_auto_setup_external_unverified_note">KeyVault는 다른 터미널에서 실행한 명령을 확인할 수 없습니다. 계속 진행해도 설정이 성공했는지는 확인되지 않습니다.</string>
     <string name="agent_auto_setup_external_check_text">설정이 완료되면 새 터미널을 열고 이 명령을 실행하여 연결을 확인하세요.</string>
     <string name="agent_auto_setup_applied">설정이 적용되었습니다.</string>
     <string name="agent_auto_setup_undone">기록된 설정이 제거되었습니다. 새 터미널을 여세요.</string>
     <string name="agent_auto_setup_checking_status">에이전트 연결 확인 중…</string>
     <string name="agent_auto_setup_check_succeeded">에이전트 연결이 확인되었습니다.</string>
-    <string name="agent_auto_setup_check_failed">설정은 저장되었지만 에이전트가 응답하지 않았습니다. 에이전트가 활성화되어 있고 Keyguard가 잠금 해제되어 있는지 확인한 다음 다시 시도하세요.</string>
+    <string name="agent_auto_setup_check_failed">설정은 저장되었지만 에이전트가 응답하지 않았습니다. 에이전트가 활성화되어 있고 KeyVault가 잠금 해제되어 있는지 확인한 다음 다시 시도하세요.</string>
     <string name="agent_auto_setup_check_retry_action">연결 확인 재시도</string>
     <string name="agent_auto_setup_diagnostics_title">연결 세부 정보</string>
     <string name="text_diff_title">파일 변경 사항</string>
@@ -3816,7 +3816,7 @@
     <string name="client_certificate_remove">인증서 제거</string>
     <string name="client_certificate_remove_title">클라이언트 인증서를 제거할까요?</string>
     <string name="client_certificate_remove_note">서버에서 클라이언트 인증서가 필요하면 이 계정의 동기화가 중단될 수 있습니다.</string>
-    <string name="client_certificate_note">Keyguard는 이 서버에 연결할 때 이 인증서를 제시합니다. 개인 키는 암호화된 보관함에 저장됩니다.</string>
+    <string name="client_certificate_note">KeyVault는 이 서버에 연결할 때 이 인증서를 제시합니다. 개인 키는 암호화된 보관함에 저장됩니다.</string>
     <string name="client_certificate_saved">클라이언트 인증서를 저장했습니다</string>
     <string name="client_certificate_removed">클라이언트 인증서를 제거했습니다</string>
     <string name="client_certificate_conflict">인증서가 다른 곳에서 변경되었습니다. 이 화면을 다시 열어 최신 인증서를 편집하세요.</string>
@@ -3837,7 +3837,7 @@
     <!-- Opens the certificate chooser of the operating system. -->
     <string name="client_certificate_system_choose">기기에서 선택</string>
     <string name="client_certificate_system_choose_text">이 기기에 설치된 인증서</string>
-    <string name="client_certificate_system_note">Keyguard는 이 서버에 연결할 때 이 인증서를 제시합니다. 개인 키는 이 기기의 인증서 저장소에 그대로 남습니다.</string>
+    <string name="client_certificate_system_note">KeyVault는 이 서버에 연결할 때 이 인증서를 제시합니다. 개인 키는 이 기기의 인증서 저장소에 그대로 남습니다.</string>
     <!-- Status of a certificate that was removed from the operating system. -->
     <string name="client_certificate_system_missing">이 기기에서 사용할 수 없음</string>
     <string name="client_certificate_system_missing_note">이 인증서를 이 기기에서 더 이상 사용할 수 없습니다. 다시 선택하세요.</string>
@@ -3846,7 +3846,7 @@
     <!-- Compact counts. %1$s is an already localized number with at most one decimal place. -->
     <string name="passkey_hybrid_title">다른 기기에서 패스키 사용</string>
     <string name="passkey_hybrid_intro_title">근처 컴퓨터에서 로그인</string>
-    <string name="passkey_hybrid_intro_text">다른 기기의 브라우저에서 로그인하거나 패스키를 만드세요. 그 기기에는 Keyguard를 설치하지 않아도 됩니다.</string>
+    <string name="passkey_hybrid_intro_text">다른 기기의 브라우저에서 로그인하거나 패스키를 만드세요. 그 기기에는 KeyVault를 설치하지 않아도 됩니다.</string>
     <string name="passkey_hybrid_step_1_title">다른 기기 선택</string>
     <string name="passkey_hybrid_step_1_text">컴퓨터의 패스키 창에서 ‘다른 기기 사용’을 선택하세요.</string>
     <string name="passkey_hybrid_step_2_title">QR 코드 스캔</string>
@@ -3893,7 +3893,7 @@
     <string name="passkey_hybrid_error_connection_title">연결이 종료되었습니다</string>
     <string name="passkey_hybrid_error_connection">양쪽 기기의 인터넷 연결과 Bluetooth를 확인한 뒤 새 QR 코드를 스캔하세요.</string>
     <string name="app_link_hero_title">기기 간 동기화</string>
-    <string name="app_link_hero_text">기기에서 Keyguard를 연결하면 이메일 포워딩 서비스, 단어 목록 같은 앱 설정이 기기 간에 동기화됩니다.</string>
+    <string name="app_link_hero_text">기기에서 KeyVault를 연결하면 이메일 포워딩 서비스, 단어 목록 같은 앱 설정이 기기 간에 동기화됩니다.</string>
     <string name="app_link_premium_note">기기를 연결하려면 프리미엄을 구매하거나 릴레이 서버를 직접 호스팅하세요.</string>
     <string name="app_link_link_device_title">기기 연결</string>
     <string name="app_link_link_device_text">여기에 코드를 표시하거나 다른 기기의 코드를 스캔하세요.</string>
@@ -3933,7 +3933,7 @@
     <string name="app_link_removed_relink_text">이 기기는 제거되었습니다. 다시 연결하려면 이 기기의 연결을 해제한 다음 다시 연결하세요.</string>
     <string name="app_link_authority_password_title">앱 비밀번호 입력</string>
     <string name="app_link_connection_title">릴레이 서버</string>
-    <string name="app_link_connection_default_relay">Keyguard 릴레이</string>
+    <string name="app_link_connection_default_relay">KeyVault 릴레이</string>
     <string name="app_link_connection_lan_off">로컬 네트워크 꺼짐</string>
     <string name="app_link_connection_relay_url_label">릴레이 URL</string>
     <string name="app_link_connection_relay_url_hint">기본 릴레이를 사용하려면 릴레이 URL을 비워 두세요. 사용자 지정 URL은 wss:// 또는 https://로 시작합니다.</string>
@@ -3952,7 +3952,7 @@
     <string name="app_link_status_relay_connecting">릴레이에 연결하는 중</string>
     <string name="app_link_status_relay_connected">릴레이에 연결됨</string>
     <string name="app_link_status_relay_failed">릴레이에 연결할 수 없습니다</string>
-    <string name="app_link_status_relay_incompatible">릴레이가 이 버전의 Keyguard를 지원하지 않습니다</string>
+    <string name="app_link_status_relay_incompatible">릴레이가 이 버전의 KeyVault를 지원하지 않습니다</string>
     <string name="app_link_status_relay_storage_active">릴레이 저장소 켜짐</string>
     <string name="app_link_status_relay_storage_unsupported">릴레이가 릴레이 저장소를 지원하지 않습니다</string>
     <string name="app_link_status_relay_storage_starting">릴레이 저장소를 켜는 중…</string>
@@ -3962,7 +3962,7 @@
     <string name="app_link_how_pair_title">페어링</string>
     <string name="app_link_how_pair_text">한 기기에 코드를 표시하고 다른 기기로 스캔하세요. 그런 다음 두 기기에 같은 6자리 숫자가 표시되는지 확인하세요.</string>
     <string name="app_link_how_sync_title">동기화</string>
-    <string name="app_link_how_sync_text">두 기기에서 Keyguard가 열려 있고 잠금 해제된 동안, 또는 릴레이 저장소를 통해 동기화됩니다. 각 기기에서 동기화할 항목을 선택하며, 꺼 둔 항목은 해당 기기에만 남습니다.</string>
+    <string name="app_link_how_sync_text">두 기기에서 KeyVault가 열려 있고 잠금 해제된 동안, 또는 릴레이 저장소를 통해 동기화됩니다. 각 기기에서 동기화할 항목을 선택하며, 꺼 둔 항목은 해당 기기에만 남습니다.</string>
     <string name="app_link_how_privacy_title">개인정보 보호</string>
     <string name="app_link_how_privacy_text">모든 내용은 종단간 암호화되므로 사용자의 기기만 읽을 수 있습니다.</string>
     <string name="app_link_how_security_title">보안</string>
@@ -3971,7 +3971,7 @@
     <string name="app_link_pairing_method_scan_text">카메라를 사용하거나 코드를 텍스트로 붙여넣으세요.</string>
     <string name="app_link_pairing_method_show_title">코드 표시</string>
     <string name="app_link_pairing_method_show_text">다른 기기가 카메라로 스캔합니다.</string>
-    <string name="app_link_pairing_as"><xliff:g id="device" example="Pixel 9">%1$s</xliff:g> 이름으로 <xliff:g id="relay" example="Keyguard relay">%2$s</xliff:g> 경유 페어링 중</string>
+    <string name="app_link_pairing_as"><xliff:g id="device" example="Pixel 9">%1$s</xliff:g> 이름으로 <xliff:g id="relay" example="KeyVault relay">%2$s</xliff:g> 경유 페어링 중</string>
     <string name="app_link_pairing_starting_text">준비하는 중…</string>
     <string name="app_link_pairing_show_code_text">다른 기기로 이 코드를 스캔하거나 그 기기에 복사하세요.</string>
     <string name="app_link_pairing_code_sensitive_note">이 코드는 본인의 기기에만 보여 주세요. 각 기기는 참여하기 전에 사용자가 승인합니다.</string>
@@ -3998,11 +3998,11 @@
     <string name="app_link_pairing_error_expired">코드가 만료되었습니다.</string>
     <string name="app_link_pairing_error_rejected">다른 기기가 페어링을 거부했습니다.</string>
     <string name="app_link_pairing_error_mismatch">숫자가 일치하지 않았습니다. 공유된 데이터는 없습니다.</string>
-    <string name="app_link_pairing_error_update_required">이 기기에서 Keyguard를 업데이트한 다음 다시 페어링하세요.</string>
-    <string name="app_link_pairing_error_peer_update_required">다른 기기에서 Keyguard를 업데이트한 다음 다시 페어링하세요.</string>
+    <string name="app_link_pairing_error_update_required">이 기기에서 KeyVault를 업데이트한 다음 다시 페어링하세요.</string>
+    <string name="app_link_pairing_error_peer_update_required">다른 기기에서 KeyVault를 업데이트한 다음 다시 페어링하세요.</string>
     <string name="app_link_pairing_error_network">기기끼리 서로 연결할 수 없었습니다.</string>
     <string name="app_link_pairing_error_cancelled">페어링이 취소되었습니다.</string>
-    <string name="app_link_pairing_error_invalid_code">Keyguard 페어링 코드가 아닙니다.</string>
+    <string name="app_link_pairing_error_invalid_code">KeyVault 페어링 코드가 아닙니다.</string>
     <string name="app_link_pairing_error_wrong_kind">이 코드는 다른 종류의 페어링용입니다. 두 기기에서 같은 옵션을 사용하세요.</string>
     <string name="app_link_pairing_error_already_linked">두 기기 모두 다른 기기와 연결되어 있습니다. 먼저 한 기기의 연결을 해제하세요.</string>
     <string name="app_link_pairing_error_linked_together">이 기기들은 이미 서로 연결되어 있습니다.</string>
@@ -4018,30 +4018,30 @@
     <string name="app_link_alert_removed_with_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> 기기는 해당 기기를 추가한 기기와 함께 제거되었습니다.</string>
     <string name="app_link_alert_left_text"><xliff:g id="device" example="Phone">%1$s</xliff:g> 기기가 연결을 해제했습니다.</string>
     <!-- Temporary browser access and one-time web transfers. The phone displays the digits. -->
-    <string name="vault_share_password_safety_note">앱 비밀번호는 이 기기의 Keyguard에서만 입력하세요.</string>
+    <string name="vault_share_password_safety_note">앱 비밀번호는 이 기기의 KeyVault에서만 입력하세요.</string>
     <string name="vault_share_confirm_button">예, 계속</string>
     <string name="vault_share_cancel_button">아니요, 취소</string>
     <string name="vault_share_time_remaining"><xliff:g id="time" example="2:59">%1$s</xliff:g> 남음</string>
     <string name="vault_share_encryption_title">종단 간 암호화됨</string>
     <string name="vault_share_verify_step_title">연결 확인</string>
-    <string name="vault_share_relay_note">Keyguard 릴레이를 통해 연결</string>
+    <string name="vault_share_relay_note">KeyVault 릴레이를 통해 연결</string>
     <!-- Share with a browser. The phone reviews each login request, even during timed access. -->
     <string name="phone_share_title">브라우저와 공유</string>
     <string name="phone_share_scan_title">휴대폰에서 로그인 항목 자동 완성</string>
-    <string name="phone_share_intro_text">Keyguard 확장 프로그램을 일시적으로 연결합니다. 자동 완성할 때마다 휴대폰에서 승인합니다.</string>
-    <string name="phone_share_scan_step_title">Keyguard 확장 프로그램 열기</string>
+    <string name="phone_share_intro_text">KeyVault 확장 프로그램을 일시적으로 연결합니다. 자동 완성할 때마다 휴대폰에서 승인합니다.</string>
+    <string name="phone_share_scan_step_title">KeyVault 확장 프로그램 열기</string>
     <string name="phone_share_scan_text">신뢰하는 컴퓨터에서 “<xliff:g id="action" example="Use phone">%1$s</xliff:g>”을(를) 선택하고, 메시지가 표시되면 “<xliff:g id="show" example="Show QR code">%2$s</xliff:g>”을(를) 선택하세요.</string>
     <string name="phone_share_check_step_title">QR 코드 확인</string>
     <string name="phone_share_verify_step_text">QR 코드를 스캔하고 6자리 숫자를 확장 프로그램에 입력한 다음 휴대폰에서 확인하세요.</string>
     <string name="phone_share_scanned_verify_step_text">6자리 숫자를 확장 프로그램에 입력한 다음 휴대폰에서 확인하세요.</string>
     <string name="phone_share_fill_step_text">로그인 페이지에서 자동 완성을 요청하세요. 휴대폰에서 주소를 확인하고 로그인 항목을 선택하세요.</string>
-    <string name="phone_share_encryption_text">Keyguard 릴레이는 로그인 정보를 읽을 수 없습니다. 접근이 끝난 후에도 브라우저가 비밀번호를 보관할 수 있습니다.</string>
-    <string name="phone_share_scan_warning">Keyguard 확장 프로그램의 코드만 스캔하세요. 웹사이트나 메시지에 있는 코드는 절대 사용하지 마세요.</string>
-    <string name="phone_share_code_title">이 숫자를 Keyguard 확장 프로그램에 입력하세요.</string>
+    <string name="phone_share_encryption_text">KeyVault 릴레이는 로그인 정보를 읽을 수 없습니다. 접근이 끝난 후에도 브라우저가 비밀번호를 보관할 수 있습니다.</string>
+    <string name="phone_share_scan_warning">KeyVault 확장 프로그램의 코드만 스캔하세요. 웹사이트나 메시지에 있는 코드는 절대 사용하지 마세요.</string>
+    <string name="phone_share_code_title">이 숫자를 KeyVault 확장 프로그램에 입력하세요.</string>
     <string name="phone_share_confirm_title">확장 프로그램이 입력한 코드를 수락했나요?</string>
     <string name="phone_share_ready_title">요청 받을 준비 완료</string>
-    <string name="phone_share_ready_text">이 화면을 열어 두세요. 로그인 페이지에서 Keyguard 확장 프로그램에 휴대폰에서 자동 완성하도록 요청하세요.</string>
-    <string name="phone_share_ready_background_text">로그인 페이지에서 Keyguard 확장 프로그램에 휴대폰에서 자동 완성하도록 요청하세요. 각 요청을 검토하려면 알림을 탭하세요. 보관함을 잠그면 접근이 종료됩니다.</string>
+    <string name="phone_share_ready_text">이 화면을 열어 두세요. 로그인 페이지에서 KeyVault 확장 프로그램에 휴대폰에서 자동 완성하도록 요청하세요.</string>
+    <string name="phone_share_ready_background_text">로그인 페이지에서 KeyVault 확장 프로그램에 휴대폰에서 자동 완성하도록 요청하세요. 각 요청을 검토하려면 알림을 탭하세요. 보관함을 잠그면 접근이 종료됩니다.</string>
     <string name="phone_share_fill">휴대폰에서 자동 완성</string>
     <string name="phone_share_origin_warning">브라우저 주소 표시줄의 주소를 확인하세요. 휴대폰은 확장 프로그램이 보고한 주소를 확인할 수 없습니다.</string>
     <string name="phone_share_choose_login_title">로그인 항목 선택</string>
@@ -4059,7 +4059,7 @@
     <!-- Send to web. Send is a one-time action here, separate from Bitwarden Send. -->
     <string name="web_share_title">웹으로 보내기</string>
     <string name="web_share_scan_title">브라우저로 항목 보내기</string>
-    <string name="web_share_intro_text">선택한 필드와 첨부 파일의 일회용 사본을 공유합니다. 컴퓨터에 Keyguard를 설치할 필요가 없습니다.</string>
+    <string name="web_share_intro_text">선택한 필드와 첨부 파일의 일회용 사본을 공유합니다. 컴퓨터에 KeyVault를 설치할 필요가 없습니다.</string>
     <string name="web_share_scan_step_title">받는 페이지 열기</string>
     <string name="web_share_address_step_title">주소 확인</string>
     <string name="web_share_verify_step_text">QR 코드를 스캔하고 휴대폰에 표시된 6자리 숫자를 페이지에 입력한 다음 휴대폰에서 확인하세요.</string>
@@ -4067,10 +4067,10 @@
     <string name="web_share_send_step_title">검토 후 보내기</string>
     <string name="web_share_send_step_text">항목 하나를 선택하고 공유할 필드와 첨부 파일을 검토한 다음 “한 번 보내기”를 탭하세요.</string>
     <string name="web_share_selected_step_text">선택한 내용을 검토하고 “한 번 보내기”를 탭하세요.</string>
-    <string name="web_share_encryption_text">휴대폰이 선택한 내용을 암호화하고 브라우저 탭이 이를 복호화합니다. Keyguard 릴레이는 내용을 읽을 수 없습니다.</string>
-    <string name="web_share_scan_text">신뢰하는 컴퓨터에서 <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 주소를 열고 QR 코드를 표시하세요.</string>
-    <string name="web_share_code_title"><xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 페이지에 이 6자리 숫자를 입력하세요.</string>
-    <string name="web_share_confirm_title"><xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 페이지에서 코드를 수락했나요?</string>
+    <string name="web_share_encryption_text">휴대폰이 선택한 내용을 암호화하고 브라우저 탭이 이를 복호화합니다. KeyVault 릴레이는 내용을 읽을 수 없습니다.</string>
+    <string name="web_share_scan_text">신뢰하는 컴퓨터에서 <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 주소를 열고 QR 코드를 표시하세요.</string>
+    <string name="web_share_code_title"><xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 페이지에 이 6자리 숫자를 입력하세요.</string>
+    <string name="web_share_confirm_title"><xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 페이지에서 코드를 수락했나요?</string>
     <string name="web_share_pick_text">항목 하나를 선택하세요. 보낼 필드와 첨부 파일은 다음 단계에서 정합니다.</string>
     <string name="web_share_search_placeholder">항목 검색</string>
     <string name="web_share_unlock_text">이 항목에서 공유할 내용을 선택하려면 본인 확인을 하세요.</string>
@@ -4085,9 +4085,9 @@
     <string name="web_share_empty_note">필드나 첨부 파일을 하나 이상 선택하세요.</string>
     <string name="web_share_selection_summary"><xliff:g id="fields" example="2 fields">%1$s</xliff:g> · <xliff:g id="attachments" example="1 attachment">%2$s</xliff:g></string>
     <string name="web_share_size_estimate">예상 파일 크기 · <xliff:g id="size" example="2.5 MiB">%1$s</xliff:g></string>
-    <string name="web_share_size_warning">파일이 <xliff:g id="size" example="10 MiB">%1$s</xliff:g>을(를) 초과할 수 있습니다. Keyguard는 보내기 전에 실제 크기를 확인합니다.</string>
+    <string name="web_share_size_warning">파일이 <xliff:g id="size" example="10 MiB">%1$s</xliff:g>을(를) 초과할 수 있습니다. KeyVault는 보내기 전에 실제 크기를 확인합니다.</string>
     <string name="web_share_review_title">선택한 내용 검토</string>
-    <string name="web_share_review_warning">주소 표시줄에 <xliff:g id="address" example="keyguard.dev/receive/">%1$s</xliff:g> 주소가 표시되는지 확인하세요.</string>
+    <string name="web_share_review_warning">주소 표시줄에 <xliff:g id="address" example="keyvault.mahdiwafy.my.id/receive/">%1$s</xliff:g> 주소가 표시되는지 확인하세요.</string>
     <string name="web_share_copy_note">브라우저는 보낸 모든 내용의 사본을 보관할 수 있습니다.</string>
     <string name="web_share_send_button">한 번 보내기</string>
     <string name="web_share_background_button">백그라운드에서 계속</string>
@@ -4106,23 +4106,23 @@
     <string name="web_share_uncertain_text">항목이 도착했을 수 있습니다. 다시 시도하기 전에 브라우저를 확인하세요.</string>
     <!-- Browser extension: the name and description in the browser's extension list -->
     <!-- Only the desktop app can fill one-time passwords and payment cards. -->
-    <string name="browser_extension_description">Keyguard 데스크톱 앱에서 로그인 항목, 일회용 비밀번호, 결제 카드를 자동 완성합니다.</string>
+    <string name="browser_extension_description">KeyVault 데스크톱 앱에서 로그인 항목, 일회용 비밀번호, 결제 카드를 자동 완성합니다.</string>
     <!-- Browser extension. The toolbar popup, form suggestions and setup tab connect to a phone temporarily. -->
-    <string name="browser_extension_phone_setup_title">이 브라우저에서 Keyguard 사용</string>
-    <string name="browser_extension_phone_setup_text">데스크톱 앱과 페어링하거나 Keyguard 릴레이를 통해 휴대폰을 일시적으로 연결하세요.</string>
+    <string name="browser_extension_phone_setup_title">이 브라우저에서 KeyVault 사용</string>
+    <string name="browser_extension_phone_setup_text">데스크톱 앱과 페어링하거나 KeyVault 릴레이를 통해 휴대폰을 일시적으로 연결하세요.</string>
     <string name="browser_extension_phone_use_button">휴대폰 사용</string>
     <string name="browser_extension_phone_show_qr_button">QR 코드 표시</string>
-    <string name="browser_extension_phone_inline_setup_text">Keyguard 탭이 열립니다. 휴대폰으로 그 탭의 QR 코드를 스캔한 다음 이 페이지로 돌아오세요.</string>
+    <string name="browser_extension_phone_inline_setup_text">KeyVault 탭이 열립니다. 휴대폰으로 그 탭의 QR 코드를 스캔한 다음 이 페이지로 돌아오세요.</string>
     <string name="browser_extension_phone_connecting_title">휴대폰에 연결 중…</string>
     <string name="browser_extension_phone_scan_title">휴대폰으로 스캔</string>
-    <string name="browser_extension_phone_scan_text">휴대폰의 Keyguard에서 보관함의 QR 스캐너를 열고 이 코드를 스캔하세요.</string>
-    <string name="browser_extension_phone_scan_warning">신뢰하는 컴퓨터에서만 Keyguard 확장 프로그램을 사용하세요. 웹사이트나 메시지에 있는 코드는 절대 스캔하지 마세요. 접근이 끝난 후에도 브라우저가 비밀번호를 보관할 수 있습니다.</string>
+    <string name="browser_extension_phone_scan_text">휴대폰의 KeyVault에서 보관함의 QR 스캐너를 열고 이 코드를 스캔하세요.</string>
+    <string name="browser_extension_phone_scan_warning">신뢰하는 컴퓨터에서만 KeyVault 확장 프로그램을 사용하세요. 웹사이트나 메시지에 있는 코드는 절대 스캔하지 마세요. 접근이 끝난 후에도 브라우저가 비밀번호를 보관할 수 있습니다.</string>
     <string name="browser_extension_phone_code_title">휴대폰에 표시된 6자리 숫자를 입력하세요.</string>
     <string name="browser_extension_phone_confirm_title">휴대폰에서 연결을 확인하세요.</string>
-    <string name="browser_extension_phone_confirm_text">코드가 수락되었습니다. 휴대폰의 Keyguard에서 연결을 확인하세요.</string>
+    <string name="browser_extension_phone_confirm_text">코드가 수락되었습니다. 휴대폰의 KeyVault에서 연결을 확인하세요.</string>
     <string name="browser_extension_phone_connected_title">휴대폰 연결됨</string>
-    <string name="browser_extension_phone_connected_text">로그인 페이지로 돌아가세요. 제안 목록이나 Keyguard 도구 모음 팝업에서 휴대폰에서 자동 완성을 선택하세요.</string>
-    <string name="browser_extension_phone_close_tab_note">휴대폰에서 Keyguard를 열어 두세요. 이 탭을 닫아도 연결은 유지됩니다.</string>
+    <string name="browser_extension_phone_connected_text">로그인 페이지로 돌아가세요. 제안 목록이나 KeyVault 도구 모음 팝업에서 휴대폰에서 자동 완성을 선택하세요.</string>
+    <string name="browser_extension_phone_close_tab_note">휴대폰에서 KeyVault를 열어 두세요. 이 탭을 닫아도 연결은 유지됩니다.</string>
     <string name="browser_extension_phone_close_tab_button">탭 닫기</string>
     <string name="browser_extension_phone_url_note">자동 완성을 요청하면 휴대폰이 전체 페이지 주소를 받습니다.</string>
     <string name="browser_extension_phone_fill_site_text"><xliff:g id="site" example="https://example.com">%1$s</xliff:g>에서 로그인 항목 자동 완성</string>
@@ -4134,7 +4134,7 @@
     <string name="browser_extension_phone_filled_title">로그인 항목 자동 완성됨</string>
     <string name="browser_extension_phone_fill_error">이 페이지를 자동 완성할 수 없습니다.</string>
     <string name="browser_extension_phone_failed_title">연결 실패</string>
-    <string name="browser_extension_phone_disconnected_text">다시 연결하려면 브라우저 도구 모음에서 Keyguard 확장 프로그램을 열고 휴대폰 사용을 다시 선택하세요.</string>
+    <string name="browser_extension_phone_disconnected_text">다시 연결하려면 브라우저 도구 모음에서 KeyVault 확장 프로그램을 열고 휴대폰 사용을 다시 선택하세요.</string>
     <string name="browser_extension_phone_new_code_button">새 코드</string>
     <!-- These countdowns describe different deadlines. The time is formatted as minutes and seconds. -->
     <string name="browser_extension_phone_code_timer">코드가 <xliff:g id="time" example="1:30">%1$s</xliff:g> 후 만료됨</string>
@@ -4142,66 +4142,66 @@
     <string name="browser_extension_phone_review_timer"><xliff:g id="time" example="1:30">%1$s</xliff:g> 안에 검토하세요</string>
     <string name="browser_extension_phone_access_timer">접근이 <xliff:g id="time" example="1:30">%1$s</xliff:g> 후 종료됨</string>
     <string name="browser_extension_connector_missing_title">커넥터가 설치되지 않음</string>
-    <string name="browser_extension_connector_missing_text">Keyguard 데스크톱 앱에서 설정 → 자동 완성 → 브라우저 확장 프로그램을 켜세요.</string>
-    <string name="browser_extension_app_unavailable_title">Keyguard가 실행 중이 아닙니다</string>
-    <string name="browser_extension_app_unavailable_text">Keyguard 데스크톱 앱을 여세요.</string>
+    <string name="browser_extension_connector_missing_text">KeyVault 데스크톱 앱에서 설정 → 자동 완성 → 브라우저 확장 프로그램을 켜세요.</string>
+    <string name="browser_extension_app_unavailable_title">KeyVault가 실행 중이 아닙니다</string>
+    <string name="browser_extension_app_unavailable_text">KeyVault 데스크톱 앱을 여세요.</string>
     <string name="browser_extension_integration_disabled_title">브라우저 확장 프로그램이 꺼져 있음</string>
-    <string name="browser_extension_integration_disabled_text">Keyguard 앱에서 설정 → 자동 완성 → 브라우저 확장 프로그램을 켜세요.</string>
+    <string name="browser_extension_integration_disabled_text">KeyVault 앱에서 설정 → 자동 완성 → 브라우저 확장 프로그램을 켜세요.</string>
     <string name="browser_extension_update_required_title">커넥터 업데이트 필요</string>
-    <string name="browser_extension_update_required_text">Keyguard 앱을 업데이트한 다음 여세요.</string>
-    <string name="browser_extension_extension_update_required_title">Keyguard 확장 프로그램 업데이트</string>
-    <string name="browser_extension_extension_update_required_text">Keyguard 앱이 더 이상 이 버전의 확장 프로그램을 지원하지 않습니다. 확장 프로그램을 업데이트하세요.</string>
-    <string name="browser_extension_app_update_required_title">Keyguard 앱 업데이트</string>
+    <string name="browser_extension_update_required_text">KeyVault 앱을 업데이트한 다음 여세요.</string>
+    <string name="browser_extension_extension_update_required_title">KeyVault 확장 프로그램 업데이트</string>
+    <string name="browser_extension_extension_update_required_text">KeyVault 앱이 더 이상 이 버전의 확장 프로그램을 지원하지 않습니다. 확장 프로그램을 업데이트하세요.</string>
+    <string name="browser_extension_app_update_required_title">KeyVault 앱 업데이트</string>
     <string name="browser_extension_app_update_required_text">데스크톱 앱이 브라우저 페어링 정보를 읽을 수 없습니다. 앱을 업데이트한 다음 다시 시도하면 기존 페어링을 계속 사용할 수 있습니다.</string>
     <string name="browser_extension_unverified_host_title">커넥터가 검증되지 않음</string>
-    <string name="browser_extension_unverified_host_text">Keyguard가 브라우저 커넥터를 거부했습니다. 앱에 포함된 커넥터가 아닙니다. Keyguard 앱을 열어 복구하세요.</string>
+    <string name="browser_extension_unverified_host_text">KeyVault가 브라우저 커넥터를 거부했습니다. 앱에 포함된 커넥터가 아닙니다. KeyVault 앱을 열어 복구하세요.</string>
     <string name="browser_extension_too_many_sessions_title">연결된 브라우저가 너무 많음</string>
-    <string name="browser_extension_too_many_sessions_text">다른 브라우저에서 Keyguard를 닫은 다음 다시 시도하세요.</string>
+    <string name="browser_extension_too_many_sessions_text">다른 브라우저에서 KeyVault를 닫은 다음 다시 시도하세요.</string>
     <string name="browser_extension_wasm_unavailable_title">WebAssembly가 차단됨</string>
-    <string name="browser_extension_wasm_unavailable_text">Keyguard는 암호화에 WebAssembly가 필요합니다. 브라우저 설정에서 이 확장 프로그램에 허용한 다음 브라우저를 다시 시작하세요.</string>
-    <string name="browser_extension_websocket_unavailable_title">Keyguard에 연결할 수 없음</string>
-    <string name="browser_extension_websocket_unavailable_text">Keyguard 데스크톱 앱을 열고 설정 → 자동 완성 → 브라우저 확장 프로그램에서 WebSocket으로 연결을 켜세요.</string>
-    <string name="browser_extension_not_paired_title">Keyguard와 페어링</string>
+    <string name="browser_extension_wasm_unavailable_text">KeyVault는 암호화에 WebAssembly가 필요합니다. 브라우저 설정에서 이 확장 프로그램에 허용한 다음 브라우저를 다시 시작하세요.</string>
+    <string name="browser_extension_websocket_unavailable_title">KeyVault에 연결할 수 없음</string>
+    <string name="browser_extension_websocket_unavailable_text">KeyVault 데스크톱 앱을 열고 설정 → 자동 완성 → 브라우저 확장 프로그램에서 WebSocket으로 연결을 켜세요.</string>
+    <string name="browser_extension_not_paired_title">KeyVault와 페어링</string>
     <string name="browser_extension_verify_pairing_title">브라우저 페어링 검증</string>
-    <string name="browser_extension_verify_pairing_code">이 브라우저에 대해 Keyguard에 같은 코드가 표시되나요?</string>
+    <string name="browser_extension_verify_pairing_code">이 브라우저에 대해 KeyVault에 같은 코드가 표시되나요?</string>
     <string name="browser_extension_verify_pairing_mismatch">코드가 일치하지 않았습니다. 검증이 중단되었습니다.</string>
-    <string name="browser_extension_not_paired_text">로그인 항목을 자동 완성하려면 이 브라우저를 Keyguard 데스크톱 앱과 페어링하세요.</string>
+    <string name="browser_extension_not_paired_text">로그인 항목을 자동 완성하려면 이 브라우저를 KeyVault 데스크톱 앱과 페어링하세요.</string>
     <string name="browser_extension_pair_button">페어링</string>
     <string name="browser_extension_pairing_code_title">코드 비교</string>
-    <string name="browser_extension_pairing_code_text">Keyguard에 페어링 요청이 표시됩니다. 같은 코드가 표시되는 경우에만 승인하세요.</string>
-    <string name="browser_extension_pairing_code_websocket_text">Keyguard에 페어링 요청이 표시됩니다. 같은 코드가 표시되나요?</string>
-    <string name="browser_extension_pairing_code_match_button">Keyguard에 이 코드가 표시됨</string>
+    <string name="browser_extension_pairing_code_text">KeyVault에 페어링 요청이 표시됩니다. 같은 코드가 표시되는 경우에만 승인하세요.</string>
+    <string name="browser_extension_pairing_code_websocket_text">KeyVault에 페어링 요청이 표시됩니다. 같은 코드가 표시되나요?</string>
+    <string name="browser_extension_pairing_code_match_button">KeyVault에 이 코드가 표시됨</string>
     <string name="browser_extension_pairing_code_mismatch_button">일치하지 않음</string>
     <string name="browser_extension_error_pairing_mismatch">코드가 일치하지 않았습니다. 이 브라우저는 페어링되지 않았습니다.</string>
-    <string name="browser_extension_key_mismatch_title">Keyguard의 키가 변경됨</string>
-    <string name="browser_extension_provisional_key_mismatch_text">연결 중에 Keyguard의 키가 변경되었습니다. 다시 시도하기 전에 올바른 앱이 실행 중인지 확인하세요.</string>
-    <string name="browser_extension_key_mismatch_text">응답한 앱이 이 브라우저와 페어링된 앱이 아닙니다. Keyguard를 다시 설치하거나 이 브라우저를 제거하지 않았다면 누군가 연결을 가로채고 있을 수 있습니다.</string>
+    <string name="browser_extension_key_mismatch_title">KeyVault의 키가 변경됨</string>
+    <string name="browser_extension_provisional_key_mismatch_text">연결 중에 KeyVault의 키가 변경되었습니다. 다시 시도하기 전에 올바른 앱이 실행 중인지 확인하세요.</string>
+    <string name="browser_extension_key_mismatch_text">응답한 앱이 이 브라우저와 페어링된 앱이 아닙니다. KeyVault를 다시 설치하거나 이 브라우저를 제거하지 않았다면 누군가 연결을 가로채고 있을 수 있습니다.</string>
     <string name="browser_extension_pair_again_button">다시 페어링</string>
     <string name="browser_extension_locked_text">보관함이 잠겨 있습니다. 로그인 항목을 자동 완성하려면 잠금을 해제하세요.</string>
-    <string name="browser_extension_unlock_pending_text">Keyguard 앱에서 보관함 잠금을 해제하세요.</string>
-    <string name="browser_extension_page_unsupported_text">Keyguard가 이 페이지에서는 자동 완성할 수 없습니다.</string>
-    <string name="browser_extension_site_blocked_text">이 사이트는 차단된 URI와 일치합니다. Keyguard가 여기서는 자동 완성하지 않습니다.</string>
+    <string name="browser_extension_unlock_pending_text">KeyVault 앱에서 보관함 잠금을 해제하세요.</string>
+    <string name="browser_extension_page_unsupported_text">KeyVault가 이 페이지에서는 자동 완성할 수 없습니다.</string>
+    <string name="browser_extension_site_blocked_text">이 사이트는 차단된 URI와 일치합니다. KeyVault가 여기서는 자동 완성하지 않습니다.</string>
     <string name="browser_extension_fill_button">자동 완성</string>
     <string name="browser_extension_open_new_tab">새 탭에서 열기</string>
     <string name="browser_extension_more_links">더 보기</string>
-    <string name="browser_extension_no_favorites">Keyguard에서 웹 주소가 있는 로그인 항목을 즐겨찾기로 표시하면 여기에 나타납니다.</string>
+    <string name="browser_extension_no_favorites">KeyVault에서 웹 주소가 있는 로그인 항목을 즐겨찾기로 표시하면 여기에 나타납니다.</string>
     <!-- Browser extension: goes back from an item's details to the list in a narrow popup -->
     <string name="browser_extension_back">뒤로</string>
-    <string name="browser_extension_error_user_denied">Keyguard에서 거부됨.</string>
-    <string name="browser_extension_error_approval_timeout">Keyguard에서 요청 시간이 초과되었습니다.</string>
+    <string name="browser_extension_error_user_denied">KeyVault에서 거부됨.</string>
+    <string name="browser_extension_error_approval_timeout">KeyVault에서 요청 시간이 초과되었습니다.</string>
     <string name="browser_extension_error_vault_locked">보관함이 잠겨 있습니다.</string>
-    <string name="browser_extension_error_not_supported">이 버전의 Keyguard는 이 기능을 지원하지 않습니다.</string>
-    <string name="browser_extension_error_not_allowed">Keyguard가 요청을 거부했습니다.</string>
-    <string name="browser_extension_error_busy">Keyguard가 사용 중입니다. 다시 시도하세요.</string>
+    <string name="browser_extension_error_not_supported">이 버전의 KeyVault는 이 기능을 지원하지 않습니다.</string>
+    <string name="browser_extension_error_not_allowed">KeyVault가 요청을 거부했습니다.</string>
+    <string name="browser_extension_error_busy">KeyVault가 사용 중입니다. 다시 시도하세요.</string>
     <string name="browser_extension_key_exchange">연결 보안 · %1$s</string>
-    <string name="browser_extension_suite_error_text">암호화 방식에 합의하지 못했습니다. Keyguard와 확장 프로그램이 모두 최신인지 확인한 다음 다시 시도하세요.</string>
-    <string name="browser_extension_error_disconnected">Keyguard와의 연결이 끊어졌습니다.</string>
-    <string name="browser_extension_pair_locked_text">앱에서 Keyguard 잠금을 해제한 다음 페어링하세요.</string>
+    <string name="browser_extension_suite_error_text">암호화 방식에 합의하지 못했습니다. KeyVault와 확장 프로그램이 모두 최신인지 확인한 다음 다시 시도하세요.</string>
+    <string name="browser_extension_error_disconnected">KeyVault와의 연결이 끊어졌습니다.</string>
+    <string name="browser_extension_pair_locked_text">앱에서 KeyVault 잠금을 해제한 다음 페어링하세요.</string>
     <string name="browser_extension_unconfirmed_title">이 브라우저 확인</string>
-    <string name="browser_extension_unconfirmed_text">Keyguard는 시작될 때마다 이 브라우저의 확인을 요청합니다.</string>
+    <string name="browser_extension_unconfirmed_text">KeyVault는 시작될 때마다 이 브라우저의 확인을 요청합니다.</string>
     <string name="browser_extension_confirm_button">확인</string>
-    <string name="browser_extension_confirm_code_text">Keyguard에 확인 요청이 표시됩니다. 같은 코드가 표시되는 경우에만 승인하세요.</string>
-    <string name="browser_extension_error_unauthorized">먼저 Keyguard 팝업에서 이 브라우저를 확인하세요.</string>
+    <string name="browser_extension_confirm_code_text">KeyVault에 확인 요청이 표시됩니다. 같은 코드가 표시되는 경우에만 승인하세요.</string>
+    <string name="browser_extension_error_unauthorized">먼저 KeyVault 팝업에서 이 브라우저를 확인하세요.</string>
     <!-- Browser extension: the description of the keyboard shortcut in the browser's shortcut settings -->
     <string name="browser_extension_command_fill_login">로그인 항목 자동 완성</string>
     <string name="browser_extension_alias_create">이메일 별칭 만들기</string>
@@ -4211,16 +4211,16 @@
     <string name="browser_extension_alias_recent">최근 이메일 별칭</string>
     <string name="browser_extension_alias_providers">이메일 별칭 제공업체</string>
     <string name="browser_extension_alias_empty">추가된 이메일 별칭 제공업체 없음</string>
-    <string name="browser_extension_alias_setup">Keyguard에서 생성기 메뉴를 열고 별칭 제공업체의 통합을 추가하세요.</string>
+    <string name="browser_extension_alias_setup">KeyVault에서 생성기 메뉴를 열고 별칭 제공업체의 통합을 추가하세요.</string>
     <string name="browser_extension_alias_private">비공개 창을 닫아도 이메일 별칭은 활성 상태로 유지됩니다.</string>
     <string name="browser_extension_alias_failure">생성 여부를 확인하지 못했습니다. 다른 별칭을 만들기 전에 별칭 제공업체를 확인하세요.</string>
     <string name="browser_extension_alias_copy">이메일 별칭 만들고 복사</string>
     <string name="browser_extension_alias_creating">이메일 별칭 만드는 중…</string>
     <string name="browser_extension_menu_generate_password">비밀번호 생성</string>
     <string name="browser_extension_show_all_items">모든 항목 표시</string>
-    <string name="browser_extension_filtered_logins_truncated">로드된 제안만 필터링됩니다. 모든 로그인 항목을 검색하려면 Keyguard를 여세요.</string>
-    <string name="browser_extension_suggestions_shown">Keyguard 제안이 표시되었습니다. 아래쪽 화살표 키를 눌러 탐색하세요.</string>
-    <string name="browser_extension_menu_available">Keyguard 자동 완성을 사용할 수 있습니다. 아래쪽 화살표 키를 눌러 메뉴를 여세요.</string>
+    <string name="browser_extension_filtered_logins_truncated">로드된 제안만 필터링됩니다. 모든 로그인 항목을 검색하려면 KeyVault를 여세요.</string>
+    <string name="browser_extension_suggestions_shown">KeyVault 제안이 표시되었습니다. 아래쪽 화살표 키를 눌러 탐색하세요.</string>
+    <string name="browser_extension_menu_available">KeyVault 자동 완성을 사용할 수 있습니다. 아래쪽 화살표 키를 눌러 메뉴를 여세요.</string>
     <string name="browser_extension_menu_fill_totp">일회용 비밀번호 자동 완성</string>
     <string name="browser_extension_menu_no_totp">일치하는 일회용 비밀번호 없음</string>
     <!-- Browser extension: the popup button and the inline menu row that open the app's window with a new login for the page -->
@@ -4229,13 +4229,13 @@
     <string name="browser_extension_last_used">마지막 사용</string>
     <!-- Browser extension: the popup searches the whole vault -->
     <string name="browser_extension_search_empty">로그인 항목을 찾을 수 없음</string>
-    <!-- Browser extension: marks a search result whose URIs don’t match the page; Keyguard asks before it fills it -->
+    <!-- Browser extension: marks a search result whose URIs don’t match the page; KeyVault asks before it fills it -->
     <string name="browser_extension_search_unmatched">이 사이트용으로 저장되지 않음</string>
-    <string name="browser_extension_save_title">이 로그인 항목을 Keyguard에 저장할까요?</string>
+    <string name="browser_extension_save_title">이 로그인 항목을 KeyVault에 저장할까요?</string>
     <string name="browser_extension_save_not_now">나중에</string>
     <string name="browser_extension_save_never">이 사이트에서는 안 함</string>
     <!-- Browser extension options: the menu that the extension shows next to login and payment fields -->
-    <string name="browser_extension_options_inline_menu_title">양식 필드에 Keyguard 아이콘 표시</string>
+    <string name="browser_extension_options_inline_menu_title">양식 필드에 KeyVault 아이콘 표시</string>
     <string name="browser_extension_options_auto_menu_title">양식 필드에 포커스가 있을 때 자동 완성 제안 표시</string>
     <string name="browser_extension_options_filter_menu_title">입력하는 동안 제안 필터링</string>
     <!-- Browser extension options: a sign-in that asks for the username on one page and for the password on the next -->
@@ -4252,16 +4252,16 @@
     <string name="browser_extension_options_favorites_row_text">도구 모음 팝업의 로그인 항목 위에 즐겨찾는 사이트 행을 표시합니다.</string>
     <string name="browser_extension_identity_missing_title">브라우저 신원을 사용할 수 없음</string>
     <string name="browser_extension_identity_bad_pin">이 페어링을 읽을 수 없습니다. 다시 페어링을 선택하면 지워집니다. 다른 연결 방식에는 영향이 없습니다.</string>
-    <string name="browser_extension_identity_bad_key">이 확장 프로그램의 공유 키를 읽을 수 없습니다. 키를 재설정하면 모든 페어링이 제거됩니다. Keyguard에서도 해당 페어링을 제거한 다음 각 브라우저를 다시 페어링하세요.</string>
-    <string name="browser_extension_identity_missing_text">키를 재설정하면 두 연결 방식 모두에서 이 확장 프로그램의 양자 내성 페어링이 제거됩니다. Keyguard에서도 영향받는 페어링을 제거한 다음 코드를 다시 비교하세요.</string>
+    <string name="browser_extension_identity_bad_key">이 확장 프로그램의 공유 키를 읽을 수 없습니다. 키를 재설정하면 모든 페어링이 제거됩니다. KeyVault에서도 해당 페어링을 제거한 다음 각 브라우저를 다시 페어링하세요.</string>
+    <string name="browser_extension_identity_missing_text">키를 재설정하면 두 연결 방식 모두에서 이 확장 프로그램의 양자 내성 페어링이 제거됩니다. KeyVault에서도 영향받는 페어링을 제거한 다음 코드를 다시 비교하세요.</string>
     <string name="browser_extension_identity_conflict_title">브라우저 페어링 충돌</string>
-    <string name="browser_extension_identity_conflict_text">올바른 Keyguard가 실행 중인지 확인하세요. Keyguard에서 이 연결 방식의 이 브라우저 페어링을 제거한 다음 다시 시도하고 코드를 다시 비교하세요.</string>
-    <string name="browser_extension_identity_interrupted">브라우저 검증 중 연결이 닫혔습니다. Keyguard가 실행 중이며 최신인지 확인하세요. 계속 발생하면 Keyguard에서 브라우저 페어링을 확인하세요.</string>
+    <string name="browser_extension_identity_conflict_text">올바른 KeyVault가 실행 중인지 확인하세요. KeyVault에서 이 연결 방식의 이 브라우저 페어링을 제거한 다음 다시 시도하고 코드를 다시 비교하세요.</string>
+    <string name="browser_extension_identity_interrupted">브라우저 검증 중 연결이 닫혔습니다. KeyVault가 실행 중이며 최신인지 확인하세요. 계속 발생하면 KeyVault에서 브라우저 페어링을 확인하세요.</string>
     <string name="browser_extension_identity_other_native">브라우저 커넥터 페어링을 읽을 수 없습니다. 다시 페어링하면 해당 페어링만 지워집니다. WebSocket에는 영향이 없습니다.</string>
     <string name="browser_extension_identity_other_websocket">WebSocket 페어링을 읽을 수 없습니다. 다시 페어링하면 해당 페어링만 지워집니다. 브라우저 커넥터에는 영향이 없습니다.</string>
     <string name="browser_extension_identity_reset">키 재설정 및 페어링 제거</string>
-    <string name="browser_extension_identity_migrate">Keyguard 잠금을 해제하고 새 코드를 비교해 이 브라우저 연결을 검증하세요.</string>
-    <!-- Browser extension options: how the extension reaches the Keyguard app, a choice between the browser connector and WebSocket -->
+    <string name="browser_extension_identity_migrate">KeyVault 잠금을 해제하고 새 코드를 비교해 이 브라우저 연결을 검증하세요.</string>
+    <!-- Browser extension options: how the extension reaches the KeyVault app, a choice between the browser connector and WebSocket -->
     <string name="browser_extension_options_connection_title">연결</string>
     <string name="browser_extension_options_connection_native">브라우저 커넥터</string>
     <string name="browser_extension_options_connection_native_text">권장. 검증된 커넥터로 브라우저의 네이티브 메시징을 사용합니다.</string>
@@ -4280,23 +4280,23 @@
     <string name="browser_extension_site_access_missing_text">허용한 웹사이트로 제한됩니다. 다른 사이트에서는 인라인 메뉴와 저장 안내가 표시되지 않습니다.</string>
     <string name="browser_extension_site_access_popup_text">이 웹사이트에 접근 권한 없음</string>
     <!-- Browser extension popup: the hint of "No access to this website", why the access matters -->
-    <string name="browser_extension_site_access_popup_hint">Keyguard는 로그인 필드에 인라인 메뉴를 표시하고 새 로그인 항목 저장을 제안하려면 웹사이트에 접근할 수 있어야 합니다. 브라우저가 이 웹사이트에 대한 접근을 허용하지 않았습니다. 이 팝업에서의 자동 완성은 계속 작동합니다.</string>
+    <string name="browser_extension_site_access_popup_hint">KeyVault는 로그인 필드에 인라인 메뉴를 표시하고 새 로그인 항목 저장을 제안하려면 웹사이트에 접근할 수 있어야 합니다. 브라우저가 이 웹사이트에 대한 접근을 허용하지 않았습니다. 이 팝업에서의 자동 완성은 계속 작동합니다.</string>
     <string name="browser_extension_site_access_allow_all_button">모든 웹사이트에서 허용</string>
     <string name="browser_extension_site_access_allow_site_button">이 웹사이트만</string>
     <!-- Browser extension options: how to allow one website instead of all -->
-    <string name="browser_extension_site_access_guide">웹사이트 하나만 허용하려면 해당 웹사이트를 열고 브라우저의 확장 프로그램 메뉴에서 Keyguard를 선택하세요.</string>
-    <string name="browser_extension_error_no_form">Keyguard가 이 페이지에서 로그인 양식을 찾지 못했습니다.</string>
+    <string name="browser_extension_site_access_guide">웹사이트 하나만 허용하려면 해당 웹사이트를 열고 브라우저의 확장 프로그램 메뉴에서 KeyVault를 선택하세요.</string>
+    <string name="browser_extension_error_no_form">KeyVault가 이 페이지에서 로그인 양식을 찾지 못했습니다.</string>
     <string name="browser_extension_error_nothing_to_fill">이 로그인 항목에는 이 양식에 채울 내용이 없습니다.</string>
-    <string name="browser_extension_error_no_otp_field">Keyguard가 이 페이지에서 일회용 코드 필드를 찾지 못했습니다.</string>
-    <string name="browser_extension_error_not_editable">필드가 읽기 전용이라 Keyguard가 자동 완성하지 않았습니다.</string>
+    <string name="browser_extension_error_no_otp_field">KeyVault가 이 페이지에서 일회용 코드 필드를 찾지 못했습니다.</string>
+    <string name="browser_extension_error_not_editable">필드가 읽기 전용이라 KeyVault가 자동 완성하지 않았습니다.</string>
     <string name="browser_extension_error_field_opted_out">이 페이지가 비밀번호 관리자의 이 필드 자동 완성을 허용하지 않습니다.</string>
-    <string name="browser_extension_error_field_hidden">페이지가 필드를 숨기고 있어 Keyguard가 자동 완성하지 않았습니다.</string>
+    <string name="browser_extension_error_field_hidden">페이지가 필드를 숨기고 있어 KeyVault가 자동 완성하지 않았습니다.</string>
     <string name="browser_extension_error_field_off_screen">필드가 화면 밖에 있습니다. 필드로 스크롤한 다음 다시 시도하세요.</string>
-    <string name="browser_extension_error_field_covered">페이지의 다른 요소가 필드를 가리고 있어 Keyguard가 자동 완성하지 않았습니다.</string>
-    <string name="browser_extension_error_popup_covered">페이지가 Keyguard를 가리고 있습니다. 페이지에서 열린 항목을 닫은 다음 다시 시도하세요.</string>
-    <string name="browser_extension_error_popup_unavailable">브라우저 도구 모음이나 확장 프로그램 메뉴에서 Keyguard를 여세요.</string>
+    <string name="browser_extension_error_field_covered">페이지의 다른 요소가 필드를 가리고 있어 KeyVault가 자동 완성하지 않았습니다.</string>
+    <string name="browser_extension_error_popup_covered">페이지가 KeyVault를 가리고 있습니다. 페이지에서 열린 항목을 닫은 다음 다시 시도하세요.</string>
+    <string name="browser_extension_error_popup_unavailable">브라우저 도구 모음이나 확장 프로그램 메뉴에서 KeyVault를 여세요.</string>
     <string name="browser_extension_error_frame_hidden">페이지가 이 필드가 있는 프레임을 숨기거나 가리고 있습니다.</string>
-    <string name="browser_extension_error_frame_unchecked">Keyguard가 이 프레임 주변의 페이지를 확인하지 못해 자동 완성하지 않았습니다.</string>
+    <string name="browser_extension_error_frame_unchecked">KeyVault가 이 프레임 주변의 페이지를 확인하지 못해 자동 완성하지 않았습니다.</string>
     <string name="browser_extension_error_page_changed">페이지가 변경되었습니다. 다시 시도하세요.</string>
     <!-- Browser extension: the integration in the app's settings and request log -->
     <string name="browser_extension_title">브라우저 확장 프로그램</string>
@@ -4324,18 +4324,18 @@
     <string name="browser_extension_pairing_conflict">저장된 브라우저 신원이 서로 일치하지 않습니다. 이 페어링을 제거하고 코드를 다시 비교하세요.</string>
     <string name="browser_extension_pairing_pending">검증이 완료되지 않았습니다. 같은 브라우저에서 코드를 다시 비교하세요. 키를 재설정했다면 먼저 이 페어링을 제거하세요.</string>
     <string name="browser_extension_approval_pair_title">브라우저 페어링</string>
-    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g>이(가) Keyguard와 페어링하려고 합니다.</string>
-    <string name="browser_extension_approval_pair_message_unknown_app">브라우저가 Keyguard와 페어링하려고 합니다.</string>
+    <string name="browser_extension_approval_pair_message_known_app"><xliff:g id="who" example="Google Chrome">%1$s</xliff:g>이(가) KeyVault와 페어링하려고 합니다.</string>
+    <string name="browser_extension_approval_pair_message_unknown_app">브라우저가 KeyVault와 페어링하려고 합니다.</string>
     <string name="browser_extension_approval_pair_code_note">브라우저에 같은 코드가 표시되는 경우에만 승인하세요.</string>
     <string name="browser_extension_approval_pair_name_label">브라우저 이름</string>
     <string name="browser_extension_approval_authorize_title">브라우저 확인</string>
-    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g>이(가) 다시 시작되어 Keyguard를 사용하려고 합니다.</string>
-    <string name="browser_extension_approval_authorize_message_unknown_app">페어링된 브라우저가 다시 시작되어 Keyguard를 사용하려고 합니다.</string>
-    <string name="browser_extension_approval_unverified">검증되지 않은 커넥터: Keyguard가 연결된 프로그램을 확인할 수 없습니다.</string>
+    <string name="browser_extension_approval_authorize_message_known_app"><xliff:g id="who" example="Chrome on the laptop">%1$s</xliff:g>이(가) 다시 시작되어 KeyVault를 사용하려고 합니다.</string>
+    <string name="browser_extension_approval_authorize_message_unknown_app">페어링된 브라우저가 다시 시작되어 KeyVault를 사용하려고 합니다.</string>
+    <string name="browser_extension_approval_unverified">검증되지 않은 커넥터: KeyVault가 연결된 프로그램을 확인할 수 없습니다.</string>
     <!-- Browser extension: the prompt line for an extension that connected over WebSocket, without the browser connector -->
-    <string name="browser_extension_approval_websocket">WebSocket으로 연결됨. Keyguard가 브라우저를 검증할 수 없습니다.</string>
+    <string name="browser_extension_approval_websocket">WebSocket으로 연결됨. KeyVault가 브라우저를 검증할 수 없습니다.</string>
     <!-- Browser extension: Firefox gives each extension a random origin over WebSocket, and Safari one origin for all extensions, so the origin names no extension -->
-    <string name="browser_extension_approval_unidentified_extension">Keyguard가 확장 프로그램을 식별할 수 없습니다.</string>
+    <string name="browser_extension_approval_unidentified_extension">KeyVault가 확장 프로그램을 식별할 수 없습니다.</string>
     <string name="browser_extension_approval_origin">확장 프로그램: <xliff:g id="origin" example="chrome-extension://abcdefghijklmnop/">%1$s</xliff:g></string>
     <string name="browser_extension_approval_fill_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g>이(가) <xliff:g id="site" example="https://example.com">%2$s</xliff:g>에서 로그인 항목을 자동 완성하려고 합니다:</string>
     <string name="browser_extension_approval_identity_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g>이(가) <xliff:g id="site" example="https://example.com">%2$s</xliff:g>에서 신원 정보를 자동 완성하려고 합니다.</string>
@@ -4349,7 +4349,7 @@
     <string name="browser_extension_more_cards">카드 더 보기</string>
     <string name="browser_extension_vault_search_empty">일치하는 카드나 로그인 항목 없음</string>
     <string name="browser_extension_identities">신원</string>
-    <string name="browser_extension_identities_text">HTTPS 페이지에서 이름, 연락처, 주소를 자동 완성합니다. 자동 완성할 때마다 Keyguard에서 승인하세요.</string>
+    <string name="browser_extension_identities_text">HTTPS 페이지에서 이름, 연락처, 주소를 자동 완성합니다. 자동 완성할 때마다 KeyVault에서 승인하세요.</string>
     <string name="browser_extension_identities_empty">이 양식에 사용할 수 있는 신원이 없습니다.</string>
     <string name="browser_extension_more_identities">신원 더 보기</string>
     <string name="browser_extension_identity_focus">자동 완성할 주소 또는 연락처 섹션의 필드에 포커스를 두세요.</string>
@@ -4360,8 +4360,8 @@
     <string name="browser_extension_gpg_keys_empty">사용할 수 있는 GPG 키가 없습니다.</string>
     <string name="browser_extension_card_incomplete">일부 결제 필드를 자동 완성하지 못했습니다. 결제하기 전에 양식을 확인하세요.</string>
     <string name="browser_extension_approval_totp_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g>이(가) <xliff:g id="site" example="https://example.com">%2$s</xliff:g>의 일회용 비밀번호를 요청합니다:</string>
-    <string name="browser_extension_approval_remember_note">Keyguard는 이 항목과 사이트(<xliff:g id="duration" example="1 hour">%1$s</xliff:g>)에 대한 이 승인을 기억합니다.</string>
-    <string name="browser_extension_approval_always_ask_note">Keyguard가 매번 묻습니다.</string>
+    <string name="browser_extension_approval_remember_note">KeyVault는 이 항목과 사이트(<xliff:g id="duration" example="1 hour">%1$s</xliff:g>)에 대한 이 승인을 기억합니다.</string>
+    <string name="browser_extension_approval_always_ask_note">KeyVault가 매번 묻습니다.</string>
     <string name="browser_extension_approval_reprompt_note">이 항목은 요청할 때마다 본인 확인이 필요합니다.</string>
     <string name="browser_extension_approval_top_site_note">이 사이트는 <xliff:g id="site" example="https://example.net">%1$s</xliff:g> 페이지에 삽입되어 있습니다.</string>
     <!-- Browser extension: the page that asks, when its host isn't the site that the prompt names -->
@@ -4383,8 +4383,8 @@
     <!-- Browser extension: the time left to pair over WebSocket, such as 4:59 or 42 (seconds) -->
     <string name="browser_extension_websocket_pair_open_text">페어링이 열려 있습니다. 남은 시간: <xliff:g id="time" example="4:59">%1$s</xliff:g></string>
     <string name="browser_extension_connectors_title">브라우저 커넥터</string>
-    <string name="browser_extension_connectors_note">Keyguard는 발견한 각 브라우저용 커넥터를 설치합니다. 커넥터를 제거하려면 해당 브라우저를 끄세요.</string>
-    <string name="browser_extension_connectors_flatpak_note">Snap으로 설치된 브라우저는 지원되지 않습니다. Flatpak 내에서 Keyguard는 네이티브 메시징 폴더가 보이는 각 브라우저용 커넥터를 설치합니다.</string>
+    <string name="browser_extension_connectors_note">KeyVault는 발견한 각 브라우저용 커넥터를 설치합니다. 커넥터를 제거하려면 해당 브라우저를 끄세요.</string>
+    <string name="browser_extension_connectors_flatpak_note">Snap으로 설치된 브라우저는 지원되지 않습니다. Flatpak 내에서 KeyVault는 네이티브 메시징 폴더가 보이는 각 브라우저용 커넥터를 설치합니다.</string>
     <string name="browser_extension_connectors_windows_note">Windows에서는 브라우저가 커넥터를 공유하므로 스위치 하나로 모두 적용됩니다.</string>
     <string name="browser_extension_connector_all_browsers">모든 브라우저</string>
     <string name="browser_extension_connector_installed">설치됨</string>
@@ -4392,23 +4392,23 @@
     <string name="browser_extension_connector_needs_repair">복구 필요</string>
     <!-- Browser extension: a note after the list of browser connectors, on macOS. "Connect over WebSocket" is the name of the switch below the list; Safari → Settings → Extensions is a path in Safari -->
     <string name="browser_extension_safari_note">Safari는 커넥터가 필요 없습니다. 확장 프로그램이 WebSocket으로 연결됩니다. 아래에서 WebSocket으로 연결을 켜고, Safari → 설정 → 확장 프로그램에서 확장 프로그램을 켜세요.</string>
-    <string name="browser_extension_connector_error_host_missing">이 Keyguard에는 브라우저 커넥터가 없습니다. Keyguard를 다시 설치하세요.</string>
-    <!-- Windows doesn't start Keyguard's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
-    <string name="browser_extension_connector_error_host_alias">Windows가 Keyguard의 브라우저 커넥터를 시작하지 않습니다. Windows 설정의 앱 실행 별칭에서 Keyguard용 <xliff:g id="alias" example="keyguard-browser-host.exe">%1$s</xliff:g>을(를) 켠 다음 다시 시도하세요.</string>
-    <string name="browser_extension_connector_error_browser_absent">Keyguard가 브라우저를 찾지 못했습니다. 브라우저를 한 번 연 다음 다시 시도하세요.</string>
-    <string name="browser_extension_connector_error_foreign_file">Keyguard가 작성한 파일이 아니므로 <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json">%1$s</xliff:g>을(를) 그대로 두었습니다. 파일을 제거한 다음 다시 시도하세요.</string>
-    <string name="browser_extension_connector_error_unsupported">이 Keyguard 빌드는 브라우저 커넥터를 설치할 수 없습니다.</string>
-    <string name="browser_extension_connector_error_unsafe_file">Keyguard가 <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g>을(를) 변경하지 않았습니다. 링크이거나, 다른 사용자 소유이거나, 다른 사용자가 변경할 수 있는 파일입니다.</string>
-    <string name="browser_extension_connector_error_update_required">명령줄 도구가 이 버전의 Keyguard와 맞지 않습니다. Keyguard를 다시 설치하세요.</string>
-    <string name="browser_extension_connector_error_failed">Keyguard가 브라우저 커넥터를 변경하지 못했습니다: <xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
+    <string name="browser_extension_connector_error_host_missing">이 KeyVault에는 브라우저 커넥터가 없습니다. KeyVault를 다시 설치하세요.</string>
+    <!-- Windows doesn't start KeyVault's browser connector through its alias. "App execution aliases" is the name of a page in Windows Settings -->
+    <string name="browser_extension_connector_error_host_alias">Windows가 KeyVault의 브라우저 커넥터를 시작하지 않습니다. Windows 설정의 앱 실행 별칭에서 KeyVault용 <xliff:g id="alias" example="keyvault-browser-host.exe">%1$s</xliff:g>을(를) 켠 다음 다시 시도하세요.</string>
+    <string name="browser_extension_connector_error_browser_absent">KeyVault가 브라우저를 찾지 못했습니다. 브라우저를 한 번 연 다음 다시 시도하세요.</string>
+    <string name="browser_extension_connector_error_foreign_file">KeyVault가 작성한 파일이 아니므로 <xliff:g id="path" example="/home/user/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json">%1$s</xliff:g>을(를) 그대로 두었습니다. 파일을 제거한 다음 다시 시도하세요.</string>
+    <string name="browser_extension_connector_error_unsupported">이 KeyVault 빌드는 브라우저 커넥터를 설치할 수 없습니다.</string>
+    <string name="browser_extension_connector_error_unsafe_file">KeyVault가 <xliff:g id="path" example="/home/user/.config">%1$s</xliff:g>을(를) 변경하지 않았습니다. 링크이거나, 다른 사용자 소유이거나, 다른 사용자가 변경할 수 있는 파일입니다.</string>
+    <string name="browser_extension_connector_error_update_required">명령줄 도구가 이 버전의 KeyVault와 맞지 않습니다. KeyVault를 다시 설치하세요.</string>
+    <string name="browser_extension_connector_error_failed">KeyVault가 브라우저 커넥터를 변경하지 못했습니다: <xliff:g id="error" example="Permission denied">%1$s</xliff:g></string>
     <string name="browser_extension_pairings_title">페어링된 브라우저</string>
-    <string name="browser_extension_pairings_error">Keyguard가 페어링된 브라우저를 변경하지 못했습니다.</string>
+    <string name="browser_extension_pairings_error">KeyVault가 페어링된 브라우저를 변경하지 못했습니다.</string>
     <string name="browser_extension_pairing_paired_at">페어링 시각: <xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_last_used_at">마지막 사용: <xliff:g id="date" example="15 Nov 2026">%1$s</xliff:g></string>
     <string name="browser_extension_pairing_connected">연결됨</string>
     <string name="browser_extension_pairing_remove_title">페어링된 브라우저를 제거할까요?</string>
     <string name="browser_extension_autofill_windows_text">브라우저 확장 프로그램 및 패스키</string>
-    <string name="browser_extension_pairing_remove_text">다시 페어링하기 전에는 <xliff:g id="name" example="Work laptop">%1$s</xliff:g>이(가) Keyguard를 사용할 수 없습니다. 열려 있는 연결도 종료됩니다.</string>
+    <string name="browser_extension_pairing_remove_text">다시 페어링하기 전에는 <xliff:g id="name" example="Work laptop">%1$s</xliff:g>이(가) KeyVault를 사용할 수 없습니다. 열려 있는 연결도 종료됩니다.</string>
     <!-- The Flathub build of a browser, on Linux -->
     <string name="browser_name_flatpak"><xliff:g id="browser" example="Google Chrome">%1$s</xliff:g>(Flatpak)</string>
     <!-- Browser extension: the passkeys that the desktop app serves to the browser -->
@@ -4419,7 +4419,7 @@
     <string name="browser_extension_passkey_rp_id">신뢰 당사자: <xliff:g id="rp_id" example="example.com">%1$s</xliff:g></string>
     <string name="browser_extension_approval_passkey_get_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g>이(가) 패스키로 <xliff:g id="site" example="https://example.com">%2$s</xliff:g>에 로그인하려고 합니다:</string>
     <string name="browser_extension_approval_passkey_create_message"><xliff:g id="who" example="Work laptop">%1$s</xliff:g>이(가) 다음 위치에 <xliff:g id="site" example="https://example.com">%2$s</xliff:g>의 패스키를 저장하려고 합니다:</string>
-    <string name="browser_extension_approval_user_verification_note">사이트가 Keyguard에 본인 확인을 요청합니다.</string>
+    <string name="browser_extension_approval_user_verification_note">사이트가 KeyVault에 본인 확인을 요청합니다.</string>
     <!-- Browser extension: the relying party of the passkey, when it is of another site than the page -->
     <string name="browser_extension_approval_rp_id_note">이 패스키는 <xliff:g id="rp_id" example="example.org">%1$s</xliff:g>에 속합니다.</string>
     <string name="cli_agent_history_request_browser_passkey_get">패스키로 로그인</string>
@@ -4445,7 +4445,7 @@
     <string name="secret_scan_chip_in_vault">보관함에 있음</string>
     <string name="secret_scan_empty_title">평문 비밀을 찾지 못했습니다</string>
     <string name="secret_scan_scanned_folders">검사한 폴더:</string>
-    <string name="secret_scan_flatpak_note">Keyguard는 여기서 홈 폴더를 볼 수 없습니다. 검색할 위치를 고르려면 ‘폴더 추가’를 사용하세요.</string>
+    <string name="secret_scan_flatpak_note">KeyVault는 여기서 홈 폴더를 볼 수 없습니다. 검색할 위치를 고르려면 ‘폴더 추가’를 사용하세요.</string>
     <string name="secret_scan_import_account_title">가져올 위치</string>
     <string name="secret_scan_passphrase_message"><xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> 파일이 암호화되어 있습니다. 이 키를 건너뛰려면 취소하세요.</string>
     <string name="secret_scan_passphrase_wrong_message"><xliff:g id="path" example="~/.ssh/id_ed25519">%1$s</xliff:g> 파일의 패스프레이즈가 올바르지 않습니다. 이 키를 건너뛰려면 취소하세요.</string>

@@ -489,10 +489,10 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> вложения</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Показана только начальная часть списка (<xliff:g id="count" example="1">%1$d</xliff:g> логин). Откройте Keyguard, чтобы увидеть остальные.</item>
-        <item quantity="few">Показана только начальная часть списка (<xliff:g id="count" example="50">%1$d</xliff:g> логина). Откройте Keyguard, чтобы увидеть остальные.</item>
-        <item quantity="many">Показана только начальная часть списка (<xliff:g id="count" example="50">%1$d</xliff:g> логинов). Откройте Keyguard, чтобы увидеть остальные.</item>
-        <item quantity="other">Показана только начальная часть списка (<xliff:g id="count" example="50">%1$d</xliff:g> логина). Откройте Keyguard, чтобы увидеть остальные.</item>
+        <item quantity="one">Показана только начальная часть списка (<xliff:g id="count" example="1">%1$d</xliff:g> логин). Откройте KeyVault, чтобы увидеть остальные.</item>
+        <item quantity="few">Показана только начальная часть списка (<xliff:g id="count" example="50">%1$d</xliff:g> логина). Откройте KeyVault, чтобы увидеть остальные.</item>
+        <item quantity="many">Показана только начальная часть списка (<xliff:g id="count" example="50">%1$d</xliff:g> логинов). Откройте KeyVault, чтобы увидеть остальные.</item>
+        <item quantity="other">Показана только начальная часть списка (<xliff:g id="count" example="50">%1$d</xliff:g> логина). Откройте KeyVault, чтобы увидеть остальные.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Показана только начальная часть списка (<xliff:g id="count" example="1">%1$d</xliff:g> логин). Уточните запрос, чтобы сузить поиск.</item>
@@ -501,16 +501,16 @@
         <item quantity="other">Показана только начальная часть списка (<xliff:g id="count" example="20">%1$d</xliff:g> логина). Уточните запрос, чтобы сузить поиск.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">В приложении Keyguard для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
-        <item quantity="few">В приложении Keyguard для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
-        <item quantity="many">В приложении Keyguard для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минут.</item>
-        <item quantity="other">В приложении Keyguard для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
+        <item quantity="one">В приложении KeyVault для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
+        <item quantity="few">В приложении KeyVault для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
+        <item quantity="many">В приложении KeyVault для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минут.</item>
+        <item quantity="other">В приложении KeyVault для компьютера выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем выполните сопряжение здесь. На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Разблокируйте Keyguard и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
-        <item quantity="few">Разблокируйте Keyguard и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
-        <item quantity="many">Разблокируйте Keyguard и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минут.</item>
-        <item quantity="other">Разблокируйте Keyguard и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
+        <item quantity="one">Разблокируйте KeyVault и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
+        <item quantity="few">Разблокируйте KeyVault и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
+        <item quantity="many">Разблокируйте KeyVault и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минут.</item>
+        <item quantity="other">Разблокируйте KeyVault и выберите «Сопряжение через WebSocket» в разделе «Настройки → Автозаполнение → Расширение для браузера». Затем нажмите здесь «Проверить». На это отводится <xliff:g id="count" example="5">%1$d</xliff:g> минуты.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> сопряжённый браузер</item>
@@ -598,10 +598,10 @@
         <item quantity="other">Отсканировано QR-кодов: <xliff:g id="scanned">%1$d</xliff:g> из <xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Пропущена <xliff:g id="number" example="1">%1$d</xliff:g> учётная запись. Keyguard не может генерировать для неё коды.</item>
-        <item quantity="few">Пропущены <xliff:g id="number">%1$d</xliff:g> учётные записи. Keyguard не может генерировать коды для этих учётных записей.</item>
-        <item quantity="many">Пропущено <xliff:g id="number">%1$d</xliff:g> учётных записей. Keyguard не может генерировать коды для этих учётных записей.</item>
-        <item quantity="other">Пропущено <xliff:g id="number">%1$d</xliff:g> учётной записи. Keyguard не может генерировать коды для этих учётных записей.</item>
+        <item quantity="one">Пропущена <xliff:g id="number" example="1">%1$d</xliff:g> учётная запись. KeyVault не может генерировать для неё коды.</item>
+        <item quantity="few">Пропущены <xliff:g id="number">%1$d</xliff:g> учётные записи. KeyVault не может генерировать коды для этих учётных записей.</item>
+        <item quantity="many">Пропущено <xliff:g id="number">%1$d</xliff:g> учётных записей. KeyVault не может генерировать коды для этих учётных записей.</item>
+        <item quantity="other">Пропущено <xliff:g id="number">%1$d</xliff:g> учётной записи. KeyVault не может генерировать коды для этих учётных записей.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Создать <xliff:g id="number" example="1">%1$d</xliff:g> новый элемент.</item>
@@ -750,12 +750,12 @@
         <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> сообщений отклонено</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> сообщения отклонено</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
-        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> сообщение оставлено для более новой версии Keyguard</item>
-        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> сообщения оставлены для более новой версии Keyguard</item>
-        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> сообщений оставлено для более новой версии Keyguard</item>
-        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> сообщения оставлено для более новой версии Keyguard</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> сообщение оставлено для более новой версии KeyVault</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> сообщения оставлены для более новой версии KeyVault</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> сообщений оставлено для более новой версии KeyVault</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> сообщения оставлено для более новой версии KeyVault</item>
     </plurals>
     <!-- Storage -->
     <plurals name="native_storage_elsewhere_plural">

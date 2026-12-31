@@ -1,11 +1,11 @@
-import com.artemchep.keyguard.buildplugins.testing.E2eToolchain
+import com.mahdiwafy.keyvault.buildplugins.testing.E2eToolchain
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.jvm-e2e")
+    id("keyvault.quality")
+    id("keyvault.jvm-e2e")
 }
 
-keyguardE2e {
+keyvaultE2e {
     toolchain = E2eToolchain.WEBDAV
 }
 

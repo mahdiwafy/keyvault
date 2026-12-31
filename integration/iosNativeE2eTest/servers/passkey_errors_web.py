@@ -22,9 +22,9 @@ from servers import autofill_web as base
 
 PAGE = r'''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keyguard E2E Passkey Errors</title>
+<title>KeyVault E2E Passkey Errors</title>
 <style>body{font:18px system-ui;margin:24px;max-width:40rem}button{display:block;font:inherit;padding:12px;width:100%;margin:12px 0}output{display:block;white-space:pre-wrap}</style>
-<h1>Keyguard E2E Passkey Errors</h1><p>Separate synthetic account on the local test server.</p>
+<h1>KeyVault E2E Passkey Errors</h1><p>Separate synthetic account on the local test server.</p>
 <button data-mode="register">Register owned passkey</button>
 <button data-mode="exclude">Register excluding owned passkey</button>
 <button data-mode="unsupported">Register with unsupported algorithm</button>
@@ -85,7 +85,7 @@ class Handler(base.Handler):
             self.reply(PAGE, html=True)
             return
         if self.path == "/health":
-            self.reply(dict(owner="keyguard-ios-native-e2e-passkey-errors", credentials=len(base.CREDENTIALS)))
+            self.reply(dict(owner="keyvault-ios-native-e2e-passkey-errors", credentials=len(base.CREDENTIALS)))
             return
         if not self.path.startswith("/options/") or mode not in MODES:
             self.reply(dict(error="Not found"), 404)
@@ -100,8 +100,8 @@ class Handler(base.Handler):
         identifiers = [dict(type="public-key", id=identifier) for identifier in base.CREDENTIALS]
         if kind == "register":
             options.update(
-                rp=dict(id="localhost", name="Keyguard local error E2E"),
-                user=dict(id=base.encode(base.USER), name="ios-passkey-errors@keyguard.test", displayName="iPhone E2E Passkey Errors"),
+                rp=dict(id="localhost", name="KeyVault local error E2E"),
+                user=dict(id=base.encode(base.USER), name="ios-passkey-errors@keyvault.test", displayName="iPhone E2E Passkey Errors"),
                 pubKeyCredParams=[dict(type="public-key", alg=-257 if mode == "unsupported" else -7)],
                 excludeCredentials=identifiers if mode == "exclude" else [],
                 attestation="none",
@@ -142,7 +142,7 @@ def main():
     arguments = parser.parse_args()
     base.ORIGIN = f"https://localhost:{arguments.port}"
     base.ALTERNATE_ORIGIN = base.ORIGIN
-    base.USER = b"keyguard-native-e2e-passkey-errors-user"
+    base.USER = b"keyvault-native-e2e-passkey-errors-user"
     base.verify = verify
     base.serve(Handler, arguments.port, arguments,
                arguments.directory or session.path("passkey-errors-web"), "Passkey error fixture")

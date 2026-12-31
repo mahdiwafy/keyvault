@@ -62,7 +62,7 @@ def cases():
                                          number="5555555555554444", code="321", expMonth="12", expYear="2030"))
     identity = dict(name=prefix + "Identity", type=4, favorite=False, reprompt=0, notes=None,
                     fields=[], folder=folder, identity=dict(firstName="Ada", lastName="Archive",
-                    email="pux-identity@keyguard.test", address1="42 Fixture Road", city="Test City",
+                    email="pux-identity@keyvault.test", address1="42 Fixture Road", city="Test City",
                     state="Test State", postalCode="12345", country="Test Country"))
     document = note(prefix + "Document", "Document note\nSecond line", folder=folder,
                     attachments=[dict(fileName="archive-e2e.txt")])
@@ -84,7 +84,7 @@ def cases():
         ])])),
         item("004", "Identity", dict(sections=[dict(fields=[
             section_field("firstname", "string", "Ada"), section_field("lastname", "string", "Archive"),
-            section_field("email", "email", {"email_address": "pux-identity@keyguard.test"}),
+            section_field("email", "email", {"email_address": "pux-identity@keyvault.test"}),
             section_field("address", "address", dict(street="42 Fixture Road", city="Test City",
                           state="Test State", zip="12345", country="Test Country")),
         ])])),
@@ -141,24 +141,24 @@ def cases():
         mail = login(prefix + "Login", "proton-archive", "  Proton-Archive-2026!  ",
             ["https://proton-archive.example.test/login"], "Proton archive note", OTP)
         mail.update(folder=folder + "/Email", favorite=True,
-                    fields=[field("Email", "proton-archive@keyguard.test"), field("Recovery", "proton-hidden", 1)])
+                    fields=[field("Email", "proton-archive@keyvault.test"), field("Recovery", "proton-hidden", 1)])
         mail["login"]["uris"][0]["match"] = 3
         card = dict(name=prefix + "Card", type=3, favorite=False, reprompt=0, notes=None, fields=[], folder=folder,
                     card=dict(cardholderName="Proton Holder", brand="Visa", number="4111111111111111",
                               code="987", expMonth="12", expYear="2030"))
         identity = dict(name=prefix + "Identity", type=4, favorite=False, reprompt=0, notes=None, fields=[], folder=folder,
-                        identity=dict(firstName="Proton", lastName="Archive", email="proton-id@keyguard.test", city="Test City"))
+                        identity=dict(firstName="Proton", lastName="Archive", email="proton-id@keyvault.test", city="Test City"))
         wifi = note(prefix + "Wifi", "Proton wifi note", folder=folder, fields=[field("SSID", "E2E-Proton-Wifi"),
             field("Password", "Proton-Wifi-2026!", 1), field("Security", "WPA2")])
         document = note(prefix + "Note", "Proton note\nSecond line", folder=folder, fields=[field("Reference", "archive-ref")])
         def proton_item(kind, expected, content, **extra):
             return dict(data=dict(type=kind, metadata=dict(name=expected["name"], note=expected.get("notes")), content=content), **extra)
         records = [
-            proton_item("login", mail, dict(itemUsername="proton-archive", itemEmail="proton-archive@keyguard.test",
+            proton_item("login", mail, dict(itemUsername="proton-archive", itemEmail="proton-archive@keyvault.test",
                 password="  Proton-Archive-2026!  ", totpUri=OTP,
                 autofillUrls=[dict(url="https://proton-archive.example.test/login", mode=6)], passkeys=[{}]), folderId="email", pinned=True),
             proton_item("creditCard", card, dict(cardholderName="Proton Holder", cardType=2, number="4111111111111111", verificationNumber="987", expirationDate="2030-12")),
-            proton_item("identity", identity, dict(firstName="Proton", lastName="Archive", email="proton-id@keyguard.test", city="Test City")),
+            proton_item("identity", identity, dict(firstName="Proton", lastName="Archive", email="proton-id@keyvault.test", city="Test City")),
             proton_item("wifi", wifi, dict(ssid="E2E-Proton-Wifi", password="Proton-Wifi-2026!", security=2)),
             proton_item("note", document, {}, files=[dict(name="unsupported-proton.txt")]),
         ]
@@ -170,7 +170,7 @@ def cases():
             items=[mail, card, identity, wifi, document], folders=[folder, folder + "/Email"], skips={"Passkey":1,"Attachment":1})
     result["protonpass-encrypted-envelope"] = dict(extension="zip", format="Proton Pass",
         payload=archive({"Proton Pass/data.pgp":"Synthetic unsupported-envelope marker; no decryption is attempted"}),
-        items=[], folders=[], skips={}, expectedError="Keyguard does not support this file's encryption.")
+        items=[], folders=[], skips={}, expectedError="KeyVault does not support this file's encryption.")
     return result
 
 

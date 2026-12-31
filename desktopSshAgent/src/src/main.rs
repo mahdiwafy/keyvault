@@ -1,7 +1,7 @@
-//! keyguard-ssh-agent: SSH agent for Keyguard password manager.
+//! keyvault-ssh-agent: SSH agent for KeyVault password manager.
 //!
 //! This binary implements the SSH agent protocol and communicates with the
-//! Keyguard desktop application over a Protobuf-based IPC channel to retrieve
+//! KeyVault desktop application over a Protobuf-based IPC channel to retrieve
 //! SSH keys and request signing operations.
 
 mod agent;
@@ -13,20 +13,20 @@ mod windows_identity;
 
 use anyhow::{Context, Result};
 use clap::Parser;
-use keyguard_agent_ipc::launch;
+use keyvault_agent_ipc::launch;
 use std::path::PathBuf;
 use tracing::{error, info};
 use tracing_subscriber::EnvFilter;
 
-/// SSH agent for Keyguard password manager.
+/// SSH agent for KeyVault password manager.
 #[derive(Parser, Debug)]
-#[command(name = "keyguard-ssh-agent", version, about)]
+#[command(name = "keyvault-ssh-agent", version, about)]
 struct Args {
-    /// Path to the IPC socket for communicating with the Keyguard app.
+    /// Path to the IPC socket for communicating with the KeyVault app.
     #[arg(long, required_unless_present = "print_socket")]
     ipc_socket: Option<PathBuf>,
 
-    /// PID of the Keyguard desktop process that owns the private IPC server.
+    /// PID of the KeyVault desktop process that owns the private IPC server.
     #[arg(long, required_unless_present = "print_socket")]
     parent_pid: Option<u32>,
 
@@ -70,7 +70,7 @@ async fn main() -> Result<()> {
         .with_writer(std::io::stderr)
         .init();
 
-    info!("keyguard-ssh-agent starting");
+    info!("keyvault-ssh-agent starting");
 
     // The parent process writes the hex-encoded token followed by a newline
     // to stdin, then keeps it open for the lifetime of this process. This
@@ -87,15 +87,15 @@ async fn main() -> Result<()> {
         "Configuration loaded"
     );
 
-    // Connect to the Keyguard IPC server and authenticate.
+    // Connect to the KeyVault IPC server and authenticate.
     // The client keeps the token to re-authenticate after a reconnect.
     let ipc_client = ipc::client::IpcClient::connect(&ipc_socket, launch.token, parent_pid)
         .await
-        .context("Failed to connect to Keyguard IPC server")?;
-    info!("Authenticated with Keyguard IPC server");
+        .context("Failed to connect to KeyVault IPC server")?;
+    info!("Authenticated with KeyVault IPC server");
 
     // Create the SSH agent session factory backed by the IPC client.
-    let agent = agent::KeyguardAgentFactory::new(ipc_client);
+    let agent = agent::KeyVaultAgentFactory::new(ipc_client);
 
     // Start serving the SSH agent protocol.
     info!(

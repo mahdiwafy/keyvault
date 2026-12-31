@@ -1,6 +1,6 @@
 ---
 title: URL matching
-description: "How Keyguard picks the items to suggest for a website or app: match detection and equivalent domains."
+description: "How KeyVault picks the items to suggest for a website or app: match detection and equivalent domains."
 section: autofill
 type: reference
 order: 40
@@ -8,7 +8,7 @@ platforms: all
 related: [autofill, blocked-uris, url-overrides, troubleshoot-autofill, watchtower]
 ---
 
-Keyguard compares the URL of a website or app with the URLs on your login
+KeyVault compares the URL of a website or app with the URLs on your login
 items to choose which items to suggest. This page lists the match detection
 modes and the rules that go with them.
 
@@ -25,7 +25,7 @@ the item's edit screen.
 | **Starts with** | The detected URL starts with the item's URL |
 | **Exact** | The URLs are identical |
 | **Regular expression** | The detected URL matches the item's regular expression |
-| **Never** | Never. Keyguard keeps the URL for reference only. |
+| **Never** | Never. KeyVault keeps the URL for reference only. |
 
 ## Default match detection
 
@@ -37,12 +37,12 @@ the item's edit screen.
 ## App URLs
 
 Android apps match by package name, with the `androidapp://` scheme.
-For web pages in recognized browsers, Keyguard uses only the website to
-suggest logins. For a browser's own sign-in screen, Keyguard can suggest
-a login linked to the browser by an `androidapp://` URL. If Keyguard can't
+For web pages in recognized browsers, KeyVault uses only the website to
+suggest logins. For a browser's own sign-in screen, KeyVault can suggest
+a login linked to the browser by an `androidapp://` URL. If KeyVault can't
 identify the screen or website, select a login manually.
 
-When another app opens a web form, Keyguard can also suggest a login linked
+When another app opens a web form, KeyVault can also suggest a login linked
 to the app by an `androidapp://` URL. A similar app name alone isn't enough.
 
 | Item URL | Matches |
@@ -54,6 +54,6 @@ to the app by an `androidapp://` URL. A similar app name alone isn't enough.
 Bitwarden accounts can define equivalent domains: sets of domains that count as
 one site, such as `google.com` and `youtube.com`.
 
-- Keyguard suggests an item saved for one domain on every domain in its set.
+- KeyVault suggests an item saved for one domain on every domain in its set.
 - A URL set to **Exact** ignores equivalent domains, as in Bitwarden.
 - The account's screen lists its sets under **Equivalent domains**.

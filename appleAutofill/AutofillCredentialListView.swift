@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 import AuthenticationServices
-import KeyguardShared
+import KeyVaultShared
 
 #if os(macOS)
 import AppKit
@@ -158,7 +158,7 @@ enum AutofillListMode {
 @MainActor
 @Observable
 final class AutofillListModel {
-    private let core: KeyguardCore
+    private let core: KeyVaultCore
     private let mode: AutofillListMode
     private let serviceIdentifiers: [String]
     private let onPick: (String) -> Void
@@ -171,7 +171,7 @@ final class AutofillListModel {
         }
     }
 
-    @ObservationIgnored private var statusSubscription: KeyguardCancellable?
+    @ObservationIgnored private var statusSubscription: KeyVaultCancellable?
     @ObservationIgnored private var observationID: UUID?
     @ObservationIgnored private var loadTask: Task<Void, Never>?
     @ObservationIgnored private var didLoad = false
@@ -186,7 +186,7 @@ final class AutofillListModel {
     let unlockModel: AutofillUnlockModel
 
     init(
-        core: KeyguardCore,
+        core: KeyVaultCore,
         mode: AutofillListMode,
         serviceIdentifiers: [String],
         onPick: @escaping (String) -> Void,
@@ -211,7 +211,7 @@ final class AutofillListModel {
         statusSubscription = core.app.observeStatus { [weak self] status in
             Task { @MainActor [weak self] in
                 guard let self, self.observationID == observationID else { return }
-                let unlocked = status == KeyguardVaultStatus.unlocked
+                let unlocked = status == KeyVaultVaultStatus.unlocked
                 self.isUnlocked = unlocked
                 if !unlocked {
                     self.clearSuggestions()

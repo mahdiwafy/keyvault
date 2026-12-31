@@ -6,6 +6,6 @@
     <ID>MatchingDeclarationName:sends.kt:FeatureSends</ID>
     <ID>MatchingDeclarationName:settings.kt:FeatureSettings</ID>
     <ID>MatchingDeclarationName:watchtower.kt:FeatureWatchtower</ID>
-    <ID>NewLineAtEndOfFile:screen.kt:com.artemchep.test.feature.screen.kt</ID>
+    <ID>NewLineAtEndOfFile:screen.kt:com.mahdiwafy.keyvault.test.feature.screen.kt</ID>
   </CurrentIssues>
 </SmellBaseline>

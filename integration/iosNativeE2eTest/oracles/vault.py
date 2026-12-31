@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print an account's independently decrypted items or Sends as JSON.
 
-Reads the account's loopback server through lib.bitwarden; never uses Keyguard
+Reads the account's loopback server through lib.bitwarden; never uses KeyVault
 code. The output contains decrypted synthetic secrets: keep it in the session.
 Redirect it to a file to capture a baseline for the fixtures and oracles.
 """

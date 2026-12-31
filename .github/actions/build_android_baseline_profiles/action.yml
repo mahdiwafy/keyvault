@@ -20,7 +20,7 @@ runs:
         CARGO_BUILD_JOBS: "2"
       run: >-
         ./gradlew --max-workers=2
-        -Pkeyguard.nativeCargo.cargoOffline=true
+        -Pkeyvault.nativeCargo.cargoOffline=true
         ":androidApp:assemble${BUILD_FLAVOR}NonMinifiedRelease"
         ":androidBenchmark:assemble${BUILD_FLAVOR}NonMinifiedRelease"
     - uses: ./.github/actions/prepare_kvm
@@ -38,7 +38,7 @@ runs:
         script: >-
           RESULT=0;
           ./gradlew --max-workers=2
-          -Pkeyguard.nativeCargo.cargoOffline=true
+          -Pkeyvault.nativeCargo.cargoOffline=true
           ":androidApp:generate${BUILD_FLAVOR}BaselineProfile" || RESULT=$?;
           mkdir -p artifacts/ || RESULT=$?;
           adb pull /storage/emulated/0/Movies/ artifactsScreenRecording/ || true;

@@ -28,21 +28,21 @@ class ComposeListingTest(unittest.TestCase):
     def test_composes_fields(self):
         listing = compose_listing(
             {
-                "listing_store_google_app_name": "Keyguard",
+                "listing_store_google_app_name": "KeyVault",
                 "listing_store_google_summary": "Password manager.",
             },
             {"title": "Essentials"},
-            '<b><keyguard_text_res token="title" /></b>\n',
+            '<b><keyvault_text_res token="title" /></b>\n',
         )
         self.assertEqual(listing, {
-            "title": "Keyguard",
+            "title": "KeyVault",
             "shortDescription": "Password manager.",
             "fullDescription": "<b>Essentials</b>",
         })
 
     def test_reports_fields_over_the_limit(self):
         listing = {
-            "title": "Keyguard",
+            "title": "KeyVault",
             "shortDescription": "a" * (LISTING_LIMITS["shortDescription"] + 1),
             "fullDescription": "a" * LISTING_LIMITS["fullDescription"],
         }
@@ -63,7 +63,7 @@ class DefaultListingTest(unittest.TestCase):
     def test_has_no_placeholders_or_escapes(self):
         for field in LISTING_LIMITS.keys():
             self.assertTrue(self.listing[field], field)
-            self.assertNotIn("keyguard_text_res", self.listing[field], field)
+            self.assertNotIn("keyvault_text_res", self.listing[field], field)
             self.assertNotIn("\\", self.listing[field], field)
 
 

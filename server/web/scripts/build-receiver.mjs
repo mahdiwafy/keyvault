@@ -24,7 +24,7 @@ await build({
     },
   },
 });
-await access(resolve(outDir, "keyguard_crypto.wasm"));
+await access(resolve(outDir, "keyvault_crypto.wasm"));
 await writeFile(
   resolve(outDir, "licenses.txt"),
   bundleNotices(resolve(root, "../../browserShared"), "web receiver", packages),

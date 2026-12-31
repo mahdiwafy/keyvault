@@ -1,6 +1,6 @@
 ---
 title: Troubleshoot network connections
-description: "Fix servers that Keyguard can't reach, and problems with the network proxy."
+description: "Fix servers that KeyVault can't reach, and problems with the network proxy."
 section: sync
 type: troubleshooting
 order: 50
@@ -10,19 +10,19 @@ related: [bitwarden/self-hosted, keepass, troubleshoot-peer-to-peer-sync]
 
 These fixes apply to the connections to Bitwarden servers and to KeePass storage.
 
-## Keyguard can't reach the server
+## KeyVault can't reach the server
 
 Your network blocks the server or its hosting provider. In **Settings > Other >
 Network proxy**, select **HTTP** or **SOCKS5**, then enter the proxy's host and
 port, and a username and password if it needs them. A SOCKS5 proxy also resolves
 the host names.
 
-The proxy applies while Keyguard is unlocked. Before you unlock, Keyguard uses
+The proxy applies while KeyVault is unlocked. Before you unlock, KeyVault uses
 the proxy settings of the device.
 
 ## Nothing connects after you set a proxy
 
-Keyguard does not fall back to a direct connection when the proxy is down or
+KeyVault does not fall back to a direct connection when the proxy is down or
 rejects the credentials. Check the host, port, username and password, or select
 **System** to use the proxy settings of the device.
 
@@ -34,9 +34,9 @@ System WebView.
 
 ## Some connections don't use the proxy
 
-The proxy covers the connections that Keyguard makes itself. These don't use it:
+The proxy covers the connections that KeyVault makes itself. These don't use it:
 
-- connections before you unlock Keyguard;
+- connections before you unlock KeyVault;
 - sign-in with SSO, and FIDO2 sign-in, which open your browser;
 - direct connections between [linked devices](/docs/linked-devices/). The relay
   that they fall back to uses the proxy;

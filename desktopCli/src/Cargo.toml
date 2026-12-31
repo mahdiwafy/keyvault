@@ -1,24 +1,24 @@
 [package]
-name = "keyguard-cli"
+name = "keyvault-cli"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "The keyguard command-line tool"
+description = "The keyvault command-line tool"
 license-file.workspace = true
 repository.workspace = true
 publish = false
 autobins = false
 
 [[bin]]
-name = "keyguard"
+name = "keyvault"
 path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
 clap = { workspace = true, features = ["derive"] }
 dirs.workspace = true
-keyguard-cli-protocol.workspace = true
-keyguard-agent-setup.workspace = true
+keyvault-cli-protocol.workspace = true
+keyvault-agent-setup.workspace = true
 rmcp = { workspace = true, features = ["server", "transport-io"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true

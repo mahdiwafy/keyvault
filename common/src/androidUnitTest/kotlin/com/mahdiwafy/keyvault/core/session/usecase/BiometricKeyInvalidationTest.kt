@@ -1,0 +1,36 @@
+package com.mahdiwafy.keyvault.core.session.usecase
+
+import com.mahdiwafy.keyvault.common.model.BiometricBindingException
+import java.security.KeyStoreException
+import java.security.UnrecoverableKeyException
+import kotlin.test.Test
+import kotlin.test.assertFailsWith
+import kotlin.test.assertSame
+
+class BiometricKeyInvalidationTest {
+    @Test
+    fun `unrecoverable key is mapped to an invalid biometric binding`() {
+        val cause = UnrecoverableKeyException("Key is unavailable.")
+
+        val exception = assertFailsWith<BiometricBindingException> {
+            withBiometricBindingFailureMapping<Unit> {
+                throw cause
+            }
+        }
+
+        assertSame(cause, exception.cause)
+    }
+
+    @Test
+    fun `unrelated keystore failure is preserved`() {
+        val cause = KeyStoreException("Keystore is temporarily unavailable.")
+
+        val exception = assertFailsWith<KeyStoreException> {
+            withBiometricBindingFailureMapping<Unit> {
+                throw cause
+            }
+        }
+
+        assertSame(cause, exception)
+    }
+}

@@ -5,8 +5,8 @@ compiled with Emscripten. Enable either or both targets:
 
 | Target | Gradle property |
 | --- | --- |
-| Kotlin/JS | `-Pkeyguard.crypto.wasm=true` |
-| Kotlin/WasmGC | `-Pkeyguard.crypto.wasmGc=true` |
+| Kotlin/JS | `-Pkeyvault.crypto.wasm=true` |
+| Kotlin/WasmGC | `-Pkeyvault.crypto.wasmGc=true` |
 
 ## Build and test
 
@@ -18,10 +18,10 @@ the runtime package to `util/crypto/build/wasm/npm/`.
 (cd util/crypto && rustup target add wasm32-unknown-emscripten)
 
 ./gradlew :util:crypto:jsNodeTest :util:crypto:jsBrowserTest \
-  -Pkeyguard.crypto.wasm=true
+  -Pkeyvault.crypto.wasm=true
 
 ./gradlew :util:crypto:wasmJsNodeTest :util:crypto:wasmJsBrowserTest \
-  -Pkeyguard.crypto.wasmGc=true
+  -Pkeyvault.crypto.wasmGc=true
 
 # Build and lint the Rust/Wasm backend independently.
 ./gradlew :util:crypto:buildNativeCryptoWasm :util:crypto:clippyNativeCryptoWasm
@@ -31,9 +31,9 @@ the runtime package to `util/crypto/build/wasm/npm/`.
 ```
 
 Browser tests use installed headless Chrome. Select an existing activated SDK with
-`-Pkeyguard.wasm.emsdkDir=/path/to/emsdk`, or a Python interpreter with
-`-Pkeyguard.wasm.python=/path/to/python3`. Gradle's `--offline` requires a cached SDK;
-`-Pkeyguard.nativeCargo.cargoOffline=true` uses cached Cargo dependencies.
+`-Pkeyvault.wasm.emsdkDir=/path/to/emsdk`, or a Python interpreter with
+`-Pkeyvault.wasm.python=/path/to/python3`. Gradle's `--offline` requires a cached SDK;
+`-Pkeyvault.nativeCargo.cargoOffline=true` uses cached Cargo dependencies.
 
 ## Runtime
 
@@ -44,7 +44,7 @@ operations in a worker.
 For browser worker checks:
 
 ```sh
-./gradlew :util:crypto:stageWasmGcBrowserProbe -Pkeyguard.crypto.wasmGc=true
+./gradlew :util:crypto:stageWasmGcBrowserProbe -Pkeyvault.crypto.wasmGc=true
 python3 util/crypto/wasm/serve.py
 ```
 

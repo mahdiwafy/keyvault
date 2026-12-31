@@ -7,7 +7,7 @@ protocol](README.md) and its saved pairings stay unchanged.
 Let the phone grant a second device permission to **ask to use a fixed set of
 items**. The phone keeps the set, checks each request and releases just the
 approved fields over a live encrypted channel. The extension works without
-Keyguard desktop. When desktop is connected, it remains available alongside
+KeyVault desktop. When desktop is connected, it remains available alongside
 the phone.
 
 For example, a laptop already fills personal logins from desktop. On the
@@ -34,7 +34,7 @@ and on iOS, keep the sharing screen open.
    opens the dedicated extension tab. The embedded panel never receives an invitation or a
    verification code. Offer phone access even when the connector
    is missing, desktop is locked or no browser has been paired. Show that this
-   action contacts the Keyguard relay. Open an extension-only page with a single-use QR code, a two-minute
+   action contacts the KeyVault relay. Open an extension-only page with a single-use QR code, a two-minute
    countdown, Cancel and New code. An ordinary
    [toolbar popup closes on loss of focus](https://developer.chrome.com/docs/extensions/develop/ui/add-popup).
 2. In the unlocked phone app, choose **Share with a browser** and scan with
@@ -70,21 +70,21 @@ and on iOS, keep the sharing screen open.
 
 - [QR Password Manager](https://www.qrpasswordmanager.com/en/features/) shows
   the basic scan-to-fill workflow. [Bitwarden's device login](https://bitwarden.com/help/log-in-with-device/)
-  uses a comparison phrase and a recognized device. Keyguard should also work
+  uses a comparison phrase and a recognized device. KeyVault should also work
   on a fresh installation of the extension.
 - [1Password item sharing](https://support.1password.com/share-items/) and
   [Bitwarden Send](https://bitwarden.com/help/sharing/) share copies. A copy
   would work after the phone goes offline, but the recipient could keep every
   secret it received. A live session limits that exposure to approved uses.
   Treat a future offline transfer as a separate, explicit **send a copy** action.
-- Keyguard's [linked devices](../../feature/p2p-sync/README.md) enroll a
+- KeyVault's [linked devices](../../feature/p2p-sync/README.md) enroll a
   member, exchange a group bundle and synchronize records. A temporary
   recipient needs none of that authority. Leave the reserved vault sync scope,
   roster, account credentials and sync storage alone.
 
 ## Reusable foundation
 
-The Kotlin Multiplatform module is `:feature:vault-sharing`, with `keyguard.compose-free`.
+The Kotlin Multiplatform module is `:feature:vault-sharing`, with `keyvault.compose-free`.
 It is independent of `common`, browser APIs, Koin, sockets and vault models.
 It owns the invitation codec, session state, request IDs, expiry, cancellation
 and the rules for what a recipient can request. The extension uses `browser-fill/v1`.
@@ -103,7 +103,7 @@ consent screen.
 
 - Resolve the selection once into local references keyed by account ID, item
   ID and revision. Start with one account and an optional item selection.
-  A future folder or [filter](../../common/src/commonMain/kotlin/com/artemchep/keyguard/common/model/DFilter.kt)
+  A future folder or [filter](../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/model/DFilter.kt)
   picker can produce the same set. The receiver never submits filters or stable IDs.
   New items cannot enter an existing grant. Adding items or time requires
   fresh consent.
@@ -132,13 +132,13 @@ consent screen.
    `KGP:` and `FIDO:/` codes.
    Never put invite bytes in a URL, logs, analytics or persisted screen state.
 2. **Meet.** The extension joins an empty room at
-   `wss://relay.keyguard.dev/v1/ws` before displaying the QR. The phone uses
+   `wss://relay.keyvault.mahdiwafy.my.id/v1/ws` before displaying the QR. The phone uses
    a dedicated connection, separate from sync. Require `room-forward` and
    unicast to one peer. Treat peer IDs as routing information only. Abort on
    extra peers, peer replacement or failed negotiation. Consume the invitation
    on the first attempt. Generating a new code destroys the previous keys and
    leaves the room.
-3. **Verify.** Start with Keyguard's existing Noise `XXhfs+psk3` pattern.
+3. **Verify.** Start with KeyVault's existing Noise `XXhfs+psk3` pattern.
    The scanning phone initiates and pins the extension's one-time key before
    sending its third message. Bind version, roles, profile, suite and invitation
    context to a separate prologue. Require encrypted key confirmation and adapt
@@ -168,7 +168,7 @@ between browser fill and Send to web. After code confirmation and before sending
 `ready`, both try to start a `dataSync` foreground service. The notification
 shows time remaining and when a fill needs review. For Send to web, it switches
 to transfer progress after **Send once**. Every fill and transfer still
-requires approval in Keyguard. Stop or dismiss the notification
+requires approval in KeyVault. Stop or dismiss the notification
 to end sharing. The service never extends the vault lock timer. Service loss,
 task removal or process death ends sharing. No session is persisted or restarted.
 
@@ -197,25 +197,25 @@ use case needs its own recipient verification policy.
 
 - The default canonical ASCII QR string is
   `KGS1:B1:<expires>:<receiver>:<secret>`. B1 fixes the profile and
-  Keyguard relay. Expiry is a 13-digit Unix timestamp in milliseconds, at most
+  KeyVault relay. Expiry is a 13-digit Unix timestamp in milliseconds, at most
   120 seconds ahead. Receiver is the one-time X25519 public key. Secret is
   the pre-shared key. Both are 32 bytes in padded standard Base64.
   The [shared session protocol](../../feature/vault-sharing/protocol/README.md)
   defines an optional bounded QR extension suffix and binds it to the prologue.
 - Room is lowercase hex of HMAC-SHA256 keyed by the secret over the UTF-8
-  string `keyguard-share-room/v1`. The [relay](../../server/relay/README.md#protocol)
+  string `keyvault-share-room/v1`. The [relay](../../server/relay/README.md#protocol)
   must support room forwarding and 16,433 bytes per message. Each unicast
   carries a single record of at most 16,384 bytes including any Noise tag.
   Handshake and transport use separate instances from desktop and sync.
 - The phone sends the byte `04`, followed by the first Noise message.
   Use XXhfs+psk3 with empty handshake payloads and the UTF-8 prologue
-  `keyguard-share/browser-fill/v1/4/phone-initiator/<expires>/<room>`.
+  `keyvault-share/browser-fill/v1/4/phone-initiator/<expires>/<room>`.
   Pin the QR public key before the third message.
 - All following records are encrypted. The browser sends the 32-byte
   commitment, the phone sends its 32-byte nonce, and the browser reveals
   its own 32-byte nonce. Use the [desktop comparison algorithm](README.md)
-  with commit label `keyguard-share-commit/v1` followed by LF, and HKDF
-  label `keyguard-share-sas/v1`. After the reveal, exchange encrypted
+  with commit label `keyvault-share-commit/v1` followed by LF, and HKDF
+  label `keyvault-share-sas/v1`. After the reveal, exchange encrypted
   `hello` and `hello_ack` for B1 as described in the shared session protocol.
   The six digits stay out of the channel.
   The browser checks them locally, then sends the JSON command `verified`. The phone sends
@@ -270,13 +270,13 @@ OTP, follow-up fill, account credential transfer or sync enrollment.
 ## Testing
 
 After [shared browser setup](../../browserShared/README.md#build), run
-`pnpm --filter @keyguard/browser-shared test` to exercise the Wasm handshake in memory.
+`pnpm --filter @keyvault/browser-shared test` to exercise the Wasm handshake in memory.
 The optional interop test needs a local Rust relay. From the repository root, start
 `RELAY_BIND=127.0.0.1:17400 cargo run --manifest-path server/relay/Cargo.toml`.
 In another terminal run
 
 ```sh
-KEYGUARD_TEST_RELAY_PORT=17400 ./gradlew :common:desktopTest --tests '*PhoneShareInteropTest'
+KEYVAULT_TEST_RELAY_PORT=17400 ./gradlew :common:desktopTest --tests '*PhoneShareInteropTest'
 ```
 
 The test passes a synthetic invitation and verification code through a

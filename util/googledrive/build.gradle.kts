@@ -1,7 +1,7 @@
 plugins {
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.compose-free")
-    id("keyguard.detekt-custom-rules")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.compose-free")
+    id("keyvault.detekt-custom-rules")
     alias(libs.plugins.kotlin.plugin.serialization)
 }
 

@@ -51,7 +51,7 @@ async function mockCheckout(page: Page, initialStatus = 'pending', preview: {
         },
         Checkout: {
           open(options) {
-            if (!sessionStorage.getItem('keyguard.paddle.checkout.v1')) throw new Error('Session not saved');
+            if (!sessionStorage.getItem('keyvault.paddle.checkout.v1')) throw new Error('Session not saved');
             window.__paddleOpens.push(options);
           }
         }
@@ -116,7 +116,7 @@ test('only verified payment reveals a key; it can be copied and downloaded', asy
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download key', exact: true }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('keyguard-license.txt');
+  expect(download.suggestedFilename()).toBe('keyvault-license.txt');
   expect(await readFile((await download.path())!, 'utf8')).toBe(`${key}\n`);
   expect(backend.creates()).toBe(1);
   expect(page.url()).not.toContain(claimToken);

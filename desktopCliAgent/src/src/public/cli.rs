@@ -1,4 +1,4 @@
-//! A command of the `keyguard` CLI, served as its policy says. The agent
+//! A command of the `keyvault` CLI, served as its policy says. The agent
 //! passes every command on alike: a new command needs no code here.
 use crate::{
     app_client::AppClient,
@@ -6,8 +6,8 @@ use crate::{
     transport::Accepted,
 };
 use anyhow::Result;
-use keyguard_agent_proto::CallerIdentity;
-use keyguard_cli_protocol::{
+use keyvault_agent_proto::CallerIdentity;
+use keyvault_cli_protocol::{
     cli::CliRequest,
     errors::{INVALID_RESPONSE, UNVERIFIED_CLI, error_code, failure, stable_code},
     frame::write_frame,

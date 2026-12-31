@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { pairingCode, pairingCodeInfo, pairingCommit } from "@keyguard/browser-shared/pairing";
-import { fromBase64, fromHex, toHex } from "@keyguard/browser-shared/bytes";
+import { pairingCode, pairingCodeInfo, pairingCommit } from "@keyvault/browser-shared/pairing";
+import { fromBase64, fromHex, toHex } from "@keyvault/browser-shared/bytes";
 import { nodePairingCode } from "./support/fakeApp";
 import { vectors } from "./support/vectors";
 
-const vector = vectors.keyguard;
+const vector = vectors.keyvault;
 const pairing = vector.pairing;
 
 const input = {

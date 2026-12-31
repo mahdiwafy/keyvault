@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> liitettä</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Näytetään ensimmäinen <xliff:g id="count" example="1">%1$d</xliff:g> kirjautumistieto. Avaa Keyguard nähdäksesi loput.</item>
-        <item quantity="other">Näytetään ensimmäiset <xliff:g id="count" example="50">%1$d</xliff:g> kirjautumistietoa. Avaa Keyguard nähdäksesi loput.</item>
+        <item quantity="one">Näytetään ensimmäinen <xliff:g id="count" example="1">%1$d</xliff:g> kirjautumistieto. Avaa KeyVault nähdäksesi loput.</item>
+        <item quantity="other">Näytetään ensimmäiset <xliff:g id="count" example="50">%1$d</xliff:g> kirjautumistietoa. Avaa KeyVault nähdäksesi loput.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Näytetään ensimmäinen <xliff:g id="count" example="1">%1$d</xliff:g> kirjautumistieto. Tarkenna hakua kirjoittamalla lisää.</item>
         <item quantity="other">Näytetään ensimmäiset <xliff:g id="count" example="20">%1$d</xliff:g> kirjautumistietoa. Tarkenna hakua kirjoittamalla lisää.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Valitse Keyguardin työpöytäsovelluksessa Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Muodosta sitten pariliitos tässä <xliff:g id="count" example="1">%1$d</xliff:g> minuutin kuluessa.</item>
-        <item quantity="other">Valitse Keyguardin työpöytäsovelluksessa Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Muodosta sitten pariliitos tässä <xliff:g id="count" example="5">%1$d</xliff:g> minuutin kuluessa.</item>
+        <item quantity="one">Valitse KeyVaultin työpöytäsovelluksessa Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Muodosta sitten pariliitos tässä <xliff:g id="count" example="1">%1$d</xliff:g> minuutin kuluessa.</item>
+        <item quantity="other">Valitse KeyVaultin työpöytäsovelluksessa Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Muodosta sitten pariliitos tässä <xliff:g id="count" example="5">%1$d</xliff:g> minuutin kuluessa.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Avaa Keyguardin lukitus ja valitse Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Valitse sitten tässä Tarkista <xliff:g id="count" example="1">%1$d</xliff:g> minuutin kuluessa.</item>
-        <item quantity="other">Avaa Keyguardin lukitus ja valitse Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Valitse sitten tässä Tarkista <xliff:g id="count" example="5">%1$d</xliff:g> minuutin kuluessa.</item>
+        <item quantity="one">Avaa KeyVaultin lukitus ja valitse Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Valitse sitten tässä Tarkista <xliff:g id="count" example="1">%1$d</xliff:g> minuutin kuluessa.</item>
+        <item quantity="other">Avaa KeyVaultin lukitus ja valitse Muodosta pariliitos WebSocketin kautta kohdassa Asetukset → Automaattinen täyttö → Selainlaajennus. Valitse sitten tässä Tarkista <xliff:g id="count" example="5">%1$d</xliff:g> minuutin kuluessa.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> pariliitetty selain</item>
@@ -400,8 +400,8 @@
         <item quantity="other">Skannatut QR-koodit: <xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g></item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Ohitettiin <xliff:g id="number" example="1">%1$d</xliff:g> tili: Keyguard ei voi luoda sen koodeja.</item>
-        <item quantity="other">Ohitettiin <xliff:g id="number">%1$d</xliff:g> tiliä: Keyguard ei voi luoda niiden koodeja.</item>
+        <item quantity="one">Ohitettiin <xliff:g id="number" example="1">%1$d</xliff:g> tili: KeyVault ei voi luoda sen koodeja.</item>
+        <item quantity="other">Ohitettiin <xliff:g id="number">%1$d</xliff:g> tiliä: KeyVault ei voi luoda niiden koodeja.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Luo <xliff:g id="number" example="1">%1$d</xliff:g> uusi kohde.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> viesti hylätty</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> viestiä hylätty</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> jäi odottamaan uudempaa versiota</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> jäi odottamaan uudempaa versiota</item>

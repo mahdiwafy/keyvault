@@ -1,5 +1,5 @@
 {
-  "name": "@keyguard/browser-shared",
+  "name": "@keyvault/browser-shared",
   "private": true,
   "type": "module",
   "exports": {
@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@bufbuild/protobuf": "2.17.0",
-    "keyguard-crypto-wasm": "link:../util/crypto/build/wasm/npm-noise",
+    "keyvault-crypto-wasm": "link:../util/crypto/build/wasm/npm-noise",
     "uqr": "0.1.2"
   },
   "devDependencies": {

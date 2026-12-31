@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> aanhegsels</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Wys die eerste <xliff:g id="count" example="1">%1$d</xliff:g> aanmelding. Maak Keyguard oop om die res te sien.</item>
-        <item quantity="other">Wys die eerste <xliff:g id="count" example="50">%1$d</xliff:g> aanmeldings. Maak Keyguard oop om die res te sien.</item>
+        <item quantity="one">Wys die eerste <xliff:g id="count" example="1">%1$d</xliff:g> aanmelding. Maak KeyVault oop om die res te sien.</item>
+        <item quantity="other">Wys die eerste <xliff:g id="count" example="50">%1$d</xliff:g> aanmeldings. Maak KeyVault oop om die res te sien.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Wys die eerste <xliff:g id="count" example="1">%1$d</xliff:g> aanmelding. Tik meer om die soektog te verfyn.</item>
         <item quantity="other">Wys die eerste <xliff:g id="count" example="20">%1$d</xliff:g> aanmeldings. Tik meer om die soektog te verfyn.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Kies in die Keyguard-lessenaartoepassing Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Koppel dan hier binne <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
-        <item quantity="other">Kies in die Keyguard-lessenaartoepassing Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Koppel dan hier binne <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
+        <item quantity="one">Kies in die KeyVault-lessenaartoepassing Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Koppel dan hier binne <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
+        <item quantity="other">Kies in die KeyVault-lessenaartoepassing Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Koppel dan hier binne <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Ontgrendel Keyguard en kies Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Kies dan hier Verifieer binne <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
-        <item quantity="other">Ontgrendel Keyguard en kies Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Kies dan hier Verifieer binne <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
+        <item quantity="one">Ontgrendel KeyVault en kies Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Kies dan hier Verifieer binne <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
+        <item quantity="other">Ontgrendel KeyVault en kies Koppel oor WebSocket in Instellings → Outovul → Blaaieruitbreiding. Kies dan hier Verifieer binne <xliff:g id="count" example="5">%1$d</xliff:g> minute.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gekoppelde blaaier</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> van <xliff:g id="total">%2$d</xliff:g> QR-kodes geskandeer</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> rekening oorgeslaan: Keyguard kan nie sy kodes genereer nie.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> rekeninge oorgeslaan: Keyguard kan nie hul kodes genereer nie.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> rekening oorgeslaan: KeyVault kan nie sy kodes genereer nie.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> rekeninge oorgeslaan: KeyVault kan nie hul kodes genereer nie.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Skep <xliff:g id="number" example="1">%1$d</xliff:g> nuwe item.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> geweier</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> geweier</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> op die aflos gelaat vir 'n nuwer weergawe</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> op die aflos gelaat vir 'n nuwer weergawe</item>

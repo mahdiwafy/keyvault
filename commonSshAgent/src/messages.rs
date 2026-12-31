@@ -2,15 +2,15 @@
 
 /// Include the generated protobuf code.
 pub mod proto {
-    include!(concat!(env!("OUT_DIR"), "/keyguard.sshagent.rs"));
+    include!(concat!(env!("OUT_DIR"), "/keyvault.sshagent.rs"));
 }
 
 // Re-export the main types for convenience.
 pub use proto::*;
 
 // The caller, handshake and error messages are generated once, in
-// keyguard-agent-proto.
-pub use keyguard_agent_proto::{
+// keyvault-agent-proto.
+pub use keyvault_agent_proto::{
     AuthenticateRequest, AuthenticateResponse, CallerAuthorization,
     CallerAuthorizationEvidenceSource, CallerAuthorizationSubject, CallerAuthorizationSubjectKind,
     CallerIdentity, ErrorCode, ErrorResponse,

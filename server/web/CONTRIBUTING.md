@@ -1,4 +1,4 @@
-# Writing Keyguard docs
+# Writing KeyVault docs
 
 Rules for the docs in `src/content/docs/` and the marketing pages in `src/content/features/`.
 Each rule names its check: **schema** fails the build, **lint** fails the PR, **review** is a checklist item.
@@ -7,7 +7,7 @@ For docs editing, install the website and its workspace dependencies from the re
 Then run `pnpm dev` in `server/web`.
 
 ```sh
-pnpm --filter 'keyguard-web...' install --frozen-lockfile
+pnpm --filter 'keyvault-web...' install --frozen-lockfile
 cd server/web
 pnpm dev
 ```
@@ -31,7 +31,7 @@ Install browser test binaries with `pnpm exec playwright install chromium firefo
 
 The build exports each rendered doc to `/docs/<id>/index.md` and lists the exports in `/llms.txt`.
 The exports include availability metadata and generated tables. Markdown links and copy controls appear only in
-the built site. After deployment, `pnpm check:agents:live https://keyguard.dev` checks responses and content types.
+the built site. After deployment, `pnpm check:agents:live https://keyvault.mahdiwafy.my.id` checks responses and content types.
 
 ## Sections
 
@@ -90,14 +90,14 @@ Every page declares one `type`. The type sets the title pattern and the order of
 
 | `type` | Use it for | Title pattern | Example |
 | --- | --- | --- | --- |
-| `tutorial` | The one guided first run. Get started only. | Get started with … | Get started with Keyguard |
+| `tutorial` | The one guided first run. Get started only. | Get started with … | Get started with KeyVault |
 | `feature` | Everything about one feature: what it is, how to use it, its options, its problems | Feature noun | SSH agent |
 | `how-to` | One goal that spans features, or a task too long for its feature page | Verb + object, platform last | Set up autofill on Android |
 | `concept` | How something works and why. No steps. | Noun phrase that reads after "About" | Agent approvals |
 | `reference` | Lookups: syntax, options, lists | Noun | Placeholders |
 | `troubleshooting` | Symptoms and fixes for one area | Troubleshoot … | Troubleshoot autofill |
 
-Titles: sentence case, at most 60 characters, no `&`, `+`, `→` or `:`, and no "Keyguard on …", "Overview" or
+Titles: sentence case, at most 60 characters, no `&`, `+`, `→` or `:`, and no "KeyVault on …", "Overview" or
 "Introduction". (schema)
 
 ### Skeletons
@@ -134,7 +134,7 @@ Each fact lives on one page. Other pages link to it and never restate it. (revie
 | What needs premium | `premium`, plus the `premium` frontmatter flag |
 | Which platforms support a feature | `platforms` frontmatter, rendered on Platform support |
 | Approval windows and scopes for the SSH and GPG agents, the command line and MCP | `agent-approvals` |
-| Commands, flags, exit codes and MCP tools of the `keyguard` command-line tool | `cli` |
+| Commands, flags, exit codes and MCP tools of the `keyvault` command-line tool | `cli` |
 | Install channels and commands | the Download page (`PLATFORMS` in `src/consts.ts`) |
 | Custom-field formats | `item-extras` |
 | Merge rules | `sync-and-conflicts` |
@@ -156,7 +156,7 @@ Each fact lives on one page. Other pages link to it and never restate it. (revie
 - Spell names this way: macOS, iOS, Wear OS, Flatpak, AppImage, KeePass, KDBX, Bitwarden, Vaultwarden, YubiKey,
   GnuPG, OpenSSH, Termux, Watchtower, passkey (lowercase in prose). (lint)
 - Use the UI label for a feature's name. (review)
-- Terms: "app password" (Keyguard's own) and "master password" (Bitwarden's or a KeePass database's);
+- Terms: "app password" (KeyVault's own) and "master password" (Bitwarden's or a KeePass database's);
   "two-factor authentication", not "two-step login"; "Wi-Fi" in prose; "send" in lowercase; "URI" for the item
   field the editor labels **Website (URI)**. (review)
 - Never mention source files, class names or string resource names. They're evidence for the writer, not content.
@@ -166,7 +166,7 @@ Each fact lives on one page. Other pages link to it and never restate it. (revie
 
 - Menu paths are bold, use `>`, and start at a root the reader can see: `**Settings > Developer > Connected apps**`.
   (lint)
-- Outside Keyguard, use the other app's labels. If the path varies by device, name only the setting. (review)
+- Outside KeyVault, use the other app's labels. If the path varies by device, name only the setting. (review)
 - Labels are bold and match the UI's case. Error messages go in quotes. (review)
 - A button with no label is named by its icon: "select the edit (pencil) icon". (review)
 - Keys: Ctrl+Shift+Space (Cmd+Shift+Space on macOS). No code formatting and no `/` between modifiers. (review)
@@ -179,7 +179,7 @@ Each fact lives on one page. Other pages link to it and never restate it. (revie
 
 - Two or more steps make a numbered list. A single step is a sentence. (review)
 - One action per step. Location before action, result after it: "In **Settings > Developer**, turn on
-  **SSH agent**. Keyguard starts listening." (review)
+  **SSH agent**. KeyVault starts listening." (review)
 - No explanation inside steps. Link to the concept instead. (review)
 
 ### Headings
@@ -197,7 +197,7 @@ Each fact lives on one page. Other pages link to it and never restate it. (revie
 
 ```md
 :::caution
-Editing these fields in another client can make the item invalid in Keyguard.
+Editing these fields in another client can make the item invalid in KeyVault.
 :::
 ```
 
@@ -232,7 +232,7 @@ Editing these fields in another client can make the item invalid in Keyguard.
 
 ```md
 :::platform{android}
-Keyguard accepts only strong (Class 3) biometrics.
+KeyVault accepts only strong (Class 3) biometrics.
 :::
 ```
 

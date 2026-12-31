@@ -4,7 +4,7 @@ import { fakeBrowser } from "wxt/testing/fake-browser";
 import { PhoneController } from "../src/lib/background/phoneController";
 import { FakePort, LOGIN_ORIGIN, LOGIN_URL, pageSender, settle, setup } from "./support/pages";
 
-vi.mock("@keyguard/browser-shared/fill", () => ({
+vi.mock("@keyvault/browser-shared/fill", () => ({
   PhoneSession: class {
     readonly signal = { aborted: false };
     status = { stage: "scan", seconds: 120, invitation: "only-for-setup" };

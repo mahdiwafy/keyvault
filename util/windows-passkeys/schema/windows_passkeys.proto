@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-// The bridge between Keyguard and its Windows passkey provider. It carries public
+// The bridge between KeyVault and its Windows passkey provider. It carries public
 // metadata and signatures only, never vault keys.
 //
 // Rust types are generated from this file. Kotlin mirrors it in
@@ -9,7 +9,7 @@ syntax = "proto3";
 // Add fields and variants under new numbers. Reserve a removed number; never reuse it.
 // Bump ABI_VERSION in lib.rs and WindowsPasskeys.kt only for an incompatible change.
 
-package keyguard.windowspasskeys.v1;
+package keyvault.windowspasskeys.v1;
 
 message Empty {}
 
@@ -54,7 +54,7 @@ message SetLockedCommand {
 message CompleteCommand {
   uint64 id = 1;
   Response response = 2;
-  // Why a request without a response ended. Unspecified: Keyguard abandoned it.
+  // Why a request without a response ended. Unspecified: KeyVault abandoned it.
   Failure failure = 3;
 }
 

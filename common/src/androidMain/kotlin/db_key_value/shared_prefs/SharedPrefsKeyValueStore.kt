@@ -2,14 +2,14 @@ package db_key_value.shared_prefs
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.artemchep.keyguard.common.io.IO
-import com.artemchep.keyguard.common.io.map
-import com.artemchep.keyguard.common.service.keyvalue.KeyValuePreference
-import com.artemchep.keyguard.common.service.keyvalue.KeyValueStore
-import com.artemchep.keyguard.common.service.logging.LogLevel
-import com.artemchep.keyguard.common.service.logging.LogRepository
-import com.artemchep.keyguard.platform.LocalPath
-import com.artemchep.keyguard.util.io.toLocalPath
+import com.mahdiwafy.keyvault.common.io.IO
+import com.mahdiwafy.keyvault.common.io.map
+import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValuePreference
+import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValueStore
+import com.mahdiwafy.keyvault.common.service.logging.LogLevel
+import com.mahdiwafy.keyvault.common.service.logging.LogRepository
+import com.mahdiwafy.keyvault.platform.LocalPath
+import com.mahdiwafy.keyvault.util.io.toLocalPath
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex

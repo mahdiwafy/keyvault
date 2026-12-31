@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">إدارة كلمات المرور</string>
     <string name="listing_summary_long">إدارة كلمات المرور بسهولة</string>
-    <string name="listing_description_title">Keyguard مدير كلمات مرور آمن وسهل الاستخدام. يعمل دون اتصال ويتزامن مع Bitwarden® وKeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault مدير كلمات مرور آمن وسهل الاستخدام. يعمل دون اتصال ويتزامن مع Bitwarden® وKeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">يمكن استخدامه مع أي تثبيت لـ Bitwarden®. هذا المنتج غير مرتبط بمشروع Bitwarden ولا بشركة Bitwarden, Inc. Bitwarden® علامة تجارية مسجلة لشركة Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">الأساسيات</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">البحث السريع: اعثر على عنصر من أي تطبيق باختصار على مستوى النظام وانسخ قيمه.</string>
     <string name="listing_description_highlight_watchtower">برج المراقبة: اكتشف كلمات المرور المسرّبة والمعاد استخدامها والضعيفة، والحسابات المخترقة، وغياب المصادقة الثنائية، والمواقع غير الآمنة، والعناصر المكررة أو التي توشك صلاحيتها على الانتهاء.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">فتح القفل: استخدم كلمة مرور التطبيق أو طريقة أسرع، مثل القياسات الحيوية أو YubiKey أو مفتاح أمان.</string>
     <string name="listing_description_highlight_ssh_agent">وكيل SSH: أثبت هويتك لدى الخوادم وخدمات استضافة Git بمفاتيح SSH لا تغادر قبوك.</string>
-    <string name="listing_description_highlight_gpg_agent">وكيل GPG وأدواته: وقّع البيانات وفك تشفيرها بمفاتيح GPG لا تغادر قبوك، من تطبيقات أخرى أو داخل Keyguard.</string>
+    <string name="listing_description_highlight_gpg_agent">وكيل GPG وأدواته: وقّع البيانات وفك تشفيرها بمفاتيح GPG لا تغادر قبوك، من تطبيقات أخرى أو داخل KeyVault.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">البيئات (تجريبية): احفظ متغيرات البيئة، مثل مفاتيح API، في قبوك ومرّرها إلى الأدوات المحلية ووكلاء البرمجة.</string>
     <string name="listing_description_highlight_multiple_accounts">حسابات متعددة: سجّل الدخول إلى عدة حسابات Bitwarden وKeePass واعرض عناصرها في قبو واحد.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">الاستيراد: انقل كلمات مرورك من المتصفحات ومديري كلمات المرور الآخرين.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">تبادل بيانات الاعتماد: انقل كلمات المرور ومفاتيح المرور مباشرة بين Keyguard والتطبيقات الأخرى على جهازك.</string>
+    <string name="listing_description_highlight_credential_exchange_android">تبادل بيانات الاعتماد: انقل كلمات المرور ومفاتيح المرور مباشرة بين KeyVault والتطبيقات الأخرى على جهازك.</string>
     <string name="listing_description_highlight_export">التصدير: احفظ العناصر ومرفقاتها في أرشيف ZIP مشفّر أو قاعدة بيانات KeePass.</string>
     <string name="listing_description_highlight_backup">النسخ الاحتياطية: احتفظ بلقطات من قبوك مع حفظ إصداراتها في مجلد أو على خادم WebDAV أو في تخزين متوافق مع S3.</string>
     <string name="listing_description_highlight_attachment_preview">المرفقات: ارفع الملفات إلى قبوك وعاين الصور والنصوص وأرشيفات ZIP دون حفظها على القرص.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">ميزات متقدمة: إجراءات جماعية وعناصر نائبة للحقول وتجاوزات عناوين URL.</string>
     <string name="listing_description_highlight_design">الواجهة: تصميم Material You بمظاهر فاتحة وداكنة وسوداء.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">يتوفر Keyguard أيضًا على Linux وmacOS وWindows.</string>
+    <string name="listing_description_platforms_android">يتوفر KeyVault أيضًا على Linux وmacOS وWindows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">الشيفرة المصدرية:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

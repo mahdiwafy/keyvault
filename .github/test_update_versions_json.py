@@ -17,13 +17,13 @@ class UpdateVersionsJsonTest(unittest.TestCase):
             "date": "2026-10-28",
             "version": {"semantic": "3.6.1", "tag": "r20261028"},
             "changelog": {"summary": "Old summary", "raw": "- old"},
-            "url": "https://github.com/AChep/keyguard-app/releases/tag/r20261028",
+            "url": "https://github.com/mahdiwafy/keyvault/releases/tag/r20261028",
         }
         self.older = {
             "date": "2026-10-27",
             "version": {"semantic": "3.6.0", "tag": "r20261027"},
             "changelog": {"summary": "Older summary", "raw": "- older"},
-            "url": "https://github.com/AChep/keyguard-app/releases/tag/r20261027",
+            "url": "https://github.com/mahdiwafy/keyvault/releases/tag/r20261027",
         }
         self.path.write_text(json.dumps([self.latest, self.older]), encoding="utf-8")
         (self.directory / "summary.md").write_text("New summary\n", encoding="utf-8")

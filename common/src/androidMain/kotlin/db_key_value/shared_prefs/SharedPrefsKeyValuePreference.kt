@@ -1,8 +1,8 @@
 package db_key_value.shared_prefs
 
-import com.artemchep.keyguard.common.io.IO
-import com.artemchep.keyguard.common.io.ioEffect
-import com.artemchep.keyguard.common.service.keyvalue.RealKeyValuePreference
+import com.mahdiwafy.keyvault.common.io.IO
+import com.mahdiwafy.keyvault.common.io.ioEffect
+import com.mahdiwafy.keyvault.common.service.keyvalue.RealKeyValuePreference
 import com.fredporciuncula.flow.preferences.Preference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.FlowCollector

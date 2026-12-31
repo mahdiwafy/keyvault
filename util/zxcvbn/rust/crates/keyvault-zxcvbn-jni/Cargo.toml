@@ -1,0 +1,21 @@
+[package]
+name = "keyvault-zxcvbn-jni"
+description = "JNI bridge for KeyVault native password strength estimation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni.workspace = true
+keyvault-ffi = { workspace = true, features = ["jni"] }
+keyvault-zxcvbn-core = { path = "../keyvault-zxcvbn-core" }
+zeroize.workspace = true
+
+[lints]
+workspace = true

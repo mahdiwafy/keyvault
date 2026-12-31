@@ -232,7 +232,7 @@ export const localCases: Checkout[] = [
   negative("birthday", '<input autocomplete="bday" placeholder="MM/YY">'),
   negative("unrelated-number", '<input type="tel" maxlength="16" placeholder="Number">' + code, 2),
   negative("standalone-cvv", code),
-  negative("ignored-form", `<form data-keyguard-ignore>${standard}</form>`, 3),
+  negative("ignored-form", `<form data-keyvault-ignore>${standard}</form>`, 3),
   negative("prefilled-number", '<input autocomplete="cc-number" value="Existing">' + expiry + code, 3),
   local(
     "mixed/login-otp",

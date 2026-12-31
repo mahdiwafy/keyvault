@@ -8,7 +8,7 @@ import remarkDirective from 'remark-directive';
 import remarkBlocks from './src/lib/remark-blocks.mjs';
 
 export default defineConfig({
-  site: 'https://keyguard.dev',
+  site: 'https://keyvault.mahdiwafy.my.id',
   // GitHub Pages serves directory-style output and redirects `/page` -> `/page/`.
   // Pin both so dev, the sitemap, canonical URLs, and internal links all agree.
   trailingSlash: 'always',

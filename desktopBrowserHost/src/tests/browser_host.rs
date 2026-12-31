@@ -10,13 +10,13 @@ use tokio::{
     process::Command,
 };
 
-const HOST: &str = env!("CARGO_BIN_EXE_keyguard-browser-host");
-const FIREFOX: &str = "keyguard@artemchep.com";
+const HOST: &str = env!("CARGO_BIN_EXE_keyvault-browser-host");
+const FIREFOX: &str = "keyvault@mahdiwafy.my.id";
 /// An absolute path of the Firefox manifest on this platform.
 const MANIFEST: &str = if cfg!(windows) {
-    r"C:\Users\me\AppData\Roaming\Keyguard\com.artemchep.keyguard.firefox.json"
+    r"C:\Users\me\AppData\Roaming\KeyVault\com.mahdiwafy.keyvault.firefox.json"
 } else {
-    "/home/me/.mozilla/native-messaging-hosts/com.artemchep.keyguard.json"
+    "/home/me/.mozilla/native-messaging-hosts/com.mahdiwafy.keyvault.json"
 };
 
 async fn timeout<T>(future: impl Future<Output = T>) -> T {
@@ -70,7 +70,7 @@ async fn the_host_relays_for_the_extension_that_firefox_names() {
     let listener = UnixListener::bind(&socket).unwrap();
     let mut host = Command::new(HOST)
         .args([MANIFEST, FIREFOX])
-        .env("KEYGUARD_CLI_SOCKET", &socket)
+        .env("KEYVAULT_CLI_SOCKET", &socket)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -110,7 +110,7 @@ async fn an_oversized_message_stops_the_host() {
     let mut host = Command::new(HOST)
         .arg("chrome-extension://abcdefghijklmnopabcdefghijklmnop/")
         .arg("--parent-window=0")
-        .env("KEYGUARD_CLI_SOCKET", directory.path().join("absent"))
+        .env("KEYVAULT_CLI_SOCKET", directory.path().join("absent"))
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

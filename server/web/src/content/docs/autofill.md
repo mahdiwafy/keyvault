@@ -1,6 +1,6 @@
 ---
 title: Autofill
-description: "Fill logins in other apps and browsers with Keyguard: turn it on, allow it in browsers, and adjust its options."
+description: "Fill logins in other apps and browsers with KeyVault: turn it on, allow it in browsers, and adjust its options."
 section: autofill
 type: feature
 order: 10
@@ -8,20 +8,20 @@ platforms: all
 related: [url-matching, troubleshoot-autofill, passkey-provider, autofill-keyboard, totp]
 ---
 
-Keyguard fills usernames and passwords in other apps and browsers. It suggests
+KeyVault fills usernames and passwords in other apps and browsers. It suggests
 the logins whose URLs match the app or website you're on. On desktop, the
 [browser extension](/docs/browser-extension/) fills logins in browsers.
 
 ## Turn on autofill
 
 :::platform{android #android}
-1. In Keyguard, open **Settings > Autofill**.
+1. In KeyVault, open **Settings > Autofill**.
 2. Turn on **Autofill service**. Android opens its autofill settings.
-3. Select **Keyguard**.
-4. Confirm the choice. Back in Keyguard, **Autofill service** is on.
+3. Select **KeyVault**.
+4. Confirm the choice. Back in KeyVault, **Autofill service** is on.
 
 Chrome and some other browsers use their own autofill until you
-allow a third-party service. Under **Autofill service**, Keyguard lists the
+allow a third-party service. Under **Autofill service**, KeyVault lists the
 installed browsers that have this setting, marked **Enabled** or **Disabled**.
 
 1. In **Settings > Autofill**, select a browser marked **Disabled**. The
@@ -38,19 +38,19 @@ Chrome, Edge, Firefox, Safari and other browsers.
 
 ## Verify
 
-In another app or a browser, select a username field. Keyguard suggests
+In another app or a browser, select a username field. KeyVault suggests
 matching logins. On Android, they appear in the keyboard or under the field.
 
 **Suggest logins while locked** is on by default on Android phones and
 tablets. It defaults to off on Wear OS and Chromebooks. Select a login
 and unlock to fill it.
-While locked, Keyguard matches saved Android apps and websites by their URLs.
+While locked, KeyVault matches saved Android apps and websites by their URLs.
 It skips name similarity, regular expressions and equivalent domains.
-More specific matches appear first. Among equally specific matches, Keyguard
+More specific matches appear first. Among equally specific matches, KeyVault
 prefers logins that can fill more of the requested fields, then favorites.
 
-To search for another login, select **Unlock Keyguard** in the autofill menu.
-This option is available even if **Manual selection** is off. Keyguard
+To search for another login, select **Unlock KeyVault** in the autofill menu.
+This option is available even if **Manual selection** is off. KeyVault
 refreshes the index while the vault is open.
 
 ## Options
@@ -68,5 +68,5 @@ These options are in **Settings > Autofill**.
 | **Ask to save data** | Offers to update your vault after you fill in a form | On | Android |
 | **Auto-save app or website info** | Adds the app or website to the item you fill | Off | Android |
 | **Block autofill** | Turns off autofill for the URIs you list. See [Blocked URIs](/docs/blocked-uris/). | None blocked | Android, Linux, macOS, Windows |
-| **Move to the next field after filling** | After the Keyguard keyboard fills a field with a Next action, moves to the next field | On | Android |
-| **Switch back after filling the password** | Returns to your keyboard after the Keyguard keyboard fills the password, unless the item has a one-time password | On | Android |
+| **Move to the next field after filling** | After the KeyVault keyboard fills a field with a Next action, moves to the next field | On | Android |
+| **Switch back after filling the password** | Returns to your keyboard after the KeyVault keyboard fills the password, unless the item has a one-time password | On | Android |

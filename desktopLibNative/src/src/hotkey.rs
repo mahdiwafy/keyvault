@@ -333,7 +333,7 @@ mod tests {
     #[test]
     fn callback_dispatcher_invokes_callbacks_off_caller_thread() {
         let dispatcher =
-            CallbackDispatcher::start("keyguard-hotkey-callback-test").expect("dispatcher");
+            CallbackDispatcher::start("keyvault-hotkey-callback-test").expect("dispatcher");
         let (tx, rx) = mpsc::channel();
         *CALLBACK_SENDER
             .lock()
@@ -345,7 +345,7 @@ mod tests {
         assert!(dispatcher.dispatch(&registration, 1));
 
         let callback_thread_name = rx.recv().expect("callback thread name");
-        assert_eq!("keyguard-hotkey-callback-test", callback_thread_name);
+        assert_eq!("keyvault-hotkey-callback-test", callback_thread_name);
         assert_ne!(caller_name, callback_thread_name);
 
         *CALLBACK_SENDER

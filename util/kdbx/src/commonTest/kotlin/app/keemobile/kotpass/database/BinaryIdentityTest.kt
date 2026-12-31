@@ -2,7 +2,7 @@ package app.keemobile.kotpass.database
 
 import app.keemobile.kotpass.errors.FormatError
 import app.keemobile.kotpass.models.BinaryData
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals

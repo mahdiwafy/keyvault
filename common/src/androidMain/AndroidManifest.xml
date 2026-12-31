@@ -76,11 +76,11 @@
         android:dataExtractionRules="@xml/backup_data_extraction_rules"
         android:fullBackupContent="@xml/backup_full_backup_content">
         <activity
-            android:name="com.artemchep.keyguard.feature.fido2.Fido2Activity"
+            android:name="com.mahdiwafy.keyvault.feature.fido2.Fido2Activity"
             android:exported="false"
             android:configChanges="orientation|screenSize|keyboardHidden" />
         <activity
-            android:name="com.artemchep.keyguard.android.MainActivity"
+            android:name="com.mahdiwafy.keyvault.android.MainActivity"
             android:configChanges="uiMode|keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:launchMode="singleTop"
@@ -97,7 +97,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="keyguard" />
+                <data android:scheme="keyvault" />
                 <data android:scheme="bitwarden" />
 
                 <data android:host="webauthn-callback" />
@@ -112,7 +112,7 @@
                 android:resource="@xml/shortcuts" />
         </activity>
         <activity
-            android:name="com.artemchep.keyguard.android.GeneratorActivity"
+            android:name="com.mahdiwafy.keyvault.android.GeneratorActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:label="@string/standalone_generator_label"
@@ -123,7 +123,7 @@
                 android:defaultHeight="480dp" />
         </activity>
         <activity
-            android:name="com.artemchep.keyguard.android.CompanionAuthActivity"
+            android:name="com.mahdiwafy.keyvault.android.CompanionAuthActivity"
             android:configChanges="uiMode|keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:launchMode="singleTop"
@@ -137,11 +137,11 @@
 
                 <data
                     android:host="wear-companion-auth"
-                    android:scheme="keyguard" />
+                    android:scheme="keyvault" />
             </intent-filter>
         </activity>
         <activity
-            android:name="com.artemchep.keyguard.android.LargeTypeActivity"
+            android:name="com.mahdiwafy.keyvault.android.LargeTypeActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -149,7 +149,7 @@
             android:taskAffinity=":autofill"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -157,7 +157,7 @@
             android:taskAffinity=":autofill"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.artemchep.keyguard.android.PasskeyCreateActivity"
+            android:name="com.mahdiwafy.keyvault.android.PasskeyCreateActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -166,7 +166,7 @@
             android:windowSoftInputMode="adjustResize"
             tools:ignore="NewApi" />
         <activity
-            android:name="com.artemchep.keyguard.android.PasswordGetActivity"
+            android:name="com.mahdiwafy.keyvault.android.PasswordGetActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -175,7 +175,7 @@
             android:windowSoftInputMode="adjustResize"
             tools:ignore="NewApi" />
         <activity
-            android:name="com.artemchep.keyguard.android.PasskeyGetActivity"
+            android:name="com.mahdiwafy.keyvault.android.PasskeyGetActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -184,7 +184,7 @@
             android:windowSoftInputMode="adjustResize"
             tools:ignore="NewApi" />
         <activity
-            android:name="com.artemchep.keyguard.android.CredentialGetUnlockActivity"
+            android:name="com.mahdiwafy.keyvault.android.CredentialGetUnlockActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -193,7 +193,7 @@
             android:windowSoftInputMode="adjustResize"
             tools:ignore="NewApi" />
         <activity
-            android:name="com.artemchep.keyguard.android.credentialexchange.CredentialExportActivity"
+            android:name="com.mahdiwafy.keyvault.android.credentialexchange.CredentialExportActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -210,7 +210,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillSaveActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillSaveActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -218,14 +218,14 @@
             android:taskAffinity=":autofill"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillFakeAuthActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillFakeAuthActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:noHistory="true"
             android:taskAffinity=":autofill_fake_auth"
-            android:theme="@style/Theme.Keyguard.Dialog" />
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
-            android:name="com.artemchep.keyguard.android.AutofillVerifyActivity"
+            android:name="com.mahdiwafy.keyvault.android.AutofillVerifyActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -233,17 +233,17 @@
             android:taskAffinity=":autofill"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="com.artemchep.keyguard.android.agentbridge.AgentRequestActivity"
+            android:name="com.mahdiwafy.keyvault.android.agentbridge.AgentRequestActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTop"
             android:noHistory="true"
             android:taskAffinity=":termux_agent"
-            android:theme="@style/Theme.Keyguard.Dialog"
+            android:theme="@style/Theme.KeyVault.Dialog"
             android:windowSoftInputMode="adjustResize" />
         <receiver
-            android:name="com.artemchep.keyguard.android.downloader.receiver.AttachmentDownloadActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.downloader.receiver.AttachmentDownloadActionReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="${applicationId}.ACTION_ATTACHMENT_DOWNLOAD_CANCEL" />
@@ -251,7 +251,7 @@
         </receiver>
 
         <receiver
-            android:name="com.artemchep.keyguard.android.downloader.receiver.VaultExportActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.downloader.receiver.VaultExportActionReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="${applicationId}.ACTION_VAULT_EXPORT_CANCEL" />
@@ -259,7 +259,7 @@
         </receiver>
 
         <receiver
-            android:name="com.artemchep.keyguard.android.downloader.receiver.CopyActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.downloader.receiver.CopyActionReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="${applicationId}.ACTION_COPY" />
@@ -267,15 +267,15 @@
         </receiver>
 
         <receiver
-            android:name="com.artemchep.keyguard.android.sshagent.SshAgentReceiver"
+            android:name="com.mahdiwafy.keyvault.android.sshagent.SshAgentReceiver"
             android:exported="true" />
 
         <receiver
-            android:name="com.artemchep.keyguard.android.gpgagent.GpgAgentReceiver"
+            android:name="com.mahdiwafy.keyvault.android.gpgagent.GpgAgentReceiver"
             android:exported="true" />
 
         <receiver
-            android:name="com.artemchep.keyguard.android.agentbridge.AgentRequestNotificationActionReceiver"
+            android:name="com.mahdiwafy.keyvault.android.agentbridge.AgentRequestNotificationActionReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="${applicationId}.ACTION_AGENT_REQUEST_NOTIFICATION_DISMISS" />
@@ -283,7 +283,7 @@
         </receiver>
 
         <service
-            android:name="com.artemchep.keyguard.android.clipboard.KeyguardClipboardService"
+            android:name="com.mahdiwafy.keyvault.android.clipboard.KeyVaultClipboardService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
@@ -292,7 +292,7 @@
         </service>
 
         <service
-            android:name="com.artemchep.keyguard.android.agentbridge.AgentBridgeService"
+            android:name="com.mahdiwafy.keyvault.android.agentbridge.AgentBridgeService"
             android:exported="false"
             android:foregroundServiceType="specialUse">
             <property
@@ -301,7 +301,7 @@
         </service>
 
         <service
-            android:name="com.artemchep.keyguard.android.autofill.KeyguardAutofillService"
+            android:name="com.mahdiwafy.keyvault.android.autofill.KeyVaultAutofillService"
             android:enabled="true"
             android:exported="false"
             android:permission="android.permission.BIND_AUTOFILL_SERVICE">
@@ -313,7 +313,7 @@
                 android:resource="@xml/config_autofill_service" />
         </service>
         <service
-            android:name="com.artemchep.keyguard.android.autofill.KeyguardCredentialService"
+            android:name="com.mahdiwafy.keyvault.android.autofill.KeyVaultCredentialService"
             android:enabled="true"
             android:exported="false"
             android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE"
@@ -326,7 +326,7 @@
                 android:resource="@xml/config_credential_service" />
         </service>
         <service
-            android:name="com.artemchep.keyguard.feature.auth.companion.CompanionAuthListenerService"
+            android:name="com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthListenerService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
@@ -339,9 +339,9 @@
         </service>
 
         <service
-            android:name="com.artemchep.keyguard.android.shortcut.ShortcutTileService"
+            android:name="com.mahdiwafy.keyvault.android.shortcut.ShortcutTileService"
             android:exported="true"
-            android:icon="@drawable/ic_keyguard_logo"
+            android:icon="@drawable/ic_keyvault_logo"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
@@ -354,7 +354,7 @@
 
         <!-- Generator inside the vault, requires the master password -->
         <service
-            android:name="com.artemchep.keyguard.android.shortcut.GeneratorTileService"
+            android:name="com.mahdiwafy.keyvault.android.shortcut.GeneratorTileService"
             android:exported="true"
             android:icon="@drawable/ic_password"
             android:label="@string/tab_generator_label"
@@ -370,7 +370,7 @@
 
         <!-- Generator outside the vault, passwordless -->
         <service
-            android:name="com.artemchep.keyguard.android.shortcut.GeneratorStatelessTileService"
+            android:name="com.mahdiwafy.keyvault.android.shortcut.GeneratorStatelessTileService"
             android:exported="true"
             android:icon="@drawable/ic_password"
             android:label="@string/standalone_generator_label"
@@ -385,7 +385,7 @@
         </service>
 
         <provider
-            android:name="com.artemchep.keyguard.feature.dragout.DragOutContentProvider"
+            android:name="com.mahdiwafy.keyvault.feature.dragout.DragOutContentProvider"
             android:authorities="${applicationId}.dragout"
             android:exported="false"
             android:grantUriPermissions="true" />

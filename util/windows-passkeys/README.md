@@ -3,11 +3,11 @@
 This desktop-only bridge hosts Windows' `IPluginAuthenticator` COM interface.
 It loads the third-party provider exports from System32's `webauthn.dll` at
 runtime. Older Windows versions and unpackaged processes report unavailable
-capabilities without affecting the rest of Keyguard.
+capabilities without affecting the rest of KeyVault.
 
-The primary Keyguard process owns the COM server and the vault. A dedicated MTA
+The primary KeyVault process owns the COM server and the vault. A dedicated MTA
 thread lives as long as the process: the first native call sets the process's
-COM security there, once, so Keyguard makes that call before anything else uses
+COM security there, once, so KeyVault makes that call before anything else uses
 COM. Only the `start` command publishes the class factory, before vault
 initialization. A failed start can be retried, and a stopped server can start
 again; only a missing provider API or package is final. RPC threads
@@ -36,7 +36,7 @@ behaves as follows, read from its public symbols:
 
 - Windows forwards PRF salts only to a provider whose `authenticatorGetInfo`
   lists `prf`. They are already derived as
-  `SHA-256("WebAuthn PRF" || 0x00 || input)`, so Keyguard computes
+  `SHA-256("WebAuthn PRF" || 0x00 || input)`, so KeyVault computes
   `HMAC-SHA-256(secret, salt)`.
 - With `prf` listed, every registration carries the extension: Windows doesn't
   say whether the site asked. Every passkey created on Windows gets a PRF secret.
@@ -46,10 +46,10 @@ behaves as follows, read from its public symbols:
 - Windows passes the results to the site only from `webauthn.dll` 26100.8521,
   and only while its feature 61936779 is enabled, a staged rollout. Otherwise
   sign-in works without them. `prf.enabled` doesn't depend on it.
-- Windows stores the provider info at registration. On startup, Keyguard refreshes
+- Windows stores the provider info at registration. On startup, KeyVault refreshes
   existing registrations in place, preserving enablement and retrying failures.
   This advertises `prf` after upgrades without unregistering the provider.
-- A PRF value Keyguard doesn't expect never fails the request. Extensions that
+- A PRF value KeyVault doesn't expect never fails the request. Extensions that
   don't parse count as no PRF. A `prf` entry with inputs that don't parse counts
   as PRF support without inputs: a new passkey still gets its secret, and a
   sign-in returns no results.
@@ -96,9 +96,9 @@ From the repository root:
 
 ```sh
 python3 scripts/native_protocol.py check windows-passkeys
-cargo test -p keyguard-windows-passkeys-core -p keyguard-windows-passkeys-jni --locked
-cargo fmt -p keyguard-windows-passkeys-core -p keyguard-windows-passkeys-jni -- --check
-cargo clippy -p keyguard-windows-passkeys-core -p keyguard-windows-passkeys-jni --all-targets --locked -- -D warnings
+cargo test -p keyvault-windows-passkeys-core -p keyvault-windows-passkeys-jni --locked
+cargo fmt -p keyvault-windows-passkeys-core -p keyvault-windows-passkeys-jni -- --check
+cargo clippy -p keyvault-windows-passkeys-core -p keyvault-windows-passkeys-jni --all-targets --locked -- -D warnings
 ./gradlew :util:windows-passkeys:desktopTest :util:webauthn:desktopTest
 ./gradlew :common:desktopTest --tests '*WindowsPasskey*'
 ```
@@ -116,7 +116,7 @@ ordinary runs. On a Windows client with the provider API, run them from the root
 ```
 
 The registration encoder may omit unsigned extension outputs. Its PRF check
-always validates Keyguard's output and the base response, and compares PRF with
+always validates KeyVault's output and the base response, and compares PRF with
 Windows when the encoder includes it. The runner reports an omission; it does
 not establish whether browsers receive PRF results. Verify that through the
 installed-package check in the MSIX documentation.

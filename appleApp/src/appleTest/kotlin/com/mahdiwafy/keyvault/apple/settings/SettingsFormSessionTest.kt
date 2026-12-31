@@ -1,0 +1,125 @@
+package com.mahdiwafy.keyvault.apple.settings
+
+import com.mahdiwafy.keyvault.apple.auth.MasterKdfHandlers
+import com.mahdiwafy.keyvault.apple.core.AgentFilterActions
+import com.mahdiwafy.keyvault.apple.core.KeyVaultCancellable
+import com.mahdiwafy.keyvault.apple.core.AgentFiltersSession
+import com.mahdiwafy.keyvault.apple.core.AgentFiltersSnapshot
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class SettingsFormSessionTest {
+    @Test
+    fun `password editors route each field and completion to their owner`() {
+        val edits = mutableListOf<String>()
+        val completions = mutableListOf<() -> Unit>()
+        val closed = mutableListOf<Int>()
+        val sessions = (0..1).map { index ->
+            ChangePasswordSession { publish, complete ->
+                completions += complete
+                publish(
+                    ChangePasswordSnapshot(loaded = true),
+                    ChangePasswordActions(
+                        setCurrentPassword = { edits += "$index:current:$it" },
+                        setNewPassword = { edits += "$index:new:$it" },
+                        submit = { edits += "$index:submit" },
+                    ),
+                )
+                KeyVaultCancellable {}
+            }.also { it.observe({}, { closed += index }) }
+        }
+        sessions[0].setCurrentPassword("old A")
+        sessions[1].setNewPassword("new B")
+        sessions[1].submit()
+        completions[1]()
+        sessions[1].submit()
+        sessions[0].close()
+        completions[0]()
+        sessions[0].setNewPassword("stale")
+        assertEquals(listOf("0:current:old A", "1:new:new B", "1:submit"), edits)
+        assertEquals(listOf(1), closed)
+    }
+
+    @Test
+    fun `key derivation editors route each field and completion to their owner`() {
+        val edits = mutableListOf<String>()
+        val completions = mutableListOf<() -> Unit>()
+        val closed = mutableListOf<Int>()
+        val sessions = (0..1).map { index ->
+            ChangeKdfSession { publish, complete ->
+                completions += complete
+                publish(
+                    ChangeKdfSnapshot(loaded = true),
+                    ChangeKdfActions(
+                        setPassword = { edits += "$index:password:$it" },
+                        kdf = MasterKdfHandlers(
+                            setIterations = { edits += "$index:iterations:$it" },
+                            setMemory = { edits += "$index:memory:$it" },
+                            setParallelism = { edits += "$index:parallelism:$it" },
+                            reset = { edits += "$index:reset" },
+                            test = { edits += "$index:test" },
+                        ),
+                        submit = { edits += "$index:submit" },
+                    ),
+                )
+                KeyVaultCancellable {}
+            }.also { it.observe({}, { closed += index }) }
+        }
+        sessions[0].setPassword("current A")
+        sessions[1].kdf.setIterations("4")
+        sessions[1].kdf.setMemory("128")
+        sessions[0].kdf.setParallelism("2")
+        sessions[0].kdf.test()
+        sessions[1].kdf.reset()
+        sessions[1].submit()
+        completions[1]()
+        sessions[1].submit()
+        sessions[0].close()
+        completions[0]()
+        sessions[0].kdf.setMemory("stale")
+        assertEquals(
+            listOf(
+                "0:password:current A", "1:iterations:4", "1:memory:128", "0:parallelism:2",
+                "0:test", "1:reset", "1:submit",
+            ),
+            edits,
+        )
+        assertEquals(listOf(1), closed)
+    }
+
+    @Test
+    fun `an ssh lock or a finished save affects only its own filter editor`() {
+        val sources = mutableListOf<(AgentFiltersSnapshot, AgentFilterActions) -> Unit>()
+        val edits = mutableListOf<String>()
+        val completions = mutableListOf<() -> Unit>()
+        val closed = mutableListOf<Int>()
+        val sessions = (0..1).map { index ->
+            AgentFiltersSession { publish, complete ->
+                sources += publish
+                completions += complete
+                KeyVaultCancellable {}
+            }.also { it.observe({}, { closed += index }) }
+        }
+        sources.forEachIndexed { index, publish ->
+            publish(
+                AgentFiltersSnapshot.empty.copy(loaded = true),
+                AgentFilterActions(
+                    filters = mapOf("same-id" to { edits += "$index:filter" }),
+                    save = { edits += "$index:save" },
+                    reset = { edits += "$index:reset" },
+                ),
+            )
+        }
+        sessions[0].invokeFilter("same-id")
+        sources[0](AgentFiltersSnapshot.empty, AgentFilterActions())
+        sessions[0].save()
+        sessions[0].reset()
+        sessions[1].invokeFilter("same-id")
+        sessions[1].reset()
+        sessions[1].save()
+        completions[1]()
+        assertEquals(listOf("0:filter", "1:filter", "1:reset", "1:save"), edits)
+        assertEquals(listOf(1), closed)
+        sessions.forEach { it.close() }
+    }
+}

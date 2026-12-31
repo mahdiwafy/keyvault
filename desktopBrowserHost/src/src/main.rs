@@ -1,4 +1,4 @@
-//! `keyguard-browser-host`, the native messaging host of Keyguard's browser
+//! `keyvault-browser-host`, the native messaging host of KeyVault's browser
 //! extension. The browser starts it for the extension. It connects to the
 //! app through the CLI agent and relays the extension's Noise frames, which
 //! only the extension and the app can read.
@@ -9,7 +9,7 @@ mod host;
 mod native;
 mod status;
 
-use keyguard_cli_protocol::browser::HOST_EXECUTABLE;
+use keyvault_cli_protocol::browser::HOST_EXECUTABLE;
 use std::io::Write;
 
 fn main() {
@@ -17,7 +17,7 @@ fn main() {
         exit(
             2,
             "expected the arguments of a browser that starts \
-             Keyguard's browser extension connector",
+             KeyVault's browser extension connector",
         );
     };
     let runtime = match tokio::runtime::Builder::new_current_thread()

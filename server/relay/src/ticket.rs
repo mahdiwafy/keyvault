@@ -22,7 +22,7 @@ pub(crate) const TICKET_LEN: usize = 16;
 
 pub(crate) type Ticket = [u8; TICKET_LEN];
 
-/// How long a ticket stays live after its connection's last frame. Keyguard pings
+/// How long a ticket stays live after its connection's last frame. KeyVault pings
 /// every 20 seconds. Tests shorten it.
 pub(crate) const TICKET_ACTIVE: Duration = Duration::from_mins(5);
 

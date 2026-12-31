@@ -29,12 +29,12 @@ export function referencedTexts(field: Element, attribute: string): (string | nu
   return ids.split(/\s+/).map((id) => root.getElementById?.(id)?.textContent);
 }
 /**
- * Attributes that opt a field or form out of password managers: Keyguard's,
+ * Attributes that opt a field or form out of password managers: KeyVault's,
  * 1Password's, LastPass's, Bitwarden's and Proton Pass's. Any value but
  * "false" counts; React writes `data-lpignore={false}` as "false".
  */
 const IGNORE_ATTRIBUTES = [
-  "data-keyguard-ignore",
+  "data-keyvault-ignore",
   "data-1p-ignore",
   "data-lpignore",
   "data-bwignore",

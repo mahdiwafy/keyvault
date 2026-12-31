@@ -1,4 +1,4 @@
-# coturn configuration for the Keyguard relay.
+# coturn configuration for the KeyVault relay.
 #
 # docker-compose.yml replaces the environment placeholders when the container starts.
 # To run coturn without Compose, render them yourself.

@@ -1,6 +1,6 @@
 ---
 title: KeePass databases
-description: "Open, create and edit KeePass (KDBX) databases in Keyguard, and how their entries map to items."
+description: "Open, create and edit KeePass (KDBX) databases in KeyVault, and how their entries map to items."
 section: accounts
 type: feature
 order: 70
@@ -9,13 +9,13 @@ stage: beta
 related: [multi-account, sync-and-conflicts, backups]
 ---
 
-Keyguard opens, creates and edits KeePass (KDBX) databases. The database is a
+KeyVault opens, creates and edits KeePass (KDBX) databases. The database is a
 single encrypted file that you store and sync yourself, on this device, a WebDAV
 server, S3-compatible storage or Google Drive.
 
 ### Before you begin
 
-- A verified backup of your database. Keyguard's KeePass support isn't yet
+- A verified backup of your database. KeyVault's KeePass support isn't yet
   fully compatible with other KeePass clients.
 
 ## Open a database
@@ -33,13 +33,13 @@ server, S3-compatible storage or Google Drive.
 5. Select **Sign in**. The database's items appear in the vault.
 
 On Android, a sync app such as Syncthing can replace the file and revoke
-Keyguard's access. In the sync status, select **Restore access** and then
+KeyVault's access. In the sync status, select **Restore access** and then
 **Choose file** to select the same database at its original location.
-Keyguard can restore access only if the file provider still identifies it
+KeyVault can restore access only if the file provider still identifies it
 as the same document. If the password or key file changed too, enter the
 new credentials when prompted.
 
-If Keyguard cannot match the database to your saved items, it asks you to
+If KeyVault cannot match the database to your saved items, it asks you to
 confirm before syncing. Continue only if you recognize the original database.
 Sync may write your pending changes to it.
 
@@ -60,20 +60,20 @@ extends to every file and subfolder there. Use a dedicated folder.
    select **Save**.
 4. Enter a password for the new database. Optionally, select a key file with
    **Select a key file**.
-5. Select **Sign in**. Keyguard creates the file in the KDBX 4 format and opens
+5. Select **Sign in**. KeyVault creates the file in the KDBX 4 format and opens
    the empty database.
 
 ## Edit a database
 
 Add, edit and delete items and folders as in any other account. Editing follows
-the [Premium](/docs/premium/) rules. Keyguard writes the changes back into the
+the [Premium](/docs/premium/) rules. KeyVault writes the changes back into the
 `.kdbx` file.
 
-If the file changed elsewhere, Keyguard merges both versions as described in
+If the file changed elsewhere, KeyVault merges both versions as described in
 [Sync and conflict resolution](/docs/sync-and-conflicts/).
 
 :::caution
-Keyguard writes to the file directly, without a server in between. Let your
+KeyVault writes to the file directly, without a server in between. Let your
 sync tool finish before you edit the database on another device, and set up
 [Automatic backups](/docs/backups/).
 :::
@@ -85,24 +85,24 @@ sync tool finish before you edit the database on another device, and set up
 | **Local file** | A file on this device. Sync it with your own tool, such as Syncthing. |
 | **WebDAV** | **WebDAV URL** of the `.kdbx` file to open or create, plus a username and password if the server needs them. |
 | **S3** | **Bucket**, **Object key** ending in `.kdbx`, **Access key ID** and **Secret access key**. Leave **Endpoint URL** empty for Amazon S3. Keep **Path-style URLs** on for most self-hosted servers. |
-| **Google Drive** | A Google account. To create a database, a **Folder** and a **Database name**. Keyguard creates the folder at the top of My Drive. To open a database, select it from the list, or find it with **Choose from Google Drive**. |
+| **Google Drive** | A Google account. To create a database, a **Folder** and a **Database name**. KeyVault creates the folder at the top of My Drive. To open a database, select it from the list, or find it with **Choose from Google Drive**. |
 
 In the WebDAV and S3 forms, **Browse** picks the location on the server. The
 credentials are for the storage server. Don't enter your database password
 there.
 
-Keyguard sees only the files and folders it created in Google Drive, and the
+KeyVault sees only the files and folders it created in Google Drive, and the
 databases you choose with **Choose from Google Drive**. A database you choose
 there also appears in the list on your other devices.
 
-Keyguard saves a WebDAV database to a temporary file, then moves it over the
-database. If the server can't move files, Keyguard uploads the database
+KeyVault saves a WebDAV database to a temporary file, then moves it over the
+database. If the server can't move files, KeyVault uploads the database
 directly. If saving still fails, turn off **Prefer WebDAV transactions** in
-**Settings > Other**. Keyguard then always uploads directly.
+**Settings > Other**. KeyVault then always uploads directly.
 
 ## KDBX mapping
 
-| KDBX | Keyguard |
+| KDBX | KeyVault |
 | --- | --- |
 | Groups | Folders |
 | Entries | Items |

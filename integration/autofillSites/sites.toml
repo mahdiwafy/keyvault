@@ -1,5 +1,5 @@
 # Login pages the harness tests: popular sites, one per company, picked to cover the
-# kinds of forms Keyguard meets.
+# kinds of forms KeyVault meets.
 #
 # id          stable key: names the vault entry and the report rows
 # url         where a case starts

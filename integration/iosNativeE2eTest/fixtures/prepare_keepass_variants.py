@@ -24,7 +24,7 @@ def prepare(device):
     if database.exists():
         raise FileExistsError(f"Preserving existing fixture: {database}")
 
-    key = hashlib.sha256(b"Keyguard iOS E2E XML keyfile fixture").digest()
+    key = hashlib.sha256(b"KeyVault iOS E2E XML keyfile fixture").digest()
     checksum = hashlib.sha256(key).hexdigest()[:8].upper()
     xml1 = output / "e2e-keyfile-v1.keyx"
     xml2 = output / "e2e-keyfile-v2.keyx"
@@ -57,7 +57,7 @@ def prepare(device):
     vault.add_group(vault.root_group, "Move target")
     entry = vault.add_entry(
         leaf, "iOS E2E Nested Login", "nested-user", "Nested-E2e-2026!",
-        url="https://nested.keyguard.test/login", notes="Nested folder fixture\nУкраїнська 🔐",
+        url="https://nested.keyvault.test/login", notes="Nested folder fixture\nУкраїнська 🔐",
     )
     entry.set_custom_property("Protected fixture", "nested-hidden<&>2026!", protect=True)
     fixtures = session.directory() / "fixtures"

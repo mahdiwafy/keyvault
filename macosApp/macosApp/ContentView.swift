@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import KeyguardUI
+import KeyVaultUI
 
 struct ContentView: View {
     @Environment(AppViewModel.self) private var model

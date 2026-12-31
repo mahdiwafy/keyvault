@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Parolalarınızı yönetin</string>
     <string name="listing_summary_long">Parolalarınızı zahmetsizce yönetin</string>
-    <string name="listing_description_title">Keyguard, kullanımı keyifli, güvenli bir parola yöneticisidir. Çevrimdışı çalışır, Bitwarden® ve KeePass (KDBX) ile eşitlenir.</string>
+    <string name="listing_description_title">KeyVault, kullanımı keyifli, güvenli bir parola yöneticisidir. Çevrimdışı çalışır, Bitwarden® ve KeePass (KDBX) ile eşitlenir.</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Dilediğiniz Bitwarden® kurulumuyla güvenle kullanılabilir. Bu ürünün Bitwarden projesi veya Bitwarden, Inc. ile hiçbir resmi bağı yoktur. Bitwarden®, Bitwarden Inc. şirketinin tescilli ticari markasıdır.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Temel özellikler</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Hızlı arama: Genel bir kısayolla herhangi bir uygulamadan öge bulup değerlerini kopyalayın.</string>
     <string name="listing_description_highlight_watchtower">Gözcü (Watchtower): Sızdırılmış, tekrar kullanılan ve zayıf parolaları, ihlal edilmiş hesapları, eksik iki faktörlü doğrulamayı, güvensiz siteleri, yinelenen veya süresi dolmak üzere olan ögeleri bulun.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Kilit açma: Uygulama parolasını ya da biyometri, YubiKey veya güvenlik anahtarı gibi daha hızlı bir yöntemi kullanın.</string>
     <string name="listing_description_highlight_ssh_agent">SSH aracısı: Kasanızdan hiç çıkmayan SSH anahtarlarıyla sunucularda ve Git barındırma hizmetlerinde kimliğinizi doğrulayın.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG aracısı ve araçları: Kasanızdan hiç çıkmayan GPG anahtarlarıyla diğer uygulamalardan veya Keyguard içinde imza atın ve şifre çözün.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG aracısı ve araçları: Kasanızdan hiç çıkmayan GPG anahtarlarıyla diğer uygulamalardan veya KeyVault içinde imza atın ve şifre çözün.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Ortamlar (beta): API anahtarları gibi ortam değişkenlerini kasanızda saklayıp yerel araçlara ve kodlama ajanlarına aktarın.</string>
     <string name="listing_description_highlight_multiple_accounts">Birden fazla hesap: Birkaç Bitwarden ve KeePass hesabında oturum açıp ögelerini tek kasada görün.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">İçe aktarma: Parolalarınızı tarayıcılardan ve diğer parola yöneticilerinden taşıyın.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Kimlik bilgisi aktarımı: Parolaları ve geçiş anahtarlarını Keyguard ile cihazınızdaki diğer uygulamalar arasında doğrudan taşıyın.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Kimlik bilgisi aktarımı: Parolaları ve geçiş anahtarlarını KeyVault ile cihazınızdaki diğer uygulamalar arasında doğrudan taşıyın.</string>
     <string name="listing_description_highlight_export">Dışa aktarma: Ögeleri ve eklerini şifreli bir ZIP arşivine veya KeePass veritabanına kaydedin.</string>
     <string name="listing_description_highlight_backup">Yedekleme: Kasanızın sürümlü anlık görüntülerini bir klasörde, WebDAV sunucusunda veya S3 uyumlu depolamada saklayın.</string>
     <string name="listing_description_highlight_attachment_preview">Ekler: Kasanıza dosya yükleyin; resimleri, metinleri ve ZIP arşivlerini diske kaydetmeden önizleyin.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Gelişmiş özellikler: Toplu işlemler, alan yer tutucuları ve URL geçersiz kılma kuralları.</string>
     <string name="listing_description_highlight_design">Arayüz: Açık, koyu ve siyah temalarla Material You tasarımı.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard Linux, macOS ve Windows için de mevcuttur.</string>
+    <string name="listing_description_platforms_android">KeyVault Linux, macOS ve Windows için de mevcuttur.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Kaynak kodu:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

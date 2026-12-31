@@ -1,0 +1,19 @@
+[package]
+name = "keyvault-zxcvbn-c"
+description = "Stable C ABI for KeyVault native password strength estimation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+keyvault-ffi.workspace = true
+keyvault-zxcvbn-core = { path = "../keyvault-zxcvbn-core" }
+
+[lints]
+workspace = true

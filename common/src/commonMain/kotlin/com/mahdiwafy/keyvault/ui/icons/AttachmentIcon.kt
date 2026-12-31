@@ -1,0 +1,119 @@
+package com.mahdiwafy.keyvault.ui.icons
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.mahdiwafy.keyvault.common.model.generateAccentColors
+import com.mahdiwafy.keyvault.feature.home.vault.component.rememberSecretAccentColor
+import com.mahdiwafy.keyvault.ui.MediumEmphasisAlpha
+import com.mahdiwafy.keyvault.ui.theme.combineAlpha
+
+@Composable
+fun AttachmentIcon(
+    uri: String? = null,
+    name: String,
+    encrypted: Boolean,
+) {
+    val accentColors = remember(name) {
+        generateAccentColors(name)
+    }
+    val accentColor = rememberSecretAccentColor(
+        accentLight = accentColors.light,
+        accentDark = accentColors.dark,
+    )
+
+    val ext = remember(name) {
+        val a = name.indexOfLast { it == '/' }
+        val b = name.indexOfLast { it == '.' }
+        if (b != -1 && b > a && b < name.length - 1) {
+            return@remember name.substring(b + 1)
+                .lowercase()
+        }
+
+        null
+    }
+
+    if (uri != null && !encrypted) {
+        when (ext) {
+            "png",
+            "jpg",
+            "jpeg",
+            "gif",
+            "bmp",
+            "webp",
+            "heic",
+            "heif",
+                -> {
+                // We can display a preview of a file.
+                AttachmentIconFilePreview(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(accentColor),
+                    uri = uri,
+                )
+                return
+            }
+        }
+    }
+
+    if (ext != null && ext.length in 2..3) {
+        Box(
+            modifier = Modifier
+                .size(24.dp)
+                .clip(CircleShape)
+                .background(accentColor),
+        ) {
+            Text(
+                modifier = Modifier
+                    .align(Alignment.Center),
+                text = ext.uppercase(),
+                color = Color.Black
+                    .combineAlpha(MediumEmphasisAlpha),
+                fontWeight = FontWeight.Bold,
+                fontSize = 9.sp,
+                textAlign = TextAlign.Center,
+            )
+        }
+    } else {
+        Icon(
+            modifier = Modifier
+                .size(24.dp)
+                .clip(CircleShape)
+                .background(accentColor)
+                .padding(3.dp),
+            imageVector = Icons.Outlined.KeyVaultAttachment,
+            contentDescription = null,
+            tint = Color.Black
+                .combineAlpha(MediumEmphasisAlpha),
+        )
+    }
+}
+
+@Composable
+private fun AttachmentIconFilePreview(
+    modifier: Modifier = Modifier,
+    uri: String? = null,
+) {
+    AsyncIcon(
+        imageModel = { uri },
+        modifier = modifier,
+        contentDescription = "Attachment",
+        errorImageVector = Icons.Outlined.KeyVaultAttachment,
+    )
+}

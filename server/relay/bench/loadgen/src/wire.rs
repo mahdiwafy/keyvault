@@ -227,16 +227,16 @@ impl Target {
         ttl: Option<u64>,
     ) -> Result<String, Failure> {
         let ttl = ttl.map(|t| t.to_string());
-        let mut headers = vec![("x-keyguard-ticket", ticket), ("x-keyguard-item", slot)];
+        let mut headers = vec![("x-keyvault-ticket", ticket), ("x-keyvault-item", slot)];
         if let Some(ttl) = &ttl {
-            headers.push(("x-keyguard-ttl", ttl));
+            headers.push(("x-keyvault-ttl", ttl));
         }
         let answer = self
             .http(Method::PUT, "/v1/mailbox/queue", ip, &headers, body)
             .await?;
         Ok(answer
             .headers
-            .get("x-keyguard-entry")
+            .get("x-keyvault-entry")
             .and_then(|v| v.to_str().ok())
             .unwrap_or_default()
             .to_owned())
@@ -248,7 +248,7 @@ impl Target {
         ticket: &str,
         slot: &str,
     ) -> Result<Vec<String>, Failure> {
-        let headers = [("x-keyguard-ticket", ticket), ("x-keyguard-item", slot)];
+        let headers = [("x-keyvault-ticket", ticket), ("x-keyvault-item", slot)];
         let answer = self
             .http(Method::GET, "/v1/mailbox/queue", ip, &headers, Bytes::new())
             .await?;
@@ -265,7 +265,7 @@ impl Target {
     ) -> Result<Vec<Vec<String>>, Failure> {
         let body = serde_json::to_vec(&json!({ "slots": slots })).expect("json");
         let headers = [
-            ("x-keyguard-ticket", ticket),
+            ("x-keyvault-ticket", ticket),
             ("content-type", "application/json"),
         ];
         let answer = self
@@ -292,7 +292,7 @@ impl Target {
         slot: &str,
         entry: &str,
     ) -> Result<Bytes, Failure> {
-        let headers = [("x-keyguard-ticket", ticket), ("x-keyguard-item", slot)];
+        let headers = [("x-keyvault-ticket", ticket), ("x-keyvault-item", slot)];
         let path = format!("/v1/mailbox/queue/{entry}");
         let answer = self
             .http(Method::GET, &path, ip, &headers, Bytes::new())
@@ -310,7 +310,7 @@ impl Target {
         slot: &str,
         entry: &str,
     ) -> Result<(), Failure> {
-        let headers = [("x-keyguard-ticket", ticket), ("x-keyguard-item", slot)];
+        let headers = [("x-keyvault-ticket", ticket), ("x-keyvault-item", slot)];
         let path = format!("/v1/mailbox/queue/{entry}");
         self.http(Method::DELETE, &path, ip, &headers, Bytes::new())
             .await
@@ -330,7 +330,7 @@ impl Target {
             .collect();
         let body = serde_json::to_vec(&json!({ "items": items })).expect("json");
         let headers = [
-            ("x-keyguard-ticket", ticket),
+            ("x-keyvault-ticket", ticket),
             ("content-type", "application/json"),
         ];
         let answer = self

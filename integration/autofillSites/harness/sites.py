@@ -15,7 +15,7 @@ from urllib.parse import quote, urlsplit
 FLOWS = ("single", "username-first", "negative", "code")
 STEP_KINDS = ("tap_text", "wait")
 # `autofill`: the browser asks the autofill service, the keyboard shows its suggestion.
-# `keyboard`: Keyguard's own keyboard fills the form.
+# `keyboard`: KeyVault's own keyboard fills the form.
 MODES = ("autofill", "keyboard")
 TOTP_STEP_SECONDS = 30
 TOTP_DIGITS = 6

@@ -2,7 +2,7 @@
 
 This Kotlin Multiplatform module implements the native account rules.
 It keeps no account state between calls. The
-[app provider](../../common/src/commonMain/kotlin/com/artemchep/keyguard/provider/nativeaccount)
+[app provider](../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/provider/nativeaccount)
 supplies the device's holdings, time, entropy, storage transactions and network I/O.
 
 ## Finding a rule

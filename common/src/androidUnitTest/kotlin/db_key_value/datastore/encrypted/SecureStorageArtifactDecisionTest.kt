@@ -1,6 +1,6 @@
 package db_key_value.datastore.encrypted
 
-import com.artemchep.keyguard.test.withTempDirectory
+import com.mahdiwafy.keyvault.keyvault.test.withTempDirectory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

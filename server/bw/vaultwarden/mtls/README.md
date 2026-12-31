@@ -21,17 +21,17 @@ It refuses to overwrite existing fixtures.
 | --- | --- |
 | `ca.pem` | Test root CA to trust on the client device |
 | `server.pem` / `server-key.pem` | HTTPS server identity, mounted by nginx |
-| `client.p12` | Initial client identity to import into Keyguard |
+| `client.p12` | Initial client identity to import into KeyVault |
 | `client-replacement.p12` | Second identity for testing certificate replacement |
 
 All certificates are valid for 100 calendar years from generation. Both PKCS#12
-files use the password **`keyguard-test`**. Generated files, including private keys,
+files use the password **`keyvault-test`**. Generated files, including private keys,
 are ignored by Git. These are local test credentials.
 
-## Use in Keyguard
+## Use in KeyVault
 
 1. Trust `fixtures/ca.pem` on the client device. On macOS, import it into the login
-   keychain with Keychain Access and allow SSL trust. Restart the browser and Keyguard afterward.
+   keychain with Keychain Access and allow SSL trust. Restart the browser and KeyVault afterward.
    The generator and server do not change system trust settings.
 2. Create an account at <https://localhost:8444/#/register>. This HTTPS setup port
    does not require a client certificate. Use this URL for browser registration;

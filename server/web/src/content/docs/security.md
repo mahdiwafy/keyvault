@@ -1,6 +1,6 @@
 ---
 title: Security model
-description: "How Keyguard protects the local copy of your vault, what it can't protect against, and its known limitations."
+description: "How KeyVault protects the local copy of your vault, what it can't protect against, and its known limitations."
 section: security
 type: concept
 order: 30
@@ -8,18 +8,18 @@ platforms: all
 related: [lock-and-unlock, security-settings, watchtower, report-vulnerability, architecture]
 ---
 
-Keyguard keeps an encrypted copy of your vault on each device.
+KeyVault keeps an encrypted copy of your vault on each device.
 **Settings > Other > Data safety** summarizes its protection.
 
 ## Threat model
 
 | Situation | Your vault |
 | --- | --- |
-| Someone copies Keyguard's files, or takes the device while the vault is locked | Protected. They need the app password or another unlock method you set up. |
+| Someone copies KeyVault's files, or takes the device while the vault is locked | Protected. They need the app password or another unlock method you set up. |
 | Your Bitwarden server or your KeePass storage is breached | Protected by your account's own encryption. See [Account encryption](#account-encryption). |
 | Someone controls a relay or TURN server | They see connection metadata and can interrupt delivery. Your data stays encrypted end to end. See [Sync and relay protocol](/docs/protocol/sync/) for vaults and [Data the relay sees](/docs/linked-devices/#data-the-relay-sees) for app settings. |
 | Someone uses the device while the vault is unlocked | Not protected. They can see what you can. |
-| Malware runs as your user while the vault is unlocked | Not protected. It may be able to read the screen, the clipboard or Keyguard's memory. |
+| Malware runs as your user while the vault is unlocked | Not protected. It may be able to read the screen, the clipboard or KeyVault's memory. |
 | An attacker controls the operating system, or the device is rooted | Not protected. They can capture the app password as you enter it. |
 | Someone knows your app password | Not protected. Treat it like the master password of an account. |
 
@@ -31,14 +31,14 @@ it and a random 512-bit salt into a key that encrypts the vault key, a random
 Memory and passes make each guess expensive; lanes only split the work. See
 [Key derivation](/docs/security-settings/#key-derivation).
 
-Vaults from older versions of Keyguard derive the vault key from the app
+Vaults from older versions of KeyVault derive the vault key from the app
 password, some with PBKDF2, which is far cheaper to guess. Changing the app
 password moves them to the new scheme. See
 [Change the app password](/docs/lock-and-unlock/#change-the-app-password).
 
 ## Encrypted database
 
-The vault key encrypts Keyguard's local database in the SQLCipher format.
+The vault key encrypts KeyVault's local database in the SQLCipher format.
 The database holds, among other data:
 
 - vault items
@@ -48,7 +48,7 @@ The database holds, among other data:
 
 ### Data readable while locked
 
-Keyguard stores these details outside the vault.
+KeyVault stores these details outside the vault.
 
 - SSH and GPG public keys, fingerprints, optional names, and SSH certificates
   with key IDs and principals. The [SSH agent](/docs/ssh-agent/) and
@@ -56,7 +56,7 @@ Keyguard stores these details outside the vault.
   and approval.
 - Account names for Android [Credential Exchange](/docs/credential-exchange/).
 - [Blocked URIs](/docs/blocked-uris/) marked for use while locked.
-- On Android phones and tablets, Keyguard stores login names, masked
+- On Android phones and tablets, KeyVault stores login names, masked
   usernames, favorite status, item and account IDs, field types, app signing
   fingerprints and hashes of app and website identifiers by default. These
   can reveal which services you use. Turn off **Suggest logins while locked**
@@ -66,7 +66,7 @@ Keyguard stores these details outside the vault.
 ## Account encryption
 
 Your Bitwarden server keeps your items encrypted with your account's keys.
-Keyguard decrypts them on the device, as the official apps do. A KeePass
+KeyVault decrypts them on the device, as the official apps do. A KeePass
 database stays encrypted with its own password and key file wherever you store
 it.
 
@@ -92,11 +92,11 @@ compute.
 - **Memory.** While the vault is unlocked, decrypted items stay in memory.
 - **Clipboard.** A copied value stays until
   [Automatically clear clipboard](/docs/security-settings/#automatically-clear-clipboard)
-  removes it. Keyguard marks copied passwords as sensitive, but some clipboard
+  removes it. KeyVault marks copied passwords as sensitive, but some clipboard
   managers record them anyway.
 - **Auth re-prompt.** It's a check in the app, not extra encryption. See
   [Per-item protection](/docs/items/#per-item-protection).
-- **Audits.** Keyguard hasn't had an independent security audit or penetration
+- **Audits.** KeyVault hasn't had an independent security audit or penetration
   test. Those are very expensive and the maintainer can't currently sponsor it.
 
 ## Vault content checks
@@ -107,7 +107,7 @@ leaked and reused passwords. Most checks run on the device. See
 
 ## Android permissions
 
-Keyguard asks for an Android permission when a feature first needs it.
+KeyVault asks for an Android permission when a feature first needs it.
 **Settings > Other > Permissions** lists each one, and turns it on or off.
 
 | Permission | Used to |
@@ -121,8 +121,8 @@ The screen also lists the other permissions the app holds.
 
 ## Crash reports and source code
 
-On Android, Keyguard sends crash reports through Firebase Crashlytics, only
+On Android, KeyVault sends crash reports through Firebase Crashlytics, only
 after you turn on **Send crash reports**. The desktop apps don't send crash
 reports. The source code is open on
-[GitHub](https://github.com/AChep/keyguard-app), and you can
+[GitHub](https://github.com/mahdiwafy/keyvault), and you can
 [report a vulnerability](/docs/report-vulnerability/) privately.

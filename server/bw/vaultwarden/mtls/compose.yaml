@@ -1,4 +1,4 @@
-name: keyguard-bw-mtls
+name: keyvault-bw-mtls
 
 services:
   vaultwarden:

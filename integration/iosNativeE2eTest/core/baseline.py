@@ -273,9 +273,9 @@ class Baseline(Journey):
         self.tap("New item")
         tree = self.wait_until(
             lambda t: "identifier: 'person.badge.key', label: 'Login'" in t
-            or "identifier: 'star.circle', label: 'Keyguard Premium'" in t,
+            or "identifier: 'star.circle', label: 'KeyVault Premium'" in t,
             "new-item-types", "the New item menu")
-        assert "label: 'Keyguard Premium'" not in tree, "New item still offers only Keyguard Premium"
+        assert "label: 'KeyVault Premium'" not in tree, "New item still offers only KeyVault Premium"
         self.tap("Login")
         tree = self.wait_text("label: 'URIs'", "add-login")
         assert f"label: 'Save to, {self.account_label}'" in tree, (

@@ -1,0 +1,22 @@
+[package]
+name = "keyvault-io-c"
+description = "Stable C ABI for KeyVault native filesystem primitives"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+keyvault-ffi.workspace = true
+keyvault-io-core = { path = "../keyvault-io-core" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+getrandom.workspace = true

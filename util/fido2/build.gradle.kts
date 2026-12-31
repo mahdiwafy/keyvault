@@ -1,13 +1,13 @@
-import com.artemchep.keyguard.buildplugins.cargo.CargoBuildTask
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedNativeClient
+import com.mahdiwafy.keyvault.buildplugins.cargo.CargoBuildTask
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedNativeClient
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.kotlin-multiplatform-library")
-    id("keyguard.compose-free")
-    id("keyguard.rust-desktop-library")
+    id("keyvault.quality")
+    id("keyvault.kotlin-multiplatform-library")
+    id("keyvault.compose-free")
+    id("keyvault.rust-desktop-library")
 }
 
 // Keep the Rust runtime in separate objects when linking several static Rust libraries.

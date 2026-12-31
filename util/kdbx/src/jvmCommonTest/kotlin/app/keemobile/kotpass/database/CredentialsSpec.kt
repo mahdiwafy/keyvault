@@ -5,7 +5,7 @@ import app.keemobile.kotpass.errors.KeyfileError
 import app.keemobile.kotpass.io.encodeHex
 import app.keemobile.kotpass.resources.CredentialsRes
 import app.keemobile.kotpass.common.runKotpassSpec
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 import app.keemobile.kotpass.common.matchers.shouldBe

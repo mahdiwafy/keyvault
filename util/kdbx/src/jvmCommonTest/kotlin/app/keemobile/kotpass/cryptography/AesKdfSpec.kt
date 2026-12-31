@@ -4,7 +4,7 @@ import app.keemobile.kotpass.cryptography.format.AesKdf
 import app.keemobile.kotpass.common.matchers.shouldBe
 import app.keemobile.kotpass.common.runKotpassSpec
 import app.keemobile.kotpass.database.Credentials
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 import kotlin.test.Test
 
 class AesKdfSpec {

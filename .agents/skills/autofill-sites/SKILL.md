@@ -1,6 +1,6 @@
 ---
 name: autofill-sites
-description: Test Keyguard's Android autofill on live login pages in real browsers (Chrome, Firefox, Brave, Edge, Samsung Internet) on an emulator, and investigate the failing cases. Use when asked to run the autofill sites check, compare autofill between builds, look for autofill regressions or improvements on real websites, or add a site to the list.
+description: Test KeyVault's Android autofill on live login pages in real browsers (Chrome, Firefox, Brave, Edge, Samsung Internet) on an emulator, and investigate the failing cases. Use when asked to run the autofill sites check, compare autofill between builds, look for autofill regressions or improvements on real websites, or add a site to the list.
 ---
 
 # Autofill sites
@@ -16,7 +16,7 @@ command below is `python3 scripts/run_autofill_sites.py --device <serial> <comma
   account.
 - Stop at a captcha, a bot wall or an age or terms gate: the case is `BLOCKED`. Do not solve it.
 - A cookie banner that covers the form may be dismissed; prefer "Reject all".
-- Use the harness emulator (`Keyguard_Autofill_Sites_API_36`). Check `adb devices` and never touch an
+- Use the harness emulator (`KeyVault_Autofill_Sites_API_36`). Check `adb devices` and never touch an
   emulator another session uses.
 
 ## Loop
@@ -27,7 +27,7 @@ command below is `python3 scripts/run_autofill_sites.py --device <serial> <comma
    an install.
 3. `run`, or `run --browsers <ids> --sites <ids>` for a subset. It prints one verdict per case and
    keeps the evidence in `build/autofill-sites/runs/<start>-<device>/<browser>/<site>/`.
-   `report <run folder>` lists the cases that did not pass. `run --keyboard` tests Keyguard's
+   `report <run folder>` lists the cases that did not pass. `run --keyboard` tests KeyVault's
    fill keyboard instead of the autofill suggestion (README, "Keyboard mode").
 4. Go through every case that is not `PASS`:
    - `NO_FORM`: the runner found no login form. Bring the page to one yourself (below). When a
@@ -35,22 +35,22 @@ command below is `python3 scripts/run_autofill_sites.py --device <serial> <comma
      (`tap-text` tries one) and rerun the case with `run --sites <id>`. When the form sits in a
      cross-origin frame, the case stays `NO_FORM`: say so.
    - `NO_REQUEST`, `NO_DATASET`, `NO_MATCH`, `NO_SUGGESTION_UI`: read `case.json` (its `probe`
-     lines say what Keyguard decided), the screenshots, and `autofill-state`. Decide whether the
-     cause is Keyguard, the browser (see the README's known limits) or the site.
+     lines say what KeyVault decided), the screenshots, and `autofill-state`. Decide whether the
+     cause is KeyVault, the browser (see the README's known limits) or the site.
    - `WRONG_FIELD`, `WRONG_ENTRY`, `PARTIAL`, `NOT_FILLED`: compare `fields_before` and
      `fields_after` in `case.json`.
    - `NO_KEYBOARD`, `SITE_UNKNOWN` (keyboard mode): look at `panel.png` and the `probe` lines.
      The keyboard takes a page's website from the browser's fill request, so a missing request
      leaves the site unknown.
    - `FALSE_POSITIVE`: a negative case (not a login field) got a suggestion. Read its `probe`
-     lines: which fields Keyguard took for login fields.
+     lines: which fields KeyVault took for login fields.
    - `BLOCKED`: check the screenshot and `page_text` in `case.json`; a wrong guess is `NO_FORM`.
    - `HARNESS_ERROR`: fix the setup or the harness, then rerun the case. Never report it as a
-     Keyguard result.
+     KeyVault result.
 5. To compare two builds, run the same subset with each build in the same session: live sites
    change, so a result from another day is not a baseline.
 6. Report a table of browser × site verdicts. For every case that is not `PASS`: what happened, who
-   is at fault (Keyguard, browser, site, harness) and the evidence paths.
+   is at fault (KeyVault, browser, site, harness) and the evidence paths.
 
 ## Driving the screen
 

@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Управљајте лозинкама</string>
     <string name="listing_summary_long">Управљајте лозинкама са лакоћом</string>
-    <string name="listing_description_title">Keyguard је безбедан и пријатан за коришћење менаџер лозинки. Ради ван мреже и синхронизује се са Bitwarden® и KeePass (KDBX).</string>
+    <string name="listing_description_title">KeyVault је безбедан и пријатан за коришћење менаџер лозинки. Ради ван мреже и синхронизује се са Bitwarden® и KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Може се користити са било којом Bitwarden® инсталацијом. Овај производ није повезан са Bitwarden пројектом нити са Bitwarden, Inc. Bitwarden® је регистровани заштитни знак компаније Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Основне функције</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Брза претрага: Глобалном пречицом нађите ставку из било које апликације и копирајте њене вредности.</string>
     <string name="listing_description_highlight_watchtower">Watchtower: Откријте процуреле, поново коришћене и слабе лозинке, компромитоване налоге, одсуство двофакторске аутентификације, небезбедне сајтове и дуплиране ставке или ставке које ускоро истичу.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Откључавање: Користите лозинку апликације или бржи метод, попут биометрије, уређаја YubiKey или безбедносног кључа.</string>
     <string name="listing_description_highlight_ssh_agent">SSH агент: Пријављујте се на сервере и Git хостове SSH кључевима који никада не напуштају сеф.</string>
-    <string name="listing_description_highlight_gpg_agent">GPG агент и алати: Потписујте и дешифрујте из других апликација или у апликацији Keyguard помоћу GPG кључева који никада не напуштају сеф.</string>
+    <string name="listing_description_highlight_gpg_agent">GPG агент и алати: Потписујте и дешифрујте из других апликација или у апликацији KeyVault помоћу GPG кључева који никада не напуштају сеф.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Окружења (бета): Чувајте променљиве окружења, попут API кључева, у сефу и прослеђујте их локалним алатима и агентима за писање кода.</string>
     <string name="listing_description_highlight_multiple_accounts">Више налога: Пријавите се на више Bitwarden и KeePass налога и прегледајте њихове ставке у једном сефу.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Увоз: Пренесите лозинке из прегледача и других менаџера лозинки.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Размена акредитива: Преносите лозинке и приступне кључеве директно између Keyguard и других апликација на уређају.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Размена акредитива: Преносите лозинке и приступне кључеве директно између KeyVault и других апликација на уређају.</string>
     <string name="listing_description_highlight_export">Извоз: Сачувајте ставке и њихове прилоге у шифровану ZIP архиву или KeePass базу података.</string>
     <string name="listing_description_highlight_backup">Резервне копије: Чувајте снимке сефа са историјом верзија у фасцикли, на WebDAV серверу или у S3 компатибилном складишту.</string>
     <string name="listing_description_highlight_attachment_preview">Прилози: Отпремајте датотеке у сеф и прегледајте слике, текст и ZIP архиве без чувања на диск.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Напредне функције: Групне радње, чувари места у пољима и URL замене.</string>
     <string name="listing_description_highlight_design">Интерфејс: Material You дизајн са светлом, тамном и црном темом.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Keyguard је доступан и за Linux, macOS и Windows.</string>
+    <string name="listing_description_platforms_android">KeyVault је доступан и за Linux, macOS и Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Изворни код:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

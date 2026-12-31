@@ -75,7 +75,7 @@ fn run_ensure(socket_path: &Path) -> String {
     let stdout_path = socket_path.with_extension("stdout");
     let stderr_path = socket_path.with_extension("stderr");
     let mut process = StartupProcess(
-        Command::new(env!("CARGO_BIN_EXE_keyguard-android-ssh-agent"))
+        Command::new(env!("CARGO_BIN_EXE_keyvault-android-ssh-agent"))
             .args(["--ensure", "-s", "-a"])
             .arg(socket_path)
             .stdin(Stdio::null())

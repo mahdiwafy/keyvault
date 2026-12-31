@@ -16,13 +16,13 @@ use crate::rpc::{
     SSH_AGENT_REQUEST_IDENTITIES, SSH_AGENT_SIGN_REQUEST, SSH_AGENT_SIGN_RESPONSE,
 };
 use crate::SSH_AGENT_CONTRACT;
-use keyguard_android_agent_bridge::bridge::{
+use keyvault_android_agent_bridge::bridge::{
     exchange_message, open_bridge, BridgeConfig, OpenBridgeError,
 };
-use keyguard_android_agent_bridge::caller_identity::{caller_from_unix_stream, CallerIdentity};
-use keyguard_android_agent_bridge::log_debug;
-use keyguard_android_agent_bridge::secure_transport::{SecureTransport, MAX_FRAME_PAYLOAD_SIZE};
-use keyguard_android_agent_bridge::server::{self, serve_clients, wait_for_shutdown_signal};
+use keyvault_android_agent_bridge::caller_identity::{caller_from_unix_stream, CallerIdentity};
+use keyvault_android_agent_bridge::log_debug;
+use keyvault_android_agent_bridge::secure_transport::{SecureTransport, MAX_FRAME_PAYLOAD_SIZE};
+use keyvault_android_agent_bridge::server::{self, serve_clients, wait_for_shutdown_signal};
 
 const CHILD_TERMINATION_TIMEOUT: Duration = Duration::from_secs(1);
 const CLIENT_PACKET_TIMEOUT: Duration = Duration::from_secs(120);
@@ -186,7 +186,7 @@ async fn handle_client_connection(mut client: UnixStream, config: Config) -> Res
         Err(OpenBridgeError::Rejected(outcome)) => {
             log_debug(
                 config.bridge.debug,
-                &format!("Keyguard rejected Android bridge activation: {outcome:?}"),
+                &format!("KeyVault rejected Android bridge activation: {outcome:?}"),
             );
             write_client_failure(&mut client).await?;
             return Ok(());
@@ -465,7 +465,7 @@ fn describe_caller(caller: Option<&CallerIdentity>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use keyguard_android_agent_bridge::broadcast::BroadcastCommandSpec;
+    use keyvault_android_agent_bridge::broadcast::BroadcastCommandSpec;
     use std::fs;
     use std::time::{SystemTime, UNIX_EPOCH};
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -631,7 +631,7 @@ mod tests {
     async fn rejected_broadcast_returns_ssh_agent_failure() {
         for (am, rejected) in [
             (
-                "echo 'Broadcast completed: result=0, data=\"keyguard.ssh-agent.broadcast.v1:busy\"'",
+                "echo 'Broadcast completed: result=0, data=\"keyvault.ssh-agent.broadcast.v1:busy\"'",
                 true,
             ),
             ("exit 1", false),

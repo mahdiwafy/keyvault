@@ -6,7 +6,7 @@ simulator must trust the test CA. Passwords and codes are checked against the
 main account's synthetic items, read from --baseline or captured from the
 server at startup. WebAuthn checks follow
 https://www.w3.org/TR/webauthn-3/#sctn-rp-operations. The fixture never reads
-Keyguard's private passkey material, and events omit passwords and codes.
+KeyVault's private passkey material, and events omit passwords and codes.
 """
 
 import argparse
@@ -27,9 +27,9 @@ from lib.config import BASELINE_LOGIN, PORTS, account
 from oracles.otp import code
 
 ORIGIN = f"https://localhost:{PORTS['autofill-web']}"
-ALTERNATE_HOST = "keyguard-native-e2e.127.0.0.1.nip.io"
+ALTERNATE_HOST = "keyvault-native-e2e.127.0.0.1.nip.io"
 ALTERNATE_ORIGIN = f"https://{ALTERNATE_HOST}:{PORTS['autofill-web']}"
-USER = b"keyguard-native-e2e-autofill-user"
+USER = b"keyvault-native-e2e-autofill-user"
 # Seeded item of the main account whose password and one-time code the pages accept.
 OTP_ITEM = "Example Site 1"
 CHALLENGES = {}
@@ -39,9 +39,9 @@ _evidence = None
 
 PAGE = r'''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keyguard E2E AutoFill</title>
+<title>KeyVault E2E AutoFill</title>
 <style>body{font:18px system-ui;margin:24px;max-width:40rem}label{display:block;margin-top:16px}input,button,select{font:inherit;padding:12px;box-sizing:border-box;width:100%;margin:4px 0}output{display:block;margin:20px 0;white-space:pre-wrap}</style>
-<h1>Keyguard E2E AutoFill</h1><p>Synthetic credentials on the local test server.</p>
+<h1>KeyVault E2E AutoFill</h1><p>Synthetic credentials on the local test server.</p>
 <form id="login"><label for="username">Username</label><input id="username" name="username" autocomplete="username">
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password">
 <button>Submit login</button></form>
@@ -229,8 +229,8 @@ class Handler(BaseHTTPRequestHandler):
             CHALLENGES[challenge] = dict(kind=kind, uv=uv, expires=time.time() + 300)
             options = dict(challenge=challenge, timeout=120000)
             if kind == "register":
-                options.update(rp=dict(id="localhost", name="Keyguard local E2E"),
-                               user=dict(id=encode(USER), name="ios-autofill@keyguard.test", displayName="iOS E2E AutoFill"),
+                options.update(rp=dict(id="localhost", name="KeyVault local E2E"),
+                               user=dict(id=encode(USER), name="ios-autofill@keyvault.test", displayName="iOS E2E AutoFill"),
                                pubKeyCredParams=[dict(type="public-key", alg=-7)], attestation="none",
                                authenticatorSelection=dict(residentKey="required", userVerification=uv))
             else:

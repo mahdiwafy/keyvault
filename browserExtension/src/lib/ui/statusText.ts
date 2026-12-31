@@ -25,7 +25,7 @@ const TITLES: Record<ExtensionStatus["kind"], I18nKey> = {
   identity_recovery: "browser_extension_identity_missing_title",
   identity_conflict: "browser_extension_identity_conflict_title",
   pinned_key_mismatch: "browser_extension_key_mismatch_title",
-  locked: "autofill_unlock_keyguard",
+  locked: "autofill_unlock_keyvault",
   unlocked: "browser_extension_name",
 };
 

@@ -30,11 +30,11 @@ const CASES: [(&str, &str, u32); 7] = [
 
 const FOREVER_ED25519_CERT: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/ed25519-user-forever-cert.pub"
+    "/../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/ed25519-user-forever-cert.pub"
 ));
 const FOREVER_RSA_CERT: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/rsa-user-forever-cert.pub"
+    "/../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/rsa-user-forever-cert.pub"
 ));
 
 fn certificate_identity(name: &str, public_key: String) -> SshKey {
@@ -59,7 +59,7 @@ async fn certificate_identities_are_listed_as_certificates() {
             fingerprint: String::new(),
         },
     ]);
-    let mut agent = KeyguardAgent::new(provider);
+    let mut agent = KeyVaultAgent::new(provider);
 
     let identities = agent.request_identities().await.unwrap();
     assert_eq!(identities.len(), 2);
@@ -85,7 +85,7 @@ async fn certificate_credential_signs_for_the_listed_certificate() {
             signature: vec![42; 64],
             algorithm: "ssh-ed25519".to_owned(),
         });
-    let mut agent = KeyguardAgent::new(provider.clone());
+    let mut agent = KeyVaultAgent::new(provider.clone());
     let request_cert = Certificate::from_bytes(&cert.to_bytes().unwrap()).unwrap();
     let result = agent
         .sign(SignRequest {
@@ -115,7 +115,7 @@ async fn certificate_credential_requires_that_certificate() {
     ];
     for (listed_line, requested) in cases {
         let provider = FakeKeyProvider::new(vec![certificate_identity("listed", listed_line)]);
-        let mut agent = KeyguardAgent::new(provider.clone());
+        let mut agent = KeyVaultAgent::new(provider.clone());
         let result = agent
             .sign(SignRequest {
                 credential: PublicCredential::Cert(Box::new(requested)),
@@ -233,12 +233,12 @@ async fn certificate_userauth_accepts_openssh_forever_certificates() {
 async fn session_bind_accepts_forever_host_certificate_and_remembers_only_exact_destination() {
     let host = Certificate::from_openssh(include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/ed25519-host-forever-cert.pub"
+        "/../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/ed25519-host-forever-cert.pub"
     )))
     .unwrap();
     let host_private_key = PrivateKey::from_openssh(include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/id_ed25519"
+        "/../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/id_ed25519"
     )))
     .unwrap();
     let host_blob = host.to_bytes().unwrap();
@@ -297,7 +297,7 @@ fn user_key(signature_algorithm: &str) -> PublicKey {
     } else {
         include_str!(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../thirdParty/rust/ssh-key-0.6.7-keyguard/tests/examples/id_rsa_3072.pub"
+            "/../../thirdParty/rust/ssh-key-0.6.7-keyvault/tests/examples/id_rsa_3072.pub"
         ))
     };
     PublicKey::from_openssh(text).unwrap()
@@ -340,7 +340,7 @@ fn user_certificate(key: &KeyData, principal: &str) -> Certificate {
     builder.sign(&ca).unwrap()
 }
 
-async fn bound_agent(provider: FakeKeyProvider, forwarded: bool) -> KeyguardAgent<FakeKeyProvider> {
+async fn bound_agent(provider: FakeKeyProvider, forwarded: bool) -> KeyVaultAgent<FakeKeyProvider> {
     let mut agent = authorized_agent(provider);
     if forwarded {
         agent

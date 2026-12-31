@@ -2,9 +2,9 @@ package app.keemobile.kotpass.cryptography.format
 
 import app.keemobile.kotpass.errors.CryptoError.InvalidCipherText
 import app.keemobile.kotpass.errors.CryptoError.InvalidDataLength
-import com.artemchep.keyguard.nativecrypto.NativeCryptoErrorCode
-import com.artemchep.keyguard.nativecrypto.NativeCryptoException
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoErrorCode
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoException
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
 import kotlin.uuid.Uuid
 
 /**

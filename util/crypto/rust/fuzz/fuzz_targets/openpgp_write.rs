@@ -1,6 +1,6 @@
 #![no_main]
 
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     MAX_CONTROL_ENVELOPE_BYTES, MAX_STREAM_CHUNK_BYTES, PROTOCOL_VERSION,
     protocol::{
         NativeRequest, NativeResponse, NativeStreamOpenRequest, OpenPgpClearSignStreamOpenRequest,
@@ -16,9 +16,9 @@ use prost::Message;
 const MAX_FUZZ_INPUT_BYTES: usize = 128 * 1024;
 const REFERENCE_TIME: u64 = 1_783_970_000;
 const PUBLIC_KEY: &[u8] =
-    include_bytes!("../../crates/keyguard-crypto-core/tests/fixtures/openpgp/cv25519-public.asc");
+    include_bytes!("../../crates/keyvault-crypto-core/tests/fixtures/openpgp/cv25519-public.asc");
 const SECRET_KEY: &[u8] =
-    include_bytes!("../../crates/keyguard-crypto-core/tests/fixtures/openpgp/cv25519-secret.asc");
+    include_bytes!("../../crates/keyvault-crypto-core/tests/fixtures/openpgp/cv25519-secret.asc");
 
 fuzz_target!(|input: &[u8]| {
     let input = &input[..input.len().min(MAX_FUZZ_INPUT_BYTES)];
@@ -147,7 +147,7 @@ fn call(operation: native_request::Operation) {
         protocol_version: PROTOCOL_VERSION,
         operation: Some(operation),
     };
-    let response = keyguard_crypto_core::call(&request.encode_to_vec());
+    let response = keyvault_crypto_core::call(&request.encode_to_vec());
     assert!(response.len() <= MAX_CONTROL_ENVELOPE_BYTES);
 }
 
@@ -156,7 +156,7 @@ fn fuzz_stream(selector: u8, body: &[u8], operation: native_stream_open_request:
         protocol_version: PROTOCOL_VERSION,
         operation: Some(operation),
     };
-    let response = keyguard_crypto_core::stream_open(&request.encode_to_vec());
+    let response = keyvault_crypto_core::stream_open(&request.encode_to_vec());
     let Ok(response) = NativeResponse::decode(response.as_slice()) else {
         return;
     };
@@ -168,14 +168,14 @@ fn fuzz_stream(selector: u8, body: &[u8], operation: native_stream_open_request:
         .saturating_add(1)
         .min(MAX_STREAM_CHUNK_BYTES);
     for chunk in body.chunks(chunk_size) {
-        let response = keyguard_crypto_core::stream_update(handle, chunk);
+        let response = keyvault_crypto_core::stream_update(handle, chunk);
         assert!(response.len() <= MAX_CONTROL_ENVELOPE_BYTES);
     }
     if selector & 1 == 0 {
-        let response = keyguard_crypto_core::stream_finish(handle);
+        let response = keyvault_crypto_core::stream_finish(handle);
         assert!(response.len() <= MAX_CONTROL_ENVELOPE_BYTES);
-        let _ = keyguard_crypto_core::stream_update(handle, b"stale");
+        let _ = keyvault_crypto_core::stream_update(handle, b"stale");
     }
-    let _ = keyguard_crypto_core::stream_close(handle);
-    let _ = keyguard_crypto_core::stream_close(handle);
+    let _ = keyvault_crypto_core::stream_close(handle);
+    let _ = keyvault_crypto_core::stream_close(handle);
 }

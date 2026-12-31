@@ -104,7 +104,7 @@ export function setup(
     () => "about:blank",
     // The about:blank frames stand in for the extension's pages.
     EXTENSION_ORIGINS,
-    "Keyguard",
+    "KeyVault",
     "Autofill available",
     options.direction,
   );

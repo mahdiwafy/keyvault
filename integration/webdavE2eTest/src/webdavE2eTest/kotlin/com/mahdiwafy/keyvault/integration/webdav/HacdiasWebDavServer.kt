@@ -1,0 +1,189 @@
+package com.mahdiwafy.keyvault.integration.webdav
+
+import com.mahdiwafy.keyvault.integration.process.CapturedProcess
+import com.mahdiwafy.keyvault.integration.process.freePort
+import com.mahdiwafy.keyvault.util.webdav.KtorWebDavClient
+import com.mahdiwafy.keyvault.util.webdav.WebDavAuthorization
+import com.mahdiwafy.keyvault.util.webdav.WebDavClientConfig
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.cio.CIO
+import java.net.HttpURLConnection
+import java.net.URI
+import java.nio.file.Files
+import java.nio.file.Path
+import java.util.concurrent.TimeUnit
+import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.deleteRecursively
+
+internal class HacdiasWebDavServer private constructor(
+    val root: Path,
+    val baseUrl: String,
+    private val process: CapturedProcess,
+    private val tempDir: Path,
+) : AutoCloseable {
+    fun client(
+        username: String? = "admin",
+        password: String? = "admin",
+    ): KtorWebDavClient = KtorWebDavClient(
+        httpClient = HttpClient(CIO),
+        config = WebDavClientConfig(
+            baseUrl = baseUrl,
+            authorization = if (username != null && password != null) {
+                WebDavAuthorization.Basic(username, password)
+            } else {
+                null
+            },
+            userAgent = "KeyVaultWebDavE2eTest",
+        ),
+        closeHttpClient = true,
+    )
+
+    fun diagnostics(): String = buildString {
+        appendLine("webdav baseUrl: $baseUrl")
+        appendLine("webdav root: $root")
+        append(process.diagnostics("webdav"))
+    }
+
+    @OptIn(ExperimentalPathApi::class)
+    override fun close() {
+        process.close()
+        tempDir.deleteRecursively()
+    }
+
+    companion object {
+        fun start(
+            config: ServerConfig = ServerConfig(),
+        ): HacdiasWebDavServer {
+            val tempDir = Files.createTempDirectory("keyvault-webdav-e2e-")
+            val root = Files.createDirectories(tempDir.resolve("data"))
+            val port = freePort()
+            val prefix = normalizePrefix(config.prefix)
+            val configFile = tempDir.resolve("config.yml")
+            Files.writeString(
+                configFile,
+                config.toYaml(
+                    port = port,
+                    root = root,
+                    prefix = prefix,
+                ),
+            )
+
+            val process = ProcessBuilder("webdav", "--config", configFile.toString())
+                .directory(tempDir.toFile())
+                .start()
+            val server = HacdiasWebDavServer(
+                root = root,
+                baseUrl = "http://127.0.0.1:$port$prefix",
+                process = CapturedProcess(process, "webdav-e2e"),
+                tempDir = tempDir,
+            )
+            try {
+                server.waitUntilReady()
+            } catch (e: Throwable) {
+                val diagnostics = server.diagnostics()
+                server.close()
+                throw AssertionError("webdav server did not become ready.\n$diagnostics", e)
+            }
+            return server
+        }
+
+        fun unusedBaseUrl(): String {
+            val port = freePort()
+            return "http://127.0.0.1:$port/"
+        }
+
+        private fun normalizePrefix(
+            value: String,
+        ): String {
+            val trimmed = value.trim()
+            require(trimmed.isNotEmpty()) {
+                "WebDAV prefix must not be empty."
+            }
+            val withLeadingSlash = if (trimmed.startsWith('/')) trimmed else "/$trimmed"
+            return if (withLeadingSlash.endsWith('/')) withLeadingSlash else "$withLeadingSlash/"
+        }
+    }
+
+    private fun waitUntilReady() {
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
+        var lastFailure: Throwable? = null
+        while (System.nanoTime() < deadline) {
+            if (!process.isAlive) {
+                error("webdav process exited while starting.")
+            }
+            try {
+                val connection = (URI(baseUrl).toURL().openConnection() as HttpURLConnection).apply {
+                    requestMethod = "OPTIONS"
+                    connectTimeout = 250
+                    readTimeout = 250
+                }
+                val status = connection.responseCode
+                connection.disconnect()
+                if (status in 200..499) {
+                    return
+                }
+            } catch (e: Throwable) {
+                lastFailure = e
+            }
+            Thread.sleep(50)
+        }
+        throw AssertionError("Timed out waiting for webdav readiness.", lastFailure)
+    }
+}
+
+internal data class ServerConfig(
+    val prefix: String = "/",
+    val permissions: String = "CRUD",
+    val users: List<UserConfig> = listOf(
+        UserConfig(
+            username = "admin",
+            password = "admin",
+            permissions = "CRUD",
+        ),
+        UserConfig(
+            username = "reader",
+            password = "reader",
+            permissions = "R",
+        ),
+    ),
+)
+
+internal data class UserConfig(
+    val username: String,
+    val password: String,
+    val permissions: String? = null,
+)
+
+private fun ServerConfig.toYaml(
+    port: Int,
+    root: Path,
+    prefix: String,
+): String = buildString {
+    appendLine("address: 127.0.0.1")
+    appendLine("port: $port")
+    appendLine("tls: false")
+    appendLine("prefix: ${prefix.yamlString()}")
+    appendLine("debug: false")
+    appendLine("directory: ${root.toString().yamlString()}")
+    appendLine("permissions: ${permissions.yamlString()}")
+    appendLine("log:")
+    appendLine("  format: console")
+    appendLine("  colors: false")
+    appendLine("  outputs:")
+    appendLine("    - stderr")
+    if (users.isEmpty()) {
+        appendLine("users: []")
+    } else {
+        appendLine("users:")
+        users.forEach { user ->
+            appendLine("  - username: ${user.username.yamlString()}")
+            appendLine("    password: ${user.password.yamlString()}")
+            user.permissions?.let { permissions ->
+                appendLine("    permissions: ${permissions.yamlString()}")
+            }
+        }
+    }
+}
+
+private fun String.yamlString(): String =
+    "\"" + replace("\\", "\\\\").replace("\"", "\\\"") + "\""

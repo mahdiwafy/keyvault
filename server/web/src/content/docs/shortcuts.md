@@ -10,11 +10,11 @@ related: [quick-search, search, lock-and-unlock]
 
 ## Global shortcuts
 
-Global shortcuts work in any app while Keyguard is running. On Linux, they need an X11 session. To change or turn off these shortcuts, open **Settings > Behavior > Keyboard shortcuts**.
+Global shortcuts work in any app while KeyVault is running. On Linux, they need an X11 session. To change or turn off these shortcuts, open **Settings > Behavior > Keyboard shortcuts**.
 
-In **Settings > Behavior** enable **Launch Keyguard at login** to start the app when you sign in.
+In **Settings > Behavior** enable **Launch KeyVault at login** to start the app when you sign in.
 **Start in background at login** keeps the main window closed. You can also pass
-`--background` to the desktop launcher. Open Keyguard normally to reveal the window.
+`--background` to the desktop launcher. Open KeyVault normally to reveal the window.
 On Linux without a StatusNotifierItem tray, the window opens after 10 seconds.
 
 | Linux and Windows | macOS | Action |

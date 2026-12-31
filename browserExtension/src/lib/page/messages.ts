@@ -17,7 +17,7 @@
 //   These pages never get secrets, only names, usernames and the details the
 //   card shows. The content script gets no details: only the card's place and size.
 //   The card copies a login's fields and URIs: the background writes the clipboard.
-import type { PhoneSession } from "@keyguard/browser-shared/fill";
+import type { PhoneSession } from "@keyvault/browser-shared/fill";
 import type { AliasOptions, CallError, ExtensionStatus } from "../background/api";
 import {
   CARD_FIELDS,
@@ -36,7 +36,7 @@ import {
 } from "../protocol/messages";
 import { identityRoles, isIdentityFields, type AddressMode, type IdentityRole } from "../protocol/identityFields";
 import { isCopyAction, popupActions, type CopyAction } from "../ui/popupKeys";
-import { randomBytes, toHex } from "@keyguard/browser-shared/bytes";
+import { randomBytes, toHex } from "@keyvault/browser-shared/bytes";
 import { isObject } from "../util/json";
 import { validAxes, type MenuBox } from "./geometry";
 
@@ -188,7 +188,7 @@ export type ContentRequest =
   | { kind: "username_step"; username: string }
   /**
    * A form of the top frame asks for the password of a sign-in whose
-   * username Keyguard may have filled on the step before, see
+   * username KeyVault may have filled on the step before, see
    * ../content/fill.ts `isPasswordStep`. The background may fill it, as
    * target `step`. `step`: a new token per report, which the fill names: the
    * document fills the field it reported, once. `account`: the username the
@@ -511,7 +511,7 @@ export const SAVE_BAR_PORT = "save-bar";
  * messages would tell the page Firefox's per-install extension UUID. It binds
  * over its own port, which tells the background it has the token.
  */
-export const BIND_MESSAGE = "keyguard:bind";
+export const BIND_MESSAGE = "keyvault:bind";
 /** The paths of the embedded pages, as web-accessible resources. */
 export const MENU_PAGE = "/inline-menu.html";
 export const MENU_DETAILS_PAGE = "/menu-details.html";

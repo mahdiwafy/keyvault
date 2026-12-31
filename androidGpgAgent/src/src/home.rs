@@ -1,11 +1,11 @@
-//! The Keyguard-managed GnuPG home inside Termux.
+//! The KeyVault-managed GnuPG home inside Termux.
 //!
 //! Like the desktop helper, the agent serves a separate home rather than
 //! `~/.gnupg`: GnuPG's own agent keeps working there, and `no-autostart` stops
 //! `gpg` from starting a real agent in this home while the helper is down.
 
 use anyhow::{bail, ensure, Context, Result};
-use keyguard_agent_identity::socket_lifecycle::{current_euid, SocketLifecycle};
+use keyvault_agent_identity::socket_lifecycle::{current_euid, SocketLifecycle};
 use std::fs::{self, OpenOptions};
 use std::io::{ErrorKind, Write};
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt};
@@ -24,12 +24,12 @@ pub(crate) struct ManagedHome {
 }
 
 impl ManagedHome {
-    /// `~/.keyguard/gnupg`, matching the macOS managed home.
+    /// `~/.keyvault/gnupg`, matching the macOS managed home.
     pub(crate) fn default_for(user_home: &Path) -> Self {
-        let keyguard_directory = user_home.join(".keyguard");
-        let path = keyguard_directory.join("gnupg");
+        let keyvault_directory = user_home.join(".keyvault");
+        let path = keyvault_directory.join("gnupg");
         Self {
-            owned_directories: vec![keyguard_directory, path.clone()],
+            owned_directories: vec![keyvault_directory, path.clone()],
             path,
         }
     }
@@ -122,7 +122,7 @@ fn ensure_no_autostart(common_conf: &Path, uid: u32) -> Result<()> {
 /// Whether two paths name the same file, even before it exists. Matches
 /// `isSameGpgPath` of the desktop helper.
 fn is_same_path(path: &Path, other: &Path) -> Result<bool> {
-    // Resolve aliases for comparison only, so `~/.keyguard/../.gnupg` and
+    // Resolve aliases for comparison only, so `~/.keyvault/../.gnupg` and
     // symlinked homes are still refused.
     if resolve_for_comparison(path, MAX_SYMLINKS)? == resolve_for_comparison(other, MAX_SYMLINKS)? {
         return Ok(true);
@@ -198,11 +198,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn default_home_is_inside_the_keyguard_directory() {
+    fn default_home_is_inside_the_keyvault_directory() {
         let home = ManagedHome::default_for(Path::new("/data/data/com.termux/files/home"));
         assert_eq!(
             home.path,
-            Path::new("/data/data/com.termux/files/home/.keyguard/gnupg")
+            Path::new("/data/data/com.termux/files/home/.keyvault/gnupg")
         );
     }
 
@@ -214,7 +214,7 @@ mod tests {
         home.prepare(user_home.path()).unwrap();
         home.prepare(user_home.path()).unwrap();
 
-        for directory in [user_home.path().join(".keyguard"), home.path.clone()] {
+        for directory in [user_home.path().join(".keyvault"), home.path.clone()] {
             let mode = fs::metadata(&directory).unwrap().mode() & 0o777;
             assert_eq!(mode, 0o700, "{}", directory.display());
         }
@@ -243,13 +243,13 @@ mod tests {
 
     #[test]
     fn prepare_refuses_aliases_of_the_default_home_before_it_exists() {
-        for keyguard_exists in [true, false] {
+        for keyvault_exists in [true, false] {
             let user_home = tempfile::tempdir().unwrap();
-            let keyguard = user_home.path().join(".keyguard");
-            if keyguard_exists {
-                fs::create_dir(&keyguard).unwrap();
+            let keyvault = user_home.path().join(".keyvault");
+            if keyvault_exists {
+                fs::create_dir(&keyvault).unwrap();
             }
-            let alias = keyguard.join("..").join(".gnupg");
+            let alias = keyvault.join("..").join(".gnupg");
             let link = user_home.path().join("gnupg");
             std::os::unix::fs::symlink(user_home.path().join(".gnupg"), &link).unwrap();
 
@@ -259,7 +259,7 @@ mod tests {
                     .unwrap_err()
                     .to_string();
 
-                let label = format!("{} keyguard_exists={keyguard_exists}", path.display());
+                let label = format!("{} keyvault_exists={keyvault_exists}", path.display());
                 assert!(
                     err.contains("Refusing to serve the default GnuPG home"),
                     "{label}: {err}"

@@ -1,3 +1,3 @@
-//! Shared generated protobuf messages for Keyguard GPG agent helpers.
+//! Shared generated protobuf messages for KeyVault GPG agent helpers.
 
 pub mod messages;

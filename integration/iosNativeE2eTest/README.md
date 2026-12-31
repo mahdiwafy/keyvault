@@ -1,7 +1,7 @@
 # Native iOS E2E
 
 Drives the shipping SwiftUI app through XCTest and checks results with
-independent oracles. The runner and its fixture app do not link Keyguard or
+independent oracles. The runner and its fixture app do not link KeyVault or
 replace its bridge, storage or network services. Everything runs on loopback
 with synthetic accounts and a dedicated simulator.
 
@@ -60,17 +60,17 @@ in this checkout, as both share generated KSP outputs.
 ## Build
 
 ```sh
-./gradlew :appleApp:assembleKeyguardSharedIosSimulatorArm64DebugXCFramework
+./gradlew :appleApp:assembleKeyVaultSharedIosSimulatorArm64DebugXCFramework
 xcode/scripts/generate-projects.sh
-xcodebuild -project iosApp/iosApp.xcodeproj -scheme Keyguard \
+xcodebuild -project iosApp/iosApp.xcodeproj -scheme KeyVault \
   -configuration Debug -destination "platform=iOS Simulator,id=$E2E_DEVICE" \
   -derivedDataPath build/xcode/ios-native-e2e \
-  KEYGUARD_BUNDLE_ID=com.artemchep.keyguard.ios.e2e \
-  KEYGUARD_APP_GROUP_ID=group.com.artemchep.keyguard.ios.e2e build
+  KEYVAULT_BUNDLE_ID=com.mahdiwafy.keyvault.ios.e2e \
+  KEYVAULT_APP_GROUP_ID=group.com.mahdiwafy.keyvault.ios.e2e build
 xcrun simctl install "$E2E_DEVICE" \
-  build/xcode/ios-native-e2e/Build/Products/Debug-iphonesimulator/Keyguard.app
+  build/xcode/ios-native-e2e/Build/Products/Debug-iphonesimulator/KeyVault.app
 xcodegen generate --spec integration/iosNativeE2eTest/project.yml
-xcodebuild -project integration/iosNativeE2eTest/KeyguardNativeE2e.xcodeproj \
+xcodebuild -project integration/iosNativeE2eTest/KeyVaultNativeE2e.xcodeproj \
   -scheme NativeE2e -configuration Debug \
   -destination "platform=iOS Simulator,id=$E2E_DEVICE" \
   -derivedDataPath build/ios-native-e2e/runner build-for-testing
@@ -85,7 +85,7 @@ Start the broker, then the runner, each in its own terminal:
 
 ```sh
 integration/iosNativeE2eTest/e2e driver serve
-xcodebuild -project integration/iosNativeE2eTest/KeyguardNativeE2e.xcodeproj \
+xcodebuild -project integration/iosNativeE2eTest/KeyVaultNativeE2e.xcodeproj \
   -scheme NativeE2e -configuration Debug \
   -destination "platform=iOS Simulator,id=$E2E_DEVICE" \
   -derivedDataPath build/ios-native-e2e/runner \
@@ -126,7 +126,7 @@ are between 0 and 3 seconds. `pinch` takes a positive scale other than 1.
 `typeFocused`, `tapPoint --x --y`, `home`, `terminate`, and `activate --bundle` /
 `selectApplication --bundle` to switch the target app.
 
-The runner also bundles `xcode/Keyguard.storekit`. `storekitStart` creates an
+The runner also bundles `xcode/KeyVault.storekit`. `storekitStart` creates an
 `SKTestSession`; `storekitConfigure` accepts `--disableDialogs`, `--askToBuy`,
 `--failPurchase` and `--failRestore`. `storekitStatus`, `storekitReset`,
 `storekitRefund`, `storekitDisableAutoRenew`, `storekitApprove`,
@@ -139,12 +139,12 @@ checks serially.
 
 The project also has a `SwiftBridgeTests` scheme that runs the file picker and
 client certificate model tests from `appleUi/Tests` on the simulator, hosted by
-the fixture app. It needs the KeyguardShared XCFramework from the build above.
+the fixture app. It needs the KeyVaultShared XCFramework from the build above.
 Stop the driver first:
 
 ```sh
 e2e driver stop
-xcodebuild -project integration/iosNativeE2eTest/KeyguardNativeE2e.xcodeproj \
+xcodebuild -project integration/iosNativeE2eTest/KeyVaultNativeE2e.xcodeproj \
   -scheme SwiftBridgeTests -configuration Debug \
   -destination "platform=iOS Simulator,id=$E2E_DEVICE" \
   -derivedDataPath build/xcode/ios-native-e2e-unit \
@@ -184,7 +184,7 @@ until Ctrl+C, and keeps its evidence in a named folder of the session
 
 HTTPS servers use the session's test server certificate (`tls/server.pem`) by
 default. Its names cover `localhost`, `127.0.0.1`,
-`keyguard-native-e2e.127.0.0.1.nip.io` and its subdomains. The simulator must
+`keyvault-native-e2e.127.0.0.1.nip.io` and its subdomains. The simulator must
 trust the test CA: run `e2e bootstrap --device <UDID>` once.
 
 ### autofill_web
@@ -202,11 +202,11 @@ integration/iosNativeE2eTest/e2e autofill_web [--baseline FILE] [--certificate P
 - Needs: the main account (bootstrap). Without `--baseline`, it logs in to the main
   server at startup and reads the items. `--baseline` takes a JSON list as
   written by `lib.bitwarden.snapshot`.
-- `https://keyguard-native-e2e.127.0.0.1.nip.io:8240/` serves the same page on a
+- `https://keyvault-native-e2e.127.0.0.1.nip.io:8240/` serves the same page on a
   DNS name for domain matching; passkey controls are hidden there.
 - Evidence: `autofill-web/events.jsonl` (no passwords or codes),
   `credentials.json` (credential IDs, public keys, counters). It never reads
-  Keyguard's private passkey material.
+  KeyVault's private passkey material.
 
 ### passkey_errors_web, passkey_prf_web
 
@@ -232,8 +232,8 @@ integration/iosNativeE2eTest/e2e passkey_prf_web [--port 8252] [--directory DIR]
 ### otp_web
 
 One-time code page with no password fields, so Safari shows no password panel.
-Open `https://keyguard-native-e2e.127.0.0.1.nip.io:8247/otp` (also accepted on
-`sub.keyguard-native-e2e.127.0.0.1.nip.io`).
+Open `https://keyvault-native-e2e.127.0.0.1.nip.io:8247/otp` (also accepted on
+`sub.keyvault-native-e2e.127.0.0.1.nip.io`).
 
 ```sh
 integration/iosNativeE2eTest/e2e otp_web [--baseline FILE] [--evidence DIR] [--certificate PEM --private-key KEY]
@@ -275,7 +275,7 @@ integration/iosNativeE2eTest/e2e sso_tls [--port 8224] [--backend-port 8223] [--
 ### download_transport
 
 HTTPS proxy on `https://127.0.0.1:8241` to the `download` account's server
-(8223). Sign in that account at this URL in Keyguard. The proxy looks up the
+(8223). Sign in that account at this URL in KeyVault. The proxy looks up the
 account's one attachment at startup and rewrites only that attachment's URL
 to point at the proxy.
 
@@ -301,7 +301,7 @@ integration/iosNativeE2eTest/e2e smtp_sink [--data-dir DIR] [--smtp-port 8242] [
 ```
 
 - Start it before `e2e bootstrap` creates the `send` account.
-- Accepts only `@keyguard.test` recipients. Never relays or connects out.
+- Accepts only `@keyvault.test` recipients. Never relays or connects out.
 - Raw messages and parsed bodies stay in `smtp-sink/`.
 
 ### simplelogin_fixture
@@ -313,9 +313,9 @@ server URL with API key `SimpleLogin-E2e-Token-2026!`.
 integration/iosNativeE2eTest/e2e simplelogin_fixture [--evidence DIR]
 ```
 
-- Generates `ios-relay-NNNN@keyguard.test` strings; sends no mail, makes no
+- Generates `ios-relay-NNNN@keyvault.test` strings; sends no mail, makes no
   outbound requests. A wrong API key gets 401.
-- Control, with header `X-Keyguard-Fixture-Key: Relay-Control-E2e-2026!`:
+- Control, with header `X-KeyVault-Fixture-Key: Relay-Control-E2e-2026!`:
   `GET /fixture/state`; `POST /fixture/control` with `{"mode": ...}`:
   `normal`, `unavailable` (503), `missing_alias` (200 without `alias`),
   `disconnect` (closes the connection). Restore `normal` afterwards.
@@ -327,12 +327,12 @@ VKS keyserver on `https://127.0.0.1:8251` for one synthetic public key.
 
 ```sh
 integration/iosNativeE2eTest/e2e local_gpg_keyserver --public-key KEY.asc --fingerprint FPR \
-  --email NAME@keyguard.test [--directory DIR] [--port 8251]
+  --email NAME@keyvault.test [--directory DIR] [--port 8251]
 ```
 
 - Needs `gpg`. Uploads must be that public key; secret packets and other
   fingerprints are rejected.
-- Control, with header `X-Keyguard-E2E-Control: keyguard-local-vks-control`:
+- Control, with header `X-KeyVault-E2E-Control: keyvault-local-vks-control`:
   `POST /control` with `{"mode": "normal" | "unavailable" | "mismatch"}` and/or
   `{"published": true}`. Lookups return 404 until `published`, which stands in
   for address verification. `GET /state` shows uploads and requests.
@@ -370,7 +370,7 @@ integration/iosNativeE2eTest/e2e login_branch_fixture
   the field is removed before forwarding. `GET /` shows the secret with a Copy
   button. Not a real CAPTCHA. No WebSocket relay.
 - Control `http://127.0.0.1:8255`: `GET /` returns state; `POST /` with
-  `{"owner": "keyguard-ios-native-e2e-login-branches", "dnsMode": "invalid" | "foreign" | "same", "captcha": true}`;
+  `{"owner": "keyvault-ios-native-e2e-login-branches", "dnsMode": "invalid" | "foreign" | "same", "captcha": true}`;
   `POST /stop` with the same `owner` stops the fixture.
 - Check the records with `dns-sd -lo -Q _bitwarden.kg-ios-login-branches.local TXT`.
 - Refuses to start if `login-branch-web/` already exists in the session.
@@ -419,7 +419,7 @@ or WebDAV client before opening the app.
 Server scripts log in with the synthetic accounts in `lib/config.py` and read IDs
 from the server; none stores server-generated IDs. All requests go through
 `lib/bitwarden.py`: loopback only, no proxies, no redirects, tokens and keys in
-memory. Decryption uses Python's standard library and OpenSSL, never Keyguard
+memory. Decryption uses Python's standard library and OpenSSL, never KeyVault
 code. Private state and decrypted captures are written owner-only (0600) to the
 session folder.
 
@@ -499,7 +499,7 @@ integration/iosNativeE2eTest/e2e organization_environment setup|hide|cleanup
 ### environment
 
 Decodes an environment item from a saved snapshot: joins the hidden
-`keyguard.environment.v1.part.N` chunks in order, checks the SHA-256 field and
+`keyvault.environment.v1.part.N` chunks in order, checks the SHA-256 field and
 parses the version-1 document. Prints variable names only. Offline.
 
 ```sh
@@ -668,7 +668,7 @@ integration/iosNativeE2eTest/e2e otp
 
 ### gpg_oracle, gpg_v6_oracle
 
-Decode a GPG item's direct or chunked `keyguard.gpg.*` fields from a saved
+Decode a GPG item's direct or chunked `keyvault.gpg.*` fields from a saved
 snapshot and inspect the keys offline. `gpg_oracle` uses GnuPG: public and
 private key metadata must match each other and the stored fingerprint, and
 every self-signature must verify. `gpg_v6_oracle` is for v6 keys, which GnuPG
@@ -725,8 +725,8 @@ integration/iosNativeE2eTest/e2e verify_export_json EXPORT/vault.json \
 Checks a native import on the `import` account: items added since `--before`
 must match CASE's source values, and earlier items must be unchanged. Cases:
 `bitwarden-json`, `bitwarden-protected-pbkdf2`, `bitwarden-protected-argon2id`,
-`bitwarden-csv`, `keepassxc-csv` (pinned repository corpus), `keyguard-zip`
-(decrypted legacy export in `exports/legacy-keyguard-decrypted/`), and the cases
+`bitwarden-csv`, `keepassxc-csv` (pinned repository corpus), `keyvault-zip`
+(decrypted legacy export in `exports/legacy-keyvault-decrypted/`), and the cases
 in `browser-import-fixtures.json`, `manager-import-fixtures.json` and
 `archive-manager-import-fixtures.json`.
 
@@ -743,7 +743,7 @@ integration/iosNativeE2eTest/e2e verify_import_corpus CASE2 \
   `-extended.json` (folders, archive flag, URI match modes, passkeys, history)
   and `-server-proof.json`. Chain them as the next `--before`.
 - `--after-prefix` uses a saved capture instead of a live read.
-- For `keyguard-zip`, the attachment is downloaded through the `sso` server's
+- For `keyvault-zip`, the attachment is downloaded through the `sso` server's
   TLS proxy (`e2e sso_tls`), authenticated and compared byte for byte.
 - Failed item checks are listed in the proof and exit nonzero. Timestamps are
   not compared: imports create new records. Password history must stay empty.
@@ -778,7 +778,7 @@ integration/iosNativeE2eTest/e2e verify_backup_repository REPOSITORY \
 ```
 
 - Needs: the age CLI (on `PATH` or at `build/ios-native-e2e/tools/age`) and `7zz`.
-- Reads only a dedicated repository: under a `Keyguard E2E` Files folder or
+- Reads only a dedicated repository: under a `KeyVault E2E` Files folder or
   the session folder.
 - Writes `index.json`, `SNAPSHOT-vault.json`, `SNAPSHOT-manifest.json` and
   `proof.json` to `DIR`. Attachment size metadata that differs from the
@@ -848,7 +848,7 @@ integration/iosNativeE2eTest/e2e verify_passkey_prf --item-id ID --credential-id
   ```
 
 - The Login must hold one passkey for RP `localhost`, user
-  `ios-prf@keyguard.test`, and its hidden `keyguard.passkeys` field.
+  `ios-prf@keyvault.test`, and its hidden `keyvault.passkeys` field.
 - `--responses` defaults to `passkey-prf-web/responses.jsonl`.
 - A registration without PRF results is recorded as capability-only; an
   `invalid-map` request that still returns a signed credential is recorded as
@@ -857,11 +857,11 @@ integration/iosNativeE2eTest/e2e verify_passkey_prf --item-id ID --credential-id
 
 ## Files and key fixtures
 
-Scripts that copy into the simulator take `--device` (default `$E2E_DEVICE`; never `booted`). They write to On My iPhone > Keyguard E2E, found with `xcrun simctl get_app_container <device> com.apple.DocumentsApp groups`. They never touch the Keyguard app's containers. Generated inputs, manifests, leases and proofs go into the session folder with mode 600. Every fixture value is synthetic.
+Scripts that copy into the simulator take `--device` (default `$E2E_DEVICE`; never `booted`). They write to On My iPhone > KeyVault E2E, found with `xcrun simctl get_app_container <device> com.apple.DocumentsApp groups`. They never touch the KeyVault app's containers. Generated inputs, manifests, leases and proofs go into the session folder with mode 600. Every fixture value is synthetic.
 
 ### prepare_fixtures
 
-Creates the base documents in the session's `fixtures/` folder and copies them into Keyguard E2E, creating that folder: three repository KDBX files (password `1`), an invalid KDBX, an RSA key, an invalid key, text/tampered-text/JSON/PNG/ZIP documents, a wordlist, an HTML page, and valid and invalid `.env` files. Prints the SSH key fingerprint. Run it first: the other Files scripts need the folder.
+Creates the base documents in the session's `fixtures/` folder and copies them into KeyVault E2E, creating that folder: three repository KDBX files (password `1`), an invalid KDBX, an RSA key, an invalid key, text/tampered-text/JSON/PNG/ZIP documents, a wordlist, an HTML page, and valid and invalid `.env` files. Prints the SSH key fingerprint. Run it first: the other Files scripts need the folder.
 
 ```sh
 integration/iosNativeE2eTest/e2e prepare_fixtures --device "$E2E_DEVICE"
@@ -973,18 +973,18 @@ Tools: Xcode (`xcrun swiftc`, `codesign`). Uses the Xcode that `xcrun` selects; 
 
 ### prepare_autofill_domain
 
-Checks that `keyguard-native-e2e.127.0.0.1.nip.io`, and each `--additional-host`, resolves only to 127.0.0.1. Then signs a two-day P-256 leaf for those names with the session CA, into `autofill-web/domain-tls/` by default; its proof is `autofill-web/domain-tls-proof.json`. The session server certificate already covers the `nip.io` name and its subdomains; use this for other host names and pass the leaf to a server with `--certificate` and `--private-key`. With `--directory`, the proof goes inside that folder.
+Checks that `keyvault-native-e2e.127.0.0.1.nip.io`, and each `--additional-host`, resolves only to 127.0.0.1. Then signs a two-day P-256 leaf for those names with the session CA, into `autofill-web/domain-tls/` by default; its proof is `autofill-web/domain-tls-proof.json`. The session server certificate already covers the `nip.io` name and its subdomains; use this for other host names and pass the leaf to a server with `--certificate` and `--private-key`. With `--directory`, the proof goes inside that folder.
 
 ```sh
 integration/iosNativeE2eTest/e2e prepare_autofill_domain \
-  [--directory <new folder>] [--additional-host sub.keyguard-native-e2e.127.0.0.1.nip.io]
+  [--directory <new folder>] [--additional-host sub.keyvault-native-e2e.127.0.0.1.nip.io]
 ```
 
 Tools: `openssl`, DNS that resolves nip.io. Refuses an existing output folder. Checks that the session's CA and server files are unchanged.
 
 ### prepare_icon_network
 
-Creates `e2e-icon-network.kdbx` (password `Icon-Network-E2E-2026!`) and `manifest.json` in a new folder. The database has one Login for `https://127.0.0.1:8253/login`, the `icon_network_web` origin. Each database gets a fresh root group UUID, because Keyguard rejects a second account with the same UUID.
+Creates `e2e-icon-network.kdbx` (password `Icon-Network-E2E-2026!`) and `manifest.json` in a new folder. The database has one Login for `https://127.0.0.1:8253/login`, the `icon_network_web` origin. Each database gets a fresh root group UUID, because KeyVault rejects a second account with the same UUID.
 
 ```sh
 integration/iosNativeE2eTest/e2e prepare_icon_network "$(readlink build/ios-native-e2e/current)/icon-network"

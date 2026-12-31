@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> melléklet</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Az első <xliff:g id="count" example="1">%1$d</xliff:g> bejelentkezési adat látható. A többi megtekintéséhez nyissa meg a Keyguardot.</item>
-        <item quantity="other">Az első <xliff:g id="count" example="50">%1$d</xliff:g> bejelentkezési adat látható. A többi megtekintéséhez nyissa meg a Keyguardot.</item>
+        <item quantity="one">Az első <xliff:g id="count" example="1">%1$d</xliff:g> bejelentkezési adat látható. A többi megtekintéséhez nyissa meg a KeyVaultot.</item>
+        <item quantity="other">Az első <xliff:g id="count" example="50">%1$d</xliff:g> bejelentkezési adat látható. A többi megtekintéséhez nyissa meg a KeyVaultot.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Az első <xliff:g id="count" example="1">%1$d</xliff:g> bejelentkezési adat látható. Szűkítse a keresést további karakterek beírásával.</item>
         <item quantity="other">Az első <xliff:g id="count" example="20">%1$d</xliff:g> bejelentkezési adat látható. Szűkítse a keresést további karakterek beírásával.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">A Keyguard asztali alkalmazásban válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="1">%1$d</xliff:g> percen belül párosítson itt.</item>
-        <item quantity="other">A Keyguard asztali alkalmazásban válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="5">%1$d</xliff:g> percen belül párosítson itt.</item>
+        <item quantity="one">A KeyVault asztali alkalmazásban válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="1">%1$d</xliff:g> percen belül párosítson itt.</item>
+        <item quantity="other">A KeyVault asztali alkalmazásban válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="5">%1$d</xliff:g> percen belül párosítson itt.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Oldja fel a Keyguardot, és válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="1">%1$d</xliff:g> percen belül válassza itt az Ellenőrzés lehetőséget.</item>
-        <item quantity="other">Oldja fel a Keyguardot, és válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="5">%1$d</xliff:g> percen belül válassza itt az Ellenőrzés lehetőséget.</item>
+        <item quantity="one">Oldja fel a KeyVaultot, és válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="1">%1$d</xliff:g> percen belül válassza itt az Ellenőrzés lehetőséget.</item>
+        <item quantity="other">Oldja fel a KeyVaultot, és válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="5">%1$d</xliff:g> percen belül válassza itt az Ellenőrzés lehetőséget.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> párosított böngésző</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> QR-kód beolvasva</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fiók kihagyva: a Keyguard nem tud kódot generálni hozzá.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> fiók kihagyva: a Keyguard nem tud kódot generálni hozzájuk.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fiók kihagyva: a KeyVault nem tud kódot generálni hozzá.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> fiók kihagyva: a KeyVault nem tud kódot generálni hozzájuk.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> új elem létrehozása.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> üzenet elutasítva</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> üzenet elutasítva</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> újabb verzióra vár</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> újabb verzióra vár</item>

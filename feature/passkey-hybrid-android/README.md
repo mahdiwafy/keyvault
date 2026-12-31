@@ -38,8 +38,8 @@ handshake. Successful typed results transfer their signature and PRF buffers to
 the protocol layer, which clears them after encoding, including encoding failures.
 
 QR-initiated registration and sign-in use Google (`cable.ua5v.com`) by default.
-The intro and connection error pages also offer Keyguard, Apple (`cable.auth.com`,
-experimental) and custom relays by domain ID. Keyguard is a preset for ID 273
+The intro and connection error pages also offer KeyVault, Apple (`cable.auth.com`,
+experimental) and custom relays by domain ID. KeyVault is a preset for ID 273
 (`cable.jnwz4h3bvoead.com`). An existing `custom:273` preference selects it too.
 The scanner captures the saved choice for one transaction. There is no automatic
 fallback. If the QR code reports too few assigned domains for Google or Apple,
@@ -56,7 +56,7 @@ Apple tunnel creation with the current WebSocket path remains unverified. Local
 upgrade tests returned HTTP 400 (`Bad Path`).
 The `hmac-secret` and `hmac-secret-mc` extensions support PIN/UV protocols 1 and 2.
 Their salts are already hashed by the browser, so the PRF uses the same stored
-secret and outputs as Keyguard's other providers. Creation saves the credential
+secret and outputs as KeyVault's other providers. Creation saves the credential
 before answering the browser. Remembered-device pairing is not implemented.
 
 Tests cover malformed inputs, independent Noise/AES-GCM vectors, an exchange with

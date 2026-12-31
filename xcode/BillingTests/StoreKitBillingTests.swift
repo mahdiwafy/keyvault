@@ -1,8 +1,8 @@
 import XCTest
 import StoreKit
 import StoreKitTest
-import KeyguardShared
-@testable import KeyguardUI
+import KeyVaultShared
+@testable import KeyVaultUI
 
 /// Run all StoreKit suites serially: their sessions share one simulated App Store.
 @MainActor
@@ -13,7 +13,7 @@ final class StoreKitBillingTests: XCTestCase {
     private var state: AppleBillingState?
 
     override func setUp() async throws {
-        session = try SKTestSession(configurationFileNamed: "Keyguard")
+        session = try SKTestSession(configurationFileNamed: "KeyVault")
         session.resetToDefaultState()
         session.disableDialogs = true
         session.clearTransactions()

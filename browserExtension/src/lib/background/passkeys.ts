@@ -4,9 +4,9 @@
 //
 // - The origin comes from the port's sender, never from the request.
 // - A request goes to the browser (`fallback`) when the user turned passkeys
-//   off, Keyguard isn't paired and connected, the app lacks `passkeys`, the
+//   off, KeyVault isn't paired and connected, the app lacks `passkeys`, the
 //   frame has an ancestor of another origin, the request is silent, a `create`
-//   asks for a cross-platform authenticator (Keyguard is a platform one), a
+//   asks for a cross-platform authenticator (KeyVault is a platform one), a
 //   modal request comes from a tab that isn't the active one of its window,
 //   the session ends, or the app answers `not_supported` (no passkey, "Use
 //   another device", a blocked page).
@@ -78,7 +78,7 @@ function errorResult(error: unknown): WebAuthnResult {
         return { kind: "error", name: "NotAllowedError" };
     }
   }
-  // A malformed response; otherwise the session ended, and Keyguard is gone.
+  // A malformed response; otherwise the session ended, and KeyVault is gone.
   return error instanceof InvalidResponse ? { kind: "error", name: "NotAllowedError" } : FALLBACK;
 }
 
@@ -90,7 +90,7 @@ export function rpIdOf(options: JsonObject, origin: string): string {
   return typeof options.rpId === "string" ? options.rpId : new URL(origin).hostname;
 }
 
-/** Whether a `create` asks for a roaming authenticator, as a security key: not Keyguard, which reports `platform`. */
+/** Whether a `create` asks for a roaming authenticator, as a security key: not KeyVault, which reports `platform`. */
 function wantsCrossPlatform(options: JsonObject): boolean {
   const selection = options.authenticatorSelection;
   return isObject(selection) && selection.authenticatorAttachment === "cross-platform";
@@ -164,7 +164,7 @@ export class PasskeyController {
           this.reply(port, result);
         },
         (error: unknown) => {
-          console.warn("Keyguard: a passkey request failed", error);
+          console.warn("KeyVault: a passkey request failed", error);
           if (!signal.aborted) this.reply(port, FALLBACK);
         },
       );
@@ -183,7 +183,7 @@ export class PasskeyController {
 
   /**
    * The app's status changed. Without a session that serves passkeys, the
-   * waiting conditional requests go to the browser: Keyguard can't answer them.
+   * waiting conditional requests go to the browser: KeyVault can't answer them.
    */
   statusChanged(): void {
     if (!this.serves()) this.fallBackAll();
@@ -248,7 +248,7 @@ export class PasskeyController {
       challenge: conditional.options.challenge,
     });
     if (problem !== null) {
-      console.warn(`Keyguard: the app's passkey doesn't fit the request: ${problem}`);
+      console.warn(`KeyVault: the app's passkey doesn't fit the request: ${problem}`);
       throw new CallFailure("invalid_response");
     }
     // The page aborted, or the frame navigated, while the app asked.
@@ -271,7 +271,7 @@ export class PasskeyController {
     return (status === "locked" || status === "unlocked") && app.supports("passkeys");
   }
 
-  /** Whether Keyguard answers passkey requests now. */
+  /** Whether KeyVault answers passkey requests now. */
   private async available(): Promise<boolean> {
     if (!this.serves()) return false;
     const { passkeys } = await this.deps.options.options();
@@ -294,7 +294,7 @@ export class PasskeyController {
     if (request.kind === "get" && request.mediation === "conditional") return "conditional";
     // A silent request must show nothing, not even an unlock prompt; the app doesn't serve it (protocol §5).
     if (request.kind === "get" && request.mediation === "silent") return FALLBACK;
-    // Keyguard's window doesn't pop up for a page in the background; the browser refuses it.
+    // KeyVault's window doesn't pop up for a page in the background; the browser refuses it.
     if (background) return FALLBACK;
     if (request.kind === "create" && wantsCrossPlatform(request.options)) return FALLBACK;
 
@@ -338,7 +338,7 @@ export class PasskeyController {
       challenge: request.options.challenge,
     });
     if (problem !== null) {
-      console.warn(`Keyguard: the app's passkey doesn't fit the request: ${problem}`);
+      console.warn(`KeyVault: the app's passkey doesn't fit the request: ${problem}`);
       return { kind: "error", name: "NotAllowedError" };
     }
     return { kind: "credential", credential };

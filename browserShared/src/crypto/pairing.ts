@@ -11,19 +11,19 @@ const CODE_DIGITS = 6;
 export type CodePurpose = "pair" | "authorize" | "enroll" | "migrate" | "share" | "web";
 
 const DOMAINS: Record<CodePurpose, { commit: string; code: string }> = {
-  web: { commit: "keyguard-web-commit/v1\n", code: "keyguard-web-sas/v1" },
-  share: { commit: "keyguard-share-commit/v1\n", code: "keyguard-share-sas/v1" },
-  enroll: { commit: "keyguard-browser-enroll-commit/v1\n", code: "keyguard-browser-enroll-sas/v1" },
-  migrate: { commit: "keyguard-browser-migrate-commit/v1\n", code: "keyguard-browser-migrate-sas/v1" },
-  pair: { commit: "keyguard-browser-commit/v1\n", code: "keyguard-browser-sas/v1" },
-  authorize: { commit: "keyguard-browser-authorize-commit/v1\n", code: "keyguard-browser-authorize-sas/v1" },
+  web: { commit: "keyvault-web-commit/v1\n", code: "keyvault-web-sas/v1" },
+  share: { commit: "keyvault-share-commit/v1\n", code: "keyvault-share-sas/v1" },
+  enroll: { commit: "keyvault-browser-enroll-commit/v1\n", code: "keyvault-browser-enroll-sas/v1" },
+  migrate: { commit: "keyvault-browser-migrate-commit/v1\n", code: "keyvault-browser-migrate-sas/v1" },
+  pair: { commit: "keyvault-browser-commit/v1\n", code: "keyvault-browser-sas/v1" },
+  authorize: { commit: "keyvault-browser-authorize-commit/v1\n", code: "keyvault-browser-authorize-sas/v1" },
 };
 
 async function sha256(data: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await crypto.subtle.digest("SHA-256", data as BufferSource));
 }
 
-/** `SHA-256("keyguard-browser-commit/v1\n" || extension_nonce)`, or the domain of [purpose]. */
+/** `SHA-256("keyvault-browser-commit/v1\n" || extension_nonce)`, or the domain of [purpose]. */
 export function pairingCommit(extensionNonce: Uint8Array, purpose: CodePurpose = "pair"): Promise<Uint8Array> {
   return sha256(concatBytes(utf8(DOMAINS[purpose].commit), extensionNonce));
 }

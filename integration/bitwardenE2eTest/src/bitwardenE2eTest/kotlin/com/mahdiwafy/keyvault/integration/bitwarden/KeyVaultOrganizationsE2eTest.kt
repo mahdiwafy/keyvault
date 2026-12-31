@@ -1,0 +1,95 @@
+package com.mahdiwafy.keyvault.integration.bitwarden
+
+import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.api
+import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.create
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.CipherEntity
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.OrganizationUserStatusTypeEntity
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.OrganizationUserTypeEntity
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.request.CipherCreateRequest
+import kotlin.test.Test
+import kotlin.test.assertContains
+import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+
+/** Drives KeyVault's organization support against a real server: the org key, collections and shared ciphers. */
+class KeyVaultOrganizationsE2eTest {
+    @Test
+    fun `owner sees the organization collection and org cipher`() = runE2eTest {
+        val owner = accounts.register()
+        val ownerToken = accounts.login(owner).accessToken
+        val org = organizations.createOrganization(owner, ownerToken, name = ORGANIZATION_NAME)
+        val session = keyvaultLogin(owner)
+        val created = createOrganizationCipher(session, org, name = CIPHER_NAME)
+
+        val sync = keyvaultSync(session)
+        val organization = sync.profile.organizations.orEmpty().single()
+        assertEquals(org.id, organization.id)
+        assertEquals(ORGANIZATION_NAME, organization.name)
+        assertEquals(OrganizationUserStatusTypeEntity.Confirmed, organization.status)
+        assertEquals(OrganizationUserTypeEntity.Owner, organization.type)
+        val collection = sync.collections.orEmpty().single { it.organizationId == org.id }
+        assertEquals(org.collectionId, collection.id)
+        val cipher = sync.ciphers.orEmpty().single { it.id == created.id }
+        assertEquals(org.id, cipher.organizationId)
+        assertContains(cipher.collectionIds.orEmpty(), org.collectionId)
+
+        // The organization key is RSA-wrapped; KeyVault unwraps it with the user's private key.
+        val cr = crypto(session, sync)
+        assertContentEquals(org.key, cr.keyring.keyFor(organization.id).encoded)
+        val collectionName = decryptWith(cr, org.id, collection.name).decodeToString()
+        assertEquals(VaultwardenOrganizations.DEFAULT_COLLECTION_NAME, collectionName)
+        assertEquals(CIPHER_NAME, decryptWith(cr, org.id, assertNotNull(cipher.name)).decodeToString())
+    }
+
+    @Test
+    fun `confirmed member decrypts the shared cipher`() = runE2eTest {
+        val owner = accounts.register()
+        val ownerToken = accounts.login(owner).accessToken
+        val org = organizations.createOrganization(owner, ownerToken, name = ORGANIZATION_NAME)
+        val created = createOrganizationCipher(keyvaultLogin(owner), org, name = CIPHER_NAME)
+        val member = accounts.register()
+        organizations.invite(ownerToken, org, member.email)
+        val invited = organizations.membership(ownerToken, org, member.email)
+        assertEquals(Membership.ACCEPTED, invited.status)
+        organizations.confirm(ownerToken, org, invited.id, invited.userId)
+
+        val session = keyvaultLogin(member)
+        val sync = keyvaultSync(session)
+        val organization = sync.profile.organizations.orEmpty().single { it.id == org.id }
+        assertEquals(OrganizationUserStatusTypeEntity.Confirmed, organization.status)
+        assertEquals(OrganizationUserTypeEntity.User, organization.type)
+        val cipher = sync.ciphers.orEmpty().single { it.id == created.id }
+        val name = decryptWith(crypto(session, sync), org.id, assertNotNull(cipher.name)).decodeToString()
+        assertEquals(CIPHER_NAME, name)
+    }
+
+    companion object {
+        private const val ORGANIZATION_NAME = "KeyVault E2E"
+        private const val CIPHER_NAME = "Shared"
+    }
+}
+
+/** Creates a login cipher in [collectionIds] of [org] through KeyVault's API. */
+internal suspend fun VaultwardenFixture.createOrganizationCipher(
+    session: KeyVaultSession,
+    org: TestOrganization,
+    name: String,
+    collectionIds: Set<String> = setOf(org.collectionId),
+): CipherEntity {
+    val token = session.login.accessToken
+    return session.env.api.ciphers.create(
+        httpClient = httpClient,
+        env = session.env,
+        token = token,
+        body = CipherCreateRequest(
+            cipher = loginCipherRequest(
+                key = org.key,
+                encryptedFor = accounts.userId(token),
+                name = name,
+                organizationId = org.id,
+            ),
+            collectionIds = collectionIds,
+        ),
+    )
+}

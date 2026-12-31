@@ -175,7 +175,7 @@ def main() -> int:
     threads = []
     forwarded = []
     adb = ["adb"] + (["-s", args.device] if args.device else [])
-    with tempfile.TemporaryDirectory(prefix="keyguard-mtls-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="keyvault-mtls-") as temporary:
         directory = Path(temporary)
         identities = certificates(directory)
         try:
@@ -201,9 +201,9 @@ def main() -> int:
                     port = f"tcp:{server.server_port}"
                     subprocess.run([*adb, "reverse", port, port], check=True)
                     forwarded.append(port)
-            environment = dict(os.environ, KEYGUARD_MTLS_PORT=str(control.server_port))
-            environment["SIMCTL_CHILD_KEYGUARD_MTLS_PORT"] = str(control.server_port)
-            command.append("-Pkeyguard.mtlsTests=true")
+            environment = dict(os.environ, KEYVAULT_MTLS_PORT=str(control.server_port))
+            environment["SIMCTL_CHILD_KEYVAULT_MTLS_PORT"] = str(control.server_port)
+            command.append("-Pkeyvault.mtlsTests=true")
             if args.android:
                 command.append(f"-Pandroid.testInstrumentationRunnerArguments.mtlsPort={control.server_port}")
                 if args.device:

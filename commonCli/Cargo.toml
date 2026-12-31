@@ -1,17 +1,17 @@
 [package]
-name = "keyguard-cli-protocol"
+name = "keyvault-cli-protocol"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "The wire contract of the keyguard CLI and its agent, and the client side of their transport"
+description = "The wire contract of the keyvault CLI and its agent, and the client side of their transport"
 license-file.workspace = true
 repository.workspace = true
 publish = false
 
 [dependencies]
 anyhow.workspace = true
-keyguard-agent-identity.workspace = true
-keyguard-agent-ipc.workspace = true
+keyvault-agent-identity.workspace = true
+keyvault-agent-ipc.workspace = true
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true
 sha2.workspace = true

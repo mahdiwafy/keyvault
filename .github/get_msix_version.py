@@ -1,7 +1,7 @@
 """Derive the 4-part MSIX package version for a release tag.
 
 The Microsoft Store rejects a package version it has already seen and
-requires the 4th segment to be 0, while Keyguard ships the same semantic
+requires the 4th segment to be 0, while KeyVault ships the same semantic
 version under several release tags. The 3rd segment therefore encodes
 both the patch version and the ordinal of the tag within that version:
 

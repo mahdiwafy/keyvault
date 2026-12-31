@@ -76,7 +76,7 @@ class BouncyCastlePolicyTest(unittest.TestCase):
     def test_cli_resolves_relative_artifacts_against_repository(self) -> None:
         package = self.repository / "package"
         package.mkdir()
-        self.write("package/lib/keyguard_crypto_jni.so", "native bytes")
+        self.write("package/lib/keyvault_crypto_jni.so", "native bytes")
 
         arguments = ["--repository", str(self.repository), "--artifact", "package"]
 

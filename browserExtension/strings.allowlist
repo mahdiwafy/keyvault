@@ -62,7 +62,7 @@ browser_extension_confirm_button
 browser_extension_confirm_code_text
 
 # Vault
-autofill_unlock_keyguard
+autofill_unlock_keyvault
 unlock_button_unlock
 browser_extension_locked_text
 browser_extension_unlock_pending_text
@@ -91,7 +91,7 @@ copy_password
 copy_otp_code
 copy_uri
 copied_value
-autofill_open_keyguard
+autofill_open_keyvault
 autofill_no_matching_logins
 favorite
 one_time_password

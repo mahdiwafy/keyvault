@@ -1,18 +1,18 @@
-import com.artemchep.keyguard.buildplugins.KeyguardTaskNames
-import com.artemchep.keyguard.buildplugins.cargo.detectHostPlatform
-import com.artemchep.keyguard.buildplugins.cargo.dynamicLibraryName
+import com.mahdiwafy.keyvault.buildplugins.KeyVaultTaskNames
+import com.mahdiwafy.keyvault.buildplugins.cargo.detectHostPlatform
+import com.mahdiwafy.keyvault.buildplugins.cargo.dynamicLibraryName
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.cargo-common")
+    id("keyvault.quality")
+    id("keyvault.cargo-common")
 }
 
 val hostPlatform = detectHostPlatform()
-val desktopLibBinaryName = if (hostPlatform.isWindows) "keyguard-lib.dll" else "keyguard-lib"
-val cargoLibraryBinaryName = hostPlatform.dynamicLibraryName("keyguard")
+val desktopLibBinaryName = if (hostPlatform.isWindows) "keyvault-lib.dll" else "keyvault-lib"
+val cargoLibraryBinaryName = hostPlatform.dynamicLibraryName("keyvault")
 
-keyguardCargo {
+keyvaultCargo {
     cargoBinaryName.set(cargoLibraryBinaryName)
     packagedBinaryName.set(desktopLibBinaryName)
-    register(compileTaskName = KeyguardTaskNames.compileNativeUniversal)
+    register(compileTaskName = KeyVaultTaskNames.compileNativeUniversal)
 }

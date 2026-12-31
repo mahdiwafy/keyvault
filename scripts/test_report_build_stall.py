@@ -45,7 +45,7 @@ KOTLIN_DAEMON = (
 )
 GRADLE_CLIENT = (
     "/Users/me/.sdkman/candidates/java/current/bin/java -Xmx64m -Xms64m -Dorg.gradle.appname=gradlew"
-    " -jar /work/keyguard/gradle/wrapper/gradle-wrapper.jar"
+    " -jar /work/keyvault/gradle/wrapper/gradle-wrapper.jar"
     " -Dorg.gradle.daemon.registry.base=/tmp/registry :common:desktopTest --tests Foo -Dorg.gradle.jvmargs=-Xmx8g -q"
 )
 PS_OUTPUT = "\n".join([

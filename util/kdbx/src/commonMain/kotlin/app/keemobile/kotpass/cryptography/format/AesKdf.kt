@@ -2,9 +2,9 @@ package app.keemobile.kotpass.cryptography.format
 
 import app.keemobile.kotpass.errors.CryptoError
 import app.keemobile.kotpass.extensions.clear
-import com.artemchep.keyguard.util.foundation.crypto.KdfLimits
-import com.artemchep.keyguard.util.foundation.crypto.aesEcbNoPaddingTransform
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.KdfLimits
+import com.mahdiwafy.keyvault.util.foundation.crypto.aesEcbNoPaddingTransform
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 
 internal object AesKdf {
     fun transformKey(

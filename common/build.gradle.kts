@@ -1,19 +1,19 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidHostTestCompilation
-import com.artemchep.keyguard.buildplugins.cargo.configureNativeLibraryTests
-import com.artemchep.keyguard.buildplugins.cargo.bundledAppResourcesFrom
-import com.artemchep.keyguard.buildplugins.kotlin.configureComposeIosSwiftRuntime
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedAppleTest
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmMain
-import com.artemchep.keyguard.buildplugins.kotlin.sharedJvmTest
-import com.artemchep.keyguard.buildplugins.testing.benchmarkReport
-import com.artemchep.keyguard.buildplugins.testing.flightRecorder
-import com.artemchep.keyguard.buildplugins.testing.forwardSystemProperties
-import com.artemchep.keyguard.buildplugins.testing.registerJvmBenchmark
+import com.mahdiwafy.keyvault.buildplugins.cargo.configureNativeLibraryTests
+import com.mahdiwafy.keyvault.buildplugins.cargo.bundledAppResourcesFrom
+import com.mahdiwafy.keyvault.buildplugins.kotlin.configureComposeIosSwiftRuntime
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedAppleTest
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmMain
+import com.mahdiwafy.keyvault.buildplugins.kotlin.sharedJvmTest
+import com.mahdiwafy.keyvault.buildplugins.testing.benchmarkReport
+import com.mahdiwafy.keyvault.buildplugins.testing.flightRecorder
+import com.mahdiwafy.keyvault.buildplugins.testing.forwardSystemProperties
+import com.mahdiwafy.keyvault.buildplugins.testing.registerJvmBenchmark
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.BOOLEAN
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.INT
 import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
-import com.artemchep.keyguard.buildplugins.version.keyguardVersionInfo
+import com.mahdiwafy.keyvault.buildplugins.version.keyvaultVersionInfo
 import org.gradle.api.tasks.testing.Test
 import org.gradle.api.file.FileCollection
 import org.gradle.api.tasks.InputFiles
@@ -26,8 +26,8 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
 import java.time.Duration
 
 plugins {
-    id("keyguard.koin")
-    id("keyguard.kotlin-multiplatform-library")
+    id("keyvault.koin")
+    id("keyvault.kotlin-multiplatform-library")
     alias(libs.plugins.kotlin.plugin.parcelize)
     alias(libs.plugins.kotlin.plugin.serialization)
     alias(libs.plugins.ksp)
@@ -35,13 +35,13 @@ plugins {
     alias(libs.plugins.sqldelight)
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.plugin.compose)
-    id("keyguard.resources-common")
-    id("keyguard.native-crypto-consumer")
-    id("keyguard.native-io-consumer")
-    id("keyguard.native-age-consumer")
-    id("keyguard.native-zxcvbn-consumer")
-    id("keyguard.detekt-custom-rules")
-    id("keyguard.crypto-dependency-check")
+    id("keyvault.resources-common")
+    id("keyvault.native-crypto-consumer")
+    id("keyvault.native-io-consumer")
+    id("keyvault.native-age-consumer")
+    id("keyvault.native-zxcvbn-consumer")
+    id("keyvault.detekt-custom-rules")
+    id("keyvault.crypto-dependency-check")
 }
 
 // The Koin plugin finds application roots by scanning sources for its entry-point names,
@@ -71,7 +71,7 @@ detektCustomRules {
 // Obtain the build configuration
 //
 
-val versionInfo = keyguardVersionInfo()
+val versionInfo = keyvaultVersionInfo()
 
 // Bounds a hung test. The whole desktop suite takes 8-10 minutes on a CI runner.
 tasks.withType<Test>().configureEach {
@@ -80,16 +80,16 @@ tasks.withType<Test>().configureEach {
 
 // Real-network tests are explicitly run by scripts/run_mtls_tests.py, which owns
 // the disposable TLS servers. A missing fixture must fail, never silently skip.
-val mtlsTests = providers.gradleProperty("keyguard.mtlsTests").map(String::toBoolean).getOrElse(false)
+val mtlsTests = providers.gradleProperty("keyvault.mtlsTests").map(String::toBoolean).getOrElse(false)
 if (mtlsTests) {
-    val port = providers.environmentVariable("KEYGUARD_MTLS_PORT").get()
+    val port = providers.environmentVariable("KEYVAULT_MTLS_PORT").get()
     tasks.withType<Test>().configureEach {
-        environment("KEYGUARD_MTLS_PORT", port)
+        environment("KEYVAULT_MTLS_PORT", port)
         outputs.upToDateWhen { false }
     }
     tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest>().configureEach {
-        environment("KEYGUARD_MTLS_PORT", port)
-        environment("SIMCTL_CHILD_KEYGUARD_MTLS_PORT", port)
+        environment("KEYVAULT_MTLS_PORT", port)
+        environment("SIMCTL_CHILD_KEYVAULT_MTLS_PORT", port)
         outputs.upToDateWhen { false }
     }
 }
@@ -418,7 +418,7 @@ kotlin {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "com.artemchep.keyguard.res"
+    packageOfResClass = "com.mahdiwafy.keyvault.res"
     generateResClass = always
 }
 
@@ -441,7 +441,7 @@ tasks.configureEach {
 }
 kotlin.compilerOptions.freeCompilerArgs.addAll(
     "-P",
-    "plugin:org.jetbrains.kotlin.parcelize:additionalAnnotation=com.artemchep.keyguard.platform.parcelize.LeParcelize",
+    "plugin:org.jetbrains.kotlin.parcelize:additionalAnnotation=com.mahdiwafy.keyvault.platform.parcelize.LeParcelize",
 )
 kotlin.sourceSets.commonMain {
     kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
@@ -450,31 +450,31 @@ kotlin.sourceSets.commonMain {
 registerJvmBenchmark(
     "editorBenchmark",
     "Measures editor latency, thread allocations, draft persistence and lifecycle retention.",
-    "com.artemchep.keyguard.feature.editor.benchmark.*",
+    "com.mahdiwafy.keyvault.feature.editor.benchmark.*",
 ) {
     forwardSystemProperties(
-        listOf("keyguard.editor.benchmark.warmup", "keyguard.editor.benchmark.samples"),
+        listOf("keyvault.editor.benchmark.warmup", "keyvault.editor.benchmark.samples"),
     )
     benchmarkReport(
-        "keyguard.editor.benchmark.output",
+        "keyvault.editor.benchmark.output",
         layout.buildDirectory.file("reports/editor/benchmark.csv"),
         clearExisting = true,
     )
 }
 
 val vaultSearchBenchmarkProperties = listOf(
-    "keyguard.vault-search.benchmark.warmup-iterations",
-    "keyguard.vault-search.benchmark.measurement-iterations",
+    "keyvault.vault-search.benchmark.warmup-iterations",
+    "keyvault.vault-search.benchmark.measurement-iterations",
 )
 
 registerJvmBenchmark(
     "vaultSearchBenchmark",
     "Runs the vault search JVM benchmark suite from desktopTest.",
-    "com.artemchep.keyguard.feature.home.vault.search.benchmark.*",
+    "com.mahdiwafy.keyvault.feature.home.vault.search.benchmark.*",
 ) {
     forwardSystemProperties(vaultSearchBenchmarkProperties)
     benchmarkReport(
-        "keyguard.vault-search.benchmark.output",
+        "keyvault.vault-search.benchmark.output",
         layout.buildDirectory.file("reports/vault-search/benchmark.csv"),
         clearExisting = true,
     )
@@ -483,11 +483,11 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "vaultSearchProfile",
     "Profiles Vault search CPU and allocation pressure with Java Flight Recorder.",
-    "com.artemchep.keyguard.feature.home.vault.search.benchmark.*",
+    "com.mahdiwafy.keyvault.feature.home.vault.search.benchmark.*",
 ) {
     forwardSystemProperties(vaultSearchBenchmarkProperties)
     benchmarkReport(
-        "keyguard.vault-search.benchmark.output",
+        "keyvault.vault-search.benchmark.output",
         layout.buildDirectory.file("reports/vault-search/profile-benchmark.csv"),
         clearExisting = true,
     )
@@ -497,107 +497,107 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "cipherSnapshotBenchmark",
     "Runs the cipher snapshot loading JVM benchmark suite from desktopTest.",
-    "com.artemchep.keyguard.provider.bitwarden.usecase.benchmark.*",
+    "com.mahdiwafy.keyvault.provider.bitwarden.usecase.benchmark.*",
 )
 registerJvmBenchmark(
     "tldServiceBenchmark",
     "Runs the TLD service JVM benchmark suite from desktopTest.",
-    "com.artemchep.keyguard.common.service.tld.impl.benchmark.*",
+    "com.mahdiwafy.keyvault.common.service.tld.impl.benchmark.*",
 )
 
 val watchtowerBenchmarkProperties = listOf(
-    "keyguard.watchtower.benchmark.case",
-    "keyguard.watchtower.benchmark.corpus-size",
-    "keyguard.watchtower.benchmark.service-count",
-    "keyguard.watchtower.benchmark.warmup-iterations",
-    "keyguard.watchtower.benchmark.measurement-iterations",
+    "keyvault.watchtower.benchmark.case",
+    "keyvault.watchtower.benchmark.corpus-size",
+    "keyvault.watchtower.benchmark.service-count",
+    "keyvault.watchtower.benchmark.warmup-iterations",
+    "keyvault.watchtower.benchmark.measurement-iterations",
 )
 
 tasks.named<Test>("desktopTest") {
-    val stress = providers.environmentVariable("KEYGUARD_WATCHTOWER_STRESS").getOrElse("0")
-    inputs.property("KEYGUARD_WATCHTOWER_STRESS", stress)
-    environment("KEYGUARD_WATCHTOWER_STRESS", stress)
+    val stress = providers.environmentVariable("KEYVAULT_WATCHTOWER_STRESS").getOrElse("0")
+    inputs.property("KEYVAULT_WATCHTOWER_STRESS", stress)
+    environment("KEYVAULT_WATCHTOWER_STRESS", stress)
 
     // The optional interop test also exercises a running relay and the TypeScript client.
-    val relayPort = providers.environmentVariable("KEYGUARD_TEST_RELAY_PORT").orNull
-    inputs.property("KEYGUARD_TEST_RELAY_PORT", relayPort.orEmpty())
+    val relayPort = providers.environmentVariable("KEYVAULT_TEST_RELAY_PORT").orNull
+    inputs.property("KEYVAULT_TEST_RELAY_PORT", relayPort.orEmpty())
     if (relayPort != null) {
-        val receiver = providers.environmentVariable("KEYGUARD_TEST_RECEIVER_UI").getOrElse("")
-        inputs.property("KEYGUARD_TEST_RECEIVER_UI", receiver)
-        environment("KEYGUARD_TEST_RELAY_PORT", relayPort)
-        environment("KEYGUARD_TEST_RECEIVER_UI", receiver)
+        val receiver = providers.environmentVariable("KEYVAULT_TEST_RECEIVER_UI").getOrElse("")
+        inputs.property("KEYVAULT_TEST_RECEIVER_UI", receiver)
+        environment("KEYVAULT_TEST_RELAY_PORT", relayPort)
+        environment("KEYVAULT_TEST_RECEIVER_UI", receiver)
         outputs.upToDateWhen { false }
         outputs.doNotCacheIf("Uses a live relay") { true }
     }
 
     // 1: each native statement snapshot a store takes is compared with a load of its own.
-    val snapshotsVerify = providers.environmentVariable("KEYGUARD_NATIVE_SNAPSHOTS_VERIFY").getOrElse("0")
-    inputs.property("KEYGUARD_NATIVE_SNAPSHOTS_VERIFY", snapshotsVerify)
-    environment("KEYGUARD_NATIVE_SNAPSHOTS_VERIFY", snapshotsVerify)
+    val snapshotsVerify = providers.environmentVariable("KEYVAULT_NATIVE_SNAPSHOTS_VERIFY").getOrElse("0")
+    inputs.property("KEYVAULT_NATIVE_SNAPSHOTS_VERIFY", snapshotsVerify)
+    environment("KEYVAULT_NATIVE_SNAPSHOTS_VERIFY", snapshotsVerify)
 
     // 1: the tests save the screens they draw under build/, for a person to look at.
-    val images = providers.environmentVariable("KEYGUARD_TEST_IMAGES").getOrElse("0")
-    inputs.property("KEYGUARD_TEST_IMAGES", images)
-    environment("KEYGUARD_TEST_IMAGES", images)
+    val images = providers.environmentVariable("KEYVAULT_TEST_IMAGES").getOrElse("0")
+    inputs.property("KEYVAULT_TEST_IMAGES", images)
+    environment("KEYVAULT_TEST_IMAGES", images)
 }
 
 registerJvmBenchmark(
     "watchtowerBenchmark",
     "Benchmarks every Watchtower check on the JVM.",
-    "com.artemchep.keyguard.common.usecase.impl.benchmark.WatchtowerBenchmarkTest",
+    "com.mahdiwafy.keyvault.common.usecase.impl.benchmark.WatchtowerBenchmarkTest",
 ) {
     forwardSystemProperties(watchtowerBenchmarkProperties)
-    benchmarkReport("keyguard.watchtower.benchmark.output", layout.buildDirectory.file("reports/watchtower/benchmark.csv"))
+    benchmarkReport("keyvault.watchtower.benchmark.output", layout.buildDirectory.file("reports/watchtower/benchmark.csv"))
 }
 
 registerJvmBenchmark(
     "watchtowerProfile",
     "Profiles every Watchtower check and writes a Java Flight Recorder capture.",
-    "com.artemchep.keyguard.common.usecase.impl.benchmark.WatchtowerBenchmarkTest",
+    "com.mahdiwafy.keyvault.common.usecase.impl.benchmark.WatchtowerBenchmarkTest",
 ) {
     forwardSystemProperties(watchtowerBenchmarkProperties)
-    benchmarkReport("keyguard.watchtower.benchmark.output", layout.buildDirectory.file("reports/watchtower/profile-benchmark.csv"))
+    benchmarkReport("keyvault.watchtower.benchmark.output", layout.buildDirectory.file("reports/watchtower/profile-benchmark.csv"))
     flightRecorder(layout.buildDirectory.file("reports/watchtower/watchtower-profile.jfr"))
 }
 
 val cipherUrlCheckBenchmarkProperties = listOf(
-    "keyguard.cipher-url-check.benchmark.case",
-    "keyguard.cipher-url-check.benchmark.operation-count",
-    "keyguard.cipher-url-check.benchmark.warmup-iterations",
-    "keyguard.cipher-url-check.benchmark.measurement-iterations",
+    "keyvault.cipher-url-check.benchmark.case",
+    "keyvault.cipher-url-check.benchmark.operation-count",
+    "keyvault.cipher-url-check.benchmark.warmup-iterations",
+    "keyvault.cipher-url-check.benchmark.measurement-iterations",
 )
 
 registerJvmBenchmark(
     "cipherUrlCheckBenchmark",
     "Benchmarks every CipherUrlCheckImpl match mode on diverse JVM inputs.",
-    "com.artemchep.keyguard.common.usecase.impl.benchmark.CipherUrlCheckBenchmarkTest",
+    "com.mahdiwafy.keyvault.common.usecase.impl.benchmark.CipherUrlCheckBenchmarkTest",
 ) {
     forwardSystemProperties(cipherUrlCheckBenchmarkProperties)
-    benchmarkReport("keyguard.cipher-url-check.benchmark.output", layout.buildDirectory.file("reports/cipher-url-check/benchmark.csv"))
+    benchmarkReport("keyvault.cipher-url-check.benchmark.output", layout.buildDirectory.file("reports/cipher-url-check/benchmark.csv"))
 }
 
 registerJvmBenchmark(
     "cipherUrlCheckProfile",
     "Profiles CipherUrlCheckImpl and writes a Java Flight Recorder capture.",
-    "com.artemchep.keyguard.common.usecase.impl.benchmark.CipherUrlCheckBenchmarkTest",
+    "com.mahdiwafy.keyvault.common.usecase.impl.benchmark.CipherUrlCheckBenchmarkTest",
 ) {
     forwardSystemProperties(cipherUrlCheckBenchmarkProperties)
-    benchmarkReport("keyguard.cipher-url-check.benchmark.output", layout.buildDirectory.file("reports/cipher-url-check/profile-benchmark.csv"))
+    benchmarkReport("keyvault.cipher-url-check.benchmark.output", layout.buildDirectory.file("reports/cipher-url-check/profile-benchmark.csv"))
     flightRecorder(layout.buildDirectory.file("reports/cipher-url-check/cipher-url-check-profile.jfr"))
 }
 
-// Not a benchmark: the same isolated JVM task writes the Keyguard export
+// Not a benchmark: the same isolated JVM task writes the KeyVault export
 // of the import corpus, see src/desktopTest/resources/import-corpus/README.md.
 registerJvmBenchmark(
-    "importCorpusKeyguard",
-    "Writes the Keyguard export of the import corpus into the desktopTest resources.",
-    "com.artemchep.keyguard.common.service.imports.corpus.*",
+    "importCorpusKeyVault",
+    "Writes the KeyVault export of the import corpus into the desktopTest resources.",
+    "com.mahdiwafy.keyvault.common.service.imports.corpus.*",
 ) {
     systemProperty(
-        "keyguard.import-corpus.output",
+        "keyvault.import-corpus.output",
         layout.projectDirectory.dir("src/desktopTest/resources/import-corpus").asFile.absolutePath,
     )
-    systemProperty("keyguard.import-corpus.version", libs.versions.appVersionName.get())
+    systemProperty("keyvault.import-corpus.version", libs.versions.appVersionName.get())
 }
 
 // Not a benchmark: makes the native account's fixture again, on purpose
@@ -605,10 +605,10 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "nativeAccountFixture",
     "Writes the native account fixture into the desktopTest resources.",
-    "com.artemchep.keyguard.provider.nativeaccount.NativeAccountFixtureDumpTool",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.NativeAccountFixtureDumpTool",
 ) {
     systemProperty(
-        "keyguard.native-account.fixture.output",
+        "keyvault.native-account.fixture.output",
         layout.projectDirectory.dir("src/desktopTest/resources").asFile.absolutePath,
     )
 }
@@ -616,19 +616,19 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "nativeAccountTimings",
     "Prints how long a native account's save, purge and rebuild hold the vault's lock.",
-    "com.artemchep.keyguard.provider.nativeaccount.NativeAccountTimingsTest",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.NativeAccountTimingsTest",
 ) {
-    systemProperty("keyguard.native-account.timings", "true")
+    systemProperty("keyvault.native-account.timings", "true")
 }
 
 registerJvmBenchmark(
     "nativeNetworkBenchmark",
     "Measures native account progress and traffic during slow and interrupted sessions.",
-    "com.artemchep.keyguard.provider.nativeaccount.network.NativeNetworkBenchmark",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.network.NativeNetworkBenchmark",
 ) {
-    benchmarkReport("keyguard.native-network.report", layout.buildDirectory.file("reports/native-network/windows.csv"))
+    benchmarkReport("keyvault.native-network.report", layout.buildDirectory.file("reports/native-network/windows.csv"))
     forwardSystemProperties(
-        listOf("keyguard.native-network.samples", "keyguard.native-network.seeds", "keyguard.native-network.first-seed"),
+        listOf("keyvault.native-network.samples", "keyvault.native-network.seeds", "keyvault.native-network.first-seed"),
     )
     timeout.set(Duration.ofMinutes(40))
 }
@@ -636,9 +636,9 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "nativeArrivalTimings",
     "Prints how long an arrival of entries from another device holds the vault's lock.",
-    "com.artemchep.keyguard.provider.nativeaccount.sync.NativeArrivalTimingsTest",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.sync.NativeArrivalTimingsTest",
 ) {
-    systemProperty("keyguard.native-account.timings", "true")
+    systemProperty("keyvault.native-account.timings", "true")
     // Two whole first syncs of an account of 40,000 entries, beside the account's making.
     timeout.set(Duration.ofMinutes(25))
 }
@@ -646,9 +646,9 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "nativeShareTimings",
     "Prints how long a host's first hand-over of a collection to a guest's device holds the vault's lock.",
-    "com.artemchep.keyguard.provider.nativeaccount.share.NativeShareTimingsTest",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.share.NativeShareTimingsTest",
 ) {
-    systemProperty("keyguard.native-account.timings", "true")
+    systemProperty("keyvault.native-account.timings", "true")
     // One first sync of a collection of 20,000 entries, beside the account's making.
     timeout.set(Duration.ofMinutes(25))
 }
@@ -656,15 +656,15 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "nativeStatementTimings",
     "Prints how long a host's signing and a guest's taking of each kind of statement hold the vault's lock.",
-    "com.artemchep.keyguard.provider.nativeaccount.share.NativeStatementTimingsTest",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.share.NativeStatementTimingsTest",
 ) {
-    systemProperty("keyguard.native-account.timings", "true")
-    benchmarkReport("keyguard.native-statement.report", layout.buildDirectory.file("reports/native-statement-timings.md"))
+    systemProperty("keyvault.native-account.timings", "true")
+    benchmarkReport("keyvault.native-statement.report", layout.buildDirectory.file("reports/native-statement-timings.md"))
     forwardSystemProperties(
         listOf(
-            "keyguard.native-statement.items",
-            "keyguard.native-statement.entries",
-            "keyguard.native-statement.repeat",
+            "keyvault.native-statement.items",
+            "keyvault.native-statement.entries",
+            "keyvault.native-statement.repeat",
         ),
     )
     // A first sync of a collection of 40,000 entries, beside the account's making, then each kind's rounds.
@@ -674,20 +674,20 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "nativeStatementDelta",
     "Measures what a session sends when two devices' statements differ, over simulated networks.",
-    "com.artemchep.keyguard.provider.nativeaccount.network.NativeStatementDeltaBenchmark",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.network.NativeStatementDeltaBenchmark",
 ) {
-    benchmarkReport("keyguard.native-delta.report", layout.buildDirectory.file("reports/native-statement-delta/sessions.csv"))
+    benchmarkReport("keyvault.native-delta.report", layout.buildDirectory.file("reports/native-statement-delta/sessions.csv"))
     // The roster is the history benchmark's generated account, kept between runs in the same place.
     systemProperty(
-        "keyguard.native-history.cache",
+        "keyvault.native-history.cache",
         layout.buildDirectory.dir("native-history").get().asFile.absolutePath,
     )
     forwardSystemProperties(
         listOf(
-            "keyguard.native-delta.roster",
-            "keyguard.native-delta.accounts",
-            "keyguard.native-delta.profiles",
-            "keyguard.native-delta.histories",
+            "keyvault.native-delta.roster",
+            "keyvault.native-delta.accounts",
+            "keyvault.native-delta.profiles",
+            "keyvault.native-delta.histories",
         ),
     )
     // Each bundle the roster's guest judges loads its whole history of 16 MiB of statements.
@@ -698,35 +698,35 @@ registerJvmBenchmark(
 registerJvmBenchmark(
     "relayForwardBenchmark",
     "Measures relay-forwarded streams against the production relay's limits at several round trips.",
-    "com.artemchep.keyguard.provider.keyguard.transport.RelayForwardBenchmark",
+    "com.mahdiwafy.keyvault.provider.keyvault.transport.RelayForwardBenchmark",
 ) {
-    benchmarkReport("keyguard.relay-forward.report", layout.buildDirectory.file("reports/relay-forward-benchmark.md"))
-    forwardSystemProperties(listOf("keyguard.relay-forward.rtts", "keyguard.relay-forward.mib"))
+    benchmarkReport("keyvault.relay-forward.report", layout.buildDirectory.file("reports/relay-forward-benchmark.md"))
+    forwardSystemProperties(listOf("keyvault.relay-forward.rtts", "keyvault.relay-forward.mib"))
     timeout.set(Duration.ofMinutes(30))
 }
 
 registerJvmBenchmark(
     "nativeHistoryBenchmark",
     "Measures a native account's statements at 16, 64 and 128 MiB, and extrapolates 256 MiB.",
-    "com.artemchep.keyguard.provider.nativeaccount.history.NativeHistoryBenchmarkTest",
+    "com.mahdiwafy.keyvault.provider.nativeaccount.history.NativeHistoryBenchmarkTest",
 ) {
-    systemProperty("keyguard.native-history.benchmark", "true")
+    systemProperty("keyvault.native-history.benchmark", "true")
     // The generated accounts, kept between runs: signing 128 MiB of statements takes minutes.
     systemProperty(
-        "keyguard.native-history.cache",
+        "keyvault.native-history.cache",
         layout.buildDirectory.dir("native-history").get().asFile.absolutePath,
     )
-    benchmarkReport("keyguard.native-history.report", layout.buildDirectory.file("reports/native-history-benchmark.md"))
+    benchmarkReport("keyvault.native-history.report", layout.buildDirectory.file("reports/native-history-benchmark.md"))
     forwardSystemProperties(
         listOf(
-            "keyguard.native-history.sizes",
-            "keyguard.native-history.peers",
-            "keyguard.native-history.install-mib",
+            "keyvault.native-history.sizes",
+            "keyvault.native-history.peers",
+            "keyvault.native-history.install-mib",
             // `mailbox`: the mailbox's rows alone, (h) to (j); `pairing`: the pairing's alone, (e).
-            "keyguard.native-history.only",
-            "keyguard.native-history.leave-minutes",
+            "keyvault.native-history.only",
+            "keyvault.native-history.leave-minutes",
             // Round trips of (e) over the relay, in milliseconds, such as `100,300`.
-            "keyguard.native-history.relay-rtts",
+            "keyvault.native-history.relay-rtts",
         ),
     )
     // A load of 128 MiB of statements is several hundred MiB of heap, and peers load at once.
@@ -754,7 +754,7 @@ fun googleDriveProperty(name: String): String = providers.gradleProperty(name)
     .orEmpty()
 
 buildkonfig {
-    packageName = "com.artemchep.keyguard.build"
+    packageName = "com.mahdiwafy.keyvault.build"
 
     defaultConfigs {
         buildConfigField(STRING, "buildType", BuildType.DEV.name)
@@ -770,7 +770,7 @@ buildkonfig {
         buildConfigField(STRING, "googleDriveDesktopClientSecret", googleDriveProperty("googleDriveDesktopClientSecret"))
         // The iOS client, which the iOS and macOS apps share.
         buildConfigField(STRING, "googleDriveAppleClientId", googleDriveProperty("googleDriveAppleClientId"))
-        // Google's file picker, which opens files that Keyguard did not
+        // Google's file picker, which opens files that KeyVault did not
         // create: a browser key of the Picker API, and the number of the
         // Cloud project of the clients above.
         buildConfigField(STRING, "googleDrivePickerApiKey", googleDriveProperty("googleDrivePickerApiKey"))
@@ -789,21 +789,21 @@ sqldelight {
     val srcDirPrefix = "src/commonMain"
     databases {
         create("Database") {
-            packageName.set("com.artemchep.keyguard.data")
+            packageName.set("com.mahdiwafy.keyvault.data")
             srcDirs.setFrom("$srcDirPrefix/sqldelight")
         }
 
         // This is a database that we use to pull data from to offer autofill suggestions
         // before a user has unlocked the vault.
         create("DatabaseExposed") {
-            packageName.set("com.artemchep.keyguard.dataexposed")
+            packageName.set("com.mahdiwafy.keyvault.dataexposed")
             srcDirs.setFrom("$srcDirPrefix/sqldelightExposed")
         }
 
         // The journal of attachment downloads. It's encrypted with the device
         // key, not the master key, so it opens while the vault is locked.
         create("DatabaseDownload") {
-            packageName.set("com.artemchep.keyguard.datadownload")
+            packageName.set("com.mahdiwafy.keyvault.datadownload")
             srcDirs.setFrom("$srcDirPrefix/sqldelightDownload")
         }
     }
@@ -837,7 +837,7 @@ class AttachmentDragProbeArguments(
     val resources: FileCollection,
 ) : CommandLineArgumentProvider {
     override fun asArguments(): List<String> {
-        val library = resources.singleFile.walkTopDown().single { it.isFile && it.name == "keyguard-lib" }
+        val library = resources.singleFile.walkTopDown().single { it.isFile && it.name == "keyvault-lib" }
         return listOf("-Dcompose.application.resources.dir=${library.parentFile.absolutePath}")
     }
 }
@@ -846,7 +846,7 @@ tasks.register<JavaExec>("attachmentDragMacProbe") {
     description = "Shows the synthetic Compose macOS file-promise drag probe."
     dependsOn(desktopTestCompilation.compileTaskProvider)
     classpath = files(desktopTestCompilation.output.allOutputs, desktopTestCompilation.runtimeDependencyFiles)
-    mainClass.set("com.artemchep.keyguard.feature.dragout.DragOutMacProbeKt")
+    mainClass.set("com.mahdiwafy.keyvault.feature.dragout.DragOutMacProbeKt")
     jvmArgs("-Xcheck:jni")
     jvmArgumentProviders.add(AttachmentDragProbeArguments(attachmentDragProbeResources))
 }
@@ -858,6 +858,6 @@ tasks.register<JavaExec>("renderDesign") {
     description = "Draws composables at several window sizes. Pass their names with --args."
     dependsOn(desktopTestCompilation.compileTaskProvider)
     classpath = files(desktopTestCompilation.output.allOutputs, desktopTestCompilation.runtimeDependencyFiles)
-    mainClass.set("com.artemchep.keyguard.design.RenderDesignKt")
+    mainClass.set("com.mahdiwafy.keyvault.design.RenderDesignKt")
     systemProperty("java.awt.headless", "true")
 }

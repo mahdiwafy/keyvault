@@ -2,7 +2,7 @@ package app.keemobile.kotpass.cryptography
 
 import app.keemobile.kotpass.io.decodeBase64ToArray
 import app.keemobile.kotpass.io.encodeBase64
-import com.artemchep.keyguard.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
 import kotlin.experimental.xor
 
 /**

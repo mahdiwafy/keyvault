@@ -1,6 +1,6 @@
 //! The app shows its own text for each code, so every user-facing failure
 //! must keep its code and the path it names.
-use keyguard_agent_setup::{
+use keyvault_agent_setup::{
     Agent, AgentKind, Conflict, Environment, Request, SetupError, Shell, apply, error_json, plan,
     undo,
 };
@@ -14,7 +14,7 @@ fn fixture() -> (tempfile::TempDir, Environment, Request) {
     let env = support::environment(dir.path(), "PowerShell/profile.ps1");
     let request = Request {
         agent: Agent::Gpg {
-            home: env.home.join("Keyguard/gnupg"),
+            home: env.home.join("KeyVault/gnupg"),
         },
         shells: vec![Shell::Zsh],
         launcher: None,
@@ -41,7 +41,7 @@ fn changed_files_require_a_fresh_review() {
 fn a_running_setup_reports_busy() {
     let (_dir, env, request) = fixture();
     let reviewed = plan(&env, request).unwrap();
-    let state = env.home.join(".keyguard/agent-setup");
+    let state = env.home.join(".keyvault/agent-setup");
     fs::create_dir_all(&state).unwrap();
     let lock = fs::File::create(state.join("lock")).unwrap();
     lock.try_lock().unwrap();
@@ -57,7 +57,7 @@ fn unsafe_files_and_inconsistent_markers_name_the_file() {
         code(plan(&env, request.clone()).unwrap_err()),
         SetupError::UnsafeFile { path: path.clone() }
     );
-    let begin = "# Begin Keyguard gpg agent setup\n";
+    let begin = "# Begin KeyVault gpg agent setup\n";
     fs::write(&path, begin.repeat(2)).unwrap();
     assert_eq!(
         code(plan(&env, request).unwrap_err()),

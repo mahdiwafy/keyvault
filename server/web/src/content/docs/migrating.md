@@ -1,6 +1,6 @@
 ---
 title: Import from another password manager
-description: "Move your passwords into Keyguard from an export file, through Credential Exchange, or through a Bitwarden account."
+description: "Move your passwords into KeyVault from an export file, through Credential Exchange, or through a Bitwarden account."
 section: backup
 type: how-to
 order: 10
@@ -8,7 +8,7 @@ platforms: all
 related: [bitwarden/self-hosted, keepass, credential-exchange, totp, export]
 ---
 
-To move your items into Keyguard, import your old password manager's export
+To move your items into KeyVault, import your old password manager's export
 file into one of your accounts.
 
 ### Before you begin
@@ -20,7 +20,7 @@ file into one of your accounts.
 
 ## Export from your old password manager
 
-| App | Where to export | Format in Keyguard |
+| App | Where to export | Format in KeyVault |
 | --- | --- | --- |
 | Chrome, Edge, Brave, Opera, Vivaldi | **Export passwords** in the browser's password settings | Chrome |
 | Firefox | **Export passwords** in the menu of the **Passwords** page | Firefox |
@@ -32,25 +32,25 @@ file into one of your accounts.
 | Enpass | **File > Export**, format **.json** | Enpass |
 | KeePass, KeePassXC, KeePassDX, Strongbox | The `.kdbx` file | KeePass |
 | Keeper | **Export**, format **CSV** | Keeper |
-| Keyguard | [Export your vault](/docs/export/) | Keyguard |
-| Keyguard backup | [Automatic backups](/docs/backups/#recover-data-from-a-backup) | Keyguard backup |
+| KeyVault | [Export your vault](/docs/export/) | KeyVault |
+| KeyVault backup | [Automatic backups](/docs/backups/#recover-data-from-a-backup) | KeyVault backup |
 | LastPass | **Export** in the advanced account options | LastPass |
 | NordPass | **Export Items** in the settings | NordPass |
 | pass, gopass | [Import a pass store](#import-a-pass-store) | pass |
 | Proton Pass | **Export** in the settings, as **ZIP** or **CSV**, not **PGP-encrypted** | Proton Pass |
 
 Dashlane, Proton Pass and 1Password 1PUX archives must be unencrypted.
-Keyguard exports and backups, and Bitwarden password-protected JSON exports,
+KeyVault exports and backups, and Bitwarden password-protected JSON exports,
 support password entry during import.
 
 Unencrypted exports hold your passwords in plain text. Delete them after the import.
 
-Keyguard imports attachments from Keyguard exports and backups, KeePass
+KeyVault imports attachments from KeyVault exports and backups, KeePass
 databases and 1Password 1PUX files. The review counts skipped attachments.
 
 Archived items stay archived, and items in the trash return to the trash.
 
-A Keyguard export or backup also brings GPG keys and environments. An
+A KeyVault export or backup also brings GPG keys and environments. An
 environment's references to other items are unset; set them again after the
 import.
 
@@ -62,15 +62,15 @@ import.
 3. Select the export file.
 4. If the file is password-protected, enter its password or key file.
 5. Review the items. All items are selected; clear the ones you don't want.
-6. Select **Import**. Keyguard saves the selected items, and the folders they
+6. Select **Import**. KeyVault saves the selected items, and the folders they
    need, to the account.
 
-Keyguard doesn't remove duplicates. Importing the same file twice creates two
+KeyVault doesn't remove duplicates. Importing the same file twice creates two
 copies of every item and folder.
 
 ## Import a pass store
 
-Keyguard decrypts pass and gopass entries with the GPG keys in your vault.
+KeyVault decrypts pass and gopass entries with the GPG keys in your vault.
 
 1. Add the private key the store is encrypted for as a **GPG Key** item, as
    [GPG keys](/docs/gpg-keys/) describes.
@@ -87,15 +87,15 @@ Keyguard decrypts pass and gopass entries with the GPG keys in your vault.
 Line 1 of an entry becomes the password. Lines such as `login:`, `url:` and
 `otpauth://` fill in the username, websites and one-time password. Other lines
 become notes. Passkeys from gopass, Android Password Store and Passless become
-passkeys of a login. Keyguard imports P-256 passkeys from all three apps.
+passkeys of a login. KeyVault imports P-256 passkeys from all three apps.
 For gopass entries, it also accepts P-384, ML-DSA-44 and ML-DSA-65 keys.
-ML-DSA keys must include a seed. Keyguard checks any expanded key against
+ML-DSA keys must include a seed. KeyVault checks any expanded key against
 the seed and stores only the seed.
 
-The review shows which entries, gopass files and passkeys Keyguard skips.
-Keyguard skips entries no vault key can decrypt and passkeys with unsupported
+The review shows which entries, gopass files and passkeys KeyVault skips.
+KeyVault skips entries no vault key can decrypt and passkeys with unsupported
 keys, including keys held by a TPM. See
-[How Keyguard handles passkeys](/docs/passkeys/#how-keyguard-handles-passkeys).
+[How KeyVault handles passkeys](/docs/passkeys/#how-keyvault-handles-passkeys).
 
 ## Import from another Android app
 
@@ -120,13 +120,13 @@ The Bitwarden web vault reads the export formats of most password managers.
 3. Select **Tools > Import data**.
 4. Select your old password manager's format.
 5. Import the exported file.
-6. In Keyguard, sync the account. The items appear in your vault.
+6. In KeyVault, sync the account. The items appear in your vault.
 
 ## Switch from the official Bitwarden apps
 
-In Keyguard, sign in to the same account and server. Your vault syncs, and
-Keyguard runs side by side with the official apps.
+In KeyVault, sign in to the same account and server. Your vault syncs, and
+KeyVault runs side by side with the official apps.
 
 ## Verify
 
-In Keyguard, search for one of the imported items. It appears in the results.
+In KeyVault, search for one of the imported items. It appears in the results.

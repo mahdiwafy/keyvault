@@ -3,7 +3,7 @@
 
 /// Generated protobuf messages of `caller.proto` and `agent.proto`.
 pub mod proto {
-    include!(concat!(env!("OUT_DIR"), "/keyguard.agent.rs"));
+    include!(concat!(env!("OUT_DIR"), "/keyvault.agent.rs"));
 }
 
 pub use proto::*;

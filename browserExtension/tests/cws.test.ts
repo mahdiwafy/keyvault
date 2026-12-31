@@ -17,7 +17,7 @@ import {
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const PEM = privateKey.export({ type: "pkcs8", format: "pem" }) as string;
-const ACCOUNT: CwsServiceAccount = { email: "release@keyguard.iam.gserviceaccount.com", privateKey: PEM };
+const ACCOUNT: CwsServiceAccount = { email: "release@keyvault.iam.gserviceaccount.com", privateKey: PEM };
 const ITEM: CwsItem = { publisherId: "publisher-1", extensionId: "pbgoonibllaljhcpadklliddccmhdehh" };
 const NAME = "publishers/publisher-1/items/pbgoonibllaljhcpadklliddccmhdehh";
 const TOKEN = "ya29.test-access-token";
@@ -188,8 +188,8 @@ describe("cwsVersionStatus", () => {
 });
 
 describe("cwsSubmit", () => {
-  const ZIP = { fileName: "keyguard-3.10.0-chrome.zip", bytes: new Uint8Array([0x50, 0x4b, 0x03, 0x04]) };
-  const CRX = { fileName: "keyguard-3.10.0-chrome.crx", bytes: new Uint8Array([0x43, 0x72, 0x32, 0x34]) };
+  const ZIP = { fileName: "keyvault-3.10.0-chrome.zip", bytes: new Uint8Array([0x50, 0x4b, 0x03, 0x04]) };
+  const CRX = { fileName: "keyvault-3.10.0-chrome.crx", bytes: new Uint8Array([0x43, 0x72, 0x32, 0x34]) };
   const options = { pollIntervalMs: 0 };
 
   function uploaded(uploadState: string): Response {
@@ -226,7 +226,7 @@ describe("cwsSubmit", () => {
     await cwsSubmit(ITEM, TOKEN, CRX, { ...options, fetchFn });
     const { headers, body } = requests[0]!;
     expect(headers.get("X-Goog-Upload-Protocol")).toBe("raw");
-    expect(headers.get("X-Goog-Upload-File-Name")).toBe("keyguard-3.10.0-chrome.crx");
+    expect(headers.get("X-Goog-Upload-File-Name")).toBe("keyvault-3.10.0-chrome.crx");
     expect(headers.has("Content-Type")).toBe(false);
     expect(body).toBe(CRX.bytes);
   });
@@ -270,7 +270,7 @@ describe("cwsSubmit", () => {
   it("gives up on an upload that takes too long", async () => {
     const { fetchFn, requests } = fakeFetch(uploaded("IN_PROGRESS"));
     await expect(cwsSubmit(ITEM, TOKEN, ZIP, { fetchFn, pollIntervalMs: 0, uploadTimeoutMs: 0 })).rejects.toThrow(
-      "The Chrome Web Store still processes keyguard-3.10.0-chrome.zip after 0 s",
+      "The Chrome Web Store still processes keyvault-3.10.0-chrome.zip after 0 s",
     );
     expect(requests).toHaveLength(1);
   });
@@ -281,7 +281,7 @@ describe("cwsSubmit", () => {
       json(200, { name: NAME, lastAsyncUploadState: "FAILED" }),
     );
     await expect(cwsSubmit(ITEM, TOKEN, ZIP, { ...options, fetchFn })).rejects.toThrow(
-      "The Chrome Web Store didn't take keyguard-3.10.0-chrome.zip: the upload state is FAILED. Upload the package in the Developer Dashboard to see why the store refused it.",
+      "The Chrome Web Store didn't take keyvault-3.10.0-chrome.zip: the upload state is FAILED. Upload the package in the Developer Dashboard to see why the store refused it.",
     );
     expect(requests).toHaveLength(2);
   });
@@ -292,7 +292,7 @@ describe("cwsSubmit", () => {
     expect(error).toBeInstanceOf(CwsError);
     expect((error as CwsError).status).toBe(400);
     expect((error as CwsError).message).toBe(
-      "The Chrome Web Store's upload of keyguard-3.10.0-chrome.zip: HTTP 400, The version must be greater than 3.10.0.",
+      "The Chrome Web Store's upload of keyvault-3.10.0-chrome.zip: HTTP 400, The version must be greater than 3.10.0.",
     );
   });
 

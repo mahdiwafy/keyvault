@@ -60,7 +60,7 @@ def prepare(files):
     wrong_ca = directory / "untrusted-ca.pem"
     wrong_key = directory / "untrusted-ca.key"
     openssl("req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2",
-            "-subj", "/CN=Keyguard E2E Untrusted CA", "-keyout", wrong_key,
+            "-subj", "/CN=KeyVault E2E Untrusted CA", "-keyout", wrong_key,
             "-out", wrong_ca, "-addext", "basicConstraints=critical,CA:TRUE",
             "-addext", "keyUsage=critical,keyCertSign,cRLSign")
     wrong_key.chmod(0o600)

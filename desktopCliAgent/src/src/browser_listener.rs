@@ -334,7 +334,7 @@ mod tests {
 
     #[tokio::test]
     async fn a_report_that_the_app_did_not_answer_is_sent_again() {
-        use keyguard_agent_ipc::launch::{AUTH_TOKEN_LEN, AuthToken};
+        use keyvault_agent_ipc::launch::{AUTH_TOKEN_LEN, AuthToken};
         let directory = tempfile::tempdir().unwrap();
         let app = AppClient {
             socket: directory.path().join("missing.sock"),

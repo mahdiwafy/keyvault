@@ -9,7 +9,7 @@ related: [gpg-keys, gpg-agent, generator]
 ---
 
 **GPG tools** encrypts, decrypts, signs and verifies text or files with the GPG
-keys in your vault. It works inside Keyguard, so you don't need GnuPG. It
+keys in your vault. It works inside KeyVault, so you don't need GnuPG. It
 appears in the navigation once your vault has a **GPG Key** item.
 
 ### Before you begin
@@ -39,9 +39,9 @@ recipient needs a key that can encrypt.
 1. Open **GPG tools** and select **Decrypt**.
 2. Paste the message into **Encrypted message**, or select **File** and choose
    the input file.
-3. Select **Run**. Keyguard shows the decrypted result.
+3. Select **Run**. KeyVault shows the decrypted result.
 
-Keyguard tries your stored private keys automatically and skips keys it
+KeyVault tries your stored private keys automatically and skips keys it
 identifies as signing-only. Expired and revoked private keys can still
 decrypt old messages.
 

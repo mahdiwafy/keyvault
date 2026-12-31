@@ -6,17 +6,17 @@ use super::ChallengeStatus;
 
 /// polkit action that gates the unlock. Must match the `id` inside the
 /// policy file.
-pub(crate) const ACTION_ID: &str = "com.artemchep.keyguard.unlock";
+pub(crate) const ACTION_ID: &str = "com.mahdiwafy.keyvault.unlock";
 
 /// `org.freedesktop.PolicyKit1.CheckAuthorizationFlags.AllowUserInteraction`.
 pub(crate) const FLAG_ALLOW_USER_INTERACTION: u32 = 1;
 
 /// Host location polkitd reads action descriptions from.
-pub(crate) const POLICY_PATH: &str = "/usr/share/polkit-1/actions/com.artemchep.keyguard.policy";
+pub(crate) const POLICY_PATH: &str = "/usr/share/polkit-1/actions/com.mahdiwafy.keyvault.policy";
 
 /// Single source of truth for the policy; Gradle ships the same file inside
 /// the Linux distribution.
-pub(crate) const POLICY_XML: &str = include_str!("linux/com.artemchep.keyguard.policy");
+pub(crate) const POLICY_XML: &str = include_str!("linux/com.mahdiwafy.keyvault.policy");
 
 /// Shell snippet run through `pkexec` to install [POLICY_XML], which is
 /// supplied on stdin. The temporary file + rename keeps polkitd's inotify
@@ -24,10 +24,10 @@ pub(crate) const POLICY_XML: &str = include_str!("linux/com.artemchep.keyguard.p
 pub(crate) const INSTALL_POLICY_SCRIPT: &str = concat!(
     "set -e; ",
     "d=/usr/share/polkit-1/actions; ",
-    "t=$(mktemp \"$d/.com.artemchep.keyguard.XXXXXX\"); ",
+    "t=$(mktemp \"$d/.com.mahdiwafy.keyvault.XXXXXX\"); ",
     "cat >\"$t\"; ",
     "chmod 0644 \"$t\"; ",
-    "mv -f \"$t\" \"$d/com.artemchep.keyguard.policy\"",
+    "mv -f \"$t\" \"$d/com.mahdiwafy.keyvault.policy\"",
 );
 
 /// Detail key polkit sets when the user dismissed the authentication dialog.
@@ -194,7 +194,7 @@ mod tests {
     fn unregistered_action_error_is_policy_not_installed() {
         let (status, _) = classify_method_error(
             "org.freedesktop.PolicyKit1.Error.Failed",
-            Some("Action com.artemchep.keyguard.unlock is not registered"),
+            Some("Action com.mahdiwafy.keyvault.unlock is not registered"),
         );
         assert_eq!(status, ChallengeStatus::PolicyNotInstalled);
     }
@@ -226,7 +226,7 @@ mod tests {
         for (name, message) in [
             (
                 "org.freedesktop.PolicyKit1.Error.Failed",
-                Some("Action com.artemchep.keyguard.unlock is not registered"),
+                Some("Action com.mahdiwafy.keyvault.unlock is not registered"),
             ),
             ("org.freedesktop.PolicyKit1.Error.Failed", None),
             (

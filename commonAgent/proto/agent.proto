@@ -3,7 +3,7 @@ syntax = "proto3";
 // Handshake and error messages shared by the SSH, GPG and CLI agent IPC
 // protocols. Each agent keeps its own envelope; these field numbers and enum
 // values are what the wire carries.
-package keyguard.agent;
+package keyvault.agent;
 
 // The first request of every private connection.
 message AuthenticateRequest {

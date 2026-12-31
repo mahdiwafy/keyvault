@@ -1,4 +1,4 @@
-//! Reviewable, reversible configuration of clients of Keyguard's agents.
+//! Reviewable, reversible configuration of clients of KeyVault's agents.
 //!
 //! Discovery reads configuration as data. It runs only Zsh's zshenv files, as
 //! any Zsh script does, to find ZDOTDIR. It never sources a shell profile,
@@ -79,7 +79,7 @@ pub enum Agent {
     Ssh {
         socket: String,
         host: Option<String>,
-        /// Keyguard's generated SSH config for bookmarked hosts, included before other settings.
+        /// KeyVault's generated SSH config for bookmarked hosts, included before other settings.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         include: Option<PathBuf>,
     },
@@ -169,7 +169,7 @@ impl Environment {
     }
 
     pub(crate) fn state_dir(&self) -> PathBuf {
-        self.home.join(".keyguard/agent-setup")
+        self.home.join(".keyvault/agent-setup")
     }
 }
 
@@ -181,7 +181,7 @@ pub struct Edit {
     pub after: Option<String>,
 }
 
-/// A line that names the setting and can take precedence over Keyguard's
+/// A line that names the setting and can take precedence over KeyVault's
 /// block. Its value is never interpreted; the user reviews it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Override {
@@ -198,9 +198,9 @@ pub enum Conflict {
     Zdotdir { path: PathBuf },
     /// A compiled copy dated now or later, which Zsh loads instead of the edited file.
     CompiledStartup { path: PathBuf },
-    /// Keyguard's block changed since it was applied, so undo cannot remove it.
+    /// KeyVault's block changed since it was applied, so undo cannot remove it.
     ChangedBlock { path: PathBuf },
-    /// Keyguard's block has no undo record, e.g. in dotfiles from another computer.
+    /// KeyVault's block has no undo record, e.g. in dotfiles from another computer.
     UnrecordedBlock { path: PathBuf },
 }
 
@@ -219,12 +219,12 @@ impl std::fmt::Display for Conflict {
             ),
             Self::ChangedBlock { path } => write!(
                 f,
-                "Keyguard's block was changed in {}; remove it manually or restore the recorded block",
+                "KeyVault's block was changed in {}; remove it manually or restore the recorded block",
                 path.display()
             ),
             Self::UnrecordedBlock { path } => write!(
                 f,
-                "Keyguard's block in {} has no undo record; remove it manually",
+                "KeyVault's block in {} has no undo record; remove it manually",
                 path.display()
             ),
         }
@@ -244,12 +244,12 @@ pub enum SetupError {
     UnsafeFile {
         path: PathBuf,
     },
-    /// Keyguard's markers or undo record for this file are inconsistent.
+    /// KeyVault's markers or undo record for this file are inconsistent.
     ManagedBlock {
         path: PathBuf,
     },
     NoPowershell,
-    /// The plan comes from another version of Keyguard.
+    /// The plan comes from another version of KeyVault.
     UpdateRequired,
 }
 
@@ -261,14 +261,14 @@ impl std::fmt::Display for SetupError {
             Self::UnsafeFile { path } => write!(f, "cannot safely edit {}", path.display()),
             Self::ManagedBlock { path } => write!(
                 f,
-                "Keyguard's settings in {} do not match its records",
+                "KeyVault's settings in {} do not match its records",
                 path.display()
             ),
             Self::NoPowershell => write!(
                 f,
                 "could not locate a PowerShell profile; install PowerShell or configure it manually"
             ),
-            Self::UpdateRequired => write!(f, "unsupported setup plan version; update Keyguard"),
+            Self::UpdateRequired => write!(f, "unsupported setup plan version; update KeyVault"),
         }
     }
 }

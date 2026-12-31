@@ -6,7 +6,7 @@ use crate::{
     status,
 };
 use anyhow::Result;
-use keyguard_cli_protocol::{
+use keyvault_cli_protocol::{
     browser::{BrowserRequest, Channel, Status},
     frame::{read_browser_frame, read_frame, write_browser_frame, write_frame},
     public::PublicFrameRef,
@@ -43,7 +43,7 @@ pub(crate) struct Host {
     /// sandbox, which the host tries first.
     pub(crate) copy_socket: Option<CopySocket>,
     /// The CLI agent's socket, tried after `copy_socket`, if any. Without
-    /// one, the host finds it as the CLI does: `KEYGUARD_CLI_SOCKET`, then
+    /// one, the host finds it as the CLI does: `KEYVAULT_CLI_SOCKET`, then
     /// the platform's default.
     pub(crate) socket: Option<PathBuf>,
     /// The wait before the next attempt to connect.
@@ -157,7 +157,7 @@ async fn connect(host: &Host, tried: &mut Vec<PathBuf>) -> Option<BoxStream> {
             tokio::time::sleep(Duration::from_millis(250)).await;
         }
         // The sandbox may reach the CLI agent's socket instead, as when the
-        // user shares it with the browser or sets `KEYGUARD_CLI_SOCKET`. On
+        // user shares it with the browser or sets `KEYVAULT_CLI_SOCKET`. On
         // Linux, the CLI's lookup can't tell the channels apart, so only the
         // release channel's copy tries it.
         if copy.channel != Channel::Production {
@@ -342,7 +342,7 @@ mod tests {
     use super::*;
     use crate::native::MAX_INCOMING;
     use base64::{Engine, engine::general_purpose::STANDARD};
-    use keyguard_cli_protocol::frame::BROWSER_MAX_FRAME;
+    use keyvault_cli_protocol::frame::BROWSER_MAX_FRAME;
     use serde_json::{Value, json};
     use std::{
         io,

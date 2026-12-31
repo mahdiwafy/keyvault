@@ -9,21 +9,21 @@ related: [gpg-agent, generator, item-extras, watchtower, git-signing]
 ---
 
 A **GPG Key** item holds an OpenPGP certificate and, optionally, its private
-key. This page lists what Keyguard reads from a key, what you can do with it,
-and how Keyguard uses keyservers.
+key. This page lists what KeyVault reads from a key, what you can do with it,
+and how KeyVault uses keyservers.
 
 ## Storage
 
 - On a Bitwarden server, a GPG key item is a secure note with custom fields.
   [Custom field conventions](/docs/item-extras/) lists them.
-- Keyguard stores an imported private key without its passphrase. It asks for
+- KeyVault stores an imported private key without its passphrase. It asks for
   the passphrase during import, and again for each subkey that has its own
   passphrase. From then on, the vault's encryption protects the key.
 
 ## Certificate versions
 
 An OpenPGP certificate is a primary key with its subkeys, user IDs and
-metadata, bound by self-signatures. Keyguard supports two versions.
+metadata, bound by self-signatures. KeyVault supports two versions.
 
 | Version | Standard | User IDs |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ metadata, bound by self-signatures. Keyguard supports two versions.
 
 ## Identifiers
 
-| Identifier | What it is | Format in Keyguard |
+| Identifier | What it is | Format in KeyVault |
 | --- | --- | --- |
 | **Fingerprint** | Hash over the public key material and creation time; identifies the whole certificate | 40 hex digits for v4, 64 for v6; upper-case, grouped in fours |
 | **Key ID** | The low 64 bits of a v4 fingerprint, or the high 64 bits of a v6 fingerprint | 16 upper-case hex digits |
@@ -40,7 +40,7 @@ metadata, bound by self-signatures. Keyguard supports two versions.
 
 ## Capabilities
 
-Keyguard reads the OpenPGP key flags of the primary key and every subkey. An
+KeyVault reads the OpenPGP key flags of the primary key and every subkey. An
 item shows what the certificate as a whole can do.
 
 | Capability | Meaning |
@@ -50,10 +50,10 @@ item shows what the certificate as a whole can do.
 
 ## Key details
 
-| Data | What Keyguard reads |
+| Data | What KeyVault reads |
 | --- | --- |
 | Primary key and subkeys | Fingerprint, keygrip, key ID, algorithm, bit strength, capabilities, revocation state and expiration date |
-| User IDs | The `Name (comment) <email>` form. Keyguard shows the email addresses, and also reads bare-email user IDs. |
+| User IDs | The `Name (comment) <email>` form. KeyVault shows the email addresses, and also reads bare-email user IDs. |
 | Dates | Creation and expiration, from the key's self-signature |
 | Revocation | Revoked keys and subkeys are marked as revoked |
 
@@ -74,13 +74,13 @@ A key from `gpg --export-secret-subkeys` has no primary private key, so these ed
 
 Select **Name and email** or **Exact User ID** to choose the input format.
 Revoked identities remain under **Identity history**.
-If a signature's timestamp blocks an edit, Keyguard shows when to retry. Check your devices' clocks, then select **Retry** after that time.
+If a signature's timestamp blocks an edit, KeyVault shows when to retry. Check your devices' clocks, then select **Retry** after that time.
 
 After an edit, save the item, then upload or redistribute its public key. Cancelling the item editor discards the changes.
 
 ## Algorithms
 
-Keyguard recognizes these public-key algorithms by their OpenPGP algorithm IDs.
+KeyVault recognizes these public-key algorithms by their OpenPGP algorithm IDs.
 
 | Algorithm | Notes |
 | --- | --- |
@@ -93,15 +93,15 @@ Keyguard recognizes these public-key algorithms by their OpenPGP algorithm IDs.
 | X25519, X448 | RFC 9580 native encryption |
 | Ed448 | RFC 9580 native signing |
 | ML-DSA-65+Ed25519, ML-DSA-87+Ed448 | RFC 9980 post-quantum signing |
-| SLH-DSA-SHAKE-128s, SLH-DSA-SHAKE-128f, SLH-DSA-SHAKE-256s | RFC 9980 post-quantum signing; Keyguard verifies but doesn't sign |
+| SLH-DSA-SHAKE-128s, SLH-DSA-SHAKE-128f, SLH-DSA-SHAKE-256s | RFC 9980 post-quantum signing; KeyVault verifies but doesn't sign |
 | ML-KEM-768+X25519, ML-KEM-1024+X448 | RFC 9980 post-quantum encryption |
 
-Keyguard shows any other algorithm generically. GnuPG's Kyber keys (algorithm
+KeyVault shows any other algorithm generically. GnuPG's Kyber keys (algorithm
 ID 8) are not supported. Post-quantum keys work in compatible Android apps,
 in [GPG tools](/docs/gpg-tools/) and when you
 [import a pass store](/docs/migrating/#import-a-pass-store).
 They have no keygrip, so GnuPG on desktop and in Termux can't use them
-through Keyguard's [GPG agent](/docs/gpg-agent/).
+through KeyVault's [GPG agent](/docs/gpg-agent/).
 
 ## Import
 
@@ -111,7 +111,7 @@ instead, use the [Generator](/docs/generator/).
 | Input | Result |
 | --- | --- |
 | Public key | Stored as a certificate |
-| Private key | Stored with its certificate. For a passphrase-protected key, Keyguard asks for the passphrase and reports a wrong one. If a subkey has its own passphrase, Keyguard asks for it next. |
+| Private key | Stored with its certificate. For a passphrase-protected key, KeyVault asks for the passphrase and reports a wrong one. If a subkey has its own passphrase, KeyVault asks for it next. |
 | The certificate already in the item | Merged. Existing secret material, certifications and revocations stay. |
 | A different certificate, or malformed data | Rejected. The item doesn't change. |
 | More than one key in a file | Rejected. Import the keys one at a time. |
@@ -131,13 +131,13 @@ instead, use the [Generator](/docs/generator/).
 
 ## Tools
 
-To encrypt, decrypt, sign or verify with these keys inside Keyguard, see
+To encrypt, decrypt, sign or verify with these keys inside KeyVault, see
 [GPG tools](/docs/gpg-tools/). To use them from GnuPG or Android apps, see
 [GPG agent](/docs/gpg-agent/).
 
 ## Keyservers
 
-Keyguard can look up and publish public keys on a keyserver. **Keyserver** and
+KeyVault can look up and publish public keys on a keyserver. **Keyserver** and
 **Keyserver protocol** in **Settings > Developer > GPG agent** choose the
 server.
 
@@ -151,8 +151,8 @@ HKP keyservers return v6 keys through the HKP v2 API, which older keyservers
 lack. A refresh skips v6 keys that the keyserver cannot store.
 
 keys.openpgp.org serves keys by fingerprint, and shares an email identity only
-after its owner confirms it. Keyguard queries VKS by fingerprint, long key ID
-or email. VKS has no free-text search, so Keyguard sends free-text queries to
+after its owner confirms it. KeyVault queries VKS by fingerprint, long key ID
+or email. VKS has no free-text search, so KeyVault sends free-text queries to
 `https://keyserver.ubuntu.com` over HKP. Short key IDs are not supported because
 they are not unique. VKS rate-limits email lookups.
 

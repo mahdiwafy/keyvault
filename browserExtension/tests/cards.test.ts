@@ -182,7 +182,7 @@ describe("payment fields", () => {
   });
 
   it("rejects changed, covered, ignored and duplicate destinations", async () => {
-    const doc = checkout(`<input id="num" autocomplete="cc-number"><input data-keyguard-ignore autocomplete="cc-number">
+    const doc = checkout(`<input id="num" autocomplete="cc-number"><input data-keyvault-ignore autocomplete="cc-number">
     <input style="opacity:0" autocomplete="cc-csc">`);
     const group = doc.report(null)!.groups[0]!;
     expect(Object.keys(group.fields)).toEqual(["number"]);

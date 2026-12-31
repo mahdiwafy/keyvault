@@ -1,16 +1,16 @@
-import com.artemchep.keyguard.buildplugins.KeyguardTaskNames
-import com.artemchep.keyguard.buildplugins.cargo.binaryName
-import com.artemchep.keyguard.buildplugins.cargo.detectHostPlatform
+import com.mahdiwafy.keyvault.buildplugins.KeyVaultTaskNames
+import com.mahdiwafy.keyvault.buildplugins.cargo.binaryName
+import com.mahdiwafy.keyvault.buildplugins.cargo.detectHostPlatform
 
 plugins {
-    id("keyguard.quality")
-    id("keyguard.cargo-common")
+    id("keyvault.quality")
+    id("keyvault.cargo-common")
 }
 
 val hostPlatform = detectHostPlatform()
 
-keyguardCargo {
-    cargoBinaryName.set(hostPlatform.binaryName("keyguard-cli-agent"))
-    cargoPackage.set("keyguard-cli-agent")
-    register(compileTaskName = KeyguardTaskNames.compileCliAgentUniversal)
+keyvaultCargo {
+    cargoBinaryName.set(hostPlatform.binaryName("keyvault-cli-agent"))
+    cargoPackage.set("keyvault-cli-agent")
+    register(compileTaskName = KeyVaultTaskNames.compileCliAgentUniversal)
 }

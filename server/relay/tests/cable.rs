@@ -6,8 +6,8 @@ use std::time::Duration;
 
 use common::*;
 use futures_util::{SinkExt, StreamExt};
-use keyguard_relay::config::Timeouts;
-use keyguard_relay::{Config, MAX_FRAME_BYTES};
+use keyvault_relay::config::Timeouts;
+use keyvault_relay::{Config, MAX_FRAME_BYTES};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::time::{Instant, advance, pause, timeout};
@@ -138,15 +138,15 @@ async fn public_tunnel_on_private_sync_forwards_binary_messages_and_closes_clean
     _ = browser.flush().await;
     assert_eq!(expect_closed(&mut android).await, Some(1000));
     relay
-        .wait_for_metric("keyguard_relay_cable_connections", 0.0)
+        .wait_for_metric("keyvault_relay_cable_connections", 0.0)
         .await;
     let metrics = relay.metrics().await;
     assert_eq!(
-        metrics.metric("keyguard_relay_cable_bytes_total"),
+        metrics.metric("keyvault_relay_cable_bytes_total"),
         (MAX_FRAME_BYTES + 3) as f64
     );
-    assert_eq!(metrics.metric("keyguard_relay_cable_pairs_total"), 1.0);
-    assert_eq!(metrics.metric("keyguard_relay_rooms"), 0.0);
+    assert_eq!(metrics.metric("keyvault_relay_cable_pairs_total"), 1.0);
+    assert_eq!(metrics.metric("keyvault_relay_rooms"), 0.0);
     assert!(!metrics.body.contains(ID));
     assert!(!metrics.body.contains("127.0.0.1"));
 }
@@ -187,7 +187,7 @@ async fn only_one_matching_browser_can_claim_each_tunnel() {
     assert_eq!(expect_closed(&mut android).await, Some(1011));
     drop(android);
     relay
-        .wait_for_metric("keyguard_relay_cable_connections", 0.0)
+        .wait_for_metric("keyvault_relay_cable_connections", 0.0)
         .await;
     let _replacement = phone(&relay, ID).await;
 }
@@ -205,7 +205,7 @@ async fn abandoned_and_expired_tunnels_release_slots_and_ids() {
     let (android, routing) = phone(&relay, ID).await;
     drop(android);
     relay
-        .wait_for_metric("keyguard_relay_cable_connections", 0.0)
+        .wait_for_metric("keyvault_relay_cable_connections", 0.0)
         .await;
     assert_eq!(refused_status(join_tunnel(&relay, &routing, ID).await), 404);
     let (mut waiting, _) = phone(&relay, ID).await;
@@ -216,13 +216,13 @@ async fn abandoned_and_expired_tunnels_release_slots_and_ids() {
     assert_eq!(expect_closed(&mut browser).await, Some(1001));
     drop((waiting, active, browser));
     relay
-        .wait_for_metric("keyguard_relay_cable_connections", 0.0)
+        .wait_for_metric("keyvault_relay_cable_connections", 0.0)
         .await;
     assert_eq!(
         relay
             .metrics()
             .await
-            .metric("keyguard_relay_cable_expired_total"),
+            .metric("keyvault_relay_cable_expired_total"),
         2.0
     );
 }
@@ -313,7 +313,7 @@ async fn tunnel_limits_leave_sync_capacity_available() {
         503
     );
     relay
-        .wait_for_metric("keyguard_relay_cable_connections", 1.0)
+        .wait_for_metric("keyvault_relay_cable_connections", 1.0)
         .await;
     let browser = join_tunnel(&relay, &routing, ID).await.unwrap();
     assert_eq!(
@@ -324,7 +324,7 @@ async fn tunnel_limits_leave_sync_capacity_available() {
     relay.wait_for_metrics(0, 1).await;
     drop((android, browser));
     relay
-        .wait_for_metric("keyguard_relay_cable_connections", 0.0)
+        .wait_for_metric("keyvault_relay_cable_connections", 0.0)
         .await;
     let _next = phone(&relay, OTHER).await;
 }
@@ -364,7 +364,7 @@ async fn shutdown_closes_waiting_and_paired_sockets() {
     let (mut android, routing) = phone(&relay, OTHER).await;
     let mut browser = join_tunnel(&relay, &routing, OTHER).await.unwrap();
     relay
-        .wait_for_metric("keyguard_relay_cable_pairs_total", 1.0)
+        .wait_for_metric("keyvault_relay_cable_pairs_total", 1.0)
         .await;
     let shutdown = tokio::spawn(relay.shutdown());
     for socket in [&mut waiting, &mut android, &mut browser] {

@@ -93,7 +93,7 @@ impl TemporaryDirectory {
     fn create() -> Result<Self, Box<dyn Error>> {
         let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let path = std::env::temp_dir().join(format!(
-            "keyguard-native-protocol-{}-{nonce}",
+            "keyvault-native-protocol-{}-{nonce}",
             std::process::id()
         ));
         fs::create_dir(&path)?;
@@ -152,7 +152,7 @@ mod tests {
     fn rejects_bad_arguments_before_accessing_files() {
         // `create` names a directory after the time, which the other test can share.
         let directory = TemporaryDirectory(std::env::temp_dir().join(format!(
-            "keyguard-native-protocol-arguments-{}",
+            "keyvault-native-protocol-arguments-{}",
             std::process::id()
         )));
         fs::create_dir(directory.path()).unwrap();

@@ -1,6 +1,6 @@
 ---
 name: design-screen
-description: Design, restyle or review a Compose screen, dialog or component in Keyguard, and render it to images at several window sizes without running the app. Use when asked to design or lay out a new screen, to improve how a screen looks, to review the look of Compose UI, to pick the right component for it, or to see a composable in dark theme, large font, right-to-left or on a wide window. Not for SwiftUI in appleUi, iosApp or macosApp.
+description: Design, restyle or review a Compose screen, dialog or component in KeyVault, and render it to images at several window sizes without running the app. Use when asked to design or lay out a new screen, to improve how a screen looks, to review the look of Compose UI, to pick the right component for it, or to see a composable in dark theme, large font, right-to-left or on a wide window. Not for SwiftUI in appleUi, iosApp or macosApp.
 ---
 
 # Design a screen
@@ -31,7 +31,7 @@ An edit in `desktopTest` renders in about 10 seconds. An edit in `commonMain` re
 2. Say in a few lines which template and which components the screen will use. If no existing screen
    is like it, sketch 2 or 3 directions first, HTML is fine, and let the user pick one. Carry over
    only the picture and the list of components, never the CSS values.
-3. Draft in `common/src/desktopTest/kotlin/com/artemchep/keyguard/design/draft/`. Git, ktlint and
+3. Draft in `common/src/desktopTest/kotlin/com/mahdiwafy/keyvault/design/draft/`. Git, ktlint and
    detekt skip that folder. Start from the source of the template in `design/catalog/`. Write a
    stateless composable that takes a state object, and one function without parameters per state that
    matters: loading, empty, full, error, long text. Render, look at `sheet.png`, read the warnings, fix.

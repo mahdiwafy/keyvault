@@ -7,7 +7,7 @@ export function comboboxExpanded(field: Element): boolean {
   return comboboxOf(field)?.getAttribute("aria-expanded") === "true";
 }
 
-/** Yield when the site's list opens. A later explicit click or shortcut can reopen Keyguard. */
+/** Yield when the site's list opens. A later explicit click or shortcut can reopen KeyVault. */
 export function watchCombobox(field: Element, signal: AbortSignal, dismiss: () => void) {
   const control = comboboxOf(field);
   if (!control) return;

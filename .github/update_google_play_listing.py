@@ -18,7 +18,7 @@ LISTING_GOOGLE_DIR = REPO_DIR / "listing" / "google"
 LISTING_GOOGLE_FILE = "store_text.xml"
 DESCRIPTION_TEMPLATE_FILE = LISTING_GOOGLE_DIR / "store_description.html"
 
-PACKAGE_NAME = "com.artemchep.keyguard"
+PACKAGE_NAME = "com.mahdiwafy.keyvault"
 
 # The base texts are uploaded as the listing
 # of this language.

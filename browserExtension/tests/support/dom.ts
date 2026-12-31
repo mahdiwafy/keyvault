@@ -74,7 +74,7 @@ export interface WatchedFill extends LoginFill {
 
 /**
  * The sign-in after a fill (../../src/lib/content/submit.ts) for happy-dom:
- * its options, where [filled] holds the values Keyguard filled, and [fill],
+ * its options, where [filled] holds the values KeyVault filled, and [fill],
  * which fills [values] into the form of the field [id] as the content script
  * does: watched from before the first field is written, and kept in [filled].
  */

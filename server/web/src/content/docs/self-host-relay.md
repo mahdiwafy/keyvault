@@ -1,6 +1,6 @@
 ---
 title: Self-host a relay server
-description: Run a Keyguard relay and a TURN server with Docker Compose to sync vaults or app settings between devices.
+description: Run a KeyVault relay and a TURN server with Docker Compose to sync vaults or app settings between devices.
 section: sync
 type: how-to
 order: 30
@@ -10,7 +10,7 @@ related: [peer-to-peer/vaults, linked-devices, passkey-provider, protocol/sync]
 
 To host your own relay for [private and shared vaults](/docs/peer-to-peer/vaults/)
 or [linked devices](/docs/linked-devices/), run the
-[Keyguard relay](https://github.com/AChep/keyguard-app/pkgs/container/keyguard-relay)
+[KeyVault relay](https://github.com/mahdiwafy/keyvault/pkgs/container/keyvault-relay)
 and coturn on one server.
 
 ### Before you begin
@@ -37,8 +37,8 @@ Allow these incoming connections from your devices.
 1. Download [compose.yaml](/relay/compose.yaml) into a new directory.
 
    ```sh
-   mkdir keyguard-relay && cd keyguard-relay
-   curl -fsSLO https://keyguard.dev/relay/compose.yaml
+   mkdir keyvault-relay && cd keyvault-relay
+   curl -fsSLO https://keyvault.mahdiwafy.my.id/relay/compose.yaml
    ```
 
 2. Create a private `.env` file alongside `compose.yaml`. Run this command
@@ -69,7 +69,7 @@ Keep `TURN_SECRET` on the server.
 
    ```sh
    docker compose create
-   docker network inspect keyguard-relay_default \
+   docker network inspect keyvault-relay_default \
      --format 'TRUST_PROXY={{(index .IPAM.Config 0).Gateway}}' >> .env
    ```
 
@@ -89,7 +89,7 @@ Keep `TURN_SECRET` on the server.
    ```
 
 Keep query strings out of proxy logs. They can contain access tokens.
-For other proxies, see [Reverse proxy and TLS](https://github.com/AChep/keyguard-app/blob/master/server/relay/README.md#reverse-proxy-and-tls).
+For other proxies, see [Reverse proxy and TLS](https://github.com/mahdiwafy/keyvault/blob/master/server/relay/README.md#reverse-proxy-and-tls).
 
 ## Connect your devices
 
@@ -121,7 +121,7 @@ For app settings, follow [Use your own relay](/docs/linked-devices/#use-your-own
 on each device, then [Link a device](/docs/linked-devices/#link-a-device).
 Changing these settings leaves existing vaults unchanged.
 
-When joining or recovering a vault, Keyguard tries the token saved in
+When joining or recovering a vault, KeyVault tries the token saved in
 **Linked devices** for the same relay.
 If the relay asks for a token, verify its address before entering the token.
 
@@ -132,9 +132,9 @@ select **Save**. Update **Linked devices** separately if you use it.
 ## Enable passkey tunnels
 
 This optional service lets an Android phone answer passkey requests from a
-nearby computer. **You must own the domain Keyguard generates for your relay.**
+nearby computer. **You must own the domain KeyVault generates for your relay.**
 
-After you scan the QR code, Keyguard sends the **Domain ID** to the computer
+After you scan the QR code, KeyVault sends the **Domain ID** to the computer
 over Bluetooth. The [FIDO protocol](https://fidoalliance.org/specs/fido-v2.2-ps-20250714/fido-client-to-authenticator-protocol-v2.2-ps-20250714.html#hybrid-qr-initiated)
 reserves only two bytes to identify the relay. Both devices derive the same
 hostname from that number and connect to it over the internet.
@@ -146,7 +146,7 @@ sync hostname, such as `relay.example.com`.
 
 1. On Android, open the vault menu and select
    **Use passkeys on another device > Relay server > Custom**.
-2. In **Domain ID**, enter any number from 256 to 65535. Keyguard immediately
+2. In **Domain ID**, enter any number from 256 to 65535. KeyVault immediately
    shows the generated name under **Relay hostname**.
 3. At a domain registrar, check whether the part after `cable.` is available.
    If someone else owns it, enter another ID to generate a different name.
@@ -173,5 +173,5 @@ Keep tunnel IDs out of proxy logs by excluding request paths.
    ```
 
 3. Add `RELAY_CABLE_ENABLED=true` to `.env` and run the start command again.
-4. In Keyguard, select **Save** and test with a fresh QR code.
+4. In KeyVault, select **Save** and test with a fresh QR code.
    See [Sign in with a passkey](/docs/passkey-provider/#sign-in-with-a-passkey).

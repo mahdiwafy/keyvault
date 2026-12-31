@@ -1,7 +1,7 @@
 """Handle CLA events using GitHub APIs only; never fetch or execute PR code.
 
-Setup: create CLA_REPOSITORY_TOKEN in keyguard-app with a fine-grained PAT
-granting Contents read/write on AChep/keyguard-cla only. The first signature
+Setup: create CLA_REPOSITORY_TOKEN in keyvault with a fine-grained PAT
+granting Contents read/write on mahdiwafy/keyvault-cla only. The first signature
 creates version1/cla.json on master, including in an empty repository. Existing
 local signatures are not imported. Require the commit status named "CLA" in
 repository rules; the event-handler job itself is not the CLA decision.
@@ -22,13 +22,13 @@ from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
-REPOSITORY = "AChep/keyguard-app"
-SIGNATURE_REPOSITORY = "AChep/keyguard-cla"
+REPOSITORY = "mahdiwafy/keyvault"
+SIGNATURE_REPOSITORY = "mahdiwafy/keyvault-cla"
 SIGNATURE_PATH = "version1/cla.json"
 SIGNATURE_BRANCH = "master"
 DOCUMENT_URL = f"https://github.com/{REPOSITORY}/blob/master/SAPCLA.md"
 SIGNING_PHRASE = "I have read the CLA Document and I hereby sign the CLA"
-COMMENT_MARKER = "<!-- keyguard-cla:version1 -->"
+COMMENT_MARKER = "<!-- keyvault-cla:version1 -->"
 STATUS_CONTEXT = "CLA"
 BOT_LOGIN = "github-actions[bot]"
 # Exact GitHub identities only; a username prefix such as bot* is not proof
@@ -98,7 +98,7 @@ class GitHub:
                 "Accept": "application/vnd.github+json",
                 "Content-Type": "application/json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "keyguard-cla",
+                "User-Agent": "keyvault-cla",
             },
             method=method,
         )

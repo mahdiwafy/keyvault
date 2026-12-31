@@ -1,4 +1,4 @@
-"""Keyguard's fill keyboard: picking the keyboard, and reading and tapping its panel.
+"""KeyVault's fill keyboard: picking the keyboard, and reading and tapping its panel.
 
 The panel exposes test tags as resource ids (`kb:state:<state>`, `kb:item:<n>`,
 `kb:fill:<key>`, `kb:fields`, `kb:field:<field>`, `kb:search`, `kb:switch`). The
@@ -15,9 +15,9 @@ import xml.etree.ElementTree as ET
 from .device import Device
 
 
-KEYGUARD = "keyguard"
+KEYVAULT = "keyvault"
 GBOARD = "gboard"
-KEYBOARD_SERVICE = "com.artemchep.keyguard.android.autofillkeyboard.AutofillKeyboardService"
+KEYBOARD_SERVICE = "com.mahdiwafy.keyvault.android.autofillkeyboard.AutofillKeyboardService"
 GBOARD_IME = "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME"
 
 TAG_PREFIX = "kb:"
@@ -33,11 +33,11 @@ BOUNDS = re.compile(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]")
 
 
 def ime_id(app: str, which: str) -> str:
-    return f"{app}/{KEYBOARD_SERVICE}" if which == KEYGUARD else GBOARD_IME
+    return f"{app}/{KEYBOARD_SERVICE}" if which == KEYVAULT else GBOARD_IME
 
 
 def use(device: Device, app: str, which: str) -> None:
-    """Makes Keyguard's keyboard or Gboard the current keyboard."""
+    """Makes KeyVault's keyboard or Gboard the current keyboard."""
     ime = ime_id(app, which)
     device.shell(f"ime enable {ime}")
     device.shell(f"ime set {ime}")

@@ -327,20 +327,20 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bijlagen</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Eerste <xliff:g id="count" example="1">%1$d</xliff:g> login wordt getoond. Open Keyguard voor de rest.</item>
-        <item quantity="other">De eerste <xliff:g id="count" example="50">%1$d</xliff:g> logins worden getoond. Open Keyguard voor de rest.</item>
+        <item quantity="one">Eerste <xliff:g id="count" example="1">%1$d</xliff:g> login wordt getoond. Open KeyVault voor de rest.</item>
+        <item quantity="other">De eerste <xliff:g id="count" example="50">%1$d</xliff:g> logins worden getoond. Open KeyVault voor de rest.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Eerste <xliff:g id="count" example="1">%1$d</xliff:g> login wordt getoond. Typ meer om de zoekopdracht te verfijnen.</item>
         <item quantity="other">De eerste <xliff:g id="count" example="20">%1$d</xliff:g> logins worden getoond. Typ meer om de zoekopdracht te verfijnen.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">Selecteer in de Keyguard-desktop-app Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Koppel daarna hier binnen <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
-        <item quantity="other">Selecteer in de Keyguard-desktop-app Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Koppel daarna hier binnen <xliff:g id="count" example="5">%1$d</xliff:g> minuten.</item>
+        <item quantity="one">Selecteer in de KeyVault-desktop-app Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Koppel daarna hier binnen <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
+        <item quantity="other">Selecteer in de KeyVault-desktop-app Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Koppel daarna hier binnen <xliff:g id="count" example="5">%1$d</xliff:g> minuten.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Ontgrendel Keyguard en selecteer Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Selecteer daarna hier Verifiëren binnen <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
-        <item quantity="other">Ontgrendel Keyguard en selecteer Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Selecteer daarna hier Verifiëren binnen <xliff:g id="count" example="5">%1$d</xliff:g> minuten.</item>
+        <item quantity="one">Ontgrendel KeyVault en selecteer Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Selecteer daarna hier Verifiëren binnen <xliff:g id="count" example="1">%1$d</xliff:g> minuut.</item>
+        <item quantity="other">Ontgrendel KeyVault en selecteer Koppelen via WebSocket in Instellingen → Automatisch aanvullen → Browserextensie. Selecteer daarna hier Verifiëren binnen <xliff:g id="count" example="5">%1$d</xliff:g> minuten.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gekoppelde browser</item>
@@ -400,8 +400,8 @@
         <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> van <xliff:g id="total">%2$d</xliff:g> QR-codes gescand</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> account overgeslagen: Keyguard kan de codes ervan niet genereren.</item>
-        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> accounts overgeslagen: Keyguard kan de codes ervan niet genereren.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> account overgeslagen: KeyVault kan de codes ervan niet genereren.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> accounts overgeslagen: KeyVault kan de codes ervan niet genereren.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Maak <xliff:g id="number" example="1">%1$d</xliff:g> nieuw item aan.</item>
@@ -506,7 +506,7 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> geweigerd</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> geweigerd</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> op de relay gelaten voor een nieuwere versie</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> op de relay gelaten voor een nieuwere versie</item>

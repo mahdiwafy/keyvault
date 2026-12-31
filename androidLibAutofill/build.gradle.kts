@@ -1,6 +1,6 @@
 plugins {
-    id("keyguard.android-library")
-    id("keyguard.detekt-custom-rules")
+    id("keyvault.android-library")
+    id("keyvault.detekt-custom-rules")
 }
 
 detektCustomRules {
@@ -8,7 +8,7 @@ detektCustomRules {
 }
 
 android {
-    namespace = "com.artemchep.keyguard.android.autofill"
+    namespace = "com.mahdiwafy.keyvault.android.autofill"
 }
 
 dependencies {

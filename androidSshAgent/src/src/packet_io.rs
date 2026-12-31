@@ -1,5 +1,5 @@
 use anyhow::{anyhow, bail, Context, Result};
-use keyguard_android_agent_bridge::secure_transport::read_exact_or_eof;
+use keyvault_android_agent_bridge::secure_transport::read_exact_or_eof;
 use tokio::io::{AsyncRead, AsyncWrite, AsyncWriteExt};
 
 pub async fn read_ssh_agent_packet<S>(

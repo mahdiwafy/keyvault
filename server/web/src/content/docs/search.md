@@ -77,7 +77,7 @@ Select **Sort by** in the search bar, then a criterion and an order. The
 default is **Title**, **Alphabetically**. Only the **Title** sort lists
 favorites first.
 
-To keep your sort after Keyguard restarts, turn on **Remember sorting method**
+To keep your sort after KeyVault restarts, turn on **Remember sorting method**
 in the vault's menu.
 
 ## Qualifier reference

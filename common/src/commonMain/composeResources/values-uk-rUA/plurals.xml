@@ -489,10 +489,10 @@
         <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> вкладень</item>
     </plurals>
     <plurals name="browser_extension_logins_truncated_plural">
-        <item quantity="one">Показано логінів: <xliff:g id="count" example="1">%1$d</xliff:g>. Відкрийте Keyguard, щоб побачити решту.</item>
-        <item quantity="few">Показано логінів: <xliff:g id="count" example="50">%1$d</xliff:g>. Відкрийте Keyguard, щоб побачити решту.</item>
-        <item quantity="many">Показано логінів: <xliff:g id="count" example="50">%1$d</xliff:g>. Відкрийте Keyguard, щоб побачити решту.</item>
-        <item quantity="other">Показано логінів: <xliff:g id="count" example="50">%1$d</xliff:g>. Відкрийте Keyguard, щоб побачити решту.</item>
+        <item quantity="one">Показано логінів: <xliff:g id="count" example="1">%1$d</xliff:g>. Відкрийте KeyVault, щоб побачити решту.</item>
+        <item quantity="few">Показано логінів: <xliff:g id="count" example="50">%1$d</xliff:g>. Відкрийте KeyVault, щоб побачити решту.</item>
+        <item quantity="many">Показано логінів: <xliff:g id="count" example="50">%1$d</xliff:g>. Відкрийте KeyVault, щоб побачити решту.</item>
+        <item quantity="other">Показано логінів: <xliff:g id="count" example="50">%1$d</xliff:g>. Відкрийте KeyVault, щоб побачити решту.</item>
     </plurals>
     <plurals name="browser_extension_search_truncated_plural">
         <item quantity="one">Показано логінів: <xliff:g id="count" example="1">%1$d</xliff:g>. Введіть більше символів, щоб звузити пошук.</item>
@@ -501,16 +501,16 @@
         <item quantity="other">Показано логінів: <xliff:g id="count" example="20">%1$d</xliff:g>. Введіть більше символів, щоб звузити пошук.</item>
     </plurals>
     <plurals name="browser_extension_not_paired_websocket_text_plural">
-        <item quantity="one">У застосунку Keyguard для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="1">%1$d</xliff:g> хвилини.</item>
-        <item quantity="few">У застосунку Keyguard для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
-        <item quantity="many">У застосунку Keyguard для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
-        <item quantity="other">У застосунку Keyguard для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилини.</item>
+        <item quantity="one">У застосунку KeyVault для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="1">%1$d</xliff:g> хвилини.</item>
+        <item quantity="few">У застосунку KeyVault для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
+        <item quantity="many">У застосунку KeyVault для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
+        <item quantity="other">У застосунку KeyVault для комп'ютера виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім спаріть тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилини.</item>
     </plurals>
     <plurals name="browser_extension_verify_websocket_text_plural">
-        <item quantity="one">Розблокуйте Keyguard і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="1">%1$d</xliff:g> хвилини.</item>
-        <item quantity="few">Розблокуйте Keyguard і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
-        <item quantity="many">Розблокуйте Keyguard і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
-        <item quantity="other">Розблокуйте Keyguard і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилини.</item>
+        <item quantity="one">Розблокуйте KeyVault і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="1">%1$d</xliff:g> хвилини.</item>
+        <item quantity="few">Розблокуйте KeyVault і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
+        <item quantity="many">Розблокуйте KeyVault і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилин.</item>
+        <item quantity="other">Розблокуйте KeyVault і виберіть «Спарити через WebSocket» у Налаштування → Автозаповнення → Розширення браузера. Потім виберіть «Перевірити» тут протягом <xliff:g id="count" example="5">%1$d</xliff:g> хвилини.</item>
     </plurals>
     <plurals name="browser_extension_pairings_count_plural">
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> спарений браузер</item>
@@ -598,10 +598,10 @@
         <item quantity="other">Відскановано <xliff:g id="scanned">%1$d</xliff:g> із <xliff:g id="total">%2$d</xliff:g> QR-коду</item>
     </plurals>
     <plurals name="otp_migration_unsupported">
-        <item quantity="one">Пропущено <xliff:g id="number" example="1">%1$d</xliff:g> обліковий запис: Keyguard не може генерувати його коди.</item>
-        <item quantity="few">Пропущено <xliff:g id="number">%1$d</xliff:g> облікові записи: Keyguard не може генерувати їхні коди.</item>
-        <item quantity="many">Пропущено <xliff:g id="number">%1$d</xliff:g> облікових записів: Keyguard не може генерувати їхні коди.</item>
-        <item quantity="other">Пропущено <xliff:g id="number">%1$d</xliff:g> облікового запису: Keyguard не може генерувати його коди.</item>
+        <item quantity="one">Пропущено <xliff:g id="number" example="1">%1$d</xliff:g> обліковий запис: KeyVault не може генерувати його коди.</item>
+        <item quantity="few">Пропущено <xliff:g id="number">%1$d</xliff:g> облікові записи: KeyVault не може генерувати їхні коди.</item>
+        <item quantity="many">Пропущено <xliff:g id="number">%1$d</xliff:g> облікових записів: KeyVault не може генерувати їхні коди.</item>
+        <item quantity="other">Пропущено <xliff:g id="number">%1$d</xliff:g> облікового запису: KeyVault не може генерувати його коди.</item>
     </plurals>
     <plurals name="otp_migration_summary_create">
         <item quantity="one">Створити <xliff:g id="number" example="1">%1$d</xliff:g> новий запис.</item>
@@ -750,12 +750,12 @@
         <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлень відхилено</item>
         <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлення відхилено</item>
     </plurals>
-    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <!-- Number of mailbox items left on the relay, for example because this version of KeyVault can’t read them. -->
     <plurals name="native_sync_mailbox_left_plural">
-        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> повідомлення залишено для новішої версії Keyguard</item>
-        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлення залишено для новішої версії Keyguard</item>
-        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлень залишено для новішої версії Keyguard</item>
-        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлення залишено для новішої версії Keyguard</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> повідомлення залишено для новішої версії KeyVault</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлення залишено для новішої версії KeyVault</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлень залишено для новішої версії KeyVault</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> повідомлення залишено для новішої версії KeyVault</item>
     </plurals>
     <!-- Storage -->
     <plurals name="native_storage_elsewhere_plural">

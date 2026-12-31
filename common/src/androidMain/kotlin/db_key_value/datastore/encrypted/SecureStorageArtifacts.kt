@@ -3,8 +3,8 @@ package db_key_value.datastore.encrypted
 import android.content.Context
 import androidx.security.crypto.EncryptedFile
 import androidx.security.crypto.MasterKeys
-import com.artemchep.keyguard.common.service.Files
-import com.artemchep.keyguard.copy.SharedPreferencesStoreFactoryV2
+import com.mahdiwafy.keyvault.common.service.Files
+import com.mahdiwafy.keyvault.copy.SharedPreferencesStoreFactoryV2
 import java.io.File
 import java.io.IOException
 import java.security.KeyStore
@@ -84,7 +84,7 @@ internal class AndroidSecureStorageArtifacts(
         const val KEYSET_ALIAS = "__androidx_security_crypto_encrypted_file_keyset__"
 
         // Never used for a real key: deleting it only checks that the keystore answers.
-        const val KEYSTORE_PROBE_ALIAS = "_keyguard_secure_storage_keystore_probe_"
+        const val KEYSTORE_PROBE_ALIAS = "_keyvault_secure_storage_keystore_probe_"
 
         private val SECURE_STORE_NAMES: Set<String> =
             Files.entries

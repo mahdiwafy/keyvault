@@ -2,10 +2,10 @@ package app.keemobile.kotpass.cryptography
 
 import app.keemobile.kotpass.constants.CrsAlgorithm
 import app.keemobile.kotpass.errors.FormatError
-import com.artemchep.keyguard.nativecrypto.NativeCryptoPrimitives
-import com.artemchep.keyguard.nativecrypto.NativeStreamCipherAlgorithm
-import com.artemchep.keyguard.util.foundation.crypto.sha256
-import com.artemchep.keyguard.util.foundation.crypto.sha512
+import com.mahdiwafy.keyvault.nativecrypto.NativeCryptoPrimitives
+import com.mahdiwafy.keyvault.nativecrypto.NativeStreamCipherAlgorithm
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha256
+import com.mahdiwafy.keyvault.util.foundation.crypto.sha512
 import okio.ByteString
 
 /**

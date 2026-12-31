@@ -1,8 +1,8 @@
 # Components
 
-Imports start with `com.artemchep.keyguard.`. The last column is the catalog entry to render with
+Imports start with `com.mahdiwafy.keyvault.`. The last column is the catalog entry to render with
 `./gradlew :common:renderDesign -q --args="<entry>"`. Its source is in
-`common/src/desktopTest/kotlin/com/artemchep/keyguard/design/catalog/`.
+`common/src/desktopTest/kotlin/com/mahdiwafy/keyvault/design/catalog/`.
 
 If nothing here fits, search `ui/` and `feature/` in `commonMain` before you write a new component.
 
@@ -64,7 +64,7 @@ If nothing here fits, search `ui/` and `feature/` in `commonMain` before you wri
 | `StatusCard` | `ui` | The state of a flow, at the top of its screen. | Not more than one. | `status-card` |
 | `EmptyView`, `EmptySearchView` | `feature` | The list is empty, or the search found nothing. | | `empty` |
 | `skeletonItems`, `SkeletonItem`, `SkeletonText`, `SkeletonTextField` | `ui.skeleton` | The layout is known and the data is not there yet. Match the real rows. | Not a spinner in place of a list. | `skeletons` |
-| `KeyguardLoadingIndicator` | `ui` | Work without a layout to show. | | `loading` |
+| `KeyVaultLoadingIndicator` | `ui` | Work without a layout to show. | | `loading` |
 | `Badge` in `BadgedBox` | `androidx.compose.material3` | A count on an icon. | | `badges` |
 | `BetaBadge` | `ui` | A feature that can still change. | | `badges` |
 | `FlatTextFieldBadge` | `ui` | A short state with a color: verified, expired. | Not for a sentence. | `badges` |

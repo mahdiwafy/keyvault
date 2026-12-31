@@ -1,0 +1,12 @@
+package com.mahdiwafy.keyvault.feature.agent.filter
+
+import androidx.compose.runtime.Immutable
+import com.mahdiwafy.keyvault.feature.home.vault.model.FilterItem
+
+@Immutable
+data class KeyAgentFiltersState(
+    val count: Int? = null,
+    val filters: List<FilterItem> = emptyList(),
+    val onSave: (() -> Unit)? = null,
+    val onReset: (() -> Unit)? = null,
+)

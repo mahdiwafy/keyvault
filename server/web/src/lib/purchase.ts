@@ -14,7 +14,7 @@ interface CheckoutStatus {
   licenseKey?: string;
 }
 
-const STORAGE_KEY = 'keyguard.paddle.checkout.v1';
+const STORAGE_KEY = 'keyvault.paddle.checkout.v1';
 const POLL_WINDOW_MS = 180_000;
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -333,7 +333,7 @@ export function mountPurchase(root: HTMLElement): void {
     const url = URL.createObjectURL(new Blob([`${licenseKey.value}\n`], { type: 'text/plain' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'keyguard-license.txt';
+    link.download = 'keyvault-license.txt';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1_000);
     copyStatus.textContent = 'Keep the downloaded key in a secure place.';

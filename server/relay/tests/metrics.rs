@@ -3,8 +3,8 @@
 mod common;
 
 use common::*;
-use keyguard_relay::Config;
-use keyguard_relay::config::{Timeouts, TurnConfig};
+use keyvault_relay::Config;
+use keyvault_relay::config::{Timeouts, TurnConfig};
 use serde_json::json;
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -38,8 +38,8 @@ async fn metrics_are_separate_from_public_routes_and_health_is_minimal() {
         Some("text/plain; version=0.0.4; charset=utf-8")
     );
     assert_eq!(metrics.header("cache-control"), Some("no-store"));
-    assert_eq!(metrics.metric("keyguard_relay_rooms"), 1.0);
-    assert_eq!(metrics.metric("keyguard_relay_joined_peers"), 1.0);
+    assert_eq!(metrics.metric("keyvault_relay_rooms"), 1.0);
+    assert_eq!(metrics.metric("keyvault_relay_joined_peers"), 1.0);
     for private in [
         "private-relay-token",
         &room_id(1),
@@ -93,8 +93,8 @@ async fn traffic_counts_writes_per_recipient_and_excludes_missing_targets() {
     let forwarded = recv_json(&mut b).await;
     assert_eq!(recv_json(&mut c).await, forwarded);
     let after = relay.metrics().await;
-    let sent = "keyguard_relay_websocket_sent_bytes_total{format=\"text\"}";
-    let received = "keyguard_relay_websocket_received_bytes_total{format=\"text\"}";
+    let sent = "keyvault_relay_websocket_sent_bytes_total{format=\"text\"}";
+    let received = "keyvault_relay_websocket_received_bytes_total{format=\"text\"}";
     assert_eq!(
         after.metric(sent) - before.metric(sent),
         (2 * forwarded.to_string().len()) as f64
@@ -118,15 +118,15 @@ async fn traffic_counts_writes_per_recipient_and_excludes_missing_targets() {
     assert_eq!(recv_json(&mut a).await, json!({"t":"pong"}));
     let metrics = relay.metrics().await;
     assert_eq!(
-        metrics.metric("keyguard_relay_websocket_sent_bytes_total{format=\"binary\"}"),
+        metrics.metric("keyvault_relay_websocket_sent_bytes_total{format=\"binary\"}"),
         frame.len() as f64
     );
     assert_eq!(
-        metrics.metric("keyguard_relay_websocket_sent_frames_total{format=\"binary\"}"),
+        metrics.metric("keyvault_relay_websocket_sent_frames_total{format=\"binary\"}"),
         1.0
     );
     assert_eq!(
-        metrics.metric("keyguard_relay_websocket_received_frames_total{format=\"binary\"}"),
+        metrics.metric("keyvault_relay_websocket_received_frames_total{format=\"binary\"}"),
         3.0
     );
 }
@@ -154,17 +154,17 @@ async fn refusals_protocol_errors_and_rate_limits_are_counted() {
     let metrics = relay.metrics().await;
     assert_eq!(
         metrics.metric(
-            "keyguard_relay_connection_refusals_total{transport=\"websocket\",reason=\"total\"}"
+            "keyvault_relay_connection_refusals_total{transport=\"websocket\",reason=\"total\"}"
         ),
         1.0
     );
     // The second ping and the leave each waited once.
     assert_eq!(
-        metrics.metric("keyguard_relay_rate_limits_total{reason=\"connection\"}"),
+        metrics.metric("keyvault_relay_rate_limits_total{reason=\"connection\"}"),
         2.0
     );
     assert_eq!(
-        metrics.metric("keyguard_relay_protocol_errors_total{reason=\"not_joined\"}"),
+        metrics.metric("keyvault_relay_protocol_errors_total{reason=\"not_joined\"}"),
         1.0
     );
 }
@@ -191,7 +191,7 @@ async fn credential_metrics_distinguish_allowance_and_live_tickets() {
         ("limited", "false"),
         ("issued", "true"),
     ] {
-        assert_eq!(metrics.metric(&format!("keyguard_relay_turn_credentials_total{{result=\"{result}\",ticketed=\"{ticketed}\"}}")), 1.0);
+        assert_eq!(metrics.metric(&format!("keyvault_relay_turn_credentials_total{{result=\"{result}\",ticketed=\"{ticketed}\"}}")), 1.0);
     }
     assert!(!metrics.body.contains("test-turn-secret"));
 }

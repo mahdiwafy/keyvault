@@ -14,7 +14,7 @@
 
 use std::{collections::VecDeque, sync::OnceLock};
 
-use keyguard_crypto_core::{
+use keyvault_crypto_core::{
     PROTOCOL_VERSION,
     protocol::{
         NativeErrorCode, NativeRequest, NativeResponse, NativeStreamOpenRequest,
@@ -30,9 +30,9 @@ use prost::Message;
 const INITIATOR_KEY: [u8; 32] = [0x11; 32];
 const RESPONDER_KEY: [u8; 32] = [0x22; 32];
 const PSK: [u8; 32] = [0x42; 32];
-const PROLOGUE: &[u8] = b"keyguard-noise-fuzz";
+const PROLOGUE: &[u8] = b"keyvault-noise-fuzz";
 /// The prologue of a responder that is set up wrong, for the XX pattern.
-const WRONG_PROLOGUE: &[u8] = b"keyguard-noise-fuzz-wrong";
+const WRONG_PROLOGUE: &[u8] = b"keyvault-noise-fuzz-wrong";
 /// Bounds the work of one input.
 const MAX_STEPS: usize = 256;
 /// One past the largest Noise message: rejected, and the session goes on.
@@ -63,7 +63,7 @@ fn try_invoke(
         protocol_version: PROTOCOL_VERSION,
         operation: Some(operation),
     };
-    outcome_of(&keyguard_crypto_core::call(&request.encode_to_vec()))
+    outcome_of(&keyvault_crypto_core::call(&request.encode_to_vec()))
 }
 
 fn invoke(operation: native_request::Operation) -> Option<native_response::Result> {
@@ -120,7 +120,7 @@ fn open(
         )),
     };
     // Failing here means an earlier iteration leaked a session.
-    handle_of(result_of(&keyguard_crypto_core::stream_open(
+    handle_of(result_of(&keyvault_crypto_core::stream_open(
         &request.encode_to_vec(),
     )))
     .expect("a well-formed handshake opens")
@@ -336,7 +336,7 @@ impl Side {
                 assert!(transport.is_none(), "a handshake wrote a transport message");
             }
             1 => {
-                let _ = keyguard_crypto_core::stream_close(handle);
+                let _ = keyvault_crypto_core::stream_close(handle);
             }
             _ => {
                 let _ = self.status();
@@ -500,6 +500,6 @@ fuzz_target!(|data: &[u8]| {
     // one; turning a handshake into a transport closes it either way. Closed
     // handles make this a no-op for some.
     for side in sides {
-        let _ = keyguard_crypto_core::stream_close(side.handle);
+        let _ = keyvault_crypto_core::stream_close(side.handle);
     }
 });

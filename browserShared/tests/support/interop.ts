@@ -3,7 +3,7 @@ import { expect, it, onTestFinished, vi } from "vitest";
 import type { ShareChannel } from "../../src/sharing/channel";
 
 // Kotlin starts the driver and supplies the port of a running local relay.
-export const interopTest = it.runIf(process.env.KEYGUARD_TEST_DRIVER_PORT);
+export const interopTest = it.runIf(process.env.KEYVAULT_TEST_DRIVER_PORT);
 
 function testPort(name: string) {
   const port = Number(process.env[name]);
@@ -12,7 +12,7 @@ function testPort(name: string) {
 }
 
 async function exchangeInvitation(invitation: string): Promise<string> {
-  const control = connect(testPort("KEYGUARD_TEST_DRIVER_PORT"), "127.0.0.1");
+  const control = connect(testPort("KEYVAULT_TEST_DRIVER_PORT"), "127.0.0.1");
   onTestFinished(() => {
     control.destroy();
   });
@@ -28,7 +28,7 @@ async function exchangeInvitation(invitation: string): Promise<string> {
 
 export async function pairWithDriver(session: ShareChannel) {
   onTestFinished(() => session.end());
-  const port = testPort("KEYGUARD_TEST_RELAY_PORT");
+  const port = testPort("KEYVAULT_TEST_RELAY_PORT");
   await session.open(() => new WebSocket("ws://127.0.0.1:" + port + "/v1/ws"));
   await vi.waitFor(() => expect(session.status.stage).toBe("scan"), { timeout: 10_000 });
   const digits = await exchangeInvitation(session.status.invitation!);

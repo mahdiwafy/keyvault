@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Decode a GPG item's transport fields and inspect its keys offline with GnuPG.
 
-Reconstructs the direct or SHA-256-checked chunked `keyguard.gpg.*` fields of
+Reconstructs the direct or SHA-256-checked chunked `keyvault.gpg.*` fields of
 the named item in a saved vault snapshot, then checks that the public and
 private keys match the stored fingerprint and each other (algorithms, sizes,
 dates, identities), records packet versions and verifies every self-signature.
-No Keyguard codecs, user keyring, key retrieval or network calls. GnuPG runs in
+No KeyVault codecs, user keyring, key retrieval or network calls. GnuPG runs in
 a short temporary home under /private/tmp (Unix socket path limit) whose agent is
 stopped and home removed afterwards. Private armor and evidence go to --output
 (mode 600); differing existing evidence is never overwritten, so use a new
@@ -47,9 +47,9 @@ def component(item, name, expected_type):
 
 def decode_gpg(item):
     return {
-        "private": component(item, "keyguard.gpg.private_key.armored", 1),
-        "public": component(item, "keyguard.gpg.public_key.armored", 0),
-        "fingerprint": component(item, "keyguard.gpg.fingerprint", 0).upper(),
+        "private": component(item, "keyvault.gpg.private_key.armored", 1),
+        "public": component(item, "keyvault.gpg.public_key.armored", 0),
+        "fingerprint": component(item, "keyvault.gpg.fingerprint", 0).upper(),
     }
 
 

@@ -5,7 +5,7 @@ Other scripts import code(raw, timestamp) and codes_during(raw, start, end);
 the latter accepts only periods intersecting a recorded native operation.
 Anchored to RFC 4226/6238 vectors.
 
-Uses standard-library HMAC and Base32; no Keyguard code or network requests.
+Uses standard-library HMAC and Base32; no KeyVault code or network requests.
 Steam encoding follows PyOTP's independently maintained implementation:
 https://pyauth.github.io/pyotp/_modules/pyotp/contrib/steam.html
 Mobile-OTP follows the original client source:

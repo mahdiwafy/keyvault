@@ -287,7 +287,7 @@ fn create_generated_socket_dir(tmpdir: &Path, initial_suffix: String) -> Result<
     let mut suffix = initial_suffix;
 
     for _ in 0..GENERATED_SOCKET_DIR_ATTEMPTS {
-        let socket_dir = tmpdir.join(format!("keyguard-android-ssh-{suffix}"));
+        let socket_dir = tmpdir.join(format!("keyvault-android-ssh-{suffix}"));
         match fs::create_dir(&socket_dir) {
             Ok(()) => {
                 if let Err(err) =
@@ -471,7 +471,7 @@ mod tests {
     #[test]
     fn generated_socket_guard_retries_preexisting_directory() {
         let temp = TestDir::new();
-        let taken_dir = temp.path().join("keyguard-android-ssh-abcdef");
+        let taken_dir = temp.path().join("keyvault-android-ssh-abcdef");
         fs::create_dir_all(&taken_dir).unwrap();
 
         let guard =

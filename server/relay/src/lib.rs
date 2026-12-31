@@ -1,4 +1,4 @@
-//! Keyguard relay: WebSocket rooms that let Keyguard devices find each other and
+//! KeyVault relay: WebSocket rooms that let KeyVault devices find each other and
 //! exchange opaque, end-to-end encrypted frames, plus short-lived TURN credentials and
 //! optional storage of sealed items that devices collect later.
 //!
@@ -60,7 +60,7 @@ use crate::room::{QueueBudget, Rooms};
 use crate::ticket::Tickets;
 
 /// The largest WebSocket message a client may send, in bytes. Part of the protocol, not a
-/// setting: Keyguard sends messages up to this size (`RelayCodec.MAX_MESSAGE_BYTES`), so a
+/// setting: KeyVault sends messages up to this size (`RelayCodec.MAX_MESSAGE_BYTES`), so a
 /// lower limit would break it.
 pub const MAX_FRAME_BYTES: usize = 65_536;
 

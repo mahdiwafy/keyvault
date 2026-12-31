@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.mahdiwafy.keyvault</id>
+  <name>KeyVault</name>
+  <developer id="com.mahdiwafy">
+    <name>Wafy</name>
+  </developer>
+  <summary>
+    <keyvault_text_res token="listing_summary" />
+  </summary>
+  <branding>
+    <color type="primary" scheme_preference="light">#c4eff4</color>
+    <color type="primary" scheme_preference="dark">#081f26</color>
+  </branding>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>LicenseRef-KeyVault-Source-Available=https://github.com/mahdiwafy/keyvault/blob/master/LICENSE</project_license>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <description>
+    <p>
+      <keyvault_text_res token="listing_description_title" />
+    </p>
+    <p>
+      <keyvault_text_res token="listing_description_disclaimer_bitwarden_legal" />
+    </p>
+    <p>
+      <keyvault_text_res token="listing_description_section_essentials" />
+    </p>
+    <ul>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_totp" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_generator" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_search" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_quick_search_desktop" />
+      </li>
+    </ul>
+    <p>
+      <keyvault_text_res token="listing_description_section_security" />
+    </p>
+    <ul>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_watchtower" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_unlock" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_ssh_agent" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_gpg_agent" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_environments_desktop" />
+      </li>
+    </ul>
+    <p>
+      <keyvault_text_res token="listing_description_section_data" />
+    </p>
+    <ul>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_multiple_accounts" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_self_hosted" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_offline" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_import" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_export" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_backup" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_attachment_preview" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_sends" />
+      </li>
+    </ul>
+    <p>
+      <keyvault_text_res token="listing_description_section_tools" />
+    </p>
+    <ul>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_linked_devices" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_other" />
+      </li>
+      <li>
+        <keyvault_text_res token="listing_description_highlight_design" />
+      </li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.mahdiwafy.keyvault.desktop</launchable>
+  <url type="homepage">https://github.com/mahdiwafy/keyvault/</url>
+  <url type="bugtracker">https://github.com/mahdiwafy/keyvault/issues/</url>
+  <url type="help">https://github.com/mahdiwafy/keyvault/discussions/</url>
+  <url type="translate">https://crowdin.com/project/keyvault/</url>
+  <url type="vcs-browser">https://github.com/mahdiwafy/keyvault/</url>
+  <url type="contribute">https://github.com/mahdiwafy/keyvault/</url>
+  <provides>
+    <binary>KeyVault</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>password manager</keyword>
+    <keyword>password generator</keyword>
+  </keywords>
+  <screenshots>
+    <screenshot type="default">
+      <caption>
+        <keyvault_text_res token="listing_screenshot_home_default" />
+      </caption>
+      <image>https://raw.githubusercontent.com/mahdiwafy/keyvault/9217702b8ff861c7432fc7f2385e833d17f8e6a8/screenshots/linux/home_default.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>
+        <keyvault_text_res token="listing_screenshot_home_dark" />
+      </caption>
+      <image>https://raw.githubusercontent.com/mahdiwafy/keyvault/9217702b8ff861c7432fc7f2385e833d17f8e6a8/screenshots/linux/home_dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>
+        <keyvault_text_res token="listing_screenshot_generator_default" />
+      </caption>
+      <image>https://raw.githubusercontent.com/mahdiwafy/keyvault/9217702b8ff861c7432fc7f2385e833d17f8e6a8/screenshots/linux/generator_default.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>
+        <keyvault_text_res token="listing_screenshot_watchtower_default" />
+      </caption>
+      <image>https://raw.githubusercontent.com/mahdiwafy/keyvault/9217702b8ff861c7432fc7f2385e833d17f8e6a8/screenshots/linux/watchtower_default.png</image>
+    </screenshot>
+  </screenshots>
+  <keyvault_releases />
+  <content_rating type="oars-1.1" />
+</component>

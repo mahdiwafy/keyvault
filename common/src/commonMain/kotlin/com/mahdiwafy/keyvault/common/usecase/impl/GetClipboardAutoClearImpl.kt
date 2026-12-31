@@ -1,0 +1,24 @@
+package com.mahdiwafy.keyvault.common.usecase.impl
+
+import com.mahdiwafy.keyvault.common.service.settings.SettingsReadRepository
+import com.mahdiwafy.keyvault.common.usecase.GetClipboardAutoClear
+import kotlin.time.Duration
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+
+class GetClipboardAutoClearImpl(
+    settingsReadRepository: SettingsReadRepository,
+) : GetClipboardAutoClear {
+    companion object {
+        private val DEFAULT_DURATION = with(Duration) { 1L.minutes }
+    }
+
+    private val sharedFlow = settingsReadRepository.getClipboardClearDelay()
+        .map { duration ->
+            duration ?: DEFAULT_DURATION
+        }
+        .distinctUntilChanged()
+
+    override fun invoke(): Flow<Duration> = sharedFlow
+}

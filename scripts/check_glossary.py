@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Keyguard's terminology catalog, examples and locale files."""
+"""Check KeyVault's terminology catalog, examples and locale files."""
 
 import csv
 import re
@@ -121,8 +121,8 @@ def check_locale(path, catalog, references):
         source = catalog[key]
         if source["policy"] == "preserve" and key != "feature.watchtower" and term != source["english"]:
             raise ValueError(f"{location}: preserve {source['english']!r} exactly")
-        if key == "brand.premium" and "Keyguard" not in term:
-            raise ValueError(f"{location}: missing Keyguard brand")
+        if key == "brand.premium" and "KeyVault" not in term:
+            raise ValueError(f"{location}: missing KeyVault brand")
         if key == "report.pwned":
             english = path.stem.split("-")[0] == "en"
             if (english and term != source["english"]) or (not english and "pwned" in term.casefold()):

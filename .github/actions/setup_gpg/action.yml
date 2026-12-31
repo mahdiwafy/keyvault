@@ -42,7 +42,7 @@ runs:
         }
 
         $env:Path = "$gpgBin;$env:Path"
-        "KEYGUARD_GPG_BIN_DIR=$gpgBin" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+        "KEYVAULT_GPG_BIN_DIR=$gpgBin" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
         "$gpgBin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
         $gpgPath = (Get-Command gpg.exe -CommandType Application | Select-Object -First 1).Source

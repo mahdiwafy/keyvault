@@ -1,6 +1,6 @@
 ---
 title: Export your vault
-description: "Export items from Keyguard as an encrypted ZIP archive or a KeePass database, with or without attachments."
+description: "Export items from KeyVault as an encrypted ZIP archive or a KeePass database, with or without attachments."
 section: backup
 type: how-to
 order: 20
@@ -8,11 +8,11 @@ platforms: all
 related: [migrating, credential-exchange, backups]
 ---
 
-To take a copy of your items out of Keyguard, export them as a
+To take a copy of your items out of KeyVault, export them as a
 password-protected ZIP archive or KeePass database.
 
 :::note
-You may not need an export to leave Keyguard. Bitwarden accounts stay usable in
+You may not need an export to leave KeyVault. Bitwarden accounts stay usable in
 the official Bitwarden apps, and KeePass databases stay `.kdbx` files that other
 KeePass apps open. To copy items into another app on the same Android device,
 use [Credential Exchange](/docs/credential-exchange/).
@@ -38,7 +38,7 @@ use [Credential Exchange](/docs/credential-exchange/).
 7. Select **Continue**.
 8. Enter a password for the file and confirm it.
 9. Select **Continue**.
-10. Review the export, then select **Export**. Keyguard saves the file to your
+10. Review the export, then select **Export**. KeyVault saves the file to your
     Downloads folder.
 
 **Export individual vault** appears when you have items outside an
@@ -50,14 +50,14 @@ items you can access in that account.
 
 ### ZIP archive
 
-Open `keyguard_export_<DATE>.zip` with a ZIP tool that
+Open `keyvault_export_<DATE>.zip` with a ZIP tool that
 supports AES-256 encryption. Enter the archive password.
 
-For **ZIP archive + age**, import the file with Keyguard.
+For **ZIP archive + age**, import the file with KeyVault.
 To open it elsewhere, decrypt it with [age](https://age-encryption.org/), then extract the ZIP:
 
 ```sh
-age --decrypt --output export.zip keyguard_export_<DATE>.zip.age
+age --decrypt --output export.zip keyvault_export_<DATE>.zip.age
 ```
 
 Enter the export password when prompted. The decrypted `export.zip` contains plaintext vault data; remove it after use.
@@ -70,6 +70,6 @@ Both archive formats contain the same entries. The age format uses scrypt to mak
 
 ### KeePass database
 
-Open `keyguard_export_<DATE>.kdbx` in a KeePass-compatible app.
+Open `keyvault_export_<DATE>.kdbx` in a KeePass-compatible app.
 Enter the database password. Folders become groups, and attached files are
 stored in the database. Organizations and collections aren't exported.

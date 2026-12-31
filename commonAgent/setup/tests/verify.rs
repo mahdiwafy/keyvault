@@ -1,6 +1,6 @@
 #![cfg(unix)]
 
-use keyguard_agent_setup::verify;
+use keyvault_agent_setup::verify;
 use std::{fs, os::unix::fs::PermissionsExt, path::Path, sync::Mutex};
 
 fn with_client(script: &str, check: impl FnOnce(&Path)) {

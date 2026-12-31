@@ -137,7 +137,7 @@ mod tests {
 
     #[test]
     fn external_gpgconf_socket_requires_create_socketdir_success() {
-        let gpg_home = PathBuf::from("/Users/alice/.keyguard/gnupg");
+        let gpg_home = PathBuf::from("/Users/alice/.keyvault/gnupg");
         let external_socket = "/private/tmp/gnupg/d.abc/S.gpg-agent";
         let mut invocation_count = 0;
 
@@ -161,7 +161,7 @@ mod tests {
 
     #[test]
     fn gpgconf_list_failure_preserves_home_status_and_output() {
-        let gpg_home = PathBuf::from("/Users/alice/.keyguard/gnupg");
+        let gpg_home = PathBuf::from("/Users/alice/.keyvault/gnupg");
 
         let error = gpgconf_agent_socket_path_with(&gpg_home, |_, args| {
             assert_eq!(args, ["--list-dirs", "agent-socket"]);

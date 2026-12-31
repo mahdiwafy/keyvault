@@ -1,0 +1,18 @@
+[package]
+name = "keyvault-instance-c"
+description = "Stable C ABI for KeyVault application instance coordination"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+keyvault-instance-core = { path = "../keyvault-instance-core" }
+
+[lints]
+workspace = true

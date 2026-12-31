@@ -5,11 +5,11 @@ resolver = "3"
 members = ["."]
 
 [package]
-name = "keyguard-relay-loadgen"
+name = "keyvault-relay-loadgen"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.94.0"
-description = "Load generator and resource sampler for the Keyguard relay."
+description = "Load generator and resource sampler for the KeyVault relay."
 publish = false
 
 [dependencies]

@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="listing_summary">Διαχείριση κωδικών πρόσβασης</string>
     <string name="listing_summary_long">Διαχειριστείτε εύκολα τους κωδικούς πρόσβασης</string>
-    <string name="listing_description_title">Το Keyguard είναι ένας ασφαλής, εύχρηστος διαχειριστής κωδικών. Λειτουργεί εκτός σύνδεσης και συγχρονίζεται με Bitwarden® και KeePass (KDBX).</string>
+    <string name="listing_description_title">Το KeyVault είναι ένας ασφαλής, εύχρηστος διαχειριστής κωδικών. Λειτουργεί εκτός σύνδεσης και συγχρονίζεται με Bitwarden® και KeePass (KDBX).</string>
     <string name="listing_description_disclaimer_bitwarden_legal">Μπορεί να χρησιμοποιηθεί με οποιαδήποτε εγκατάσταση Bitwarden®. Αυτό το προϊόν δεν συνδέεται με το έργο Bitwarden ούτε με την Bitwarden, Inc. Το Bitwarden® είναι σήμα κατατεθέν της Bitwarden Inc.</string>
     <!-- A heading above the list of the most used features -->
     <string name="listing_description_section_essentials">Βασικές λειτουργίες</string>
@@ -23,10 +23,10 @@
     <!-- Desktop only. A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_quick_search_desktop">Γρήγορη αναζήτηση: Βρείτε στοιχεία από κάθε εφαρμογή με καθολική συντόμευση και αντιγράψτε τις τιμές τους.</string>
     <string name="listing_description_highlight_watchtower">Παρατηρητήριο: Βρείτε κωδικούς που διέρρευσαν, επαναχρησιμοποιούνται ή είναι αδύναμοι, παραβιασμένους λογαριασμούς, απουσία ελέγχου ταυτότητας δύο παραγόντων, μη ασφαλείς ιστοτόπους και διπλότυπα στοιχεία ή στοιχεία που λήγουν.</string>
-    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks Keyguard -->
+    <!-- A list item that starts with the name of the feature. The app password is the password that unlocks KeyVault -->
     <string name="listing_description_highlight_unlock">Ξεκλείδωμα: Χρησιμοποιήστε τον κωδικό εφαρμογής ή ταχύτερη μέθοδο, όπως βιομετρικά στοιχεία, YubiKey ή κλειδί ασφαλείας.</string>
     <string name="listing_description_highlight_ssh_agent">Πράκτορας SSH: Συνδεθείτε σε διακομιστές και υπηρεσίες Git με κλειδιά SSH που δε φεύγουν ποτέ από το θησαυροφυλάκιο.</string>
-    <string name="listing_description_highlight_gpg_agent">Πράκτορας και εργαλεία GPG: Υπογράψτε και αποκρυπτογραφήστε από άλλες εφαρμογές ή το Keyguard με κλειδιά GPG που δε φεύγουν ποτέ από το θησαυροφυλάκιο.</string>
+    <string name="listing_description_highlight_gpg_agent">Πράκτορας και εργαλεία GPG: Υπογράψτε και αποκρυπτογραφήστε από άλλες εφαρμογές ή το KeyVault με κλειδιά GPG που δε φεύγουν ποτέ από το θησαυροφυλάκιο.</string>
     <!-- Desktop only. A list item that starts with the name of the feature. Coding agents are AI tools that write code -->
     <string name="listing_description_highlight_environments_desktop">Περιβάλλοντα (beta): Κρατήστε μεταβλητές περιβάλλοντος, όπως κλειδιά API, στο θησαυροφυλάκιο και δώστε τις σε τοπικά εργαλεία και πράκτορες προγραμματισμού.</string>
     <string name="listing_description_highlight_multiple_accounts">Πολλοί λογαριασμοί: Συνδεθείτε σε πολλούς λογαριασμούς Bitwarden και KeePass και δείτε τα στοιχεία τους σε ένα θησαυροφυλάκιο.</string>
@@ -36,7 +36,7 @@
     <!-- A list item that starts with the name of the feature -->
     <string name="listing_description_highlight_import">Εισαγωγή: Μεταφέρετε κωδικούς από περιηγητές και άλλους διαχειριστές κωδικών.</string>
     <!-- Android only. A list item that starts with the name of the feature -->
-    <string name="listing_description_highlight_credential_exchange_android">Ανταλλαγή διαπιστευτηρίων: Μεταφέρετε κωδικούς και κλειδιά πρόσβασης απευθείας μεταξύ Keyguard και άλλων εφαρμογών στη συσκευή σας.</string>
+    <string name="listing_description_highlight_credential_exchange_android">Ανταλλαγή διαπιστευτηρίων: Μεταφέρετε κωδικούς και κλειδιά πρόσβασης απευθείας μεταξύ KeyVault και άλλων εφαρμογών στη συσκευή σας.</string>
     <string name="listing_description_highlight_export">Εξαγωγή: Αποθηκεύστε στοιχεία και συνημμένα σε κρυπτογραφημένο αρχείο ZIP ή βάση δεδομένων KeePass.</string>
     <string name="listing_description_highlight_backup">Αντίγραφα ασφαλείας: Κρατήστε στιγμιότυπα του θησαυροφυλακίου με ιστορικό εκδόσεων σε φάκελο, διακομιστή WebDAV ή αποθηκευτικό χώρο συμβατό με S3.</string>
     <string name="listing_description_highlight_attachment_preview">Συνημμένα: Ανεβάστε αρχεία στο θησαυροφυλάκιο και δείτε εικόνες, κείμενο και αρχεία ZIP χωρίς αποθήκευση στον δίσκο.</string>
@@ -49,7 +49,7 @@
     <string name="listing_description_highlight_other">Προηγμένες λειτουργίες: Μαζικές ενέργειες, σύμβολα κράτησης θέσης πεδίων και παρακάμψεις URL.</string>
     <string name="listing_description_highlight_design">Περιβάλλον χρήστη: Σχεδίαση Material You με φωτεινά, σκούρα και μαύρα θέματα.</string>
     <!-- Android only. A sentence shown below the lists of features -->
-    <string name="listing_description_platforms_android">Το Keyguard διατίθεται και για Linux, macOS και Windows.</string>
+    <string name="listing_description_platforms_android">Το KeyVault διατίθεται και για Linux, macOS και Windows.</string>
     <!-- Android only. A label shown before the link to the source code of the app -->
     <string name="listing_description_source_code_android">Πηγαίος κώδικας:</string>
     <!-- Android only. A heading above the list of Android permissions and what the app uses each of them for -->

@@ -1,0 +1,341 @@
+package com.mahdiwafy.keyvault.feature.passkeyhybrid
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Bluetooth
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.mahdiwafy.keyvault.feature.home.settings.component.launchAppDetailsSettings
+import com.mahdiwafy.keyvault.feature.home.vault.component.FlatItemSimpleExpressive
+import com.mahdiwafy.keyvault.feature.home.vault.component.ItemGroup
+import com.mahdiwafy.keyvault.feature.home.vault.component.Section
+import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationController
+import com.mahdiwafy.keyvault.feature.navigation.NavigationIntent
+import com.mahdiwafy.keyvault.feature.passkeyhybrid.presentation.HybridCandidate
+import com.mahdiwafy.keyvault.feature.passkeyhybrid.presentation.HybridError
+import com.mahdiwafy.keyvault.feature.passkeyhybrid.presentation.HybridOperation
+import com.mahdiwafy.keyvault.feature.passkeyhybrid.presentation.HybridPhase
+import com.mahdiwafy.keyvault.feature.passkeyhybrid.presentation.HybridSessionState
+import com.mahdiwafy.keyvault.res.Res
+import com.mahdiwafy.keyvault.res.done
+import com.mahdiwafy.keyvault.res.local_network_permission_open_settings_action
+import com.mahdiwafy.keyvault.res.passkey_hybrid_choose
+import com.mahdiwafy.keyvault.res.passkey_hybrid_connecting
+import com.mahdiwafy.keyvault.res.passkey_hybrid_connecting_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_connection
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_connection_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_credentials
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_credentials_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_excluded
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_excluded_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_permission
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_permission_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_qr
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_qr_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_write
+import com.mahdiwafy.keyvault.res.passkey_hybrid_error_write_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_intro_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_intro_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_permission_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_permission_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_requirements
+import com.mahdiwafy.keyvault.res.passkey_hybrid_sending
+import com.mahdiwafy.keyvault.res.passkey_hybrid_sending_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_step_1_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_step_1_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_step_2_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_step_2_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_step_3_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_step_3_title
+import com.mahdiwafy.keyvault.res.passkey_hybrid_success_create
+import com.mahdiwafy.keyvault.res.passkey_hybrid_success_sign_in
+import com.mahdiwafy.keyvault.res.passkey_hybrid_success_text
+import com.mahdiwafy.keyvault.res.passkey_hybrid_waiting
+import com.mahdiwafy.keyvault.res.passkey_hybrid_waiting_text
+import com.mahdiwafy.keyvault.ui.NumberedStep
+import com.mahdiwafy.keyvault.ui.FlatSimpleNote
+import com.mahdiwafy.keyvault.ui.KeyVaultLoadingIndicator
+import com.mahdiwafy.keyvault.ui.SimpleNote
+import com.mahdiwafy.keyvault.ui.icons.ChevronIcon
+import com.mahdiwafy.keyvault.ui.icons.KeyVaultPasskey
+import com.mahdiwafy.keyvault.ui.icons.ShapedIcon
+import com.mahdiwafy.keyvault.ui.icons.ShapedIconSize
+import com.mahdiwafy.keyvault.ui.icons.icon
+import com.mahdiwafy.keyvault.ui.theme.okContainer
+import com.mahdiwafy.keyvault.ui.theme.onOkContainer
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+
+private val HybridSteps =
+    listOf(
+        Res.string.passkey_hybrid_step_1_title to Res.string.passkey_hybrid_step_1_text,
+        Res.string.passkey_hybrid_step_2_title to Res.string.passkey_hybrid_step_2_text,
+        Res.string.passkey_hybrid_step_3_title to Res.string.passkey_hybrid_step_3_text,
+    )
+
+/** One page of the flow inside the wizard. SAVE and VERIFY are hosted outside of it. */
+@Composable
+internal fun HybridPage(
+    state: HybridSessionState,
+    relay: State<HybridRelaySelection?>,
+    scanned: Boolean = false,
+) {
+    when (state.phase) {
+        HybridPhase.SCAN -> HybridIntroPage(scanned)
+        HybridPhase.PERMISSION -> HybridPermissionPage()
+        HybridPhase.CONNECTING,
+        HybridPhase.WAITING,
+        HybridPhase.SENDING,
+        -> HybridProgressPage(state)
+
+        HybridPhase.PICK -> HybridPickPage(state)
+        HybridPhase.SUCCESS -> HybridSuccessPage(state)
+        HybridPhase.ERROR -> HybridErrorPage(state)
+        HybridPhase.SAVE,
+        HybridPhase.VERIFY,
+        -> Unit
+    }
+    if (state.phase == HybridPhase.SCAN || state.error == HybridError.CONNECTION) {
+        HybridRelayPicker(relay)
+    }
+}
+
+@Composable
+private fun HybridIntroPage(scanned: Boolean) {
+    HybridStatusCard(
+        icon = {
+            ShapedIcon(
+                icon = Icons.Outlined.KeyVaultPasskey,
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        },
+        title = stringResource(Res.string.passkey_hybrid_intro_title),
+        text = stringResource(Res.string.passkey_hybrid_intro_text),
+    )
+    // The steps must not inherit the page's spacing between them.
+    Column(
+        modifier = Modifier
+            .fillMaxWidth(),
+    ) {
+        (if (scanned) HybridSteps.takeLast(1) else HybridSteps).forEachIndexed { index, (title, text) ->
+            NumberedStep(
+                number = index + 1,
+                title = stringResource(title),
+                text = stringResource(text),
+            )
+        }
+    }
+    FlatSimpleNote(
+        type = SimpleNote.Type.INFO,
+        text = stringResource(Res.string.passkey_hybrid_requirements),
+    )
+}
+
+@Composable
+private fun HybridPermissionPage() {
+    HybridStatusCard(
+        icon = {
+            ShapedIcon(
+                icon = Icons.Outlined.Bluetooth,
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        },
+        title = stringResource(Res.string.passkey_hybrid_permission_title),
+        text = stringResource(Res.string.passkey_hybrid_permission_text),
+    )
+}
+
+@Composable
+private fun HybridProgressPage(state: HybridSessionState) {
+    val (title, text) =
+        when (state.phase) {
+            HybridPhase.WAITING -> {
+                Res.string.passkey_hybrid_waiting to Res.string.passkey_hybrid_waiting_text
+            }
+
+            HybridPhase.SENDING -> {
+                Res.string.passkey_hybrid_sending to Res.string.passkey_hybrid_sending_text
+            }
+
+            else -> {
+                Res.string.passkey_hybrid_connecting to Res.string.passkey_hybrid_connecting_text
+            }
+        }
+    HybridRequestHeader(state)
+    HybridStatusCard(
+        icon = {
+            KeyVaultLoadingIndicator(
+                modifier = Modifier
+                    .size(ShapedIconSize),
+                contained = true,
+            )
+        },
+        title = stringResource(title),
+        text = stringResource(text),
+    )
+}
+
+@Composable
+private fun HybridPickPage(state: HybridSessionState) {
+    HybridRequestHeader(state)
+    Column {
+        Section(
+            text = stringResource(Res.string.passkey_hybrid_choose),
+        )
+        ItemGroup {
+            state.candidates.forEach { candidate ->
+                item(Triple(candidate.accountId, candidate.cipherId, candidate.credentialId)) {
+                    HybridCandidateItem(
+                        candidate = candidate,
+                        onClick = state.onPick?.let { onPick -> { onPick(candidate) } },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HybridCandidateItem(
+    candidate: HybridCandidate,
+    onClick: (() -> Unit)?,
+) {
+    // A passkey may have no user name; the item's name then leads.
+    val username = candidate.username.takeIf { it.isNotBlank() }
+    FlatItemSimpleExpressive(
+        leading = icon<RowScope>(Icons.Outlined.Key),
+        title = {
+            Text(username ?: candidate.title)
+        },
+        text = if (username != null) {
+            // composable
+            {
+                Text(candidate.title)
+            }
+        } else {
+            null
+        },
+        trailing = {
+            ChevronIcon()
+        },
+        onClick = onClick,
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun HybridSuccessPage(state: HybridSessionState) {
+    val title =
+        when (state.operation) {
+            HybridOperation.CREATE -> Res.string.passkey_hybrid_success_create
+            HybridOperation.SIGN_IN,
+            null,
+            -> Res.string.passkey_hybrid_success_sign_in
+        }
+    HybridRequestHeader(state)
+    HybridStatusCard(
+        icon = {
+            ShapedIcon(
+                icon = Icons.Outlined.Check,
+                containerColor = MaterialTheme.colorScheme.okContainer,
+                contentColor = MaterialTheme.colorScheme.onOkContainer,
+            )
+        },
+        title = stringResource(title),
+        text = stringResource(Res.string.passkey_hybrid_success_text),
+        content = {
+            val controller = LocalNavigationController.current
+            FilledTonalButton(
+                shapes = ButtonDefaults.shapes(),
+                onClick = {
+                    controller.queue(NavigationIntent.Pop)
+                },
+            ) {
+                Text(
+                    text = stringResource(Res.string.done),
+                )
+            }
+        },
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun HybridErrorPage(state: HybridSessionState) {
+    val (title, text) = hybridErrorText(state.error)
+    HybridRequestHeader(state)
+    HybridStatusCard(
+        icon = {
+            ShapedIcon(
+                icon = Icons.Outlined.ErrorOutline,
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+            )
+        },
+        title = stringResource(title),
+        text = stringResource(text),
+        content = if (state.error == HybridError.PERMISSION) {
+            // composable
+            {
+                val context = LocalContext.current
+                // Tonal, so its edge lines up with the text above.
+                FilledTonalButton(
+                    shapes = ButtonDefaults.shapes(),
+                    onClick = {
+                        context.launchAppDetailsSettings()
+                    },
+                ) {
+                    Text(
+                        text = stringResource(Res.string.local_network_permission_open_settings_action),
+                    )
+                }
+            }
+        } else {
+            null
+        },
+    )
+}
+
+private fun hybridErrorText(error: HybridError?): Pair<StringResource, StringResource> =
+    when (error) {
+        HybridError.QR -> {
+            Res.string.passkey_hybrid_error_qr_title to Res.string.passkey_hybrid_error_qr
+        }
+
+        HybridError.PERMISSION -> {
+            Res.string.passkey_hybrid_error_permission_title to Res.string.passkey_hybrid_error_permission
+        }
+
+        HybridError.NO_CREDENTIALS -> {
+            Res.string.passkey_hybrid_error_credentials_title to Res.string.passkey_hybrid_error_credentials
+        }
+
+        HybridError.WRITE -> {
+            Res.string.passkey_hybrid_error_write_title to Res.string.passkey_hybrid_error_write
+        }
+
+        HybridError.EXCLUDED -> {
+            Res.string.passkey_hybrid_error_excluded_title to Res.string.passkey_hybrid_error_excluded
+        }
+
+        HybridError.CONNECTION,
+        null,
+        -> {
+            Res.string.passkey_hybrid_error_connection_title to Res.string.passkey_hybrid_error_connection
+        }
+    }

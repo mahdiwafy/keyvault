@@ -52,7 +52,7 @@ per-run token, and acknowledged after queueing. Idle listeners block on OS event
 there is no directory watcher or periodic timer. Slow active clients have deadlines.
 User-only access does not isolate the app from malicious code running as that user.
 
-## Keyguard integration
+## KeyVault integration
 
 Normal desktop startup resolves its existing data directory and arbitrates before
 initializing crypto, DI, persistence, or background workers. Activation is retained
@@ -77,9 +77,9 @@ point also exercises isolated instance IPC and never opens the user's instance l
 Run from the repository root:
 
 ```sh
-cargo fmt -p keyguard-instance-c -p keyguard-instance-core -p keyguard-instance-jni -- --check
-cargo test -p keyguard-instance-c -p keyguard-instance-core -p keyguard-instance-jni --all-features --locked
-cargo clippy -p keyguard-instance-c -p keyguard-instance-core -p keyguard-instance-jni --all-targets --all-features --locked --no-deps -- -D warnings
+cargo fmt -p keyvault-instance-c -p keyvault-instance-core -p keyvault-instance-jni -- --check
+cargo test -p keyvault-instance-c -p keyvault-instance-core -p keyvault-instance-jni --all-features --locked
+cargo clippy -p keyvault-instance-c -p keyvault-instance-core -p keyvault-instance-jni --all-targets --all-features --locked --no-deps -- -D warnings
 ./gradlew :util:instance:desktopTest
 ./gradlew :util:instance:macosArm64Test
 ./gradlew :desktopApp:jvmTest

@@ -12,7 +12,7 @@
   import { callErrorCode, type PopupClient } from "../../src/lib/ui/popupClient";
   import { errorText, statusTitle } from "../../src/lib/ui/statusText";
 
-  const DOCS_URL = "https://keyguard.dev/docs/browser-extension/";
+  const DOCS_URL = "https://keyvault.mahdiwafy.my.id/docs/browser-extension/";
 
   interface Props {
     start?: () => void;

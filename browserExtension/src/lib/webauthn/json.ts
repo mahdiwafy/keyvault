@@ -8,7 +8,7 @@
 // later: the built-ins it calls are captured when the script loads, at
 // document_start, before any page script runs. Options of an unexpected shape
 // throw a TypeError; the caller then lets the browser handle the call, which
-// reports the error as it would without Keyguard.
+// reports the error as it would without KeyVault.
 type Json = Record<string, unknown>;
 
 const { apply } = Reflect;
@@ -23,7 +23,7 @@ const sliceBuffer = ArrayBuffer.prototype.slice;
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 /** Extension inputs nest a few levels: `prf.evalByCredential.<id>.first`. */
 const MAX_DEPTH = 8;
-/** The `authenticatorAttachment` of the credentials Keyguard returns. */
+/** The `authenticatorAttachment` of the credentials KeyVault returns. */
 const PLATFORM = "platform";
 
 // region Base64url
@@ -81,7 +81,7 @@ export function fromBase64Url(text: string): Uint8Array | null {
 // region Options
 
 function fail(what: string): never {
-  throw new NativeTypeError(`Keyguard can't read ${what}`);
+  throw new NativeTypeError(`KeyVault can't read ${what}`);
 }
 
 function record(value: unknown, what: string): Json {
@@ -151,7 +151,7 @@ function descriptor(value: unknown): Json {
 /**
  * Extension inputs and their results: BufferSources become base64url, as in
  * `AuthenticationExtensionsClientInputsJSON` (`prf`, `largeBlob`); plain
- * values and records pass through, so extensions Keyguard doesn't know reach
+ * values and records pass through, so extensions KeyVault doesn't know reach
  * the app as they are.
  */
 function extensionValue(value: unknown, depth: number): unknown {

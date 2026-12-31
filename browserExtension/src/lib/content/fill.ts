@@ -101,7 +101,7 @@ function writableNow(input: TextField, check: FieldCheck): FillRefusal | null {
 export type CanFill = (input: HTMLInputElement) => boolean;
 /** Why a fill may not write into a field, see ./guards.ts `fieldRefusal`; `null` when it may. */
 export type FieldCheck = (input: TextField) => FillRefusal | null;
-/** The value Keyguard filled into a field, if any. */
+/** The value KeyVault filled into a field, if any. */
 export type FilledValue = (input: HTMLInputElement) => string | undefined;
 
 /** The values of a login fill: the username, the password. */
@@ -223,7 +223,7 @@ export function pageForm(
  * form whose current password a fill may write and is empty. Its username,
  * if any, isn't one left to type: hidden or covered, or showing an account,
  * read-only or not, that the background compares with the login's. A field
- * Keyguard filled, [filledValue], still holds that value: the user may have
+ * KeyVault filled, [filledValue], still holds that value: the user may have
  * typed another account since. An empty username to type, or an empty
  * read-only one as pages keep autofill out, isn't one a fill wrote.
  */

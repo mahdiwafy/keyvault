@@ -5,12 +5,12 @@ resolver = "3"
 members = ["."]
 
 [package]
-name = "keyguard-relay"
+name = "keyvault-relay"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.94.0"
-repository = "https://github.com/AChep/keyguard-app"
-description = "Signaling relay and TURN credential service for Keyguard device-to-device sync."
+repository = "https://github.com/mahdiwafy/keyvault"
+description = "Signaling relay and TURN credential service for KeyVault device-to-device sync."
 publish = false
 
 [dependencies]
