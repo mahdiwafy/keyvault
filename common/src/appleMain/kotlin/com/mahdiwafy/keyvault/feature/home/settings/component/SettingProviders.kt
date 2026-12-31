@@ -39,10 +39,6 @@ actual fun settingPermissionWriteExternalStorageProvider(
     koinScope: Scope,
 ): SettingComponent = flowOf(null)
 
-actual fun settingSubscriptionsPlayStoreProvider(
-    koinScope: Scope,
-): SettingComponent = flowOf(null)
-
 actual fun settingYubiKeyUnlockProvider(
     koinScope: Scope,
 ): SettingComponent = flowOf(null)
