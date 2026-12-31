@@ -22,7 +22,7 @@ dependencyResolutionManagement {
         maven {
             url = 'https://jitpack.io'
             content {
-                includeGroup 'com.github.mahdiwafy'
+                includeGroup 'com.github.AChep'
                 includeGroup 'com.github.Kyant0'
                 includeGroup 'com.github.open-keychain.open-keychain'
             }

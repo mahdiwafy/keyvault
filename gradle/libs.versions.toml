@@ -68,7 +68,7 @@ horologist = "0.8.4-alpha"
 appDirs = "1.5.0"
 # https://github.com/arrow-kt/arrow
 arrow = "2.3.0.1"
-# https://github.com/mahdiwafy/bindin
+# https://github.com/AChep/bindin
 bindIn = "1.4.0"
 # https://github.com/yshrsmz/BuildKonfig
 buildkonfigPlugin = "0.24.0"
@@ -218,7 +218,7 @@ zip4j = "2.11.6"
 zxing = "3.5.4"
 
 [libraries]
-achep-bindin = { module = "com.github.mahdiwafy:bindin", version.ref = "bindIn" }
+achep-bindin = { module = "com.github.AChep:bindin", version.ref = "bindIn" }
 android-billing = { module = "com.android.billingclient:billing", version.ref = "androidBillingClient" }
 android-billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "androidBillingClient" }
 android-desugarjdklibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "androidDesugar" }
