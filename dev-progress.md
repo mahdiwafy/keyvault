@@ -17,7 +17,7 @@ signing in to Bitwarden cloud or a self-hosted Vaultwarden server. Advanced tool
   (~924 KB, relay/P2P): legacy, hidden from UI in phase 1, deleted in phase 2.
 - KeePass KDBX references spread across ~209 files: legacy, same treatment.
 
-## Phase 1 — product surface (in progress, 2026-12-31)
+## Phase 1 — product surface (done, 2026-12-31)
 
 - [x] Add-account UI offers only Bitwarden. Central gate: `addableAccountTypes()` in
   `common/src/commonMain/kotlin/com/mahdiwafy/keyvault/feature/home/settings/accounts/model/AccountType.kt`
@@ -35,9 +35,14 @@ signing in to Bitwarden cloud or a self-hosted Vaultwarden server. Advanced tool
   "legacy, not offered"), landing `server/web/src/consts.ts`.
 - [ ] Advanced settings regrouping under an "Advanced" label: not done in phase 1
   (settings structure not yet audited for a low-risk regroup; do it with phase 2 UI work).
-- [ ] Build verification: GitHub Actions release workflow with `publish=false`.
-  Run ID `52949687263` (publish=false) — status filled in below after it finishes.
-- Commits: `a65967a4` (phase 1 changes), plus this progress-file move to repo root.
+- [x] Build verification: GitHub Actions release workflow run `52949687263`
+  (`publish=false`) finished **success**: Android APK, Windows MSIX and browser extension
+  jobs all green, publish skipped as intended. (First attempt: extension job failed on a
+  Maven Central HTTP 429 while resolving Gradle plugins — infrastructure, unrelated to
+  this change; rerunning the failed job passed.)
+- Commits: `a65967a4` (phase 1 changes), `1eee23bb` (progress log moved to repo root as
+  `dev-progress.md`, the single progress file), plus the docs-only commit recording the
+  final run status.
 
 ### Decisions and why
 
