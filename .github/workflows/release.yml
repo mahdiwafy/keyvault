@@ -203,7 +203,7 @@ jobs:
           TAG="v$VERSION"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "KeyVault $VERSION" --generate-notes
           gh release upload "$TAG" --clobber \
-            dist/android-apk/*.apk \
+            dist/android-apk/apk/none/release/*.apk \
             dist/windows-msix-x64/*.msix \
             dist/browser-extension/*.zip
           gh release view "$TAG" --json url,assets --jq '"release: \(.url)", (.assets[] | "  \(.name) \(.size)")'

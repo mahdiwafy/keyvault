@@ -92,7 +92,6 @@ private class WearApplicationModule(
     val module = module {
         single<android.app.Application> { application() }
         single<android.content.Context> { get<android.app.Application>() }
-        single<BillingManager> { BillingManagerImpl(application()) }
         single { FlavorConfig(isFreeAsBeer = true) }
         single { AppDistribution(isStore = BuildConfig.FLAVOR == "playStore", storeUrl = URL_PLAY_STORE) }
         single<AndroidIpcRegistrationService> { AndroidIpcRegistrationServiceNone }

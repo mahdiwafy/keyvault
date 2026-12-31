@@ -128,7 +128,6 @@ private class PhoneApplicationModule(
         includes(AndroidVaultShareModule().module)
         single<android.app.Application> { application() }
         single<android.content.Context> { get<android.app.Application>() }
-        single<BillingManager> { BillingManagerImpl(application()) }
         single { FlavorConfig(isFreeAsBeer = BuildConfig.FLAVOR == "none") }
         // Google Play services on the playStore flavor, the browser on none.
         single<GoogleTokenSource> { createGoogleTokenSource(get<android.content.Context>()) }
