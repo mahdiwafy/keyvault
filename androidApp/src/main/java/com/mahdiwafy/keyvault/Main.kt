@@ -8,7 +8,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import coil3.SingletonImageLoader
-import com.mahdiwafy.keyvault.bindin.bindBlock
+import com.artemchep.bindin.bindBlock
 import com.mahdiwafy.keyvault.android.AndroidCapabilityWorkers
 import com.mahdiwafy.keyvault.android.AndroidCredentialCapabilitiesModule
 import com.mahdiwafy.keyvault.android.BaseApp

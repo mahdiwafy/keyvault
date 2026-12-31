@@ -66,6 +66,8 @@ _(empty — add `docs/features/<slug>.md` and link it here when you ship a verti
 
 ## 5. Progress log (append-only, newest first)
 
+- **2026-12-31** — CI run 2 (52882905804): extension OK; Android failed on `Unresolved reference bindin` -> restored imports to `com.artemchep.bindin.bindBlock`; Windows arm64 failed in `signReleaseMsix` because `msix_sideload_pfx_path` backslashes were unescaped by gradle.properties -> workflow now writes forward-slash path.
+
 - **2026-12-31** — CI run 1 (52881097707): extension zips built OK; Android failed resolving rewritten JitPack coordinate → restored `com.github.AChep:bindin` in `gradle/libs.versions.toml` + `settings.gradle` (commit `4e4e9fd4`).
 
 - **2026-12-31** — Rebrand complete: package `com.mahdiwafy.keyvault`, version reset 1.0.0, domains/emails/ids mapped, team catalog, keystore + MSIX cert generated, version fan-out files patched (Cargo.toml/lock, xcode config), Material 3 brand scheme (`SchemeVibrant`, `#0042E5`) wired across common/android/desktop theme entry points, icon raster pass over Android/desktop/iOS/MSIX/web/extension/promo art, old screenshots replaced with branded placeholders, docs hub written, single `release.yml` workflow authored (signed none-release APK + MSIX x64/arm64 + extension zips → GitHub Release v1.0.0).
