@@ -191,3 +191,17 @@ no R8) is not available; the zero-downgrade lever is not building a
 platform you do not need: fast-build now takes a platform input
 (both/android/windows, default both), e.g.
 gh workflow run fast-build.yml --ref main -f platform=android.
+- Pill/expressive verification: fast-build run 53015405245
+  (platform=android, commit 9eb64bf0) success, Android 41m06s,
+  Windows skipped by the new input. Honest timing: setup ~2m,
+  Build step 38m22s (Gradle BUILD SUCCESSFUL in 38m21s;
+  compileAndroidMain starts ~20m into the build after the other
+  modules, R8 minify alone ~9.5m at the end), cache save 31s.
+  That is slower than the 36m39s cold-cache first fast run wall
+  time (which was bounded by Windows) — runner variance plus a
+  full commonMain recompile + R8. The platform input saves waiting
+  for the other platform, not the compile itself; there is no
+  zero-downgrade way around the KMP release compile + R8 on
+  GitHub-hosted runners. Windows compile of the same common code
+  was not re-run after the colors fix (Android proved it); run
+  platform=both before the next publish.
