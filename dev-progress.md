@@ -135,4 +135,8 @@ vault where the local data will be stored" with an app-password field. Fixed:
 - Use it for iteration: `gh workflow run fast-build.yml --ref main`, then
   download artifacts from the run. Release stays for publish and
   cross-platform verification.
-- First fast run: pending below.
+- First fast run 52999981736 (commit 1a501be3) green, cold cache:
+  Android 36m32s, Windows 31m50s, wall 36m39s, vs Release run
+  52992880239 Android 46m25s / Windows 46m15s. This run wrote the
+  Gradle caches (android/desktop groups), so later iteration runs
+  should be faster still; measure again on the next iteration.
