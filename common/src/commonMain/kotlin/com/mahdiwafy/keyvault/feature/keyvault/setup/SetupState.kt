@@ -16,6 +16,10 @@ import kotlinx.coroutines.flow.emptyFlow
 @optics
 data class SetupState(
     val sideEffects: SideEffects = SideEffects(),
+    val email: TextFieldModel,
+    val selfHosted: Boolean = false,
+    val onSelfHostedChange: (Boolean) -> Unit = {},
+    val serverUrl: TextFieldModel,
     val password: TextFieldModel,
     val crashlytics: SwitchFieldModel,
     val biometric: Biometric? = null,

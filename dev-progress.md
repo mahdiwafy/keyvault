@@ -52,6 +52,28 @@ signing in to Bitwarden cloud or a self-hosted Vaultwarden server. Advanced tool
 - Gate at `addableAccountTypes()` instead of editing each screen: it is the single source
   every add-account list reads, so no entry point can offer a removed provider by accident.
 
+## First-run sign-in (2026-12-31, owner feedback)
+
+Owner screenshot showed the first screen was still "Keyguard — Create an encrypted
+vault where the local data will be stored" with an app-password field. Fixed:
+
+- [x] First-run screen is now the Bitwarden/Vaultwarden sign-in: server chooser
+  "Bitwarden (bitwarden.com)" vs "Self-hosted (Vaultwarden)" (server URL field
+  shown for self-hosted), email, master password, optional biometric unlock.
+  No local-vault creation step is shown.
+- [x] Architecture note: accounts are stored encrypted under the local vault's
+  master key, so a local vault must exist before login can store the account.
+  It is now created transparently with the same master password the user typed
+  for the server; `PendingFirstLogin` hands the entered sign-in to the main
+  screen, which opens `BitwardenLoginRoute` prefilled with `autoSubmit=true`.
+  Existing installs/accounts are untouched (unlock flow unchanged).
+- [x] Brand: `keyvaultSpan()` appended "guard" — now "KeyVault" everywhere it is
+  used (setup, search, two-pane, wear). Launcher app name was already KeyVault.
+- [ ] Verify on device after install; 2FA/SSO still handled by the existing
+  login flow after auto-submit. Translations of changed strings are stale
+  (base + en-US/en-GB updated).
+- Build verification: run ID/status recorded below after CI.
+
 ## Phase 2 — code removal (next, concrete steps)
 
 1. Remove the Android companion KeePass entry point (`CompanionAuthActivity.kt`,

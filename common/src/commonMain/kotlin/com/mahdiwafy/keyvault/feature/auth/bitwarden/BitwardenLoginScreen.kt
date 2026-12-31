@@ -117,6 +117,7 @@ fun BitwardenLoginScreen(
             BitwardenLoginScreen(
                 transmitter = transmitter,
                 state = okState,
+                autoSubmit = args.autoSubmit,
             )
         },
     )
@@ -126,10 +127,20 @@ fun BitwardenLoginScreen(
 fun BitwardenLoginScreen(
     transmitter: RouteResultTransmitter<Unit>,
     state: LoginState,
+    autoSubmit: Boolean = false,
 ) {
     val controller by rememberUpdatedState(LocalNavigationController.current)
     val bitwardenLoginTwofaRouteFactory = currentKoinScope().get<BitwardenLoginTwofaRouteFactory>()
     com.mahdiwafy.keyvault.feature.editor.ui.EditorDialog(state.editor)
+    // First-run sign-in was already entered on the setup screen:
+    // submit it once as soon as the form is ready.
+    var autoSubmitted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.onLoginClick, autoSubmitted) {
+        if (autoSubmit && !autoSubmitted && state.onLoginClick != null) {
+            autoSubmitted = true
+            state.onLoginClick.invoke()
+        }
+    }
     CollectedEffect(state.effects.onSuccessFlow) {
         // Notify that we have successfully logged in, and that
         // the caller can now decide what to do.

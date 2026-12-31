@@ -20,6 +20,8 @@ data class BitwardenLoginRoute(
         // server
         val env: ServerEnv = ServerEnv(),
         val envEditable: Boolean = true,
+        /** Submit once automatically (first-run sign-in already entered). */
+        val autoSubmit: Boolean = false,
     )
 
     @Composable

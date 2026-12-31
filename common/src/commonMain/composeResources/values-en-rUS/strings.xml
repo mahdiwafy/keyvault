@@ -1297,12 +1297,14 @@
     <string name="privilegedapps_empty_label">No privileged apps</string>
     <string name="privilegedapps_user_apps">User apps</string>
     <string name="privilegedapps_community_apps">Community apps</string>
-    <string name="setup_header_text">Create an encrypted vault where the local data will be stored.</string>
-    <string name="setup_field_app_password_label">App password</string>
+    <string name="setup_server_bitwarden">Bitwarden (bitwarden.com)</string>
+    <string name="setup_server_self_hosted">Self-hosted (Vaultwarden)</string>
+    <string name="setup_header_text">Sign in to your Bitwarden or Vaultwarden server.</string>
+    <string name="setup_field_app_password_label">Master password</string>
     <string name="setup_checkbox_biometric_auth">Biometric authentication</string>
     <string name="setup_biometric_auth_confirm_title">Create a vault</string>
     <string name="setup_button_send_crash_reports">Send crash reports</string>
-    <string name="setup_button_create_vault">Create a vault</string>
+    <string name="setup_button_create_vault">Sign in</string>
     <string name="setup_kdf_invalid_text">The advanced settings are not valid.</string>
     <string name="setup_action_erase_data_title">Erase app data</string>
     <string name="setup_action_erase_data_text">Close the app and erase all local app data</string>

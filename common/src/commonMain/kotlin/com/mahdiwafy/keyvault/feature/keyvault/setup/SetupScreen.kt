@@ -55,6 +55,7 @@ import com.mahdiwafy.keyvault.feature.masterkdf.MasterKdfForm
 import com.mahdiwafy.keyvault.res.*
 import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.ui.AutofillButton
+import com.mahdiwafy.keyvault.ui.EmailFlatTextField
 import com.mahdiwafy.keyvault.ui.ExpandedIfNotEmpty
 import com.mahdiwafy.keyvault.ui.FlatItemLayout
 import com.mahdiwafy.keyvault.ui.KeyVaultLoadingIndicator
@@ -62,6 +63,7 @@ import com.mahdiwafy.keyvault.ui.LeMOdelBottomSheet
 import com.mahdiwafy.keyvault.ui.OptionsButton
 import com.mahdiwafy.keyvault.ui.OtherScaffold
 import com.mahdiwafy.keyvault.ui.PasswordFlatTextField
+import com.mahdiwafy.keyvault.ui.UrlFlatTextField
 import com.mahdiwafy.keyvault.ui.skeleton.SkeletonButton
 import com.mahdiwafy.keyvault.ui.skeleton.SkeletonCheckbox
 import com.mahdiwafy.keyvault.ui.skeleton.SkeletonText
@@ -225,12 +227,65 @@ fun ColumnScope.SetupContent(
         } else {
             null
         }
-    PasswordFlatTextField(
+    // Server chooser: official Bitwarden cloud or a self-hosted
+    // Vaultwarden server.
+    CheckboxItem(
+        shapeState = ShapeState.START,
+        padding = PaddingValues(0.dp),
+        title = {
+            Text(
+                text = stringResource(Res.string.setup_server_bitwarden),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        },
+        checked = !setupState.selfHosted,
+        onCheckedChange = { checked ->
+            if (checked) setupState.onSelfHostedChange(false)
+        },
+    )
+    Spacer(Modifier.height(3.dp))
+    CheckboxItem(
+        shapeState = ShapeState.END,
+        padding = PaddingValues(0.dp),
+        title = {
+            Text(
+                text = stringResource(Res.string.setup_server_self_hosted),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        },
+        checked = setupState.selfHosted,
+        onCheckedChange = { checked ->
+            if (checked) setupState.onSelfHostedChange(true)
+        },
+    )
+    Spacer(Modifier.height(16.dp))
+    EmailFlatTextField(
         modifier = Modifier
             .focusRequester(focusRequester),
         fieldModifier = Modifier
-            .contentType(ContentType.NewPassword),
+            .contentType(ContentType.EmailAddress),
         shapeState = ShapeState.START,
+        value = setupState.email,
+        keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Next,
+        ),
+    )
+    if (setupState.selfHosted) {
+        Spacer(Modifier.height(3.dp))
+        UrlFlatTextField(
+            shapeState = ShapeState.CENTER,
+            label = stringResource(Res.string.addaccount_base_env_server_url_label),
+            value = setupState.serverUrl,
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Next,
+            ),
+        )
+    }
+    Spacer(Modifier.height(3.dp))
+    PasswordFlatTextField(
+        fieldModifier = Modifier
+            .contentType(ContentType.Password),
+        shapeState = ShapeState.END,
         testTag = "field:password",
         label = stringResource(Res.string.setup_field_app_password_label),
         value = setupState.password,
@@ -254,7 +309,7 @@ fun ColumnScope.SetupContent(
         Spacer(Modifier.height(3.dp))
 
         CheckboxItem(
-            shapeState = ShapeState.CENTER,
+            shapeState = ShapeState.END,
             padding = PaddingValues(0.dp),
             title = {
                 Text(
@@ -266,19 +321,6 @@ fun ColumnScope.SetupContent(
             onCheckedChange = setupState.biometric.onChange,
         )
     }
-    Spacer(Modifier.height(3.dp))
-    CheckboxItem(
-        shapeState = ShapeState.END,
-        padding = PaddingValues(0.dp),
-        title = {
-            Text(
-                text = stringResource(Res.string.setup_button_send_crash_reports),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        },
-        checked = setupState.crashlytics.checked,
-        onCheckedChange = setupState.crashlytics.onChange,
-    )
     Spacer(Modifier.height(24.dp))
     val onCreateButtonClick by rememberUpdatedState(setupState.onCreateVault)
     Button(
@@ -370,5 +412,5 @@ fun keyvaultSpan() =
         ) {
             append("Key")
         }
-        append("guard")
+        append("Vault")
     }

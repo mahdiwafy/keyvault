@@ -28,7 +28,12 @@ import com.mahdiwafy.keyvault.feature.auth.common.util.validatedPassword as vali
 import com.mahdiwafy.keyvault.feature.loading.LoadingTask
 import com.mahdiwafy.keyvault.feature.localization.TextHolder
 import com.mahdiwafy.keyvault.feature.localization.wrap
+import com.mahdiwafy.keyvault.common.util.normalizeServerUrl
+import com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginRoute
+import com.mahdiwafy.keyvault.feature.auth.common.util.ValidationUrl
+import com.mahdiwafy.keyvault.feature.auth.common.util.validateUrl
 import com.mahdiwafy.keyvault.feature.masterkdf.MasterKdfFormHandle
+import com.mahdiwafy.keyvault.provider.bitwarden.ServerEnv
 import com.mahdiwafy.keyvault.feature.masterkdf.masterKdfFormHandle
 import com.mahdiwafy.keyvault.feature.navigation.state.RememberStateFlowScope
 import com.mahdiwafy.keyvault.feature.navigation.state.produceScreenState
@@ -106,6 +111,9 @@ suspend fun RememberStateFlowScope.setupStateProducer(
     }
 
     val passwordHandle = textFieldHandle("password", initial = DEFAULT_PASSWORD)
+    val emailHandle = textFieldHandle("email", initial = "")
+    val serverUrlHandle = textFieldHandle("serverUrl", initial = "")
+    val selfHostedSink = mutablePersistedFlow("selfHosted") { false }
 
     // Only one key derivation runs at a time: a test does not start
     // while the vault is being created, and the other way round.
@@ -165,6 +173,13 @@ suspend fun RememberStateFlowScope.setupStateProducer(
         // biometric authentication.
         hasBiometric = createVaultWithMasterPasswordAndBiometric != null,
     )
+    val loginFormFlow = combine(
+        emailHandle.sink,
+        serverUrlHandle.sink,
+        selfHostedSink,
+    ) { emailCell, serverUrlCell, selfHosted ->
+        Triple(emailCell, serverUrlCell, selfHosted)
+    }
     return combine(
         passwordHandle.sink
             .map { cell -> cell to validateMasterPassword(cell.text) },
@@ -172,13 +187,30 @@ suspend fun RememberStateFlowScope.setupStateProducer(
         biometricStateFlow,
         executor.isExecutingFlow,
         combine(kdfForm.stateFlow, kdfExpandedSink, ::Pair),
-    ) { (passwordCell, validatedPassword), crashlytics, biometric, taskIsExecuting, (kdf, kdfExpanded) ->
+        loginFormFlow,
+    ) { (passwordCell, validatedPassword), crashlytics, biometric, taskIsExecuting, (kdf, kdfExpanded), (emailCell, serverUrlCell, selfHosted) ->
         val validationError = (validatedPassword as? Validated.Failure)?.error
+        val emailValid = emailCell.text.isNotBlank() && "@" in emailCell.text
+        val serverUrlValid = !selfHosted ||
+                (serverUrlCell.text.isNotBlank() &&
+                    validateUrl(normalizeServerUrl(serverUrlCell.text)) == ValidationUrl.OK)
         val canCreateVault = validationError == null &&
+                emailValid &&
+                serverUrlValid &&
                 kdf.kdf != null &&
                 !kdf.test.isRunning &&
                 !taskIsExecuting
         val state = SetupState(
+            email = TextFieldModel(
+                cell = emailCell,
+                handle = emailHandle,
+            ),
+            selfHosted = selfHosted,
+            onSelfHostedChange = selfHostedSink::value::set,
+            serverUrl = TextFieldModel(
+                cell = serverUrlCell,
+                handle = serverUrlHandle,
+            ),
             biometric = biometric,
             kdf = kdf,
             kdfExpanded = kdfExpanded,
@@ -199,9 +231,11 @@ suspend fun RememberStateFlowScope.setupStateProducer(
             isLoading = taskIsExecuting,
             actions = actions,
             onCreateVault = if (canCreateVault) {
-                // If the biometric is checked & possible, then ask user to
-                // confirm his identity.
-                if (createVaultWithMasterPasswordAndBiometricFn != null && biometric?.checked == true) {
+                // The first-run form is the Bitwarden/Vaultwarden sign-in.
+                // Stash it, then create the local vault transparently with
+                // the same master password; the main screen opens the
+                // login flow with these values once the vault exists.
+                val createVault = if (createVaultWithMasterPasswordAndBiometricFn != null && biometric?.checked == true) {
                     createVaultWithBiometricAction(
                         createVaultFn = createVaultWithMasterPasswordAndBiometricFn,
                         passwordHandle = passwordHandle,
@@ -212,6 +246,24 @@ suspend fun RememberStateFlowScope.setupStateProducer(
                 } else {
                     createVaultWithPasswordAction
                 }
+                val submit: () -> Unit = {
+                    PendingFirstLogin.stash(
+                        BitwardenLoginRoute.Args(
+                            email = emailHandle.sink.value.text.trim(),
+                            password = passwordHandle.sink.value.text,
+                            env = if (selfHostedSink.value) {
+                                ServerEnv(
+                                    baseUrl = normalizeServerUrl(serverUrlHandle.sink.value.text),
+                                )
+                            } else {
+                                ServerEnv()
+                            },
+                            autoSubmit = true,
+                        ),
+                    )
+                    createVault()
+                }
+                submit
             } else {
                 null
             },
