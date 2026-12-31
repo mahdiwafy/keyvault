@@ -22,40 +22,33 @@ class AddAccountOptionsTest {
     private val watch = phone.copy(isWatch = true)
 
     @Test
-    fun `phones and desktops list private and shared vaults first`() {
+    fun `every platform lists only Bitwarden`() {
         listOf(phone, Platform.Desktop.Windows).forEach { platform ->
             assertEquals(
-                listOf(
-                    AddAccountOption.PRIVATE_VAULT,
-                    AddAccountOption.SHARED_VAULT,
-                    AddAccountOption.BITWARDEN,
-                    AddAccountOption.KEEPASS,
-                ),
+                listOf(AddAccountOption.BITWARDEN),
                 addableAccountOptions(platform),
             )
         }
     }
 
     @Test
-    fun `a watch lists only Bitwarden and KeePass`() {
+    fun `a watch lists only Bitwarden`() {
         assertEquals(
-            listOf(AddAccountOption.BITWARDEN, AddAccountOption.KEEPASS),
+            listOf(AddAccountOption.BITWARDEN),
             addableAccountOptions(watch),
         )
     }
 
     @Test
-    fun `the vaults are a group of their own before the other providers`() {
+    fun `the offered options form a single group`() {
         assertEquals(
             listOf(
-                listOf(AddAccountOption.PRIVATE_VAULT, AddAccountOption.SHARED_VAULT),
-                listOf(AddAccountOption.BITWARDEN, AddAccountOption.KEEPASS),
+                listOf(AddAccountOption.BITWARDEN),
             ),
             addableAccountOptions(phone).groups(),
         )
-        // With no vault offered, there is one group.
         assertEquals(
-            listOf(listOf(AddAccountOption.BITWARDEN, AddAccountOption.KEEPASS)),
+            listOf(listOf(AddAccountOption.BITWARDEN)),
             addableAccountOptions(watch).groups(),
         )
     }

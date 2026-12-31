@@ -8,7 +8,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.mahdiwafy.keyvault.platform.CurrentPlatform
 import com.mahdiwafy.keyvault.platform.Platform
 import com.mahdiwafy.keyvault.platform.isPortable
-import com.mahdiwafy.keyvault.platform.util.hasWatch
 import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.res.ic_logo_bitwarden
 import com.mahdiwafy.keyvault.res.ic_keyvault
@@ -53,21 +52,19 @@ enum class AccountType(
     ),
 }
 
-/** Account types available to [addableAccountOptions] and the account screen on this platform. */
+/**
+ * Account types available to [addableAccountOptions] and the account screen.
+ *
+ * KeyVault is a Bitwarden/Vaultwarden client: the only account a user can add
+ * is a Bitwarden account (Bitwarden cloud or a self-hosted Vaultwarden
+ * server). The KeePass and native providers still exist in the code for
+ * accounts added by older versions, but they are no longer offered.
+ */
+@Suppress("UNUSED_PARAMETER")
 fun addableAccountTypes(
     platform: Platform = CurrentPlatform,
     portable: Boolean = isPortable,
-): List<AccountType> = AccountType.entries
-    .filter { type ->
-        when (type) {
-            AccountType.BITWARDEN -> true
-
-            // The account of a local database keeps its absolute path.
-            AccountType.KEEPASS -> !portable
-
-            AccountType.NATIVE -> !platform.hasWatch()
-        }
-    }
+): List<AccountType> = listOf(AccountType.BITWARDEN)
 
 data class ProviderCapabilities(
     val supportsSends: Boolean,

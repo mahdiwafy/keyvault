@@ -8,30 +8,29 @@
 
 # KeyVault
 
-**KeyVault** is a free, open-source, cross-platform password manager for **Android**, **Windows**
-(plus Linux and macOS desktops), **Apple platforms** and **the browser**. One end-to-end
-encrypted vault powers inline autofill, passkeys, a native desktop app, a browser extension,
-SSH/GPG agents, a headless CLI and a self-hostable relay — backed by Bitwarden/Vaultwarden,
-KeePass KDBX files or KeyVault native accounts.
+**KeyVault** is a free, open-source, user-friendly client for **Bitwarden** and
+**Vaultwarden** — an alternative app for the vault you already have. Sign in to Bitwarden
+cloud or your own self-hosted Vaultwarden server, and your passwords, passkeys and TOTP
+codes are there on Android, Windows (plus Linux and macOS desktops), Apple platforms and
+in the browser, with inline autofill everywhere.
 
 Built with Kotlin Multiplatform + Compose Multiplatform, Rust, and a Manifest V3 WXT browser
 extension.
 
 ## Why KeyVault
 
-- **One vault, every surface** — Android phone and Wear OS watch, desktop (Windows/Linux/macOS),
-  Apple devices, browser extension, CLI and agents all share the same encrypted data model.
-- **Works with your existing vault** — sign in to Bitwarden/Vaultwarden, open KeePass KDBX files
-  from disk or cloud drives (Google Drive, WebDAV, S3), or create a KeyVault native account with
-  peer-to-peer sync and an optional self-hosted relay.
+- **One simple sign-in** — server address, email, master password. Bitwarden cloud by
+  default; point it at your own Vaultwarden server if you self-host. No local vault files
+  to manage, nothing else to set up.
+- **Your existing vault, nicer app** — folders, collections, organizations, Sends,
+  attachments, 2FA and live sync, end-to-end encrypted exactly as Bitwarden does it.
 - **Complete autofill** — Android inline autofill service plus a dedicated autofill keyboard,
-  passkey provider (Credential Manager + FIDO2 hybrid), browser inline menus and save prompts,
-  desktop-to-browser native messaging and passkey bridge.
-- **Security without compromises** — Rust crypto core, Argon2id/PBKDF2 key derivation, age and
-  KDBX support, HIBP leak monitoring, Watchtower audits, TOTP, passkey storage and hardware-key
-  (YubiKey) support.
-- **Nothing to unlock** — there is no paywall, subscription, licence key or purchase flag in the
-  code: every capability, including hosted relay pairing and multiple accounts, is always active.
+  passkey provider (Credential Manager + FIDO2 hybrid), browser inline menus and save prompts.
+- **Free, everything included** — there is no paywall, subscription, licence key or purchase
+  flag in the code: every capability is always active.
+- **Advanced tools when you want them** — SSH/GPG agents, a headless CLI, YubiKey support,
+  Watchtower audits and HIBP leak monitoring are built in for power users, without getting
+  in the way of everyday use.
 
 The full feature inventory per platform is in [`FEATURES.md`](FEATURES.md).
 

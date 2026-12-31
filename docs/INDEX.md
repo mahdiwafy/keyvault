@@ -33,6 +33,7 @@
 | [`FEATURES.md`](FEATURES.md) | complete feature inventory per platform and implementing modules |
 | [`DECISIONS.md`](DECISIONS.md) | accepted ADRs — read before reversing anything non-obvious |
 | [`ROADMAP.md`](ROADMAP.md) | next vertical slices with concrete entry points |
+| [`PROGRESS.md`](PROGRESS.md) | living progress log: product direction, phase status, next steps |
 | [`features/`](features/) | per-feature deep dives (create `docs/features/<slug>.md` and link here) |
 
 ### Feature docs index

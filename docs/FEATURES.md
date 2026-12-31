@@ -1,5 +1,11 @@
 # KeyVault features
 
+KeyVault is a Bitwarden/Vaultwarden client: signing in to a Bitwarden cloud or
+self-hosted Vaultwarden server is the one supported way to add an account. The KeePass and
+KeyVault native-account providers below are legacy code kept for accounts added by older
+versions; they are no longer offered in the UI and are scheduled for removal (see
+`docs/PROGRESS.md`).
+
 Complete inventory of shipped functionality, mapped to the modules that implement it. Platform
 availability is noted per feature: **A** = Android, **W** = Wear OS, **D** = Desktop
 (Windows/Linux/macOS), **M** = Apple (iOS/macOS), **B** = Browser extension, **C** = CLI/agents,
@@ -10,10 +16,10 @@ availability is noted per feature: **A** = Android, **W** = Wear OS, **D** = Des
 | Capability | Detail | Platforms | Code |
 | --- | --- | --- | --- |
 | Bitwarden / Vaultwarden | Login, end-to-end crypto, folders, collections, organizations, 2FA, Sends, attachments, password history, live sync over SignalR + REST fallback | A D M B | `provider/bitwarden`, `util/signalr` |
-| KeePass KDBX | KDBX 3/4 read/write, key files, Argon2/AES-KDF, attachments, custom fields; opened from local storage, Google Drive, WebDAV or S3 | A D M | `util/kdbx`, `provider/bitwarden/keepass`(see module) |
-| KeyVault native account | Device roster + authority keys, encrypted relay transport, direct P2P sync over WebRTC, relay-less mode, QR/app-link device pairing | A D M B | `provider/keyvault`, `feature/p2p-sync`, `feature/p2p-webrtc`, `util/webrtc` |
-| Hosted relay | Default `wss://relay.keyvault.mahdiwafy.my.id`; self-hostable `server/relay`; pairing always allowed (hosted or user-supplied self-hosted relay URL) | A D B S | `KeyVaultRelayDefaults.kt`, `provider/keyvault/applink/AppLinkService.kt`, `server/relay` |
-| Local encrypted vault | Offline vault backed by local storage / SQLite | A D M | `provider/nativeaccount`, `util/instance` |
+| KeePass KDBX (legacy, not offered) | KDBX 3/4 read/write, key files, Argon2/AES-KDF, attachments, custom fields; opened from local storage, Google Drive, WebDAV or S3 | A D M | `util/kdbx`, `provider/bitwarden/keepass`(see module) |
+| KeyVault native account (legacy, not offered) | Device roster + authority keys, encrypted relay transport, direct P2P sync over WebRTC, relay-less mode, QR/app-link device pairing | A D M B | `provider/keyvault`, `feature/p2p-sync`, `feature/p2p-webrtc`, `util/webrtc` |
+| Hosted relay (legacy) | Default `wss://relay.keyvault.mahdiwafy.my.id`; self-hostable `server/relay`; pairing always allowed (hosted or user-supplied self-hosted relay URL) | A D B S | `KeyVaultRelayDefaults.kt`, `provider/keyvault/applink/AppLinkService.kt`, `server/relay` |
+| Local encrypted vault (legacy) | Offline vault backed by local storage / SQLite | A D M | `provider/nativeaccount`, `util/instance` |
 | Sync engine | Bidirectional reconciliation, conflict handling, per-field merge, offline queue, background workers | A D M | `common/service/sync`, `common/worker` |
 | App link import/export | `keyvault://` app links for vault handoff between devices and profiles | A D M | `feature/applink` |
 

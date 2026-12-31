@@ -4,9 +4,9 @@ export const SITE = {
   name: 'KeyVault',
   tagline: "Secure password manager that's also nice to use",
   // The line under the home page title. `description` is the meta description.
-  subtitle: 'Create a KeyVault peer-to-peer account, sign in to Bitwarden or open a KeePass file. Autofill passwords, use passkeys, connect over SSH and sign Git commits.',
+  subtitle: 'Sign in to Bitwarden cloud or your own Vaultwarden server. Autofill passwords, use passkeys, and keep your vault with you on every device.',
   description:
-    'KeyVault syncs passwords peer to peer and works with Bitwarden and KeePass (KDBX) files. Autofill logins, use passkeys and check for leaked or reused passwords.',
+    'KeyVault is a simple, free client for Bitwarden and Vaultwarden. Autofill logins, use passkeys and check for leaked or reused passwords.',
 };
 
 export const REPO_URL = 'https://github.com/mahdiwafy/keyvault';
