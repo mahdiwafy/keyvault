@@ -137,7 +137,7 @@ jobs:
           PFX_B64: ${{ secrets.MSIX_PFX_B64 }}
           PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
         run: |
-          $pfxPath = (Join-Path $env:RUNNER_TEMP "keyvault-msix.pfx").Replace('\\', '/')
+          $pfxPath = (Join-Path $env:RUNNER_TEMP "keyvault-msix.pfx").Replace('\', '/')
           [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:PFX_B64))
           Add-Content gradle.properties ""
           Add-Content gradle.properties "msix_publisher_display_name=$env:PUBLISHER_DISPLAY_NAME"
