@@ -201,7 +201,7 @@ sqldelight = "2.4.1"
 # https://github.com/Willena/sqlite-jdbc-crypt
 sqliteJdbcCrypt = "3.53.4.0"
 # https://github.com/vinceglb/FileKit
-filekit = "0.16.0"
+filekit = "0.17.1"
 # https://github.com/testcontainers/testcontainers-java
 testcontainers = "2.0.5"
 # https://github.com/littlerobots/version-catalog-update-plugin
