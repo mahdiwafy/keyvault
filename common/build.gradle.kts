@@ -367,7 +367,6 @@ kotlin {
                 api(project.dependencies.platform(libs.firebase.bom.get()))
                 api(libs.firebase.analytics)
                 api(libs.firebase.crashlytics)
-                api(libs.achep.bindin)
                 api(libs.androidx.activity.compose)
                 // Activity and Compose bring 1.1, which crashes if a popup
                 // closes during a Back gesture. 1.2 ignores a removed input.

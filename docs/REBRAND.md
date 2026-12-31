@@ -56,8 +56,7 @@ Known pitfalls handled: crash on directory paths named like files (`.claude/skil
 - `browserExtension/public/toolbar/*.png` state glyphs (generic glyph shapes).
 - `gradle/libs.versions.toml` dependency versions.
 - Android framework symbols: `android.app.KeyguardManager`, `isKeyguardLocked` (file `feature/autofill-keyboard-android/.../AutofillKeyboardWindow.kt`). Never rewrite SDK class/property names.
-- Kotlin import `com.artemchep.bindin.bindBlock` (from the bindin jar; files `common/src/androidMain/.../android/BaseApp.kt`, `androidApp/src/main/java/com/mahdiwafy/keyvault/Main.kt`) — the jar's own package is not rebranded.
-- External JitPack artifact `com.github.AChep:bindin:1.4.0` (alias `achep-bindin`, `settings.gradle` `includeGroup 'com.github.AChep'`) — upstream author's published library; the token rewrite must NOT change these coordinates (only the comment URL may say `AChep/bindin`). Same rule for any future `com.github.AChep:*` or JitPack coordinate that actually exists upstream.
+- Local `LifecycleOwner.bindBlock` in `common/src/androidMain/kotlin/com/mahdiwafy/keyvault/android/util/BindBlock.kt` — replaces the upstream author's `bindin` JitPack artifact entirely (see D11); no `com.github.AChep` coordinate remains, JitPack only serves `com.github.Kyant0` and `com.github.open-keychain.open-keychain`.
 
 Verify nothing else is left:
 

@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
-import com.artemchep.bindin.bindBlock
+import com.mahdiwafy.keyvault.android.util.bindBlock
 import com.mahdiwafy.keyvault.common.AppWorker
 import com.mahdiwafy.keyvault.common.io.attempt
 import com.mahdiwafy.keyvault.common.io.launchIn

@@ -71,9 +71,6 @@ class LicensePolicyPlugin : Plugin<Project> {
             allowUrl("https://asm.ow2.io/license.html") {
                 because("3-Clause BSD License, but self-hosted copy of the license")
             }
-            allowDependency("com.github.AChep", "bindin", "1.4.0") {
-                because("MIT License, but self-hosted copy of the license")
-            }
             allowDependency("com.mayakapps.compose", "window-styler", "0.3.2") {
                 because("MIT License, but self-hosted copy of the license")
             }

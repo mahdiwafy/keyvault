@@ -66,6 +66,8 @@ _(empty — add `docs/features/<slug>.md` and link it here when you ship a verti
 
 ## 5. Progress log (append-only, newest first)
 
+- **2026-12-31** — Removed last upstream-code dependency: vendored local `bindBlock` (`common/src/androidMain/.../android/util/BindBlock.kt`, D11); dropped `com.github.AChep:bindin` from catalog, common deps, JitPack group filter, license allowlist. Tree now builds with zero AChep artifacts (Maven Central + Google + JitPack Kyant0/open-keychain only).
+
 - **2026-12-31** — CI run 4 (52887251196): Android compile reached `:feature:autofill-keyboard-android` and failed on Android SDK class renamed by the rewrite (`android.app.KeyVaultManager`) -> restored `android.app.KeyguardManager` + `isKeyguardLocked` in `AutofillKeyboardWindow.kt`. Framework symbols are never renamed; add them to the REBRAND §4 allowlist when found.
 
 - **2026-12-31** — CI run 2 (52882905804): extension OK; Android failed on `Unresolved reference bindin` -> restored imports to `com.artemchep.bindin.bindBlock`; Windows arm64 failed in `signReleaseMsix` because `msix_sideload_pfx_path` backslashes were unescaped by gradle.properties -> workflow now writes forward-slash path.
