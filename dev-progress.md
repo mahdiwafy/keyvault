@@ -171,3 +171,23 @@ only gated card rows/gutters.
 - Login/onboarding flow untouched. No new tests: visual/token change,
   no logic; local unit tests still blocked on the server by the missing
   rustc (see above), so CI compile is the verification.
+
+### Build timing analysis (run 53011121585, failed compile)
+
+Owner: "Build nya sama aja lama". Per-step timing of this run
+(Android 25m22s total, Windows 27m06s, both failed in Build on a
+navbar colors() overload ambiguity, fixed positionally after):
+setup+checkout+toolchains ~2m29s Android / ~2m41s Windows, Build step
+22m30s Android / 23m47s Windows, cache save (post setup_gradle) 21s /
+32s, everything else seconds. Cache restore hit (gradle-home,
+build-cache, dependencies all restored in the 34s/42s setup_gradle
+step); configuration cache, build cache and parallel execution are
+already on in gradle.properties. So ~88% of the wall time is the
+Kotlin Multiplatform release compile itself (common module is huge;
+a commonMain change recompiles it per platform), and the first fast
+run at 36m39s vs this 27m12s wall already shows the warm cache
+working. Cutting compile further without a downgrade (debug variant,
+no R8) is not available; the zero-downgrade lever is not building a
+platform you do not need: fast-build now takes a platform input
+(both/android/windows, default both), e.g.
+gh workflow run fast-build.yml --ref main -f platform=android.

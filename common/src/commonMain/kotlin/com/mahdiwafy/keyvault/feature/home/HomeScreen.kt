@@ -970,12 +970,15 @@ private fun navigationRailItemColors(): NavigationItemColors {
 private fun navigationBarItemColors(): NavigationItemColors {
     // Expressive pill indicator: a filled primary-container capsule
     // behind the selected destination.
+    // Positional: the named form is ambiguous against the no-arg
+    // colors() overload in this material3 version.
     return ShortNavigationBarItemDefaults.colors(
-        selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        selectedTextColor = MaterialTheme.colorScheme.onSurface,
-        selectedIndicatorColor = MaterialTheme.colorScheme.primaryContainer,
-        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        MaterialTheme.colorScheme.onPrimaryContainer,
+        MaterialTheme.colorScheme.onSurface,
+        MaterialTheme.colorScheme.onSurface,
+        MaterialTheme.colorScheme.primaryContainer,
+        MaterialTheme.colorScheme.onSurfaceVariant,
+        MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
