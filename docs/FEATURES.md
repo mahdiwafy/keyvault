@@ -4,7 +4,7 @@ KeyVault is a Bitwarden/Vaultwarden client: signing in to a Bitwarden cloud or
 self-hosted Vaultwarden server is the one supported way to add an account. The KeePass and
 KeyVault native-account providers below are legacy code kept for accounts added by older
 versions; they are no longer offered in the UI and are scheduled for removal (see
-`docs/PROGRESS.md`).
+`dev-progress.md`).
 
 Complete inventory of shipped functionality, mapped to the modules that implement it. Platform
 availability is noted per feature: **A** = Android, **W** = Wear OS, **D** = Desktop

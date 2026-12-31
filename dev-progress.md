@@ -1,6 +1,6 @@
-# KeyVault progress log
+# KeyVault dev progress
 
-> Living log so any person/agent can continue the work. Newest entry on top.
+> Single progress log for this repo — update it with every change so anyone can continue.
 > Read `docs/INDEX.md` first for the project map.
 
 ## Product direction (decided 2026-12-31)
@@ -9,6 +9,13 @@ KeyVault is refocused as a **simple, user-friendly alternative client/companion 
 Bitwarden/Vaultwarden only**. No local vault: the one supported way to add an account is
 signing in to Bitwarden cloud or a self-hosted Vaultwarden server. Advanced tools
 (SSH/GPG agents, CLI, YubiKey, Watchtower) stay available but are not the headline.
+
+## Provider audit (2026-12-31)
+
+- `provider/bitwarden` (~2.9 MB): the supported provider going forward.
+- `provider/nativeaccount` (~1.7 MB, referenced by ~499 files) and `provider/keyvault`
+  (~924 KB, relay/P2P): legacy, hidden from UI in phase 1, deleted in phase 2.
+- KeePass KDBX references spread across ~209 files: legacy, same treatment.
 
 ## Phase 1 — product surface (in progress, 2026-12-31)
 
@@ -29,8 +36,8 @@ signing in to Bitwarden cloud or a self-hosted Vaultwarden server. Advanced tool
 - [ ] Advanced settings regrouping under an "Advanced" label: not done in phase 1
   (settings structure not yet audited for a low-risk regroup; do it with phase 2 UI work).
 - [ ] Build verification: GitHub Actions release workflow with `publish=false`.
-  Run ID / status: _pending — filled in after the run_.
-- Commit: _pending — filled in after push_.
+  Run ID `52949687263` (publish=false) — status filled in below after it finishes.
+- Commits: `a65967a4` (phase 1 changes), plus this progress-file move to repo root.
 
 ### Decisions and why
 
