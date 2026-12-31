@@ -110,8 +110,6 @@ enum class KeyVaultPairingError {
     /** The code pairs into another kind of sync group. */
     WRONG_KIND,
 
-    /** Pairing through the hosted relay requires a Premium purchase on this device. */
-    RELAY_PREMIUM_REQUIRED,
 
     /** Both apps are linked to other devices: one must leave its link first. */
     ALREADY_LINKED,

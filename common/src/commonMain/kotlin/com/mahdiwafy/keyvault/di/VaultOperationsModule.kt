@@ -610,8 +610,6 @@ internal class VaultOperationsModule {
 
             scoped<AddKeePassAccount> {
                 AddKeePassAccountImpl(
-                    getPurchased = get(),
-                    getAccounts = get(),
                     queueSyncById = get(),
                     supervisor = get(),
                     syncById = get(),
@@ -630,8 +628,6 @@ internal class VaultOperationsModule {
 
             scoped<AddNativeAccount> {
                 AddNativeAccountImpl(
-                    getPurchased = get(),
-                    getAccounts = get(),
                     confirmAccessByPassword = get(),
                     db = get(),
                     factory = get(),

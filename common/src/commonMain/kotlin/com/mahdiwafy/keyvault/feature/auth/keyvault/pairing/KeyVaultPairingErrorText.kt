@@ -40,7 +40,6 @@ import com.mahdiwafy.keyvault.res.app_link_pairing_error_wrong_kind
 import com.mahdiwafy.keyvault.res.app_link_pairing_failed_title
 import com.mahdiwafy.keyvault.res.native_pair_done_history_full
 import com.mahdiwafy.keyvault.res.native_pair_done_unconfirmed_history_full
-import com.mahdiwafy.keyvault.res.native_pair_premium_required
 import com.mahdiwafy.keyvault.ui.theme.Dimens
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -57,7 +56,6 @@ val KeyVaultPairingError.textRes: StringResource
         KeyVaultPairingError.CANCELLED -> Res.string.app_link_pairing_error_cancelled
         KeyVaultPairingError.INVALID_CODE -> Res.string.app_link_pairing_error_invalid_code
         KeyVaultPairingError.WRONG_KIND -> Res.string.app_link_pairing_error_wrong_kind
-        KeyVaultPairingError.RELAY_PREMIUM_REQUIRED -> Res.string.native_pair_premium_required
         KeyVaultPairingError.ALREADY_LINKED -> Res.string.app_link_pairing_error_already_linked
         KeyVaultPairingError.LINKED_TOGETHER -> Res.string.app_link_pairing_error_linked_together
         KeyVaultPairingError.TOO_LARGE -> Res.string.app_link_pairing_error_too_large

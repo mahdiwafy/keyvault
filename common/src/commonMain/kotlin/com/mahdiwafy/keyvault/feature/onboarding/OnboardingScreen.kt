@@ -58,7 +58,6 @@ import com.mahdiwafy.keyvault.ui.ExpandedIfNotEmpty
 import com.mahdiwafy.keyvault.ui.MediumEmphasisAlpha
 import com.mahdiwafy.keyvault.ui.ScaffoldColumn
 import com.mahdiwafy.keyvault.ui.grid.ItemGrid
-import com.mahdiwafy.keyvault.ui.icons.KeyVaultPremium
 import com.mahdiwafy.keyvault.ui.icons.KeyVaultPwnedPassword
 import com.mahdiwafy.keyvault.ui.icons.KeyVaultTwoFa
 import com.mahdiwafy.keyvault.ui.icons.KeyVaultWebsite
@@ -71,23 +70,20 @@ import kotlinx.coroutines.GlobalScope
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
-val onboardingItemsPremium = listOfNotNull(
+val onboardingItemsSync = listOfNotNull(
     OnboardingItem(
         title = Res.string.feat_item_two_way_sync_title,
         text = Res.string.feat_item_two_way_sync_text,
-        premium = true,
         icon = Icons.Outlined.Sync,
     ).takeIf { !CurrentPlatform.hasWatch() },
     OnboardingItem(
         title = Res.string.feat_item_multiple_accounts_title,
         text = Res.string.feat_item_multiple_accounts_text,
-        premium = true,
         icon = Icons.Outlined.AccountBox,
     ),
     OnboardingItem(
         title = Res.string.feat_item_offline_editing_title,
         text = Res.string.feat_item_offline_editing_text,
-        premium = true,
         icon = Icons.Outlined.OfflineBolt,
     ).takeIf { !CurrentPlatform.hasWatch() },
 )
@@ -176,7 +172,7 @@ val onboardingItemsOther = listOfNotNull(
 
 val onboardingSections = listOfNotNull(
     OnboardingSection(
-        items = onboardingItemsPremium,
+        items = onboardingItemsSync,
     ).takeIf { (title, items) -> items.isNotEmpty() },
     OnboardingSection(
         title = Res.string.feat_section_search_title,
@@ -256,7 +252,6 @@ private fun OnboardingContainer(
                         modifier = Modifier,
                         title = stringResource(item.title),
                         text = stringResource(item.text),
-                        premium = item.premium,
                         imageVector = item.icon,
                     )
                 }
@@ -272,7 +267,6 @@ fun OnboardingCard(
     contentModifier: Modifier = Modifier,
     title: String,
     text: String? = null,
-    premium: Boolean = false,
     imageVector: ImageVector? = null,
 ) {
     Box(
@@ -318,27 +312,6 @@ fun OnboardingCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            ExpandedIfNotEmpty(
-                valueOrNull = Unit.takeIf { premium },
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .size(12.dp),
-                        imageVector = Icons.Outlined.KeyVaultPremium,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = stringResource(Res.string.feat_keyvault_premium_label),
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                }
-            }
         }
     }
 }
@@ -350,7 +323,6 @@ fun SmallOnboardingCard(
     contentPadding: PaddingValues = PaddingValues(8.dp),
     title: String,
     text: String? = null,
-    premium: Boolean = false,
     imageVector: ImageVector? = null,
 ) {
     Box(
@@ -398,27 +370,6 @@ fun SmallOnboardingCard(
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis,
                 )
-            }
-            ExpandedIfNotEmpty(
-                valueOrNull = Unit.takeIf { premium },
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Icon(
-                        modifier = Modifier
-                            .size(12.dp),
-                        imageVector = Icons.Outlined.KeyVaultPremium,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = stringResource(Res.string.feat_keyvault_premium_label),
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                }
             }
         }
     }

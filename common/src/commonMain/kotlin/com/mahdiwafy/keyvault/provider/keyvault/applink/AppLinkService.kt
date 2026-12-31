@@ -6,7 +6,6 @@ import com.mahdiwafy.keyvault.common.model.DAppLinkSyncCategory
 import com.mahdiwafy.keyvault.common.model.P2pGroupId
 import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.core.store.bitwarden.P2pDevice
 import com.mahdiwafy.keyvault.core.store.bitwarden.P2pMembership
 import com.mahdiwafy.keyvault.core.store.bitwarden.P2pNetwork
@@ -23,7 +22,6 @@ import com.mahdiwafy.keyvault.provider.keyvault.KeyVaultAuthorityKey
 import com.mahdiwafy.keyvault.provider.keyvault.KeyVaultAuthorityKeys
 import com.mahdiwafy.keyvault.provider.keyvault.KeyVaultDeviceFactory
 import com.mahdiwafy.keyvault.provider.keyvault.admits
-import com.mahdiwafy.keyvault.provider.keyvault.canPairThroughRelay
 import com.mahdiwafy.keyvault.provider.keyvault.enroll.KeyVaultPairingError
 import com.mahdiwafy.keyvault.provider.keyvault.enroll.KeyVaultPairingException
 import com.mahdiwafy.keyvault.provider.keyvault.foundP2pGroup
@@ -69,7 +67,6 @@ class AppLinkService internal constructor(
     private val switches: AppSyncSwitches,
     private val deviceSettings: AppLinkDeviceSettings,
     private val objectDownloads: KeyVaultObjectDownloads,
-    private val getPurchased: GetPurchased,
     private val now: () -> Instant = { Clock.System.now() },
 ) {
     companion object {
@@ -118,7 +115,6 @@ class AppLinkService internal constructor(
      *
      * @return the open authority key of the new link, which the caller closes, or `null`
      *   if this app was linked already. Opening it again would derive its sealing key twice.
-     * @throws KeyVaultPairingException if linking needs Premium.
      */
     suspend fun prepareLink(
         deviceLabel: String,
@@ -132,7 +128,6 @@ class AppLinkService internal constructor(
         } else {
             network
         }
-        requireCanLink(effectiveNetwork)
         // A link with other devices stays as it is; a lone one, or one this
         // device was removed from, starts over with the new settings.
         if (state is DAppLinkState.Linked) return null
@@ -178,11 +173,10 @@ class AppLinkService internal constructor(
     /**
      * Checks that this app may join the link of another one.
      *
-     * @throws KeyVaultPairingException if joining needs Premium, or this app is linked to
+     * @throws KeyVaultPairingException if this app is linked to
      * other devices already.
      */
     suspend fun checkJoinable() {
-        requireCanLink(membership()?.network ?: deviceSettings.network().first())
         val state = db.get().bind().let(::stateOf)
         if (state is DAppLinkState.Linked) throw alreadyLinked()
     }
@@ -200,7 +194,6 @@ class AppLinkService internal constructor(
             relayUrl = network.relayUrl ?: bundle.relay,
             iceUrl = network.iceUrl ?: bundle.ice,
         )
-        requireCanLink(adoptedNetwork)
         val groupId = bundle.group
         val founded = bundle.roster.devices.any { record ->
             record.id == bundle.roster.founder && record.derivedGroupId(crypto::sha256) == groupId
@@ -287,16 +280,6 @@ class AppLinkService internal constructor(
             self == null -> DAppLinkState.Removed
             peers == 0 -> DAppLinkState.Alone
             else -> DAppLinkState.Linked(peers)
-        }
-    }
-
-    /** Checks the relay actually used by an operation, including a scanned pairing code. */
-    internal suspend fun requireCanLink(network: P2pNetwork) {
-        if (!canPairThroughRelay(getPurchased().first(), network.relayUrl)) {
-            throw KeyVaultPairingException(
-                error = KeyVaultPairingError.FAILED,
-                message = "Linking apps requires a Premium purchase or a self-hosted relay server.",
-            )
         }
     }
 

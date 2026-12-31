@@ -36,7 +36,6 @@
     <ID>LongMethod:BitwardenLoginSession.kt:BitwardenLoginSession$@OptIn(ExperimentalCoroutinesApi::class) private fun observeLogin: KeyVaultCancellable</ID>
     <ID>LongMethod:BitwardenLoginSession.kt:BitwardenLoginSession$private suspend fun buildLoginSnapshot: LoginSnapshot</ID>
     <ID>LongMethod:BitwardenLoginSession.kt:BitwardenLoginSession$private suspend fun buildTwofaSnapshot: TwofaSnapshot</ID>
-    <ID>LongMethod:MacosAppModule.kt:actual fun DI.Builder.installAppleAppModule</ID>
     <ID>LongMethod:ModelSnapshots.kt:internal suspend fun buildVaultItemSnapshots: List&lt;VaultItemSnapshot&gt;</ID>
     <ID>LongMethod:NavigationStackController.kt:NavigationStackController$private fun descriptorScreen: ScreenKind?</ID>
     <ID>LongMethod:NavigationStackController.kt:NavigationStackController$private fun startEntry</ID>
@@ -54,7 +53,6 @@
     <ID>ReturnCount:PasskeyController.kt:PasskeyController$suspend fun assertPasskey: PasskeyAssertionSnapshot?</ID>
     <ID>ReturnCount:PasskeyController.kt:PasskeyController$suspend fun createPasskey: PasskeyRegistrationSnapshot?</ID>
     <ID>ReturnCount:QuickCopyController.kt:QuickCopyController$suspend fun quickCopyCipherField</ID>
-    <ID>TooGenericExceptionCaught:AddFormSaveState.kt:AddFormSaveState$error: Throwable</ID>
     <ID>TooGenericExceptionCaught:AuthPromptHost.kt:AuthPromptHost$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:BackupsController.kt:BackupsController$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:ExportExecution.kt:ExportExecution$e: Exception</ID>
@@ -63,7 +61,6 @@
     <ID>TooGenericExceptionCaught:SecurityController.kt:SecurityController$e: Throwable</ID>
     <ID>TooManyFunctions:AddItemController.kt:AddItemController</ID>
     <ID>TooManyFunctions:AppearanceController.kt:AppearanceController</ID>
-    <ID>TooManyFunctions:AppleKg2LicenseKeyDecoderTest.kt:AppleKg2LicenseKeyDecoderTest</ID>
     <ID>TooManyFunctions:AuthController.kt:AuthController</ID>
     <ID>TooManyFunctions:BackupsController.kt:BackupsController</ID>
     <ID>TooManyFunctions:DialogController.kt:DialogController</ID>
@@ -80,7 +77,6 @@
     <ID>TooManyFunctions:SecurityController.kt:SecurityController</ID>
     <ID>TooManyFunctions:SendListSession.kt:SendListSession</ID>
     <ID>TooManyFunctions:SshAgentController.kt:SshAgentController</ID>
-    <ID>TooManyFunctions:SubscriptionsController.kt:SubscriptionsController</ID>
     <ID>TooManyFunctions:VaultListSession.kt:VaultListSession</ID>
     <ID>TooManyFunctions:VaultSessionSnapshots.kt:com.mahdiwafy.keyvault.apple.vault.VaultSessionSnapshots.kt</ID>
     <ID>TooManyFunctions:WatchtowerController.kt:WatchtowerController</ID>

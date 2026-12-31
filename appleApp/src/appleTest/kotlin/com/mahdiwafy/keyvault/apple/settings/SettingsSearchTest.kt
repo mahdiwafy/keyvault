@@ -90,7 +90,6 @@ class SettingsSearchTest {
             text = { _, _ -> "Setting" },
         )
         assertTrue(entries.all { it.categoryId == "security" })
-        assertFalse(entries.any { it.target == SettingsSearchTarget.DEBUG_PREMIUM })
     }
 
     @Test

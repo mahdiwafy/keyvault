@@ -438,11 +438,8 @@
     <string name="account_storage_unknown_size">Size unknown</string>
     <string name="account_storage_minimum">At least <xliff:g id="size" example="10 MB">%1$s</xliff:g></string>
     <string name="account_storage_detail"><xliff:g id="first" example="Attachments">%1$s</xliff:g> · <xliff:g id="second" example="20">%2$s</xliff:g></string>
-    <string name="account_premium_organization">Through an organization</string>
-    <string name="account_premium_personal">Personal subscription</string>
-    <string name="account_created_date">Created on <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
-    <string name="bitwarden_premium">Bitwarden premium</string>
-    <string name="bitwarden_premium_required">Requires Bitwarden premium</string>
+            <string name="account_created_date">Created on <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
+        <string name="bitwarden_premium_required">Requires Bitwarden premium</string>
     <string name="bitwarden_unofficial_server">Unofficial Bitwarden server</string>
     <string name="server_version">Server version <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
     <string name="database_version">Database version <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
@@ -540,8 +537,7 @@
     <string name="account_action_hide_success_on_title">Items were hidden</string>
     <string name="account_action_hide_success_off_title">Items were revealed</string>
     <string name="account_action_email_verify_instructions_title">Visit Web vault to verify your email address</string>
-    <string name="account_action_premium_purchase_instructions_title">Upgrade your account to a premium membership and unlock some great additional features</string>
-    <string name="account_action_tfa_title">Two-factor authentication</string>
+        <string name="account_action_tfa_title">Two-factor authentication</string>
     <string name="account_action_tfa_text">Require login verification with another device such as a security key, authenticator app, SMS or email</string>
     <string name="account_action_tfa_active_status">Active</string>
     <string name="account_action_items_title">Items</string>
@@ -1657,8 +1653,7 @@
     <string name="addnative_relay_storage_text">With relay storage on for both devices, the relay can hold encrypted changes for up to <xliff:g id="retention" example="7 days">%1$s</xliff:g>. Otherwise, both devices must be online to sync. New devices inherit this setting.</string>
 
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
-    <string name="native_relay_guide_action">How to host a relay server</string>
+        <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">Add this account to another device</string>
     <string name="native_pair_join_title">Add from another device</string>
     <!-- Names the other side of a pairing, on its own line under the pairing titles. Here: the user’s other device. -->
@@ -2732,8 +2727,7 @@
     <string name="import_error_attachment_too_large">An attachment is too large to import.</string>
     <string name="import_error_attachment_unreadable">KeyVault couldn’t read or save an attachment. Nothing was imported. Check the source and available storage, or deselect the item and try again.</string>
     <string name="import_error_unreadable">The file couldn't be read.</string>
-    <string name="import_error_premium">Importing items requires KeyVault Premium.</string>
-    <string name="import_error_wrong_password">Wrong password</string>
+        <string name="import_error_wrong_password">Wrong password</string>
     <string name="import_error_unsupported_encryption">KeyVault does not support this file's encryption. Export it again without encryption or in a supported password-protected format.</string>
     <string name="import_error_gpg_key_required">No GPG key in your vault can decrypt this store. Add the private key it is encrypted for as a GPG Key item, then try again.</string>
     <string name="import_error_gpg_key_required_recipients">No GPG key in your vault can decrypt this store. Add the private key it is encrypted for as a GPG Key item, then try again. The store is encrypted for: <xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
@@ -2799,15 +2793,12 @@
     <string name="settingssearch_autofill_index_status_title">AutoFill suggestions status</string>
     <string name="settingssearch_ssh_socket_title">SSH socket</string>
     <string name="settingssearch_ssh_socket_keywords">SSH_AUTH_SOCK socket path environment client</string>
-    <string name="settingssearch_membership_status_title">Premium status</string>
-    <string name="settingssearch_membership_inactive_text">No active membership</string>
-    <string name="settingssearch_backup_location_keywords">destination folder server WebDAV S3 bucket Google Drive</string>
+            <string name="settingssearch_backup_location_keywords">destination folder server WebDAV S3 bucket Google Drive</string>
     <string name="settingssearch_backup_password_keywords">encryption password configured</string>
     <string name="settingssearch_build_ref_keywords">revision commit source build reference</string>
     <string name="settingssearch_app_update_level_keywords">update release new version notification</string>
     <string name="settingssearch_app_update_delay_keywords">update release new version delay</string>
-    <string name="settingssearch_license_keywords">license licence entitlement token</string>
-    <string name="settingssearch_search_placeholder">Search settings</string>
+        <string name="settingssearch_search_placeholder">Search settings</string>
 
     <string name="settings_appearance_header_title">Appearance</string>
     <string name="settings_behavior_header_title">Behavior</string>
@@ -2819,8 +2810,7 @@
     <string name="settings_other_header_title">Other</string>
     <string name="settings_permissions_header_title">Permissions</string>
     <string name="settings_security_header_title">Security</string>
-    <string name="settings_subscriptions_header_title">KeyVault Premium</string>
-    <string name="settings_developer_header_title">Developer</string>
+        <string name="settings_developer_header_title">Developer</string>
     <string name="settings_watchtower_header_title">Watchtower</string>
     <string name="settings_automatic_backups_header_title">Backups</string>
     <string name="settings_navigation_items_header_title">Navigation items</string>
@@ -2859,9 +2849,7 @@
     <string name="pref_item_security_text">Biometrics, change password, vault timeout</string>
     <string name="pref_item_developer_title">Developer</string>
     <string name="pref_item_developer_text">SSH agent</string>
-    <string name="pref_item_subscription_title">KeyVault Premium</string>
-    <string name="pref_item_subscription_text">Unlock features &amp; support app development</string>
-    <string name="pref_item_watchtower_title">Watchtower</string>
+            <string name="pref_item_watchtower_title">Watchtower</string>
     <string name="pref_item_watchtower_text">Compromised services, vulnerable passwords</string>
     <string name="pref_item_automatic_backups_title">Backups</string>
     <string name="pref_item_automatic_backups_text">Automatic encrypted vault backups</string>
@@ -2878,9 +2866,7 @@
     <string name="pref_item_appearance_restart_note">Takes effect after KeyVault is restarted.</string>
     <string name="pref_item_dev_title">Development</string>
     <string name="pref_item_dev_text">Test settings for development</string>
-    <string name="pref_item_debug_premium_title">Force premium status</string>
-    <string name="pref_item_debug_premium_text">Enables premium features in test builds.</string>
-    <string name="pref_item_other_title">Other</string>
+            <string name="pref_item_other_title">Other</string>
     <string name="pref_item_other_text">Community websites, app info</string>
     <string name="pref_section_automatic_backups_setup_title">Setup</string>
     <string name="pref_section_automatic_backups_automation_title">Automation</string>
@@ -3174,38 +3160,7 @@
     <string name="pref_item_agent_history_retention_note">Applies to the SSH agent, GPG agent and command line request logs.</string>
     <string name="pref_item_ssh_agent_enable_title">Enable SSH agent</string>
     <string name="pref_item_ssh_agent_description">KeyVault serves your vault's SSH keys to ssh/git. Each signature requires your approval.</string>
-    <string name="pref_item_license_key_title">Link existing entitlement token</string>
-    <string name="pref_item_license_key_field_label">Entitlement token</string>
-    <string name="pref_item_license_key_message_redeemed">Entitlement token linked successfully</string>
-    <string name="pref_item_license_key_message_invalid">Invalid or expired key</string>
-    <string name="pref_item_license_key_status_active">Active</string>
-    <string name="pref_item_license_key_status_invalid">Invalid</string>
-    <string name="pref_item_license_key_status_revoked">Revoked</string>
-    <string name="pref_item_license_key_status_expired">Expired</string>
-    <string name="pref_item_license_key_status_available">Available</string>
-    <string name="pref_item_license_key_removed_text">The linked entitlement token was removed.</string>
-    <string name="pref_item_license_key_refreshed_text">The entitlement token status was refreshed.</string>
-    <string name="pref_item_license_key_unlock_note">Unlock your vault to link or copy an entitlement token.</string>
-    <string name="pref_item_license_key_link_action">Link entitlement token</string>
-    <string name="pref_item_license_key_remove_action">Remove linked token</string>
-    <string name="pref_item_license_key_refresh_action">Refresh token status</string>
-    <string name="pref_item_license_key_show_token_action">Show token</string>
-    <string name="pref_item_license_key_hide_token_action">Hide token</string>
-    <string name="pref_item_license_key_copy_token_action">Copy token</string>
-    <string name="pref_item_license_key_linked_token_title">Linked entitlement token</string>
-    <string name="pref_item_license_key_purchase_token_title">Purchase entitlement token</string>
-    <string name="pref_item_license_key_token_status_text">Status: %1$s</string>
-    <string name="pref_item_license_key_status_grace">Grace period</string>
-    <string name="pref_item_license_key_status_pending">Pending</string>
-    <string name="pref_item_license_key_status_refunded">Refunded</string>
-    <string name="pref_item_license_sync_title">Obtain entitlement token</string>
-    <string name="pref_item_license_sync_text">Verifies your active store purchase and generates an entitlement token bound to the purchase. Use the token to transfer the purchase to your other devices.</string>
-    <string name="pref_item_license_sync_requested">Entitlement token was requested</string>
-    <string name="pref_item_license_sync_success">Entitlement token synced successfully</string>
-    <string name="pref_item_license_sync_already">Current entitlement token is already active</string>
-    <string name="pref_item_license_sync_no_purchases">No eligible purchase found</string>
-    <string name="pref_item_license_sync_failed">Could not obtain entitlement token</string>
-    <string name="pref_item_biometric_unlock_title">Biometric unlock</string>
+                                                                                                                                <string name="pref_item_biometric_unlock_title">Biometric unlock</string>
     <string name="pref_item_windows_hello_unlock_title">Windows Hello unlock</string>
     <string name="pref_item_system_auth_unlock_title">System authentication unlock</string>
     <string name="pref_item_biometric_unlock_require_confirmation_title">Require confirmation</string>
@@ -3281,43 +3236,8 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">When you autofill a login item that has a one-time password, the notification with verification code will popup for at least the defined duration</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">Never</string>
     <string name="pref_item_clipboard_notification_settings_title">One-time password notification settings</string>
-    <string name="pref_item_premium_membership_title">About KeyVault membership</string>
-    <string name="pref_item_premium_membership_text">The Premium unlocks extra features and funds the development of the app. Thank you for supporting us! ❤️</string>
-    <string name="pref_item_premium_membership_section_subscriptions_title">Subscriptions</string>
-    <string name="pref_item_premium_membership_section_subscriptions_note">Your subscription will renew 24 hours before it expires and your Google Play account will be automatically charged at that time. You can turn auto-renewal on or off, and you can cancel your subscription at any time on Google Play. If you've never subscribed, you may be eligible for a free trial. You won't be charged if you cancel before the end of your free trial.</string>
-    <string name="pref_item_premium_membership_section_products_title">Products</string>
-    <string name="pref_item_premium_membership_failed_to_load_subscriptions">Failed to load a list of subscriptions</string>
-    <string name="pref_item_premium_membership_failed_to_load_products">Failed to load a list of products</string>
-    <string name="pref_item_premium_membership_active_title">You have KeyVault Premium</string>
-    <string name="pref_item_premium_membership_benefit_create_edit_items">Create and edit your vault items</string>
-    <string name="pref_item_premium_membership_benefit_multiple_accounts">Use multiple accounts</string>
-    <string name="pref_item_premium_membership_benefit_support_development">Support independent development</string>
-    <string name="pref_item_premium_membership_footer">A subscription or a one-time purchase unlocks the full experience. Lifetime is a single payment.</string>
-    <string name="pref_item_premium_membership_direct_note">This build includes all premium features.</string>
-    <string name="pref_item_premium_membership_included_note">For historical reasons, this build includes some premium features.</string>
-    <string name="pref_item_premium_membership_relay_note">Vault editing and multiple accounts are included. To link devices through KeyVault’s relay, buy a license or link an existing entitlement token.</string>
-    <string name="pref_item_premium_membership_buy_license_title">Buy a license</string>
-    <string name="pref_item_premium_status_active">Active</string>
-    <string name="pref_item_premium_status_free_trial_n">Free <xliff:g id="period" example="1 month">%1$s</xliff:g> trial</string>
-    <string name="pref_item_premium_status_will_not_renew">Will not renew</string>
-    <string name="pref_item_premium_manage_subscription_on_play_store_title">Manage on Play Store</string>
-
-    <string name="premium_purchase_one_time_title">One-time purchase</string>
-    <string name="premium_purchase_restore_action">Restore purchases</string>
-    <string name="premium_purchase_manage_subscription_action">Manage subscription</string>
-    <string name="premium_purchase_restore_note">Already purchased on another device? Restore brings your purchases here.</string>
-    <string name="premium_purchase_product_unavailable_text">Some purchases are unavailable. Try again later.</string>
-    <string name="premium_purchase_unverified_text">The purchase could not be verified. Try restoring purchases.</string>
-    <string name="premium_purchase_failed_text">The action could not be completed. Please try again.</string>
-    <string name="premium_purchase_success_text">KeyVault Premium is active.</string>
-    <string name="premium_purchase_pending_text">Your purchase is awaiting approval. Premium will activate after approval.</string>
-    <string name="premium_purchase_restore_empty_text">No active purchases were found for this Apple Account.</string>
-    <string name="premium_purchase_restore_success_text">Your purchases have been restored.</string>
-    <string name="premium_purchase_manage_failed_text">Subscription management could not be opened. Try again later.</string>
-    <string name="premium_purchase_storekit_renewal_note">Subscriptions renew automatically unless cancelled in your Apple Account settings. If eligible, your free trial converts to the displayed subscription price when it ends.</string>
-    <string name="premium_purchase_price_period">%1$s / %2$s</string>
-    <string name="premium_purchase_terms_title">Terms of use</string>
-
+                                                                                
+                                                            
     <string name="pref_item_permission_post_notifications_title">Post notifications</string>
     <string name="pref_item_permission_post_notifications_text">Used to post downloading notifications</string>
     <string name="pref_item_permission_write_external_storage_title">Write external storage</string>
@@ -3349,8 +3269,7 @@
     <string name="font_atkinson_hyperlegible_text">Developed specifically to increase legibility for readers with low vision, and to improve comprehension</string>
 
     <string name="feat_header_title">Features Overview</string>
-    <string name="feat_keyvault_premium_label">KeyVault Premium</string>
-    <string name="feat_item_multiple_accounts_title">Multiple Accounts</string>
+        <string name="feat_item_multiple_accounts_title">Multiple Accounts</string>
     <string name="feat_item_multiple_accounts_text">Sign in to multiple accounts at once.</string>
     <string name="feat_item_two_way_sync_title">Two-way sync</string>
     <string name="feat_item_two_way_sync_text">Add or edit items and sync the changes back.</string>
@@ -4089,8 +4008,7 @@
     <string name="passkey_hybrid_error_connection">Check internet access and Bluetooth on both devices, then scan a new QR code.</string>
     <string name="app_link_hero_title">Sync between your devices</string>
     <string name="app_link_hero_text">Link KeyVault on your devices to sync app settings, such as email forwarders and wordlists, between them.</string>
-    <string name="app_link_premium_note">To link devices, purchase Premium or self-host a relay server.</string>
-    <string name="app_link_link_device_title">Link a device</string>
+        <string name="app_link_link_device_title">Link a device</string>
     <string name="app_link_link_device_text">Show a code here, or scan the code of the other device.</string>
     <string name="app_link_link_another_device">Link another device</string>
     <string name="app_link_sync_section_title">Sync on this device</string>

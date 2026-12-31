@@ -76,8 +76,7 @@ final class KeyVaultPairingModelTests: XCTestCase {
 
     private func snapshot(step: KeyVaultPairingStepSnapshot?) -> KeyVaultPairingSnapshot {
         KeyVaultPairingSnapshot(
-            loaded: true, step: step, stage: .idle, pairingAsText: "",
-            premiumRequired: false, canAddAnother: false)
+            loaded: true, step: step, stage: .idle, pairingAsText: "", canAddAnother: false)
     }
 
     @MainActor

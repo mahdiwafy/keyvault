@@ -17,8 +17,7 @@ KEYVAULT_DEVELOPMENT_TEAM = JJCH8P636V
 KEYVAULT_BUNDLE_ID = com.mahdiwafy.keyvault
 KEYVAULT_APP_GROUP_ID = group.com.mahdiwafy.keyvault
 
-// Applies to every target that does not override it. The StoreKit billing host
-// and its test bundle deliberately do, so they stay ad-hoc signed.
+// Applies to every target that does not override it.
 DEVELOPMENT_TEAM = $(KEYVAULT_DEVELOPMENT_TEAM)
 
 // Keep last. Build settings are expanded when they are read, not where they are

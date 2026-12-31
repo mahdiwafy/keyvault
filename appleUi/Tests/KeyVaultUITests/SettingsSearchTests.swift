@@ -20,37 +20,6 @@ final class SettingsSearchTests: XCTestCase {
         XCTAssertEqual(first.target, second.target)
     }
 
-    @MainActor
-    func testLicenseTargetsResolveDirectlyToVisiblePrerequisites() {
-        for unlocked in [false, true] {
-            for store in [false, true] {
-                for linked in [false, true] {
-                    for claimed in [false, true] {
-                        let snapshot = AppleLicenseSnapshot(
-                            unlocked: unlocked, claimedKey: claimed ? "masked" : nil, claimedStatus: nil,
-                            linkedKey: linked ? "masked" : nil, linkedStatus: nil, busy: false, message: nil)
-                        let aliases = AppleLicenseSection.searchAliases(snapshot, storeAvailable: store)
-                        var visible: Set<SettingsSearchTarget> = [.licenseEntry]
-                        if unlocked {
-                            visible.insert(.licenseLink)
-                            if store { visible.insert(.licenseSync) }
-                            if claimed { visible.insert(.licensePurchaseToken) }
-                            if linked { visible.formUnion([.licenseLinkedToken, .licenseRefresh, .licenseRemove]) }
-                        }
-                        for target: SettingsSearchTarget in [
-                            .licenseEntry, .licenseLink, .licenseSync, .licensePurchaseToken,
-                            .licenseLinkedToken, .licenseRefresh, .licenseRemove,
-                        ] {
-                            let resolved = SettingsRevealRequest(target: target).resolved(ready: true, aliases: aliases)
-                            XCTAssertTrue(visible.contains(resolved!.target), target.name)
-                            if visible.contains(target) { XCTAssertEqual(resolved?.target, target) }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     func testEverySearchControlHasANativeAnchor() throws {
         // Guard against adding searchable metadata without implementing its destination. A control is
         // anchored directly at most once; a `searchTarget:` argument forwarded to a component counts too.

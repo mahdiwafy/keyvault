@@ -14,7 +14,6 @@ import com.mahdiwafy.keyvault.feature.qr.VaultQrScan
 import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.res.app_link_link_another_device
 import com.mahdiwafy.keyvault.res.app_link_link_device_title
-import com.mahdiwafy.keyvault.res.app_link_premium_note
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -37,7 +36,6 @@ fun AppLinkPairScreen(
     KeyVaultPairContent(
         loadableState = loadableState,
         title = stringResource(Res.string.app_link_link_device_title),
-        premiumNote = stringResource(Res.string.app_link_premium_note),
         addAnotherTitle = stringResource(Res.string.app_link_link_another_device),
         onDone = {
             controller.queue(NavigationIntent.Pop)

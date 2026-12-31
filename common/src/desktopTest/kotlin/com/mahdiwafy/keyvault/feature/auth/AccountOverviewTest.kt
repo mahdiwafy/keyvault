@@ -209,7 +209,7 @@ class AccountOverviewTest {
                     AccountItemIds.AUTH_REQUESTS,
                     1,
                 ),
-                VaultViewItem.Section("section.info"), action("premium"),
+                VaultViewItem.Section("section.info"),
                 VaultViewItem.Label(
                     "version_server",
                     text = AnnotatedString("1"),
@@ -219,7 +219,7 @@ class AccountOverviewTest {
         assertEquals(listOf("inactive_tfa", "auth_requests"), overview.notices.map { it.id })
         assertEquals(email, overview.email)
         assertEquals(listOf("error", "sync.timestamp"), overview.details.map { it.id })
-        assertEquals(listOf("section.info", "premium", "version_server"), overview.rows.map { it.id })
+        assertEquals(listOf("section.info", "version_server"), overview.rows.map { it.id })
     }
 
     @Test

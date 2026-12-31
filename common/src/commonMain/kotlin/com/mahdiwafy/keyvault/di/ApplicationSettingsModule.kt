@@ -111,7 +111,6 @@ import com.mahdiwafy.keyvault.common.usecase.GetPasskeys
 import com.mahdiwafy.keyvault.common.usecase.GetPassphrase
 import com.mahdiwafy.keyvault.common.usecase.GetPersistedNavItemsConfig
 import com.mahdiwafy.keyvault.common.usecase.GetPinCode
-import com.mahdiwafy.keyvault.common.usecase.GetProducts
 import com.mahdiwafy.keyvault.common.usecase.GetScreenState
 import com.mahdiwafy.keyvault.common.usecase.GetSshAgent
 import com.mahdiwafy.keyvault.common.usecase.GetSshAgentApprovalCachePolicy
@@ -122,7 +121,6 @@ import com.mahdiwafy.keyvault.common.usecase.GetSshAgentBookmarksConfig
 import com.mahdiwafy.keyvault.common.usecase.GetSshAgentDisplayKeyNames
 import com.mahdiwafy.keyvault.common.usecase.GetSshAgentFilter
 import com.mahdiwafy.keyvault.common.usecase.GetSshAgentStatus
-import com.mahdiwafy.keyvault.common.usecase.GetSubscriptions
 import com.mahdiwafy.keyvault.common.usecase.GetTheme
 import com.mahdiwafy.keyvault.common.usecase.GetThemeExpressive
 import com.mahdiwafy.keyvault.common.usecase.GetThemeUseAmoledDark
@@ -295,7 +293,6 @@ import com.mahdiwafy.keyvault.common.usecase.impl.GetPasskeyRelayServerImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetPasskeysImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetPersistedNavItemsConfigImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetPinCodeImpl
-import com.mahdiwafy.keyvault.common.usecase.impl.GetProductsImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetScreenStateImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetSshAgentApprovalCachePolicyImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetSshAgentApprovalTimeoutImpl
@@ -306,7 +303,6 @@ import com.mahdiwafy.keyvault.common.usecase.impl.GetSshAgentDisplayKeyNamesImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetSshAgentFilterImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetSshAgentImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetSshAgentStatusImpl
-import com.mahdiwafy.keyvault.common.usecase.impl.GetSubscriptionsImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetThemeExpressiveImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetThemeImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetThemeUseAmoledDarkImpl
@@ -647,10 +643,6 @@ internal class ApplicationSettingsModule {
         single<GetThemeExpressiveImpl>() bind GetThemeExpressive::class
 
         single<GetColorsImpl>() bind GetColors::class
-
-        single<GetSubscriptionsImpl>() bind GetSubscriptions::class
-
-        single<GetProductsImpl>() bind GetProducts::class
 
         single<GetCanWriteImpl>() bind GetCanWrite::class
 

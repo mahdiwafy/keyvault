@@ -29,8 +29,6 @@ import com.mahdiwafy.keyvault.android.sharing.AndroidVaultShareModule
 import com.mahdiwafy.keyvault.android.util.ShortcutIds
 import com.mahdiwafy.keyvault.android.util.ShortcutInfo
 import com.mahdiwafy.keyvault.android.worker.BackupWorker
-import com.mahdiwafy.keyvault.billing.BillingManager
-import com.mahdiwafy.keyvault.billing.BillingManagerImpl
 import com.mahdiwafy.keyvault.common.di.ImageLoadingModule
 import com.mahdiwafy.keyvault.common.service.googledrive.GoogleTokenSource
 import com.mahdiwafy.keyvault.feature.p2pwebrtc.WebRtcTransportFactory

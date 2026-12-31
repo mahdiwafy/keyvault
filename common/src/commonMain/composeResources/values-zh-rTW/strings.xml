@@ -433,11 +433,8 @@
     <string name="account_storage_unknown_size">大小不明</string>
     <string name="account_storage_minimum">至少 <xliff:g id="size" example="10 MB">%1$s</xliff:g></string>
     <string name="account_storage_detail"><xliff:g id="first" example="Attachments">%1$s</xliff:g> · <xliff:g id="second" example="20">%2$s</xliff:g></string>
-    <string name="account_premium_organization">透過組織</string>
-    <string name="account_premium_personal">個人訂閱</string>
-    <string name="account_created_date">建立於 <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
-    <string name="bitwarden_premium">Bitwarden 高階版</string>
-    <string name="bitwarden_premium_required">需要 Bitwarden 高階版</string>
+            <string name="account_created_date">建立於 <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
+        <string name="bitwarden_premium_required">需要 Bitwarden 高階版</string>
     <string name="bitwarden_unofficial_server">非官方的 Bitwarden 伺服器</string>
     <string name="server_version">伺服器版本 <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
     <string name="database_version">資料庫版本 <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
@@ -526,8 +523,7 @@
     <string name="account_action_hide_success_on_title">已隱藏條目</string>
     <string name="account_action_hide_success_off_title">已顯示條目</string>
     <string name="account_action_email_verify_instructions_title">訪問網頁密碼庫來驗證您的電子郵件地址</string>
-    <string name="account_action_premium_purchase_instructions_title">將您的帳號升級至高階會員，解鎖一些強大的附加功能。</string>
-    <string name="account_action_tfa_title">雙因素認證</string>
+        <string name="account_action_tfa_title">雙因素認證</string>
     <string name="account_action_tfa_text">需要使用另一個裝置進行登入驗證，如安全金鑰、身份驗證器應用、簡訊或電子郵件</string>
     <string name="account_action_tfa_active_status">啟用</string>
     <string name="account_action_items_title">條目</string>
@@ -1584,8 +1580,7 @@
     <string name="addnative_portable_copy_text">可攜版應用程式會將資料存放在自己的資料夾中。該資料夾的副本會被視為同一部裝置，彼此之間不會同步。若要在另一部電腦上使用此密碼庫，請在該電腦上將它新增為新裝置。</string>
     <string name="addnative_relay_storage_text">兩部裝置都開啟中繼儲存空間時，中繼可保留加密的變更，最長 <xliff:g id="retention" example="7 days">%1$s</xliff:g>。否則，兩部裝置必須同時上線才能同步。新裝置會沿用此設定。</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
-    <string name="native_relay_guide_action">How to host a relay server</string>
+        <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">將此帳號新增到另一部裝置</string>
     <string name="native_pair_join_title">從另一部裝置新增</string>
     <!-- Names the other side of a pairing, on its own line under the pairing titles. Here: the user’s other device. -->
@@ -2585,8 +2580,7 @@
     <string name="import_error_attachment_too_large">附件過大，無法匯入。</string>
     <string name="import_error_attachment_unreadable">KeyVault 無法讀取或儲存某個附件。未匯入任何內容。請檢查來源和可用儲存空間，或取消選取該條目後再試一次。</string>
     <string name="import_error_unreadable">無法讀取檔案。</string>
-    <string name="import_error_premium">匯入項目需要 KeyVault Premium。</string>
-    <string name="import_error_wrong_password">密碼錯誤</string>
+        <string name="import_error_wrong_password">密碼錯誤</string>
     <string name="import_error_unsupported_encryption">KeyVault 不支援此檔案的加密方式。請以不加密或支援的密碼保護格式重新匯出。</string>
     <string name="import_error_gpg_key_required">密碼庫中沒有可解密此儲存區的 GPG 金鑰。請將收件者的私密金鑰新增為 GPG 金鑰項目，然後再試一次。</string>
     <string name="import_error_gpg_key_required_recipients">密碼庫中沒有可解密此儲存區的 GPG 金鑰。請將收件者的私密金鑰新增為 GPG 金鑰項目，然後再試一次。此儲存區的收件者為：<xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
@@ -2646,15 +2640,12 @@
     <string name="settingssearch_autofill_index_status_title">自動填充建議狀態</string>
     <string name="settingssearch_ssh_socket_title">SSH 通訊端</string>
     <string name="settingssearch_ssh_socket_keywords">SSH_AUTH_SOCK 通訊端 路徑 環境變數 用戶端</string>
-    <string name="settingssearch_membership_status_title">高階版狀態</string>
-    <string name="settingssearch_membership_inactive_text">尚未啟用會員資格</string>
-    <string name="settingssearch_backup_location_keywords">目的地 資料夾 伺服器 WebDAV S3 儲存貯體</string>
+            <string name="settingssearch_backup_location_keywords">目的地 資料夾 伺服器 WebDAV S3 儲存貯體</string>
     <string name="settingssearch_backup_password_keywords">加密 密碼 已設定</string>
     <string name="settingssearch_build_ref_keywords">修訂 提交 原始碼 建置 參照</string>
     <string name="settingssearch_app_update_level_keywords">更新 發行 新版本 通知</string>
     <string name="settingssearch_app_update_delay_keywords">更新 發行 新版本 延遲 延後</string>
-    <string name="settingssearch_license_keywords">授權 授權權杖 權杖</string>
-    <string name="settingssearch_search_placeholder">在設定中搜索</string>
+        <string name="settingssearch_search_placeholder">在設定中搜索</string>
     <string name="settings_appearance_header_title">介面外觀</string>
     <string name="settings_behavior_header_title">行為</string>
     <string name="settings_autofill_header_title">自動填入</string>
@@ -2665,8 +2656,7 @@
     <string name="settings_other_header_title">其它</string>
     <string name="settings_permissions_header_title">權限</string>
     <string name="settings_security_header_title">安全</string>
-    <string name="settings_subscriptions_header_title">KeyVault 高階版</string>
-    <string name="settings_developer_header_title">開發者</string>
+        <string name="settings_developer_header_title">開發者</string>
     <string name="settings_watchtower_header_title">概況</string>
     <string name="settings_automatic_backups_header_title">備份</string>
     <string name="settings_navigation_items_header_title">導航項目</string>
@@ -2703,9 +2693,7 @@
     <string name="pref_item_security_text">生物識別、修改密碼、密碼庫超時時間</string>
     <string name="pref_item_developer_title">開發者</string>
     <string name="pref_item_developer_text">SSH 代理程式</string>
-    <string name="pref_item_subscription_title">KeyVault 高階版</string>
-    <string name="pref_item_subscription_text">解鎖功能並支援後續開發</string>
-    <string name="pref_item_watchtower_title">概況</string>
+            <string name="pref_item_watchtower_title">概況</string>
     <string name="pref_item_watchtower_text">洩露的和不安全的密碼</string>
     <string name="pref_item_automatic_backups_title">備份</string>
     <string name="pref_item_automatic_backups_text">自動建立加密的密碼庫備份</string>
@@ -2722,9 +2710,7 @@
     <string name="pref_item_appearance_restart_note">重新啟動 KeyVault 後生效。</string>
     <string name="pref_item_dev_title">開發</string>
     <string name="pref_item_dev_text">開發測試設定</string>
-    <string name="pref_item_debug_premium_title">強制啟用高階版狀態</string>
-    <string name="pref_item_debug_premium_text">在測試版本中啟用高階版功能。</string>
-    <string name="pref_item_other_title">其它</string>
+            <string name="pref_item_other_title">其它</string>
     <string name="pref_item_other_text">社群網站、應用資訊</string>
     <string name="pref_section_automatic_backups_setup_title">設定</string>
     <string name="pref_section_automatic_backups_automation_title">自動化</string>
@@ -3016,38 +3002,7 @@
     <string name="pref_item_agent_history_retention_note">適用於 SSH 代理程式、GPG 代理程式和命令列的要求記錄。</string>
     <string name="pref_item_ssh_agent_enable_title">啟用 SSH 代理程式</string>
     <string name="pref_item_ssh_agent_description">KeyVault 會將密碼庫中的 SSH 金鑰提供給 ssh/git 使用。每次簽署都需要您核准。</string>
-    <string name="pref_item_license_key_title">連結現有的授權權杖</string>
-    <string name="pref_item_license_key_field_label">授權權杖</string>
-    <string name="pref_item_license_key_message_redeemed">已成功連結授權權杖</string>
-    <string name="pref_item_license_key_message_invalid">無效或已過期的金鑰</string>
-    <string name="pref_item_license_key_status_active">已啟用</string>
-    <string name="pref_item_license_key_status_invalid">無效</string>
-    <string name="pref_item_license_key_status_revoked">已撤銷</string>
-    <string name="pref_item_license_key_status_expired">已過期</string>
-    <string name="pref_item_license_key_status_available">可用</string>
-    <string name="pref_item_license_key_removed_text">已移除連結的授權權杖。</string>
-    <string name="pref_item_license_key_refreshed_text">已重新整理授權權杖狀態。</string>
-    <string name="pref_item_license_key_unlock_note">解鎖密碼庫後，即可連結或複製授權權杖。</string>
-    <string name="pref_item_license_key_link_action">連結授權權杖</string>
-    <string name="pref_item_license_key_remove_action">移除已連結的權杖</string>
-    <string name="pref_item_license_key_refresh_action">重新整理權杖狀態</string>
-    <string name="pref_item_license_key_show_token_action">顯示權杖</string>
-    <string name="pref_item_license_key_hide_token_action">隱藏權杖</string>
-    <string name="pref_item_license_key_copy_token_action">複製權杖</string>
-    <string name="pref_item_license_key_linked_token_title">已連結的授權權杖</string>
-    <string name="pref_item_license_key_purchase_token_title">購買項目的授權權杖</string>
-    <string name="pref_item_license_key_token_status_text">狀態：%1$s</string>
-    <string name="pref_item_license_key_status_grace">寬限期</string>
-    <string name="pref_item_license_key_status_pending">待處理</string>
-    <string name="pref_item_license_key_status_refunded">已退款</string>
-    <string name="pref_item_license_sync_title">取得授權權杖</string>
-    <string name="pref_item_license_sync_text">驗證您在商店中的有效購買項目，並產生與該購買項目綁定的授權權杖。您可使用此權杖，將購買項目轉移至其他裝置。</string>
-    <string name="pref_item_license_sync_requested">已請求授權權杖</string>
-    <string name="pref_item_license_sync_success">已成功同步授權權杖</string>
-    <string name="pref_item_license_sync_already">目前的授權權杖已啟用</string>
-    <string name="pref_item_license_sync_no_purchases">找不到符合資格的購買項目</string>
-    <string name="pref_item_license_sync_failed">無法取得授權權杖</string>
-    <string name="pref_item_biometric_unlock_title">生物辨識解鎖</string>
+                                                                                                                                <string name="pref_item_biometric_unlock_title">生物辨識解鎖</string>
     <string name="pref_item_windows_hello_unlock_title">Windows Hello 解鎖</string>
     <string name="pref_item_system_auth_unlock_title">透過系統驗證解鎖</string>
     <string name="pref_item_biometric_unlock_require_confirmation_title">需要確認</string>
@@ -3123,42 +3078,7 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">自動填充具有一次性密碼的登入專案時，會彈出帶有驗證碼的通知，持續時間至少為所定義的持續時間</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">從不</string>
     <string name="pref_item_clipboard_notification_settings_title">一次性密碼通知設定</string>
-    <string name="pref_item_premium_membership_title">關於 KeyVault 高階會員</string>
-    <string name="pref_item_premium_membership_text">高階版可解鎖額外功能並支援應用程式的開發。感謝您的支援！❤️</string>
-    <string name="pref_item_premium_membership_section_subscriptions_title">訂閱</string>
-    <string name="pref_item_premium_membership_section_subscriptions_note">您的訂閱將在到期前 24 小時續訂，屆時您的 Google Play 帳號將自動扣款。 您可以開啟或關閉自動續訂功能，也可以隨時在 Google Play 上取消訂閱。 如果你從未訂閱過，你可能有資格獲得免費試用。 如果您在免費試用期結束前取消，將不會向您收取費用。</string>
-    <string name="pref_item_premium_membership_section_products_title">產品</string>
-    <string name="pref_item_premium_membership_failed_to_load_subscriptions">無法載入訂閱列表</string>
-    <string name="pref_item_premium_membership_failed_to_load_products">無法載入產品列表</string>
-    <string name="pref_item_premium_membership_active_title">您已擁有 KeyVault 高階版</string>
-    <string name="pref_item_premium_membership_benefit_create_edit_items">建立及編輯密碼庫條目</string>
-    <string name="pref_item_premium_membership_benefit_multiple_accounts">使用多個帳號</string>
-    <string name="pref_item_premium_membership_benefit_support_development">支援獨立開發</string>
-    <string name="pref_item_premium_membership_footer">訂閱或一次性購買即可解鎖完整功能。終身版只需付款一次。</string>
-    <string name="pref_item_premium_membership_direct_note">此版本包含所有高階版功能。</string>
-    <string name="pref_item_premium_membership_included_note">基於歷史原因，此版本包含部分高階功能。</string>
-    <string name="pref_item_premium_membership_relay_note">包含密碼庫編輯和多個帳號。若要透過 KeyVault 的中繼伺服器連結裝置，請購買授權，或連結現有的授權權杖。</string>
-    <string name="pref_item_premium_membership_buy_license_title">購買授權</string>
-    <string name="pref_item_premium_status_active">已啟用</string>
-    <string name="pref_item_premium_status_free_trial_n">免費 <xliff:g id="period" example="1 month">%1$s</xliff:g> 試用版</string>
-    <string name="pref_item_premium_status_will_not_renew">將不續訂</string>
-    <string name="pref_item_premium_manage_subscription_on_play_store_title">在 Play 商店管理</string>
-    <string name="premium_purchase_one_time_title">一次性購買</string>
-    <string name="premium_purchase_restore_action">回復購買項目</string>
-    <string name="premium_purchase_manage_subscription_action">管理訂閱</string>
-    <string name="premium_purchase_restore_note">已在其他裝置上購買？回復購買項目即可在此裝置上使用。</string>
-    <string name="premium_purchase_product_unavailable_text">部分產品目前無法購買。請稍後再試。</string>
-    <string name="premium_purchase_unverified_text">無法驗證購買項目。請嘗試回復購買項目。</string>
-    <string name="premium_purchase_failed_text">無法完成此操作。請再試一次。</string>
-    <string name="premium_purchase_success_text">KeyVault 高階版已啟用。</string>
-    <string name="premium_purchase_pending_text">購買申請正在等待核准。核准後即會啟用高階版。</string>
-    <string name="premium_purchase_restore_empty_text">此 Apple 帳號沒有有效的購買項目。</string>
-    <string name="premium_purchase_restore_success_text">已回復您的購買項目。</string>
-    <string name="premium_purchase_manage_failed_text">無法開啟訂閱管理。請稍後再試。</string>
-    <string name="premium_purchase_storekit_renewal_note">除非您在 Apple 帳號設定中取消，否則訂閱會自動續訂。若您符合免費試用資格，試用期結束後將按顯示的訂閱價格收費。</string>
-    <string name="premium_purchase_price_period">%1$s / %2$s</string>
-    <string name="premium_purchase_terms_title">使用條款</string>
-    <string name="pref_item_permission_post_notifications_title">傳送通知</string>
+                                                                                                                                                <string name="pref_item_permission_post_notifications_title">傳送通知</string>
     <string name="pref_item_permission_post_notifications_text">用於釋出下載通知</string>
     <string name="pref_item_permission_write_external_storage_title">寫入外部儲存</string>
     <string name="pref_item_permission_write_external_storage_text">用於將保險庫匯出儲存到下載目錄</string>
@@ -3185,8 +3105,7 @@
     <string name="nav_animation_crossfade">淡入淡出</string>
     <string name="font_atkinson_hyperlegible_text">專為弱視群體開發，以提高易讀性和理解力</string>
     <string name="feat_header_title">功能概述</string>
-    <string name="feat_keyvault_premium_label">KeyVault 高階版</string>
-    <string name="feat_item_multiple_accounts_title">多個帳號</string>
+        <string name="feat_item_multiple_accounts_title">多個帳號</string>
     <string name="feat_item_multiple_accounts_text">同時登入到多個帳號。</string>
     <string name="feat_item_two_way_sync_title">雙向同步</string>
     <string name="feat_item_two_way_sync_text">新增或編輯專案並同步更改。</string>
@@ -3896,8 +3815,7 @@
     <string name="passkey_hybrid_error_connection">請檢查兩部裝置的網際網路連線與 Bluetooth，然後掃描新的 QR 碼。</string>
     <string name="app_link_hero_title">在您的裝置之間同步</string>
     <string name="app_link_hero_text">在各裝置上連結 KeyVault，即可在裝置之間同步應用程式設定，例如電子郵件轉寄服務和詞彙表。</string>
-    <string name="app_link_premium_note">若要連結裝置，請購買高階版或自行架設中繼伺服器。</string>
-    <string name="app_link_link_device_title">連結裝置</string>
+        <string name="app_link_link_device_title">連結裝置</string>
     <string name="app_link_link_device_text">在此顯示配對碼，或掃描另一部裝置的配對碼。</string>
     <string name="app_link_link_another_device">連結其他裝置</string>
     <string name="app_link_sync_section_title">在此裝置上同步</string>

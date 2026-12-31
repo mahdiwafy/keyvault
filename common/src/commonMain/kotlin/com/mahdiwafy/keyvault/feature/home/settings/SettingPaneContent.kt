@@ -132,8 +132,6 @@ import com.mahdiwafy.keyvault.feature.home.settings.component.settingHibpApiToke
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingKeepScreenOnProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingLaunchAppPicker
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingLaunchYubiKey
-import com.mahdiwafy.keyvault.feature.home.settings.component.settingLicenseClaimProvider
-import com.mahdiwafy.keyvault.feature.home.settings.component.settingLicensePurchaseProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingLocalizationProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingLogsProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingMarkdownProvider
@@ -152,7 +150,6 @@ import com.mahdiwafy.keyvault.feature.home.settings.component.settingPermissionP
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingPermissionWriteExternalStorageProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingPrivacyPolicyProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingRateAppProvider
-import com.mahdiwafy.keyvault.feature.home.settings.component.settingRedeemLicenseProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingRequireMasterPasswordProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingResetWatchtowerAlerts
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingRotateDeviceId
@@ -172,9 +169,6 @@ import com.mahdiwafy.keyvault.feature.home.settings.component.settingSshAgentPro
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingSshAgentSetupProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingAppLinkProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingSshSettingsProvider
-import com.mahdiwafy.keyvault.feature.home.settings.component.settingSubscriptionsDebug
-import com.mahdiwafy.keyvault.feature.home.settings.component.settingSubscriptionsPlayStoreProvider
-import com.mahdiwafy.keyvault.feature.home.settings.component.settingSubscriptionsProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingThemeExpressiveProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingThemeUseAmoledDarkProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingTwoPanelLayoutLandscapeProvider
@@ -383,12 +377,6 @@ object Setting {
     const val CLEAR_CACHE = "clear_cache"
     const val RESET_WATCHTOWER_ALERTS = "reset_watchtower_alerts"
     const val UNREAD_WATCHTOWER_ALERTS = "unread_watchtower_alerts"
-    const val SUBSCRIPTIONS = "subscriptions"
-    const val SUBSCRIPTIONS_IN_STORE = "subscriptions_in_store"
-    const val SUBSCRIPTIONS_DEBUG = "subscriptions_debug"
-    const val LICENSE_PURCHASE = "license_purchase"
-    const val LICENSE_CLAIM = "license_claim"
-    const val LICENSE_REDEEM = "license_redeem"
     const val SCREEN_DELAY = "screen_delay"
     const val KEEP_SCREEN_ON = "keep_screen_on"
 }
@@ -567,12 +555,6 @@ val hub = mapOf<String, (Scope) -> SettingComponent>(
     Setting.CLEAR_CACHE to ::settingClearCache,
     Setting.RESET_WATCHTOWER_ALERTS to ::settingResetWatchtowerAlerts,
     Setting.UNREAD_WATCHTOWER_ALERTS to ::settingUnreadWatchtowerAlerts,
-    Setting.SUBSCRIPTIONS to ::settingSubscriptionsProvider,
-    Setting.SUBSCRIPTIONS_IN_STORE to ::settingSubscriptionsPlayStoreProvider,
-    Setting.SUBSCRIPTIONS_DEBUG to ::settingSubscriptionsDebug,
-    Setting.LICENSE_PURCHASE to ::settingLicensePurchaseProvider,
-    Setting.LICENSE_CLAIM to ::settingLicenseClaimProvider,
-    Setting.LICENSE_REDEEM to ::settingRedeemLicenseProvider,
     Setting.SCREEN_DELAY to ::settingScreenDelay,
     Setting.KEEP_SCREEN_ON to ::settingKeepScreenOnProvider,
 ).let { providers ->

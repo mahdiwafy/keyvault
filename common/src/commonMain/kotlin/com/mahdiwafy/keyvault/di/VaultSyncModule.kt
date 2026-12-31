@@ -410,8 +410,6 @@ internal class VaultSyncModule {
                     clock = Clock.System,
                     cleanup = get(),
                     sessions = get(),
-                    getPurchased = get(),
-                    getAccounts = get(),
                     getAppLinkThisDevice = get(),
                     temporaryDir = get(),
                 )
@@ -434,7 +432,6 @@ internal class VaultSyncModule {
                     cryptoGenerator = get(),
                     authorityKeys = get(),
                     settings = get(),
-                    getPurchased = get(),
                     roomConnector = get(),
                     compressor = get(),
                     connectivityService = get(),

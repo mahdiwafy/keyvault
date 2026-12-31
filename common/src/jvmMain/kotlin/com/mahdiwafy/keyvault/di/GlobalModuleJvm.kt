@@ -15,8 +15,6 @@ import com.mahdiwafy.keyvault.common.service.http.configureKeyVaultHttpClient
 import com.mahdiwafy.keyvault.common.service.http.proxy.KeyVaultNetworkProxyJvm
 import com.mahdiwafy.keyvault.common.service.http.proxy.NetworkProxyState
 import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValueStoreFactory
-import com.mahdiwafy.keyvault.common.service.licensekey.EcdsaP256LicenseSignatureVerifier
-import com.mahdiwafy.keyvault.common.service.licensekey.LicenseSignatureVerifier
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
 import com.mahdiwafy.keyvault.common.service.session.NetworkProxySessionAccess
 import com.mahdiwafy.keyvault.common.service.sshagent.SshAgentApprovalWindowMemory
@@ -102,9 +100,6 @@ class GlobalModuleJvm {
                 scope = get<CoroutineScope>(qualifier = named<ApplicationCoroutineScope>()),
                 getGpgAgentApprovalCachePolicy = get<GetGpgAgentApprovalCachePolicy>(),
             )
-        }
-        single<LicenseSignatureVerifier> {
-            EcdsaP256LicenseSignatureVerifier()
         }
         single<Base64Service> {
             Base64ServiceJvm()

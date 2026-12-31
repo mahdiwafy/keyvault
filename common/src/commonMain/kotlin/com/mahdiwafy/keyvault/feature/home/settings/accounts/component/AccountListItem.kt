@@ -49,7 +49,7 @@ import com.mahdiwafy.keyvault.ui.FlatItemLayout
 import com.mahdiwafy.keyvault.ui.FlatItemTextContent
 import com.mahdiwafy.keyvault.ui.KeyVaultLoadingIndicator
 import com.mahdiwafy.keyvault.ui.icons.ChevronIcon
-import com.mahdiwafy.keyvault.ui.icons.KeyVaultPremium
+import com.mahdiwafy.keyvault.ui.icons.AccountPremium
 import com.mahdiwafy.keyvault.ui.icons.SyncIcon
 import com.mahdiwafy.keyvault.ui.theme.combineAlpha
 import com.mahdiwafy.keyvault.ui.theme.selectedContainer
@@ -263,7 +263,7 @@ fun AccountItemAvatar(
             }
             if (item.premium) {
                 AvatarBadgeIcon(
-                    imageVector = Icons.Outlined.KeyVaultPremium,
+                    imageVector = Icons.Outlined.AccountPremium,
                 )
             }
         },

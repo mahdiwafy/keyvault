@@ -16,14 +16,12 @@ data class AppLinkState(
     val thisDevice: ThisDevice,
     /** What this device syncs with its linked apps. */
     val categories: ImmutableList<Category>,
-    /** `true` if linking a device needs Premium. */
-    val premiumRequired: Boolean,
 ) {
     sealed interface Content {
         /** This app is linked to no other device yet. */
         @Immutable
         data class Unlinked(
-            /** Links a device, scanning or showing a code; empty without a purchase or custom relay. */
+            /** Links a device, scanning or showing a code. */
             val linkActions: ImmutableList<ContextItem>,
         ) : Content
 

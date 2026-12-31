@@ -7,13 +7,11 @@ import com.mahdiwafy.keyvault.common.io.io
 import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.model.DAccount
 import com.mahdiwafy.keyvault.common.model.DAppLinkThisDevice
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.service.backup.BackupStatus
 import com.mahdiwafy.keyvault.common.usecase.AddNativeAccountParams
 import com.mahdiwafy.keyvault.common.usecase.ConfirmAccessByPasswordUseCase
 import com.mahdiwafy.keyvault.common.usecase.GetAccounts
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkThisDevice
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenMeta
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
@@ -254,23 +252,6 @@ class AddNativeAccountImplTest {
         assertEquals(emptyList(), fixture.database.accountQueries.get().executeAsList())
     }
 
-    @Test
-    fun `a second account needs premium`() = runTest {
-        val other = DAccount(
-            id = AccountId("other"),
-            username = null,
-            host = "local",
-            webVaultUrl = null,
-            localVaultUrl = null,
-            type = AccountType.KEEPASS,
-        )
-        val fixture = Fixture(purchased = false, accounts = listOf(other, other.copy(id = AccountId("another"))))
-        assertFailsWith<Throwable> {
-            fixture.useCase(AddNativeAccountParams(name = NAME, password = PASSWORD)).bind()
-        }
-        assertEquals(emptyList(), fixture.database.accountQueries.get().executeAsList())
-    }
-
     private fun assertSignaturesCheck(
         fixture: Fixture,
         read: Map<String, StatementObject>,
@@ -291,7 +272,7 @@ class AddNativeAccountImplTest {
             iceUrl = "https://ice.example.com/ice",
             accessToken = " saved-relay-token ",
         )
-        val named = Fixture(purchased = false)
+        val named = Fixture()
         val params = AddNativeAccountParams(name = NAME, password = PASSWORD, network = network)
         val token = named.token(named.useCase(params).bind())
         assertEquals("wss://relay.example.com", token.relayUrl)
@@ -311,7 +292,7 @@ class AddNativeAccountImplTest {
 
         // None named: the relay KeyVault hosts.
         val default = KeyVaultRelayDefaults.endpoint(relayUrl = null, iceUrl = null)
-        listOf(Fixture(network = network.copy(relayStorage = false)), Fixture(purchased = false)).forEach { fixture ->
+        listOf(Fixture(network = network.copy(relayStorage = false)), Fixture()).forEach { fixture ->
             val made = fixture.token(fixture.useCase(AddNativeAccountParams(name = NAME, password = PASSWORD)).bind())
             assertTrue(made.relayStorage)
             assertNull(made.relayAccessToken)
@@ -348,7 +329,6 @@ class AddNativeAccountImplTest {
     }
 
     private inner class Fixture(
-        purchased: Boolean = true,
         accounts: List<DAccount> = emptyList(),
         /** The network settings of linked devices. */
         network: P2pNetwork = P2pNetwork(),
@@ -363,12 +343,6 @@ class AddNativeAccountImplTest {
         val primitives = factory.primitives
         var backups = 0
         val useCase = AddNativeAccountImpl(
-            getPurchased = object : GetPurchased {
-                override fun invoke() = flowOf(if (purchased) Premium.PURCHASED else Premium.NONE)
-            },
-            getAccounts = object : GetAccounts {
-                override fun invoke() = flowOf(accounts)
-            },
             confirmAccessByPassword = object : ConfirmAccessByPasswordUseCase {
                 override fun invoke(password: String): IO<Boolean> = io(password == PASSWORD)
             },

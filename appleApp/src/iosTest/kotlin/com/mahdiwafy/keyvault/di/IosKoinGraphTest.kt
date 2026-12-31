@@ -28,7 +28,6 @@ import com.mahdiwafy.keyvault.common.service.vault.VaultSessionFactory
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkState
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkSyncCategories
 import com.mahdiwafy.keyvault.common.usecase.GetCiphers
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.PutAppLinkSyncCategory
 import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
 import com.mahdiwafy.keyvault.common.worker.WorkerRegistry
@@ -157,7 +156,6 @@ class IosKoinGraphTest {
                     assertNotNull(session.resolve { get<GetAppLinkState>() })
                     assertNotNull(session.resolve { get<GetAppLinkSyncCategories>() })
                     assertNotNull(session.resolve { get<PutAppLinkSyncCategory>() })
-                    assertNotNull(session.resolve { get<GetPurchased>() })
                     // The app prefers WebRTC; only the AutoFill extension relays only.
                     assertNotSame(KeyVaultTransportFactory.RelayOnly, koin.get<KeyVaultTransportFactory>())
                     assertNotNull(koin.get<KeyVaultRoomConnector>())

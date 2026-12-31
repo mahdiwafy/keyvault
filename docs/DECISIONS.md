@@ -13,15 +13,19 @@ symbols matching `com.mahdiwafy.keyvault.*`, resource prefixes `ic_keyvault*`, s
 `keyvault-crypto-wasm`, extension zips `keyvault-<version>-<browser>.zip`. Version line starts at
 `1.0.0` / code `1`.
 
-**D2 — Premium enabled by default** · accepted · 2026-12-31
-`GetPurchasedImpl` is constructed with `withoutPurchase = Premium.PURCHASED` on Android
-(`common/src/androidMain/.../core/session/PlatformApplicationModule.kt`) and Desktop
-(`common/src/desktopMain/.../core/session/PlatformApplicationModule.kt`), so
-`GetPurchased` reports `Premium.PURCHASED` whenever no store purchase or licence key overrides
-it. This unlocks every `GetPurchased` consumer (paywall surfaces, `RelayEligibility.canPairThroughRelay`
-hosted-relay pairing). `FlavorConfig.isFreeAsBeer` is a separate concept (OS-bundled free builds)
-and must stay `false` on Android because autofill is gated on `!isFreeAsBeer && Mobile.Android`.
-Browser extension has no local entitlement check and renders the host's state.
+**D2 — No entitlement or paywall subsystem** · accepted · 2026-12-31
+The codebase contains no entitlement layer. Removed entirely: `Premium` model and
+`GetPurchased` flows, `PremiumException`, `IO.premium(...)` wrappers, purchase/debug/cache
+flags, store billing (Google Play, App Store/StoreKit bridge, desktop stub), licence-key
+manager/decoder/repository/syncer and entitlement tokens, subscription/product models and
+screens, all settings rows and navigation routes for them, and every premium-conditional UI
+state (`premiumRequired`, `pairingRequiresPremium`, paywall create-action swap). Capability
+providers are unconditional: `GetCanWriteImpl` and `GetCanAddAccountImpl` return `flowOf(true)`;
+account creation is unlimited; imports, saves, app-link and hosted-relay pairing always work
+(`RelayEligibility.kt` deleted). `FlavorConfig.isFreeAsBeer` remains an OS-bundle flag used by
+autofill gating, unrelated to purchase. Bitwarden/Vaultwarden server fields named `premium`
+(`ProfileEntity.premium`, `PremiumFromOrganization`, `UsersGetPremium`, `DSend.requiresPremium`,
+`SendPremiumEligibility`) are third-party protocol data and remain untouched.
 
 **D3 — Explicit brand colour scheme as the default** · accepted · 2026-12-31
 `appColorScheme(colors = null, …)` would otherwise fall back to Material You / platform accent,
@@ -71,7 +75,7 @@ building other architectures locally through `msixArchitecture` Gradle property.
 **D8 — Versioning and generated fan-out** · accepted · 2026-12-31
 Single source of truth is `gradle/libs.versions.toml` (`appVersionName`, `appVersionCode`).
 `./gradlew generateAppVersions` writes the version to root `Cargo.toml`, workspace members in
-`Cargo.lock`, `xcode/Version.xcconfig` (`MARKETING_VERSION`), the premium-version pin and
+`Cargo.lock`, `xcode/Version.xcconfig` (`MARKETING_VERSION`), the version pin and
 browser-extension inputs; commit all fan-out files together. Build versionCode is computed as
 `((yy % 1000) * 500 + dayOfYear) * 10000 + appVersionCode`, giving `133650001` for 1.0.0 on
 2026-12-31.
@@ -86,7 +90,6 @@ Product name, package, module, URL, mailbox, extension id and author metadata al
 - Third-party licence texts (`thirdParty/`, `browserExtension/licenses/`, `browserShared/licenses/`,
   `common/.../files/licenses.json`) and `localization_contributors.json` (empty list reserved for
   future KeyVault translator credits).
-- MIT copyright holder line in `LICENSE` (required legal notice).
 
 **D10 — Documentation hub as the working contract** · accepted · 2026-12-31
 Canonical handoff set: `AGENTS.md` (contract + invariants), `docs/INDEX.md` (identity card,
@@ -97,8 +100,8 @@ log; decisions add an ADR here; user-visible features update `FEATURES.md` and `
 
 **D11 — In-repo lifecycle-bound coroutine helper** · accepted · 2026-12-31
 `LifecycleOwner.bindBlock(minimumLifecycleState = STARTED, block)` is implemented locally in
-`common/src/androidMain/kotlin/com/mahdiwafy/keyvault/android/util/BindBlock.kt` rather than
-pulling a third-party binding library. Behaviour: `LifecycleEventObserver` on the owner; when
+`common/src/androidMain/kotlin/com/mahdiwafy/keyvault/android/util/BindBlock.kt` as a small
+in-repo helper. Behaviour: `LifecycleEventObserver` on the owner; when
 `lifecycle.currentState >= minimumLifecycleState` and the owner was previously inactive, cancel
 the previous job and `lifecycleScope.launch { block() }`; when below the threshold cancel and
 clear the job; returns an unbind lambda that removes the observer and cancels the job. Used by
@@ -109,3 +112,34 @@ attachment clean-up block in `Main.kt`.
 `server/web/src/assets/screenshots/*.png` hold branded gradient placeholder cards (correct
 dimensions) until real KeyVault UI captures are taken; replace via ROADMAP item 6 and keep the
 same filenames.
+
+**D13 — Entitlement subsystem removal inventory** · accepted · 2026-12-31
+Concrete removals behind D2: Kotlin — `common/model/Premium.kt`, `Subscription.kt`, `Product.kt`;
+usecases `GetPurchased`, `GetCache/PutCache/GetDebug/PutDebug/GetLicensePremium`,
+`Get/PutCacheLicenseExpiry`, `GetLicenseEntitlement`, `GetClaimedLicenseEntitlement`,
+`RedeemLicenseKey`, `RefreshLicense`, `RemoveLicense`, `SyncLicense`, `GetSubscriptions`,
+`GetProducts` and their `Impl`s plus `GetVaultSessionLicensePremiumImpl`; `common/service/licensekey/**`,
+`common/service/subscription/**`, `PremiumException`; DI `ApplicationLicensingModule`,
+`VaultLicensingModule` and conditional  `GetPurchased`/`SubscriptionService`/`LicenseClaimSource`/
+`LicenseSignatureVerifier` bindings; settings `get/setDebugPremium`, `get/setCachePremium`,
+`get/setCacheLicenseExpiry` and vault licence-state repositories/entities; UI
+`SettingLicense{Claim,Purchase,Redeem}`, `SettingSubscriptions{,Web,Debug,PlayStore}`,
+`feature/home/settings/subscriptions/**`, `SettingsDestination.SUBSCRIPTION`, `RoutingDescriptor.Subscriptions`,
+`SettingListPremiumSubtitle`/`PremiumFeatureTicker`, onboarding premium badges, account-info
+premium row, vault-list paywall swap and `AppLinkPremiumNote`; app-link/native-pair state
+`premiumRequired`, `pairingRequiresPremium`, `KeyVaultPairingError.RELAY_PREMIUM_REQUIRED`;
+`provider/keyvault/RelayEligibility.kt`; `ModifyDatabase` premium predicate (keeps
+`GetWriteAccess` check with `IllegalStateException`). Android — `billing/**`,
+`copy/SubscriptionServiceAndroid.kt`, `settingSubscriptionsPlayStoreProvider`; Apple — Kotlin
+`apple/billing/**`, `DebugSettingsController`, `DebugSettingsSnapshot`, `SettingsSearchTarget`
+subscription/debug-premium entries, `KeyVaultCore.billing`, `SubscriptionsController`; Swift
+`Billing/**`, `Bridge/Billing/SubscriptionsModel.swift`, `SubscriptionsSettingsView.swift`,
+`AppleLicenseSection.swift`, `PremiumBenefit{Card,s}.swift`, `KeyVaultPremiumNote`,
+`premiumNote`/`premiumRequired` plumbing, `StoreKitEntitlementStateTests.swift`,
+`xcode/BillingTests/**`, `KeyVault.storekit`; Wire/Tests — `GetPurchasedImplTest`,
+`GetVaultSessionLicensePremiumImplTest`, `RelayEligibilityTest`, licence-key/billing tests,
+`KeyVaultPairStateProducerTest`, `NativeAccountPairStateProducerTest`,
+`AppLinkEligibilityServiceTest`, `EnrollmentEligibilityTest`, `SendPremiumEligibilityTest`, and
+purchase branches in pairing/app-link fixtures. Root attribution files `LICENSE` and `NOTICE`
+were dropped on request; author-name strings removed from source data (`public_suffix_list.txt`
+submitter comment, PNG metadata); docs and strings cleaned.

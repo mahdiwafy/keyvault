@@ -28,7 +28,6 @@ import com.mahdiwafy.keyvault.feature.home.vault.screen.VaultListRoute
 import com.mahdiwafy.keyvault.feature.home.vault.screen.VaultViewPasswordHistoryRoute
 import com.mahdiwafy.keyvault.feature.sshagent.history.SshAgentHistoryRoute
 import com.mahdiwafy.keyvault.feature.home.vault.screen.VaultViewRoute
-import com.mahdiwafy.keyvault.feature.home.settings.subscriptions.SubscriptionsSettingsRoute
 import com.mahdiwafy.keyvault.feature.home.vault.search.sort.Sort
 import com.mahdiwafy.keyvault.feature.imports.ImportRoute
 import com.mahdiwafy.keyvault.feature.justdeleteme.directory.JustDeleteMeServicesRoute
@@ -156,7 +155,6 @@ fun RouteDescriptor.toRoute(): Route? = when (this) {
     RouteDescriptor.EmailRelayList -> EmailRelayListRoute
     RouteDescriptor.WordlistList -> WordlistListRoute
     RouteDescriptor.Feedback -> FeedbackRoute
-    RouteDescriptor.Subscriptions -> SubscriptionsSettingsRoute
     RouteDescriptor.TwoFaServices -> TwoFaServicesRoute
     RouteDescriptor.PasskeysServices -> PasskeysServicesRoute
     RouteDescriptor.JustGetMyDataServices -> JustGetMyDataServicesRoute

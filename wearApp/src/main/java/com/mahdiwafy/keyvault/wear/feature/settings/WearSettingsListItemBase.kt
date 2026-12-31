@@ -35,7 +35,7 @@ import com.mahdiwafy.keyvault.ui.AvatarBuilder
 import com.mahdiwafy.keyvault.ui.ContextItem
 import com.mahdiwafy.keyvault.ui.DisabledEmphasisAlpha
 import com.mahdiwafy.keyvault.ui.FlatItemAction
-import com.mahdiwafy.keyvault.ui.icons.KeyVaultPremium
+import com.mahdiwafy.keyvault.ui.icons.AccountPremium
 import com.mahdiwafy.keyvault.ui.theme.combineAlpha
 import com.mahdiwafy.keyvault.wear.feature.picker.WearPickerRoute
 import com.mahdiwafy.keyvault.wear.ui.WearListAction
@@ -153,7 +153,7 @@ fun WearSettingsListAccountItem(
                     }
                     if (account.premium) {
                         AvatarBadgeIcon(
-                            imageVector = Icons.Outlined.KeyVaultPremium,
+                            imageVector = Icons.Outlined.AccountPremium,
                         )
                     }
                 },

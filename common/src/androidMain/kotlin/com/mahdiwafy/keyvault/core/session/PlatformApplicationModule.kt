@@ -19,12 +19,9 @@ import com.mahdiwafy.keyvault.android.credentialexchange.CredentialExchangeImpor
 import com.mahdiwafy.keyvault.android.downloader.journal.DownloadRepositoryImpl
 import com.mahdiwafy.keyvault.android.downloader.journal.database.DownloadDatabaseManager
 import com.mahdiwafy.keyvault.android.notiifcation.NotificationRepositoryAndroid
-import com.mahdiwafy.keyvault.billing.googlePlayPurchased
-import com.mahdiwafy.keyvault.billing.hasGooglePlayServices
 import com.mahdiwafy.keyvault.common.PlatformTemporaryArtifactRootRegistry
 import com.mahdiwafy.keyvault.common.TemporaryArtifactRoot
 import com.mahdiwafy.keyvault.common.io.ioUnit
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.service.Files
 import com.mahdiwafy.keyvault.common.service.androidipc.AndroidIpcRegistrationService
 import com.mahdiwafy.keyvault.common.service.androidipc.AndroidIpcRegistrationServiceNone
@@ -64,7 +61,6 @@ import com.mahdiwafy.keyvault.common.service.keychain.KeychainRepository
 import com.mahdiwafy.keyvault.common.service.keychain.impl.KeychainRepositoryNoOp
 import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValueStore
 import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValueStoreFactory
-import com.mahdiwafy.keyvault.common.service.licensekey.LicenseClaimSource
 import com.mahdiwafy.keyvault.common.service.logging.PlatformLogSinkRegistry
 import com.mahdiwafy.keyvault.common.service.notification.NotificationRepository
 import com.mahdiwafy.keyvault.common.service.permission.PermissionService
@@ -72,15 +68,12 @@ import com.mahdiwafy.keyvault.common.service.power.PowerService
 import com.mahdiwafy.keyvault.common.service.review.ReviewService
 import com.mahdiwafy.keyvault.common.service.sshagent.SshAgentStatusService
 import com.mahdiwafy.keyvault.common.service.sshagent.impl.SshAgentStatusServiceStatelessProxy
-import com.mahdiwafy.keyvault.common.service.subscription.SubscriptionService
 import com.mahdiwafy.keyvault.common.service.text.TextService
 import com.mahdiwafy.keyvault.common.usecase.BiometricStatusUseCase
 import com.mahdiwafy.keyvault.common.usecase.CleanUpAttachment
 import com.mahdiwafy.keyvault.common.usecase.ClearData
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.YubiKeyUnlockAvailability
 import com.mahdiwafy.keyvault.common.usecase.impl.CleanUpAttachmentImpl
-import com.mahdiwafy.keyvault.common.usecase.impl.GetPurchasedImpl
 import com.mahdiwafy.keyvault.common.worker.WorkerRegistry
 import com.mahdiwafy.keyvault.copy.AndroidLinkInfoExtractorRegistry
 import com.mahdiwafy.keyvault.copy.AutofillServiceAndroid
@@ -100,7 +93,6 @@ import com.mahdiwafy.keyvault.copy.ReviewServiceAndroid
 import com.mahdiwafy.keyvault.copy.SharedPreferencesStoreFactory
 import com.mahdiwafy.keyvault.copy.SharedPreferencesStoreFactoryV1
 import com.mahdiwafy.keyvault.copy.SharedPreferencesStoreFactoryV2
-import com.mahdiwafy.keyvault.copy.SubscriptionServiceAndroid
 import com.mahdiwafy.keyvault.copy.TextServiceAndroid
 import com.mahdiwafy.keyvault.core.session.usecase.BiometricKeyRepositoryAndroid
 import com.mahdiwafy.keyvault.core.session.usecase.BiometricStatusUseCaseImpl
@@ -250,22 +242,6 @@ class PlatformApplicationModule {
                 context = get(),
             )
         }
-        single<GetPurchased> {
-            GetPurchasedImpl(
-                config = get(),
-                storePurchased = get<SubscriptionService>().googlePlayPurchased(
-                    hasGooglePlayServices = get<Context>().hasGooglePlayServices(),
-                ),
-                getLicensePremium = get(),
-                getDebugPremium = get(),
-                getCachePremium = get(),
-                putCachePremium = get(),
-                windowCoroutineScope = get(),
-                // KeyVault Unlocked: grant Premium when nothing is purchased.
-                withoutPurchase = Premium.PURCHASED,
-            )
-        }
-
         single<CleanUpAttachment> {
             CleanUpAttachmentImpl(
                 context = get<Application>(),
@@ -434,19 +410,6 @@ class PlatformApplicationModule {
         factory<AutofillUrlBlockCheck>()
         single<AutofillIndexRepository>()
         single<AutofillIndex>()
-        single<SubscriptionServiceAndroid> {
-            SubscriptionServiceAndroid(
-                context = get(),
-                billingManager = get(),
-                cryptoGenerator = get(),
-            )
-        }
-        factory<SubscriptionService> {
-            get<SubscriptionServiceAndroid>()
-        }
-        factory<LicenseClaimSource> {
-            get<SubscriptionServiceAndroid>()
-        }
         single<ClearData> {
             ClearDataAndroid(get())
         }

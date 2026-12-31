@@ -76,11 +76,8 @@ val Icons.Outlined.KeyVaultCipher
 val Icons.Outlined.KeyVaultLargeType
     get() = Lens
 
-val Icons.Outlined.KeyVaultPremium
+val Icons.Outlined.AccountPremium
     get() = Star
-
-val Icons.Filled.KeyVaultPremium
-    get() = Icons.Filled.FilledStar
 
 val Icons.Outlined.KeyVaultWordlist
     get() = Icons.AutoMirrored.Outlined.LibraryBooks

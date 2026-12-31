@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mahdiwafy.keyvault.ui.icons.KeyVaultPremium
 import com.mahdiwafy.keyvault.ui.theme.isDark
 
 /**
@@ -56,7 +55,6 @@ enum class SettingsTileColor(
 }
 
 fun SettingsDestination.tileColor(): SettingsTileColor = when (this) {
-    SettingsDestination.SUBSCRIPTION -> SettingsTileColor.PURPLE
     SettingsDestination.AUTOFILL -> SettingsTileColor.BLUE
     SettingsDestination.SECURITY -> SettingsTileColor.GRAY
     SettingsDestination.AUTOMATIC_BACKUPS -> SettingsTileColor.GREEN
@@ -72,7 +70,6 @@ fun SettingsDestination.tileColor(): SettingsTileColor = when (this) {
 
 /** The filled icon of a destination's tile; see [icon] for the outlined one. */
 fun SettingsDestination.tileIcon(): ImageVector = when (this) {
-    SettingsDestination.SUBSCRIPTION -> Icons.Filled.KeyVaultPremium
     SettingsDestination.AUTOFILL -> Icons.Filled.AutoAwesome
     SettingsDestination.SECURITY -> Icons.Filled.Lock
     SettingsDestination.AUTOMATIC_BACKUPS -> Icons.Filled.Backup

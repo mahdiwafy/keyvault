@@ -168,7 +168,6 @@ internal class AppleSourceHandle(
         "loaded=${header.loaded}, needsAccount=${header.needsAccount}, " +
                 "query='${header.query}'@${header.queryRevision}, " +
                 "suggestion='${header.qualifierSuggestion}', " +
-                "paywalled=${header.paywalled}, " +
                 "createActions=${header.createActions.map { it.id }}"
     }, predicate)
 

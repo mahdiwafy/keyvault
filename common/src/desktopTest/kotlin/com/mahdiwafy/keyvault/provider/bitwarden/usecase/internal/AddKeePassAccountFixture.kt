@@ -5,7 +5,6 @@ import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.model.DAccount
 import com.mahdiwafy.keyvault.common.model.GoogleDriveLocation
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.model.S3Location
 import com.mahdiwafy.keyvault.common.model.WebDavLocation
 import com.mahdiwafy.keyvault.common.service.file.FileServiceImpl
@@ -17,7 +16,6 @@ import com.mahdiwafy.keyvault.common.service.s3.InMemoryS3ClientFactory
 import com.mahdiwafy.keyvault.common.service.s3.S3ClientFactory
 import com.mahdiwafy.keyvault.common.service.webdav.WebDavClientFactory
 import com.mahdiwafy.keyvault.common.usecase.GetAccounts
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.QueueSyncById
 import com.mahdiwafy.keyvault.common.usecase.SyncById
 import com.mahdiwafy.keyvault.common.usecase.WatchdogImpl
@@ -43,7 +41,6 @@ internal data class AddKeePassAccountFixture(
 internal fun createAddKeePassAccountFixture(
     db: Database,
     scope: CoroutineScope,
-    purchased: Boolean = true,
     accounts: List<DAccount> = emptyList(),
     syncFailure: Throwable? = null,
     watchdog: WatchdogImpl = WatchdogImpl(LogRepositoryBridge(emptyList())),
@@ -65,15 +62,7 @@ internal fun createAddKeePassAccountFixture(
             true
         }
     }
-    val getPurchased = object : GetPurchased {
-        override fun invoke() = flowOf(if (purchased) Premium.PURCHASED else Premium.NONE)
-    }
-    val getAccounts = object : GetAccounts {
-        override fun invoke() = flowOf(accounts)
-    }
     val useCase = AddKeePassAccountImpl(
-        getPurchased = getPurchased,
-        getAccounts = getAccounts,
         queueSyncById = queueSyncById,
         syncById = syncById,
         supervisor = watchdog,

@@ -46,7 +46,6 @@ class AppLinkSceneTest {
             dropdown = persistentListOf(),
         ),
         categories = persistentListOf(),
-        premiumRequired = false,
     )
     private val devices = KeyVaultDevicesState(
         header = KeyVaultDevicesState.Header(
@@ -101,20 +100,6 @@ class AppLinkSceneTest {
             nodeWithText("One device up to date")
             nodeWithText("Storage on")
             assertWhole(textNode(name))
-        }
-    }
-
-    @Test
-    fun `premium requirement disables pairing but keeps relay settings available`() {
-        val gated = state.copy(
-            content = AppLinkState.Content.Unlinked(persistentListOf()),
-            premiumRequired = true,
-        )
-        withScene({ AppLinkContent(Loadable.Ok(gated), Loadable.Loading) }) {
-            nodeWithText("To link devices, purchase Premium or self-host a relay server.")
-            assertTrue(SemanticsProperties.Disabled in nodeWithText("Link a device").config)
-            clickText("Relay server")
-            assertTrue(relayOpened)
         }
     }
 

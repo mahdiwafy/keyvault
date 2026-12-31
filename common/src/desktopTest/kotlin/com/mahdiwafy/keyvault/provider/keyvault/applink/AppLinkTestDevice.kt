@@ -5,7 +5,6 @@ import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.DGeneratorEmailRelay
 import com.mahdiwafy.keyvault.common.model.DGeneratorWordlist
 import com.mahdiwafy.keyvault.common.model.P2pGroupId
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.service.connectivity.ConnectivityService
 import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
 import com.mahdiwafy.keyvault.common.service.database.exposed.TestExposedDatabaseManager
@@ -16,7 +15,6 @@ import com.mahdiwafy.keyvault.common.service.logging.LogRepositoryChild
 import com.mahdiwafy.keyvault.common.service.text.impl.Base64ServiceImpl
 import com.mahdiwafy.keyvault.common.service.relays.repo.GeneratorEmailRelayRepositoryImpl
 import com.mahdiwafy.keyvault.common.service.wordlist.repo.impl.GeneratorWordlistRepositoryImpl
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RevokeKeyVaultDeviceImpl
 import com.mahdiwafy.keyvault.core.store.bitwarden.P2pDevice
@@ -82,7 +80,6 @@ import kotlin.time.Instant
 @Suppress("TooManyFunctions", "LongParameterList")
 internal class AppLinkTestDevice(
     val name: String,
-    premium: Premium = Premium.PURCHASED,
     /** `true` to stamp with the real clock instead of [time]. */
     realTime: Boolean = false,
     /** How the device reaches the others; by default, a relay no one else is on. */
@@ -108,8 +105,6 @@ internal class AppLinkTestDevice(
     enrollmentTickMs: Long = 100L,
     private val cryptoGenerator: CryptoGenerator = CheapArgon2CryptoGenerator(),
 ) : AutoCloseable {
-    val premium = MutableStateFlow(premium)
-
     /** The physical time of the device, in milliseconds, unless it runs on the real clock. */
     var time: Long = START_TIME
 
@@ -169,9 +164,6 @@ internal class AppLinkTestDevice(
             databaseManager = dbManager,
             dispatcher = Dispatchers.Unconfined,
         ),
-        getPurchased = object : GetPurchased {
-            override fun invoke() = this@AppLinkTestDevice.premium
-        },
         roomConnector = roomConnector,
         compressor = GzipCompressor,
         connectivityService = object : ConnectivityService {

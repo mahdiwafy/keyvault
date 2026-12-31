@@ -5,20 +5,18 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.effectMap
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.io.launchIn
+import kotlinx.coroutines.flow.first
 import com.mahdiwafy.keyvault.common.io.runCatchingUnlessCancelled
 import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
-import com.mahdiwafy.keyvault.common.usecase.GetCanWrite
 import com.mahdiwafy.keyvault.common.usecase.GetWriteAccess
 import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
 import com.mahdiwafy.keyvault.common.usecase.QueueSyncById
-import com.mahdiwafy.keyvault.common.usecase.premium
 import com.mahdiwafy.keyvault.data.Database
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 
 /**
@@ -26,7 +24,6 @@ import kotlinx.coroutines.withContext
  */
 class ModifyDatabase(
     private val db: VaultDatabaseManager,
-    private val getCanWrite: GetCanWrite,
     private val getWriteAccess: GetWriteAccess,
     private val queueSyncById: QueueSyncById,
     private val markBackupAsDirty: MarkBackupAsDirty,
@@ -61,6 +58,10 @@ class ModifyDatabase(
     operator fun <T> invoke(
         block: suspend (Database) -> Result<T>,
     ): IO<T> = ioEffect {
+        if (!getWriteAccess().first()) {
+            // Saving edited changes is switched off in the settings.
+            throw IllegalStateException("Write access is disabled")
+        }
         // A dispatcher switch back from mutate can deliver cancellation instead
         // of its result. Record the committed changes before leaving the lock.
         var changed = emptySet<AccountId>()
@@ -73,14 +74,7 @@ class ModifyDatabase(
         } finally {
             if (changed.isNotEmpty()) notifyChanges(changed)
         }
-    }.premium(
-        getPurchased = {
-            combine(
-                getCanWrite(),
-                getWriteAccess(),
-            ) { a, b -> a && b }
-        },
-    )
+    }
 
     private suspend fun notifyChanges(accountIds: Set<AccountId>) {
         // Only the notifications outlive the caller. Both run outside the lock.

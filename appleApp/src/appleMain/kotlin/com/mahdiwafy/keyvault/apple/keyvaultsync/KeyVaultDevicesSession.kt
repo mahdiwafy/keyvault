@@ -55,7 +55,6 @@ class KeyVaultDevicesSession internal constructor(
                     dateFormatter = sessionKoin.get(),
                     confirmationRouteFactory = sessionKoin.get(),
                     confirmAccessByPassword = sessionKoin.get(),
-                    getPurchased = sessionKoin.get(),
                     getAppLinkThisDevice = sessionKoin.get(),
                 )
             }

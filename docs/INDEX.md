@@ -15,6 +15,7 @@
 | Windows MSIX (x64) | sideload identity `MahdiWafy.KeyVault`, publisher `CN=KeyVault`; store identity from `MSSTORE_*` secrets | `desktopApp/build.gradle.kts` msix block; cert `signing/windows/keyvault-msix.cer` |
 | Domain / relay | `keyvault.mahdiwafy.my.id` (`/privacy/`, `/purchase/`, `/native-accounts/`, `/docs/…`); relay `wss://relay.keyvault.mahdiwafy.my.id` | `common/.../Urls.kt`, `common/.../provider/keyvault/transport/KeyVaultRelayDefaults.kt` |
 | Author site / email | `mahdiwafy.my.id` / `keyvault@mahdiwafy.my.id` | `AboutTeamCatalog.kt`, `SECURITY.md`, `browserExtension/wxt.config.ts` |
+| Entitlement | none — every feature unconditional; no purchase/paywall code (D2, D13) | — |
 | Firefox add-on id | `keyvault@mahdiwafy.my.id` | `browserExtension/wxt.config.ts` |
 | Extension artifact | `keyvault-{{version}}-{{browser}}.zip` | `browserExtension/wxt.config.ts` |
 | Brand colour | seed `#0042E5`, `SchemeVibrant` (MCU 0.2.7), explicit light + dark tokens | `common/.../ui/theme/BrandColorScheme.kt`; generator `scripts/keyvault/theme-scheme.mjs` |
@@ -44,12 +45,12 @@ _(empty — add entries as feature deep-dives are written)_
   `browserExtension/entrypoints/*`; server `server/{relay,web,bw}`.
 - **DI** — Koin. Common modules under
   `common/src/commonMain/kotlin/com/mahdiwafy/keyvault/core/session/` (`*Module.kt`); platform
-  actuals `PlatformApplicationModule.kt` in `androidMain` and `desktopMain` provide
-  `GetPurchasedImpl(withoutPurchase = Premium.PURCHASED)`.
-- **Entitlement** — `GetPurchased` → `Flow<Premium>`; `GetPurchasedImpl` combines store purchases,
-  licence keys, `withoutPurchase` default and cache. `RelayEligibility.canPairThroughRelay`
-  requires `Premium.PURCHASED || isSelfHostedRelay(url)`. Extension has zero local premium checks
-  and shows the paired host's state.
+  actuals `PlatformApplicationModule.kt` in `androidMain` and `desktopMain` bind services.
+- **No entitlement layer** — no `Premium` type, `GetPurchased` flow, purchase flag, paywall
+  screen, store billing or licence-key code exists. `GetCanWriteImpl`/`GetCanAddAccountImpl`
+  emit `flowOf(true)`; imports, saves, multi-account, app-link and hosted-relay pairing are
+  unconditional (`RelayEligibility.kt` deleted). Browser extension has no gate either. Bitwarden
+  server fields named `premium` remain protocol data.
 - **Vault providers** — `provider/bitwarden` (Bitwarden/Vaultwarden + KeePass KDBX),
   `provider/keyvault` (native account, relay, P2P), `provider/nativeaccount`.
 - **Native** — `util/` Rust crates compiled per ABI via `:util:*:cargoBuildNative*` (NDK
@@ -67,10 +68,9 @@ _(empty — add entries as feature deep-dives are written)_
 
 | Concern | File |
 | --- | --- |
-| Premium entitlement impl | `common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/usecase/impl/GetPurchasedImpl.kt` |
-| Android/Desktop entitlement injection | `common/src/{androidMain,desktopMain}/kotlin/com/mahdiwafy/keyvault/core/session/PlatformApplicationModule.kt` |
-| Relay pairing gate | `common/src/commonMain/kotlin/com/mahdiwafy/keyvault/provider/keyvault/RelayEligibility.kt` |
-| Licence UI rows | `common/.../feature/home/settings/component/SettingLicensePurchase.kt`, `SettingSubscriptions.kt` |
+| Capability providers | `common/src/commonMain/kotlin/com/mahdiwafy/keyvault/common/usecase/impl/GetCanWriteImpl.kt`, `GetCanAddAccountImpl.kt` (`flowOf(true)`) |
+| Platform DI modules | `common/src/{androidMain,desktopMain}/kotlin/com/mahdiwafy/keyvault/core/session/PlatformApplicationModule.kt` |
+| Relay pairing path | `common/src/commonMain/kotlin/com/mahdiwafy/keyvault/provider/keyvault/applink/AppLinkService.kt` (unconditional; `RelayEligibility.kt` removed) |
 | Theme wiring | `common/src/commonMain/.../ui/theme/Theme.kt`, `Expressive.kt`, `BrandColorScheme.kt` |
 | App URLs / relay default | `common/.../Urls.kt`, `common/.../provider/keyvault/transport/KeyVaultRelayDefaults.kt` |
 | App version | `gradle/libs.versions.toml` + `build.gradle.kts` task `generateAppVersions` |
@@ -83,6 +83,7 @@ _(empty — add entries as feature deep-dives are written)_
 
 ## 5. Progress log (append-only, newest first)
 
+- **2026-12-31** — Removed the entire entitlement subsystem (D2/D13): deleted `Premium`/`GetPurchased`/billing/licence-key/subscription models, use cases, DI, settings rows, screens, routes, exceptions, paywall swaps, pairing gates and tests; `GetCanWriteImpl`/`GetCanAddAccountImpl` now emit `flowOf(true)`, `ModifyDatabase` checks only `GetWriteAccess`, `RelayEligibility.kt` removed, app-link/native pairing unconditional; Android/iOS/desktop/extension builds aligned. Attribution cleanup: `LICENSE`/`NOTICE` deleted, author names stripped from data/PNG metadata, docs/strings rewritten with no premium/paywall references.
 - **2026-12-31** — Docs slate finalized: rewritten `AGENTS.md` (single agent contract; `CLAUDE.md` removed), `README.md`, `CHANGELOG.md`, `FEATURES.md`, `ARCHITECTURE.md`, `BUILDING.md`, `DESIGN.md`, `DECISIONS.md` (D1–D12), `ROADMAP.md`, `SECURITY.md`, `NOTICE`; added `LICENSE`; removed mapping doc. Release pipeline narrowed to **Windows x64 only** (arm64 matrix dropped); signing helper/docs cleaned, placeholder identity strings removed (relay image `ghcr.io/mahdiwafy/keyvault-relay`, test fixtures, `localization_contributors.json` emptied, code comments cleaned).
 - **2026-12-31** — In-repo `LifecycleOwner.bindBlock` (`common/src/androidMain/.../android/util/BindBlock.kt`, D11) replaced external binding dependency; catalog/dependency/allowlist entries removed.
 - **2026-12-31** — Entitlement default `Premium.PURCHASED` on Android + Desktop (D2); brand scheme `SchemeVibrant` seed `#0042E5` wired across common/android/desktop theme entry points (D3); 1.0.0 version fan-out; asset pass over Android/desktop/Apple/MSIX/web/extension/promo art; URL/mailbox/extension-id mapping applied (D4); keystores/certs generated and CI secrets set (D5); single `release.yml` pipeline authored and run green for APK, Windows MSIX x64, Chrome/Firefox zips, GitHub Release `v1.0.0` (D6).
@@ -91,7 +92,7 @@ _(empty — add entries as feature deep-dives are written)_
 ## 6. Onboarding checklist
 
 1. `git -C ~/apps/keyvault log --oneline -5`; read §1 and §5.
-2. Skim `docs/DECISIONS.md` titles (D1–D12).
+2. Skim `docs/DECISIONS.md` titles (D1–D13).
 3. Locate files in §4; after edits run the proof command (`docs/BUILDING.md` §Verification),
    append one line to §5, add an ADR for any decision, update `FEATURES.md`/`CHANGELOG.md` for
    user-visible changes.

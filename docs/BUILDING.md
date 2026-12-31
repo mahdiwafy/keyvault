@@ -78,7 +78,7 @@ pnpm zip:firefox        # → .output/keyvault-1.0.0-firefox.zip
 
 ```sh
 # 1. edit gradle/libs.versions.toml appVersionName / appVersionCode
-# 2. regenerate fan-out files (Cargo.toml/Cargo.lock, xcode/Version.xcconfig, premium-version pin, extension inputs)
+# 2. regenerate fan-out files (Cargo.toml/Cargo.lock, xcode/Version.xcconfig, version pin, extension inputs)
 ./gradlew generateAppVersions
 # 3. commit gradle/libs.versions.toml + generated files
 ```

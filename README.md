@@ -15,7 +15,7 @@ SSH/GPG agents, a headless CLI and a self-hostable relay — backed by Bitwarden
 KeePass KDBX files or KeyVault native accounts.
 
 Built with Kotlin Multiplatform + Compose Multiplatform, Rust, and a Manifest V3 WXT browser
-extension. Licensed under MIT.
+extension.
 
 ## Why KeyVault
 
@@ -30,8 +30,8 @@ extension. Licensed under MIT.
 - **Security without compromises** — Rust crypto core, Argon2id/PBKDF2 key derivation, age and
   KDBX support, HIBP leak monitoring, Watchtower audits, TOTP, passkey storage and hardware-key
   (YubiKey) support.
-- **Every feature unlocked** — all KeyVault capabilities (including hosted relay pairing) are
-  active by default on Android and desktop; no account or purchase is required.
+- **Nothing to unlock** — there is no paywall, subscription, licence key or purchase flag in the
+  code: every capability, including hosted relay pairing and multiple accounts, is always active.
 
 The full feature inventory per platform is in [`FEATURES.md`](FEATURES.md).
 
@@ -94,7 +94,3 @@ Exact tool versions, signing keys, CI secrets and local memory tuning live in
 - [`docs/FEATURES.md`](docs/FEATURES.md) — complete feature inventory.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — accepted architecture decision records.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — open vertical slices with entry points.
-
-## License
-
-MIT — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).

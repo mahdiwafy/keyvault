@@ -5,7 +5,6 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.model.DAppLinkState
 import com.mahdiwafy.keyvault.common.model.DAppLinkSyncCategory
 import com.mahdiwafy.keyvault.common.model.P2pGroupId
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.feature.p2psync.model.DeviceCaps
 import com.mahdiwafy.keyvault.feature.p2psync.model.DeviceFeature
 import com.mahdiwafy.keyvault.feature.p2psync.model.EntryKind
@@ -254,25 +253,11 @@ class AppLinkSyncTest {
     }
 
     @Test
-    fun `linking through the hosted relay needs a purchase`() = runTest {
-        listOf(Premium.NONE, Premium.INCLUDED).forEach { premium ->
-            AppLinkTestDevice("A", premium = premium).use { a ->
-                assertFailsWith<KeyVaultPairingException> { a.link() }
-                assertFailsWith<KeyVaultPairingException> { a.service.checkJoinable() }
-                assertNull(a.service.membership())
-            }
-        }
-    }
-
-    @Test
-    fun `existing links still sync and allow removal and unlinking after a purchase expires`() = runTest {
+    fun `existing links still sync and allow removal and unlinking`() = runTest {
         val (a, b) = linkedPair {}
-        a.premium.value = Premium.INCLUDED
-        b.premium.value = Premium.NONE
         a.addForwarder("Work")
         a.exchangeWith(b)
         assertEquals(listOf("Work"), b.forwarderList().map { it.name })
-        assertFailsWith<KeyVaultPairingException> { a.service.checkJoinable() }
 
         a.revoke(b)
         a.exchangeWith(b)

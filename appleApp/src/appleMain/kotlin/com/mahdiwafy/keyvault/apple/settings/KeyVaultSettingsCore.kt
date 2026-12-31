@@ -28,7 +28,6 @@ class KeyVaultSettingsCore internal constructor(
     private val autofillSettingsController get() = controllers.autofillSettingsController
     private val changePasswordController get() = controllers.changePasswordController
     private val changeKdfController get() = controllers.changeKdfController
-    private val debugSettingsController get() = controllers.debugSettingsController
     private val appearanceController get() = controllers.appearanceController
     private val navItemsController get() = controllers.navItemsController
     private val backupsController get() = controllers.backupsController
@@ -152,14 +151,6 @@ class KeyVaultSettingsCore internal constructor(
     // Change key derivation
 
     fun makeChangeKdfSession(): ChangeKdfSession = changeKdfController.makeChangeKdfSession()
-
-    // Development settings. Debug overrides are unavailable in Release builds.
-
-    fun observeDebugSettings(
-        onChange: (DebugSettingsSnapshot) -> Unit,
-    ): KeyVaultCancellable = debugSettingsController.observe(onChange)
-
-    fun setDebugPremium(enabled: Boolean) = debugSettingsController.setPremiumOverride(enabled)
 
     // Appearance settings. Option ids are variant names ("system" for the default, locale tag for
     // locales). Keep-screen-on is applied by iOS; Android app icons are intentionally not surfaced.

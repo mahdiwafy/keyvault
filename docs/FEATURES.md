@@ -12,7 +12,7 @@ availability is noted per feature: **A** = Android, **W** = Wear OS, **D** = Des
 | Bitwarden / Vaultwarden | Login, end-to-end crypto, folders, collections, organizations, 2FA, Sends, attachments, password history, live sync over SignalR + REST fallback | A D M B | `provider/bitwarden`, `util/signalr` |
 | KeePass KDBX | KDBX 3/4 read/write, key files, Argon2/AES-KDF, attachments, custom fields; opened from local storage, Google Drive, WebDAV or S3 | A D M | `util/kdbx`, `provider/bitwarden/keepass`(see module) |
 | KeyVault native account | Device roster + authority keys, encrypted relay transport, direct P2P sync over WebRTC, relay-less mode, QR/app-link device pairing | A D M B | `provider/keyvault`, `feature/p2p-sync`, `feature/p2p-webrtc`, `util/webrtc` |
-| Hosted relay | Default `wss://relay.keyvault.mahdiwafy.my.id`; self-hostable `server/relay`; pairing allowed for premium or user-supplied self-hosted relay URL | A D B S | `KeyVaultRelayDefaults.kt`, `RelayEligibility.kt`, `server/relay` |
+| Hosted relay | Default `wss://relay.keyvault.mahdiwafy.my.id`; self-hostable `server/relay`; pairing always allowed (hosted or user-supplied self-hosted relay URL) | A D B S | `KeyVaultRelayDefaults.kt`, `provider/keyvault/applink/AppLinkService.kt`, `server/relay` |
 | Local encrypted vault | Offline vault backed by local storage / SQLite | A D M | `provider/nativeaccount`, `util/instance` |
 | Sync engine | Bidirectional reconciliation, conflict handling, per-field merge, offline queue, background workers | A D M | `common/service/sync`, `common/worker` |
 | App link import/export | `keyvault://` app links for vault handoff between devices and profiles | A D M | `feature/applink` |
@@ -72,7 +72,7 @@ WXT Manifest V3 build for Chromium (Chrome, Edge), Firefox and Safari — entry 
 
 `appleApp`, `appleUi`, `appleAutofill`, `xcode` project: shared KMP core via Swift bridge,
 Compose UI rendering on iOS/macOS, AutoFill credential provider extension, Google Drive OAuth
-token source, Apple subscription/entitlement support, AppIcon set generated from KeyVault logo.
+token source (app-link/native pairing, backup, autofill), AppIcon set generated from KeyVault logo.
 
 ## 6. Security & audit tooling
 
@@ -109,10 +109,10 @@ token source, Apple subscription/entitlement support, AppIcon set generated from
 - Icon packs (`ic_logo_*`: Bitwarden, KeePass, browser/OS/service marks) and automatic favicon
   fetching; QR code display/share; screen protection (FLAG_SECURE); localisation resources for
   30+ languages with Crowdin sync tooling.
-- **Entitlement model**: all premium features active out of the box on Android and desktop
-  (`withoutPurchase = Premium.PURCHASED`); license-key verification, Play Billing, Apple IAP and
-  MS Store purchase flows remain wired for builds that enable them. Browser extension shows the
-  paired host's entitlement state.
+- **No entitlement layer**: there is no purchase flag, paywall screen, store billing, licence-key
+  redemption, subscription state or `Premium` type in the codebase; every feature is always on.
+  Bitwarden/Vaultwarden account fields named `premium` (profile premium, organisation
+  usersGetPremium, Sends eligibility) are third-party server protocol data and stay.
 - **About & team** (`feature/team`): Wafy (author), GitHub/Mastodon/Instagram `mahdiwafy`,
   link tree, licence acknowledgements (`licenses.json`).
 

@@ -53,7 +53,6 @@ class AppLinkSession internal constructor(
                         putAppLinkSyncCategory = sessionKoin.get(),
                         getAppLinkThisDevice = sessionKoin.get(),
                         putAppLinkDeviceLabel = sessionKoin.get(),
-                        getPurchased = sessionKoin.get(),
                     ),
                     confirmationRouteFactory = sessionKoin.get(),
                 )
@@ -76,7 +75,6 @@ class AppLinkSession internal constructor(
         return AppLinkSnapshot(
             loaded = true,
             linked = unlinked == null,
-            premiumRequired = state.premiumRequired,
             canLink = unlinked?.linkActions?.isNotEmpty() == true,
             deviceLabel = state.thisDevice.label,
             relayText = state.thisDevice.relayText,

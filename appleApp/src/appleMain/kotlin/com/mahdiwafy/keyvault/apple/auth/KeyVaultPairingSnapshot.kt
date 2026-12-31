@@ -12,8 +12,6 @@ data class KeyVaultPairingSnapshot(
     val stage: Stage,
     /** For example "Pairing as Pixel 9 via KeyVault relay". */
     val pairingAsText: String,
-    /** `true` if linking needs Premium; the pairing then does not start. */
-    val premiumRequired: Boolean,
     /** Pairs one more device, once the devices are linked. */
     val canAddAnother: Boolean,
 ) {
@@ -36,7 +34,6 @@ data class KeyVaultPairingSnapshot(
             step = null,
             stage = Stage.IDLE,
             pairingAsText = "",
-            premiumRequired = false,
             canAddAnother = false,
         )
     }

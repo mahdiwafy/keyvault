@@ -1,6 +1,5 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.usecase
 
-import com.mahdiwafy.keyvault.common.exception.PremiumException
 import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.create.CipherVersion
 import com.mahdiwafy.keyvault.common.model.create.CreateRequest
@@ -411,7 +410,7 @@ class AddCipherStagedAttachmentTest {
         AddCipherFixture(canWrite = false).use { fixture ->
             val staged = fixture.staged("attachment-1")
 
-            assertFailsWith<PremiumException> { fixture.create(request(staged)) }
+            assertFailsWith<IllegalStateException> { fixture.create(request(staged)) }
 
             fixture.assertDiscarded(setOf(staged.file.path))
         }

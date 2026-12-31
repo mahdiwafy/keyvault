@@ -213,7 +213,6 @@ data class VaultSessionHeaderSnapshot(
     /** The query text applied when the suggestion is accepted; `""` if none. */
     val qualifierSuggestionQuery: String,
     val showKeyboard: Boolean,
-    val paywalled: Boolean,
     val createActions: List<VaultActionDescriptorSnapshot>,
 ) {
     companion object {
@@ -228,7 +227,6 @@ data class VaultSessionHeaderSnapshot(
             qualifierSuggestion = "",
             qualifierSuggestionQuery = "",
             showKeyboard = false,
-            paywalled = false,
             createActions = emptyList(),
         )
     }
@@ -425,7 +423,6 @@ internal fun AppleVaultHeader.toSnapshot(): VaultSessionHeaderSnapshot = VaultSe
     qualifierSuggestion = qualifierSuggestion,
     qualifierSuggestionQuery = qualifierSuggestionQuery,
     showKeyboard = showKeyboard,
-    paywalled = paywalled,
     createActions = createActions.map { it.toSnapshot() },
 )
 

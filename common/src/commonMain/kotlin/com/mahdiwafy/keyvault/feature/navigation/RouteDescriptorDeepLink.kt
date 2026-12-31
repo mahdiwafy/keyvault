@@ -37,7 +37,6 @@ fun RouteDescriptor.toDeepLink(): String? {
         RouteDescriptor.EmailRelayList -> url("generator/email-relay")
         RouteDescriptor.WordlistList -> url("generator/wordlists")
         RouteDescriptor.Feedback -> url("feedback")
-        RouteDescriptor.Subscriptions -> url("settings/subscriptions")
         RouteDescriptor.TwoFaServices -> url("directory/two-fa")
         RouteDescriptor.PasskeysServices -> url("directory/passkeys")
         RouteDescriptor.JustGetMyDataServices -> url("directory/get-my-data")
@@ -120,7 +119,6 @@ fun routeDescriptorFromDeepLink(url: String): RouteDescriptor? {
         "generator/email-relay" -> RouteDescriptor.EmailRelayList
         "generator/wordlists" -> RouteDescriptor.WordlistList
         "feedback" -> RouteDescriptor.Feedback
-        "settings/subscriptions" -> RouteDescriptor.Subscriptions
         "directory/two-fa" -> RouteDescriptor.TwoFaServices
         "directory/passkeys" -> RouteDescriptor.PasskeysServices
         "directory/get-my-data" -> RouteDescriptor.JustGetMyDataServices

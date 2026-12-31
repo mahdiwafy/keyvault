@@ -168,8 +168,6 @@ data class AppleVaultHeader(
     val qualifierSuggestionQuery: String,
     /** The "always show keyboard" preference: focus the search field on open. */
     val showKeyboard: Boolean,
-    /** Adding items requires premium right now; the create action shows the paywall. */
-    val paywalled: Boolean,
     /** The create-new-item menu. */
     val createActions: List<AppleVaultActionDescriptor>,
 )

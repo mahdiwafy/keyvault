@@ -49,11 +49,6 @@ class AutofillMetadataTest {
             single<com.mahdiwafy.keyvault.platform.AppleSessionMode> {
                 com.mahdiwafy.keyvault.platform.AppleSessionMode.AUTOFILL
             }
-            single<com.mahdiwafy.keyvault.common.usecase.GetLicensePremium> {
-                object : com.mahdiwafy.keyvault.common.usecase.GetLicensePremium {
-                    override fun invoke() = kotlinx.coroutines.flow.flowOf(false)
-                }
-            }
         }
         withTestAppleStorage { directories ->
             directories.withKoin(overrides) { koin ->

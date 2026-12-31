@@ -393,8 +393,6 @@ kotlin {
                 api(libs.androidx.work.runtime)
                 api(libs.androidx.work.runtime.ktx)
                 api(libs.androidx.profileinstaller)
-                api(libs.android.billing.ktx)
-                api(libs.android.billing)
                 api(libs.google.accompanist.drawablepainter)
                 api(libs.androidx.wear.remote.interactions)
                 api(libs.google.play.services.wearable)

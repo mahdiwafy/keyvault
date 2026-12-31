@@ -25,7 +25,6 @@ struct SettingsSubroute: View {
 
     var body: some View {
         switch item.id {
-        case "subscription": SubscriptionsSettingsView(title: item.title)
         case "autofill": AutofillSettingsView(item: item)
         case "automatic_backups": AutomaticBackupsSettingsView(item: item)
         case "app_link": AppLinkSettingsView(title: item.title, sessions: sessions)

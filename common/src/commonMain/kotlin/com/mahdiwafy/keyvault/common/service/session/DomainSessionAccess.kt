@@ -20,7 +20,6 @@ import com.mahdiwafy.keyvault.common.service.history.HistoryRetentionWorker
 import com.mahdiwafy.keyvault.common.service.gpgkeyserver.GpgKeyserverRefreshWorker
 import com.mahdiwafy.keyvault.common.service.icon.AccountIconServers
 import com.mahdiwafy.keyvault.common.service.keyvalue.VaultSettingsKeyValueStore
-import com.mahdiwafy.keyvault.common.service.licensekey.impl.LicenseSyncer
 import com.mahdiwafy.keyvault.common.service.pendinghistory.PendingUsageHistoryFlushRunner
 import com.mahdiwafy.keyvault.common.service.sshagent.SshAgentPublicKeySyncer
 import com.mahdiwafy.keyvault.common.service.sshagent.bookmarks.SshBookmarksSource
@@ -40,7 +39,6 @@ import com.mahdiwafy.keyvault.common.usecase.AddUrlBlock
 import com.mahdiwafy.keyvault.common.usecase.GetAccounts
 import com.mahdiwafy.keyvault.common.usecase.GetAutofillCopyTotp
 import com.mahdiwafy.keyvault.common.usecase.GetCiphers
-import com.mahdiwafy.keyvault.common.usecase.GetLicensePremium
 import com.mahdiwafy.keyvault.common.usecase.GetProfiles
 import com.mahdiwafy.keyvault.common.usecase.GetTotpCode
 import com.mahdiwafy.keyvault.provider.keyvault.applink.AppLinkWorker
@@ -62,7 +60,6 @@ class AppWorkerSessionDependencies(
     val gpgKeyserverRefreshWorker: GpgKeyserverRefreshWorker,
     val historyRetentionWorker: HistoryRetentionWorker,
     val editorDraftStore: EditorDraftStore,
-    val licenseSyncer: LicenseSyncer,
     val appLinkWorker: AppLinkWorker,
     val offlineAttachmentReconciler: OfflineAttachmentReconciler,
     val nativeLinkWorker: NativeLinkWorker,
@@ -92,10 +89,6 @@ class WatchtowerSessionWorkers(
         launchClient(scope)
         launchNotifications(scope)
     }
-}
-
-fun interface VaultLicenseSessionAccess {
-    operator fun invoke(session: MasterSession.Key): GetLicensePremium?
 }
 
 fun interface NetworkProxySessionAccess {

@@ -19,8 +19,6 @@ import com.mahdiwafy.keyvault.android.PasskeysModule
 import com.mahdiwafy.keyvault.android.installVaultKeepAlive
 import com.mahdiwafy.keyvault.android.installVaultLock
 import com.mahdiwafy.keyvault.android.installWorkers
-import com.mahdiwafy.keyvault.billing.BillingManager
-import com.mahdiwafy.keyvault.billing.BillingManagerImpl
 import com.mahdiwafy.keyvault.common.di.ImageLoadingModule
 import com.mahdiwafy.keyvault.common.di.setFromKoin
 import com.mahdiwafy.keyvault.common.service.androidipc.AndroidIpcRegistrationService

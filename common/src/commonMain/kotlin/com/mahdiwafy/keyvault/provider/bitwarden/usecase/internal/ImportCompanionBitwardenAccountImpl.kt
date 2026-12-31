@@ -9,11 +9,8 @@ import com.mahdiwafy.keyvault.common.io.measure
 import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
-import com.mahdiwafy.keyvault.common.usecase.GetAccounts
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
 import com.mahdiwafy.keyvault.common.usecase.SyncById
-import com.mahdiwafy.keyvault.common.usecase.premium
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
 import com.mahdiwafy.keyvault.feature.auth.companion.CompanionBitwardenPayload
 import kotlin.time.Instant
@@ -21,8 +18,6 @@ import kotlin.uuid.Uuid
 import kotlinx.coroutines.Dispatchers
 
 class ImportCompanionBitwardenAccountImpl(
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val syncById: SyncById,
     private val logRepository: LogRepository,
     private val db: VaultDatabaseManager,
@@ -67,12 +62,6 @@ class ImportCompanionBitwardenAccountImpl(
 
         AccountId(token.id)
     }
-        .premium(
-            getPurchased = getPurchased,
-            predicate = AddAccountUtils.getPremiumAddAccountPredicateIo(
-                getAccounts = getAccounts,
-            ),
-        )
         .flatTap { accountId ->
             syncById(accountId)
                 .map { Unit }

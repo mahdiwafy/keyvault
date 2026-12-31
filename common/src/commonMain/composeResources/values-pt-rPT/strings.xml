@@ -433,11 +433,8 @@
     <string name="account_storage_unknown_size">Tamanho desconhecido</string>
     <string name="account_storage_minimum">Pelo menos <xliff:g id="size" example="10 MB">%1$s</xliff:g></string>
     <string name="account_storage_detail"><xliff:g id="first" example="Attachments">%1$s</xliff:g> · <xliff:g id="second" example="20">%2$s</xliff:g></string>
-    <string name="account_premium_organization">Através de uma organização</string>
-    <string name="account_premium_personal">Subscrição pessoal</string>
-    <string name="account_created_date">Criada em <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
-    <string name="bitwarden_premium">Bitwarden premium</string>
-    <string name="bitwarden_premium_required">Requer Bitwarden premium</string>
+            <string name="account_created_date">Criada em <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
+        <string name="bitwarden_premium_required">Requer Bitwarden premium</string>
     <string name="bitwarden_unofficial_server">Servidor não oficial Bitwarden</string>
     <string name="server_version">Servidor versão <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
     <string name="database_version">Base de dados versão <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
@@ -526,8 +523,7 @@
     <string name="account_action_hide_success_on_title">Os itens foram ocultos</string>
     <string name="account_action_hide_success_off_title">Itens foram revelados</string>
     <string name="account_action_email_verify_instructions_title">Visite o cofre web para verificar o seu endereço de e-mail</string>
-    <string name="account_action_premium_purchase_instructions_title">Atualize conta para uma adesão premium e desbloqueie funcionalidades adicionais fantásticas</string>
-    <string name="account_action_tfa_title">Autenticação de dois fatores</string>
+        <string name="account_action_tfa_title">Autenticação de dois fatores</string>
     <string name="account_action_tfa_text">Requer verificação de início de sessão com outro dispositivo, como uma chave de segurança, aplicativo de autenticação, SMS ou e-mail</string>
     <string name="account_action_tfa_active_status">Ativo</string>
     <string name="account_action_items_title">Entradas</string>
@@ -1585,8 +1581,7 @@
     <string name="addnative_portable_copy_text">A aplicação portátil guarda os dados na sua própria pasta. As cópias dessa pasta contam como um único dispositivo e não sincronizam entre si. Para utilizar este cofre noutro computador, adicione-o lá como um novo dispositivo.</string>
     <string name="addnative_relay_storage_text">Com o armazenamento de retransmissão ativado em ambos os dispositivos, o servidor de retransmissão pode guardar alterações encriptadas durante um máximo de <xliff:g id="retention" example="7 days">%1$s</xliff:g>. Caso contrário, ambos os dispositivos têm de estar online para sincronizar. Os novos dispositivos herdam esta definição.</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
-    <string name="native_relay_guide_action">How to host a relay server</string>
+        <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">Adicionar esta conta a outro dispositivo</string>
     <string name="native_pair_join_title">Adicionar a partir de outro dispositivo</string>
     <!-- Names the other side of a pairing, on its own line under the pairing titles. Here: the user’s other device. -->
@@ -2584,8 +2579,7 @@
     <string name="import_error_attachment_too_large">Um anexo é demasiado grande para ser importado.</string>
     <string name="import_error_attachment_unreadable">O KeyVault não conseguiu ler ou guardar um anexo. Nada foi importado. Verifique a origem e o espaço de armazenamento disponível, ou desmarque o item e tente novamente.</string>
     <string name="import_error_unreadable">Não foi possível ler o ficheiro.</string>
-    <string name="import_error_premium">A importação de itens requer o KeyVault Premium.</string>
-    <string name="import_error_wrong_password">Palavra-passe incorreta</string>
+        <string name="import_error_wrong_password">Palavra-passe incorreta</string>
     <string name="import_error_unsupported_encryption">O KeyVault não suporta a encriptação deste ficheiro. Exporte-o novamente sem encriptação ou num formato suportado protegido por palavra-passe.</string>
     <string name="import_error_gpg_key_required">Nenhuma chave GPG no seu cofre consegue desencriptar este repositório de palavras-passe. Adicione a chave privada do destinatário como um item de chave GPG e tente novamente.</string>
     <string name="import_error_gpg_key_required_recipients">Nenhuma chave GPG no seu cofre consegue desencriptar este repositório de palavras-passe. Adicione a chave privada do destinatário como um item de chave GPG e tente novamente. O repositório está encriptado para: <xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
@@ -2645,15 +2639,12 @@
     <string name="settingssearch_autofill_index_status_title">Estado das sugestões de preenchimento automático</string>
     <string name="settingssearch_ssh_socket_title">Soquete SSH</string>
     <string name="settingssearch_ssh_socket_keywords">SSH_AUTH_SOCK caminho do socket ambiente cliente</string>
-    <string name="settingssearch_membership_status_title">Estado Premium</string>
-    <string name="settingssearch_membership_inactive_text">Sem associação ativa</string>
-    <string name="settingssearch_backup_location_keywords">servidor de pastas de destino WebDAV bucket S3</string>
+            <string name="settingssearch_backup_location_keywords">servidor de pastas de destino WebDAV bucket S3</string>
     <string name="settingssearch_backup_password_keywords">palavra-passe de encriptação configurada</string>
     <string name="settingssearch_build_ref_keywords">commit de revisão referência de compilação de origem</string>
     <string name="settingssearch_app_update_level_keywords">atualização lançamento nova versão notificação</string>
     <string name="settingssearch_app_update_delay_keywords">atualização lançamento nova versão atraso</string>
-    <string name="settingssearch_license_keywords">licença token de direito de licença</string>
-    <string name="settingssearch_search_placeholder">Pesquisar nas definições</string>
+        <string name="settingssearch_search_placeholder">Pesquisar nas definições</string>
     <string name="settings_appearance_header_title">Aparência</string>
     <string name="settings_behavior_header_title">Comportamento</string>
     <string name="settings_autofill_header_title">Preenchimento automático</string>
@@ -2664,8 +2655,7 @@
     <string name="settings_other_header_title">Outros</string>
     <string name="settings_permissions_header_title">Permissões</string>
     <string name="settings_security_header_title">Segurança</string>
-    <string name="settings_subscriptions_header_title">KeyVault Premium</string>
-    <string name="settings_developer_header_title">Desenvolvedor</string>
+        <string name="settings_developer_header_title">Desenvolvedor</string>
     <string name="settings_watchtower_header_title">Guardião</string>
     <string name="settings_automatic_backups_header_title">Cópias de segurança</string>
     <string name="settings_navigation_items_header_title">Itens de navegação</string>
@@ -2702,9 +2692,7 @@
     <string name="pref_item_security_text">Biometria, alterar palavra-passe, tempo limite do cofre</string>
     <string name="pref_item_developer_title">Desenvolvedor</string>
     <string name="pref_item_developer_text">Agente SSH</string>
-    <string name="pref_item_subscription_title">KeyVault Premium</string>
-    <string name="pref_item_subscription_text">Desbloquear recursos &amp; suporte desenvolvimento do aplicativo</string>
-    <string name="pref_item_watchtower_title">Guardião</string>
+            <string name="pref_item_watchtower_title">Guardião</string>
     <string name="pref_item_watchtower_text">Serviços comprometidos, palavras-passe vulneráveis</string>
     <string name="pref_item_automatic_backups_title">Cópias de segurança</string>
     <string name="pref_item_automatic_backups_text">Cópias de segurança do cofre automáticas e encriptadas</string>
@@ -2721,9 +2709,7 @@
     <string name="pref_item_appearance_restart_note">Tem efeito após o KeyVault ser reiniciado.</string>
     <string name="pref_item_dev_title">Desenvolvimento</string>
     <string name="pref_item_dev_text">Configurações de teste para desenvolvimento</string>
-    <string name="pref_item_debug_premium_title">Forçar estado premium</string>
-    <string name="pref_item_debug_premium_text">Activa recursos premium em versões de teste.</string>
-    <string name="pref_item_other_title">Outros</string>
+            <string name="pref_item_other_title">Outros</string>
     <string name="pref_item_other_text">Sites da comunidade, informações do aplicativo</string>
     <string name="pref_section_automatic_backups_setup_title">Configuração</string>
     <string name="pref_section_automatic_backups_automation_title">Automatização</string>
@@ -3015,38 +3001,7 @@
     <string name="pref_item_agent_history_retention_note">Aplica-se aos registos de pedidos do agente SSH, do agente GPG e da linha de comandos.</string>
     <string name="pref_item_ssh_agent_enable_title">Ativar o agente SSH</string>
     <string name="pref_item_ssh_agent_description">O KeyVault fornece as chaves SSH do seu cofre para ssh/git. Cada assinatura requer a sua aprovação.</string>
-    <string name="pref_item_license_key_title">Vincular o token de autorização existente</string>
-    <string name="pref_item_license_key_field_label">Token de titularidade</string>
-    <string name="pref_item_license_key_message_redeemed">Token de titularidade vinculado com sucesso</string>
-    <string name="pref_item_license_key_message_invalid">Chave inválida ou expirada</string>
-    <string name="pref_item_license_key_status_active">Ativo</string>
-    <string name="pref_item_license_key_status_invalid">Inválido</string>
-    <string name="pref_item_license_key_status_revoked">Revogado</string>
-    <string name="pref_item_license_key_status_expired">Expirado</string>
-    <string name="pref_item_license_key_status_available">Disponível</string>
-    <string name="pref_item_license_key_removed_text">O token de autorização ligado foi removido.</string>
-    <string name="pref_item_license_key_refreshed_text">O estado do token de autorização foi atualizado.</string>
-    <string name="pref_item_license_key_unlock_note">Desbloqueie o seu cofre para ligar ou copiar um token de autorização.</string>
-    <string name="pref_item_license_key_link_action">Vincular token de licença</string>
-    <string name="pref_item_license_key_remove_action">Remover token ligado</string>
-    <string name="pref_item_license_key_refresh_action">Estado do token de atualização</string>
-    <string name="pref_item_license_key_show_token_action">Mostrar token</string>
-    <string name="pref_item_license_key_hide_token_action">Ocultar token</string>
-    <string name="pref_item_license_key_copy_token_action">Copiar token</string>
-    <string name="pref_item_license_key_linked_token_title">Token de direito vinculado</string>
-    <string name="pref_item_license_key_purchase_token_title">Comprar token de titularidade</string>
-    <string name="pref_item_license_key_token_status_text">Estado: %1$s</string>
-    <string name="pref_item_license_key_status_grace">Período de tolerância</string>
-    <string name="pref_item_license_key_status_pending">Pendente</string>
-    <string name="pref_item_license_key_status_refunded">Reembolsado</string>
-    <string name="pref_item_license_sync_title">Obter token de titularidade</string>
-    <string name="pref_item_license_sync_text">Verificar a sua compra ativa na loja e gerar um token de autorização ligado à compra. Utilize o token para transferir a compra para os seus outros dispositivos.</string>
-    <string name="pref_item_license_sync_requested">Token de titularidade foi solicitado</string>
-    <string name="pref_item_license_sync_success">Token de titularidade vinculado com sucesso</string>
-    <string name="pref_item_license_sync_already">Token de titularidade atual já está ativo</string>
-    <string name="pref_item_license_sync_no_purchases">Nenhuma compra elegível encontrada</string>
-    <string name="pref_item_license_sync_failed">Não foi possível obter token de titularidade</string>
-    <string name="pref_item_biometric_unlock_title">Desbloqueio biométrico</string>
+                                                                                                                                <string name="pref_item_biometric_unlock_title">Desbloqueio biométrico</string>
     <string name="pref_item_windows_hello_unlock_title">Desbloquear com Windows Hello</string>
     <string name="pref_item_system_auth_unlock_title">Desbloqueio da autenticação do sistema</string>
     <string name="pref_item_biometric_unlock_require_confirmation_title">Requer confirmação</string>
@@ -3122,42 +3077,7 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">Quando faz o preenchimento automático de uma entrada de início de sessão que tenha um código 2FA, a notificação com o código de verificação em janela flutuante aparece de acordo com a duração definida</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">Nunca</string>
     <string name="pref_item_clipboard_notification_settings_title">Configurações de notificações de código 2FA</string>
-    <string name="pref_item_premium_membership_title">Sobre a adesão KeyVault Premium</string>
-    <string name="pref_item_premium_membership_text">O Premium desbloqueia recursos extras e financia o desenvolvimento do aplicativo. Obrigado por nos apoiar! ❤️</string>
-    <string name="pref_item_premium_membership_section_subscriptions_title">Subscrições</string>
-    <string name="pref_item_premium_membership_section_subscriptions_note">A sua subscrição será renovada 24 horas antes de expirar e será cobrado automaticamente na sua conta do Google Play. Pode ativar ou desativar a renovação automática e pode cancelar a sua assinatura a qualquer momento no Google Play. Se você nunca se inscreveu, você pode ser elegível para uma avaliação gratuita. Você não será cobrado se cancelar antes do fim do seu teste gratuito.</string>
-    <string name="pref_item_premium_membership_section_products_title">Produtos</string>
-    <string name="pref_item_premium_membership_failed_to_load_subscriptions">Falha ao carregar lista de subscrições</string>
-    <string name="pref_item_premium_membership_failed_to_load_products">Falha ao carregar lista de produtos</string>
-    <string name="pref_item_premium_membership_active_title">Tem o KeyVault Premium</string>
-    <string name="pref_item_premium_membership_benefit_create_edit_items">Crie e edite os seus itens do cofre</string>
-    <string name="pref_item_premium_membership_benefit_multiple_accounts">Utilize várias contas</string>
-    <string name="pref_item_premium_membership_benefit_support_development">Apoiar o desenvolvimento independente</string>
-    <string name="pref_item_premium_membership_footer">Uma subscrição ou uma compra única desbloqueia a experiência completa. A versão vitalícia é um pagamento único.</string>
-    <string name="pref_item_premium_membership_direct_note">Esta versão inclui todas as características premium.</string>
-    <string name="pref_item_premium_membership_included_note">Por razões históricas, esta versão inclui algumas funcionalidades premium.</string>
-    <string name="pref_item_premium_membership_relay_note">A edição do cofre e várias contas estão incluídas. Para ligar dispositivos através do servidor de retransmissão do KeyVault, compre uma licença ou associe um token de titularidade existente.</string>
-    <string name="pref_item_premium_membership_buy_license_title">Comprar uma licença</string>
-    <string name="pref_item_premium_status_active">Ativo</string>
-    <string name="pref_item_premium_status_free_trial_n">Teste gratuito <xliff:g id="period" example="1 month">%1$s</xliff:g></string>
-    <string name="pref_item_premium_status_will_not_renew">Não renovará</string>
-    <string name="pref_item_premium_manage_subscription_on_play_store_title">Gerir na Play Store</string>
-    <string name="premium_purchase_one_time_title">Compra única</string>
-    <string name="premium_purchase_restore_action">Restaurar compras</string>
-    <string name="premium_purchase_manage_subscription_action">Gerir subscrição</string>
-    <string name="premium_purchase_restore_note">Já comprou noutro dispositivo? A opção Restaurar traz as suas compras para cá.</string>
-    <string name="premium_purchase_product_unavailable_text">Algumas compras estão indisponíveis. Tente novamente mais tarde.</string>
-    <string name="premium_purchase_unverified_text">A compra não pôde ser verificada. Tente restaurar as suas compras.</string>
-    <string name="premium_purchase_failed_text">A ação não pôde ser concluída. Tente novamente.</string>
-    <string name="premium_purchase_success_text">O KeyVault Premium está ativo.</string>
-    <string name="premium_purchase_pending_text">A sua compra está a aguardar aprovação. O Premium será ativado após aprovação.</string>
-    <string name="premium_purchase_restore_empty_text">Não foi encontrada nenhuma compra ativa para esta conta Apple.</string>
-    <string name="premium_purchase_restore_success_text">As suas compras foram restauradas.</string>
-    <string name="premium_purchase_manage_failed_text">Não foi possível aceder à gestão de assinaturas. Tente novamente mais tarde.</string>
-    <string name="premium_purchase_storekit_renewal_note">As subscrições são renovadas automaticamente, a menos que sejam canceladas nas definições da sua conta Apple. Se for elegível, o seu período de teste gratuito será convertido para o preço da subscrição apresentado no final do mesmo.</string>
-    <string name="premium_purchase_price_period">%1$s / %2$s</string>
-    <string name="premium_purchase_terms_title">Termos de utilização</string>
-    <string name="pref_item_permission_post_notifications_title">Mostrar notificações</string>
+                                                                                                                                                <string name="pref_item_permission_post_notifications_title">Mostrar notificações</string>
     <string name="pref_item_permission_post_notifications_text">Usado para mostrar notificações de download</string>
     <string name="pref_item_permission_write_external_storage_title">Escrever no armazenamento externo</string>
     <string name="pref_item_permission_write_external_storage_text">Usado para guardar exportações de cofres para o diretório de transferências</string>
@@ -3184,8 +3104,7 @@
     <string name="nav_animation_crossfade">Desvanecer</string>
     <string name="font_atkinson_hyperlegible_text">Desenvolvido especificamente para aumentar a legibilidade para os leitores com baixa visão e para melhorar a compreensão</string>
     <string name="feat_header_title">Resumo de Funcionalidades</string>
-    <string name="feat_keyvault_premium_label">KeyVault Premium</string>
-    <string name="feat_item_multiple_accounts_title">Múltiplas contas</string>
+        <string name="feat_item_multiple_accounts_title">Múltiplas contas</string>
     <string name="feat_item_multiple_accounts_text">Iniciar sessão em várias contas simultaneamente.</string>
     <string name="feat_item_two_way_sync_title">Sincronização bidirecional</string>
     <string name="feat_item_two_way_sync_text">Adicionar ou editar dados e sincronizar as alterações.</string>
@@ -3896,8 +3815,7 @@
     <string name="passkey_hybrid_error_connection">Verifique o acesso à internet e o Bluetooth em ambos os dispositivos e, em seguida, leia um novo código QR.</string>
     <string name="app_link_hero_title">Sincronização entre os seus dispositivos</string>
     <string name="app_link_hero_text">Ligue o KeyVault nos seus dispositivos para sincronizar entre eles as definições da aplicação, como os encaminhamentos de e-mail e as listas de palavras.</string>
-    <string name="app_link_premium_note">Para ligar dispositivos, adquira o Premium ou aloje o seu próprio servidor de retransmissão.</string>
-    <string name="app_link_link_device_title">Ligar um dispositivo</string>
+        <string name="app_link_link_device_title">Ligar um dispositivo</string>
     <string name="app_link_link_device_text">Mostre aqui um código ou leia o código do outro dispositivo.</string>
     <string name="app_link_link_another_device">Ligar outro dispositivo</string>
     <string name="app_link_sync_section_title">Sincronização neste dispositivo</string>

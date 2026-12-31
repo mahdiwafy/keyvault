@@ -86,12 +86,9 @@ class AddKeePassAccountReconnectTest {
         )
         db.accountQueries.insert(accountId = local.id, data = local)
 
-        // A free user with two accounts can not add another
-        // one, but can reconnect an account they have.
         val fixture = createAddKeePassAccountFixture(
             db = db,
             scope = this,
-            purchased = false,
             accounts = listOf(keePassAccount("existing-1"), keePassAccount("existing-2")),
             googleDriveClientFactory = factory,
         )

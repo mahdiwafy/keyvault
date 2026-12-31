@@ -46,7 +46,7 @@ First public release of **KeyVault**.
 
 ### Notes
 
-- Premium features are unlocked by default on Android and desktop (`Premium.PURCHASED`
-  fallback); the browser extension inherits the host state.
+- No paywall or entitlement code exists: multi-account, imports, app-link, writes and hosted
+  relay pairing are unconditional on every platform; the browser extension has no gate either.
 - Release artifacts: `androidApp-none-release.apk`, `KeyVault-1.0.0-x64.msix`,
   `KeyVault-1.0.0-x64-store.msix`, `keyvault-1.0.0-chrome.zip`, `keyvault-1.0.0-firefox.zip`.

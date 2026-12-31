@@ -2,9 +2,6 @@ package com.mahdiwafy.keyvault
 
 import com.mahdiwafy.keyvault.common.usecase.Fido2UnlockAvailability
 
-import com.mahdiwafy.keyvault.apple.billing.SubscriptionServiceApple
-import com.mahdiwafy.keyvault.apple.billing.appleIsFreeDistribution
-import com.mahdiwafy.keyvault.apple.billing.appleStorePurchased
 import com.mahdiwafy.keyvault.common.io.ioUnit
 import com.mahdiwafy.keyvault.common.service.androidipc.AndroidIpcRegistrationService
 import com.mahdiwafy.keyvault.common.service.androidipc.AndroidIpcRegistrationServiceNone
@@ -43,16 +40,12 @@ import com.mahdiwafy.keyvault.common.service.gpgagent.impl.GpgAgentStatusService
 import com.mahdiwafy.keyvault.common.service.http.KeyVaultHttpUserAgent
 import com.mahdiwafy.keyvault.common.service.keychain.KeychainRepository
 import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValueStoreFactory
-import com.mahdiwafy.keyvault.common.service.licensekey.EcdsaP256LicenseSignatureVerifier
-import com.mahdiwafy.keyvault.common.service.licensekey.LicenseClaimSource
-import com.mahdiwafy.keyvault.common.service.licensekey.LicenseSignatureVerifier
 import com.mahdiwafy.keyvault.common.service.logging.PlatformLogSinkRegistry
 import com.mahdiwafy.keyvault.common.service.logging.kotlin.LogRepositoryKotlin
 import com.mahdiwafy.keyvault.common.service.power.PowerService
 import com.mahdiwafy.keyvault.common.service.review.ReviewService
 import com.mahdiwafy.keyvault.common.service.sshagent.SshAgentStatusService
 import com.mahdiwafy.keyvault.common.service.sshagent.impl.SshAgentStatusServiceImpl
-import com.mahdiwafy.keyvault.common.service.subscription.SubscriptionService
 import com.mahdiwafy.keyvault.common.service.text.Base32Service
 import com.mahdiwafy.keyvault.common.service.text.Base64Service
 import com.mahdiwafy.keyvault.common.service.text.TextService
@@ -67,7 +60,6 @@ import com.mahdiwafy.keyvault.common.usecase.DateFormatter
 import com.mahdiwafy.keyvault.common.usecase.GetAppBuildDate
 import com.mahdiwafy.keyvault.common.usecase.GetAppBuildRef
 import com.mahdiwafy.keyvault.common.usecase.GetLocale
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.NumberFormatter
 import com.mahdiwafy.keyvault.common.usecase.PutLocale
 import com.mahdiwafy.keyvault.common.usecase.UpgradeBackupEncryption
@@ -91,7 +83,6 @@ import com.mahdiwafy.keyvault.copy.DirsServiceIos
 import com.mahdiwafy.keyvault.copy.FileServiceApple
 import com.mahdiwafy.keyvault.common.usecase.impl.GetAppBuildDateImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GetAppBuildRefImpl
-import com.mahdiwafy.keyvault.common.usecase.impl.GetPurchasedImpl
 import com.mahdiwafy.keyvault.copy.GetBarcodeImageIos
 import com.mahdiwafy.keyvault.copy.NumberFormatterApple
 import com.mahdiwafy.keyvault.copy.PowerServiceIos
@@ -179,7 +170,7 @@ internal class IosPlatformModule {
             )
         }
         single {
-            // Only direct distribution grants premium without a purchase.
+            // Direct distribution is free of charge.
             FlavorConfig(isFreeAsBeer = appleIsFreeDistribution())
         }
         single {
@@ -256,19 +247,6 @@ internal class IosPlatformModule {
         single<Base32Service> {
             Base32ServiceImpl()
         }
-        single<SubscriptionService> {
-            SubscriptionServiceApple(
-                context = get(),
-                windowCoroutineScope = get(),
-                cryptoGenerator = get(),
-            )
-        }
-        factory<LicenseClaimSource> {
-            get<SubscriptionService>() as SubscriptionServiceApple
-        }
-        single<LicenseSignatureVerifier> {
-            EcdsaP256LicenseSignatureVerifier()
-        }
         single<GpgKeyGenerator> {
             NativeGpgKeyGenerator
         }
@@ -283,17 +261,6 @@ internal class IosPlatformModule {
         }
         single<ExecuteCommand> {
             ExecuteCommandImpl()
-        }
-        single<GetPurchased> {
-            GetPurchasedImpl(
-                config = get(),
-                storePurchased = get<SubscriptionService>().appleStorePurchased(),
-                getLicensePremium = get(),
-                getDebugPremium = get(),
-                getCachePremium = get(),
-                putCachePremium = get(),
-                windowCoroutineScope = get(),
-            )
         }
         single<NumberFormatter> {
             NumberFormatterApple()

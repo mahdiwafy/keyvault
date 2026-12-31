@@ -1,7 +1,6 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal
 
 import com.mahdiwafy.keyvault.common.exception.AccountAlreadyExistsException
-import com.mahdiwafy.keyvault.common.exception.PremiumException
 import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.model.GoogleDriveLocation
 import com.mahdiwafy.keyvault.common.model.Password
@@ -416,41 +415,6 @@ class AddKeePassAccountImplTest {
             assertEquals(1, fixture.directSyncs.size)
             assertEquals(emptyList(), fixture.queuedSyncs)
             assertEquals(1, db.accountQueries.get().executeAsList().size)
-        }
-    }
-
-    @Test
-    fun `premium denial does not insert account or schedule sync`() = runTest {
-        val testScope = this
-        withTempDirectory("keyvault-add-keepass-test") { dir ->
-            val db = createTestDatabase()
-            val dbPath = dir.resolve("vault.kdbx")
-            val fixture = createAddKeePassAccountFixture(
-                db = db,
-                scope = testScope,
-                purchased = false,
-                accounts = listOf(
-                    keePassAccount("existing-1"),
-                    keePassAccount("existing-2"),
-                ),
-            )
-
-            assertFailsWith<PremiumException> {
-                fixture.useCase(
-                    addKeePassAccountParams(
-                        mode = AddKeePassAccountParams.Mode.New(allowOverwrite = false),
-                        dbUri = dbPath.toUri().toString(),
-                        password = "secret",
-                        syncMode = AddKeePassAccountParams.SyncMode.Queued,
-                    ),
-                ).bind()
-            }
-            advanceUntilIdle()
-
-            assertTrue(db.accountQueries.get().executeAsList().isEmpty())
-            assertEquals(emptyList(), fixture.queuedSyncs)
-            assertEquals(emptyList(), fixture.directSyncs)
-            assertFalse(Files.exists(dbPath))
         }
     }
 

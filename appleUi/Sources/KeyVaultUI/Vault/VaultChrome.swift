@@ -78,8 +78,7 @@ struct VaultToolbarOverflowMenu: View {
 
 // MARK: - Create menu
 
-/// The "new item" create menu. The session already folds a paywalled create's
-/// premium CTA into `createActions`.
+/// The "new item" create menu. `createActions` carries the actions the session allows.
 struct VaultCreateMenu: View {
     let actions: [VaultAction]
     let disabled: Bool

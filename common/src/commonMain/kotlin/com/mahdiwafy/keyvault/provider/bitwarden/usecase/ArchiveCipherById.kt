@@ -1,7 +1,6 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.usecase
 
 import com.mahdiwafy.keyvault.common.io.IO
-import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.map
 import com.mahdiwafy.keyvault.common.usecase.ArchiveCipherById
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
@@ -17,14 +16,6 @@ import kotlin.time.Clock
 class ArchiveCipherByIdImpl(
     private val modifyCipherById: ModifyCipherById,
 ) : ArchiveCipherById {
-    companion object {
-        private const val TAG = "ArchiveCipherById.bitwarden"
-
-        // As of right now it seems like Bitwarden is not enforcing the
-        // archive functionality under the paywall lock.
-        private const val RESPECT_BW_ARCHIVE_PREMIUM_GATE = false
-    }
-
     override fun invoke(
         cipherIds: Set<String>,
     ): IO<Unit> = performArchiveCipher(
@@ -37,15 +28,6 @@ class ArchiveCipherByIdImpl(
         cipherIds,
         parts = CipherParts.Of(CipherPart.ArchivedDate),
     ) { model ->
-        if (RESPECT_BW_ARCHIVE_PREMIUM_GATE) {
-            // Bitwarden archive/un-archive functionality is
-            // gated behind the paywall.
-            val premium = hasPremium.bind()
-            if (!premium) {
-                return@modifyCipherById model
-            }
-        }
-
         var new = model
         // Add the archived instant to mark the model as archived.
         val now = Clock.System.now()

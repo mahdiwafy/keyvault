@@ -91,11 +91,8 @@ internal class AddCipherFixture(canWrite: Boolean = true) : AutoCloseable {
     }
     private val modifyDatabase = ModifyDatabase(
         db = manager,
-        getCanWrite = object : GetCanWrite {
-            override fun invoke() = flowOf(canWrite)
-        },
         getWriteAccess = object : GetWriteAccess {
-            override fun invoke() = flowOf(true)
+            override fun invoke() = flowOf(canWrite)
         },
         queueSyncById = object : QueueSyncById {
             override fun invoke(accountId: AccountId) = io(Unit)

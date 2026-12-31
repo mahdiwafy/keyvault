@@ -41,35 +41,43 @@ Entry points & concrete files:
 - Platform actuals: `PlatformApplicationModule.kt` under both
   `common/src/androidMain/kotlin/com/mahdiwafy/keyvault/core/session/` and
   `common/src/desktopMain/kotlin/com/mahdiwafy/keyvault/core/session/`.
-  Both construct `GetPurchasedImpl(…, withoutPurchase = Premium.PURCHASED, …)`.
+  Capability use cases `GetCanWriteImpl` and `GetCanAddAccountImpl` emit `flowOf(true)` — there
+  is no entitlement source to consult.
 - Adding a use case: interface + impl in `common/usecase` → bind in `UseCaseModule` →
   `expect/actual` only when platform storage is needed.
 - Feature modules under `feature/*` follow the same pattern: `XxxStateProducer` (coroutine state
   machine over repositories), `XxxScreen`/`XxxRoute` Compose UI, Koin module per feature.
 
-## 3. Entitlement / premium flow
+## 3. No entitlement layer
 
 ```
-GetPurchased (interface, Flow<Premium>)
-└── GetPurchasedImpl (common/usecase/impl/GetPurchasedImpl.kt)
-      unpaid = if (config.isFreeAsBeer) Premium.INCLUDED else withoutPurchase   // android: PURCHASED, desktop: PURCHASED
-      combine(store purchases, licence keys, unpaid, cache)
-Premium.isActive  ⇔  this != Premium.NONE
-RelayEligibility.canPairThroughRelay(premium, relayUrl)  (provider/keyvault/RelayEligibility.kt)
-      ⇒ premium == PURCHASED || isSelfHostedRelay(relayUrl)
+GetCanWrite (interface, Flow<Boolean>)          GetCanAddAccount (interface, Flow<Boolean>)
+└── GetCanWriteImpl  → flowOf(true)              └── GetCanAddAccountImpl → flowOf(true)
 ```
 
-- UI readers: `feature/home/settings/component/SettingLicensePurchase.kt`,
-  `SettingSubscriptions.kt`, and paywall gates inside `feature/**`.
-- **Do not** set `FlavorConfig.isFreeAsBeer = true` on Android: autofill gating checks
-  `!config.isFreeAsBeer && Mobile.Android`, so flipping it disables autofill.
-- License keys: `service/license` (`LicenseServiceImpl` verifies ECDSA P-256 signatures against
-  baked-in authority public keys); store purchase sources: Google Play Billing
-  (`billing/`), Apple StoreKit (`appleApp/.../billing`), MS Store entitlements.
-- Extension: no local `Premium` symbol — state arrives from the paired desktop host via the
-  `browserShared` Noise protocol (`browserExtension/features/pairing`, `browserShared/protocol`).
-  Bitwarden Sends premium (`provider/bitwarden/.../SendPremiumEligibility.kt`) is the server
-  account's own flag, independent of KeyVault's local gate.
+- The app has no entitlement subsystem: no `Premium` model, `GetPurchased` use case, premium
+  exception, purchase cache/debug flags, store billing clients, licence-key manager/decoder,
+  subscription screens or paywall swap. Save/import/edit use cases call
+  `SettingsReadWriteRepository` / `Database.mutate` directly; `ModifyDatabase` only checks the
+  user's "Write access" setting (`GetWriteAccess`, default true).
+- Relay pairing is unconditional: `RelayEligibility.canPairThroughRelay` and its checks in
+  `AppLinkService` / `NativeAccountPairings` / `AppLinkStateProducer` are removed; app-link and
+  native-account pairing always offer link actions and accept pairing codes. Hosted relay URL
+  stays `wss://relay.keyvault.mahdiwafy.my.id`; `isSelfHostedRelay()` remains only to decide
+  whether to prompt for a relay access token and whether to send a stored token
+  (`NativeRelayFields.kt`, `NativeRelayStorage.kt`).
+- Browser extension: no entitlement state or gating symbols exist; it pairs and syncs directly.
+- Bitwarden server data keeps its own field names: `ProfileEntity.premium`
+  (`PremiumFromOrganization`, `UsersGetPremium` on `OrganizationEntity`) and
+  `SendPremiumEligibility` / `DSend.requiresPremium` describe Bitwarden account capabilities
+  from the server response — not a client paywall.
+- Files removed with the subsystem: `common/model/{Premium,Subscription,Product}.kt`,
+  `common/usecase/{GetPurchased,GetSubscriptions,GetProducts,…}.kt`, `common/service/licensekey/**`,
+  `common/service/subscription/**`, `common/{androidMain,appleMain,jvmMain}` billing/licences
+  bindings, `feature/home/settings/component/Setting{License*,Subscriptions*}.kt`,
+  `feature/home/settings/subscriptions/**`, `appleApp/.../apple/billing/**`, Swift billing views,
+  `provider/keyvault/RelayEligibility.kt`. Capability providers `GetCanWriteImpl` /
+  `GetCanAddAccountImpl` return `flowOf(true)`.
 
 ## 4. Vault providers & data flow
 

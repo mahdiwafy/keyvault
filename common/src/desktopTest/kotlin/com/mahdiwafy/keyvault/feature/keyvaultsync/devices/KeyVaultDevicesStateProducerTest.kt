@@ -292,14 +292,9 @@ class KeyVaultDevicesStateProducerTest {
     }
 
     @Test
-    fun `adding a device may need premium, and shows or scans a code`() = runTest {
+    fun `adding a device always shows or scans a code`() = runTest {
         val harness = DevicesHarness(this)
-        harness.canAddDevice.value = false
         val states = harness.states()
-        runCurrent()
-        assertTrue(states.ok().addDeviceActions.isEmpty())
-
-        harness.canAddDevice.value = true
         runCurrent()
         val actions = states.ok().addDeviceActions.filterIsInstance<FlatItemAction>()
         assertEquals(listOf("scan", "show"), actions.map { it.id })
@@ -423,7 +418,6 @@ class KeyVaultDevicesStateProducerTest {
         val peers = MutableStateFlow(PEERS)
         val relay = MutableStateFlow(DKeyVaultRelayStatus(DKeyVaultRelayStatus.State.CONNECTED))
         val storage = MutableStateFlow<DKeyVaultRelayStorageStatus?>(null)
-        val canAddDevice = MutableStateFlow(true)
 
         val revoked = mutableListOf<Triple<P2pGroupId, Set<String>, String>>()
         val left = mutableListOf<Pair<P2pGroupId, String?>>()
@@ -470,7 +464,6 @@ class KeyVaultDevicesStateProducerTest {
                 confirmAccessByPassword = object : ConfirmAccessByPasswordUseCase {
                     override fun invoke(password: String): IO<Boolean> = { password == PASSWORD }
                 },
-                getCanAddDevice = { canAddDevice },
             )
             .stateIn(screen.scope, SharingStarted.Eagerly, null)
 

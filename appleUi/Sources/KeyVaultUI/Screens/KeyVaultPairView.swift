@@ -9,8 +9,6 @@ struct KeyVaultPairView: View {
     @State private var model: KeyVaultPairingModel
     private let initial: VaultQrResult?
     private let title: String
-    /// Shown while linking needs Premium.
-    private let premiumNote: String
     /// Pairs one more device, once the devices are linked.
     private let addAnotherTitle: String
     /// Runs once the user is done, or the vault locks.
@@ -19,7 +17,6 @@ struct KeyVaultPairView: View {
     init(
         makeSource: @escaping () -> any KeyVaultPairingSource,
         title: String,
-        premiumNote: String,
         addAnotherTitle: String,
         initial: VaultQrResult? = nil,
         onComplete: @escaping () -> Void
@@ -27,7 +24,6 @@ struct KeyVaultPairView: View {
         _model = State(wrappedValue: KeyVaultPairingModel(makeSource: makeSource))
         self.initial = initial
         self.title = title
-        self.premiumNote = premiumNote
         self.addAnotherTitle = addAnotherTitle
         self.onComplete = onComplete
     }
@@ -40,10 +36,6 @@ struct KeyVaultPairView: View {
                 ScrollView {
                     VStack(spacing: 24) {
                         KeyVaultPairingFlowView(model: model) {
-                            if snapshot.premiumRequired {
-                                KeyVaultPremiumNote(text: premiumNote)
-                                    .font(.callout)
-                            }
                         } doneActions: {
                             HStack(spacing: 12) {
                                 if snapshot.canAddAnother {
@@ -145,21 +137,6 @@ struct KeyVaultPairMethodButtons: View {
             } icon: {
                 Image(systemName: "qrcode")
             }
-        }
-    }
-}
-
-/// Says that linking needs Premium.
-struct KeyVaultPremiumNote: View {
-    let text: String
-
-    var body: some View {
-        Label {
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: "star.circle")
-                .foregroundStyle(.orange)
         }
     }
 }

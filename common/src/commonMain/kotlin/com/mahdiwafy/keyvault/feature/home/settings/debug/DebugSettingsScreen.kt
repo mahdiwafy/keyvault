@@ -43,13 +43,6 @@ fun rememberSettingsDebugItems(
                 ),
             ),
             SettingPaneItem.Group(
-                key = "billing",
-                title = "Billing".let(TextHolder::Value),
-                list = persistentListOf(
-                    SettingPaneItem.Item(Setting.SUBSCRIPTIONS_DEBUG),
-                ),
-            ),
-            SettingPaneItem.Group(
                 key = "security",
                 title = "Security".let(TextHolder::Value),
                 list = persistentListOf(

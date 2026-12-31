@@ -10,22 +10,7 @@ packages:
   KeyVaultUI:
     path: ../appleUi
 
-# Explicit shared scheme so the local StoreKit configuration is attached to the run
-# action — lets IAP be exercised without App Store Connect.
 schemes:
-  KeyVault Billing Tests:
-    build:
-      targets:
-        KeyVaultBillingHost: all
-        KeyVaultBillingTests: [test]
-    test:
-      config: Debug
-      targets:
-        - name: KeyVaultBillingTests
-          parallelizable: false
-    run:
-      config: Debug
-      storeKitConfiguration: ../xcode/KeyVault.storekit
   KeyVault:
     build:
       # Publish Kotlin before ProcessXCFramework copies the SwiftPM binary target.
@@ -41,7 +26,6 @@ schemes:
         KeyVault: all
     run:
       config: Debug
-      storeKitConfiguration: ../xcode/KeyVault.storekit
     test:
       config: Debug
     profile:

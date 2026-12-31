@@ -13,12 +13,9 @@ import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
 import com.mahdiwafy.keyvault.common.service.text.Base64Service
-import com.mahdiwafy.keyvault.common.usecase.GetAccounts
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
 import com.mahdiwafy.keyvault.common.usecase.QueueSyncById
 import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
-import com.mahdiwafy.keyvault.common.usecase.premium
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenMeta
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
 import com.mahdiwafy.keyvault.provider.bitwarden.mapper.needsSignIn
@@ -28,15 +25,12 @@ import com.mahdiwafy.keyvault.provider.bitwarden.model.PasswordResult
 
 fun interface SaveBitwardenAccount {
     /**
-     * Saves the token produced by [login]. The premium check
-     * runs before [login], so a refused user does not log in first.
+     * Saves the token produced by [login].
      */
     operator fun invoke(login: IO<BitwardenToken>, existingAccountId: String?): IO<AccountId>
 }
 
 class SaveBitwardenAccountImpl(
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val queueSyncById: QueueSyncById,
     private val windowCoroutineScope: WindowCoroutineScope,
     private val logRepository: LogRepository,
@@ -92,12 +86,6 @@ class SaveBitwardenAccountImpl(
         }
         id
     }
-        .let { save ->
-            if (existingAccountId != null) save else save.premium(
-                getPurchased = getPurchased,
-                predicate = AddAccountUtils.getPremiumAddAccountPredicateIo(getAccounts),
-            )
-        }
         // Log the time spent adding an account.
         .measure { duration, _ ->
             val message = "Added an account in $duration."

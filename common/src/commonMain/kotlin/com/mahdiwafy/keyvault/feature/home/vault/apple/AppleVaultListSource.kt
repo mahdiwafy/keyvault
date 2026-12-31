@@ -54,7 +54,7 @@ import com.mahdiwafy.keyvault.feature.home.vault.screen.VaultListPersistence
 import com.mahdiwafy.keyvault.feature.home.vault.screen.createFilterItemsFlow
 import com.mahdiwafy.keyvault.feature.home.vault.screen.buildVaultBadgeTapActions
 import com.mahdiwafy.keyvault.feature.home.vault.screen.buildVaultComparator
-import com.mahdiwafy.keyvault.feature.home.vault.screen.buildVaultEffectiveCreateActions
+import com.mahdiwafy.keyvault.feature.home.vault.screen.buildVaultCreateActions
 import com.mahdiwafy.keyvault.feature.home.vault.screen.buildVaultItemCopyActions
 import com.mahdiwafy.keyvault.feature.home.vault.screen.buildVaultItemModeMenu
 import com.mahdiwafy.keyvault.feature.home.vault.screen.buildVaultPreferredItems
@@ -766,8 +766,7 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
         .map { it.isNotEmpty() }
         .distinctUntilChanged()
     // Native list selection also drives the detail pane. Selecting an item
-    // does not change entitlement or prevent creating another item.
-    val paywallOkFlow = getCanWrite()
+    // does not prevent creating another item.
     val loadedFlow = internalStateFlow
         .map { true }
         .onStart { emit(false) }
@@ -790,14 +789,12 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
     val headerFlow = combine(
         queryStateFlow,
         hasAccountsFlow,
-        paywallOkFlow,
         showKeyboardSink,
         loadedFlow,
-    ) { query, hasAccounts, paywallOk, showKeyboard, loaded ->
+    ) { query, hasAccounts, showKeyboard, loaded ->
         HeaderCtx(
             query = query,
             hasAccounts = hasAccounts,
-            paywallOk = paywallOk,
             showKeyboard = showKeyboard,
             loaded = loaded,
         )
@@ -807,16 +804,14 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
         .map { (ctx, syncing, cursor) ->
             val hasAccounts = ctx.hasAccounts
             val queryCell = ctx.query.cell
-            // Canonical order: gate on hasAccounts first, then apply the
-            // premium paywall swap.
-            val effectiveCreate = buildVaultEffectiveCreateActions(
-                mode = mode,
-                queryTrimmed = ctx.query.trimmed,
-                hasAccounts = hasAccounts,
-                paywallOk = ctx.paywallOk,
-            )
-            val paywalled = effectiveCreate.paywalled
-            val effectiveActions = effectiveCreate.actions
+            val effectiveActions = if (hasAccounts) {
+                buildVaultCreateActions(
+                    mode = mode,
+                    queryTrimmed = ctx.query.trimmed,
+                )
+            } else {
+                emptyList()
+            }
             val suggestion = ctx.query.suggestion
             val suggestionQuery = suggestion
                 ?.let {
@@ -844,7 +839,6 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
                 qualifierSuggestion = suggestion?.text.orEmpty(),
                 qualifierSuggestionQuery = suggestionQuery,
                 showKeyboard = ctx.showKeyboard && hasAccounts,
-                paywalled = paywalled,
                 createActions = buildAppleActionDescriptors(
                     items = effectiveActions,
                     surface = "create",
@@ -1178,14 +1172,15 @@ suspend fun RememberStateFlowScope.createAppleVaultListSource(
         override fun createItem(actionId: String) {
             launchCommand {
                 val hasAccounts = hasAccountsFlow.first()
-                val paywallOk = paywallOkFlow.first()
                 val queryTrimmed = queryHandle.querySink.value.text.trim()
-                val effectiveActions = buildVaultEffectiveCreateActions(
-                    mode = mode,
-                    queryTrimmed = queryTrimmed,
-                    hasAccounts = hasAccounts,
-                    paywallOk = paywallOk,
-                ).actions
+                val effectiveActions = if (hasAccounts) {
+                    buildVaultCreateActions(
+                        mode = mode,
+                        queryTrimmed = queryTrimmed,
+                    )
+                } else {
+                    emptyList()
+                }
                 val target = effectiveActions.firstOrNull { it.id == actionId }
                 val onClick = target?.onClick
                 if (onClick != null) {
@@ -1488,7 +1483,6 @@ private data class HeaderQuery(
 private data class HeaderCtx(
     val query: HeaderQuery,
     val hasAccounts: Boolean,
-    val paywallOk: Boolean,
     val showKeyboard: Boolean,
     val loaded: Boolean,
 )

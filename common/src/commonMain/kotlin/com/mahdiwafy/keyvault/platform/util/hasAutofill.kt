@@ -28,7 +28,7 @@ fun Platform.hasBrowser(): Boolean =
 fun Platform.hasSubscription(config: FlavorConfig): Boolean =
     !config.isFreeAsBeer && (this is Platform.Mobile.Android || this is Platform.Mobile.Ios)
 
-/** Premium is sold on the website instead of a store. */
+/** The platform ships a web-store build. */
 fun Platform.hasWebPurchase(config: FlavorConfig): Boolean = when (this) {
     is Platform.Mobile.Android -> config.isFreeAsBeer && !isWatch
     is Platform.Desktop -> this !is Platform.Apple && !config.isFreeAsBeer

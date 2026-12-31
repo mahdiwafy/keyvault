@@ -160,7 +160,6 @@ import com.mahdiwafy.keyvault.ui.icons.EmailIcon
 import com.mahdiwafy.keyvault.ui.icons.KeyVaultCipher
 import com.mahdiwafy.keyvault.ui.icons.KeyVaultCollection
 import com.mahdiwafy.keyvault.ui.icons.KeyVaultOrganization
-import com.mahdiwafy.keyvault.ui.icons.KeyVaultPremium
 import com.mahdiwafy.keyvault.ui.icons.SyncIcon
 import com.mahdiwafy.keyvault.ui.icons.icon
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -1380,11 +1379,6 @@ private fun buildItemsFlow(
         },
     ) {
         if (account == null || profile == null || CurrentPlatform.hasWatch()) return@emitWithSection
-        emitPremium(
-            scope = scope,
-            onOpenWebVault = onOpenWebVault,
-            profile = profile,
-        )
         if (account.type == AccountType.BITWARDEN && profile.creationDate != null) {
             val date = dateFormatter.formatDate(profile.creationDate)
             val text = scope.translate(Res.string.account_created_date, date)
@@ -1550,41 +1544,6 @@ private suspend fun FlowCollector<VaultViewItem>.emitEmail(
 private fun webVaultIcon(onOpen: (() -> Unit)?) =
     if (onOpen != null) icon<RowScope>(Icons.AutoMirrored.Outlined.Launch) else null
 
-private suspend fun FlowCollector<VaultViewItem>.emitPremium(
-    scope: RememberStateFlowScope,
-    onOpenWebVault: (() -> Unit)?,
-    profile: DProfile,
-) {
-    if (profile.premium == null) {
-        return
-    }
-
-    val active = profile.premium || profile.premiumFromOrganization
-    val description = when {
-        !active -> Res.string.account_action_premium_purchase_instructions_title
-        profile.unofficialServer -> null
-        profile.premium -> Res.string.account_premium_personal
-        else -> Res.string.account_premium_organization
-    }
-    emit(
-        VaultViewItem.Action(
-            id = "premium",
-            title = scope.translate(Res.string.bitwarden_premium),
-            text = description?.let { scope.translate(it) },
-            leading = { Icon(Icons.Outlined.KeyVaultPremium, null) },
-            trailing = webVaultIcon(onOpenWebVault),
-            badge = if (active) {
-                VaultViewItem.Action.Badge(
-                    text = scope.translate(Res.string.pref_item_premium_status_active),
-                    score = 1f,
-                )
-            } else {
-                null
-            },
-            onClick = onOpenWebVault,
-        ),
-    )
-}
 
 private suspend fun FlowCollector<VaultViewItem>.emitAuthRequests(
     scope: RememberStateFlowScope,

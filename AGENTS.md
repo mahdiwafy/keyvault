@@ -19,11 +19,7 @@ This file is the entry point for every agent working in this repository. Read it
 
 ## Invariants — do not break
 
-1. **Premium is on by default.** `GetPurchasedImpl` is constructed with
-   `withoutPurchase = Premium.PURCHASED` in
-   `common/src/{androidMain,desktopMain}/kotlin/com/mahdiwafy/keyvault/core/session/PlatformApplicationModule.kt`.
-   The browser extension has no local gate and inherits the paired host's state. See
-   `docs/DECISIONS.md` D2.
+1. **No entitlement layer.** Every feature is unconditional: there is no `Premium` model, purchase flag, paywall screen, store billing, licence-key or subscription code anywhere. Multi-account, imports, app-link, writes and hosted-relay pairing are always allowed (see `docs/DECISIONS.md` D2/D13). Do not reintroduce gates.
 2. **Never flip `FlavorConfig.isFreeAsBeer` on Android.** It is a different concept (OS-bundled
    builds) and disables Android autofill through `!isFreeAsBeer && Mobile.Android` gating.
 3. **Android SDK symbols keep their framework names.** For example `android.app.KeyguardManager`
@@ -41,7 +37,7 @@ This file is the entry point for every agent working in this repository. Read it
 | Read | For |
 | --- | --- |
 | [`docs/INDEX.md`](docs/INDEX.md) | identity card, doc map, file→concern map, progress log, onboarding |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | modules, Koin DI, entitlement flow, providers, native bridge, extension, server |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | modules, Koin DI, capability providers, native bridge, extension, server |
 | [`docs/BUILDING.md`](docs/BUILDING.md) | toolchains, local Gradle/pnpm commands, signing, CI, secrets, artifacts |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | logo/icon pipeline, full brand token table, theme wiring, OS surfaces |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | accepted ADRs (reverse only with a new ADR) |
@@ -61,8 +57,8 @@ This file is the entry point for every agent working in this repository. Read it
 # Browser extension zips
 cd browserExtension && pnpm i && pnpm zip && pnpm zip:firefox
 
-# Focused entitlement tests
-./gradlew :common:jvmTest --tests "*GetPurchasedImplTest*" --tests "*RelayEligibilityTest*"
+# Focused capability/app-link tests
+./gradlew :common:desktopTest --tests "*AppLinkStateProducerTest*" --tests "*VaultListWriteActionPolicyTest*"
 ```
 
 CI is a single manually-dispatched workflow: `.github/workflows/release.yml`

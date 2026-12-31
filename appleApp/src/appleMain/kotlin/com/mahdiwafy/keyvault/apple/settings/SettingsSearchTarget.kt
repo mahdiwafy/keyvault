@@ -453,60 +453,6 @@ enum class SettingsSearchTarget(
         Res.string.pref_item_check_inactive_passkeys_title,
         section = Res.string.passkeys_directory_title,
     ),
-    MEMBERSHIP_STATUS(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.settingssearch_membership_status_title,
-    ),
-    RESTORE_PURCHASES(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.premium_purchase_restore_action,
-        availability = Availability.STORE,
-    ),
-    MANAGE_PURCHASES(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.premium_purchase_manage_subscription_action,
-        availability = Availability.STORE,
-    ),
-    PURCHASE_TERMS(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.premium_purchase_terms_title,
-        availability = Availability.STORE,
-    ),
-    LICENSE_ENTRY(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.pref_item_license_key_field_label,
-        keywords = listOf(Res.string.settingssearch_license_keywords),
-    ),
-    LICENSE_SYNC(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.pref_item_license_sync_title,
-        availability = Availability.STORE,
-    ),
-    LICENSE_PURCHASE_TOKEN(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.pref_item_license_key_purchase_token_title,
-    ),
-    LICENSE_LINKED_TOKEN(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.pref_item_license_key_linked_token_title,
-    ),
-    LICENSE_LINK(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.pref_item_license_key_link_action,
-    ),
-    LICENSE_REFRESH(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.pref_item_license_key_refresh_action,
-    ),
-    LICENSE_REMOVE(
-        SettingsDestination.SUBSCRIPTION.id,
-        Res.string.pref_item_license_key_remove_action,
-    ),
-    DEBUG_PREMIUM(
-        SettingsDestination.DEBUG.id,
-        Res.string.pref_item_debug_premium_title,
-        description = Res.string.pref_item_debug_premium_text,
-    ),
     APP_UPDATE_LEVEL(
         SettingsDestination.ABOUT.id,
         Res.string.pref_item_app_update_level_title,

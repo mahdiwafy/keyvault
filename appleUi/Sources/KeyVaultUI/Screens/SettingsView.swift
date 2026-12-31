@@ -434,7 +434,6 @@ struct SettingsSidebar: View {
 enum SettingsIcon {
     static func symbol(for id: String) -> String {
         switch id {
-        case "subscription": return "star.circle"
         case "autofill": return "wand.and.stars"
         case "security": return "lock"
         case "automatic_backups": return "externaldrive.badge.timemachine"
@@ -455,7 +454,6 @@ enum SettingsIcon {
     /// and in step with the Compose tiles in `SettingsTileColor.kt`.
     static func color(for id: String) -> Color {
         switch id {
-        case "subscription": return .purple
         case "autofill": return .blue
         case "security": return .gray
         case "automatic_backups": return .green

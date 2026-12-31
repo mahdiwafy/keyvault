@@ -22,7 +22,6 @@ import com.mahdiwafy.keyvault.common.service.agent.AgentApprovalCacheConfigProvi
 import com.mahdiwafy.keyvault.common.service.agent.AgentApprovalCachePolicy
 import com.mahdiwafy.keyvault.common.service.keyvalue.KeyValuePreference
 import com.mahdiwafy.keyvault.common.service.keyvalue.backup.KeyValueBackupState
-import com.mahdiwafy.keyvault.common.service.licensekey.model.LicenseEntitlement
 import kotlinx.coroutines.flow.Flow
 import kotlin.time.Duration
 import kotlin.time.Instant
@@ -109,13 +108,7 @@ interface SettingsReadRepository {
 
     fun getWriteAccess(): Flow<Boolean>
 
-    fun getDebugPremium(): Flow<Boolean>
-
     fun getDebugScreenDelay(): Flow<Boolean>
-
-    fun getCachePremium(): Flow<Boolean>
-
-    fun getCacheLicenseExpiry(): Flow<LicenseEntitlement.Expiry?>
 
     fun getCacheNavItemsConfig(): Flow<NavItemsConfig?>
 

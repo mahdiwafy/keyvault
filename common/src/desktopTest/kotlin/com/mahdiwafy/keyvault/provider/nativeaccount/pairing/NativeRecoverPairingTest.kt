@@ -3,7 +3,6 @@ package com.mahdiwafy.keyvault.provider.nativeaccount.pairing
 import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.AccountId
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
 import com.mahdiwafy.keyvault.common.service.text.impl.Base64ServiceImpl
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
@@ -128,7 +127,6 @@ class NativeRecoverPairingTest {
             changed,
             relay,
             sessions = helper.sessions,
-            getPurchased = PairingPurchase(Premium.NONE),
         )
             .showRecovery(helper.accountId, "N", scope)
             .also { it.showCode() }
@@ -188,7 +186,7 @@ class NativeRecoverPairingTest {
             val kit = checkNotNull(helper.testAccount).draft.secrets.kitCode
             val token = helper.token.copy(relayUrl = "wss://relay.example.org", relayAccessToken = "helper-token")
             helper.locked { it.accountQueries.insert(accountId = helper.accountId, data = token) }
-            val vault = ReadingVault("N", relay, getPurchased = PairingPurchase(Premium.NONE))
+            val vault = ReadingVault("N", relay)
             vault.network.accepts = { it.token == "new-token" }
             val run = Recovery(helper, vault, relay, scope, paper(kit), relayToken = { _, _ -> "new-token" })
             scope.person(run.shower)
@@ -205,7 +203,7 @@ class NativeRecoverPairingTest {
         kit: ByteArray,
         relay: TestRelay,
         scope: CoroutineScope,
-        vault: ReadingVault = ReadingVault("N", relay, getPurchased = PairingPurchase(Premium.NONE)),
+        vault: ReadingVault = ReadingVault("N", relay),
     ): ReadingVault {
         val run = Recovery(helper, vault, relay, scope, paper(kit))
         scope.person(run.shower)
@@ -1022,8 +1020,6 @@ class NativeRecoverPairingTest {
             clock = vault.clock,
             sessions = NativeSessions(vault.manager, testNativeCrypto, vault.clock),
             cleanup = pairingCleanup(vault.manager),
-            getPurchased = pairingPurchase,
-            getAccounts = pairingAccounts,
             getAppLinkThisDevice = pairingDevice,
             timings = TEST_PAIRING_TIMINGS,
         )

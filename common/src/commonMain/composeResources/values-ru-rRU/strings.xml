@@ -433,11 +433,8 @@
     <string name="account_storage_unknown_size">Размер неизвестен</string>
     <string name="account_storage_minimum">Не менее <xliff:g id="size" example="10 MB">%1$s</xliff:g></string>
     <string name="account_storage_detail"><xliff:g id="first" example="Attachments">%1$s</xliff:g> · <xliff:g id="second" example="20">%2$s</xliff:g></string>
-    <string name="account_premium_organization">Через организацию</string>
-    <string name="account_premium_personal">Личная подписка</string>
-    <string name="account_created_date">Дата создания: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
-    <string name="bitwarden_premium">Bitwarden премиум</string>
-    <string name="bitwarden_premium_required">Требуется премиум Bitwarden</string>
+            <string name="account_created_date">Дата создания: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
+        <string name="bitwarden_premium_required">Требуется премиум Bitwarden</string>
     <string name="bitwarden_unofficial_server">Неофициальный Bitwarden сервер</string>
     <string name="server_version">Версия сервера <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
     <string name="database_version">Версия базы данных <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
@@ -526,8 +523,7 @@
     <string name="account_action_hide_success_on_title">Элементы скрыты</string>
     <string name="account_action_hide_success_off_title">Элементы снова видны</string>
     <string name="account_action_email_verify_instructions_title">Посетите веб-хранилище для подтверждения адреса вашей электронной почты</string>
-    <string name="account_action_premium_purchase_instructions_title">Перейдите на Премиум и получите некоторые замечательные дополнительные функции</string>
-    <string name="account_action_tfa_title">Двухфакторная аутентификация</string>
+        <string name="account_action_tfa_title">Двухфакторная аутентификация</string>
     <string name="account_action_tfa_text">Требовать подтверждения входа с помощью другого устройства, например ключа безопасности, приложения для аутентификации, SMS или электронной почты</string>
     <string name="account_action_tfa_active_status">Активно</string>
     <string name="account_action_items_title">Записи</string>
@@ -1584,8 +1580,7 @@
     <string name="addnative_portable_copy_text">Переносная версия приложения хранит данные в собственной папке. Копии этой папки считаются одним устройством и не синхронизируются между собой. Чтобы пользоваться хранилищем на другом компьютере, добавьте его как новое устройство.</string>
     <string name="addnative_relay_storage_text">Если хранилище ретранслятора включено на обоих устройствах, ретранслятор может хранить зашифрованные изменения до <xliff:g id="retention" example="7 days">%1$s</xliff:g>. Иначе для синхронизации оба устройства должны быть в сети. Новые устройства наследуют этот параметр.</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
-    <string name="native_relay_guide_action">How to host a relay server</string>
+        <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">Добавить эту учётную запись на другое устройство</string>
     <string name="native_pair_join_title">Добавить с другого устройства</string>
     <!-- Names the other side of a pairing, on its own line under the pairing titles. Here: the user’s other device. -->
@@ -2583,8 +2578,7 @@
     <string name="import_error_attachment_too_large">Вложение слишком большое для импорта.</string>
     <string name="import_error_attachment_unreadable">Не удалось прочитать или сохранить вложение. Ничего не импортировано. Проверьте источник и свободное место или снимите выделение с элемента и повторите попытку.</string>
     <string name="import_error_unreadable">Не удалось прочитать файл.</string>
-    <string name="import_error_premium">Для импорта элементов требуется KeyVault Premium.</string>
-    <string name="import_error_wrong_password">Неверный пароль</string>
+        <string name="import_error_wrong_password">Неверный пароль</string>
     <string name="import_error_unsupported_encryption">KeyVault не поддерживает шифрование этого файла. Экспортируйте его снова без шифрования или в поддерживаемом формате с защитой паролем.</string>
     <string name="import_error_gpg_key_required">В хранилище нет GPG-ключа, которым можно расшифровать импортируемое хранилище паролей. Добавьте закрытый ключ получателя как элемент «GPG-ключ» и повторите попытку.</string>
     <string name="import_error_gpg_key_required_recipients">В хранилище нет GPG-ключа, которым можно расшифровать импортируемое хранилище паролей. Добавьте закрытый ключ получателя как элемент «GPG-ключ» и повторите попытку. Получатели: <xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
@@ -2644,15 +2638,12 @@
     <string name="settingssearch_autofill_index_status_title">Состояние подсказок автозаполнения</string>
     <string name="settingssearch_ssh_socket_title">Сокет SSH</string>
     <string name="settingssearch_ssh_socket_keywords">SSH_AUTH_SOCK сокет путь окружение клиент</string>
-    <string name="settingssearch_membership_status_title">Статус подписки Premium</string>
-    <string name="settingssearch_membership_inactive_text">Нет активной подписки Premium</string>
-    <string name="settingssearch_backup_location_keywords">место сохранения папка сервер WebDAV S3 бакет Google Drive</string>
+            <string name="settingssearch_backup_location_keywords">место сохранения папка сервер WebDAV S3 бакет Google Drive</string>
     <string name="settingssearch_backup_password_keywords">шифрование пароль задан</string>
     <string name="settingssearch_build_ref_keywords">ревизия коммит исходный код сборка ссылка</string>
     <string name="settingssearch_app_update_level_keywords">обновление выпуск новая версия уведомление</string>
     <string name="settingssearch_app_update_delay_keywords">обновление выпуск новая версия задержка</string>
-    <string name="settingssearch_license_keywords">лицензия код токен подтверждение прав</string>
-    <string name="settingssearch_search_placeholder">Поиск настроек</string>
+        <string name="settingssearch_search_placeholder">Поиск настроек</string>
     <string name="settings_appearance_header_title">Оформление</string>
     <string name="settings_behavior_header_title">Поведение</string>
     <string name="settings_autofill_header_title">Автозаполнение</string>
@@ -2663,8 +2654,7 @@
     <string name="settings_other_header_title">Прочее</string>
     <string name="settings_permissions_header_title">Разрешения</string>
     <string name="settings_security_header_title">Безопасность</string>
-    <string name="settings_subscriptions_header_title">KeyVault премиум</string>
-    <string name="settings_developer_header_title">Для разработчиков</string>
+        <string name="settings_developer_header_title">Для разработчиков</string>
     <string name="settings_watchtower_header_title">Дозорная башня</string>
     <string name="settings_automatic_backups_header_title">Резервные копии</string>
     <string name="settings_navigation_items_header_title">Элементы навигации</string>
@@ -2701,9 +2691,7 @@
     <string name="pref_item_security_text">Биометрия, изменение пароля, таймаут хранилища</string>
     <string name="pref_item_developer_title">Для разработчиков</string>
     <string name="pref_item_developer_text">SSH-агент</string>
-    <string name="pref_item_subscription_title">KeyVault премиум</string>
-    <string name="pref_item_subscription_text">Откройте все функции и поддержите разработку приложения</string>
-    <string name="pref_item_watchtower_title">Дозорная башня</string>
+            <string name="pref_item_watchtower_title">Дозорная башня</string>
     <string name="pref_item_watchtower_text">Скомпрометированные сервисы, уязвимые пароли</string>
     <string name="pref_item_automatic_backups_title">Резервные копии</string>
     <string name="pref_item_automatic_backups_text">Автоматические зашифрованные резервные копии хранилища</string>
@@ -2720,9 +2708,7 @@
     <string name="pref_item_appearance_restart_note">Вступит в силу после перезапуска KeyVault.</string>
     <string name="pref_item_dev_title">Разработка</string>
     <string name="pref_item_dev_text">Тестовые настройки для разработки</string>
-    <string name="pref_item_debug_premium_title">Принудительно включить Premium</string>
-    <string name="pref_item_debug_premium_text">Включает функции Premium в тестовых сборках.</string>
-    <string name="pref_item_other_title">Прочее</string>
+            <string name="pref_item_other_title">Прочее</string>
     <string name="pref_item_other_text">Сайты сообщества, информация о приложении</string>
     <string name="pref_section_automatic_backups_setup_title">Настройка</string>
     <string name="pref_section_automatic_backups_automation_title">Автоматизация</string>
@@ -3014,38 +3000,7 @@
     <string name="pref_item_agent_history_retention_note">Применяется к журналам запросов SSH-агента, GPG-агента и командной строки.</string>
     <string name="pref_item_ssh_agent_enable_title">Включить SSH-агент</string>
     <string name="pref_item_ssh_agent_description">KeyVault предоставляет SSH и Git доступ к SSH-ключам хранилища. Для каждой подписи требуется ваше разрешение.</string>
-    <string name="pref_item_license_key_title">Привязать существующий токен лицензии</string>
-    <string name="pref_item_license_key_field_label">Токен лицензии</string>
-    <string name="pref_item_license_key_message_redeemed">Токен лицензии привязан</string>
-    <string name="pref_item_license_key_message_invalid">Недействительный или просроченный ключ</string>
-    <string name="pref_item_license_key_status_active">Активен</string>
-    <string name="pref_item_license_key_status_invalid">Недействителен</string>
-    <string name="pref_item_license_key_status_revoked">Отозван</string>
-    <string name="pref_item_license_key_status_expired">Просрочен</string>
-    <string name="pref_item_license_key_status_available">Доступен</string>
-    <string name="pref_item_license_key_removed_text">Привязанный токен лицензии удалён.</string>
-    <string name="pref_item_license_key_refreshed_text">Статус токена лицензии обновлён.</string>
-    <string name="pref_item_license_key_unlock_note">Разблокируйте хранилище, чтобы привязать или скопировать токен лицензии.</string>
-    <string name="pref_item_license_key_link_action">Привязать токен лицензии</string>
-    <string name="pref_item_license_key_remove_action">Удалить привязанный токен</string>
-    <string name="pref_item_license_key_refresh_action">Обновить статус токена</string>
-    <string name="pref_item_license_key_show_token_action">Показать токен</string>
-    <string name="pref_item_license_key_hide_token_action">Скрыть токен</string>
-    <string name="pref_item_license_key_copy_token_action">Копировать токен</string>
-    <string name="pref_item_license_key_linked_token_title">Привязанный токен лицензии</string>
-    <string name="pref_item_license_key_purchase_token_title">Токен лицензии, полученный при покупке</string>
-    <string name="pref_item_license_key_token_status_text">Статус: %1$s</string>
-    <string name="pref_item_license_key_status_grace">Льготный период</string>
-    <string name="pref_item_license_key_status_pending">В ожидании</string>
-    <string name="pref_item_license_key_status_refunded">Средства возвращены</string>
-    <string name="pref_item_license_sync_title">Получить токен лицензии</string>
-    <string name="pref_item_license_sync_text">KeyVault проверит активную покупку в магазине и создаст связанный с ней токен лицензии. С его помощью можно перенести покупку на другие устройства.</string>
-    <string name="pref_item_license_sync_requested">Запрошен токен лицензии</string>
-    <string name="pref_item_license_sync_success">Токен лицензии синхронизирован</string>
-    <string name="pref_item_license_sync_already">Текущий токен лицензии уже активен</string>
-    <string name="pref_item_license_sync_no_purchases">Подходящих покупок не найдено</string>
-    <string name="pref_item_license_sync_failed">Не удалось получить токен лицензии</string>
-    <string name="pref_item_biometric_unlock_title">Биометрическая разблокировка</string>
+                                                                                                                                <string name="pref_item_biometric_unlock_title">Биометрическая разблокировка</string>
     <string name="pref_item_windows_hello_unlock_title">Разблокировка с Windows Hello</string>
     <string name="pref_item_system_auth_unlock_title">Разблокировка через системную аутентификацию</string>
     <string name="pref_item_biometric_unlock_require_confirmation_title">Требовать подтверждения</string>
@@ -3121,42 +3076,7 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">При автозаполнении логина с одноразовым паролем уведомление с кодом подтверждения показывается не меньше указанного времени</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">Никогда</string>
     <string name="pref_item_clipboard_notification_settings_title">Настройки уведомлений с одноразовыми паролями</string>
-    <string name="pref_item_premium_membership_title">О подписке KeyVault</string>
-    <string name="pref_item_premium_membership_text">Premium открывает дополнительные возможности и помогает финансировать разработку приложения. Спасибо за поддержку! ❤️</string>
-    <string name="pref_item_premium_membership_section_subscriptions_title">Подписки</string>
-    <string name="pref_item_premium_membership_section_subscriptions_note">Подписка продлевается автоматически за 24 часа до окончания срока действия. В этот момент Google Play спишет плату с вашей учётной записи. В Google Play можно в любой момент включить или отключить автопродление либо отменить подписку. Если вы оформляете подписку впервые, вам может быть доступен бесплатный пробный период. Отмените подписку до его окончания, и плата не спишется.</string>
-    <string name="pref_item_premium_membership_section_products_title">Товары</string>
-    <string name="pref_item_premium_membership_failed_to_load_subscriptions">Не удалось загрузить список подписок</string>
-    <string name="pref_item_premium_membership_failed_to_load_products">Не удалось загрузить список товаров</string>
-    <string name="pref_item_premium_membership_active_title">У вас есть KeyVault Premium</string>
-    <string name="pref_item_premium_membership_benefit_create_edit_items">Создавайте и редактируйте элементы хранилища</string>
-    <string name="pref_item_premium_membership_benefit_multiple_accounts">Используйте несколько учётных записей</string>
-    <string name="pref_item_premium_membership_benefit_support_development">Поддерживайте независимую разработку</string>
-    <string name="pref_item_premium_membership_footer">Подписка или разовая покупка открывает все возможности. Бессрочный доступ оплачивается один раз.</string>
-    <string name="pref_item_premium_membership_direct_note">В этой сборке доступны все функции Premium.</string>
-    <string name="pref_item_premium_membership_included_note">По историческим причинам в этой сборке доступны некоторые функции Premium.</string>
-    <string name="pref_item_premium_membership_relay_note">Можно редактировать хранилище и использовать несколько учётных записей. Чтобы связывать устройства через ретранслятор KeyVault, купите лицензию или привяжите имеющийся токен лицензии.</string>
-    <string name="pref_item_premium_membership_buy_license_title">Купить лицензию</string>
-    <string name="pref_item_premium_status_active">Активно</string>
-    <string name="pref_item_premium_status_free_trial_n">Бесплатный пробный период: <xliff:g id="period" example="1 month">%1$s</xliff:g></string>
-    <string name="pref_item_premium_status_will_not_renew">Не будет продлеваться</string>
-    <string name="pref_item_premium_manage_subscription_on_play_store_title">Управлять в Play Store</string>
-    <string name="premium_purchase_one_time_title">Разовая покупка</string>
-    <string name="premium_purchase_restore_action">Восстановить покупки</string>
-    <string name="premium_purchase_manage_subscription_action">Управление подпиской</string>
-    <string name="premium_purchase_restore_note">Уже покупали на другом устройстве? Восстановите покупки, чтобы использовать их здесь.</string>
-    <string name="premium_purchase_product_unavailable_text">Некоторые варианты покупки недоступны. Повторите попытку позже.</string>
-    <string name="premium_purchase_unverified_text">Не удалось подтвердить покупку. Попробуйте восстановить покупки.</string>
-    <string name="premium_purchase_failed_text">Не удалось выполнить действие. Повторите попытку.</string>
-    <string name="premium_purchase_success_text">KeyVault Premium активен.</string>
-    <string name="premium_purchase_pending_text">Покупка ожидает одобрения. После одобрения вы получите доступ к Premium.</string>
-    <string name="premium_purchase_restore_empty_text">Для этой учётной записи Apple не найдено активных покупок.</string>
-    <string name="premium_purchase_restore_success_text">Ваши покупки восстановлены.</string>
-    <string name="premium_purchase_manage_failed_text">Не удалось открыть управление подпиской. Повторите попытку позже.</string>
-    <string name="premium_purchase_storekit_renewal_note">Подписка продлевается автоматически, пока вы не отмените её в настройках учётной записи Apple. Если вам доступен бесплатный пробный период, после его окончания подписка станет платной по указанной цене.</string>
-    <string name="premium_purchase_price_period">%1$s / %2$s</string>
-    <string name="premium_purchase_terms_title">Условия использования</string>
-    <string name="pref_item_permission_post_notifications_title">Создание уведомлений</string>
+                                                                                                                                                <string name="pref_item_permission_post_notifications_title">Создание уведомлений</string>
     <string name="pref_item_permission_post_notifications_text">Используется для отправки уведомлений о загрузке</string>
     <string name="pref_item_permission_write_external_storage_title">Запись на общий накопитель</string>
     <string name="pref_item_permission_write_external_storage_text">Позволяет сохранять экспортированные данные хранилища в папку «Загрузки»</string>
@@ -3183,8 +3103,7 @@
     <string name="nav_animation_crossfade">Плавное затухание</string>
     <string name="font_atkinson_hyperlegible_text">Шрифт разработан специально для людей со слабым зрением, чтобы им было легче читать и понимать текст</string>
     <string name="feat_header_title">Обзор возможностей</string>
-    <string name="feat_keyvault_premium_label">KeyVault Premium</string>
-    <string name="feat_item_multiple_accounts_title">Несколько учётных записей</string>
+        <string name="feat_item_multiple_accounts_title">Несколько учётных записей</string>
     <string name="feat_item_multiple_accounts_text">Входите одновременно в несколько учётных записей.</string>
     <string name="feat_item_two_way_sync_title">Двусторонняя синхронизация</string>
     <string name="feat_item_two_way_sync_text">Добавляйте и изменяйте элементы, синхронизируйте их с облачным хранилищем.</string>
@@ -3897,8 +3816,7 @@
     <string name="passkey_hybrid_error_connection">Проверьте интернет и Bluetooth на обоих устройствах, затем отсканируйте новый QR-код.</string>
     <string name="app_link_hero_title">Синхронизация между вашими устройствами</string>
     <string name="app_link_hero_text">Свяжите свои устройства в KeyVault, чтобы синхронизировать настройки приложения, в том числе сервисы пересылки почты и списки слов.</string>
-    <string name="app_link_premium_note">Чтобы связать устройства, оформите Premium или разверните собственный релейный сервер.</string>
-    <string name="app_link_link_device_title">Связать устройство</string>
+        <string name="app_link_link_device_title">Связать устройство</string>
     <string name="app_link_link_device_text">Покажите код здесь или отсканируйте код другого устройства.</string>
     <string name="app_link_link_another_device">Связать ещё одно устройство</string>
     <string name="app_link_sync_section_title">Синхронизация на этом устройстве</string>

@@ -12,12 +12,10 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.io
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.AccountId
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.service.logging.LogRepositoryBridge
 import com.mahdiwafy.keyvault.common.service.text.impl.Base64ServiceImpl
 import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
 import com.mahdiwafy.keyvault.common.usecase.GetAccounts
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.QueueSyncById
 import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenMeta
@@ -384,10 +382,6 @@ private class AccountRecoveryFixture(
     }
     val save = PutAccountMutualTls(manager, UploadTestMarkBackupAsDirty, queue)
     val saveAccount = SaveBitwardenAccountImpl(
-        getPurchased = object : GetPurchased { override fun invoke() = flowOf(Premium.INCLUDED) },
-        getAccounts = object : GetAccounts {
-            override fun invoke() = flowOf(emptyList<com.mahdiwafy.keyvault.common.model.DAccount>())
-        },
         queueSyncById = queue,
         windowCoroutineScope = scope,
         logRepository = LogRepositoryBridge(emptyList()),

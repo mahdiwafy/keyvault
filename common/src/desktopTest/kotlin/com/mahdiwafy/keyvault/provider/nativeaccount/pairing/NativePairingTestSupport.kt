@@ -8,13 +8,11 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.DAccount
 import com.mahdiwafy.keyvault.common.model.DAppLinkThisDevice
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
 import com.mahdiwafy.keyvault.common.service.file.FileServiceImpl
 import com.mahdiwafy.keyvault.common.service.text.impl.Base64ServiceImpl
 import com.mahdiwafy.keyvault.common.usecase.GetAccounts
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkThisDevice
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.P2pNetwork
 import com.mahdiwafy.keyvault.crypto.NativeCipherEncryptor
@@ -157,18 +155,6 @@ internal class PairingNetwork(
     }
 }
 
-internal class PairingPurchase(initial: Premium) : GetPurchased {
-    val status = MutableStateFlow(initial)
-
-    override fun invoke() = status
-}
-
-internal val pairingPurchase = PairingPurchase(Premium.PURCHASED)
-
-internal val pairingAccounts = object : GetAccounts {
-    override fun invoke() = flowOf(emptyList<DAccount>())
-}
-
 internal val pairingDevice = object : GetAppLinkThisDevice {
     override fun invoke() = flowOf(DAppLinkThisDevice("", P2pNetwork()))
 }
@@ -185,8 +171,6 @@ internal fun testPairings(
     relay: TestRelay,
     timings: NativePairingTimings = TEST_PAIRING_TIMINGS,
     sessions: NativeSessions? = changed as? NativeSessions,
-    getPurchased: GetPurchased = pairingPurchase,
-    getAccounts: GetAccounts = pairingAccounts,
     crypto: NativeAccountCrypto = testNativeCrypto,
     network: NativeLinkNetwork = PairingNetwork(relay),
     transportFactory: KeyVaultTransportFactory = KeyVaultTransportFactory.RelayOnly,
@@ -210,8 +194,6 @@ internal fun testPairings(
         timings = timings,
         cleanup = pairingCleanup(db),
         sessions = sessions ?: NativeSessions(db, crypto, clock),
-        getPurchased = getPurchased,
-        getAccounts = getAccounts,
         getAppLinkThisDevice = settings,
     )
 }
@@ -251,8 +233,6 @@ internal class ReadingVault(
     val name: String,
     relay: TestRelay,
     timings: NativePairingTimings = TEST_PAIRING_TIMINGS,
-    getPurchased: GetPurchased = pairingPurchase,
-    getAccounts: GetAccounts = pairingAccounts,
     /** The crypto of its pairings, whose random draws a test may record. */
     crypto: NativeAccountCrypto = testNativeCrypto,
     /** Runs as its pairing opens its connection: after it stored its keys, before the handshake. */
@@ -301,8 +281,6 @@ internal class ReadingVault(
         relay = relay,
         timings = timings,
         sessions = sessions,
-        getPurchased = getPurchased,
-        getAccounts = getAccounts,
         crypto = crypto,
         network = network,
         transportFactory = transportFactory,

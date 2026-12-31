@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 
 class VaultListWriteActionPolicyTest {
     @Test
-    fun `unknown write capability hides actions without showing subscription`() {
+    fun `unknown write capability hides actions`() {
         assertEquals(
             VaultListWriteActionPolicy.Hide,
             vaultListWriteActionPolicy(
@@ -16,7 +16,7 @@ class VaultListWriteActionPolicyTest {
     }
 
     @Test
-    fun `authoritative write capability chooses enabled or subscription actions`() {
+    fun `authoritative write capability chooses enabled or hidden actions`() {
         assertEquals(
             VaultListWriteActionPolicy.Allow,
             vaultListWriteActionPolicy(
@@ -25,7 +25,7 @@ class VaultListWriteActionPolicyTest {
             ),
         )
         assertEquals(
-            VaultListWriteActionPolicy.ShowSubscription,
+            VaultListWriteActionPolicy.Hide,
             vaultListWriteActionPolicy(
                 capability = WriteCapability.Denied,
                 selectionActive = false,

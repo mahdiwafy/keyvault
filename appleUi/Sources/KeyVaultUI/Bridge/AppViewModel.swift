@@ -57,7 +57,6 @@ public final class AppViewModel {
     let launchAtLogin: LaunchAtLoginModel
     let security: SecuritySettingsModel
     let autofillSettings: AutofillSettingsModel
-    let subscriptions: SubscriptionsModel
     let navigationSettings: NavigationSettingsModel
     let backups: BackupSettingsModel
     let external: ExternalActions
@@ -133,8 +132,6 @@ public final class AppViewModel {
         self.security = security
         let autofillSettings = AutofillSettingsModel(core: core)
         self.autofillSettings = autofillSettings
-        let subscriptions = SubscriptionsModel(core: core)
-        self.subscriptions = subscriptions
         let navigationSettings = NavigationSettingsModel(core: core)
         self.navigationSettings = navigationSettings
         let backups = BackupSettingsModel(core: core)
@@ -150,11 +147,6 @@ public final class AppViewModel {
         // the AutoFill extension via the keychain access group). Both iOS and macOS
         // use the same `SecItem*` bridge, so this is not macOS-gated.
         installKeychainBridge()
-        // Make StoreKit 2 in-app purchases available to the shared module before
-        // premium status is read. Main app only — the AutoFill extension never
-        // registers it, so premium there falls back to the cached value.
-        installBillingBridge()
-        core.billing.startBilling()
         // Auto-start the SSH agent whenever the persisted "SSH agent" preference
         // is on (including right now, on launch). Main app only — the AutoFill
         // extension constructs its own KeyVaultCore and must never spawn the agent.
@@ -195,7 +187,6 @@ public final class AppViewModel {
         case .active:
             autofillIndex.setForeground(true)
             core.app.setScenePhase(phase: KeyVaultScenePhase.active)
-            core.billing.refreshBilling()
             #if os(macOS)
             core.settings.refreshLaunchAtLogin()
             #endif

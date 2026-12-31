@@ -58,8 +58,6 @@ class NativeTooLargePairingTest {
             cipherEncryptor = NativeCipherEncryptor(cryptoGenerator, Base64ServiceImpl()),
             clock = clock,
             cleanup = pairingCleanup(manager),
-            getPurchased = pairingPurchase,
-            getAccounts = pairingAccounts,
             getAppLinkThisDevice = pairingDevice,
             timings = TEST_PAIRING_TIMINGS,
             sessions = sessions,

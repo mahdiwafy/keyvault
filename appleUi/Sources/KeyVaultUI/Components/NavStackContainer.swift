@@ -240,8 +240,6 @@ struct NavStackContainer<Content: View>: View {
                     .id(entry.instanceId)
             } else if entry.kind == ScreenEntryKind.feedback {
                 FeedbackView(entry: entry)
-            } else if entry.kind == ScreenEntryKind.subscriptions {
-                SubscriptionsSettingsView()
             }
         }
     }

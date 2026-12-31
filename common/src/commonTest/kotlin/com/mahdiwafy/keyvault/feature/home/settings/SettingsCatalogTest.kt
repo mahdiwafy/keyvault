@@ -2,8 +2,6 @@ package com.mahdiwafy.keyvault.feature.home.settings
 
 import com.mahdiwafy.keyvault.common.service.flavor.FlavorConfig
 import com.mahdiwafy.keyvault.platform.Platform
-import com.mahdiwafy.keyvault.platform.util.hasSubscription
-import com.mahdiwafy.keyvault.platform.util.hasWebPurchase
 import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.res.browser_extension_autofill_windows_text
 import com.mahdiwafy.keyvault.res.browser_extension_title
@@ -38,19 +36,13 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `Android offers Premium through the web on direct builds and the store on Play builds`() {
+    fun `settings list has no subscription section on Android`() {
         val phone = Platform.Mobile.Android(isChromebook = false, isWatch = false, sdk = 35)
-        val direct = FlavorConfig(isFreeAsBeer = true)
-        val play = FlavorConfig(isFreeAsBeer = false)
-        for (config in listOf(direct, play)) {
-            val items = settingsCatalog(config, platform = phone, release = true)
-            assertEquals(listOf("section.premium", "subscription"), items.take(2).map { it.id })
-            assertTrue(items.any { it.id == "app_link" })
+        for (config in listOf(FlavorConfig(isFreeAsBeer = true), FlavorConfig(isFreeAsBeer = false))) {
+            val ids = settingsCatalog(config, platform = phone, release = true).map { it.id }
+            assertFalse("subscription" in ids)
+            assertTrue("app_link" in ids)
         }
-        assertTrue(phone.hasWebPurchase(direct))
-        assertFalse(phone.hasSubscription(direct))
-        assertFalse(phone.hasWebPurchase(play))
-        assertTrue(phone.hasSubscription(play))
     }
 
     @Test
@@ -64,7 +56,6 @@ class SettingsCatalogTest {
         )
         assertEquals(
             listOf(
-                "section.premium", "subscription",
                 "section.protection", "autofill", "security", "watchtower",
                 "section.data", "automatic_backups", "app_link",
                 "section.app", "display", "behavior",
@@ -84,8 +75,6 @@ class SettingsCatalogTest {
         ).map { it.id }
 
         val releaseIds = ids(true)
-        assertFalse("subscription" in releaseIds)
-        assertFalse("section.premium" in releaseIds)
         assertFalse("autofill" in releaseIds)
         assertFalse("automatic_backups" in releaseIds)
         assertFalse("debug" in releaseIds)
@@ -137,21 +126,21 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `desktop offers premium for web purchases unless the flavor is free`() {
+    fun `desktop list has no subscription route`() {
         val platforms = listOf(
             Platform.Desktop.Linux(isFlatpak = false),
             Platform.Desktop.Windows,
             Platform.Desktop.MacOS.Jvm(majorVersion = 26),
         )
         platforms.forEach { platform ->
-            fun ids(free: Boolean) = settingsCatalog(
-                config = FlavorConfig(isFreeAsBeer = free),
-                platform = platform,
-                release = true,
-            ).map { it.id }
-
-            assertEquals(listOf("section.premium", "subscription"), ids(free = false).take(2))
-            assertFalse("subscription" in ids(free = true))
+            for (free in listOf(false, true)) {
+                val ids = settingsCatalog(
+                    config = FlavorConfig(isFreeAsBeer = free),
+                    platform = platform,
+                    release = true,
+                ).map { it.id }
+                assertFalse("subscription" in ids)
+                }
         }
     }
 

@@ -15,27 +15,8 @@ final class SettingsModel: SnapshotObserving {
     private(set) var searchIndex: SettingsSearchIndex?
     private(set) var searchLoadFailed = false
 
-    private(set) var debugSettings: DebugSettingsSnapshot = DebugSettingsSnapshot.companion.empty
 
-    @ObservationIgnored private let debugSettingsObservation = SharedObservation()
 
-    @ObservationIgnored private var debugSettingsSubscription: BridgeObservation?
-
-    func startDebugSettingsObservation() {
-        debugSettingsObservation.acquire {
-            sharedSnapshotObservation(
-                \.debugSettingsSubscription, into: \.debugSettings, empty: DebugSettingsSnapshot.companion.empty,
-                observe: core.settings.observeDebugSettings)
-        }
-    }
-
-    func stopDebugSettingsObservation() {
-        debugSettingsObservation.release()
-    }
-
-    func setDebugPremium(_ enabled: Bool) {
-        core.settings.setDebugPremium(enabled: enabled)
-    }
 
     /// Refresh localization and device capabilities on each visit to Settings.
     func loadSettings() async {

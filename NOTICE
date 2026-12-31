@@ -1,6 +1,0 @@
-KeyVault
-Copyright (c) 2026 Mahdi Wafy
-
-KeyVault is distributed under the MIT License; see LICENSE.
-Bundled third-party components remain under their own licenses; see thirdParty/ and
-common/src/commonMain/composeResources/files/licenses.json for the full list.

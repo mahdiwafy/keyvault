@@ -12,8 +12,6 @@ data class KeyVaultPairState(
      * The name and the relay belong to this device, not to one pairing.
      */
     val pairingAsText: String,
-    /** `true` if linking a device needs Premium; the pairing then does not start. */
-    val premiumRequired: Boolean = false,
     /** The pairing in progress, or `null` until it starts. */
     val step: PairingStep? = null,
     /** Pairs with one more device, in the same way; set once the devices are paired. */

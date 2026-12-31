@@ -701,7 +701,6 @@ class VaultListParityTest {
             val header = apple.awaitHeader("[header-initial] loaded header") { it.loaded }
             assertEquals(false, header.needsAccount, "[header-initial] needsAccount")
             assertEquals(false, header.refreshing, "[header-initial] refreshing")
-            assertEquals(false, header.paywalled, "[header-initial] paywalled")
             assertEquals("", header.query, "[header-initial] query echo")
             assertEquals(
                 snapshot.canonical.showKeyboard,
@@ -781,21 +780,6 @@ class VaultListParityTest {
             }
         }
 
-        // Cell: header-paywalled — GetCanWrite=false swaps the create menu
-        // for the subscriptions link on both sides.
-        val paywalledHarness = VaultListTestHarness(fixtures)
-        paywalledHarness.flows.canWrite.value = false
-        paywalledHarness.runDual(screenName = screenNameOf("header-paywalled")) {
-            val canonicalState = canonical.awaitState(description = "[header-paywalled] canonical swap") { state ->
-                state.primaryActions.map { it.id } == listOf("vaultList.subscriptions")
-            }
-            val header = apple.awaitHeader("[header-paywalled] apple swap") { it.paywalled }
-            assertEquals(
-                canonicalState.primaryActions.map { it.id },
-                header.createActions.map { it.id },
-                "[header-paywalled] swapped create menu",
-            )
-        }
     }
 
     //
@@ -1026,7 +1010,7 @@ class VaultListParityTest {
                 state.itemsOrNull()?.cipherItems()?.size == fixtures.ciphers.size
             }
             val createActions = apple.awaitHeader("initial create actions") {
-                it.createActions.isNotEmpty() && !it.paywalled
+                it.createActions.isNotEmpty()
             }.createActions.map { it.id }
             val targets = snapshot.items.cipherIds().take(2)
             targets.forEach { apple.source.toggleSelection(it) }
@@ -1046,17 +1030,11 @@ class VaultListParityTest {
             )
 
             val selectedHeader = apple.awaitHeader("selection preserves create actions") {
-                !it.paywalled && it.createActions.map { action -> action.id } == createActions
+                it.createActions.map { action -> action.id } == createActions
             }
             assertEquals(createActions, selectedHeader.createActions.map { it.id })
 
-            // Entitlement still gates creation, including while rows are selected.
-            harness.flows.canWrite.value = false
-            apple.awaitHeader("selected non-premium create paywall") { it.paywalled }
-            harness.flows.canWrite.value = true
-            apple.awaitHeader("selected premium create actions restored") {
-                !it.paywalled && it.createActions.map { action -> action.id } == createActions
-            }
+            // Creation stays available while rows are selected.
 
             apple.source.clearSelection()
             apple.awaitSelection("apple selection cleared") { it.count == 0 }

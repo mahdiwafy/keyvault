@@ -23,7 +23,7 @@ schemes:
   KeyVault Privacy Tests:
     build:
       targets:
-        KeyVaultBillingHost: all
+        KeyVaultPrivacyHost: all
         KeyVaultPrivacyTests: [test]
     test:
       config: Debug
@@ -141,43 +141,20 @@ targets:
         basedOnDependencyAnalysis: false
         script: '"$SRCROOT/../xcode/scripts/copy-compose-resources.sh"'
 
-  KeyVaultBillingHost:
+  KeyVaultPrivacyHost:
     type: application
     platform: iOS
     sources:
-      - path: ../xcode/BillingTests/Host.swift
-      - path: ../xcode/KeyVault.storekit
-        buildPhase: resources
+      - path: ../xcode/PrivacyHost/Host.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.billingtesthost.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.privacytesthost.ios
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_ENTITLEMENTS: ""
         ENABLE_HARDENED_RUNTIME: NO
         INFOPLIST_KEY_KeyVaultDistribution: appStore
-
-  KeyVaultBillingTests:
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - path: ../xcode/BillingTests/StoreKitBillingTests.swift
-    dependencies:
-      - target: KeyVaultBillingHost
-      - package: KeyVaultUI
-        product: KeyVaultUI
-      - package: SQLCipher
-        product: SQLCipher
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.billingtests.ios
-        GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyVaultBillingHost.app/KeyVaultBillingHost"
-        BUNDLE_LOADER: $(TEST_HOST)
-        CODE_SIGN_IDENTITY: "-"
-        DEVELOPMENT_TEAM: ""
-        CODE_SIGN_ENTITLEMENTS: ""
 
   KeyVaultPrivacyTests:
     type: bundle.unit-test
@@ -186,7 +163,7 @@ targets:
       - path: ../xcode/PrivacyTests
     dependencies:
       # Reuse the isolated SwiftUI host; it never opens a vault or starts workers.
-      - target: KeyVaultBillingHost
+      - target: KeyVaultPrivacyHost
       - package: KeyVaultUI
         product: KeyVaultUI
       - package: SQLCipher
@@ -195,7 +172,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.privacytests.ios
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyVaultBillingHost.app/KeyVaultBillingHost"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyVaultPrivacyHost.app/KeyVaultPrivacyHost"
         BUNDLE_LOADER: $(TEST_HOST)
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""

@@ -5,7 +5,6 @@ import com.mahdiwafy.keyvault.apple.add.KeyVaultAddItemCore
 import com.mahdiwafy.keyvault.apple.agent.KeyVaultAgentsCore
 import com.mahdiwafy.keyvault.apple.applink.KeyVaultAppLinkCore
 import com.mahdiwafy.keyvault.apple.auth.KeyVaultAuthCore
-import com.mahdiwafy.keyvault.apple.billing.KeyVaultBillingCore
 import com.mahdiwafy.keyvault.apple.core.CoreControllers
 import com.mahdiwafy.keyvault.apple.core.KeyVaultAppCore
 import com.mahdiwafy.keyvault.apple.core.KeyVaultNavigationCore
@@ -69,7 +68,6 @@ class KeyVaultCore(runtime: KeyVaultRuntime, initialScenePhase: KeyVaultScenePha
     val autofill = KeyVaultAutofillCore(controllers)
     val agents = KeyVaultAgentsCore(controllers)
     val settings = KeyVaultSettingsCore(controllers)
-    val billing = KeyVaultBillingCore(controllers)
     val navigation = KeyVaultNavigationCore(controllers)
     val dialogs = KeyVaultDialogsCore(controllers)
 }

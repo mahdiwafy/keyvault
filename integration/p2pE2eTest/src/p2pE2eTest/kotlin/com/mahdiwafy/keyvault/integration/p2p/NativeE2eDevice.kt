@@ -105,7 +105,6 @@ internal class NativeE2eDevice(
         clock = Clock.System,
         cleanup = NativeAccountCleanup(db, FileServiceImpl(), hardware, blobs),
         sessions = sessions,
-        getPurchased = PurchasedPremium,
         getAccounts = object : GetAccounts {
             override fun invoke() = flowOf(emptyList<DAccount>())
         },

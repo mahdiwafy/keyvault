@@ -69,7 +69,6 @@ class KeyVaultPairingSession internal constructor(
                 mode = if (scan) PairingMode.SCAN_CODE else PairingMode.SHOW_CODE,
                 coordinator = koin.get(),
                 getAppLinkThisDevice = koin.get(),
-                getPurchased = koin.get(),
                 confirmationRouteFactory = koin.get(),
                 confirmAccessByPassword = koin.get(),
             )
@@ -117,7 +116,6 @@ class KeyVaultPairingSession internal constructor(
         step = state.step?.toSnapshot(fieldHandlers, leContext),
         stage = state.step.toStagePhase().toStage(),
         pairingAsText = state.pairingAsText,
-        premiumRequired = state.premiumRequired,
         canAddAnother = state.onAddAnother != null,
     )
 

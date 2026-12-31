@@ -230,7 +230,6 @@ struct VaultListScreen: View {
                     KeyVaultPairView(
                         makeSource: { [sessions] in sessions.makeAppLinkPairingSession(scan: true) },
                         title: L10n.appLinkLinkDeviceTitle,
-                        premiumNote: L10n.appLinkPremiumNote,
                         addAnotherTitle: L10n.appLinkLinkAnotherDevice,
                         initial: result,
                         onComplete: { pairing = nil }

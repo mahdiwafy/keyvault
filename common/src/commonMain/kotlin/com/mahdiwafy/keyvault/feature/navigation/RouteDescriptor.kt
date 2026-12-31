@@ -232,7 +232,6 @@ sealed interface RouteDescriptor {
 
     @Serializable
     @SerialName("settings.subscriptions")
-    data object Subscriptions : RouteDescriptor
 
     @Serializable
     @SerialName("directory.two_fa")

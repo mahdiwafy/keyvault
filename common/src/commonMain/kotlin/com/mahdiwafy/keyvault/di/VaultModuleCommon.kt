@@ -9,7 +9,6 @@ class VaultModuleCommon {
             VaultBitwardenTransportModule().module,
             VaultTransfersModule().module,
             VaultPersistenceModule().module,
-            VaultLicensingModule().module,
             VaultHistoryModule().module,
             VaultWatchtowerModule().module,
             VaultSyncModule().module,

@@ -7,7 +7,6 @@ import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
 import com.mahdiwafy.keyvault.common.service.keyvalue.VaultSettingsKeyValueStore
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.util.CloseActions
 import com.mahdiwafy.keyvault.feature.p2psync.crypto.P2pCrypto
 import com.mahdiwafy.keyvault.feature.p2psync.enroll.EnrollmentTimings
@@ -62,7 +61,6 @@ internal class AppLinkComponents(
     cryptoGenerator: CryptoGenerator,
     val authorityKeys: KeyVaultAuthorityKeys,
     settings: VaultSettingsKeyValueStore,
-    getPurchased: GetPurchased,
     roomConnector: KeyVaultRoomConnector,
     compressor: Compressor,
     connectivityService: ConnectivityService,
@@ -134,7 +132,6 @@ internal class AppLinkComponents(
         switches = switches,
         deviceSettings = deviceSettings,
         objectDownloads = blobs.objectDownloads,
-        getPurchased = getPurchased,
         now = now,
     )
 

@@ -8,13 +8,11 @@ import com.mahdiwafy.keyvault.common.io.IO
 import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.MasterKey
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.service.connectivity.ConnectivityService
 import com.mahdiwafy.keyvault.common.service.database.DatabaseSqlHelper
 import com.mahdiwafy.keyvault.common.service.database.DatabaseSqlManager
 import com.mahdiwafy.keyvault.common.service.logging.LogLevel
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.data.Database
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -56,11 +54,6 @@ internal object OnlineConnectivityService : ConnectivityService {
     override val availableFlow: Flow<Unit> = flowOf(Unit)
 
     override fun isInternetAvailable(): Boolean = true
-}
-
-/** Linking apps needs Premium. */
-internal object PurchasedPremium : GetPurchased {
-    override fun invoke(): Flow<Premium> = flowOf(Premium.PURCHASED)
 }
 
 /** Keeps the helper of the database it creates, so the driver can be closed. */

@@ -5,7 +5,6 @@ import XCTest
 final class NativeE2e: XCTestCase {
     private let broker = "http://127.0.0.1:8233"
     private var app = XCUIApplication(bundleIdentifier: "com.mahdiwafy.keyvault.ios.e2e")
-    @MainActor private var storeKitFixture: StoreKitFixture?
 
     @MainActor
     func testInteractiveJourneys() async throws {
@@ -159,10 +158,7 @@ final class NativeE2e: XCTestCase {
             default: element.swipeUp()
             }
         default:
-            guard action.hasPrefix("storekit") else { throw DriverError("Unknown action: \(action)") }
-            let fixture = storeKitFixture ?? StoreKitFixture()
-            storeKitFixture = fixture
-            result.merge(try await fixture.execute(action, command: command)) { _, value in value }
+            throw DriverError("Unknown action: \(action)")
         }
     }
 

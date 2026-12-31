@@ -62,8 +62,6 @@ private data class KeyVaultDevicesSnapshot(
 
 /**
  * The devices of the sync group of the [target].
- *
- * @param getCanAddDevice emits whether this device may add devices; adding may need Premium.
  */
 @Suppress("LongMethod", "LongParameterList") // One action per device menu item and per dialog.
 suspend fun RememberStateFlowScope.keyvaultDevicesStateProducer(
@@ -72,7 +70,6 @@ suspend fun RememberStateFlowScope.keyvaultDevicesStateProducer(
     dateFormatter: DateFormatter,
     confirmationRouteFactory: ConfirmationRouteFactory,
     confirmAccessByPassword: ConfirmAccessByPasswordUseCase,
-    getCanAddDevice: () -> Flow<Boolean>,
 ): Flow<Loadable<KeyVaultDevicesState>> {
     val groupId = target.groupId
     val texts = target.texts
@@ -146,10 +143,7 @@ suspend fun RememberStateFlowScope.keyvaultDevicesStateProducer(
             storage = status.storage,
         )
     }
-    return combine(
-        snapshotFlow,
-        getCanAddDevice(),
-    ) { snapshot, canAddDevice ->
+    return snapshotFlow.map { snapshot ->
         val summary = keyvaultDevicesSummary(
             devices = snapshot.devices,
             peers = snapshot.peers,
@@ -178,7 +172,7 @@ suspend fun RememberStateFlowScope.keyvaultDevicesStateProducer(
             removedByRemoved = summary.removedByRemoved,
             devices = devices.toPersistentList(),
             addDeviceActions = addDeviceActions
-                .takeIf { canAddDevice && !summary.removed }
+                .takeIf { !summary.removed }
                 ?: persistentListOf(),
             onLeave = onClick { onLeave(active = !summary.removed) },
             texts = stateTexts,

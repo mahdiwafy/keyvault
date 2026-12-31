@@ -5,12 +5,10 @@ import com.mahdiwafy.keyvault.common.model.DAppLinkState
 import com.mahdiwafy.keyvault.common.model.DAppLinkSyncCategory
 import com.mahdiwafy.keyvault.common.model.DAppLinkThisDevice
 import com.mahdiwafy.keyvault.common.model.Loadable
-import com.mahdiwafy.keyvault.common.model.Premium
 import com.mahdiwafy.keyvault.common.model.getOrNull
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkState
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkSyncCategories
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkThisDevice
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.PutAppLinkDeviceLabel
 import com.mahdiwafy.keyvault.common.usecase.PutAppLinkSyncCategory
 import com.mahdiwafy.keyvault.core.store.bitwarden.P2pNetwork
@@ -135,49 +133,6 @@ class AppLinkStateProducerTest {
     }
 
     @Test
-    fun `pairing through the hosted relay needs a purchase`() = runTest {
-        listOf(Premium.NONE, Premium.INCLUDED).forEach { premium ->
-            val harness = AppLinkHarness(this, premium = premium)
-            val states = harness.states()
-            runCurrent()
-
-            val state = states.ok()
-            assertTrue(state.premiumRequired)
-            val content = assertIs<AppLinkState.Content.Unlinked>(state.content)
-            assertTrue(content.linkActions.isEmpty())
-        }
-    }
-
-    @Test
-    fun `changing the relay or purchase status updates pairing availability`() = runTest {
-        val harness = AppLinkHarness(this, premium = Premium.INCLUDED)
-        val states = harness.states()
-        runCurrent()
-        assertTrue(states.ok().premiumRequired)
-
-        harness.network.value = P2pNetwork(relayUrl = "wss://relay.example.com")
-        runCurrent()
-        assertFalse(states.ok().premiumRequired)
-        assertEquals(2, assertIs<AppLinkState.Content.Unlinked>(states.ok().content).linkActions.size)
-
-        harness.premium.value = Premium.NONE
-        runCurrent()
-        assertFalse(states.ok().premiumRequired, "Self-hosting needs no Premium status")
-
-        harness.network.value = P2pNetwork(relayUrl = "https://RELAY.KEYVAULT.DEV.:8443/custom/v1/ws")
-        runCurrent()
-        assertTrue(states.ok().premiumRequired)
-
-        harness.premium.value = Premium.PURCHASED
-        runCurrent()
-        assertFalse(states.ok().premiumRequired)
-
-        harness.premium.value = Premium.INCLUDED
-        runCurrent()
-        assertTrue(states.ok().premiumRequired)
-    }
-
-    @Test
     fun `a linked app shows the same device and switches`() = runTest {
         val harness = AppLinkHarness(this)
         harness.linkState.value = DAppLinkState.Linked(peers = 1)
@@ -196,11 +151,8 @@ class AppLinkStateProducerTest {
 
 private class AppLinkHarness(
     testScope: TestScope,
-    premium: Premium = Premium.PURCHASED,
 ) {
     val screen = KeyVaultProducerTestScope(testScope)
-
-    val premium = MutableStateFlow(premium)
 
     val linkState = MutableStateFlow<DAppLinkState>(DAppLinkState.NotLinked)
 
@@ -237,9 +189,6 @@ private class AppLinkHarness(
                 renamed += label
                 this@AppLinkHarness.label.value = label
             }
-        },
-        getPurchased = object : GetPurchased {
-            override fun invoke() = this@AppLinkHarness.premium
         },
     )
 

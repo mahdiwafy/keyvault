@@ -39,7 +39,6 @@ import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.res.app_link_link_device_text
 import com.mahdiwafy.keyvault.res.app_link_link_device_title
 import com.mahdiwafy.keyvault.res.app_link_other_devices_section_title
-import com.mahdiwafy.keyvault.res.app_link_premium_note
 import com.mahdiwafy.keyvault.res.app_link_sync_section_title
 import com.mahdiwafy.keyvault.res.pref_item_app_link_title
 import com.mahdiwafy.keyvault.ui.ContextItem
@@ -125,7 +124,6 @@ private fun AppLinkUnlinked(
 ) {
     AppLinkUnlinkedHero()
     Spacer(Modifier.height(8.dp))
-    if (state.premiumRequired) AppLinkPremiumNote()
     AppLinkPairActions(
         linkActions = content.linkActions,
     )
@@ -151,10 +149,6 @@ private fun AppLinkLinked(
     KeyVaultDevicesRemovedNote(state = devices)
     if (!devices.removed || peers.isNotEmpty()) {
         AppLinkLinkedHero(state.thisDevice, devices.header, peers)
-    }
-    if (!devices.removed && state.premiumRequired) {
-        Spacer(Modifier.height(8.dp))
-        AppLinkPremiumNote()
     }
     AppLinkOtherDevices(devices, peers)
     AppLinkThisDeviceSection(
@@ -240,15 +234,6 @@ private fun AppLinkCategories(
             }
         }
     }
-}
-
-@Composable
-private fun AppLinkPremiumNote() {
-    FlatSimpleNote(
-        type = SimpleNote.Type.WARNING,
-        text = stringResource(Res.string.app_link_premium_note),
-    )
-    Spacer(Modifier.height(8.dp))
 }
 
 private fun DAppLinkSyncCategory.icon() = when (this) {

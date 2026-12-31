@@ -46,7 +46,6 @@ import com.mahdiwafy.keyvault.feature.confirmation.ConfirmationRoute
 import com.mahdiwafy.keyvault.feature.confirmation.ConfirmationRouteFactory
 import com.mahdiwafy.keyvault.feature.confirmation.registerRouteResultReceiver
 import com.mahdiwafy.keyvault.feature.filter.CipherFiltersRoute
-import com.mahdiwafy.keyvault.feature.home.settings.subscriptions.SubscriptionsSettingsRoute
 import com.mahdiwafy.keyvault.feature.home.vault.VaultRoute
 import com.mahdiwafy.keyvault.feature.home.vault.add.AddRoute
 import com.mahdiwafy.keyvault.feature.home.vault.add.LeAddRoute
@@ -680,49 +679,6 @@ internal fun RememberStateFlowScope.buildVaultCreateActions(
         createTypeAction(
             type = DSecret.Type.Environment,
         ),
-    )
-}
-
-internal fun RememberStateFlowScope.buildVaultCreatePaywallActions(): List<FlatItemAction> = listOf(
-    FlatItemAction(
-        id = "vaultList.subscriptions",
-        title = TextHolder.Res(Res.string.settings_subscriptions_header_title),
-        onClick = {
-            val intent = NavigationIntent.NavigateToRoute(SubscriptionsSettingsRoute)
-            navigate(intent)
-        },
-    ),
-)
-
-/** The effective create-actions list plus whether the paywall swap was applied. */
-internal data class VaultEffectiveCreateActions(
-    val actions: List<FlatItemAction>,
-    val paywalled: Boolean,
-)
-
-internal fun RememberStateFlowScope.buildVaultEffectiveCreateActions(
-    mode: AppMode,
-    queryTrimmed: String,
-    hasAccounts: Boolean,
-    paywallOk: Boolean,
-): VaultEffectiveCreateActions {
-    val primaryActions = if (hasAccounts) {
-        buildVaultCreateActions(
-            mode = mode,
-            queryTrimmed = queryTrimmed,
-        )
-    } else {
-        emptyList()
-    }
-    val paywalled = !paywallOk && primaryActions.isNotEmpty()
-    val actions = if (paywalled) {
-        buildVaultCreatePaywallActions()
-    } else {
-        primaryActions
-    }
-    return VaultEffectiveCreateActions(
-        actions = actions,
-        paywalled = paywalled,
     )
 }
 

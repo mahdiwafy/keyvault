@@ -66,9 +66,6 @@ class ModifyCipherById(
         reads: Map<String, Long> = emptyMap(),
         transform: suspend CipherModifyScope.(Cipher) -> Cipher,
     ): IO<Set<String>> = modifyDatabase { database ->
-        val accountHasPremiumMap = mutableMapOf<String, IO<Boolean>>()
-        val accountHasPremiumMapLock = SynchronizedObject()
-
         val dao = database.cipherQueries
         val now = Clock.System.now()
         val rows = dao
@@ -95,19 +92,6 @@ class ModifyCipherById(
                 val scope = CipherModifyScopeImpl(
                     iconPreview = { id ->
                         database.entryIconQueries.getPreview(model.accountId, id).executeAsOneOrNull()
-                    },
-                    hasPremiumProvider = {
-                        val accountId = model.accountId
-                        synchronized(accountHasPremiumMapLock) {
-                            accountHasPremiumMap.getOrPut(accountId) {
-                                ioEffect(Dispatchers.IO) {
-                                    val profile = database.profileQueries
-                                        .getByAccountId(accountId)
-                                        .executeAsOneOrNull()
-                                    profile?.data_?.premium != false
-                                }.shared(tag = "ModifyCipher:premium")
-                            }
-                        }
                     },
                     isNative = native,
                 )
@@ -253,7 +237,6 @@ class ModifyCipherById(
 
     interface CipherModifyScope {
         val iconPreview: (String) -> String?
-        val hasPremium: IO<Boolean>
 
         /** The row is of a native account: the call signs the parts it means. */
         val isNative: Boolean
@@ -261,12 +244,8 @@ class ModifyCipherById(
 
     class CipherModifyScopeImpl(
         override val iconPreview: (String) -> String?,
-        private val hasPremiumProvider: () -> IO<Boolean>,
         override val isNative: Boolean = false,
-    ) : CipherModifyScope {
-        override val hasPremium: IO<Boolean>
-            get() = hasPremiumProvider()
-    }
+    ) : CipherModifyScope
 }
 
 /** Preserve the password's original date when advancing its item's revision. */

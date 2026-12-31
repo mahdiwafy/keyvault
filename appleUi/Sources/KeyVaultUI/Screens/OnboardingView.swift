@@ -57,11 +57,6 @@ struct OnboardingView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                if item.premium {
-                    Label(L10n.featKeyVaultPremiumLabel, systemImage: "crown.fill")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.tint)
-                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
@@ -76,7 +71,6 @@ struct OnboardingView: View {
         let id: String
         let title: String
         let text: String
-        var premium: Bool = false
         let symbol: String
     }
 
@@ -87,34 +81,30 @@ struct OnboardingView: View {
     }
 
     /// The feature catalog, kept in lock-step with the Compose `onboardingSections`
-    /// (same items, order and premium flags; SF Symbols stand in for the Material
-    /// icons). The premium section has no header in Compose, so it is left untitled.
+    /// (same items and order; SF Symbols stand in for the Material icons).
     // Resolve labels on each read so an in-app language change refreshes the
     // catalog instead of retaining the first locale used in this process.
     static var sections: [OnboardingSection] {
         [
             OnboardingSection(
-                id: "premium",
+                id: "features",
                 items: [
                     OnboardingItem(
                         id: "two_way_sync",
                         title: L10n.featItemTwoWaySyncTitle,
                         text: L10n.featItemTwoWaySyncText,
-                        premium: true,
                         symbol: "arrow.triangle.2.circlepath"
                     ),
                     OnboardingItem(
                         id: "multiple_accounts",
                         title: L10n.featItemMultipleAccountsTitle,
                         text: L10n.featItemMultipleAccountsText,
-                        premium: true,
                         symbol: "person.crop.square"
                     ),
                     OnboardingItem(
                         id: "offline_editing",
                         title: L10n.featItemOfflineEditingTitle,
                         text: L10n.featItemOfflineEditingText,
-                        premium: true,
                         symbol: "bolt.slash"
                     ),
                 ]

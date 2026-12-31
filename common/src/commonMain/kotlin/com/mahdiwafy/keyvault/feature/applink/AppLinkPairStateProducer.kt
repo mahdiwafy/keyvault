@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import com.mahdiwafy.keyvault.common.model.Loadable
 import com.mahdiwafy.keyvault.common.usecase.ConfirmAccessByPasswordUseCase
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkThisDevice
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.feature.auth.keyvault.KeyVaultPairState
 import com.mahdiwafy.keyvault.feature.auth.keyvault.KeyVaultPairingIdentity
 import com.mahdiwafy.keyvault.feature.auth.keyvault.keyvaultAuthorityPasswordPrompt
@@ -25,7 +24,6 @@ fun produceAppLinkPairScreenState(
 ): Loadable<KeyVaultPairState> = with(currentKoinScope()) {
     val coordinator = get<KeyVaultEnrollmentCoordinator>()
     val getAppLinkThisDevice = get<GetAppLinkThisDevice>()
-    val getPurchased = get<GetPurchased>()
     val confirmationRouteFactory = get<ConfirmationRouteFactory>()
     val confirmAccessByPassword = get<ConfirmAccessByPasswordUseCase>()
     produceScreenState(
@@ -35,7 +33,6 @@ fun produceAppLinkPairScreenState(
             mode,
             coordinator,
             getAppLinkThisDevice,
-            getPurchased,
             confirmationRouteFactory,
             confirmAccessByPassword,
         ),
@@ -44,7 +41,6 @@ fun produceAppLinkPairScreenState(
             mode = mode,
             coordinator = coordinator,
             getAppLinkThisDevice = getAppLinkThisDevice,
-            getPurchased = getPurchased,
             confirmationRouteFactory = confirmationRouteFactory,
             confirmAccessByPassword = confirmAccessByPassword,
         )
@@ -55,7 +51,7 @@ fun produceAppLinkPairScreenState(
  * Pairs this app with the app on another device, as this device of the linked devices
  * screen: a linked app admits the other one, see
  * [KeyVaultEnrollmentCoordinator.pairApp]. This device shows or scans a code, as the
- * [mode] says. Linking needs a purchase or a self-hosted relay, and each pairing the master password.
+ * [mode] says. Each pairing asks for the master password.
  */
 // The dependencies of the screen.
 @Suppress("LongParameterList")
@@ -63,7 +59,6 @@ fun RememberStateFlowScope.appLinkPairStateProducer(
     mode: PairingMode,
     coordinator: KeyVaultEnrollmentCoordinator,
     getAppLinkThisDevice: GetAppLinkThisDevice,
-    getPurchased: GetPurchased,
     confirmationRouteFactory: ConfirmationRouteFactory,
     confirmAccessByPassword: ConfirmAccessByPasswordUseCase,
 ): Flow<Loadable<KeyVaultPairState>> {
@@ -82,9 +77,6 @@ fun RememberStateFlowScope.appLinkPairStateProducer(
                         network = device.network,
                     )
                 }
-        },
-        getCanPair = {
-            appLinkCanLinkFlow(getPurchased, thisDeviceFlow)
         },
     )
 }

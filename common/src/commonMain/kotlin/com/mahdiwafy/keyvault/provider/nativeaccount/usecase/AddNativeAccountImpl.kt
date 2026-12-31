@@ -10,11 +10,8 @@ import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
 import com.mahdiwafy.keyvault.common.usecase.AddNativeAccount
 import com.mahdiwafy.keyvault.common.usecase.AddNativeAccountParams
 import com.mahdiwafy.keyvault.common.usecase.ConfirmAccessByPasswordUseCase
-import com.mahdiwafy.keyvault.common.usecase.GetAccounts
 import com.mahdiwafy.keyvault.common.usecase.GetAppLinkThisDevice
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
-import com.mahdiwafy.keyvault.common.usecase.premium
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.normalized
 import com.mahdiwafy.keyvault.feature.nativeaccount.model.AccountType
@@ -37,12 +34,9 @@ import kotlin.time.Clock
  *
  * The account uses the relay chosen at creation. Its `deviceAdd` carries the name linked
  * devices know this device by, and its platform.
- *
- * Adding a second account needs premium, as for the other kinds.
+
  */
 class AddNativeAccountImpl(
-    private val getPurchased: GetPurchased,
-    private val getAccounts: GetAccounts,
     private val confirmAccessByPassword: ConfirmAccessByPasswordUseCase,
     private val db: VaultDatabaseManager,
     private val factory: NativeAccountFactory,
@@ -87,14 +81,6 @@ class AddNativeAccountImpl(
             AccountId(token.id)
         }
     }
-        // Require premium for adding more than
-        // one account.
-        .premium(
-            getPurchased = getPurchased,
-            predicate = AddAccountUtils.getPremiumAddAccountPredicateIo(
-                getAccounts = getAccounts,
-            ),
-        )
         .effectTap {
             markBackupAsDirty()
                 .bind()

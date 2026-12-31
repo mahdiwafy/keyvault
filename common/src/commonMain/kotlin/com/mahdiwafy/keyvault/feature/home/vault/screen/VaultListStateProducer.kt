@@ -1082,15 +1082,6 @@ internal suspend fun RememberStateFlowScope.vaultListScreenStateProducer(
             )
 
             VaultListWriteActionPolicy.Allow -> state
-            VaultListWriteActionPolicy.ShowSubscription -> {
-                if (state.primaryActions.isEmpty()) {
-                    return@combine state
-                }
-                val primaryActions = buildVaultCreatePaywallActions()
-                state.copy(
-                    primaryActions = primaryActions,
-                )
-            }
         }
     }.combine(finalActionsFlow) { state, actions ->
         state.copy(

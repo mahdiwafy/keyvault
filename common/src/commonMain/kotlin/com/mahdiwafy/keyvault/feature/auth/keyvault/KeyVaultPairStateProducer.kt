@@ -28,14 +28,12 @@ import kotlinx.coroutines.launch
  * asks for the master password with [password] first.
  *
  * @param getIdentity emits who this device pairs as; it is set outside of this screen.
- * @param getCanPair emits whether this device may pair; pairing may need Premium.
  */
 fun RememberStateFlowScope.keyvaultPairStateProducer(
     mode: PairingMode,
     pairingLauncher: KeyVaultPairingLauncher,
     password: KeyVaultPasswordPrompt,
     getIdentity: () -> Flow<KeyVaultPairingIdentity>,
-    getCanPair: () -> Flow<Boolean>,
 ): Flow<Loadable<KeyVaultPairState>> {
     val onSuccessFlow = EventFlow<Unit>()
 
@@ -45,8 +43,6 @@ fun RememberStateFlowScope.keyvaultPairStateProducer(
         .launchIn(screenScope)
 
     val identityFlow = getIdentity()
-        .stateIn(screenScope, SharingStarted.Eagerly, null)
-    val canPairFlow = getCanPair()
         .stateIn(screenScope, SharingStarted.Eagerly, null)
 
     fun start() = pairings.start(mode) { scope ->
@@ -59,19 +55,15 @@ fun RememberStateFlowScope.keyvaultPairStateProducer(
         )
     }
 
-    // Pairing may need Premium: start once this device may.
     screenScope.launch {
-        combine(identityFlow, canPairFlow) { identity, canPair ->
-            identity != null && canPair == true
-        }.first { it }
+        identityFlow.filterNotNull().first()
         start()
     }
 
     return combine(
         identityFlow.filterNotNull(),
-        canPairFlow.filterNotNull(),
         pairings.stateFlow,
-    ) { identity, canPair, pairing ->
+    ) { identity, pairing ->
         val pairingAsText = translate(
             Res.string.app_link_pairing_as,
             identity.label,
@@ -88,7 +80,6 @@ fun RememberStateFlowScope.keyvaultPairStateProducer(
         }
         val state = KeyVaultPairState(
             pairingAsText = pairingAsText,
-            premiumRequired = !canPair,
             step = step,
             onAddAnother = onAddAnother,
             sideEffects = KeyVaultPairState.SideEffects(

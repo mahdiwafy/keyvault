@@ -11,8 +11,6 @@ data class AppLinkSnapshot(
     val loaded: Boolean,
     /** `true` once this app is linked to another device, or was removed from the link. */
     val linked: Boolean,
-    /** `true` if linking a device needs Premium. */
-    val premiumRequired: Boolean,
     /** Links a device, scanning or showing a code; not linked only. */
     val canLink: Boolean,
     /** The name of this device. */
@@ -37,7 +35,6 @@ data class AppLinkSnapshot(
         val empty = AppLinkSnapshot(
             loaded = false,
             linked = false,
-            premiumRequired = false,
             canLink = false,
             deviceLabel = "",
             relayText = "",

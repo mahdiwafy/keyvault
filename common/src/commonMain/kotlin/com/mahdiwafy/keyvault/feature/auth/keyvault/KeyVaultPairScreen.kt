@@ -18,10 +18,8 @@ import com.mahdiwafy.keyvault.common.model.fold
 import com.mahdiwafy.keyvault.feature.auth.keyvault.pairing.PairingDoneActions
 import com.mahdiwafy.keyvault.feature.auth.keyvault.pairing.PairingStepContent
 import com.mahdiwafy.keyvault.feature.navigation.NavigationIcon
-import com.mahdiwafy.keyvault.ui.FlatSimpleNote
 import com.mahdiwafy.keyvault.ui.MediumEmphasisAlpha
 import com.mahdiwafy.keyvault.ui.ScaffoldColumn
-import com.mahdiwafy.keyvault.ui.SimpleNote
 import com.mahdiwafy.keyvault.ui.skeleton.SkeletonText
 import com.mahdiwafy.keyvault.ui.theme.Dimens
 import com.mahdiwafy.keyvault.ui.theme.combineAlpha
@@ -40,7 +38,6 @@ import com.mahdiwafy.keyvault.ui.toolbar.util.ToolbarBehavior
 internal fun KeyVaultPairContent(
     loadableState: Loadable<KeyVaultPairState>,
     title: String,
-    premiumNote: String,
     addAnotherTitle: String,
     onDone: () -> Unit,
 ) {
@@ -76,14 +73,6 @@ internal fun KeyVaultPairContent(
             ifOk = { state ->
                 PairingStepContent(
                     step = state.step,
-                    idle = {
-                        if (state.premiumRequired) {
-                            FlatSimpleNote(
-                                type = SimpleNote.Type.WARNING,
-                                text = premiumNote,
-                            )
-                        }
-                    },
                     doneActions = {
                         PairingDoneActions(
                             secondaryTitle = addAnotherTitle,

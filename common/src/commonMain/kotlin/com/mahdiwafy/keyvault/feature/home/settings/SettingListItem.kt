@@ -33,14 +33,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mahdiwafy.keyvault.common.model.Premium
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.feature.home.vault.component.FlatItemLayoutExpressive
 import com.mahdiwafy.keyvault.feature.home.vault.component.rememberFlatSurfaceExpressiveColor
 import com.mahdiwafy.keyvault.feature.home.vault.component.surfaceShape
 import com.mahdiwafy.keyvault.feature.localization.textResource
 import com.mahdiwafy.keyvault.feature.onboarding.OnboardingItem
-import com.mahdiwafy.keyvault.feature.onboarding.onboardingItemsPremium
 import com.mahdiwafy.keyvault.platform.LocalAnimationFactor
 import com.mahdiwafy.keyvault.ui.FlatItemTextContent
 import com.mahdiwafy.keyvault.ui.icons.ChevronIcon
@@ -126,92 +123,3 @@ fun SettingListItem(
         onClick = onClick,
     )
 }
-
-/**
- * The second line of the Premium row, shown only while Premium is locked.
- * It cycles through the premium features.
- */
-@Composable
-fun SettingListPremiumSubtitle() {
-    val getPurchased = koinInject<GetPurchased>()
-    val premium by remember(getPurchased) {
-        getPurchased()
-    }.collectAsState(null)
-    // Nothing to sell once Premium is purchased or comes with the
-    // build; nothing to show before the state is known.
-    if (premium != Premium.NONE) {
-        return
-    }
-
-    val features = onboardingItemsPremium
-    if (features.isEmpty()) {
-        return
-    }
-    PremiumFeatureTicker(
-        features = features,
-    )
-}
-
-@Composable
-private fun PremiumFeatureTicker(
-    features: List<OnboardingItem>,
-) {
-    val titles = features.map { stringResource(it.title) }
-    // A screen reader reads all the features at once.
-    val description = remember(titles) { titles.joinToString() }
-    // With the animations off the line stays on the first feature.
-    val motionEnabled = LocalAnimationFactor > 0f
-    val index by remember(features.size, motionEnabled) {
-        flow {
-            var i = 0
-            emit(i)
-            while (motionEnabled) {
-                delay(PREMIUM_FEATURE_TICKER_DELAY_MS)
-                i = (i + 1) % features.size
-                emit(i)
-            }
-        }
-    }.collectAsStateWithLifecycle(0)
-    val accent = SettingsTileColor.PURPLE.resolve()
-    AnimatedContent(
-        // A fixed width: only the slide animates, not the size.
-        modifier = Modifier
-            .fillMaxWidth()
-            .clearAndSetSemantics {
-                contentDescription = description
-            },
-        targetState = index,
-        transitionSpec = {
-            val enter = slideInVertically { it } + fadeIn()
-            val exit = slideOutVertically { -it } + fadeOut()
-            (enter togetherWith exit)
-                .using(SizeTransform(clip = true))
-        },
-    ) { i ->
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val icon = features[i].icon
-            if (icon != null) {
-                Icon(
-                    modifier = Modifier
-                        .size(16.dp),
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = accent,
-                )
-                Spacer(
-                    modifier = Modifier
-                        .width(4.dp),
-                )
-            }
-            Text(
-                text = titles[i],
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
-private const val PREMIUM_FEATURE_TICKER_DELAY_MS = 2600L

@@ -47,7 +47,7 @@ final class AppLinkModelTests: XCTestCase {
             AppLinkSnapshot.Category(key: key, title: key, checked: true, enabled: true)
         }
         return AppLinkSnapshot(
-            loaded: true, linked: true, premiumRequired: false, canLink: false,
+            loaded: true, linked: true, canLink: false,
             deviceLabel: "Mac", relayText: "KeyVault relay", lanText: nil, categories: categories)
     }
 

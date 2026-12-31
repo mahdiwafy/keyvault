@@ -9,7 +9,6 @@ import com.mahdiwafy.keyvault.common.service.history.HistoryRetentionWorker
 import com.mahdiwafy.keyvault.common.service.exposedaccount.ExposedAccountSyncer
 import com.mahdiwafy.keyvault.common.service.gpgagent.GpgPublicKeySyncer
 import com.mahdiwafy.keyvault.common.service.gpgkeyserver.GpgKeyserverRefreshWorker
-import com.mahdiwafy.keyvault.common.service.licensekey.impl.LicenseSyncer
 import com.mahdiwafy.keyvault.common.service.pendinghistory.PendingUsageHistoryFlushRunner
 import com.mahdiwafy.keyvault.common.service.release.AppUpdateWorker
 import com.mahdiwafy.keyvault.common.service.session.AppWorkerSessionAccess
@@ -69,7 +68,6 @@ class AppWorkerIm(
                 launchWhenAvailable(this, { it.editorDraftStore }) { drafts, sessionScope ->
                     drafts.prune().attempt().launchIn(sessionScope)
                 }
-                launchWhenAvailable(this, { it.licenseSyncer }, LicenseSyncer::launch)
                 launchWhenAvailable(this, { it.appLinkWorker }, AppLinkWorker::launch)
                 launchWhenAvailable(this, { it.offlineAttachmentReconciler }, OfflineAttachmentReconciler::launch)
                 launchWhenAvailable(this, { it.nativeLinkWorker }, NativeLinkWorker::launch)

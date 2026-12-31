@@ -51,7 +51,6 @@ schemes:
         KeyVault: all
     run:
       config: AppStoreDebug
-      storeKitConfiguration: ../xcode/KeyVault.storekit
     test:
       config: AppStoreDebug
     profile:
@@ -327,42 +326,3 @@ targets:
         basedOnDependencyAnalysis: false
         script: '"$SRCROOT/../xcode/scripts/copy-compose-resources.sh"'
 
-  KeyVaultBillingHost:
-    type: application
-    platform: macOS
-    sources:
-      - path: ../xcode/BillingTests/Host.swift
-      - path: ../xcode/KeyVault.storekit
-        buildPhase: resources
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.billingtesthost
-        GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_IDENTITY: "-"
-        DEVELOPMENT_TEAM: ""
-        CODE_SIGN_ENTITLEMENTS: ""
-        ENABLE_HARDENED_RUNTIME: NO
-        INFOPLIST_KEY_KeyVaultDistribution: appStore
-
-  KeyVaultBillingTests:
-    type: bundle.unit-test
-    platform: macOS
-    sources:
-      - path: ../xcode/BillingTests/StoreKitBillingTests.swift
-    dependencies:
-      - target: KeyVaultBillingHost
-      - package: KeyVaultUI
-        product: KeyVaultUI
-      - package: SQLCipher
-        product: SQLCipher
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.mahdiwafy.keyvault.billingtests
-        GENERATE_INFOPLIST_FILE: YES
-        # Matches the unhardened host it is injected into.
-        ENABLE_HARDENED_RUNTIME: NO
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/KeyVaultBillingHost.app/Contents/MacOS/KeyVaultBillingHost"
-        BUNDLE_LOADER: $(TEST_HOST)
-        CODE_SIGN_IDENTITY: "-"
-        DEVELOPMENT_TEAM: ""
-        CODE_SIGN_ENTITLEMENTS: ""

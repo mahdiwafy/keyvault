@@ -6,7 +6,6 @@ import com.mahdiwafy.keyvault.apple.auth.AuthController
 import com.mahdiwafy.keyvault.apple.auth.AuthPromptHost
 import com.mahdiwafy.keyvault.apple.auth.MessagesController
 import com.mahdiwafy.keyvault.apple.authrequest.AuthRequestsController
-import com.mahdiwafy.keyvault.apple.billing.SubscriptionsController
 import com.mahdiwafy.keyvault.apple.cli.CliAgentController
 import com.mahdiwafy.keyvault.apple.dialog.DialogController
 import com.mahdiwafy.keyvault.apple.directory.ServiceDirectoryController
@@ -253,19 +252,9 @@ internal class CoreControllers(runtime: KeyVaultRuntime, initialScenePhase: KeyV
         )
     }
 
-    val subscriptionsController by lazy { SubscriptionsController(context) }
-
     val changePasswordController by lazy { ChangePasswordController(context) }
 
     val changeKdfController by lazy { ChangeKdfController(context) }
-
-    val debugSettingsController by lazy {
-        DebugSettingsController(
-            getDebugPremium = context.koin.get(),
-            putDebugPremium = context.koin.get(),
-            scope = context.scope,
-        )
-    }
 
     val appearanceController by lazy { AppearanceController(context) }
 

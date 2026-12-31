@@ -12,7 +12,6 @@ class GlobalModuleCommon {
             ApplicationIconsModule().module,
             ApplicationTransfersModule().module,
             ApplicationCryptoModule().module,
-            ApplicationLicensingModule().module,
             ApplicationUiModule().module,
             ApplicationAuthenticationModule().module,
             ApplicationGeneratorsModule().module,

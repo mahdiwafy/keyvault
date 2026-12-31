@@ -433,11 +433,8 @@
     <string name="account_storage_unknown_size">Boyut bilinmiyor</string>
     <string name="account_storage_minimum">En az <xliff:g id="size" example="10 MB">%1$s</xliff:g></string>
     <string name="account_storage_detail"><xliff:g id="first" example="Attachments">%1$s</xliff:g> · <xliff:g id="second" example="20">%2$s</xliff:g></string>
-    <string name="account_premium_organization">Bir kuruluş aracılığıyla</string>
-    <string name="account_premium_personal">Kişisel abonelik</string>
-    <string name="account_created_date">Oluşturulma tarihi: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
-    <string name="bitwarden_premium">Bitwarden Premium</string>
-    <string name="bitwarden_premium_required">Bitwarden Premium gerektirir</string>
+            <string name="account_created_date">Oluşturulma tarihi: <xliff:g id="date" example="1 January 1970">%1$s</xliff:g></string>
+        <string name="bitwarden_premium_required">Bitwarden Premium gerektirir</string>
     <string name="bitwarden_unofficial_server">Resmi olmayan Bitwarden sunucusu</string>
     <string name="server_version">Sunucu sürümü: <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
     <string name="database_version">Veritabanı sürümü: <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
@@ -526,8 +523,7 @@
     <string name="account_action_hide_success_on_title">Öğeler gizlendi</string>
     <string name="account_action_hide_success_off_title">Öğeler görünür yapıldı</string>
     <string name="account_action_email_verify_instructions_title">E-posta adresinizi doğrulamak için Web kasasını ziyaret edin</string>
-    <string name="account_action_premium_purchase_instructions_title">Hesabınızı Premium'a yükseltin ve harika ayrıcalıkların kilidini açın</string>
-    <string name="account_action_tfa_title">İki adımlı doğrulama</string>
+        <string name="account_action_tfa_title">İki adımlı doğrulama</string>
     <string name="account_action_tfa_text">Giriş yaparken güvenlik anahtarı, doğrulama uygulaması, SMS ya da e-posta ile ikinci bir onay isteyin</string>
     <string name="account_action_tfa_active_status">Aktif</string>
     <string name="account_action_items_title">Öğeler</string>
@@ -1584,8 +1580,7 @@
     <string name="addnative_portable_copy_text">Taşınabilir uygulama verilerini kendi klasöründe tutar. Bu klasörün kopyaları tek bir cihaz sayılır ve birbiriyle eşitlenmez. Bu kasayı başka bir bilgisayarda kullanmak için orada yeni bir cihaz olarak ekleyin.</string>
     <string name="addnative_relay_storage_text">Aktarma depolaması iki cihazda da açıksa aktarma sunucusu şifrelenmiş değişiklikleri en fazla <xliff:g id="retention" example="7 days">%1$s</xliff:g> saklayabilir. Aksi hâlde eşitleme için iki cihazın da çevrimiçi olması gerekir. Yeni cihazlar bu ayarı devralır.</string>
     <!-- Pairing, invitations and recovery -->
-    <string name="native_pair_premium_required">This vault uses KeyVault’s relay server. Pairing requires a Premium purchase on both devices. To use your own relay, open Sync → Relay server on the device showing the code.</string>
-    <string name="native_relay_guide_action">How to host a relay server</string>
+        <string name="native_relay_guide_action">How to host a relay server</string>
     <string name="native_pair_add_title">Bu hesabı başka bir cihaza ekle</string>
     <string name="native_pair_join_title">Başka bir cihazdan ekle</string>
     <!-- Names the other side of a pairing, on its own line under the pairing titles. Here: the user’s other device. -->
@@ -2583,8 +2578,7 @@
     <string name="import_error_attachment_too_large">Bir ek, içe aktarılamayacak kadar büyük.</string>
     <string name="import_error_attachment_unreadable">KeyVault bir eki okuyamadı veya kaydedemedi. Hiçbir şey içe aktarılmadı. Kaynağı ve kullanılabilir depolama alanını kontrol edin ya da öğenin seçimini kaldırıp tekrar deneyin.</string>
     <string name="import_error_unreadable">Dosya okunamadı.</string>
-    <string name="import_error_premium">Öğeleri içe aktarmak için KeyVault Premium gerekir.</string>
-    <string name="import_error_wrong_password">Yanlış parola</string>
+        <string name="import_error_wrong_password">Yanlış parola</string>
     <string name="import_error_unsupported_encryption">KeyVault bu dosyanın şifrelemesini desteklemiyor. Dosyayı şifrelemeden veya desteklenen, parola korumalı bir biçimde yeniden dışa aktarın.</string>
     <string name="import_error_gpg_key_required">Kasanızdaki hiçbir GPG anahtarı bu depoyu çözemiyor. Alıcının özel anahtarını GPG anahtarı öğesi olarak ekleyip tekrar deneyin.</string>
     <string name="import_error_gpg_key_required_recipients">Kasanızdaki hiçbir GPG anahtarı bu depoyu çözemiyor. Alıcının özel anahtarını GPG anahtarı öğesi olarak ekleyip tekrar deneyin. Depo şu alıcılar için şifrelenmiş: <xliff:g id="recipients" example="pass@example.com, 0xC09936F120DF57A7">%1$s</xliff:g></string>
@@ -2644,15 +2638,12 @@
     <string name="settingssearch_autofill_index_status_title">Otomatik doldurma öneri durumu</string>
     <string name="settingssearch_ssh_socket_title">SSH soketi</string>
     <string name="settingssearch_ssh_socket_keywords">SSH_AUTH_SOCK soket yolu ortam istemci</string>
-    <string name="settingssearch_membership_status_title">Premium durumu</string>
-    <string name="settingssearch_membership_inactive_text">Aktif üyelik yok</string>
-    <string name="settingssearch_backup_location_keywords">hedef klasör sunucu WebDAV S3 bucket</string>
+            <string name="settingssearch_backup_location_keywords">hedef klasör sunucu WebDAV S3 bucket</string>
     <string name="settingssearch_backup_password_keywords">şifreleme parolası ayarlandı</string>
     <string name="settingssearch_build_ref_keywords">revizyon commit kaynak derleme referansı</string>
     <string name="settingssearch_app_update_level_keywords">güncelleme sürüm versiyon yeni bildirim</string>
     <string name="settingssearch_app_update_delay_keywords">güncelleme sürüm versiyon yeni gecikme</string>
-    <string name="settingssearch_license_keywords">lisans yetkilendirme belirteç token</string>
-    <string name="settingssearch_search_placeholder">Ayarlarda ara</string>
+        <string name="settingssearch_search_placeholder">Ayarlarda ara</string>
     <string name="settings_appearance_header_title">Görünüm</string>
     <string name="settings_behavior_header_title">Davranış</string>
     <string name="settings_autofill_header_title">Otomatik Doldurma</string>
@@ -2663,8 +2654,7 @@
     <string name="settings_other_header_title">Diğer</string>
     <string name="settings_permissions_header_title">İzinler</string>
     <string name="settings_security_header_title">Güvenlik</string>
-    <string name="settings_subscriptions_header_title">KeyVault Premium</string>
-    <string name="settings_developer_header_title">Geliştirici</string>
+        <string name="settings_developer_header_title">Geliştirici</string>
     <string name="settings_watchtower_header_title">Gözcü</string>
     <string name="settings_automatic_backups_header_title">Yedeklemeler</string>
     <string name="settings_navigation_items_header_title">Gezinme öğeleri</string>
@@ -2701,9 +2691,7 @@
     <string name="pref_item_security_text">Biyometri, parola değiştirme, otomatik kilitleme</string>
     <string name="pref_item_developer_title">Geliştirici</string>
     <string name="pref_item_developer_text">SSH aracısı ve araçlar</string>
-    <string name="pref_item_subscription_title">KeyVault Premium</string>
-    <string name="pref_item_subscription_text">Ek özelliklerin kilidini açın ve bağımsız geliştirmeyi destekleyin</string>
-    <string name="pref_item_watchtower_title">Gözcü</string>
+            <string name="pref_item_watchtower_title">Gözcü</string>
     <string name="pref_item_watchtower_text">Sızdırılmış hesaplar, zayıf ve riskli parolalar</string>
     <string name="pref_item_automatic_backups_title">Yedeklemeler</string>
     <string name="pref_item_automatic_backups_text">Otomatik ve şifreli kasa yedeklemeleri</string>
@@ -2720,9 +2708,7 @@
     <string name="pref_item_appearance_restart_note">KeyVault yeniden başlatıldığında geçerli olur.</string>
     <string name="pref_item_dev_title">Geliştirme</string>
     <string name="pref_item_dev_text">Geliştirme aşamasına özel test ayarları</string>
-    <string name="pref_item_debug_premium_title">Premium durumunu zorla</string>
-    <string name="pref_item_debug_premium_text">Test derlemelerinde Premium özellikleri açar.</string>
-    <string name="pref_item_other_title">Diğer</string>
+            <string name="pref_item_other_title">Diğer</string>
     <string name="pref_item_other_text">Topluluk bağlantıları ve uygulama bilgileri</string>
     <string name="pref_section_automatic_backups_setup_title">Kurulum</string>
     <string name="pref_section_automatic_backups_automation_title">Otomasyon</string>
@@ -3014,38 +3000,7 @@
     <string name="pref_item_agent_history_retention_note">SSH aracısı, GPG aracısı ve komut satırı istek günlükleri için geçerlidir.</string>
     <string name="pref_item_ssh_agent_enable_title">SSH aracısını etkinleştir</string>
     <string name="pref_item_ssh_agent_description">KeyVault, kasanızdaki SSH anahtarlarını ssh/git için kullanıma sunar. Her imzalama sizin onayınızı gerektirir.</string>
-    <string name="pref_item_license_key_title">Mevcut lisans belirtecini bağla</string>
-    <string name="pref_item_license_key_field_label">Lisans belirteci</string>
-    <string name="pref_item_license_key_message_redeemed">Lisans belirteci başarıyla bağlandı</string>
-    <string name="pref_item_license_key_message_invalid">Geçersiz veya süresi dolmuş anahtar</string>
-    <string name="pref_item_license_key_status_active">Aktif</string>
-    <string name="pref_item_license_key_status_invalid">Geçersiz</string>
-    <string name="pref_item_license_key_status_revoked">İptal edildi</string>
-    <string name="pref_item_license_key_status_expired">Süresi doldu</string>
-    <string name="pref_item_license_key_status_available">Kullanılabilir</string>
-    <string name="pref_item_license_key_removed_text">Bağlı lisans belirteci kaldırıldı.</string>
-    <string name="pref_item_license_key_refreshed_text">Lisans belirteci durumu güncellendi.</string>
-    <string name="pref_item_license_key_unlock_note">Lisans belirtecini bağlamak veya kopyalamak için kasanızı açın.</string>
-    <string name="pref_item_license_key_link_action">Lisans belirtecini bağla</string>
-    <string name="pref_item_license_key_remove_action">Bağlı belirteci kaldır</string>
-    <string name="pref_item_license_key_refresh_action">Belirteç durumunu yenile</string>
-    <string name="pref_item_license_key_show_token_action">Belirteci göster</string>
-    <string name="pref_item_license_key_hide_token_action">Belirteci gizle</string>
-    <string name="pref_item_license_key_copy_token_action">Belirteci kopyala</string>
-    <string name="pref_item_license_key_linked_token_title">Bağlı lisans belirteci</string>
-    <string name="pref_item_license_key_purchase_token_title">Lisans belirteci satın al</string>
-    <string name="pref_item_license_key_token_status_text">Durum: %1$s</string>
-    <string name="pref_item_license_key_status_grace">Ek süre (Grace period)</string>
-    <string name="pref_item_license_key_status_pending">Beklemede</string>
-    <string name="pref_item_license_key_status_refunded">İade edildi</string>
-    <string name="pref_item_license_sync_title">Lisans belirteci edin</string>
-    <string name="pref_item_license_sync_text">Mağaza satın alımınızı doğrular ve bu alıma bağlı bir lisans belirteci oluşturur. Bu belirteci satın alımınızı diğer cihazlarınıza aktarmak için kullanabilirsiniz.</string>
-    <string name="pref_item_license_sync_requested">Lisans belirteci talep edildi</string>
-    <string name="pref_item_license_sync_success">Lisans belirteci başarıyla eşitlendi</string>
-    <string name="pref_item_license_sync_already">Mevcut lisans belirteci zaten aktif</string>
-    <string name="pref_item_license_sync_no_purchases">Uygun satın alma bulunamadı</string>
-    <string name="pref_item_license_sync_failed">Lisans belirteci alınamadı</string>
-    <string name="pref_item_biometric_unlock_title">Biyometrik kilit açma</string>
+                                                                                                                                <string name="pref_item_biometric_unlock_title">Biyometrik kilit açma</string>
     <string name="pref_item_windows_hello_unlock_title">Windows Hello ile kilit açma</string>
     <string name="pref_item_system_auth_unlock_title">Sistem doğrulamasıyla kilit açma</string>
     <string name="pref_item_biometric_unlock_require_confirmation_title">Onay iste</string>
@@ -3121,42 +3076,7 @@
     <string name="pref_item_clipboard_auto_refresh_otp_duration_note">Tek kullanımlık kodu olan bir girişi doldurduğunuzda, doğrulama kodunu gösteren bildirim en az belirlenen süre boyunca ekranda kalır</string>
     <string name="pref_item_clipboard_auto_refresh_otp_duration_never_text">Hiçbir zaman</string>
     <string name="pref_item_clipboard_notification_settings_title">Tek kullanımlık kod bildirim ayarları</string>
-    <string name="pref_item_premium_membership_title">KeyVault üyeliği hakkında</string>
-    <string name="pref_item_premium_membership_text">Premium üyelik ek özelliklerin kilidini açar ve uygulamanın bağımsız gelişimini destekler. Katkınız için teşekkür ederiz! ❤️</string>
-    <string name="pref_item_premium_membership_section_subscriptions_title">Abonelikler</string>
-    <string name="pref_item_premium_membership_section_subscriptions_note">Aboneliğiniz süresi dolmadan 24 saat önce otomatik olarak yenilenir ve ücret Google Play hesabınıza yansıtılır. Yenilemeyi dilediğiniz an Google Play üzerinden kapatabilir veya aboneliğinizi iptal edebilirsiniz. İlk kez abone oluyorsanız ücretsiz deneme hakkınız olabilir. Deneme süresi bitmeden iptal ederseniz herhangi bir ücret alınmaz.</string>
-    <string name="pref_item_premium_membership_section_products_title">Ürünler</string>
-    <string name="pref_item_premium_membership_failed_to_load_subscriptions">Abonelik listesi yüklenemedi</string>
-    <string name="pref_item_premium_membership_failed_to_load_products">Ürün listesi yüklenemedi</string>
-    <string name="pref_item_premium_membership_active_title">KeyVault Premium sahibisiniz</string>
-    <string name="pref_item_premium_membership_benefit_create_edit_items">Kasa öğelerinizi özgürce oluşturun ve düzenleyin</string>
-    <string name="pref_item_premium_membership_benefit_multiple_accounts">Birden fazla hesabı aynı anda kullanın</string>
-    <string name="pref_item_premium_membership_benefit_support_development">Bağımsız yazılım geliştirmeyi destekleyin</string>
-    <string name="pref_item_premium_membership_footer">Abonelik veya tek seferlik ödeme ile tüm özelliklerin kilidini açın. Ömür boyu lisans tek bir ödemeden ibarettir.</string>
-    <string name="pref_item_premium_membership_direct_note">Bu derleme tüm premium özellikleri içerir.</string>
-    <string name="pref_item_premium_membership_included_note">Geçmişten gelen nedenlerle bu derleme bazı Premium özelliklerini içerir.</string>
-    <string name="pref_item_premium_membership_relay_note">Kasa düzenleme ve birden çok hesap dahildir. Cihazları KeyVault'ın aktarma sunucusu üzerinden bağlamak için lisans satın alın veya mevcut bir lisans belirtecini bağlayın.</string>
-    <string name="pref_item_premium_membership_buy_license_title">Lisans satın al</string>
-    <string name="pref_item_premium_status_active">Aktif</string>
-    <string name="pref_item_premium_status_free_trial_n"><xliff:g id="period" example="1 month">%1$s</xliff:g> ücretsiz deneme</string>
-    <string name="pref_item_premium_status_will_not_renew">Yenilenmeyecek</string>
-    <string name="pref_item_premium_manage_subscription_on_play_store_title">Play Store'da Yönet</string>
-    <string name="premium_purchase_one_time_title">Tek seferlik satın alım</string>
-    <string name="premium_purchase_restore_action">Satın alımları geri yükle</string>
-    <string name="premium_purchase_manage_subscription_action">Aboneliği yönet</string>
-    <string name="premium_purchase_restore_note">Zaten satın aldınız mı? Satın alımları geri yükleyerek haklarınızı bu cihaza taşıyın.</string>
-    <string name="premium_purchase_product_unavailable_text">Bazı ürünlere şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.</string>
-    <string name="premium_purchase_unverified_text">Satın alma doğrulanamadı. Satın alımları geri yüklemeyi deneyin.</string>
-    <string name="premium_purchase_failed_text">İşlem tamamlanamadı. Lütfen tekrar deneyin.</string>
-    <string name="premium_purchase_success_text">KeyVault Premium aktif.</string>
-    <string name="premium_purchase_pending_text">Satın alma işleminiz onay bekliyor. Onayın ardından Premium etkinleştirilecektir.</string>
-    <string name="premium_purchase_restore_empty_text">Bu Apple Hesabına ait aktif bir satın alım bulunamadı.</string>
-    <string name="premium_purchase_restore_success_text">Satın alımlarınız geri yüklendi.</string>
-    <string name="premium_purchase_manage_failed_text">Abonelik yönetim sayfası açılamadı. Lütfen daha sonra tekrar deneyin.</string>
-    <string name="premium_purchase_storekit_renewal_note">Apple Hesabı ayarlarınızdan iptal edilmediği sürece abonelikler kendiliğinden yenilenir. Varsa ücretsiz deneme süreniz sona erdiğinde standart abonelik ücreti yansıtılır.</string>
-    <string name="premium_purchase_price_period">%1$s / %2$s</string>
-    <string name="premium_purchase_terms_title">Kullanım koşulları</string>
-    <string name="pref_item_permission_post_notifications_title">Bildirim gönderme</string>
+                                                                                                                                                <string name="pref_item_permission_post_notifications_title">Bildirim gönderme</string>
     <string name="pref_item_permission_post_notifications_text">İndirme bildirimlerini ve önemli uyarıları göstermek için kullanılır</string>
     <string name="pref_item_permission_write_external_storage_title">Harici depolamaya yazma</string>
     <string name="pref_item_permission_write_external_storage_text">Kasa dışa aktarımlarını İndirilenler klasörüne kaydetmek için gereklidir</string>
@@ -3183,8 +3103,7 @@
     <string name="nav_animation_crossfade">Yumuşak geçiş (Crossfade)</string>
     <string name="font_atkinson_hyperlegible_text">Görme güçlüğü çekenlerin rahat okuyabilmesi ve ayırt edebilirliği artırmak için özel olarak geliştirilmiş yazı tipi</string>
     <string name="feat_header_title">Özelliklere Genel Bakış</string>
-    <string name="feat_keyvault_premium_label">KeyVault Premium</string>
-    <string name="feat_item_multiple_accounts_title">Çoklu Hesap</string>
+        <string name="feat_item_multiple_accounts_title">Çoklu Hesap</string>
     <string name="feat_item_multiple_accounts_text">Birden fazla hesaba aynı anda giriş yapın.</string>
     <string name="feat_item_two_way_sync_title">Çift Yönlü Eşitleme</string>
     <string name="feat_item_two_way_sync_text">Öğe ekleyin, düzenleyin ve değişiklikleri sunucuya anında eşitleyin.</string>
@@ -3895,8 +3814,7 @@
     <string name="passkey_hybrid_error_connection">Her iki cihazda internet erişimini ve Bluetooth'u kontrol edin, ardından yeni bir QR kodu tarayın.</string>
     <string name="app_link_hero_title">Cihazlarınız arasında eşitleme</string>
     <string name="app_link_hero_text">Uygulama ayarlarını (e-posta yönlendiriciler ve sözcük listeleri gibi) cihazlarınız arasında eşitlemek için KeyVault'ı cihazlarınıza bağlayın.</string>
-    <string name="app_link_premium_note">Cihaz bağlamak için Premium satın alın veya kendi aktarma sunucunuzu barındırın.</string>
-    <string name="app_link_link_device_title">Cihaz bağla</string>
+        <string name="app_link_link_device_title">Cihaz bağla</string>
     <string name="app_link_link_device_text">Burada bir kod gösterin veya diğer cihazın kodunu tarayın.</string>
     <string name="app_link_link_another_device">Başka bir cihaz bağla</string>
     <string name="app_link_sync_section_title">Bu cihazda eşitleme</string>

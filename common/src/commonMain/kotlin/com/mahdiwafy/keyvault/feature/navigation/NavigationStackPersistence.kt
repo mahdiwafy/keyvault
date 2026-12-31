@@ -108,7 +108,6 @@ private fun RouteDescriptor.canPersist(): Boolean = when (this) {
     RouteDescriptor.GpgTools,
     RouteDescriptor.Settings,
     RouteDescriptor.Feedback,
-    RouteDescriptor.Subscriptions,
     RouteDescriptor.TwoFaServices,
     RouteDescriptor.PasskeysServices,
     RouteDescriptor.JustGetMyDataServices,

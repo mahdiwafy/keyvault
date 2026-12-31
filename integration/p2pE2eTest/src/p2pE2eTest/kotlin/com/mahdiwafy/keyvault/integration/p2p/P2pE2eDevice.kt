@@ -159,7 +159,6 @@ internal class P2pE2eDevice(
             databaseManager = db,
             dispatcher = Dispatchers.IO,
         ),
-        getPurchased = PurchasedPremium,
         roomConnector = KeyVaultRoomConnector(
             relayConnector = KtorKeyVaultRelayConnector(httpClient),
             iceServers = KeyVaultIceServers(httpClient),

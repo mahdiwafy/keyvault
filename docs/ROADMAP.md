@@ -5,8 +5,8 @@ Ordered by impact × effort; each item names its entry points.
 ## P0 — verify and ship 1.0.0
 
 1. **Green release run** — confirm signed APK installs (package `com.mahdiwafy.keyvault`, version
-   1.0.0 / code 133650001), premium UI shows purchased state, autofill offered, hosted-relay
-   pairing allowed. Entry: `gh run watch <id> --repo mahdiwafy/keyvault`.
+   1.0.0 / code 133650001), no purchase prompts appear, autofill offered, hosted-relay pairing
+   allowed. Entry: `gh run watch <id> --repo mahdiwafy/keyvault`.
 2. **Windows MSIX x64 smoke test** — import `signing/windows/keyvault-msix.cer` into Trusted
    People, install `KeyVault-1.0.0-x64.msix`, verify identity `MahdiWafy.KeyVault`, tile art,
    adaptive title bar, browser host pairing. Entry: `.github/workflows/release.yml` job
@@ -64,7 +64,7 @@ Ordered by impact × effort; each item names its entry points.
 18. **P2P sync UX** — relay-less sync via WebRTC for native accounts. Entry: `feature/p2p-sync`,
     `feature/p2p-webrtc`, `util/webrtc`, `util/fido-hybrid`.
 19. **Server-side relay policy** — optional enforcement in `server/relay` if hosted relay should
-    gate device count; client currently always reports `PURCHASED` (ADR D2). Entry:
+    gate device count; the client sends no entitlement claim (ADR D2/D13). Entry:
     `RelayEligibility.kt`, `server/relay`.
 
 ## Known gaps / gotchas

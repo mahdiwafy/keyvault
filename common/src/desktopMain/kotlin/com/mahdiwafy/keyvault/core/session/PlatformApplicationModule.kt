@@ -21,10 +21,6 @@ import com.mahdiwafy.keyvault.common.io.ioRaise
 import com.mahdiwafy.keyvault.common.io.map
 import com.mahdiwafy.keyvault.common.io.parallel
 import com.mahdiwafy.keyvault.common.model.BiometricStatus
-import com.mahdiwafy.keyvault.common.model.Premium
-import com.mahdiwafy.keyvault.common.model.Product
-import com.mahdiwafy.keyvault.common.model.RichResult
-import com.mahdiwafy.keyvault.common.model.Subscription
 import com.mahdiwafy.keyvault.common.service.Files
 import com.mahdiwafy.keyvault.common.service.androidipc.AndroidIpcRegistrationService
 import com.mahdiwafy.keyvault.common.service.androidipc.AndroidIpcRegistrationServiceNone
@@ -86,7 +82,6 @@ import com.mahdiwafy.keyvault.common.service.sshagent.SshAgentStatusService
 import com.mahdiwafy.keyvault.common.service.sshagent.impl.SshAgentStatusServiceImpl
 import com.mahdiwafy.keyvault.common.service.startup.LaunchAtLoginClearDataHook
 import com.mahdiwafy.keyvault.common.service.startup.LaunchAtLoginService
-import com.mahdiwafy.keyvault.common.service.subscription.SubscriptionService
 import com.mahdiwafy.keyvault.common.service.text.TextService
 import com.mahdiwafy.keyvault.common.service.text.impl.TextServiceImpl
 import com.mahdiwafy.keyvault.common.usecase.BiometricStatusUseCase
@@ -96,14 +91,12 @@ import com.mahdiwafy.keyvault.common.usecase.ClearDataHook
 import com.mahdiwafy.keyvault.common.usecase.ClearDataHookRegistry
 import com.mahdiwafy.keyvault.feature.barcodetype.GetBarcodeImage
 import com.mahdiwafy.keyvault.common.usecase.GetLocale
-import com.mahdiwafy.keyvault.common.usecase.GetPurchased
 import com.mahdiwafy.keyvault.common.usecase.PutLocale
 import com.mahdiwafy.keyvault.common.usecase.WatchtowerSyncer
 import com.mahdiwafy.keyvault.util.yubikey.NativeYubiKeyClient
 import com.mahdiwafy.keyvault.common.usecase.DesktopAutoUnlock
 import com.mahdiwafy.keyvault.common.usecase.YubiKeyUnlockAvailability
 import com.mahdiwafy.keyvault.common.usecase.impl.GetLocaleImpl
-import com.mahdiwafy.keyvault.common.usecase.impl.GetPurchasedImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.PutLocaleImpl
 import com.mahdiwafy.keyvault.common.worker.WorkerRegistry
 import com.mahdiwafy.keyvault.common.worker.Wrker
@@ -186,14 +179,6 @@ class CleanUpAttachmentImpl : CleanUpAttachment {
 
 class AutofillServiceAndroid : AutofillService {
     override fun status(): Flow<AutofillServiceStatus> = emptyFlow()
-}
-
-class SubscriptionServiceAndroid : SubscriptionService {
-    override fun purchased(): Flow<RichResult<Boolean>> = flowOf(RichResult.Success(true))
-
-    override fun subscriptions(): Flow<List<Subscription>?> = flowOf(null)
-
-    override fun products(): Flow<List<Product>?> = flowOf(null)
 }
 
 class ClearDataAndroid(
@@ -429,23 +414,6 @@ class PlatformApplicationModule {
                 settingsReadWriteRepository = get(),
             )
         }
-        single<GetPurchased> {
-            GetPurchasedImpl(
-                config = get(),
-                // Desktop has no store; licenses are bought on the website.
-                storePurchased = emptyFlow(),
-                getLicensePremium = get(),
-                getDebugPremium = get(),
-                getCachePremium = get(),
-                putCachePremium = get(),
-                windowCoroutineScope = get(),
-                // Desktop builds unlock premium features without a license.
-                // KeyVault Unlocked: report PURCHASED, not INCLUDED, so the
-                // gates that match PURCHASED exactly (relay pairing) open too.
-                withoutPurchase = Premium.PURCHASED,
-            )
-        }
-
         single<CleanUpAttachment> {
             CleanUpAttachmentImpl()
         }
@@ -520,9 +488,6 @@ class PlatformApplicationModule {
         }
         single<AutofillService> {
             AutofillServiceAndroid()
-        }
-        single<SubscriptionService> {
-            SubscriptionServiceAndroid()
         }
         single<ClearData> {
             ClearDataAndroid(

@@ -22,7 +22,6 @@ import com.mahdiwafy.keyvault.feature.home.settings.behavior.BehaviorSettingsRou
 import com.mahdiwafy.keyvault.feature.home.settings.debug.DebugSettingsRoute
 import com.mahdiwafy.keyvault.feature.home.settings.developer.DeveloperSettingsRoute
 import com.mahdiwafy.keyvault.feature.home.settings.notifications.NotificationsSettingsRoute
-import com.mahdiwafy.keyvault.feature.home.settings.subscriptions.SubscriptionsSettingsRoute
 import com.mahdiwafy.keyvault.feature.home.settings.watchtower.WatchtowerSettingsRoute
 import com.mahdiwafy.keyvault.feature.localization.TextHolder
 import com.mahdiwafy.keyvault.feature.navigation.Route
@@ -100,7 +99,6 @@ fun rememberSettingsRouteListItems(
 
 /** The outlined icon of a destination; see [tileIcon] for the settings list tiles. */
 fun SettingsDestination.icon(): ImageVector? = when (this) {
-    SettingsDestination.SUBSCRIPTION -> null
     SettingsDestination.AUTOFILL -> Icons.Outlined.AutoAwesome
     SettingsDestination.SECURITY -> Icons.Outlined.Lock
     SettingsDestination.AUTOMATIC_BACKUPS -> Icons.Outlined.Backup
@@ -120,7 +118,6 @@ private fun SettingsDestination.route(
     uiRoute: Route,
     otherRoute: Route,
 ): Route = when (this) {
-    SettingsDestination.SUBSCRIPTION -> SubscriptionsSettingsRoute
     SettingsDestination.AUTOFILL -> autofillRoute
     SettingsDestination.SECURITY -> securityRoute
     SettingsDestination.AUTOMATIC_BACKUPS -> AutomaticBackupsSettingsRoute

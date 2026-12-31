@@ -3,7 +3,6 @@ package com.mahdiwafy.keyvault.feature.imports
 import com.mahdiwafy.keyvault.common.exception.NativeFileTooLargeException
 import com.mahdiwafy.keyvault.common.exception.NativeFileUnreadableException
 import com.mahdiwafy.keyvault.common.exception.NativeSaveRefusedException
-import com.mahdiwafy.keyvault.common.exception.PremiumException
 import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.model.ToastMessage
 import com.mahdiwafy.keyvault.common.service.imports.ImportError
@@ -18,7 +17,6 @@ import com.mahdiwafy.keyvault.res.import_error_attachment_too_large
 import com.mahdiwafy.keyvault.res.import_error_attachment_unreadable
 import com.mahdiwafy.keyvault.res.import_error_destination
 import com.mahdiwafy.keyvault.res.import_error_folders
-import com.mahdiwafy.keyvault.res.import_error_premium
 import com.mahdiwafy.keyvault.res.import_error_save_unconfirmed
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -41,7 +39,6 @@ class ImportFlowConcurrencyTest {
         assertEquals(Res.string.import_error_folders, failure.commitErrorRes(ImportCommitStage.Folders))
         assertEquals(Res.string.import_error_save_unconfirmed, failure.commitErrorRes(ImportCommitStage.Save))
         assertEquals(Res.string.import_error_save_unconfirmed, failure.commitErrorRes())
-        assertEquals(Res.string.import_error_premium, PremiumException().commitErrorRes(ImportCommitStage.Folders))
         assertEquals(
             Res.string.import_error_attachment_too_large,
             ImportTooLargeException().commitErrorRes(ImportCommitStage.Attachments),
