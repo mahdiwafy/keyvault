@@ -119,3 +119,20 @@ vault where the local data will be stored" with an app-password field. Fixed:
   (commit `4f2d3de3`). APK installed on both owner phones.
 - 2026-12-31: Paywall/entitlement subsystem removed (commits `8dc50e32`, `3dd8b26e`,
   `0bab4420`); every feature unconditional.
+
+## Fast iteration build workflow (2026-12-31)
+
+- Release run `52992880239` (publish=false, commit `a355de89`) verified
+  green: Android APK 46m25s, Windows MSIX 46m15s, browser extension
+  6m53s, publish skipped.
+- New `.github/workflows/fast-build.yml` ("Fast build", workflow_dispatch
+  only): the same Android (release none APK, same signing) and Windows
+  (MSIX x64) jobs as Release, in parallel, but with Gradle caching
+  enabled (`cache: write`, groups `android`/`desktop`; Release keeps
+  cache disabled against cache poisoning and is untouched), and without
+  the browser-extension and publish jobs. Artifacts: `android-apk`,
+  `windows-msix-x64`.
+- Use it for iteration: `gh workflow run fast-build.yml --ref main`, then
+  download artifacts from the run. Release stays for publish and
+  cross-platform verification.
+- First fast run: pending below.

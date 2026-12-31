@@ -1,0 +1,158 @@
+name: Fast build
+
+# Iteration builds: same Android release APK and Windows MSIX as Release,
+# with Gradle caching, minus browser extension and publishing. Use this
+# for UI/Android/Windows iteration; Release stays for publish and
+# cross-platform verification. Artifacts are never published from here.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fast-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android APK (none flavor, release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup_gradle
+        with:
+          cache: write
+          cache-group: android
+      - uses: ./.github/actions/setup_android_ndk
+      - name: "Setup Rust toolchain"
+        uses: ./.github/actions/setup_rust
+        with:
+          targets: "aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android"
+      - uses: ./.github/actions/prefetch_native
+        with:
+          profile: android
+      - name: "Prepare signing and env"
+        run: |
+          echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d | zcat > androidApp/keyvault-release.keystore
+          echo "${{ secrets.KEYSTORE_PROPS_B64 }}" | base64 -d | zcat > androidApp/keyvault-release.properties
+          echo "${{ secrets.GOOGLE_SERVICES }}" | base64 -d | zcat > androidApp/google-services.json
+          {
+            echo ""
+            echo "versionRef=$(git rev-parse --short HEAD)"
+            echo buildkonfig.flavor=release
+          } >> gradle.properties
+      - uses: ./.github/actions/build_android_licenses
+        with:
+          build-flavor: "None"
+      - name: "Build"
+        run: >-
+          ./gradlew
+          :androidApp:assembleNoneRelease
+          "-Pkeyvault.nativeCargo.cargoOffline=true"
+      - name: "Verify native bundle"
+        run: >-
+          python scripts/verify_native_bundle.py android
+          androidApp/build/outputs/apk/none/release/androidApp-none-release.apk
+      - name: "Upload APK artifact"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-apk
+          path: |
+            androidApp/build/outputs/apk/none/release/*.apk
+            androidApp/build/outputs/mapping/**/mapping.txt
+          retention-days: 14
+
+
+  windows:
+    name: Windows MSIX (${{ matrix.msix_arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            msix_arch: x64
+            native_arch: x86_64
+            rust_target: x86_64-pc-windows-msvc
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientId: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+      ORG_GRADLE_PROJECT_googleDriveDesktopClientSecret: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
+      ORG_GRADLE_PROJECT_googleDrivePickerApiKey: ${{ secrets.GOOGLE_DRIVE_PICKER_API_KEY }}
+      ORG_GRADLE_PROJECT_googleDrivePickerAppId: ${{ secrets.GOOGLE_DRIVE_PICKER_APP_ID }}
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          lfs: true
+          submodules: recursive
+          persist-credentials: false
+      - name: "Test Windows package layout"
+        run: >-
+          python -m unittest
+          scripts.test_verify_native_bundle.WindowsRuntimeTest
+          scripts.test_verify_native_bundle.MsixCliAliasTest
+          scripts.test_run_native_package_smoke.WindowsLauncherTest
+      - name: "Setup Gradle (x64)"
+        if: matrix.msix_arch == 'x64'
+        uses: ./.github/actions/setup_gradle
+        with:
+          cache: write
+          cache-group: desktop
+          java-version: |
+            11
+            21
+      - name: "Setup Rust toolchain"
+        uses: ./.github/actions/setup_rust
+        with:
+          targets: ${{ matrix.rust_target }}
+      - uses: ./.github/actions/prefetch_native
+        with:
+          profile: desktop
+      - uses: ./.github/actions/setup_protobuf
+      - uses: ./.github/actions/build_desktop_licenses
+      - name: "Setup build env"
+        shell: pwsh
+        run: |
+          Add-Content gradle.properties ""
+          Add-Content gradle.properties "versionRef=$(git rev-parse --short HEAD)"
+          Add-Content gradle.properties "buildkonfig.flavor=release"
+      - name: "Setup MSIX identity and sideload signing"
+        shell: pwsh
+        env:
+          STORE_IDENTITY_NAME: ${{ secrets.MSSTORE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ secrets.MSSTORE_PUBLISHER }}
+          PUBLISHER_DISPLAY_NAME: ${{ secrets.MSSTORE_PUBLISHER_DISPLAY_NAME }}
+          PFX_B64: ${{ secrets.MSIX_PFX_B64 }}
+          PFX_PASSWORD: ${{ secrets.MSIX_PFX_PASSWORD }}
+        run: |
+          $pfxPath = (Join-Path $env:RUNNER_TEMP "keyvault-msix.pfx").Replace('\', '/')
+          [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:PFX_B64))
+          Add-Content gradle.properties ""
+          Add-Content gradle.properties "msix_publisher_display_name=$env:PUBLISHER_DISPLAY_NAME"
+          Add-Content gradle.properties "msix_store_identity_name=$env:STORE_IDENTITY_NAME"
+          Add-Content gradle.properties "msix_store_publisher=$env:STORE_PUBLISHER"
+          Add-Content gradle.properties "msix_sideload_pfx_path=$pfxPath"
+          Add-Content gradle.properties "msix_sideload_pfx_password=$env:PFX_PASSWORD"
+      - name: "Build"
+        run: >-
+          ./gradlew
+          :desktopApp:packageReleaseMsix
+          "-Pkeyvault.nativeCargo.cargoOffline=true"
+      - name: "Unpack and verify final MSIX native bundles"
+        shell: pwsh
+        run: >-
+          ./scripts/verify_windows_msix.ps1
+          -Directory desktopApp/build/compose/binaries/main-release/msix
+          -Architecture ${{ matrix.native_arch }}
+      - name: "Upload MSIX artifact"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: windows-msix-${{ matrix.msix_arch }}
+          path: desktopApp/build/compose/binaries/main-release/msix/*.msix
+          retention-days: 14
+
