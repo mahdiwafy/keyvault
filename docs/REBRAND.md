@@ -55,6 +55,7 @@ Known pitfalls handled: crash on directory paths named like files (`.claude/skil
 - Any third-party brand logos (`ic_logo_bitwarden.png`, `ic_logo_keepass.png`, email-relay provider logos, `ic_logo_chromium/firefox/...`) — these are other products' marks, not Keyguard's.
 - `browserExtension/public/toolbar/*.png` state glyphs (generic glyph shapes).
 - `gradle/libs.versions.toml` dependency versions.
+- External JitPack artifact `com.github.AChep:bindin:1.4.0` (alias `achep-bindin`, `settings.gradle` `includeGroup 'com.github.AChep'`) — upstream author's published library; the token rewrite must NOT change these coordinates (only the comment URL may say `AChep/bindin`). Same rule for any future `com.github.AChep:*` or JitPack coordinate that actually exists upstream.
 
 Verify nothing else is left:
 
