@@ -69,9 +69,32 @@ vault where the local data will be stored" with an app-password field. Fixed:
   Existing installs/accounts are untouched (unlock flow unchanged).
 - [x] Brand: `keyvaultSpan()` appended "guard" — now "KeyVault" everywhere it is
   used (setup, search, two-pane, wear). Launcher app name was already KeyVault.
-- [ ] Verify on device after install; 2FA/SSO still handled by the existing
-  login flow after auto-submit. Translations of changed strings are stale
-  (base + en-US/en-GB updated).
+- [x] Verified on device (A51, 2026-12-31 22:05): it did NOT auto-bind.
+  Root cause, proven from code: `ManualAppScreenOnMain` queued
+  `NavigateToRoute(BitwardenLoginRoute)` on the `LocalNavigationController`
+  visible at `AppScreen` level. That is the root controller from
+  `BaseActivity`, whose handler only handles external intents
+  (browser/phone/share/...); `NavigateToRoute` fell through to the default
+  no-op controller (`NavigationController.kt`). The home router that owns
+  the main back stack is installed inside `HomeScreen`, below `AppScreen`,
+  so the intent never reached it and the user landed on an empty vault.
+  Lesson: queue navigation only from inside the router that owns the stack.
+- Owner then asked to remove the onboarding screen entirely and go straight
+  to the real login. Done: `SetupScreen`/`SetupRoute` deleted; a fresh
+  install (`VaultState.Create`) opens the real Bitwarden/Vaultwarden login
+  form directly (`FirstRunLoginRoute`). Submitting it runs
+  `FirstRunAddAccount`, which stashes the entered sign-in and creates the
+  local vault transparently with the same master password (accounts are
+  stored encrypted under the local master key, so the vault must exist
+  before the account can be saved; the real `AddAccount` is session-scoped).
+  `HomeScreen` then consumes `PendingFirstLogin` from inside the home
+  router and opens the real login prefilled with `autoSubmit=true`, which
+  binds the account (2FA handled there; SSO is hidden on the first-run form
+  because it needs a router, and stays available in add-account).
+  A failed vault creation clears the stash and the login form shows the
+  error. Existing installs/accounts untouched. `SetupState`/
+  `SetupStateProducer` remain only for the Wear create-vault flow.
+  `FirstRunAddAccountTest` covers stash-on-submit and clear-on-failure.
 - Build verification: run 52965473497 (publish=false) success — Android APK, Windows MSIX, browser extension green, publish skipped. Commits b0583e74 (first-run sign-in + brand) and 3cf78700 (combine arity fix; first run 52961815247 failed compile on that and was cancelled).
 
 ## Phase 2 — code removal (next, concrete steps)

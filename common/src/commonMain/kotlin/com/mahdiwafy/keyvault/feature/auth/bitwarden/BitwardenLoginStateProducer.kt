@@ -27,19 +27,28 @@ import org.koin.compose.currentKoinScope
 
 private const val DEFAULT_SCREEN_KEY = "bitwardenlogin"
 
+/** Session-scoped dependencies replaced before a vault session exists (first run). */
+class BitwardenLoginOverrides(
+    val addAccount: AddAccount,
+    val requestEmailTfa: RequestEmailTfa,
+    val mutualTlsService: MutualTlsService,
+)
+
 @Composable
 fun produceBitwardenLoginScreenState(
     args: BitwardenLoginRoute.Args,
     screenKey: String = DEFAULT_SCREEN_KEY,
+    overrides: BitwardenLoginOverrides? = null,
 ): Loadable<LoginState> = with(currentKoinScope()) {
     produceBitwardenLoginScreenState(
-        addAccount = get(),
-        requestEmailTfa = get(),
-        isSsoAvailable = true,
+        addAccount = overrides?.addAccount ?: get(),
+        requestEmailTfa = overrides?.requestEmailTfa ?: get(),
+        // SSO needs a navigation router, which only exists inside the vault.
+        isSsoAvailable = overrides == null,
         cipherUnsecureUrlCheck = get(),
         dateFormatter = get(),
         fileService = get(),
-        mutualTlsService = get(),
+        mutualTlsService = overrides?.mutualTlsService ?: get(),
         confirmationRouteFactory = get(),
         discoverBitwardenServer = get(),
         args = args,

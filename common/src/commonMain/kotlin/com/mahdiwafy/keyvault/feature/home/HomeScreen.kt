@@ -89,6 +89,7 @@ import com.mahdiwafy.keyvault.common.usecase.GetNavLabel
 import com.mahdiwafy.keyvault.common.usecase.GetWatchtowerUnreadCount
 import com.mahdiwafy.keyvault.common.usecase.PutAllowScreenshots
 import com.mahdiwafy.keyvault.common.util.flow.combineToList
+import com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginRoute
 import com.mahdiwafy.keyvault.feature.home.navigation.HomeNavigationItem
 import com.mahdiwafy.keyvault.feature.home.navigation.STACK_ID_GENERATOR
 import com.mahdiwafy.keyvault.feature.home.navigation.STACK_ID_VAULT
@@ -97,8 +98,9 @@ import com.mahdiwafy.keyvault.feature.home.navigation.homeGeneratorRoute
 import com.mahdiwafy.keyvault.feature.home.navigation.homeVaultRoute
 import com.mahdiwafy.keyvault.feature.home.navigation.resolveHomeNavigationItems
 import com.mahdiwafy.keyvault.feature.home.navigation.splitHomeNavigationItemsByMinSize
-import com.mahdiwafy.keyvault.feature.localization.textResource
 import com.mahdiwafy.keyvault.feature.home.vault.screen.VaultShareResumeEffect
+import com.mahdiwafy.keyvault.feature.keyvault.setup.PendingFirstLogin
+import com.mahdiwafy.keyvault.feature.localization.textResource
 import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationBackGesture
 import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationController
 import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationNodeVisualStack
@@ -108,6 +110,7 @@ import com.mahdiwafy.keyvault.feature.navigation.NavigationEntry
 import com.mahdiwafy.keyvault.feature.navigation.NavigationIntent
 import com.mahdiwafy.keyvault.feature.navigation.NavigationNode
 import com.mahdiwafy.keyvault.feature.navigation.NavigationRouter
+import com.mahdiwafy.keyvault.feature.navigation.registerRouteResultReceiver
 import com.mahdiwafy.keyvault.feature.sync.SyncStatusPill
 import com.mahdiwafy.keyvault.feature.sync.SyncStatusRailBadge
 import com.mahdiwafy.keyvault.feature.sync.rememberSyncStatusState
@@ -196,6 +199,27 @@ fun HomeScreen(
         // The tab of the default route switches to the initial stack.
         initialStackId = defaultStackId,
     ) { backStack ->
+        // First run: the login form was already submitted once to create
+        // the local vault; continue into the real login (prefilled,
+        // auto-submitted) to bind the account. This must be queued from
+        // inside the home router: queued from AppScreen it reaches only
+        // the root controller, which drops NavigateToRoute.
+        val homeController = LocalNavigationController.current
+        LaunchedEffect(Unit) {
+            val pending = PendingFirstLogin.consume()
+            if (pending != null) {
+                val route = registerRouteResultReceiver(
+                    BitwardenLoginRoute(pending),
+                ) {
+                    homeController.queue(
+                        NavigationIntent.Pop,
+                    )
+                }
+                homeController.queue(
+                    NavigationIntent.NavigateToRoute(route),
+                )
+            }
+        }
         if (navBarVisible) VaultShareResumeEffect(deeplinkService, backStack.lastOrNull()?.route)
         HomeScreenContent(
             backStack = backStack,

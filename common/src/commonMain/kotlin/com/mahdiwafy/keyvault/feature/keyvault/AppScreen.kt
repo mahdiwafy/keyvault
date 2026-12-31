@@ -28,16 +28,11 @@ import com.mahdiwafy.keyvault.common.model.VaultState
 import com.mahdiwafy.keyvault.common.usecase.UnlockUseCase
 import com.mahdiwafy.keyvault.di.VaultSessionContent
 import com.mahdiwafy.keyvault.feature.keyvault.main.MainRoute
-import com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginRoute
-import com.mahdiwafy.keyvault.feature.keyvault.setup.PendingFirstLogin
-import com.mahdiwafy.keyvault.feature.keyvault.setup.SetupRoute
+import com.mahdiwafy.keyvault.feature.keyvault.setup.FirstRunLoginRoute
 import com.mahdiwafy.keyvault.feature.keyvault.unlock.UnlockRoute
 import com.mahdiwafy.keyvault.feature.loading.LoadingScreen
 import com.mahdiwafy.keyvault.feature.localization.TextHolder
-import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationController
 import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationHost
-import com.mahdiwafy.keyvault.feature.navigation.NavigationIntent
-import com.mahdiwafy.keyvault.feature.navigation.registerRouteResultReceiver
 import com.mahdiwafy.keyvault.feature.navigation.LocalNavigationStore
 import com.mahdiwafy.keyvault.feature.navigation.NavigationNode
 import com.mahdiwafy.keyvault.platform.leIme
@@ -101,14 +96,16 @@ fun AppScreen() {
 fun ManualAppScreenOnCreate(
     state: VaultState.Create,
 ) {
+    // No onboarding: a fresh install opens the real Bitwarden/Vaultwarden
+    // login form directly; submitting it creates the local vault
+    // transparently and binds the account (see FirstRunLoginRoute).
     val route = remember(state) {
-        SetupRoute(
+        FirstRunLoginRoute(
             createVaultWithMasterPassword = state.createWithMasterPassword,
-            createVaultWithMasterPasswordAndBiometric = state.createWithMasterPasswordAndBiometric,
         )
     }
     NavigationNode(
-        id = "setup",
+        id = "first-run-login",
         route = route,
     )
 }
@@ -147,18 +144,6 @@ fun ManualAppScreenOnLoading() {
 fun ManualAppScreenOnMain(
     state: VaultState.Main,
 ) {
-    // First-run sign-in: the local vault was just created from the
-    // Bitwarden/Vaultwarden form, so continue straight into login.
-    val controller = LocalNavigationController.current
-    LaunchedEffect(state.session.id) {
-        val pending = PendingFirstLogin.consume()
-        if (pending != null) {
-            val route = registerRouteResultReceiver(BitwardenLoginRoute(pending)) {
-                controller.queue(NavigationIntent.Pop)
-            }
-            controller.queue(NavigationIntent.NavigateToRoute(route))
-        }
-    }
     // Provide the active vault dependencies to all of the
     // sub screens of this composable.
     VaultSessionContent(state.session) {

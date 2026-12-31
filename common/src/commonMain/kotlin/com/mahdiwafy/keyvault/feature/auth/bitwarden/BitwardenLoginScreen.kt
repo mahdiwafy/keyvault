@@ -105,9 +105,11 @@ import kotlin.collections.firstOrNull
 fun BitwardenLoginScreen(
     transmitter: RouteResultTransmitter<Unit>,
     args: BitwardenLoginRoute.Args,
+    overrides: BitwardenLoginOverrides? = null,
 ) {
     val state = produceBitwardenLoginScreenState(
         args = args,
+        overrides = overrides,
     )
     state.fold(
         ifLoading = {
@@ -132,7 +134,7 @@ fun BitwardenLoginScreen(
     val controller by rememberUpdatedState(LocalNavigationController.current)
     val bitwardenLoginTwofaRouteFactory = currentKoinScope().get<BitwardenLoginTwofaRouteFactory>()
     com.mahdiwafy.keyvault.feature.editor.ui.EditorDialog(state.editor)
-    // First-run sign-in was already entered on the setup screen:
+    // The sign-in was already entered (first run):
     // submit it once as soon as the form is ready.
     var autoSubmitted by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state.onLoginClick, autoSubmitted) {
