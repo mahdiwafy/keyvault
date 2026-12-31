@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> görünür dosya</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> görünür dosya</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> dosya</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> dosya</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> hesap</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> hesap</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> sızıntı kaydı</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> sızıntı kaydı</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ögede kullanılıyor</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ögede kullanılıyor</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> kelime</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> kelime</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> karakter</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> karakter</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> sonuç</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> sonuç</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> saniye</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> saniye</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> dakika</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> dakika</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> saat</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> saat</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> gün</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> gün</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> hafta</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> hafta</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> ay</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ay</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> geçiş anahtarı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> geçiş anahtarı</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> tek kullanımlık şifre</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tek kullanımlık şifre</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH anahtarı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH anahtarı</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH sertifikası</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH sertifikası</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG anahtarı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG anahtarı</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> desteklenmeyen ortam</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> desteklenmeyen ortam</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> dosya eki</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> dosya eki</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> öğe simgesi</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> öğe simgesi</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> eski parola kaydı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> eski parola kaydı</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ortamdaki öğe başvurusu</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ortamlardaki öğe başvurusu</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="one">Aktarılamayan öğe başvuruları içeren <xliff:g id="number" example="1">%1$d</xliff:g> ortam</item>
+        <item quantity="other">Aktarılamayan öğe başvuruları içeren <xliff:g id="number">%1$d</xliff:g> ortam</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> arşivlenmiş öge</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> arşivlenmiş öge</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> öğe</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> öğe</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> giriş, kasanızdaki hiçbir anahtar şifresini çözemiyor</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> giriş, kasanızdaki hiçbir anahtar şifrelerini çözemiyor</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> öge</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> öge</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> tanınmayan dışa aktarma dosyası</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tanınmayan dışa aktarma dosyası</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hatalı biçimlendirilmiş CSV kaydı. İçe aktarma eksik olabilir.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hatalı biçimlendirilmiş CSV kaydı. İçe aktarma eksik olabilir.</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hesap</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hesap</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="one">Gelen veride <xliff:g id="number" example="1">%1$d</xliff:g> hesap bulundu; içindeki tüm kayıtlar bu hesaba aktarılacak.</item>
+        <item quantity="other">Gelen veride <xliff:g id="number">%1$d</xliff:g> hesap bulundu; bu hesaplardaki tüm kayıtlar bu hesaba aktarılacak.</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> klasör</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> klasör</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> giriş kaydı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> giriş kaydı</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> geçiş anahtarı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> geçiş anahtarı</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> tek kullanımlık parola</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tek kullanımlık parola</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> kart</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> kart</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> kimlik</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> kimlik</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> banka hesabı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> banka hesabı</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> sürücü belgesi</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> sürücü belgesi</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> pasaport</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> pasaport</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> not</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> not</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH anahtarı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH anahtarı</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG anahtarı</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG anahtarı</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ortam</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ortam</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> desteklenmeyen kimlik bilgisi</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> desteklenmeyen kimlik bilgisi</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> yinelenen kimlik bilgisi</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> yinelenen kimlik bilgisi</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> klasör</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> klasör</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="one">ve <xliff:g id="number" example="1">%1$d</xliff:g> tane daha</item>
+        <item quantity="other">ve <xliff:g id="number">%1$d</xliff:g> tane daha</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> öğe, türü bu kasada desteklenmediği için atlandı.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> öğe, türleri bu kasada desteklenmediği için atlandı.</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> öğe hesaba eklendi.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> öğe hesaba eklendi.</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> yıl</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> yıl</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> adres için doğrulama e-postası istendi</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> adres için doğrulama e-postası istendi</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> öğe</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> öğe</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ek</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ek</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="one">%1$d anlık görüntüyü sakla</item>
+        <item quantity="other">%1$d anlık görüntüyü sakla</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="one"><xliff:g id="length" example="1">%1$d</xliff:g> karakter uzunluğunda onaltılık (hex) HIBP API anahtarı girin</item>
+        <item quantity="other"><xliff:g id="length" example="32">%1$d</xliff:g> karakter uzunluğunda onaltılık (hex) HIBP API anahtarı girin</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="one">Banka kartı PIN'leri gibi en fazla <xliff:g id="length" example="1">%1$d</xliff:g> haneli parolaları zayıf ve açığa çıkmış parola denetimlerine dahil et</item>
+        <item quantity="other">Banka kartı PIN'leri gibi en fazla <xliff:g id="length" example="12">%1$d</xliff:g> haneli parolaları zayıf ve açığa çıkmış parola denetimlerine dahil et</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="one">Çöp Kutusunda <xliff:g id="days" example="1">%1$d</xliff:g> günden uzun süre kalan ögeler otomatik olarak silinecektir.</item>
+        <item quantity="other">Çöp Kutusunda <xliff:g id="days" example="30">%1$d</xliff:g> günden uzun süre kalan ögeler otomatik olarak silinecektir.</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="one"><xliff:g id="seconds" example="1">%1$d</xliff:g> saniye içinde geçerliliğini yitirecek</item>
+        <item quantity="other"><xliff:g id="seconds" example="30">%1$d</xliff:g> saniye içinde geçerliliğini yitirecek</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="one"><xliff:g id="minutes" example="1">%1$d</xliff:g> dakika içinde geçerliliğini yitirecek</item>
+        <item quantity="other"><xliff:g id="minutes" example="5">%1$d</xliff:g> dakika içinde geçerliliğini yitirecek</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> etkin kullanıcı kimliği</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> etkin kullanıcı kimliği</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="one">Değiştirilecek <xliff:g id="number" example="1">%1$d</xliff:g> dosya</item>
+        <item quantity="other">Değiştirilecek <xliff:g id="number" example="2">%1$d</xliff:g> dosya</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> öğe</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> öğe</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> sertifika okunamadı</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> sertifika okunamadı</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ek blok gösterilmiyor</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ek blok gösterilmiyor</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> özellik</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> özellik</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> öğe</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> öğe</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ana makine sabitlendi</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ana makine sabitlendi</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> yer imi atlandı: URL'si geçersiz veya aracı anahtarını sunmuyor</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> yer imi atlandı: URL'leri geçersiz veya aracı anahtarlarını sunmuyor</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="one"><xliff:g id="total" example="1">%2$d</xliff:g> cihazdan <xliff:g id="count" example="1">%1$d</xliff:g> tanesi güncel</item>
+        <item quantity="other"><xliff:g id="total" example="2">%2$d</xliff:g> cihazdan <xliff:g id="count" example="1">%1$d</xliff:g> tanesi güncel</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="one">Aktarma depolaması <xliff:g id="count" example="1">%1$d</xliff:g> cihazda kapalı</item>
+        <item quantity="other">Aktarma depolaması <xliff:g id="count" example="2">%1$d</xliff:g> cihazda kapalı</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> yineleme</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> yineleme</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> şerit</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> şerit</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="one">Bu cihaz artık bağlı cihaz ekleyemez, kaldıramaz veya bağlantısını kesemez.</item>
+        <item quantity="other">Bu cihaz artık <xliff:g id="count" example="2">%1$d</xliff:g> grupta bağlı cihaz ekleyemez, kaldıramaz veya bağlantısını kesemez.</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> hesap dikkat gerektiriyor. Güncellemek için “<xliff:g id="section" example="Key protection">%2$s</xliff:g>” bölümünü açın.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> hesap dikkat gerektiriyor. Güncellemek için “<xliff:g id="section" example="Key protection">%2$s</xliff:g>” bölümünü açın.</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> dakika boyunca isteklere izin ver</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> dakika boyunca isteklere izin ver</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> giriş kaydı seçildi</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> giriş kaydı seçildi</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> alan</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> alan</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ek</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ek</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="one">İlk <xliff:g id="count" example="1">%1$d</xliff:g> giriş kaydı gösteriliyor. Geri kalanını görmek için Keyguard’ı açın.</item>
+        <item quantity="other">İlk <xliff:g id="count" example="50">%1$d</xliff:g> giriş kaydı gösteriliyor. Geri kalanını görmek için Keyguard’ı açın.</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="one">İlk <xliff:g id="count" example="1">%1$d</xliff:g> giriş kaydı gösteriliyor. Aramayı daraltmak için daha fazla yazın.</item>
+        <item quantity="other">İlk <xliff:g id="count" example="20">%1$d</xliff:g> giriş kaydı gösteriliyor. Aramayı daraltmak için daha fazla yazın.</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="one">Keyguard masaüstü uygulamasında Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="1">%1$d</xliff:g> dakika içinde burada eşleştirin.</item>
+        <item quantity="other">Keyguard masaüstü uygulamasında Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="5">%1$d</xliff:g> dakika içinde burada eşleştirin.</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="one">Keyguard’ın kilidini açın ve Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="1">%1$d</xliff:g> dakika içinde burada Doğrula seçeneğini seçin.</item>
+        <item quantity="other">Keyguard’ın kilidini açın ve Ayarlar → Otomatik Doldurma → Tarayıcı uzantısı bölümünde WebSocket ile eşleştir seçeneğini seçin. Ardından <xliff:g id="count" example="5">%1$d</xliff:g> dakika içinde burada Doğrula seçeneğini seçin.</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> eşleştirilmiş tarayıcı</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> eşleştirilmiş tarayıcı</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bağlı</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> bağlı</item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="one">WebSocket ile eşleştirmeye <xliff:g id="count" example="1">%1$d</xliff:g> dakika izin verir</item>
+        <item quantity="other">WebSocket ile eşleştirmeye <xliff:g id="count" example="5">%1$d</xliff:g> dakika izin verir</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> dosya kontrol edildi</item>
+        <item quantity="other"><xliff:g id="count" example="1200">%1$d</xliff:g> dosya kontrol edildi</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> değişken</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> değişken</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> dosya atlandı</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> dosya atlandı</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="one">Taramadan sonra değişen <xliff:g id="count" example="1">%1$d</xliff:g> dosya atlandı</item>
+        <item quantity="other">Taramadan sonra değişen <xliff:g id="count" example="2">%1$d</xliff:g> dosya atlandı</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> sorun giderilmeli</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> sorun giderilmeli</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> hesap güncelleniyor</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> hesap güncelleniyor</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> değişiklik yüklenmeyi bekliyor</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> değişiklik yüklenmeyi bekliyor</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> öğe eşitlenemedi</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> öğe eşitlenemedi</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> klasör eşitlenemedi</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> klasör eşitlenemedi</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> Paylaşım eşitlenemedi</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> Paylaşım eşitlenemedi</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="one"><xliff:g id="scanned" example="1">%1$d</xliff:g> / <xliff:g id="total" example="1">%2$d</xliff:g> QR kodu tarandı</item>
+        <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g> QR kodu tarandı</item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hesap atlandı: Keyguard kodlarını üretemiyor.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hesap atlandı: Keyguard kodlarını üretemiyor.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> yeni öğe oluştur.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> yeni öğe oluştur.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="one">Mevcut <xliff:g id="number" example="1">%1$d</xliff:g> öğeye tek kullanımlık parola ekle.</item>
+        <item quantity="other">Mevcut <xliff:g id="number">%1$d</xliff:g> öğeye tek kullanımlık parola ekle.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="one">Mevcut <xliff:g id="number" example="1">%1$d</xliff:g> tek kullanımlık parolayı değiştir.</item>
+        <item quantity="other">Mevcut <xliff:g id="number">%1$d</xliff:g> tek kullanımlık parolayı değiştir.</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> tek kullanımlık parola içe aktarıldı.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tek kullanımlık parola içe aktarıldı.</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> koleksiyon</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> koleksiyon</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> kişinin erişimi var</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> kişinin erişimi var</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> öğe silinecek.</item>
+        <item quantity="other"><xliff:g id="count" example="8">%1$d</xliff:g> öğe silinecek.</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="one">Çöp kutusundaki <xliff:g id="trashed" example="1">%2$d</xliff:g> öğe dahil <xliff:g id="count" example="1">%1$d</xliff:g> öğe silinecek.</item>
+        <item quantity="other">Çöp kutusundaki <xliff:g id="trashed" example="2">%2$d</xliff:g> öğe dahil <xliff:g id="count" example="10">%1$d</xliff:g> öğe silinecek.</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="one">Çöp kutusundaki <xliff:g id="count" example="1">%1$d</xliff:g> öğe silinecek.</item>
+        <item quantity="other">Çöp kutusundaki <xliff:g id="count" example="2">%1$d</xliff:g> öğe silinecek.</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item</item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> kişi</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> kişi</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> cihaz</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> cihaz</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="one"><xliff:g id="total" example="1">%2$d</xliff:g> cihazdan <xliff:g id="connected" example="1">%1$d</xliff:g> tanesi bağlı</item>
+        <item quantity="other"><xliff:g id="total" example="2">%2$d</xliff:g> cihazdan <xliff:g id="connected" example="1">%1$d</xliff:g> tanesi bağlı</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="one">Şu anda <xliff:g id="count" example="1">%1$d</xliff:g> cihaz bağlı</item>
+        <item quantity="other">Şu anda <xliff:g id="count" example="2">%1$d</xliff:g> cihaz bağlı</item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> değişikliğin değerleri hiç ulaşmadı.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> değişikliğin değerleri hiç ulaşmadı.</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="one"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> ve <xliff:g id="count" example="1">%2$d</xliff:g> tane daha</item>
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> ve <xliff:g id="count" example="2">%2$d</xliff:g> tane daha</item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="one"><xliff:g id="peer" example="Pixel 9">%2$s</xliff:g> için <xliff:g id="count" example="1">%1$d</xliff:g> değişiklik bekliyor</item>
+        <item quantity="other"><xliff:g id="peer" example="Pixel 9">%2$s</xliff:g> için <xliff:g id="count" example="12">%1$d</xliff:g> değişiklik bekliyor</item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> cihaz için bekleyen değişiklikler</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> cihaz için bekleyen değişiklikler</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> değişiklik</item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> değişiklik</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ileti alındı</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ileti alındı</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ileti reddedildi</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ileti reddedildi</item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ileti daha yeni bir sürüm için bırakıldı</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ileti daha yeni bir sürüm için bırakıldı</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> dosya yalnızca diğer cihazlarda</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> dosya yalnızca diğer cihazlarda</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> tanesi yalnızca diğer cihazlarda</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> tanesi yalnızca diğer cihazlarda</item>
+    </plurals>
+</resources>

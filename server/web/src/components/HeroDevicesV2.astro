@@ -1,0 +1,491 @@
+---
+import { PLATFORMS } from '../consts';
+import { PLATFORM_VISUALS } from '../platformVisuals';
+import InstallOptions from './download/InstallOptions.astro';
+import PlatformDevice from './download/PlatformDevice.astro';
+import PlatformLabel from './download/PlatformLabel.astro';
+
+// The indicator clips a second copy of the tabs to the moving pill.
+const tabClass =
+  'flex flex-auto items-center justify-center gap-2 rounded-full px-1 py-2.5 text-[0.8125rem]/5 font-medium whitespace-nowrap max-[360px]:px-0.5 max-[360px]:text-xs/5 md:flex-none md:px-4 md:text-sm';
+---
+
+<div data-hero-devices-v2 class="mx-auto mt-8 w-full max-w-6xl sm:mt-10">
+  <div class="flex justify-center px-4 max-[360px]:px-2 sm:px-6">
+    <div data-keystream-quiet class="device-tabs grid w-full max-w-md md:w-max md:max-w-none">
+      <div role="tablist" aria-label="Platforms" class="relative col-start-1 row-start-1 flex md:gap-1">
+        {PLATFORMS.map((platform, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`hero-tab-${platform.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`hero-install-${platform.id}`}
+            tabindex={i === 0 ? 0 : -1}
+            data-device-tab={platform.id}
+            class:list={[
+              tabClass,
+              'cursor-pointer text-on-surface-variant transition-colors hover:bg-on-surface/5 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+            ]}
+          >
+            <PlatformLabel platform={platform} />
+          </button>
+        ))}
+      </div>
+      <div
+        aria-hidden="true"
+        data-device-highlight
+        class="device-highlight pointer-events-none col-start-1 row-start-1 flex text-on-primary md:gap-1"
+      >
+        {PLATFORMS.map((platform) => (
+          <span class={tabClass}><PlatformLabel platform={platform} /></span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="device-stage mt-2 items-center md:grid md:grid-cols-[1.24fr_1fr] md:gap-8 md:px-6 lg:gap-12">
+    <div
+      data-device-scroller
+      class="device-scroller no-scrollbar relative flex min-w-0 snap-x snap-mandatory items-center overflow-x-auto py-8 md:py-10"
+    >
+      {PLATFORMS.map((platform, i) => (
+        <div
+          data-device-slide={platform.id}
+          data-active={i === 0 ? 'true' : undefined}
+          aria-hidden={i !== 0 ? 'true' : 'false'}
+          class:list={[
+            'device-slide shrink-0 snap-center max-md:first:ml-[11%] max-md:last:mr-[11%] md:w-full',
+            platform.id === 'wear-os' ? 'max-md:w-28 sm:max-md:w-40' : 'max-md:w-[78%]',
+          ]}
+        >
+          <div class="device-pose">
+            <PlatformDevice platform={platform} hero />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div data-keystream-quiet class="mx-auto w-full min-w-0 max-w-lg px-5 pb-6 md:px-0 md:py-6 lg:pr-6">
+      {PLATFORMS.map((platform, i) => (
+        <div
+          id={`hero-install-${platform.id}`}
+          role="tabpanel"
+          aria-labelledby={`hero-tab-${platform.id}`}
+          style={{ '--platform-accent': PLATFORM_VISUALS[platform.id].accent }}
+          hidden={i !== 0}
+        >
+          <InstallOptions platform={platform} compact />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* The script writes these on every scroll frame. Registered as
+     non-inherited so an update restyles the pose alone, not its subtree. */
+  @property --d {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+  }
+  @property --a {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+  }
+
+  /* Dimmed dark devices blend into a dark page but smear on a light one,
+     so the light theme dims less. */
+  [data-hero-devices-v2] {
+    --device-dim: 0.22;
+  }
+  :global(.dark) [data-hero-devices-v2] {
+    --device-dim: 0.5;
+  }
+
+  /* Tab indicator: the highlighted copy, clipped to a pill by the script.
+     Hidden until then. */
+  .device-highlight {
+    clip-path: inset(0 100% 0 0);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--primary), white 16%),
+      var(--primary)
+    );
+  }
+
+  /* The slide itself stays untransformed, because browsers place snap
+     points by the transformed box; its child takes the pose. */
+  .device-slide {
+    perspective: 1800px;
+    cursor: pointer;
+  }
+  .device-slide[data-active] {
+    cursor: auto;
+  }
+
+  /* Devices away from the center (|--d| → 1) turn toward it, shrink, and
+     power down their screens. --d is the signed distance in slides. The
+     centered device also leans toward a mouse pointer through `rotate`,
+     which eases on its own while `transform` tracks the scroll. */
+  .device-pose {
+    --d: 1;
+    --a: 1;
+    transform: rotateY(calc(var(--d) * -18deg)) scale(calc(1 - var(--a) * 0.16));
+    rotate: var(--tilt, none);
+    filter: brightness(calc(1 - var(--a) * var(--device-dim)))
+      saturate(calc(1 - var(--a) * 0.6));
+    transition: rotate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform, filter;
+  }
+  .device-slide[data-active] .device-pose {
+    --d: 0;
+    --a: 0;
+  }
+
+  @media (min-width: 48rem) {
+    :global(html:not(.dark)) .device-stage {
+      background: radial-gradient(ellipse closest-side at 26% 50%, var(--primary-container), transparent);
+    }
+  }
+
+  /* Let the edges of the tilted laptops peek into the mobile viewport.
+     The watch has a narrower bezel and needs no overlap. */
+  @media (width < 48rem) {
+    .device-slide + .device-slide {
+      margin-left: -8%;
+    }
+    .device-slide + [data-device-slide="wear-os"],
+    [data-device-slide="wear-os"] + .device-slide {
+      margin-left: 2%;
+    }
+  }
+
+  @media (scripting: none) {
+    .device-tabs, [role="tabpanel"] {
+      display: none;
+    }
+    .device-stage {
+      display: block;
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+  }
+
+  .device-scroller[data-animating] {
+    scroll-snap-type: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* On the layers, not the bar: the keystream reads the bar's position
+       once, before the entrance ends. */
+    .device-tabs > * {
+      animation: device-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .device-stage {
+      animation: device-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+    [role="tabpanel"] {
+      animation: install-rise 220ms ease-out;
+    }
+    /* A light band sweeps across the screen as a device settles in the center. */
+    .device-slide[data-active] :global(.device-glare)::before {
+      animation: device-glare 1.3s cubic-bezier(0.45, 0, 0.2, 1) 0.1s both;
+    }
+  }
+
+  @keyframes install-rise {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  @keyframes device-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+  @keyframes device-glare {
+    to {
+      transform: translateX(380%) skewX(-20deg);
+    }
+  }
+</style>
+
+<script>
+  import { devicePlatform, setupCopy } from '../lib/downloadDialog';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+  function init(root: HTMLElement) {
+    const scroller = root.querySelector<HTMLElement>('[data-device-scroller]');
+    const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+    const highlight = root.querySelector<HTMLElement>('[data-device-highlight]');
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-device-tab]'));
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-device-slide]'));
+    const poses = slides.map((s) => s.firstElementChild as HTMLElement);
+    const n = slides.length;
+    if (!scroller || !tablist || !highlight || n < 2 || tabs.length !== n || panels.length !== n) return;
+    root.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach(setupCopy);
+
+    // Layout, measured up front and on resize so a scroll frame never forces
+    // a reflow. offsetLeft is a pre-transform value relative to the scroller
+    // (its offsetParent), so slide centers are in scroll coordinates.
+    let measuredWidth = 0;
+    let centers: number[] = [];
+    let tabL: number[] = [];
+    let tabR: number[] = [];
+    let tabTop = 0;
+    let tabBottom = 0;
+    let barW = 0;
+    let barH = 0;
+    let radius = 0;
+
+    const measure = () => {
+      measuredWidth = scroller.clientWidth;
+      centers = slides.map((s) => s.offsetLeft + s.offsetWidth / 2);
+      const bar = tablist.getBoundingClientRect();
+      const rects = tabs.map((t) => t.getBoundingClientRect());
+      tabL = rects.map((r) => r.left - bar.left);
+      tabR = rects.map((r) => r.right - bar.left);
+      tabTop = rects[0].top - bar.top;
+      tabBottom = rects[0].bottom - bar.top;
+      barW = bar.width;
+      barH = bar.height;
+      radius = parseFloat(getComputedStyle(tabs[0]).borderTopLeftRadius) || 0;
+    };
+
+    // Fractional scroll position in slides: 2.5 is halfway between the third
+    // and the fourth device.
+    const position = () => {
+      // Browsers can snap to a new scroll offset before the resize observer
+      // measures the new layout. Keep the current tab until then.
+      if (scroller.clientWidth !== measuredWidth) return selected;
+      const c = scroller.scrollLeft + measuredWidth / 2;
+      for (let i = 0; i < n - 1; i++) {
+        if (c < centers[i + 1]) return clamp(i + (c - centers[i]) / (centers[i + 1] - centers[i]), 0, n - 1);
+      }
+      return n - 1;
+    };
+
+    let selected = 0; // the tab marked as selected
+    let active = 0; // the device settled in the center
+    let programmatic = false; // a tab-driven scroll is in flight
+
+    const setSelected = (k: number) => {
+      if (k === selected) return;
+      selected = k;
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(j === k));
+        t.tabIndex = j === k ? 0 : -1;
+        panels[j].hidden = j !== k;
+        slides[j].setAttribute('aria-hidden', String(j !== k));
+      });
+    };
+
+    const resetTilt = () => {
+      for (const pose of poses) pose.style.removeProperty('--tilt');
+    };
+
+    const setActive = (k: number) => {
+      if (k === active) return;
+      active = k;
+      slides.forEach((s, j) => s.toggleAttribute('data-active', j === k));
+      resetTilt();
+    };
+
+    // Everything visual is a pure function of the scroll position, so swipes,
+    // trackpads, and tab clicks all animate the same way.
+    const render = () => {
+      const p = position();
+      const i = Math.min(Math.floor(p), n - 2);
+      const f = p - i;
+
+      poses.forEach((pose, k) => {
+        const d = clamp(k - p, -1, 1);
+        pose.style.setProperty('--d', d.toFixed(4));
+        pose.style.setProperty('--a', Math.abs(d).toFixed(4));
+      });
+
+      // The indicator crawls between tabs: its leading edge sets off first
+      // and the trailing edge catches up, in either direction.
+      const right = lerp(tabR[i], tabR[i + 1], smoothstep(clamp(f / 0.65, 0, 1)));
+      const left = lerp(tabL[i], tabL[i + 1], smoothstep(clamp((f - 0.35) / 0.65, 0, 1)));
+      highlight.style.clipPath = `inset(${tabTop}px ${barW - right}px ${barH - tabBottom}px ${left}px round ${radius}px)`;
+
+      if (!programmatic) setSelected(Math.round(p));
+    };
+
+    let anim = 0;
+
+    const settle = () => {
+      if (anim) return;
+      programmatic = false;
+      const k = Math.round(position());
+      setSelected(k);
+      setActive(k);
+    };
+
+    const offsetOf = (k: number) =>
+      clamp(centers[k] - scroller.clientWidth / 2, 0, scroller.scrollWidth - scroller.clientWidth);
+
+    const stopAnimation = () => {
+      cancelAnimationFrame(anim);
+      anim = 0;
+      delete scroller.dataset.animating;
+    };
+
+    // Tab-driven scrolls run on our own curve: native smooth scrolling varies
+    // per browser and is too quick to follow the indicator. Snapping pauses
+    // meanwhile, since browsers re-snap after every programmatic scroll.
+    const animateTo = (left: number) => {
+      stopAnimation();
+      const from = scroller.scrollLeft;
+      const distance = left - from;
+      const duration = clamp(450 + Math.abs(distance) * 0.2, 550, 1000);
+      const start = performance.now();
+      scroller.dataset.animating = '';
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        scroller.scrollLeft = from + distance * (1 - (1 - t) ** 4);
+        render();
+        if (t < 1) {
+          anim = requestAnimationFrame(step);
+        } else {
+          stopAnimation();
+          settle();
+        }
+      };
+      anim = requestAnimationFrame(step);
+    };
+
+    const select = (k: number, instant = reduceMotion.matches) => {
+      setSelected(k);
+      const left = offsetOf(k);
+      if (Math.abs(left - scroller.scrollLeft) < 1) {
+        stopAnimation();
+        settle();
+        return;
+      }
+      programmatic = true;
+      if (instant) {
+        stopAnimation();
+        scroller.scrollTo({ left, behavior: 'instant' });
+      } else {
+        animateTo(left);
+      }
+    };
+
+    let frame = 0;
+    let settleTimer = 0;
+    scroller.addEventListener(
+      'scroll',
+      () => {
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            render();
+          });
+        // `scrollend` is not everywhere yet; a quiet period counts as one.
+        clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(settle, 150);
+      },
+      { passive: true },
+    );
+    scroller.addEventListener('scrollend', () => {
+      clearTimeout(settleTimer);
+      settle();
+    });
+
+    // A touch, drag or sideways wheel takes over from a running animation.
+    const interrupt = () => {
+      if (!anim) return;
+      stopAnimation();
+      programmatic = false;
+    };
+    scroller.addEventListener('pointerdown', interrupt, { passive: true });
+    scroller.addEventListener(
+      'wheel',
+      (e: WheelEvent) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) interrupt();
+      },
+      { passive: true },
+    );
+
+    tabs.forEach((tab, k) => tab.addEventListener('click', () => select(k)));
+    slides.forEach((slide, k) => slide.addEventListener('click', () => select(k)));
+
+    // Roving tabindex + arrow keys on the tablist.
+    tablist.addEventListener('keydown', (e: KeyboardEvent) => {
+      const k = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (k < 0) return;
+      let next = -1;
+      if (e.key === 'ArrowRight') next = (k + 1) % n;
+      else if (e.key === 'ArrowLeft') next = (k - 1 + n) % n;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = n - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      tabs[next].focus();
+      select(next);
+    });
+
+    // The centered device leans toward a mouse pointer.
+    scroller.addEventListener('pointermove', (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || reduceMotion.matches || programmatic) return;
+      const r = slides[active].getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1) {
+        resetTilt();
+        return;
+      }
+      // One rotation about an in-plane axis: up to 2.5° around X, 3.5° around Y.
+      const ax = (0.5 - y) * 5;
+      const ay = (x - 0.5) * 7;
+      const angle = Math.hypot(ax, ay);
+      if (angle > 0.01) {
+        poses[active].style.setProperty('--tilt', `${ax.toFixed(3)} ${ay.toFixed(3)} 0 ${angle.toFixed(2)}deg`);
+      }
+    });
+    scroller.addEventListener('pointerleave', resetTilt);
+
+    // Re-measure on viewport and font changes, keeping the device centered.
+    let pending = 0;
+    const relayout = () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(() => {
+        if (scroller.clientWidth !== measuredWidth) {
+          stopAnimation();
+          programmatic = false;
+        }
+        measure();
+        if (!programmatic) scroller.scrollTo({ left: offsetOf(selected), behavior: 'instant' });
+        render();
+      });
+    };
+    const observer = new ResizeObserver(relayout);
+    observer.observe(scroller);
+    observer.observe(tablist);
+
+    measure();
+    // Pre-select the visitor's own platform, jumping there without animation.
+    const platform = devicePlatform();
+    const detected = slides.findIndex((s) => s.dataset.deviceSlide === platform);
+    if (detected > 0) {
+      select(detected, true);
+      settle();
+    }
+    render();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-hero-devices-v2]').forEach(init);
+</script>

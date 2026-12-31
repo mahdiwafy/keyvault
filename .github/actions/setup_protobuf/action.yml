@@ -1,0 +1,8 @@
+name: "Setup Protobuf"
+description: "Install the pinned Protobuf compiler on the current runner"
+runs:
+  using: "composite"
+  steps:
+    - name: "Install Protobuf compiler"
+      shell: bash
+      run: python "$GITHUB_ACTION_PATH/setup_protobuf.py"

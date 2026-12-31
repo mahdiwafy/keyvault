@@ -1,0 +1,28 @@
+---
+title: "Watchtower"
+summary: "Checks your vault for leaked, reused, and weak passwords and other risks."
+icon: "🛡️"
+group: "Security"
+order: 5
+featured: true
+doc: watchtower
+---
+
+import watchtowerOverview from '../../assets/screenshots/watchtower-overview.png';
+import reusedPasswords from '../../assets/screenshots/watchtower-reused-passwords.png';
+import mergeDuplicates from '../../assets/screenshots/watchtower-merge-duplicates.png';
+
+Watchtower audits every item in your vault and tells you what needs attention:
+leaked, reused and weak passwords, breached sites, weak keys, and websites
+still on plain HTTP. It also finds clutter, such as duplicates, incomplete
+items and expiring cards.
+
+<Screenshot src={watchtowerOverview} caption="The Watchtower overview, with a password-strength summary and security issues grouped by category with counts." />
+
+Each finding opens the affected items, so you can change a password, fix a URL
+or merge duplicates on the spot. The checks that look up breaches never send
+your passwords anywhere.
+
+<Screenshot src={reusedPasswords} caption="The reused-passwords list, grouping the accounts that share the same credential." />
+
+<Screenshot src={mergeDuplicates} caption="Duplicate logins flagged by Watchtower, with the Merge into… action ready." />

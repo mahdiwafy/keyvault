@@ -1,0 +1,67 @@
+package com.artemchep.keyguard.feature.home.settings.component
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import com.artemchep.keyguard.common.model.ToastMessage
+import com.artemchep.keyguard.common.usecase.ShowMessage
+import com.artemchep.keyguard.feature.apppicker.AppPickerResult
+import com.artemchep.keyguard.feature.apppicker.AppPickerRoute
+import com.artemchep.keyguard.feature.home.settings.KgAction
+import com.artemchep.keyguard.feature.home.settings.LocalSettingPaneComponents
+import com.artemchep.keyguard.feature.navigation.LocalNavigationController
+import com.artemchep.keyguard.feature.navigation.NavigationIntent
+import com.artemchep.keyguard.feature.navigation.registerRouteResultReceiver
+import com.artemchep.keyguard.platform.util.isRelease
+import kotlin.uuid.Uuid
+import kotlinx.coroutines.flow.flow
+import org.koin.core.scope.Scope
+
+fun settingLaunchAppPicker(
+    koinScope: Scope,
+) = settingLaunchAppPicker(
+    showMessage = koinScope.get(),
+)
+
+fun settingLaunchAppPicker(
+    showMessage: ShowMessage,
+): SettingComponent = flow {
+    val component = if (!isRelease) {
+        SettingIi {
+            val navigationController by rememberUpdatedState(LocalNavigationController.current)
+            SettingLaunchAppPicker(
+                onClick = {
+                    val route = registerRouteResultReceiver(AppPickerRoute) { result ->
+                        if (result is AppPickerResult.Confirm) {
+                            val model = ToastMessage(
+                                title = result.uri,
+                                text = Uuid.random().toString(),
+                            )
+                            showMessage.copy(model)
+                        }
+                    }
+                    val intent = NavigationIntent.NavigateToRoute(
+                        route = route,
+                    )
+                    navigationController.queue(intent)
+                },
+            )
+        }
+    } else {
+        null
+    }
+    emit(component)
+}
+
+@Composable
+private fun SettingLaunchAppPicker(
+    onClick: (() -> Unit),
+) {
+    LocalSettingPaneComponents.current.KgAction(
+        icon = Icons.Outlined.Apps,
+        title = "App Picker",
+        onClick = onClick,
+    )
+}

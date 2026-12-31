@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> synlig fil</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> synlige filer</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> filer</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> konto</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> konti</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> forekomst</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> forekomster</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="one">Bruges af <xliff:g id="number" example="1">%1$d</xliff:g> emne</item>
+        <item quantity="other">Bruges af <xliff:g id="number">%1$d</xliff:g> emner</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> ord</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ord</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> tegn</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> tegn</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> resultat</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> resultater</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> sekund</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> sekunder</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> minut</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> minutter</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> time</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> timer</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> dag</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> dage</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> uge</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> uger</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> måned</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> måneder</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> adgangsnøgle</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> adgangsnøgler</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> engangsadgangskode</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> engangsadgangskoder</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-nøgle</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-nøgler</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-certifikat</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-certifikater</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG-nøgle</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG-nøgler</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> miljø, der ikke understøttes</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> miljøer, der ikke understøttes</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> vedhæftning</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> vedhæftninger</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emneikon</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emneikoner</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> gemt tidligere adgangskode</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> gemte tidligere adgangskoder</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emnereference i et miljø</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emnereferencer i miljøer</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> miljø med referencer til andre emner kan ikke overføres</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> miljøer med referencer til andre emner kan ikke overføres</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> arkiveret emne</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> arkiverede emner</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emne</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emner</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> post, som ingen nøgle i din boks kan dekryptere</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> poster, som ingen nøgle i din boks kan dekryptere</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emne</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emner</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> eksportfil, der ikke genkendes</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> eksportfiler, der ikke genkendes</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fejlformateret CSV-post. Importen kan være ufuldstændig.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> fejlformaterede CSV-poster. Importen kan være ufuldstændig.</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> konto</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> konti</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="one">De modtagne data indeholder <xliff:g id="number" example="1">%1$d</xliff:g> konto; alle dens emner importeres til denne konto.</item>
+        <item quantity="other">De modtagne data indeholder <xliff:g id="number">%1$d</xliff:g> konti; alle deres emner importeres til denne konto.</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> mappe</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mapper</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> login</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> logins</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> adgangsnøgle</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> adgangsnøgler</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> engangsadgangskode</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> engangsadgangskoder</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> kort</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> kort</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> identitet</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> identiteter</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> bankkonto</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bankkonti</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> kørekort</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> kørekort</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> pas</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> pas</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> notat</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> notater</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-nøgle</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-nøgler</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG-nøgle</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG-nøgler</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> miljø</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> miljøer</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> legitimationsoplysning, der ikke understøttes</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> legitimationsoplysninger, der ikke understøttes</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> dubleret legitimationsoplysning</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> dublerede legitimationsoplysninger</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> mappe</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mapper</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="one">og <xliff:g id="number" example="1">%1$d</xliff:g> mere</item>
+        <item quantity="other">og <xliff:g id="number">%1$d</xliff:g> mere</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emne blev sprunget over, fordi denne boks ikke understøtter dets type.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emner blev sprunget over, fordi denne boks ikke understøtter deres typer.</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emne er føjet til kontoen.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emner er føjet til kontoen.</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> år</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> år</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="one">Der er anmodet om en bekræftelsesmail til <xliff:g id="number" example="1">%1$s</xliff:g> adresse</item>
+        <item quantity="other">Der er anmodet om en bekræftelsesmail til <xliff:g id="number">%1$s</xliff:g> adresser</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emne</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emner</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> vedhæftning</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> vedhæftninger</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="one">Behold %1$d øjebliksbillede</item>
+        <item quantity="other">Behold %1$d øjebliksbilleder</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="one">Indtast et HIBP-API-token med <xliff:g id="length" example="1">%1$d</xliff:g> heksadecimalt tegn</item>
+        <item quantity="other">Indtast et HIBP-API-token med <xliff:g id="length" example="32">%1$d</xliff:g> heksadecimale tegn</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="one">Medtag adgangskoder på op til <xliff:g id="length" example="1">%1$d</xliff:g> ciffer, f.eks. PIN-koder til bankkort, i kontrollen af svage og eksponerede adgangskoder</item>
+        <item quantity="other">Medtag adgangskoder på op til <xliff:g id="length" example="12">%1$d</xliff:g> cifre, f.eks. PIN-koder til bankkort, i kontrollen af svage og eksponerede adgangskoder</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="one">Elementer, der har ligget i papirkurven i mere end <xliff:g id="days" example="1">%1$d</xliff:g> dag, slettes automatisk.</item>
+        <item quantity="other">Elementer, der har ligget i papirkurven i mere end <xliff:g id="days" example="30">%1$d</xliff:g> dage, slettes automatisk.</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="one">Udløber om <xliff:g id="seconds" example="1">%1$d</xliff:g> sekund</item>
+        <item quantity="other">Udløber om <xliff:g id="seconds" example="30">%1$d</xliff:g> sekunder</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="one">Udløber om <xliff:g id="minutes" example="1">%1$d</xliff:g> minut</item>
+        <item quantity="other">Udløber om <xliff:g id="minutes" example="5">%1$d</xliff:g> minutter</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> aktivt bruger-id</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> aktive bruger-id'er</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fil, der skal ændres</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> filer, der skal ændres</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> emne</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> emner</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> certifikat kunne ikke læses</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> certifikater kunne ikke læses</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> yderligere blok vises ikke</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> yderligere blokke vises ikke</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> egenskab</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> egenskaber</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> element</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> elementer</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> vært fastgjort</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> værter fastgjort</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bogmærke sprunget over: dets URL er ugyldig, eller agenten udbyder ikke dets nøgle</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> bogmærker sprunget over: deres URL'er er ugyldige, eller agenten udbyder ikke deres nøgler</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> af <xliff:g id="total" example="1">%2$d</xliff:g> enhed er opdateret</item>
+        <item quantity="other"><xliff:g id="count" example="1">%1$d</xliff:g> af <xliff:g id="total" example="2">%2$d</xliff:g> enheder er opdateret</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="one">Relaylager er slået fra på <xliff:g id="count" example="1">%1$d</xliff:g> enhed</item>
+        <item quantity="other">Relaylager er slået fra på <xliff:g id="count" example="2">%1$d</xliff:g> enheder</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> iteration</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> iterationer</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bane</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> baner</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="one">Denne enhed kan ikke længere tilføje, fjerne eller fjerne tilknytningen til tilknyttede enheder.</item>
+        <item quantity="other">Denne enhed kan ikke længere tilføje, fjerne eller fjerne tilknytningen til tilknyttede enheder i <xliff:g id="count" example="2">%1$d</xliff:g> grupper.</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> konto kræver opmærksomhed. Åbn »<xliff:g id="section" example="Key protection">%2$s</xliff:g>« for at opdatere den.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> konti kræver opmærksomhed. Åbn »<xliff:g id="section" example="Key protection">%2$s</xliff:g>« for at opdatere dem.</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="one">Tillad anmodninger i <xliff:g id="count" example="1">%1$d</xliff:g> minut</item>
+        <item quantity="other">Tillad anmodninger i <xliff:g id="count" example="3">%1$d</xliff:g> minutter</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> login valgt</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> logins valgt</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> felt</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> felter</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> vedhæftning</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> vedhæftninger</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="one">Viser det første <xliff:g id="count" example="1">%1$d</xliff:g> login. Åbn Keyguard for at se resten.</item>
+        <item quantity="other">Viser de første <xliff:g id="count" example="50">%1$d</xliff:g> logins. Åbn Keyguard for at se resten.</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="one">Viser det første <xliff:g id="count" example="1">%1$d</xliff:g> login. Skriv mere for at indsnævre søgningen.</item>
+        <item quantity="other">Viser de første <xliff:g id="count" example="20">%1$d</xliff:g> logins. Skriv mere for at indsnævre søgningen.</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="one">Vælg Par over WebSocket i Indstillinger → Autofyld → Browserudvidelse i Keyguard-desktopappen. Par derefter her inden for <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Vælg Par over WebSocket i Indstillinger → Autofyld → Browserudvidelse i Keyguard-desktopappen. Par derefter her inden for <xliff:g id="count" example="5">%1$d</xliff:g> minutter.</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="one">Lås Keyguard op, og vælg Par over WebSocket i Indstillinger → Autofyld → Browserudvidelse. Vælg derefter Verificér her inden for <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Lås Keyguard op, og vælg Par over WebSocket i Indstillinger → Autofyld → Browserudvidelse. Vælg derefter Verificér her inden for <xliff:g id="count" example="5">%1$d</xliff:g> minutter.</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> parret browser</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> parrede browsere</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> forbundet</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> forbundet</item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="one">Tillader parring over WebSocket i <xliff:g id="count" example="1">%1$d</xliff:g> minut</item>
+        <item quantity="other">Tillader parring over WebSocket i <xliff:g id="count" example="5">%1$d</xliff:g> minutter</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="one">Tjekkede <xliff:g id="count" example="1">%1$d</xliff:g> fil</item>
+        <item quantity="other">Tjekkede <xliff:g id="count" example="1200">%1$d</xliff:g> filer</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> variabel</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> variabler</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil sprunget over</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> filer sprunget over</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil er ændret siden scanningen og blev sprunget over</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> filer er ændret siden scanningen og blev sprunget over</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> problem at løse</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> problemer at løse</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="one">Opdaterer <xliff:g id="number" example="2">%1$d</xliff:g> konto</item>
+        <item quantity="other">Opdaterer <xliff:g id="number" example="2">%1$d</xliff:g> konti</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> ændring venter på at blive uploadet</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> ændringer venter på at blive uploadet</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> emne kunne ikke synkroniseres</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> emner kunne ikke synkroniseres</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> mappe kunne ikke synkroniseres</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> mapper kunne ikke synkroniseres</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> Send kunne ikke synkroniseres</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> Sends kunne ikke synkroniseres</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="one"><xliff:g id="scanned" example="1">%1$d</xliff:g> af <xliff:g id="total" example="1">%2$d</xliff:g> QR-kode scannet</item>
+        <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> af <xliff:g id="total">%2$d</xliff:g> QR-koder scannet</item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="one">Sprang <xliff:g id="number" example="1">%1$d</xliff:g> konto over: Keyguard kan ikke generere dens koder.</item>
+        <item quantity="other">Sprang <xliff:g id="number">%1$d</xliff:g> konti over: Keyguard kan ikke generere deres koder.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="one">Opret <xliff:g id="number" example="1">%1$d</xliff:g> nyt emne.</item>
+        <item quantity="other">Opret <xliff:g id="number">%1$d</xliff:g> nye emner.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="one">Tilføj en engangsadgangskode til <xliff:g id="number" example="1">%1$d</xliff:g> eksisterende emne.</item>
+        <item quantity="other">Tilføj engangsadgangskoder til <xliff:g id="number">%1$d</xliff:g> eksisterende emner.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="one">Erstat <xliff:g id="number" example="1">%1$d</xliff:g> eksisterende engangsadgangskode.</item>
+        <item quantity="other">Erstat <xliff:g id="number">%1$d</xliff:g> eksisterende engangsadgangskoder.</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> engangsadgangskode er importeret.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> engangsadgangskoder er importeret.</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> samling</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> samlinger</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> person har adgang</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> personer har adgang</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> emne bliver slettet.</item>
+        <item quantity="other"><xliff:g id="count" example="8">%1$d</xliff:g> emner bliver slettet.</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> emne bliver slettet, inklusive <xliff:g id="trashed" example="1">%2$d</xliff:g> i papirkurven.</item>
+        <item quantity="other"><xliff:g id="count" example="10">%1$d</xliff:g> emner bliver slettet, inklusive <xliff:g id="trashed" example="2">%2$d</xliff:g> i papirkurven.</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> emne i papirkurven bliver slettet.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> emner i papirkurven bliver slettet.</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item</item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> person</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> personer</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> enhed</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> enheder</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="one"><xliff:g id="connected" example="1">%1$d</xliff:g> af <xliff:g id="total" example="1">%2$d</xliff:g> enhed forbundet</item>
+        <item quantity="other"><xliff:g id="connected" example="1">%1$d</xliff:g> af <xliff:g id="total" example="2">%2$d</xliff:g> enheder forbundet</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> forbundet nu</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> forbundet nu</item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ændring har værdier, der aldrig kom frem.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ændringer har værdier, der aldrig kom frem.</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="one"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> og <xliff:g id="count" example="1">%2$d</xliff:g> mere</item>
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> og <xliff:g id="count" example="2">%2$d</xliff:g> mere</item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ændring venter på <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> ændringer venter på <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="one">Ændringer venter på <xliff:g id="count" example="1">%1$d</xliff:g> enhed</item>
+        <item quantity="other">Ændringer venter på <xliff:g id="count" example="2">%1$d</xliff:g> enheder</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ændring</item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> ændringer</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> besked modtaget</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> beskeder modtaget</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> afvist</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> afvist</item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> venter på en nyere version</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> venter på en nyere version</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil findes kun på andre enheder</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> filer findes kun på andre enheder</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> kun på andre enheder</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> kun på andre enheder</item>
+    </plurals>
+</resources>

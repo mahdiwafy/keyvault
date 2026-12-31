@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> látható fájl</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> látható fájl</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fájl</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> fájl</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> fiók</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> fiók</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> előfordulás</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> előfordulás</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elem használja</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elem használja</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> szó</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> szó</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> karakter</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> karakter</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> találat</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> találat</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> másodperc</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> másodperc</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> perc</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> perc</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> óra</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> óra</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> nap</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> nap</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> hét</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> hét</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> hónap</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> hónap</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hozzáférési kulcs</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hozzáférési kulcs</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> egyszeri jelszó</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> egyszeri jelszó</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-kulcs</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-kulcs</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-tanúsítvány</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-tanúsítvány</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG-kulcs</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG-kulcs</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> nem támogatott környezet</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> nem támogatott környezet</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> melléklet</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> melléklet</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elemikon</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elemikon</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> mentett korábbi jelszó</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mentett korábbi jelszó</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elemhivatkozás egy környezetben</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elemhivatkozás környezetekben</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> környezet olyan elemhivatkozásokkal, amelyek nem vihetők át</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> környezet olyan elemhivatkozásokkal, amelyek nem vihetők át</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> archivált elem</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> archivált elem</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elem</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elem</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> bejegyzés, amelyet a széf egyik kulcsa sem tud visszafejteni</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bejegyzés, amelyet a széf egyik kulcsa sem tud visszafejteni</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elem</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elem</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fel nem ismert exportfájl</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> fel nem ismert exportfájl</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hibás CSV-rekord. Az importálás hiányos lehet.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hibás CSV-rekord. Az importálás hiányos lehet.</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fiók</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> fiók</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="one">A beérkezett adatok <xliff:g id="number" example="1">%1$d</xliff:g> fiókot tartalmaznak; a bennük lévő összes elemet ebbe a fiókba importálja az alkalmazás.</item>
+        <item quantity="other">A beérkezett adatok <xliff:g id="number">%1$d</xliff:g> fiókot tartalmaznak; a bennük lévő összes elemet ebbe a fiókba importálja az alkalmazás.</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> mappa</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mappa</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> bejelentkezési adat</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bejelentkezési adat</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> hozzáférési kulcs</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hozzáférési kulcs</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> egyszeri jelszó</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> egyszeri jelszó</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> kártya</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> kártya</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> személyazonosság</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> személyazonosság</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> bankszámla</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bankszámla</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> vezetői engedély</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> vezetői engedély</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> útlevél</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> útlevél</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> jegyzet</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> jegyzet</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-kulcs</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-kulcs</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG-kulcs</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG-kulcs</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> környezet</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> környezet</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> nem támogatott hitelesítő adat</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> nem támogatott hitelesítő adat</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ismétlődő hitelesítő adat</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ismétlődő hitelesítő adat</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> mappa</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mappa</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="one">és még <xliff:g id="number" example="1">%1$d</xliff:g> elem</item>
+        <item quantity="other">és még <xliff:g id="number">%1$d</xliff:g> elem</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elem kihagyva, mert ez a széf nem támogatja a típusát.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elem kihagyva, mert ez a széf nem támogatja a típusukat.</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elem hozzáadva a fiókhoz.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elem hozzáadva a fiókhoz.</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> év</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> év</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="one">Megerősítő e-mail kérve <xliff:g id="number" example="1">%1$s</xliff:g> e-mail-címre</item>
+        <item quantity="other">Megerősítő e-mail kérve <xliff:g id="number">%1$s</xliff:g> e-mail-címre</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elem</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elem</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> melléklet</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> melléklet</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="one">%1$d pillanatkép megtartása</item>
+        <item quantity="other">%1$d pillanatkép megtartása</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="one">Adjon meg egy <xliff:g id="length" example="1">%1$d</xliff:g> karakter hosszú hexadecimális HIBP API-tokent</item>
+        <item quantity="other">Adjon meg egy <xliff:g id="length" example="32">%1$d</xliff:g> karakter hosszú hexadecimális HIBP API-tokent</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="one">Legfeljebb <xliff:g id="length" example="1">%1$d</xliff:g> számjegyű jelszavak, például bankkártya-PIN-kódok bevonása a gyenge és kiszivárgott jelszavak ellenőrzésébe</item>
+        <item quantity="other">Legfeljebb <xliff:g id="length" example="12">%1$d</xliff:g> számjegyű jelszavak, például bankkártya-PIN-kódok bevonása a gyenge és kiszivárgott jelszavak ellenőrzésébe</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="one">A Lomtárban <xliff:g id="days" example="1">%1$d</xliff:g> napnál hosszabb ideje lévő elemeket automatikusan töröljük.</item>
+        <item quantity="other">A Lomtárban <xliff:g id="days" example="30">%1$d</xliff:g> napnál hosszabb ideje lévő elemeket automatikusan töröljük.</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="one"><xliff:g id="seconds" example="1">%1$d</xliff:g> másodperc múlva lejár</item>
+        <item quantity="other"><xliff:g id="seconds" example="30">%1$d</xliff:g> másodperc múlva lejár</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="one"><xliff:g id="minutes" example="1">%1$d</xliff:g> perc múlva lejár</item>
+        <item quantity="other"><xliff:g id="minutes" example="5">%1$d</xliff:g> perc múlva lejár</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> aktív felhasználói azonosító</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> aktív felhasználói azonosító</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> módosítandó fájl</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> módosítandó fájl</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> elem</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> elem</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> tanúsítványt nem sikerült beolvasni</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> tanúsítványt nem sikerült beolvasni</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> további blokk nincs megjelenítve</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> további blokk nincs megjelenítve</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> tulajdonság</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> tulajdonság</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> elem</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> elem</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gazdagép rögzítve</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> gazdagép rögzítve</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> könyvjelző kihagyva: érvénytelen az URL-je, vagy az ügynök nem kínálja a kulcsát</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> könyvjelző kihagyva: érvénytelen az URL-jük, vagy az ügynök nem kínálja a kulcsukat</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> / <xliff:g id="total" example="1">%2$d</xliff:g> eszköz naprakész</item>
+        <item quantity="other"><xliff:g id="count" example="1">%1$d</xliff:g> / <xliff:g id="total" example="2">%2$d</xliff:g> eszköz naprakész</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="one">A továbbítótár ki van kapcsolva <xliff:g id="count" example="1">%1$d</xliff:g> eszközön</item>
+        <item quantity="other">A továbbítótár ki van kapcsolva <xliff:g id="count" example="2">%1$d</xliff:g> eszközön</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> iteráció</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> iteráció</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> sáv</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> sáv</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="one">Ez az eszköz már nem tud összekapcsolt eszközöket hozzáadni, eltávolítani vagy leválasztani.</item>
+        <item quantity="other">Ez az eszköz már nem tud összekapcsolt eszközöket hozzáadni, eltávolítani vagy leválasztani <xliff:g id="count" example="2">%1$d</xliff:g> csoportban.</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fiók figyelmet igényel. A frissítéséhez nyissa meg ezt a részt: „<xliff:g id="section" example="Key protection">%2$s</xliff:g>”.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> fiók figyelmet igényel. A frissítésükhöz nyissa meg ezt a részt: „<xliff:g id="section" example="Key protection">%2$s</xliff:g>”.</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="one">Kérések engedélyezése <xliff:g id="count" example="1">%1$d</xliff:g> percig</item>
+        <item quantity="other">Kérések engedélyezése <xliff:g id="count" example="3">%1$d</xliff:g> percig</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bejelentkezési adat kiválasztva</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bejelentkezési adat kiválasztva</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> mező</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> mező</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> melléklet</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> melléklet</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="one">Az első <xliff:g id="count" example="1">%1$d</xliff:g> bejelentkezési adat látható. A többi megtekintéséhez nyissa meg a Keyguardot.</item>
+        <item quantity="other">Az első <xliff:g id="count" example="50">%1$d</xliff:g> bejelentkezési adat látható. A többi megtekintéséhez nyissa meg a Keyguardot.</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="one">Az első <xliff:g id="count" example="1">%1$d</xliff:g> bejelentkezési adat látható. Szűkítse a keresést további karakterek beírásával.</item>
+        <item quantity="other">Az első <xliff:g id="count" example="20">%1$d</xliff:g> bejelentkezési adat látható. Szűkítse a keresést további karakterek beírásával.</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="one">A Keyguard asztali alkalmazásban válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="1">%1$d</xliff:g> percen belül párosítson itt.</item>
+        <item quantity="other">A Keyguard asztali alkalmazásban válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="5">%1$d</xliff:g> percen belül párosítson itt.</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="one">Oldja fel a Keyguardot, és válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="1">%1$d</xliff:g> percen belül válassza itt az Ellenőrzés lehetőséget.</item>
+        <item quantity="other">Oldja fel a Keyguardot, és válassza a Párosítás WebSocketen át lehetőséget itt: Beállítások → Automatikus kitöltés → Böngészőbővítmény. Ezután <xliff:g id="count" example="5">%1$d</xliff:g> percen belül válassza itt az Ellenőrzés lehetőséget.</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> párosított böngésző</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> párosított böngésző</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> csatlakoztatva</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> csatlakoztatva</item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="one">Párosítás engedélyezése WebSocketen át <xliff:g id="count" example="1">%1$d</xliff:g> percig</item>
+        <item quantity="other">Párosítás engedélyezése WebSocketen át <xliff:g id="count" example="5">%1$d</xliff:g> percig</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fájl ellenőrizve</item>
+        <item quantity="other"><xliff:g id="count" example="1200">%1$d</xliff:g> fájl ellenőrizve</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> változó</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> változó</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fájl kihagyva</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> fájl kihagyva</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fájl módosult a vizsgálat óta, ezért kimaradt</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> fájl módosult a vizsgálat óta, ezért kimaradt</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> javítandó probléma</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> javítandó probléma</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> fiók frissítése</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> fiók frissítése</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> módosítás vár feltöltésre</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> módosítás vár feltöltésre</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> elem szinkronizálása sikertelen</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> elem szinkronizálása sikertelen</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> mappa szinkronizálása sikertelen</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> mappa szinkronizálása sikertelen</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> küldés szinkronizálása sikertelen</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> küldés szinkronizálása sikertelen</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="one"><xliff:g id="scanned" example="1">%1$d</xliff:g>/<xliff:g id="total" example="1">%2$d</xliff:g> QR-kód beolvasva</item>
+        <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> QR-kód beolvasva</item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fiók kihagyva: a Keyguard nem tud kódot generálni hozzá.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> fiók kihagyva: a Keyguard nem tud kódot generálni hozzájuk.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> új elem létrehozása.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> új elem létrehozása.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="one">Egyszeri jelszó hozzáadása <xliff:g id="number" example="1">%1$d</xliff:g> meglévő elemhez.</item>
+        <item quantity="other">Egyszeri jelszavak hozzáadása <xliff:g id="number">%1$d</xliff:g> meglévő elemhez.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> meglévő egyszeri jelszó cseréje.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> meglévő egyszeri jelszó cseréje.</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> egyszeri jelszó importálva.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> egyszeri jelszó importálva.</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> gyűjtemény</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> gyűjtemény</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> személynek van hozzáférése</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> személynek van hozzáférése</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> elem törlődik.</item>
+        <item quantity="other"><xliff:g id="count" example="8">%1$d</xliff:g> elem törlődik.</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> elem törlődik, köztük <xliff:g id="trashed" example="1">%2$d</xliff:g> a lomtárban.</item>
+        <item quantity="other"><xliff:g id="count" example="10">%1$d</xliff:g> elem törlődik, köztük <xliff:g id="trashed" example="2">%2$d</xliff:g> a lomtárban.</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="one">A lomtárban lévő <xliff:g id="count" example="1">%1$d</xliff:g> elem törlődik.</item>
+        <item quantity="other">A lomtárban lévő <xliff:g id="count" example="2">%1$d</xliff:g> elem törlődik.</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item</item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> személy</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> személy</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> eszköz</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> eszköz</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="one"><xliff:g id="connected" example="1">%1$d</xliff:g>/<xliff:g id="total" example="1">%2$d</xliff:g> eszköz csatlakozva</item>
+        <item quantity="other"><xliff:g id="connected" example="1">%1$d</xliff:g>/<xliff:g id="total" example="2">%2$d</xliff:g> eszköz csatlakozva</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> most csatlakozva</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> most csatlakozva</item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> módosítás értékei sosem érkeztek meg.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> módosítás értékei sosem érkeztek meg.</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="one"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> és még <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> és még <xliff:g id="count" example="2">%2$d</xliff:g></item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> módosítás vár erre: <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> módosítás vár erre: <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="one">Módosítások várnak <xliff:g id="count" example="1">%1$d</xliff:g> eszközre</item>
+        <item quantity="other">Módosítások várnak <xliff:g id="count" example="2">%1$d</xliff:g> eszközre</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> módosítás</item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> módosítás</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> üzenet érkezett</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> üzenet érkezett</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> üzenet elutasítva</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> üzenet elutasítva</item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> újabb verzióra vár</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> újabb verzióra vár</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fájl csak más eszközökön van meg</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> fájl csak más eszközökön van meg</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> csak más eszközökön</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> csak más eszközökön</item>
+    </plurals>
+</resources>

@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> видљива датотека</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> видљиве датотеке</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> видљивих датотека</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> датотека</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> датотеке</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> датотека</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> налог</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> налога</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> налога</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> појављивање</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> појављивања</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> појављивања</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="one">Користи је <xliff:g id="number" example="1">%1$d</xliff:g> ставка</item>
+        <item quantity="few">Користе је <xliff:g id="number">%1$d</xliff:g> ставке</item>
+        <item quantity="other">Користи је <xliff:g id="number">%1$d</xliff:g> ставки</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> реч</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> речи</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> речи</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> знак</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> знака</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> знакова</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> резултат</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> резултата</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> резултата</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> секунда</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> секунде</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> секунди</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> минут</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> минута</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> минута</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> сат</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> сата</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> сати</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> дан</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> дана</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> дана</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> недеља</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> недеље</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> недеља</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> месец</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> месеца</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> месеци</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> приступни кључ</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> приступна кључа</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> приступних кључева</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> једнократна лозинка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> једнократне лозинке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> једнократних лозинки</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH кључ</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> SSH кључа</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH кључева</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH сертификат</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> SSH сертификата</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH сертификата</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG кључ</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> GPG кључа</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG кључева</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> неподржано окружење</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> неподржана окружења</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> неподржаних окружења</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> прилог</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> прилога</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> прилога</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> икона ставке</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> иконе ставки</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> икона ставки</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> сачувана претходна лозинка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> сачуване претходне лозинке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> сачуваних претходних лозинки</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> референца на ставку у окружењу</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> референце на ставке у окружењима</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> референци на ставке у окружењима</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> окружење са референцама на ставке које се не могу пренети</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> окружења са референцама на ставке које се не могу пренети</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> окружења са референцама на ставке које се не могу пренети</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> архивирана ставка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> архивиране ставке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> архивираних ставки</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ставка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> ставке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ставки</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> унос који ниједан кључ у трезору не може да дешифрује</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> уноса које ниједан кључ у трезору не може да дешифрује</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> уноса које ниједан кључ у трезору не може да дешифрује</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ставка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> ставке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ставки</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> непрепозната датотека извоза</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> непрепознате датотеке извоза</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> непрепознатих датотека извоза</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> неисправан CSV запис. Увоз може бити непотпун.</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> неисправна CSV записа. Увоз може бити непотпун.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> неисправних CSV записа. Увоз може бити непотпун.</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> налог</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> налога</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> налога</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="one">Примљени подаци садрже <xliff:g id="number" example="1">%1$d</xliff:g> налог; све ставке се увозе у овај налог.</item>
+        <item quantity="few">Примљени подаци садрже <xliff:g id="number">%1$d</xliff:g> налога; све ставке се увозе у овај налог.</item>
+        <item quantity="other">Примљени подаци садрже <xliff:g id="number">%1$d</xliff:g> налога; све ставке се увозе у овај налог.</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> фасцикла</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> фасцикле</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> фасцикли</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> пријава</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> пријаве</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> пријава</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> приступни кључ</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> приступна кључа</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> приступних кључева</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> једнократна лозинка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> једнократне лозинке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> једнократних лозинки</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> картица</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> картице</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> картица</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> идентитет</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> идентитета</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> идентитета</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> банковни рачун</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> банковна рачуна</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> банковних рачуна</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> возачка дозвола</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> возачке дозволе</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> возачких дозвола</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> пасош</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> пасоша</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> пасоша</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> белешка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> белешке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> белешки</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH кључ</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> SSH кључа</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH кључева</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG кључ</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> GPG кључа</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG кључева</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> окружење</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> окружења</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> окружења</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> неподржани акредитив</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> неподржана акредитива</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> неподржаних акредитива</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> дуплирани акредитив</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> дуплирана акредитива</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> дуплираних акредитива</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> фасцикла</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> фасцикле</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> фасцикли</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="one">и још <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="few">и још <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">и још <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="one">Прескочена је <xliff:g id="number" example="1">%1$d</xliff:g> ставка јер овај трезор не подржава њен тип.</item>
+        <item quantity="few">Прескочене су <xliff:g id="number">%1$d</xliff:g> ставке јер овај трезор не подржава њихове типове.</item>
+        <item quantity="other">Прескочено је <xliff:g id="number">%1$d</xliff:g> ставки јер овај трезор не подржава њихове типове.</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="one">У налог је додата <xliff:g id="number" example="1">%1$d</xliff:g> ставка.</item>
+        <item quantity="few">У налог су додате <xliff:g id="number">%1$d</xliff:g> ставке.</item>
+        <item quantity="other">У налог је додато <xliff:g id="number">%1$d</xliff:g> ставки.</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> година</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> године</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> година</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="one">Е-пошта за верификацију је затражена за <xliff:g id="number" example="1">%1$s</xliff:g> адресу</item>
+        <item quantity="few">Е-пошта за верификацију је затражена за <xliff:g id="number">%1$s</xliff:g> адресе</item>
+        <item quantity="other">Е-пошта за верификацију је затражена за <xliff:g id="number">%1$s</xliff:g> адреса</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ставка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> ставке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ставки</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> прилог</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> прилога</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> прилога</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="one">Чувај %1$d снимак стања</item>
+        <item quantity="few">Чувај %1$d снимка стања</item>
+        <item quantity="other">Чувај %1$d снимака стања</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="one">Унесите HIBP API токен који садржи <xliff:g id="length" example="1">%1$d</xliff:g> хексадецимални знак</item>
+        <item quantity="few">Унесите HIBP API токен који садржи <xliff:g id="length" example="32">%1$d</xliff:g> хексадецимална знака</item>
+        <item quantity="other">Унесите HIBP API токен који садржи <xliff:g id="length" example="32">%1$d</xliff:g> хексадецималних знакова</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="one">Укључи лозинке до <xliff:g id="length" example="1">%1$d</xliff:g> цифре, као што су PIN-ови банковних картица, у провере слабих и изложених лозинки</item>
+        <item quantity="few">Укључи лозинке до <xliff:g id="length" example="12">%1$d</xliff:g> цифре, као што су PIN-ови банковних картица, у провере слабих и изложених лозинки</item>
+        <item quantity="other">Укључи лозинке до <xliff:g id="length" example="12">%1$d</xliff:g> цифара, као што су PIN-ови банковних картица, у провере слабих и изложених лозинки</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="one">Ставке које се у корпи за отпатке налазе дуже од <xliff:g id="days" example="1">%1$d</xliff:g> дана биће аутоматски избрисане.</item>
+        <item quantity="few">Ставке које се у корпи за отпатке налазе дуже од <xliff:g id="days" example="30">%1$d</xliff:g> дана биће аутоматски избрисане.</item>
+        <item quantity="other">Ставке које се у корпи за отпатке налазе дуже од <xliff:g id="days" example="30">%1$d</xliff:g> дана биће аутоматски избрисане.</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="one">Истиче за <xliff:g id="seconds" example="1">%1$d</xliff:g> секунду</item>
+        <item quantity="few">Истиче за <xliff:g id="seconds" example="30">%1$d</xliff:g> секунде</item>
+        <item quantity="other">Истиче за <xliff:g id="seconds" example="30">%1$d</xliff:g> секунди</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="one">Истиче за <xliff:g id="minutes" example="1">%1$d</xliff:g> минут</item>
+        <item quantity="few">Истиче за <xliff:g id="minutes" example="5">%1$d</xliff:g> минута</item>
+        <item quantity="other">Истиче за <xliff:g id="minutes" example="5">%1$d</xliff:g> минута</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> активан кориснички ИД</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> активна корисничка ИД-а</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> активних корисничких ИД-ова</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> датотека за измену</item>
+        <item quantity="few"><xliff:g id="number" example="2">%1$d</xliff:g> датотеке за измену</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> датотека за измену</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ставка</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> ставке</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ставки</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> сертификат није могао да се прочита</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> сертификата нису могла да се прочитају</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> сертификата није могло да се прочита</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> додатни блок није приказан</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> додатна блока нису приказана</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> додатних блокова није приказано</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> својство</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> својства</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> својстава</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ставка</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> ставке</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ставки</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> хост везан</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> хоста везана</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> хостова везано</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> обележивач прескочен: његов URL је неважећи или агент не нуди његов кључ</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> обележивача прескочена: њихови URL-ови су неважећи или агент не нуди њихове кључеве</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> обележивача прескочено: њихови URL-ови су неважећи или агент не нуди њихове кључеве</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> од <xliff:g id="total" example="1">%2$d</xliff:g> уређаја ажурно</item>
+        <item quantity="few"><xliff:g id="count" example="1">%1$d</xliff:g> од <xliff:g id="total" example="2">%2$d</xliff:g> уређаја ажурно</item>
+        <item quantity="other"><xliff:g id="count" example="1">%1$d</xliff:g> од <xliff:g id="total" example="2">%2$d</xliff:g> уређаја ажурно</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="one">Релејно складиште је искључено на <xliff:g id="count" example="1">%1$d</xliff:g> уређају</item>
+        <item quantity="few">Релејно складиште је искључено на <xliff:g id="count" example="2">%1$d</xliff:g> уређаја</item>
+        <item quantity="other">Релејно складиште је искључено на <xliff:g id="count" example="2">%1$d</xliff:g> уређаја</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> итерација</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> итерације</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> итерација</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> трака</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> траке</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> трака</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="one">Овај уређај више не може да додаје, уклања или раздваја повезане уређаје.</item>
+        <item quantity="few">Овај уређај више не може да додаје, уклања или раздваја повезане уређаје у групама: <xliff:g id="count" example="2">%1$d</xliff:g>.</item>
+        <item quantity="other">Овај уређај више не може да додаје, уклања или раздваја повезане уређаје у групама: <xliff:g id="count" example="2">%1$d</xliff:g>.</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> налог захтева пажњу. Отворите „<xliff:g id="section" example="Key protection">%2$s</xliff:g>“ да бисте га ажурирали.</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> налога захтевају пажњу. Отворите „<xliff:g id="section" example="Key protection">%2$s</xliff:g>“ да бисте их ажурирали.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> налога захтева пажњу. Отворите „<xliff:g id="section" example="Key protection">%2$s</xliff:g>“ да бисте их ажурирали.</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="one">Дозволи захтеве на <xliff:g id="count" example="1">%1$d</xliff:g> минут</item>
+        <item quantity="few">Дозволи захтеве на <xliff:g id="count" example="3">%1$d</xliff:g> минута</item>
+        <item quantity="other">Дозволи захтеве на <xliff:g id="count" example="3">%1$d</xliff:g> минута</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="one">Изабрана <xliff:g id="count" example="1">%1$d</xliff:g> пријава</item>
+        <item quantity="few">Изабране <xliff:g id="count" example="3">%1$d</xliff:g> пријаве</item>
+        <item quantity="other">Изабрано <xliff:g id="count" example="3">%1$d</xliff:g> пријава</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> поље</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> поља</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> поља</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> прилог</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> прилога</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> прилога</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="one">Приказана је прва <xliff:g id="count" example="1">%1$d</xliff:g> пријава. Отворите Keyguard да видите остале.</item>
+        <item quantity="few">Приказане су прве <xliff:g id="count" example="50">%1$d</xliff:g> пријаве. Отворите Keyguard да видите остале.</item>
+        <item quantity="other">Приказано је првих <xliff:g id="count" example="50">%1$d</xliff:g> пријава. Отворите Keyguard да видите остале.</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="one">Приказана је прва <xliff:g id="count" example="1">%1$d</xliff:g> пријава. Унесите још знакова да сузите претрагу.</item>
+        <item quantity="few">Приказане су прве <xliff:g id="count" example="20">%1$d</xliff:g> пријаве. Унесите још знакова да сузите претрагу.</item>
+        <item quantity="other">Приказано је првих <xliff:g id="count" example="20">%1$d</xliff:g> пријава. Унесите још знакова да сузите претрагу.</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="one">У Keyguard апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
+        <item quantity="few">У Keyguard апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+        <item quantity="other">У Keyguard апликацији за рачунар изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде упарите у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="one">Откључајте Keyguard и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="1">%1$d</xliff:g> минута.</item>
+        <item quantity="few">Откључајте Keyguard и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+        <item quantity="other">Откључајте Keyguard и изаберите Упари преко везе WebSocket у Подешавања → Аутоматско попуњавање → Проширење за прегледач. Затим овде изаберите Провери у року од <xliff:g id="count" example="5">%1$d</xliff:g> минута.</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> упарен прегледач</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> упарена прегледача</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> упарених прегледача</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="one">Повезано: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="few">Повезано: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">Повезано: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="one">Дозвољава упаривање преко везе WebSocket на <xliff:g id="count" example="1">%1$d</xliff:g> минут</item>
+        <item quantity="few">Дозвољава упаривање преко везе WebSocket на <xliff:g id="count" example="5">%1$d</xliff:g> минута</item>
+        <item quantity="other">Дозвољава упаривање преко везе WebSocket на <xliff:g id="count" example="5">%1$d</xliff:g> минута</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="one">Проверена је <xliff:g id="count" example="1">%1$d</xliff:g> датотека</item>
+        <item quantity="few">Проверене су <xliff:g id="count" example="1200">%1$d</xliff:g> датотеке</item>
+        <item quantity="other">Проверено је <xliff:g id="count" example="1200">%1$d</xliff:g> датотека</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> променљива</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> променљиве</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> променљивих</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="one">Прескочена је <xliff:g id="count" example="1">%1$d</xliff:g> датотека</item>
+        <item quantity="few">Прескочене су <xliff:g id="count" example="2">%1$d</xliff:g> датотеке</item>
+        <item quantity="other">Прескочено је <xliff:g id="count" example="2">%1$d</xliff:g> датотека</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> датотека је измењена од скенирања и прескочена је</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> датотеке су измењене од скенирања и прескочене су</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> датотека је измењено од скенирања и прескочено је</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> проблем за решавање</item>
+        <item quantity="few"><xliff:g id="number" example="2">%1$d</xliff:g> проблема за решавање</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> проблема за решавање</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="one">Ажурира се <xliff:g id="number" example="2">%1$d</xliff:g> налог</item>
+        <item quantity="few">Ажурирају се <xliff:g id="number" example="2">%1$d</xliff:g> налога</item>
+        <item quantity="other">Ажурира се <xliff:g id="number" example="2">%1$d</xliff:g> налога</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> промена чека на отпремање</item>
+        <item quantity="few"><xliff:g id="number" example="2">%1$d</xliff:g> промене чекају на отпремање</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> промена чека на отпремање</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="one">Синхронизација није успела за <xliff:g id="number" example="2">%1$d</xliff:g> ставку</item>
+        <item quantity="few">Синхронизација није успела за <xliff:g id="number" example="2">%1$d</xliff:g> ставке</item>
+        <item quantity="other">Синхронизација није успела за <xliff:g id="number" example="2">%1$d</xliff:g> ставки</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="one">Синхронизација није успела за <xliff:g id="number" example="2">%1$d</xliff:g> фасциклу</item>
+        <item quantity="few">Синхронизација није успела за <xliff:g id="number" example="2">%1$d</xliff:g> фасцикле</item>
+        <item quantity="other">Синхронизација није успела за <xliff:g id="number" example="2">%1$d</xliff:g> фасцикли</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> Send ставка није синхронизована</item>
+        <item quantity="few"><xliff:g id="number" example="2">%1$d</xliff:g> Send ставке нису синхронизоване</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> Send ставки није синхронизовано</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="one">Скенирано QR кодова: <xliff:g id="scanned" example="1">%1$d</xliff:g> од <xliff:g id="total" example="1">%2$d</xliff:g></item>
+        <item quantity="few">Скенирано QR кодова: <xliff:g id="scanned">%1$d</xliff:g> од <xliff:g id="total">%2$d</xliff:g></item>
+        <item quantity="other">Скенирано QR кодова: <xliff:g id="scanned">%1$d</xliff:g> од <xliff:g id="total">%2$d</xliff:g></item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="one">Прескочен је <xliff:g id="number" example="1">%1$d</xliff:g> налог: Keyguard не може да генерише његове кодове.</item>
+        <item quantity="few">Прескочена су <xliff:g id="number">%1$d</xliff:g> налога: Keyguard не може да генерише њихове кодове.</item>
+        <item quantity="other">Прескочено је <xliff:g id="number">%1$d</xliff:g> налога: Keyguard не може да генерише њихове кодове.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="one">Направи <xliff:g id="number" example="1">%1$d</xliff:g> нову ставку.</item>
+        <item quantity="few">Направи <xliff:g id="number">%1$d</xliff:g> нове ставке.</item>
+        <item quantity="other">Направи <xliff:g id="number">%1$d</xliff:g> нових ставки.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="one">Додај једнократну лозинку у <xliff:g id="number" example="1">%1$d</xliff:g> постојећу ставку.</item>
+        <item quantity="few">Додај једнократне лозинке у <xliff:g id="number">%1$d</xliff:g> постојеће ставке.</item>
+        <item quantity="other">Додај једнократне лозинке у <xliff:g id="number">%1$d</xliff:g> постојећих ставки.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="one">Замени <xliff:g id="number" example="1">%1$d</xliff:g> постојећу једнократну лозинку.</item>
+        <item quantity="few">Замени <xliff:g id="number">%1$d</xliff:g> постојеће једнократне лозинке.</item>
+        <item quantity="other">Замени <xliff:g id="number">%1$d</xliff:g> постојећих једнократних лозинки.</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="one">Увезена је <xliff:g id="number" example="1">%1$d</xliff:g> једнократна лозинка.</item>
+        <item quantity="few">Увезене су <xliff:g id="number">%1$d</xliff:g> једнократне лозинке.</item>
+        <item quantity="other">Увезено је <xliff:g id="number">%1$d</xliff:g> једнократних лозинки.</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> колекција</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> колекције</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> колекција</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> особа има приступ</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> особе имају приступ</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> особа има приступ</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ставка ће бити избрисана.</item>
+        <item quantity="few"><xliff:g id="count" example="8">%1$d</xliff:g> ставке ће бити избрисане.</item>
+        <item quantity="other"><xliff:g id="count" example="8">%1$d</xliff:g> ставки ће бити избрисано.</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ставка ће бити избрисана, укључујући <xliff:g id="trashed" example="1">%2$d</xliff:g> у отпаду.</item>
+        <item quantity="few"><xliff:g id="count" example="10">%1$d</xliff:g> ставке ће бити избрисане, укључујући <xliff:g id="trashed" example="2">%2$d</xliff:g> у отпаду.</item>
+        <item quantity="other"><xliff:g id="count" example="10">%1$d</xliff:g> ставки ће бити избрисано, укључујући <xliff:g id="trashed" example="2">%2$d</xliff:g> у отпаду.</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ставка у отпаду ће бити избрисана.</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> ставке у отпаду ће бити избрисане.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ставки у отпаду ће бити избрисано.</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item</item>
+        <item quantity="few">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="few">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> особа</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> особе</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> особа</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> уређај</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> уређаја</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> уређаја</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="one">Повезано: <xliff:g id="connected" example="1">%1$d</xliff:g> од <xliff:g id="total" example="1">%2$d</xliff:g> уређаја</item>
+        <item quantity="few">Повезано: <xliff:g id="connected" example="1">%1$d</xliff:g> од <xliff:g id="total" example="2">%2$d</xliff:g> уређаја</item>
+        <item quantity="other">Повезано: <xliff:g id="connected" example="1">%1$d</xliff:g> од <xliff:g id="total" example="2">%2$d</xliff:g> уређаја</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="one">Тренутно повезано: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="few">Тренутно повезано: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">Тренутно повезано: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> промена садржи вредности које никада нису стигле.</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> промене садрже вредности које никада нису стигле.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> промена садржи вредности које никада нису стигле.</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="one"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> и још <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> и још <xliff:g id="count" example="2">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> и још <xliff:g id="count" example="2">%2$d</xliff:g></item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="one"><xliff:g id="peer" example="Pixel 9">%2$s</xliff:g>: <xliff:g id="count" example="1">%1$d</xliff:g> промена чека на слање</item>
+        <item quantity="few"><xliff:g id="peer" example="Pixel 9">%2$s</xliff:g>: <xliff:g id="count" example="12">%1$d</xliff:g> промене чекају на слање</item>
+        <item quantity="other"><xliff:g id="peer" example="Pixel 9">%2$s</xliff:g>: <xliff:g id="count" example="12">%1$d</xliff:g> промена чека на слање</item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="one">Промене чекају на слање на <xliff:g id="count" example="1">%1$d</xliff:g> уређај</item>
+        <item quantity="few">Промене чекају на слање на <xliff:g id="count" example="2">%1$d</xliff:g> уређаја</item>
+        <item quantity="other">Промене чекају на слање на <xliff:g id="count" example="2">%1$d</xliff:g> уређаја</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> промена</item>
+        <item quantity="few"><xliff:g id="count" example="12">%1$d</xliff:g> промене</item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> промена</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="one">Примљена је <xliff:g id="count" example="1">%1$d</xliff:g> порука</item>
+        <item quantity="few">Примљене су <xliff:g id="count" example="3">%1$d</xliff:g> поруке</item>
+        <item quantity="other">Примљено је <xliff:g id="count" example="3">%1$d</xliff:g> порука</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> порука одбијена</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> поруке одбијене</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> порука одбијено</item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> порука остављена за новију верзију апликације Keyguard</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> поруке остављене за новију верзију апликације Keyguard</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> порука остављено за новију верзију апликације Keyguard</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> датотека је само на другим уређајима</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> датотеке су само на другим уређајима</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> датотека је само на другим уређајима</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> само на другим уређајима</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> само на другим уређајима</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> само на другим уређајима</item>
+    </plurals>
+</resources>

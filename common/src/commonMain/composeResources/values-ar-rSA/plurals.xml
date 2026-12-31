@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="zero">الملفات الظاهرة لك: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="one">الملفات الظاهرة لك: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">الملفات الظاهرة لك: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="few">الملفات الظاهرة لك: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="many">الملفات الظاهرة لك: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="other">الملفات الظاهرة لك: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> ملفات</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ملف</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> ملفان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> ملفات</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> ملفًا</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ملف</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> حسابات</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> حساب</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> حسابين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> حسابات</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> حسابات</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> حسابات</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> مرات</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> مرة</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> مرتين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> مرات</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> مرات</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> مرات</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="zero">عدد العناصر التي تستخدمها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">عدد العناصر التي تستخدمها: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد العناصر التي تستخدمها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">عدد العناصر التي تستخدمها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">عدد العناصر التي تستخدمها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">عدد العناصر التي تستخدمها: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> كلمات</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> كلمة</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> كلمتين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> كلمات</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> كلمات</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> كلمات</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> حرف</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> حرف</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> حرفان</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> أحرف</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> حرفًا</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> حرف</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> نتائج</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> نتيجة</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> نتيجتين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> نتائج</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> نتائج</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> نتائج</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> ثواني</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> ثانية</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> ثانيتين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> ثواني</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> ثواني</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ثواني</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> دقائق</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> دقيقة</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> دقيقتين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> دقائق</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> دقائق</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> دقائق</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> ساعات</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> ساعة</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> ساعتين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> ساعات</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> ساعات</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ساعات</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> أيام</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> يوم</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> يومين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> أيام</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> أيام</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> أيام</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> أسبوع</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> أسبوع</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> أسبوغين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> بضعة أسابيع</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> عدة أسابيع</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> أسابيع أخرى</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> شهر</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> شهر واحد</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> شهرين</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> بضعة أشهر</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> عدة أشهر</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> أشهر أخرى</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> مفتاح مرور</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> مفتاح مرور</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> مفتاحا مرور</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> مفاتيح مرور</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> مفتاح مرور</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> مفتاح مرور</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> كلمة مرور لمرة واحدة</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> كلمة مرور لمرة واحدة</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> كلمتا مرور لمرة واحدة</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> كلمات مرور لمرة واحدة</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> كلمة مرور لمرة واحدة</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> كلمة مرور لمرة واحدة</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> مفتاح SSH</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> مفتاح SSH</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> مفتاحا SSH</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> مفاتيح SSH</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> مفتاح SSH</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> مفتاح SSH</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="zero">عدد شهادات SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">عدد شهادات SSH: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد شهادات SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">عدد شهادات SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">عدد شهادات SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">عدد شهادات SSH: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> مفتاح GPG</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> مفتاح GPG</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> مفتاحا GPG</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> مفاتيح GPG</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> مفتاح GPG</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> مفتاح GPG</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> بيئات غير مدعومة</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> بيئة غير مدعومة</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> بيئتان غير مدعومتين</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> بيئات غير مدعومة</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> بيئة غير مدعومة</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> بيئة غير مدعومة</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> مرفق</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> مرفق</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> مرفقان</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> مرفقات</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> مرفقًا</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> مرفق</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> أيقونة عنصر</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> أيقونة عنصر</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> أيقونتا عنصر</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> أيقونات عناصر</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> أيقونة عنصر</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> أيقونة عنصر</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> كلمة مرور سابقة محفوظة</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> كلمة مرور سابقة محفوظة</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> كلمتا مرور سابقتان محفوظتان</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> كلمات مرور سابقة محفوظة</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> كلمة مرور سابقة محفوظة</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> كلمة مرور سابقة محفوظة</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> مراجع لعناصر في البيئات</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> مرجع لعنصر في بيئة</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> مرجعان لعناصر في البيئات</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> مراجع لعناصر في البيئات</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> مرجعًا لعناصر في البيئات</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> مرجع لعناصر في البيئات</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="zero">عدد البيئات التي تحتوي على مراجع لعناصر يتعذّر نقلها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">عدد البيئات التي تحتوي على مراجع لعناصر يتعذّر نقلها: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد البيئات التي تحتوي على مراجع لعناصر يتعذّر نقلها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">عدد البيئات التي تحتوي على مراجع لعناصر يتعذّر نقلها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">عدد البيئات التي تحتوي على مراجع لعناصر يتعذّر نقلها: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">عدد البيئات التي تحتوي على مراجع لعناصر يتعذّر نقلها: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> عنصر مؤرشف</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> عنصر مؤرشف</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> عنصران مؤرشفان</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> عناصر مؤرشفة</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> عنصرًا مؤرشفًا</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> عنصر مؤرشف</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="zero">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">عدد العناصر: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> إدخالات لا يمكن لأي مفتاح في خزنتك فك تشفيرها</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> إدخال لا يمكن لأي مفتاح في خزنتك فك تشفيره</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> إدخالان لا يمكن لأي مفتاح في خزنتك فك تشفيرهما</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> إدخالات لا يمكن لأي مفتاح في خزنتك فك تشفيرها</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> إدخالًا لا يمكن لأي مفتاح في خزنتك فك تشفيره</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> إدخال لا يمكن لأي مفتاح في خزنتك فك تشفيره</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> عنصر</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> عنصر</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> عنصران</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> عناصر</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> عنصرًا</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> عنصر</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> ملفات تصدير غير معروفة</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> ملف تصدير غير معروف</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> ملفا تصدير غير معروفين</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> ملفات تصدير غير معروفة</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> ملف تصدير غير معروف</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ملف تصدير غير معروف</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> سجلات بصيغة CSV مشوّهة. قد يكون الاستيراد غير مكتمل.</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> سجل بصيغة CSV مشوّه. قد يكون الاستيراد غير مكتمل.</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> سجلان بصيغة CSV مشوّهان. قد يكون الاستيراد غير مكتمل.</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> سجلات بصيغة CSV مشوّهة. قد يكون الاستيراد غير مكتمل.</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> سجلًا بصيغة CSV مشوّهًا. قد يكون الاستيراد غير مكتمل.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> سجل بصيغة CSV مشوّه. قد يكون الاستيراد غير مكتمل.</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> حساب</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> حساب</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> حسابان</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> حسابات</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> حسابًا</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> حساب</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="zero">تحتوي البيانات المستلمة على <xliff:g id="number">%1$d</xliff:g> حساب؛ وتُستورد جميع العناصر الواردة فيها إلى هذا الحساب.</item>
+        <item quantity="one">تحتوي البيانات المستلمة على <xliff:g id="number" example="1">%1$d</xliff:g> حساب؛ وتُستورد جميع العناصر الواردة فيها إلى هذا الحساب.</item>
+        <item quantity="two">تحتوي البيانات المستلمة على <xliff:g id="number">%1$d</xliff:g> حسابين؛ وتُستورد جميع العناصر الواردة فيها إلى هذا الحساب.</item>
+        <item quantity="few">تحتوي البيانات المستلمة على <xliff:g id="number">%1$d</xliff:g> حسابات؛ وتُستورد جميع العناصر الواردة فيها إلى هذا الحساب.</item>
+        <item quantity="many">تحتوي البيانات المستلمة على <xliff:g id="number">%1$d</xliff:g> حسابًا؛ وتُستورد جميع العناصر الواردة فيها إلى هذا الحساب.</item>
+        <item quantity="other">تحتوي البيانات المستلمة على <xliff:g id="number">%1$d</xliff:g> حساب؛ وتُستورد جميع العناصر الواردة فيها إلى هذا الحساب.</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="zero">المجلدات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">المجلدات: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">المجلدات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">المجلدات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">المجلدات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">المجلدات: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="zero">بيانات تسجيل الدخول المحفوظة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">بيانات تسجيل الدخول المحفوظة: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">بيانات تسجيل الدخول المحفوظة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">بيانات تسجيل الدخول المحفوظة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">بيانات تسجيل الدخول المحفوظة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">بيانات تسجيل الدخول المحفوظة: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="zero">مفاتيح المرور: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">مفاتيح المرور: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">مفاتيح المرور: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">مفاتيح المرور: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">مفاتيح المرور: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">مفاتيح المرور: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="zero">رموز المرور لمرة واحدة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">رموز المرور لمرة واحدة: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">رموز المرور لمرة واحدة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">رموز المرور لمرة واحدة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">رموز المرور لمرة واحدة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">رموز المرور لمرة واحدة: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="zero">بطاقات الدفع: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">بطاقات الدفع: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">بطاقات الدفع: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">بطاقات الدفع: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">بطاقات الدفع: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">بطاقات الدفع: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="zero">الهويات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">الهويات: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">الهويات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">الهويات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">الهويات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">الهويات: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="zero">الحسابات المصرفية: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">الحسابات المصرفية: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">الحسابات المصرفية: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">الحسابات المصرفية: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">الحسابات المصرفية: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">الحسابات المصرفية: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="zero">رخص القيادة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">رخص القيادة: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">رخص القيادة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">رخص القيادة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">رخص القيادة: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">رخص القيادة: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="zero">جوازات السفر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">جوازات السفر: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">جوازات السفر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">جوازات السفر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">جوازات السفر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">جوازات السفر: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="zero">الملاحظات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">الملاحظات: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">الملاحظات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">الملاحظات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">الملاحظات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">الملاحظات: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="zero">مفاتيح SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">مفاتيح SSH: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">مفاتيح SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">مفاتيح SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">مفاتيح SSH: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">مفاتيح SSH: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="zero">مفاتيح GPG: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">مفاتيح GPG: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">مفاتيح GPG: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">مفاتيح GPG: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">مفاتيح GPG: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">مفاتيح GPG: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="zero">البيئات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">البيئات: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">البيئات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">البيئات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">البيئات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">البيئات: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد غير المدعومة</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> من بيانات الاعتماد غير المدعومة</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد غير المدعومة</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد غير المدعومة</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد غير المدعومة</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد غير المدعومة</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد المكررة</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> من بيانات الاعتماد المكررة</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد المكررة</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد المكررة</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد المكررة</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> من بيانات الاعتماد المكررة</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="zero"><xliff:g id="number">%1$d</xliff:g> مجلد</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> مجلد</item>
+        <item quantity="two"><xliff:g id="number">%1$d</xliff:g> مجلدان</item>
+        <item quantity="few"><xliff:g id="number">%1$d</xliff:g> مجلدات</item>
+        <item quantity="many"><xliff:g id="number">%1$d</xliff:g> مجلدًا</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> مجلد</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="zero">و<xliff:g id="number">%1$d</xliff:g> غيرها</item>
+        <item quantity="one">و<xliff:g id="number" example="1">%1$d</xliff:g> غيرها</item>
+        <item quantity="two">و<xliff:g id="number">%1$d</xliff:g> غيرها</item>
+        <item quantity="few">و<xliff:g id="number">%1$d</xliff:g> غيرها</item>
+        <item quantity="many">و<xliff:g id="number">%1$d</xliff:g> غيرها</item>
+        <item quantity="other">و<xliff:g id="number">%1$d</xliff:g> غيرها</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="zero">تم تخطي <xliff:g id="number">%1$d</xliff:g> عنصر لأن هذه الخزنة لا تدعم أنواعها.</item>
+        <item quantity="one">تم تخطي <xliff:g id="number" example="1">%1$d</xliff:g> عنصر لأن هذه الخزنة لا تدعم نوعه.</item>
+        <item quantity="two">تم تخطي <xliff:g id="number">%1$d</xliff:g> عنصرين لأن هذه الخزنة لا تدعم نوعيهما.</item>
+        <item quantity="few">تم تخطي <xliff:g id="number">%1$d</xliff:g> عناصر لأن هذه الخزنة لا تدعم أنواعها.</item>
+        <item quantity="many">تم تخطي <xliff:g id="number">%1$d</xliff:g> عنصرًا لأن هذه الخزنة لا تدعم أنواعها.</item>
+        <item quantity="other">تم تخطي <xliff:g id="number">%1$d</xliff:g> عنصر لأن هذه الخزنة لا تدعم أنواعها.</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="zero">عدد العناصر التي أُضيفت إلى الحساب: <xliff:g id="number">%1$d</xliff:g>.</item>
+        <item quantity="one">عدد العناصر التي أُضيفت إلى الحساب: <xliff:g id="number" example="1">%1$d</xliff:g>.</item>
+        <item quantity="two">عدد العناصر التي أُضيفت إلى الحساب: <xliff:g id="number">%1$d</xliff:g>.</item>
+        <item quantity="few">تمت إضافة <xliff:g id="number">%1$d</xliff:g> عناصر إلى الحساب.</item>
+        <item quantity="many">تمت إضافة <xliff:g id="number">%1$d</xliff:g> عنصرًا إلى الحساب.</item>
+        <item quantity="other">تمت إضافة <xliff:g id="number">%1$d</xliff:g> عنصر إلى الحساب.</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="zero"><xliff:g id="number">%1$s</xliff:g> سنة</item>
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> سنة واحدة</item>
+        <item quantity="two"><xliff:g id="number">%1$s</xliff:g> سنتان</item>
+        <item quantity="few"><xliff:g id="number">%1$s</xliff:g> بضع سنوات</item>
+        <item quantity="many"><xliff:g id="number">%1$s</xliff:g> سنوات عديدة</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> سنوات أخرى</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="zero">تم طلب رسالة تحقق لـ <xliff:g id="number">%1$s</xliff:g> عنوان</item>
+        <item quantity="one">تم طلب رسالة تحقق لعنوان <xliff:g id="number" example="1">%1$s</xliff:g></item>
+        <item quantity="two">تم طلب رسالة تحقق لعنوانين (<xliff:g id="number">%1$s</xliff:g>)</item>
+        <item quantity="few">تم طلب رسالة تحقق لـ <xliff:g id="number">%1$s</xliff:g> عناوين</item>
+        <item quantity="many">تم طلب رسالة تحقق لـ <xliff:g id="number">%1$s</xliff:g> عنوانًا</item>
+        <item quantity="other">تم طلب رسالة تحقق لـ <xliff:g id="number">%1$s</xliff:g> عنوان</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="zero">العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">العناصر: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="zero">المرفقات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">المرفقات: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">المرفقات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">المرفقات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">المرفقات: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">المرفقات: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="zero">عدد اللقطات المحتفَظ بها: %1$d</item>
+        <item quantity="one">عدد اللقطات المحتفَظ بها: %1$d</item>
+        <item quantity="two">عدد اللقطات المحتفَظ بها: %1$d</item>
+        <item quantity="few">عدد اللقطات المحتفَظ بها: %1$d</item>
+        <item quantity="many">عدد اللقطات المحتفَظ بها: %1$d</item>
+        <item quantity="other">عدد اللقطات المحتفَظ بها: %1$d</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="zero">أدخل رمز API لـ HIBP سداسيًا عشريًا بطول <xliff:g id="length" example="32">%1$d</xliff:g> حرف</item>
+        <item quantity="one">أدخل رمز API لـ HIBP سداسيًا عشريًا بطول <xliff:g id="length" example="1">%1$d</xliff:g> حرف</item>
+        <item quantity="two">أدخل رمز API لـ HIBP سداسيًا عشريًا بطول حرفين (<xliff:g id="length" example="32">%1$d</xliff:g>)</item>
+        <item quantity="few">أدخل رمز API لـ HIBP سداسيًا عشريًا بطول <xliff:g id="length" example="32">%1$d</xliff:g> أحرف</item>
+        <item quantity="many">أدخل رمز API لـ HIBP سداسيًا عشريًا بطول <xliff:g id="length" example="32">%1$d</xliff:g> حرفًا</item>
+        <item quantity="other">أدخل رمز API لـ HIBP سداسيًا عشريًا بطول <xliff:g id="length" example="32">%1$d</xliff:g> حرف</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="zero">تضمين كلمات المرور حتى <xliff:g id="length" example="12">%1$d</xliff:g> أرقام، مثل رموز PIN لبطاقات البنك، في فحص كلمات المرور الضعيفة والمكشوفة</item>
+        <item quantity="one">تضمين كلمات المرور حتى <xliff:g id="length" example="1">%1$d</xliff:g> رقم، مثل رموز PIN لبطاقات البنك، في فحص كلمات المرور الضعيفة والمكشوفة</item>
+        <item quantity="two">تضمين كلمات المرور حتى <xliff:g id="length" example="12">%1$d</xliff:g> رقمين، مثل رموز PIN لبطاقات البنك، في فحص كلمات المرور الضعيفة والمكشوفة</item>
+        <item quantity="few">تضمين كلمات المرور حتى <xliff:g id="length" example="12">%1$d</xliff:g> أرقام، مثل رموز PIN لبطاقات البنك، في فحص كلمات المرور الضعيفة والمكشوفة</item>
+        <item quantity="many">تضمين كلمات المرور حتى <xliff:g id="length" example="12">%1$d</xliff:g> رقمًا، مثل رموز PIN لبطاقات البنك، في فحص كلمات المرور الضعيفة والمكشوفة</item>
+        <item quantity="other">تضمين كلمات المرور حتى <xliff:g id="length" example="12">%1$d</xliff:g> رقم، مثل رموز PIN لبطاقات البنك، في فحص كلمات المرور الضعيفة والمكشوفة</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="zero">ستُحذف العناصر الموجودة في سلة المهملات تلقائيًا بعد مرور أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> يوم.</item>
+        <item quantity="one">ستُحذف العناصر الموجودة في سلة المهملات تلقائيًا بعد مرور أكثر من <xliff:g id="days" example="1">%1$d</xliff:g> يوم.</item>
+        <item quantity="two">ستُحذف العناصر الموجودة في سلة المهملات تلقائيًا بعد مرور أكثر من يومين (<xliff:g id="days" example="30">%1$d</xliff:g>).</item>
+        <item quantity="few">ستُحذف العناصر الموجودة في سلة المهملات تلقائيًا بعد مرور أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> أيام.</item>
+        <item quantity="many">ستُحذف العناصر الموجودة في سلة المهملات تلقائيًا بعد مرور أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> يومًا.</item>
+        <item quantity="other">ستُحذف العناصر الموجودة في سلة المهملات تلقائيًا بعد مرور أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> يوم.</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="zero">تنتهي الموافقة خلال <xliff:g id="seconds" example="30">%1$d</xliff:g> ثانية</item>
+        <item quantity="one">تنتهي الموافقة خلال <xliff:g id="seconds" example="1">%1$d</xliff:g> ثانية</item>
+        <item quantity="two">تنتهي الموافقة خلال ثانيتين (<xliff:g id="seconds" example="30">%1$d</xliff:g>)</item>
+        <item quantity="few">تنتهي الموافقة خلال <xliff:g id="seconds" example="30">%1$d</xliff:g> ثوانٍ</item>
+        <item quantity="many">تنتهي الموافقة خلال <xliff:g id="seconds" example="30">%1$d</xliff:g> ثانيةً</item>
+        <item quantity="other">تنتهي الموافقة خلال <xliff:g id="seconds" example="30">%1$d</xliff:g> ثانية</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="zero">تنتهي الموافقة خلال <xliff:g id="minutes" example="5">%1$d</xliff:g> دقيقة</item>
+        <item quantity="one">الدقائق المتبقية: <xliff:g id="minutes" example="1">%1$d</xliff:g></item>
+        <item quantity="two">الدقائق المتبقية: <xliff:g id="minutes" example="5">%1$d</xliff:g></item>
+        <item quantity="few">تنتهي الموافقة خلال <xliff:g id="minutes" example="5">%1$d</xliff:g> دقائق</item>
+        <item quantity="many">تنتهي الموافقة خلال <xliff:g id="minutes" example="5">%1$d</xliff:g> دقيقةً</item>
+        <item quantity="other">تنتهي الموافقة خلال <xliff:g id="minutes" example="5">%1$d</xliff:g> دقيقة</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="zero">معرّفات المستخدم النشطة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">معرّفات المستخدم النشطة: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">معرّفات المستخدم النشطة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">معرّفات المستخدم النشطة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="many">معرّفات المستخدم النشطة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">معرّفات المستخدم النشطة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="zero">عدد الملفات التي ستُعدَّل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد الملفات التي ستُعدَّل: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد الملفات التي ستُعدَّل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="few">عدد الملفات التي ستُعدَّل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="many">عدد الملفات التي ستُعدَّل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="other">عدد الملفات التي ستُعدَّل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="zero">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="one">عدد العناصر: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="few">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="many">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+        <item quantity="other">عدد العناصر: <xliff:g id="number">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="zero">عدد الشهادات التي تعذرت قراءتها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد الشهادات التي تعذرت قراءتها: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد الشهادات التي تعذرت قراءتها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">تعذرت قراءة <xliff:g id="count" example="2">%1$d</xliff:g> شهادات</item>
+        <item quantity="many">تعذرت قراءة <xliff:g id="count" example="2">%1$d</xliff:g> شهادة</item>
+        <item quantity="other">تعذرت قراءة <xliff:g id="count" example="2">%1$d</xliff:g> شهادة</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="zero">عدد الكتل الإضافية غير المعروضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد الكتل الإضافية غير المعروضة: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد الكتل الإضافية غير المعروضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> كتل إضافية غير معروضة</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> كتلة إضافية غير معروضة</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> كتلة إضافية غير معروضة</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="zero">عدد الخصائص: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد الخصائص: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد الخصائص: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> خصائص</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> خاصية</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> خاصية</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="zero">عدد العناصر: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد العناصر: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد العناصر: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> عناصر</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> عنصرًا</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> عنصر</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="zero">تم تثبيت <xliff:g id="count" example="2">%1$d</xliff:g> مضيف</item>
+        <item quantity="one">تم تثبيت <xliff:g id="count" example="1">%1$d</xliff:g> مضيف</item>
+        <item quantity="two">تم تثبيت <xliff:g id="count" example="2">%1$d</xliff:g> مضيفين</item>
+        <item quantity="few">تم تثبيت <xliff:g id="count" example="2">%1$d</xliff:g> مضيفين</item>
+        <item quantity="many">تم تثبيت <xliff:g id="count" example="2">%1$d</xliff:g> مضيفًا</item>
+        <item quantity="other">تم تثبيت <xliff:g id="count" example="2">%1$d</xliff:g> مضيف</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="zero">تم تخطي <xliff:g id="count" example="2">%1$d</xliff:g> إشارة مرجعية: عنوان URL الخاص بها غير صالح، أو لا يوفّر الوكيل مفتاحها</item>
+        <item quantity="one">تم تخطي <xliff:g id="count" example="1">%1$d</xliff:g> إشارة مرجعية: عنوان URL الخاص بها غير صالح، أو لا يوفّر الوكيل مفتاحها</item>
+        <item quantity="two">تم تخطي <xliff:g id="count" example="2">%1$d</xliff:g> إشارتين مرجعيتين: عنواني URL الخاصين بهما غير صالحين، أو لا يوفّر الوكيل مفتاحيهما</item>
+        <item quantity="few">تم تخطي <xliff:g id="count" example="2">%1$d</xliff:g> إشارات مرجعية: عناوين URL الخاصة بها غير صالحة، أو لا يوفّر الوكيل مفاتيحها</item>
+        <item quantity="many">تم تخطي <xliff:g id="count" example="2">%1$d</xliff:g> إشارة مرجعية: عناوين URL الخاصة بها غير صالحة، أو لا يوفّر الوكيل مفاتيحها</item>
+        <item quantity="other">تم تخطي <xliff:g id="count" example="2">%1$d</xliff:g> إشارة مرجعية: عنوان URL الخاص بها غير صالح، أو لا يوفّر الوكيل مفتاحها</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="zero"><xliff:g id="count" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> جهاز محدّث</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> من <xliff:g id="total" example="1">%2$d</xliff:g> جهاز محدّث</item>
+        <item quantity="two"><xliff:g id="count" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> جهازين محدّثين</item>
+        <item quantity="few"><xliff:g id="count" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> أجهزة محدّثة</item>
+        <item quantity="many"><xliff:g id="count" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> جهازًا محدّثًا</item>
+        <item quantity="other"><xliff:g id="count" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> جهاز محدّث</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="zero">تخزين الترحيل متوقف على <xliff:g id="count" example="2">%1$d</xliff:g> جهاز</item>
+        <item quantity="one">تخزين الترحيل متوقف على <xliff:g id="count" example="1">%1$d</xliff:g> جهاز</item>
+        <item quantity="two">تخزين الترحيل متوقف على <xliff:g id="count" example="2">%1$d</xliff:g> جهازين</item>
+        <item quantity="few">تخزين الترحيل متوقف على <xliff:g id="count" example="2">%1$d</xliff:g> أجهزة</item>
+        <item quantity="many">تخزين الترحيل متوقف على <xliff:g id="count" example="2">%1$d</xliff:g> جهازًا</item>
+        <item quantity="other">تخزين الترحيل متوقف على <xliff:g id="count" example="2">%1$d</xliff:g> جهاز</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="zero">عدد التكرارات: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="one">عدد التكرارات: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد التكرارات: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="few">عدد التكرارات: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="many">عدد التكرارات: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="other">عدد التكرارات: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="zero">عدد المسارات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+        <item quantity="one">عدد المسارات: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد المسارات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+        <item quantity="few">عدد المسارات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+        <item quantity="many">عدد المسارات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+        <item quantity="other">عدد المسارات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="zero">لم يعد بإمكان هذا الجهاز إضافة الأجهزة المرتبطة أو إزالتها أو فك ارتباطها في <xliff:g id="count" example="2">%1$d</xliff:g> مجموعات.</item>
+        <item quantity="one">لم يعد بإمكان هذا الجهاز إضافة الأجهزة المرتبطة أو إزالتها أو فك ارتباطها.</item>
+        <item quantity="two">لم يعد بإمكان هذا الجهاز إضافة الأجهزة المرتبطة أو إزالتها أو فك ارتباطها في <xliff:g id="count" example="2">%1$d</xliff:g> مجموعتين.</item>
+        <item quantity="few">لم يعد بإمكان هذا الجهاز إضافة الأجهزة المرتبطة أو إزالتها أو فك ارتباطها في <xliff:g id="count" example="2">%1$d</xliff:g> مجموعات.</item>
+        <item quantity="many">لم يعد بإمكان هذا الجهاز إضافة الأجهزة المرتبطة أو إزالتها أو فك ارتباطها في <xliff:g id="count" example="2">%1$d</xliff:g> مجموعة.</item>
+        <item quantity="other">لم يعد بإمكان هذا الجهاز إضافة الأجهزة المرتبطة أو إزالتها أو فك ارتباطها في <xliff:g id="count" example="2">%1$d</xliff:g> مجموعة.</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="zero">عدد الحسابات التي تتطلب انتباهك: <xliff:g id="count" example="2">%1$d</xliff:g>. افتح «<xliff:g id="section" example="Key protection">%2$s</xliff:g>» لتحديثها.</item>
+        <item quantity="one">عدد الحسابات التي تتطلب انتباهك: <xliff:g id="count" example="1">%1$d</xliff:g>. افتح «<xliff:g id="section" example="Key protection">%2$s</xliff:g>» لتحديثه.</item>
+        <item quantity="two">عدد الحسابات التي تتطلب انتباهك: <xliff:g id="count" example="2">%1$d</xliff:g>. افتح «<xliff:g id="section" example="Key protection">%2$s</xliff:g>» لتحديثهما.</item>
+        <item quantity="few">عدد الحسابات التي تتطلب انتباهك: <xliff:g id="count" example="2">%1$d</xliff:g>. افتح «<xliff:g id="section" example="Key protection">%2$s</xliff:g>» لتحديثها.</item>
+        <item quantity="many">عدد الحسابات التي تتطلب انتباهك: <xliff:g id="count" example="2">%1$d</xliff:g>. افتح «<xliff:g id="section" example="Key protection">%2$s</xliff:g>» لتحديثها.</item>
+        <item quantity="other">عدد الحسابات التي تتطلب انتباهك: <xliff:g id="count" example="2">%1$d</xliff:g>. افتح «<xliff:g id="section" example="Key protection">%2$s</xliff:g>» لتحديثها.</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="zero">السماح بالطلبات لمدة <xliff:g id="count" example="3">%1$d</xliff:g> دقيقة</item>
+        <item quantity="one">السماح بالطلبات لمدة <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة</item>
+        <item quantity="two">السماح بالطلبات لمدة <xliff:g id="count" example="3">%1$d</xliff:g> دقيقتين</item>
+        <item quantity="few">السماح بالطلبات لمدة <xliff:g id="count" example="3">%1$d</xliff:g> دقائق</item>
+        <item quantity="many">السماح بالطلبات لمدة <xliff:g id="count" example="3">%1$d</xliff:g> دقيقة</item>
+        <item quantity="other">السماح بالطلبات لمدة <xliff:g id="count" example="3">%1$d</xliff:g> دقيقة</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="zero">بيانات الدخول المحددة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="one">بيانات الدخول المحددة: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">بيانات الدخول المحددة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="few">بيانات الدخول المحددة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="many">بيانات الدخول المحددة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="other">بيانات الدخول المحددة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> حقل</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> حقل</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> حقلان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> حقول</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> حقلًا</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> حقل</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> مرفق</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> مرفق</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> مرفقان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> مرفقات</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> مرفقًا</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> مرفق</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="zero">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
+        <item quantity="one">عرض أول <xliff:g id="count" example="1">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
+        <item quantity="two">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
+        <item quantity="few">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
+        <item quantity="many">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
+        <item quantity="other">عرض أول <xliff:g id="count" example="50">%1$d</xliff:g> من بيانات الدخول. افتح Keyguard لرؤية الباقي.</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="zero">عرض أول <xliff:g id="count" example="20">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
+        <item quantity="one">عرض أول <xliff:g id="count" example="1">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
+        <item quantity="two">عرض أول <xliff:g id="count" example="20">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
+        <item quantity="few">عرض أول <xliff:g id="count" example="20">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
+        <item quantity="many">عرض أول <xliff:g id="count" example="20">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
+        <item quantity="other">عرض أول <xliff:g id="count" example="20">%1$d</xliff:g> من بيانات الدخول. اكتب المزيد لتضييق البحث.</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="zero">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="one">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="two">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال دقيقتين (<xliff:g id="count" example="5">%1$d</xliff:g>).</item>
+        <item quantity="few">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقائق.</item>
+        <item quantity="many">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="other">في تطبيق Keyguard لسطح المكتب، اختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم أقرن هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="zero">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="one">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="two">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال دقيقتين (<xliff:g id="count" example="5">%1$d</xliff:g>).</item>
+        <item quantity="few">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقائق.</item>
+        <item quantity="many">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="other">افتح قفل Keyguard واختر الإقران عبر WebSocket في إعدادات → الملء التلقائي → إضافة المتصفح. ثم اختر التحقق هنا خلال <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة.</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="zero">عدد المتصفحات المقترنة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد المتصفحات المقترنة: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد المتصفحات المقترنة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">عدد المتصفحات المقترنة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="many">عدد المتصفحات المقترنة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">عدد المتصفحات المقترنة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="zero">عدد المتصفحات المتصلة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد المتصفحات المتصلة: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد المتصفحات المتصلة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">عدد المتصفحات المتصلة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="many">عدد المتصفحات المتصلة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">عدد المتصفحات المتصلة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="zero">يتيح الإقران عبر WebSocket لمدة <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة</item>
+        <item quantity="one">يتيح الإقران عبر WebSocket لمدة <xliff:g id="count" example="1">%1$d</xliff:g> دقيقة</item>
+        <item quantity="two">يتيح الإقران عبر WebSocket لمدة دقيقتين (<xliff:g id="count" example="5">%1$d</xliff:g>)</item>
+        <item quantity="few">يتيح الإقران عبر WebSocket لمدة <xliff:g id="count" example="5">%1$d</xliff:g> دقائق</item>
+        <item quantity="many">يتيح الإقران عبر WebSocket لمدة <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة</item>
+        <item quantity="other">يتيح الإقران عبر WebSocket لمدة <xliff:g id="count" example="5">%1$d</xliff:g> دقيقة</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="zero">عدد الملفات التي تم فحصها: <xliff:g id="count" example="1200">%1$d</xliff:g></item>
+        <item quantity="one">عدد الملفات التي تم فحصها: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد الملفات التي تم فحصها: <xliff:g id="count" example="1200">%1$d</xliff:g></item>
+        <item quantity="few">تم فحص <xliff:g id="count" example="1200">%1$d</xliff:g> ملفات</item>
+        <item quantity="many">تم فحص <xliff:g id="count" example="1200">%1$d</xliff:g> ملفًا</item>
+        <item quantity="other">عدد الملفات التي تم فحصها: <xliff:g id="count" example="1200">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="zero">عدد المتغيرات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+        <item quantity="one">عدد المتغيرات: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد المتغيرات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> متغيرات</item>
+        <item quantity="many"><xliff:g id="count" example="4">%1$d</xliff:g> متغيرًا</item>
+        <item quantity="other">عدد المتغيرات: <xliff:g id="count" example="4">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="zero">عدد الملفات التي تم تخطّيها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد الملفات التي تم تخطّيها: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد الملفات التي تم تخطّيها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">تم تخطي <xliff:g id="count" example="2">%1$d</xliff:g> ملفات</item>
+        <item quantity="many">تم تخطي <xliff:g id="count" example="2">%1$d</xliff:g> ملفًا</item>
+        <item quantity="other">عدد الملفات التي تم تخطّيها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="zero">عدد الملفات التي تغيّرت منذ الفحص وتم تخطّيها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عدد الملفات التي تغيّرت منذ الفحص وتم تخطّيها: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عدد الملفات التي تغيّرت منذ الفحص وتم تخطّيها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> ملفات تغيّرت منذ الفحص وتم تخطيها</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> ملفًا تغيّرت منذ الفحص وتم تخطيها</item>
+        <item quantity="other">عدد الملفات التي تغيّرت منذ الفحص وتم تخطّيها: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="zero">مشكلات تحتاج إلى حل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="one">مشكلات تحتاج إلى حل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="two">مشكلات تحتاج إلى حل: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="number" example="2">%1$d</xliff:g> مشكلات للإصلاح</item>
+        <item quantity="many"><xliff:g id="number" example="2">%1$d</xliff:g> مشكلة للإصلاح</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> مشكلة للإصلاح</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="zero">الحسابات الجاري تحديثها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="one">الحسابات الجاري تحديثها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="two">الحسابات الجاري تحديثها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="few">جارٍ تحديث <xliff:g id="number" example="2">%1$d</xliff:g> حسابات</item>
+        <item quantity="many">جارٍ تحديث <xliff:g id="number" example="2">%1$d</xliff:g> حسابًا</item>
+        <item quantity="other">جارٍ تحديث <xliff:g id="number" example="2">%1$d</xliff:g> حساب</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="zero">التغييرات التي تنتظر الرفع: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="one">التغييرات التي تنتظر الرفع: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="two">التغييرات التي تنتظر الرفع: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="number" example="2">%1$d</xliff:g> تغييرات في انتظار الرفع</item>
+        <item quantity="many"><xliff:g id="number" example="2">%1$d</xliff:g> تغييرًا في انتظار الرفع</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> تغيير في انتظار الرفع</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="zero">العناصر التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="one">العناصر التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="two">العناصر التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="few">فشلت مزامنة <xliff:g id="number" example="2">%1$d</xliff:g> عناصر</item>
+        <item quantity="many">فشلت مزامنة <xliff:g id="number" example="2">%1$d</xliff:g> عنصرًا</item>
+        <item quantity="other">فشلت مزامنة <xliff:g id="number" example="2">%1$d</xliff:g> عنصر</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="zero">المجلدات التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="one">المجلدات التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="two">المجلدات التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="few">فشلت مزامنة <xliff:g id="number" example="2">%1$d</xliff:g> مجلدات</item>
+        <item quantity="many">فشلت مزامنة <xliff:g id="number" example="2">%1$d</xliff:g> مجلدًا</item>
+        <item quantity="other">فشلت مزامنة <xliff:g id="number" example="2">%1$d</xliff:g> مجلد</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="zero">عناصر «يرسل» التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="one">عناصر «يرسل» التي تعذّرت مزامنتها: <xliff:g id="number" example="1">%1$d</xliff:g></item>
+        <item quantity="two">عناصر «يرسل» التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="few">عناصر «يرسل» التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="many">عناصر «يرسل» التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+        <item quantity="other">عناصر «يرسل» التي تعذّرت مزامنتها: <xliff:g id="number" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="zero">رموز QR الممسوحة ضوئيًا: <xliff:g id="scanned">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g></item>
+        <item quantity="one">رموز QR الممسوحة ضوئيًا: <xliff:g id="scanned" example="1">%1$d</xliff:g> من <xliff:g id="total" example="1">%2$d</xliff:g></item>
+        <item quantity="two">رموز QR الممسوحة ضوئيًا: <xliff:g id="scanned">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g></item>
+        <item quantity="few">رموز QR الممسوحة ضوئيًا: <xliff:g id="scanned">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g></item>
+        <item quantity="many">رموز QR الممسوحة ضوئيًا: <xliff:g id="scanned">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g></item>
+        <item quantity="other">رموز QR الممسوحة ضوئيًا: <xliff:g id="scanned">%1$d</xliff:g> من <xliff:g id="total">%2$d</xliff:g></item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="zero">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع Keyguard إنشاء رموزها.</item>
+        <item quantity="one">عدد الحسابات التي تم تخطيها: <xliff:g id="number" example="1">%1$d</xliff:g>. يتعذّر على Keyguard إنشاء رموز لها.</item>
+        <item quantity="two">عدد الحسابات التي تم تخطيها: <xliff:g id="number">%1$d</xliff:g>. يتعذّر على Keyguard إنشاء رموز لها.</item>
+        <item quantity="few">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابات: لا يستطيع Keyguard إنشاء رموزها.</item>
+        <item quantity="many">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع Keyguard إنشاء رموزها.</item>
+        <item quantity="other">تم تخطي <xliff:g id="number">%1$d</xliff:g> حسابًا: لا يستطيع Keyguard إنشاء رموزها.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="zero">إنشاء <xliff:g id="number">%1$d</xliff:g> عنصرًا جديدًا.</item>
+        <item quantity="one">عدد العناصر الجديدة التي سيتم إنشاؤها: <xliff:g id="number" example="1">%1$d</xliff:g>.</item>
+        <item quantity="two">عدد العناصر الجديدة التي سيتم إنشاؤها: <xliff:g id="number">%1$d</xliff:g>.</item>
+        <item quantity="few">إنشاء <xliff:g id="number">%1$d</xliff:g> عناصر جديدة.</item>
+        <item quantity="many">إنشاء <xliff:g id="number">%1$d</xliff:g> عنصرًا جديدًا.</item>
+        <item quantity="other">إنشاء <xliff:g id="number">%1$d</xliff:g> عنصرًا جديدًا.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="zero">إضافة رموز مرور لمرة واحدة إلى <xliff:g id="number">%1$d</xliff:g> عنصرًا موجودًا.</item>
+        <item quantity="one">عدد العناصر الحالية التي ستُضاف إليها رموز مرور لمرة واحدة: <xliff:g id="number" example="1">%1$d</xliff:g>.</item>
+        <item quantity="two">عدد العناصر الحالية التي ستُضاف إليها رموز مرور لمرة واحدة: <xliff:g id="number">%1$d</xliff:g>.</item>
+        <item quantity="few">إضافة رموز مرور لمرة واحدة إلى <xliff:g id="number">%1$d</xliff:g> عناصر موجودة.</item>
+        <item quantity="many">إضافة رموز مرور لمرة واحدة إلى <xliff:g id="number">%1$d</xliff:g> عنصرًا موجودًا.</item>
+        <item quantity="other">إضافة رموز مرور لمرة واحدة إلى <xliff:g id="number">%1$d</xliff:g> عنصرًا موجودًا.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="zero">استبدال <xliff:g id="number">%1$d</xliff:g> رمز مرور لمرة واحدة موجود.</item>
+        <item quantity="one">عدد رموز المرور الحالية لمرة واحدة التي سيتم استبدالها: <xliff:g id="number" example="1">%1$d</xliff:g>.</item>
+        <item quantity="two">عدد رموز المرور الحالية لمرة واحدة التي سيتم استبدالها: <xliff:g id="number">%1$d</xliff:g>.</item>
+        <item quantity="few">استبدال <xliff:g id="number">%1$d</xliff:g> رموز مرور لمرة واحدة موجودة.</item>
+        <item quantity="many">استبدال <xliff:g id="number">%1$d</xliff:g> رمز مرور لمرة واحدة موجود.</item>
+        <item quantity="other">استبدال <xliff:g id="number">%1$d</xliff:g> رمز مرور لمرة واحدة موجود.</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="zero">تم استيراد <xliff:g id="number">%1$d</xliff:g> رمز مرور لمرة واحدة.</item>
+        <item quantity="one">عدد رموز المرور لمرة واحدة التي تم استيرادها: <xliff:g id="number" example="1">%1$d</xliff:g>.</item>
+        <item quantity="two">عدد رموز المرور لمرة واحدة التي تم استيرادها: <xliff:g id="number">%1$d</xliff:g>.</item>
+        <item quantity="few">تم استيراد <xliff:g id="number">%1$d</xliff:g> رموز مرور لمرة واحدة.</item>
+        <item quantity="many">تم استيراد <xliff:g id="number">%1$d</xliff:g> رمز مرور لمرة واحدة.</item>
+        <item quantity="other">تم استيراد <xliff:g id="number">%1$d</xliff:g> رمز مرور لمرة واحدة.</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> مجموعات</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> مجموعة</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> مجموعتان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> مجموعات</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> مجموعةً</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> مجموعة</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> أشخاص لديهم وصول</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> شخص لديه وصول</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> شخصان لديهما وصول</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> أشخاص لديهم وصول</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> شخصًا لديهم وصول</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> شخص لديهم وصول</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="zero">سيُحذف <xliff:g id="count" example="8">%1$d</xliff:g> عنصر.</item>
+        <item quantity="one">سيُحذف <xliff:g id="count" example="1">%1$d</xliff:g> عنصر.</item>
+        <item quantity="two">سيُحذف <xliff:g id="count" example="8">%1$d</xliff:g> عنصران.</item>
+        <item quantity="few">ستُحذف <xliff:g id="count" example="8">%1$d</xliff:g> عناصر.</item>
+        <item quantity="many">سيُحذف <xliff:g id="count" example="8">%1$d</xliff:g> عنصرًا.</item>
+        <item quantity="other">سيُحذف <xliff:g id="count" example="8">%1$d</xliff:g> عنصر.</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="zero">سيُحذف <xliff:g id="count" example="10">%1$d</xliff:g> عنصر، بما في ذلك <xliff:g id="trashed" example="2">%2$d</xliff:g> في سلة المهملات.</item>
+        <item quantity="one">سيُحذف <xliff:g id="count" example="1">%1$d</xliff:g> عنصر، بما في ذلك <xliff:g id="trashed" example="1">%2$d</xliff:g> في سلة المهملات.</item>
+        <item quantity="two">سيُحذف <xliff:g id="count" example="10">%1$d</xliff:g> عنصران، بما في ذلك <xliff:g id="trashed" example="2">%2$d</xliff:g> في سلة المهملات.</item>
+        <item quantity="few">ستُحذف <xliff:g id="count" example="10">%1$d</xliff:g> عناصر، بما في ذلك <xliff:g id="trashed" example="2">%2$d</xliff:g> في سلة المهملات.</item>
+        <item quantity="many">سيُحذف <xliff:g id="count" example="10">%1$d</xliff:g> عنصرًا، بما في ذلك <xliff:g id="trashed" example="2">%2$d</xliff:g> في سلة المهملات.</item>
+        <item quantity="other">سيُحذف <xliff:g id="count" example="10">%1$d</xliff:g> عنصر، بما في ذلك <xliff:g id="trashed" example="2">%2$d</xliff:g> في سلة المهملات.</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="zero">سيُحذف <xliff:g id="count" example="2">%1$d</xliff:g> عنصر من سلة المهملات.</item>
+        <item quantity="one">سيُحذف <xliff:g id="count" example="1">%1$d</xliff:g> عنصر من سلة المهملات.</item>
+        <item quantity="two">سيُحذف <xliff:g id="count" example="2">%1$d</xliff:g> عنصران من سلة المهملات.</item>
+        <item quantity="few">ستُحذف <xliff:g id="count" example="2">%1$d</xliff:g> عناصر من سلة المهملات.</item>
+        <item quantity="many">سيُحذف <xliff:g id="count" example="2">%1$d</xliff:g> عنصرًا من سلة المهملات.</item>
+        <item quantity="other">سيُحذف <xliff:g id="count" example="2">%1$d</xliff:g> عنصر من سلة المهملات.</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="zero">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item</item>
+        <item quantity="two">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+        <item quantity="few">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+        <item quantity="many">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="zero">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="two">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="few">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="many">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> أشخاص</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> شخص</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> شخصان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> أشخاص</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> شخصًا</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> شخص</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> أجهزة</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> جهاز</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> جهازان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> أجهزة</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> جهازًا</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> جهاز</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="zero"><xliff:g id="connected" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> أجهزة متصلة</item>
+        <item quantity="one"><xliff:g id="connected" example="1">%1$d</xliff:g> من <xliff:g id="total" example="1">%2$d</xliff:g> جهاز متصل</item>
+        <item quantity="two"><xliff:g id="connected" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> جهازين متصلين</item>
+        <item quantity="few"><xliff:g id="connected" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> أجهزة متصلة</item>
+        <item quantity="many"><xliff:g id="connected" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> جهازًا متصلًا</item>
+        <item quantity="other"><xliff:g id="connected" example="1">%1$d</xliff:g> من <xliff:g id="total" example="2">%2$d</xliff:g> جهاز متصل</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="zero">المتصلة الآن: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">المتصلة الآن: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">المتصلة الآن: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">المتصلة الآن: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="many">المتصلة الآن: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">المتصلة الآن: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="zero">عدد التغييرات التي لم تصل قيمها قط: <xliff:g id="count" example="2">%1$d</xliff:g>.</item>
+        <item quantity="one">عدد التغييرات التي لم تصل قيمها قط: <xliff:g id="count" example="1">%1$d</xliff:g>.</item>
+        <item quantity="two">عدد التغييرات التي لم تصل قيمها قط: <xliff:g id="count" example="2">%1$d</xliff:g>.</item>
+        <item quantity="few">عدد التغييرات التي لم تصل قيمها قط: <xliff:g id="count" example="2">%1$d</xliff:g>.</item>
+        <item quantity="many">عدد التغييرات التي لم تصل قيمها قط: <xliff:g id="count" example="2">%1$d</xliff:g>.</item>
+        <item quantity="other">عدد التغييرات التي لم تصل قيمها قط: <xliff:g id="count" example="2">%1$d</xliff:g>.</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="zero"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> و<xliff:g id="count" example="2">%2$d</xliff:g> آخرين</item>
+        <item quantity="one"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> و<xliff:g id="count" example="1">%2$d</xliff:g> آخر</item>
+        <item quantity="two"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> و<xliff:g id="count" example="2">%2$d</xliff:g> آخرين</item>
+        <item quantity="few"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> و<xliff:g id="count" example="2">%2$d</xliff:g> آخرين</item>
+        <item quantity="many"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> و<xliff:g id="count" example="2">%2$d</xliff:g> آخرين</item>
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> و<xliff:g id="count" example="2">%2$d</xliff:g> آخرين</item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="zero"><xliff:g id="count" example="12">%1$d</xliff:g> تغييرات بانتظار <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> تغيير بانتظار <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="two"><xliff:g id="count" example="12">%1$d</xliff:g> تغييران بانتظار <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="12">%1$d</xliff:g> تغييرات بانتظار <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="count" example="12">%1$d</xliff:g> تغييرًا بانتظار <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> تغيير بانتظار <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="zero">تغييرات بانتظار <xliff:g id="count" example="2">%1$d</xliff:g> أجهزة</item>
+        <item quantity="one">تغييرات بانتظار <xliff:g id="count" example="1">%1$d</xliff:g> جهاز</item>
+        <item quantity="two">تغييرات بانتظار <xliff:g id="count" example="2">%1$d</xliff:g> جهازين</item>
+        <item quantity="few">تغييرات بانتظار <xliff:g id="count" example="2">%1$d</xliff:g> أجهزة</item>
+        <item quantity="many">تغييرات بانتظار <xliff:g id="count" example="2">%1$d</xliff:g> جهازًا</item>
+        <item quantity="other">تغييرات بانتظار <xliff:g id="count" example="2">%1$d</xliff:g> جهاز</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="zero"><xliff:g id="count" example="12">%1$d</xliff:g> تغييرات</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> تغيير</item>
+        <item quantity="two"><xliff:g id="count" example="12">%1$d</xliff:g> تغييران</item>
+        <item quantity="few"><xliff:g id="count" example="12">%1$d</xliff:g> تغييرات</item>
+        <item quantity="many"><xliff:g id="count" example="12">%1$d</xliff:g> تغييرًا</item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> تغيير</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="zero">الرسائل المستلمة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="one">الرسائل المستلمة: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">الرسائل المستلمة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="few">الرسائل المستلمة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="many">الرسائل المستلمة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="other">الرسائل المستلمة: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="zero">الرسائل المرفوضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">الرسائل المرفوضة: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">الرسائل المرفوضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">الرسائل المرفوضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="many">الرسائل المرفوضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">الرسائل المرفوضة: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="zero">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="one">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="few">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="many">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+        <item quantity="other">رسائل متروكة لإصدار أحدث: <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> ملفات موجودة على أجهزة أخرى فقط</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ملف موجود على أجهزة أخرى فقط</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> ملفان موجودان على أجهزة أخرى فقط</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> ملفات موجودة على أجهزة أخرى فقط</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> ملفًا موجودًا على أجهزة أخرى فقط</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ملف موجود على أجهزة أخرى فقط</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="zero">على أجهزة أخرى فقط: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="one">على أجهزة أخرى فقط: <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two">على أجهزة أخرى فقط: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="few">على أجهزة أخرى فقط: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="many">على أجهزة أخرى فقط: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+        <item quantity="other">على أجهزة أخرى فقط: <xliff:g id="count" example="3">%1$d</xliff:g></item>
+    </plurals>
+</resources>

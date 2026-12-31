@@ -1,0 +1,106 @@
+name: "Setup Gradle"
+description: "Install the JDK and configure the shared Gradle cache"
+inputs:
+  # We use Jetbrains distribution because it contains many fixes
+  # for AWT. For example, with the other distributions I can not
+  # make a POPUP window and have an input field in it.
+  java-distribution:
+    description: 'Java Distribution'
+    required: true
+    default: 'jetbrains'
+  java-version:
+    description: 'Java Version'
+    required: true
+    default: '21'
+  cache-write-only:
+    description: 'Cache Write Only'
+    required: true
+    default: 'false'
+  # One job per group and runner OS writes the Gradle User Home cache on the
+  # default branch; the rest only read it. Fewer, shared entries stay under
+  # the repository's cache quota, so they aren't evicted before use.
+  # Release builds pass 'disabled': they must not restore a cache that other
+  # workflows wrote (zizmor: cache-poisoning).
+  cache:
+    description: "Cache mode: 'read-only', 'write' or 'disabled'"
+    required: false
+    default: 'read-only'
+  cache-group:
+    description: "Jobs with the same Gradle dependencies: 'android', 'desktop' or 'apple'"
+    required: false
+    default: ''
+runs:
+  using: "composite"
+  steps:
+    - name: "Setup JDK"
+      id: setup-java
+      uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+      # JetBrains Runtime lookup reads this env var for GitHub API auth;
+      # otherwise hosted runners share the anonymous IP rate limit.
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      with:
+        distribution: ${{ inputs.java-distribution }}
+        java-version: ${{ inputs.java-version }}
+    - name: "Setup Gradle daemon JDK (Windows ARM64)"
+      if: ${{ runner.os == 'Windows' && runner.arch == 'ARM64' }}
+      id: setup-daemon-java
+      uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+      with:
+        distribution: microsoft
+        java-version: '21.0.1'
+        architecture: aarch64
+    - name: "Setup Gradle"
+      uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+      env:
+        JAVA_HOME: ${{ steps.setup-daemon-java.outputs.path || steps.setup-java.outputs.path }}
+        # The cache key uses the group instead of the job ID and matrix, so a
+        # reader restores its group's latest entry. The post step that saves
+        # the cache reads the same variables.
+        GRADLE_BUILD_ACTION_CACHE_KEY_JOB: ${{ inputs.cache-group }}
+        GRADLE_BUILD_ACTION_CACHE_KEY_JOB_INSTANCE: ${{ inputs.cache-group }}
+      with:
+        # The proprietary gradle-actions-caching library, under the Gradle
+        # Technologies Terms of Use. The 'basic' provider ignores the cache
+        # groups and starts cold after any build script change. It is never
+        # loaded when the cache is disabled, as in release builds.
+        cache-provider: enhanced
+        cache-disabled: ${{ inputs.cache == 'disabled' }}
+        cache-read-only: ${{ inputs.cache != 'write' || (github.event.repository != null && github.ref_name != github.event.repository.default_branch) }}
+        cache-write-only: ${{ inputs.cache-write-only }}
+    # Standard Apple Silicon runners have 7 GB of RAM. Give the compiler and
+    # Gradle one heap and limit concurrent work to leave room for native tools.
+    - name: "Configure Gradle for Apple Silicon"
+      if: ${{ runner.os == 'macOS' && runner.arch == 'ARM64' }}
+      shell: bash
+      env:
+        CI_GRADLE_PROPERTIES: |
+          kotlin.compiler.execution.strategy=in-process
+          org.gradle.jvmargs=-Xmx5g -Dfile.encoding=UTF-8
+          org.gradle.workers.max=1
+      run: bash "$GITHUB_ACTION_PATH/setup_gradle_properties.sh"
+    - name: "Configure CI Gradle defaults"
+      if: ${{ runner.os != 'macOS' || runner.arch != 'ARM64' }}
+      shell: bash
+      env:
+        CI_GRADLE_PROPERTIES: |
+          kotlin.compiler.execution.strategy=daemon
+          org.gradle.jvmargs=-Xmx4096m -Dfile.encoding=UTF-8
+          kotlin.daemon.jvmargs=-Xmx6g
+      run: bash "$GITHUB_ACTION_PATH/setup_gradle_properties.sh"
+    - name: "Configure Gradle daemon JDK (Windows ARM64)"
+      if: ${{ runner.os == 'Windows' && runner.arch == 'ARM64' }}
+      shell: bash
+      env:
+        GRADLE_DAEMON_JAVA_HOME: ${{ steps.setup-daemon-java.outputs.path }}
+        GRADLE_TOOLCHAIN_JAVA_HOME: ${{ steps.setup-java.outputs.path }}
+      run: |
+        # Daemon criteria override org.gradle.java.home; remove them only in this CI checkout.
+        rm -- gradle/gradle-daemon-jvm.properties
+        # Java properties treat backslashes as escapes. Keep JBR available for app packaging.
+        daemon_java_home="${GRADLE_DAEMON_JAVA_HOME//\\//}"
+        toolchain_java_home="${GRADLE_TOOLCHAIN_JAVA_HOME//\\//}"
+        printf -v CI_GRADLE_PROPERTIES 'org.gradle.java.home=%s\norg.gradle.java.installations.paths=%s' \
+          "$daemon_java_home" "$toolchain_java_home"
+        export CI_GRADLE_PROPERTIES
+        bash "$GITHUB_ACTION_PATH/setup_gradle_properties.sh"

@@ -1,0 +1,77 @@
+package com.artemchep.keyguard.crypto
+
+import com.artemchep.keyguard.util.io.artifact.KEYGUARD_TEMPORARY_ARTIFACT_PREFIX
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.io.Buffer
+import kotlinx.io.buffered
+import kotlinx.io.readByteArray
+import platform.Foundation.NSFileManager
+import platform.Foundation.NSTemporaryDirectory
+import kotlin.test.Test
+import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+
+@OptIn(ExperimentalForeignApi::class)
+class OpenPgpPlaintextStagingAppleTest {
+    @Test
+    fun plaintextIsPublishedFromUnlinkedDescriptorAfterSuccessfulFinalization() {
+        val output = Buffer()
+        val plaintext = ByteArray(2 * 64 * 1024 + 31) { index ->
+            (index % 251).toByte()
+        }
+        val entriesBefore = privateTemporaryStorageEntries()
+
+        val result = withStagedOpenPgpPlaintext(
+            output = output,
+            memoryLimitBytes = 0L,
+        ) { staging ->
+            assertEquals(entriesBefore, privateTemporaryStorageEntries())
+            staging.write(plaintext)
+            "finished"
+        }
+
+        assertEquals(entriesBefore, privateTemporaryStorageEntries())
+        assertEquals("finished", result)
+        assertContentEquals(plaintext, output.readByteArray())
+    }
+
+    @Test
+    fun privateTemporaryStorageEnforcesWriteSealReadLifecycle() {
+        createPrivateTemporaryStorage().use { storage ->
+            val sink = storage.sink()
+            assertFailsWith<IllegalStateException> { storage.sink() }
+            assertFailsWith<IllegalStateException> { storage.source() }
+
+            val plaintext = byteArrayOf(1, 2, 3)
+            sink.write(Buffer().apply { write(plaintext) }, plaintext.size.toLong())
+            storage.sealForReading()
+
+            assertFailsWith<IllegalStateException> { storage.sealForReading() }
+            assertFailsWith<IllegalStateException> { storage.sink() }
+            assertFailsWith<IllegalStateException> {
+                sink.write(Buffer().apply { writeByte(4) }, 1L)
+            }
+
+            val actual = storage.source().buffered().use { source ->
+                source.readByteArray()
+            }
+            assertContentEquals(plaintext, actual)
+            val replayed = storage.source().buffered().use { source ->
+                source.readByteArray()
+            }
+            assertContentEquals(plaintext, replayed)
+        }
+    }
+
+    private fun privateTemporaryStorageEntries(): Set<String> = NSFileManager.defaultManager
+        .contentsOfDirectoryAtPath(
+            path = NSTemporaryDirectory(),
+            error = null,
+        )
+        .orEmpty()
+        .filterIsInstance<String>()
+        .filterTo(mutableSetOf()) { name ->
+            name.startsWith(KEYGUARD_TEMPORARY_ARTIFACT_PREFIX)
+        }
+}

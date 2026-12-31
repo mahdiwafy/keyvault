@@ -1,0 +1,198 @@
+package com.artemchep.keyguard.feature.send.add
+
+import com.artemchep.keyguard.common.model.DSend
+import com.artemchep.keyguard.feature.auth.common.TextCell
+import com.artemchep.keyguard.feature.auth.common.TextFieldHandle
+import com.artemchep.keyguard.feature.filepicker.FilePickerResult
+import com.artemchep.keyguard.feature.fileupload.BITWARDEN_FILE_UPLOAD_MAX_BYTES
+import com.artemchep.keyguard.feature.home.vault.add.AddStateTestScope
+import com.artemchep.keyguard.platform.leParseUri
+import com.artemchep.keyguard.test.createSend
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class SendAddStateProducerTest {
+    @Test
+    fun prefilledTextAndExistingFileRequireAnEligibleAccount() = runTest {
+        val cases = listOf(
+            SendAddRoute.Args(DSend.Type.Text, name = "Login", text = "username"),
+            SendAddRoute.Args(DSend.Type.File, initialValue = createExistingFileSend()),
+        )
+        for (args in cases) {
+            val account = MutableStateFlow(SendOwnershipData(null))
+            val form = SendForm(AddStateTestScope(backgroundScope), args, account)
+            assertFalse(form.readyToSave)
+            account.value = SendOwnershipData("")
+            assertFalse(form.readyToSave)
+            account.value = SendOwnershipData("bitwarden")
+            assertTrue(form.readyToSave)
+            assertFalse(form.validator()(form.capture()).hasErrors)
+        }
+    }
+
+    @Test
+    fun newFileSendRequiresASelectionAndNonblankName() = runTest {
+        val form = SendForm(
+            AddStateTestScope(backgroundScope),
+            SendAddRoute.Args(DSend.Type.File, name = "Send"),
+            MutableStateFlow(SendOwnershipData("bitwarden")),
+        )
+        val validate = form.validator()
+        form.fileName.onChange("invoice.pdf")
+        assertEquals(SendFields.attachmentId, validate(form.capture()).errors.single().fieldId)
+        form.fileUri.value = "content://send/file"
+        form.fileName.onChange("  ")
+        assertEquals(SendFields.attachmentId, validate(form.capture()).errors.single().fieldId)
+        form.fileName.onChange("invoice.pdf")
+        assertFalse(validate(form.capture()).hasErrors)
+    }
+
+    @Test
+    fun `existing file attachment config is read only`() {
+        val config = existingSendFileAttachmentConfig(
+            file = DSend.File(
+                id = "file-1",
+                fileName = "invoice.pdf",
+                sizeName = "12 KB",
+            ),
+        )
+
+        assertEquals("file-1", config.id)
+        assertEquals("12 KB", config.size)
+        assertTrue(config.synced)
+        assertFalse(config.editable)
+    }
+
+    @Test
+    fun `selected file seeds attachment fields without prefilling send title`() {
+        val args = SendAddRoute.Args(
+            type = DSend.Type.File,
+            selectedFile = FilePickerResult(
+                uri = leParseUri("content://send/file"),
+                name = "invoice.pdf",
+                size = 2048L,
+            ),
+        )
+
+        val file = selectedFileToCreateSendFile(args.selectedFile)
+
+        assertNull(args.name)
+        assertEquals("content://send/file", file.uri)
+        assertEquals("invoice.pdf", file.name)
+        assertEquals(2048L, file.size)
+    }
+
+    @Test
+    fun `selected file without picker name seeds blank send attachment name`() {
+        val file = selectedFileToCreateSendFile(
+            selectedFile = FilePickerResult(
+                uri = leParseUri("content://send/file"),
+                name = null,
+                size = 2048L,
+            ),
+        )
+
+        assertEquals("content://send/file", file.uri)
+        assertEquals("", file.name)
+        assertEquals(2048L, file.size)
+    }
+
+    @Test
+    fun `selected file over bitwarden upload limit is ignored`() {
+        val file = selectedFileToCreateSendFile(
+            selectedFile = FilePickerResult(
+                uri = leParseUri("content://send/file"),
+                name = "large.bin",
+                size = BITWARDEN_FILE_UPLOAD_MAX_BYTES + 1L,
+            ),
+        )
+
+        assertNull(file.uri)
+        assertNull(file.name)
+        assertNull(file.size)
+    }
+
+    @Test
+    fun `apply selected send file over bitwarden upload limit keeps existing selection`() {
+        val uriSink = MutableStateFlow<String?>("content://send/old")
+        val nameHandle = TextFieldHandle(MutableStateFlow(TextCell("old.txt")))
+        val sizeSink = MutableStateFlow<Long?>(128L)
+
+        val applied = applySelectedSendFile(
+            result = FilePickerResult(
+                uri = leParseUri("content://send/large"),
+                name = "large.bin",
+                size = BITWARDEN_FILE_UPLOAD_MAX_BYTES + 1L,
+            ),
+            uriSink = uriSink,
+            nameHandle = nameHandle,
+            sizeSink = sizeSink,
+        )
+
+        assertFalse(applied)
+        assertEquals("content://send/old", uriSink.value)
+        assertEquals("old.txt", nameHandle.sink.value.text)
+        assertEquals(0, nameHandle.sink.value.revision)
+        assertEquals(128L, sizeSink.value)
+    }
+
+    @Test
+    fun `apply selected send file replaces existing local selection`() {
+        val uriSink = MutableStateFlow<String?>("content://send/old")
+        val nameHandle = TextFieldHandle(MutableStateFlow(TextCell("old.txt")))
+        val sizeSink = MutableStateFlow<Long?>(128L)
+
+        applySelectedSendFile(
+            result = FilePickerResult(
+                uri = leParseUri("content://send/new"),
+                name = "new.txt",
+                size = 512L,
+            ),
+            uriSink = uriSink,
+            nameHandle = nameHandle,
+            sizeSink = sizeSink,
+        )
+
+        assertEquals("content://send/new", uriSink.value)
+        assertEquals("new.txt", nameHandle.sink.value.text)
+        assertEquals(512L, sizeSink.value)
+    }
+
+    @Test
+    fun `apply selected send file without picker name uses blank attachment name`() {
+        val uriSink = MutableStateFlow<String?>(null)
+        val nameHandle = TextFieldHandle(MutableStateFlow(TextCell("old.txt")))
+        val sizeSink = MutableStateFlow<Long?>(null)
+
+        applySelectedSendFile(
+            result = FilePickerResult(
+                uri = leParseUri("content://send/file"),
+                name = null,
+                size = 2048L,
+            ),
+            uriSink = uriSink,
+            nameHandle = nameHandle,
+            sizeSink = sizeSink,
+        )
+
+        assertEquals("content://send/file", uriSink.value)
+        assertEquals("", nameHandle.sink.value.text)
+        assertEquals(1, nameHandle.sink.value.revision)
+        assertEquals(2048L, sizeSink.value)
+    }
+}
+
+private fun createExistingFileSend() = createSend(
+    name = "Quarterly report",
+    type = DSend.Type.File,
+    text = null,
+    file = DSend.File(
+        id = "file-1",
+        fileName = "invoice.pdf",
+    ),
+)

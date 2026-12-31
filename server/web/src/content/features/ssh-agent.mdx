@@ -1,0 +1,17 @@
+---
+title: "SSH agent"
+summary: "Authenticate ssh and git with keys that never leave your vault."
+icon: "💻"
+group: "Security"
+order: 7
+featured: false
+doc: ssh-agent
+---
+
+import sshKeyItem from '../../assets/screenshots/ssh-key-item.png';
+
+Keyguard can act as an SSH agent, so `ssh`, `git` and other tools sign with
+the keys in your vault. Private keys stop living as files on disk, and signing
+needs your approval.
+
+<Screenshot src={sshKeyItem} caption="An SSH key item with its public key, fingerprint and protected private key." />

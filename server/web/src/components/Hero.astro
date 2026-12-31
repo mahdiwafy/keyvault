@@ -1,0 +1,37 @@
+---
+import { SITE, REPO_URL } from '../consts';
+import HeroDevicesV2 from './HeroDevicesV2.astro';
+import HeroKeystream from './HeroKeystream.astro';
+import Icon from './Icon.astro';
+
+const actionClass =
+  'glass glass-hover inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-3 font-semibold text-on-surface min-[420px]:gap-2 min-[420px]:px-4 sm:px-7';
+---
+
+<section class="relative isolate overflow-hidden bg-surface">
+  <HeroKeystream />
+
+  <div class="mx-auto max-w-4xl px-4 pt-10 text-center sm:px-6 sm:pt-14">
+    <h1
+      data-keystream-quiet
+      class="opsz-text text-balance text-[clamp(2.125rem,11vw,2.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-on-surface sm:text-6xl lg:text-[4rem]"
+    >
+      {SITE.tagline}
+    </h1>
+    <p data-keystream-quiet class="mx-auto mt-4 max-w-2xl text-base text-balance text-on-surface-variant sm:mt-5 sm:text-lg">
+      {SITE.subtitle}
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm max-[390px]:gap-2 max-[375px]:text-[0.8125rem] sm:mt-7 sm:text-base">
+      <a href="/docs/" class={actionClass}>
+        <Icon name="book-open" class="size-[18px]" />
+        Documentation
+      </a>
+      <a href={REPO_URL} class={actionClass}>
+        <Icon name="github" class="size-[18px]" />
+        Explore source code
+      </a>
+    </div>
+  </div>
+
+  <HeroDevicesV2 />
+</section>

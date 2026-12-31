@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package keyguard.gpgagent;
+
+// The caller, handshake and error messages are shared with the SSH and CLI
+// agents: commonAgent/proto.
+import "agent.proto";
+import "caller.proto";
+
+message IpcRequest {
+  uint64 id = 1;
+
+  oneof request {
+    keyguard.agent.AuthenticateRequest authenticate = 2;
+    ListKeysRequest list_keys = 3;
+    SignHashRequest sign_hash = 4;
+    PkdecryptRequest pkdecrypt = 5;
+  }
+}
+
+message IpcResponse {
+  uint64 id = 1;
+
+  oneof response {
+    keyguard.agent.AuthenticateResponse authenticate = 2;
+    ListKeysResponse list_keys = 3;
+    SignHashResponse sign_hash = 4;
+    PkdecryptResponse pkdecrypt = 5;
+    keyguard.agent.ErrorResponse error = 15;
+  }
+}
+
+message ListKeysRequest {
+  keyguard.agent.CallerIdentity caller = 1;
+}
+
+message ListKeysResponse {
+  repeated GpgKey keys = 1;
+}
+
+message GpgKey {
+  string name = 1;
+  string keygrip = 2;
+  string fingerprint = 3;
+  string algorithm = 4;
+  bool can_sign = 5;
+  bool can_decrypt = 6;
+}
+
+message SignHashRequest {
+  string keygrip = 1;
+  string hash_algorithm = 2;
+  bytes hash = 3;
+  keyguard.agent.CallerIdentity caller = 4;
+}
+
+message SignHashResponse {
+  // Libgcrypt-style signature S-expression, for example:
+  // (sig-val(rsa(s #...#)))
+  string sexp = 1;
+}
+
+message PkdecryptRequest {
+  string keygrip = 1;
+  // The canonical (enc-val ...) S-expression that gpg sent to the agent via the
+  // Assuan INQUIRE CIPHERTEXT round-trip, relayed verbatim.
+  bytes ciphertext = 2;
+  keyguard.agent.CallerIdentity caller = 3;
+  // Newer gpg sends `PKDECRYPT --kem=PGP` and expects the agent to complete the
+  // OpenPGP ECDH KDF + unwrap. Older gpg sends plain `PKDECRYPT` and expects the
+  // legacy shared-secret value so gpg can perform the unwrap itself.
+  bool unwrap_ecdh = 4;
+}
+
+message PkdecryptResponse {
+  // Libgcrypt-style decryption result S-expression, for example:
+  // (value #...#)
+  // For RSA this carries the raw decryption block. For ECDH it carries either
+  // the legacy shared-secret value or the unwrapped session-key block, matching
+  // the PkdecryptRequest.unwrap_ecdh mode.
+  string value_sexp = 1;
+}

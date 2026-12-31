@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个可见文件</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个文件</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 个账户</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 次出现</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="other">被 <xliff:g id="number">%1$d</xliff:g> 个条目使用</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 单词</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 个字符</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 结果</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 秒</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 分钟</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 小时</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 天</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 周</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 月</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个通行密钥</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个一次性密码</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个 SSH 密钥</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 份 SSH 证书</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个 GPG 密钥</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 不支持的环境</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个附件</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个条目图标</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个已保存的旧密码</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="other">环境中存在 <xliff:g id="number">%1$d</xliff:g> 条条目引用</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个环境包含无法转移的条目引用</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个已归档条目</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个条目</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个条目无法用密码库中的任何密钥解密</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个条目</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 无法识别的导出文件</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 格式错误的 CSV 记录。导入可能不完整。</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个账户</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="other">接收到的数据包含 <xliff:g id="number">%1$d</xliff:g> 个账户；其所有条目都将导入到此账户中。</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 文件夹</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 条登录信息</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个通行密钥</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 一次性密码</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 张支付卡</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 身份</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 银行账户</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 本驾驶证</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 护照</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 条笔记</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH 密钥</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG 密钥</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 环境</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 条不支持的凭据</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 条重复的凭据</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个文件夹</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="other">以及其他 <xliff:g id="number">%1$d</xliff:g> 个</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="other">已跳过 <xliff:g id="number">%1$d</xliff:g> 个条目，因为此密码库不支持其类型。</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个条目已添加到此账户。</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> 年</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="other">已为 <xliff:g id="number">%1$s</xliff:g> 个地址请求验证邮件</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个条目</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 附件</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="other">保留 %1$d 个快照</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="other">请输入 <xliff:g id="length" example="32">%1$d</xliff:g> 位十六进制 HIBP API 令牌</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="other">将不超过 <xliff:g id="length" example="12">%1$d</xliff:g> 位的密码（如银行卡 PIN）纳入弱密码和已泄露密码检查</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="other">在回收站中超过 <xliff:g id="days" example="30">%1$d</xliff:g> 天的条目将自动删除。</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="other">将在 <xliff:g id="seconds" example="30">%1$d</xliff:g> 秒后过期</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="other">将在 <xliff:g id="minutes" example="5">%1$d</xliff:g> 分钟后过期</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个活动的用户 ID</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> 个待修改的文件</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> 个条目</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个证书无法读取</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="other">另有 <xliff:g id="count" example="2">%1$d</xliff:g> 个块未显示</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个属性</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个条目</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 台主机已固定</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个书签已跳过：URL 无效，或 SSH 代理未提供其密钥</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="other"><xliff:g id="total" example="2">%2$d</xliff:g> 台设备中已有 <xliff:g id="count" example="1">%1$d</xliff:g> 台是最新版本</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 台设备上的中继存储已关闭</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 次迭代</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> 条通道</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="other">此设备无法再在 <xliff:g id="count" example="2">%1$d</xliff:g> 个组中添加、移除或取消关联设备。</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个账户需要关注。请打开“<xliff:g id="section" example="Key protection">%2$s</xliff:g>”进行更新。</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="other">在 <xliff:g id="count" example="3">%1$d</xliff:g> 分钟内允许请求</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="other">已选择 <xliff:g id="count" example="3">%1$d</xliff:g> 条登录信息</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个字段</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个附件</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="other">仅显示前 <xliff:g id="count" example="50">%1$d</xliff:g> 条登录。打开 Keyguard 查看其余内容。</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="other">仅显示前 <xliff:g id="count" example="20">%1$d</xliff:g> 条登录。输入更多内容以缩小搜索范围。</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="other">在 Keyguard 桌面应用中，依次打开 设置 → 自动填充 → 浏览器扩展，选择通过 WebSocket 配对。然后在 <xliff:g id="count" example="5">%1$d</xliff:g> 分钟内于此处完成配对。</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="other">解锁 Keyguard，并在「设置 → 自动填充 → 浏览器扩展」中选择通过 WebSocket 配对。然后在 <xliff:g id="count" example="5">%1$d</xliff:g> 分钟内于此处选择「验证」。</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个已配对的浏览器</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个已连接</item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="other">允许通过 WebSocket 配对 <xliff:g id="count" example="5">%1$d</xliff:g> 分钟</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="other">已检查 <xliff:g id="count" example="1200">%1$d</xliff:g> 个文件</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> 个变量</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="other">已跳过 <xliff:g id="count" example="2">%1$d</xliff:g> 个文件</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 个文件在扫描后发生变化，已跳过</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> 个待解决的问题</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="other">正在更新 <xliff:g id="number" example="2">%1$d</xliff:g> 个账户</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> 项更改等待上传</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> 个条目同步失败</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> 个文件夹同步失败</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> 个 Send 同步失败</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="other">已扫描 <xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> 个二维码</item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="other">已跳过 <xliff:g id="number">%1$d</xliff:g> 个账户：Keyguard 无法生成其验证码。</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="other">新建 <xliff:g id="number">%1$d</xliff:g> 个条目</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="other">为 <xliff:g id="number">%1$d</xliff:g> 个已有条目添加一次性密码</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="other">替换 <xliff:g id="number">%1$d</xliff:g> 个已有的一次性密码</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="other">已导入 <xliff:g id="number">%1$d</xliff:g> 个一次性密码。</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个集合</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 人有访问权限</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="other">将删除 <xliff:g id="count" example="8">%1$d</xliff:g> 个条目。</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="other">将删除 <xliff:g id="count" example="10">%1$d</xliff:g> 个条目，其中 <xliff:g id="trashed" example="2">%2$d</xliff:g> 个在回收站中。</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="other">将删除回收站中的 <xliff:g id="count" example="2">%1$d</xliff:g> 个条目。</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 人</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 台设备</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="other">已连接 <xliff:g id="connected" example="1">%1$d</xliff:g>/<xliff:g id="total" example="2">%2$d</xliff:g> 台设备</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="other">当前已连接 <xliff:g id="count" example="2">%1$d</xliff:g> 台</item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 项更改的值一直未送达。</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> 及其他 <xliff:g id="count" example="2">%2$d</xliff:g> 个</item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> 项更改等待同步到 <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="other">有更改等待同步到 <xliff:g id="count" example="2">%1$d</xliff:g> 台设备</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> 项更改</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="other">已接收 <xliff:g id="count" example="3">%1$d</xliff:g> 条消息</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="other">已拒绝 <xliff:g id="count" example="2">%1$d</xliff:g> 条</item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 条留待更新版本处理</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个文件仅在其他设备上</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个仅在其他设备上</item>
+    </plurals>
+</resources>

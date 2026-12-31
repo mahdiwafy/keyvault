@@ -1,0 +1,29 @@
+@import "../../src/lib/ui/theme.css";
+
+/*
+ * The popup is 600 by 480 in every state, so that it never jumps. The browser
+ * sizes the popup to the body; the shell (App.svelte) fills the viewport
+ * instead, which is narrower in Firefox's overflow panel. A body that followed
+ * the viewport would size the popup by it, and Chrome lays a popup out at a
+ * tiny size first.
+ */
+html {
+  overflow: hidden;
+}
+
+body {
+  width: 600px;
+  height: 480px;
+}
+
+/* The same payment card tile in the results and the selected item's header. */
+.card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--shape-md);
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+}

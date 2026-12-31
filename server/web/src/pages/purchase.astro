@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LifetimeCheckout from '../components/LifetimeCheckout.astro';
+import PremiumLock from '../components/PremiumLock.astro';
+import { readPurchaseConfig } from '../lib/purchaseConfig';
+
+const config = readPurchaseConfig(import.meta.env);
+
+const link = 'font-medium text-on-surface underline decoration-outline underline-offset-4 hover:decoration-primary';
+---
+
+<BaseLayout title="Purchase" description="Get a lifetime Keyguard Premium license. Edit your vault, use multiple accounts and link devices with a single purchase.">
+  <meta slot="head" name="referrer" content="no-referrer" />
+
+  <div data-purchase data-config={JSON.stringify(config)}>
+    <section id="purchase" class="hero overflow-hidden">
+      <div class="mx-auto grid max-w-6xl items-center px-5 pt-4 pb-12 sm:px-6 md:grid-cols-2 md:py-14 lg:py-16">
+        <div class="art md:col-start-2 md:row-start-1">
+          <PremiumLock />
+        </div>
+        <div class="relative mx-auto max-w-lg text-center md:col-start-1 md:row-start-1 md:mx-0 md:text-left">
+          <h1 class="opsz-text text-[clamp(2rem,10.5vw,3.5rem)] leading-[.99] font-medium tracking-[-.05em] md:text-[clamp(4rem,7.4vw,5.5rem)]">
+            Keyguard <span class="premium md:block">Premium</span>
+          </h1>
+          <p class="intro mt-5 max-w-md text-base leading-relaxed text-balance text-on-surface-variant max-md:mx-auto sm:text-lg">
+            Edit your vault, use multiple accounts and sync settings across devices. Pay once, with no renewals.
+          </p>
+          <LifetimeCheckout config={config} />
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-6xl px-6">
+      <section class="split border-t border-outline-variant" aria-labelledby="why-title">
+        <div>
+          <h2 id="why-title" class="opsz-text text-3xl font-medium tracking-tight sm:text-4xl">Why pay for Keyguard?</h2>
+          <p class="mt-4 max-w-sm leading-relaxed text-on-surface-variant">
+            Artem Chepurnyi builds and maintains Keyguard independently. Your purchase funds bug fixes,
+            new features and maintenance of the Bitwarden and KeePass integrations. It also helps
+            cover the cost of running Keyguard’s relay server.
+          </p>
+        </div>
+        <div class="divide-y divide-outline-variant">
+          {config.enabled && (
+            <details>
+              <summary>Can I buy Premium in the app?</summary>
+              <p>Yes. Go to <strong>Settings → Keyguard Premium</strong> to buy a lifetime license or subscribe. Google Play offers 3-month and 1-year subscriptions.</p>
+            </details>
+          )}
+          <details>
+            <summary>Already paid through Google Play?</summary>
+            <p>To use Premium with another Google account, <a class={link} href="/docs/license-keys/#create-a-key-from-google-play">create a key on the device you used to buy it</a>. You don’t need to pay again.</p>
+          </details>
+          <details>
+            <summary>Does license verification require internet access?</summary>
+            <p>
+              No. You buy and receive your key online, but you can activate it offline.
+              Keyguard uses a built-in public key to verify the license’s digital signature on your device.
+              Lifetime keys never expire.
+            </p>
+            <p>
+              Online, Keyguard checks for renewals, refunds and revocations without sending vault data.
+              If a check fails, Keyguard keeps the last known <a class={link} href="/docs/license-keys/#license-status">license status</a>.
+            </p>
+          </details>
+          <details>
+            <summary>What if I lose my web purchase key?</summary>
+            <p>Email <a class={link} href="mailto:keyguard@artemchep.com">keyguard@artemchep.com</a> with your Paddle receipt to recover your key.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountPurchase } from '../lib/purchase';
+  const root = document.querySelector<HTMLElement>('[data-purchase]');
+  if (root) mountPurchase(root);
+</script>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+  }
+
+  .premium {
+    color: transparent;
+    background: linear-gradient(110deg, color-mix(in srgb, var(--primary) 66%, #00428e), color-mix(in srgb, var(--primary) 83%, #00428e) 75%);
+    background-clip: text;
+  }
+
+  :global(.dark) .premium {
+    color: var(--primary);
+    background: none;
+  }
+
+  /* Pause the background canvas while payment is in progress. */
+  .hero:has([data-start][hidden]) {
+    --keystream-display: none;
+  }
+
+  .hero:has([data-start][hidden]) .intro {
+    display: none;
+  }
+
+  @media (width < 48rem) {
+    .hero:has([data-start][hidden]) .art { display: none; }
+    .hero:has([data-start][hidden]) h1 { font-size: 1.75rem; margin-top: 1.5rem; }
+  }
+
+  .split {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  @media (width >= 48rem) {
+    .split { grid-template-columns: 4fr 5fr; }
+  }
+
+  details p {
+    margin-top: .375rem;
+    line-height: 1.65;
+    color: var(--on-surface-variant);
+  }
+
+  strong { font-weight: 500; color: var(--on-surface); }
+  details { padding-block: 1.15rem; }
+  details:first-child { padding-top: 0; }
+
+  summary {
+    font: 600 1.125rem/1.6 var(--font-display);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+' / '';
+    color: var(--on-surface-variant);
+    font: 400 1.5rem/1 var(--font-sans);
+  }
+
+  details[open] summary::after { transform: rotate(45deg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after { transition: transform .2s; }
+    details[open] p { animation: reveal .22s ease-out; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(-.35rem); }
+    }
+  }
+</style>

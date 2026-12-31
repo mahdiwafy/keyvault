@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="listing_store_google_app_name">Keyguard</string>
+    <!-- A one-line description of the app, at most 80 characters -->
+    <string name="listing_store_google_summary">자동 완성, 패스키, 오프라인 접근과 보안 점검을 지원하는 비밀번호 관리자.</string>
+    <!-- A name of the Yearly subscription plan -->
+    <string name="listing_store_google_subscription_yearly">연간 구독</string>
+    <!-- A name of the Quarterly subscription plan -->
+    <string name="listing_store_google_subscription_quarterly">분기간 구독</string>
+    <!-- A name of the One-time purchase plan -->
+    <string name="listing_store_google_product_lifetime">영구 구매</string>
+</resources>

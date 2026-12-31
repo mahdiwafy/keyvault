@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:NativeCrypto.kt:NativeCryptoClient$outputLength &lt; 0 || outputLength &gt; outputCapacity || (exactOutputLength != null &amp;&amp; outputLength != exactOutputLength)</ID>
+    <ID>ComplexCondition:NativeCryptoPlatform.apple.kt:NativeCryptoPlatform$!validStatus || length !in 0L..maximumOutputLength.toLong() || status != FAST_OK &amp;&amp; length != 0L</ID>
+    <ID>ComplexCondition:NativeCryptoSsh.kt:NativeCryptoSsh$value.privateKey.isEmpty() || value.privateKey.size &gt; MAX_KEY_BYTES || value.publicKey.isEmpty() || value.publicKey.size &gt; MAX_KEY_BYTES</ID>
+    <ID>ComplexCondition:NativeCryptoSsh.kt:NativeCryptoSsh$value.privateKeyPem.isEmpty() || value.publicKeyOpenSsh.isEmpty() || value.privateFingerprint.isEmpty() || value.publicFingerprint.isEmpty()</ID>
+    <ID>CyclomaticComplexMethod:NativeCryptoOpenPgp.kt:private fun OpenPgpExpirationUpdateErrorReasonProto.toPublic: NativeOpenPgpExpirationUpdateError</ID>
+    <ID>CyclomaticComplexMethod:NativeCryptoSsh.kt:NativeCryptoSsh$public fun importPrivateKey: NativeSshPrivateKeyImportResult</ID>
+    <ID>LargeClass:NativeCryptoClientTest.kt:NativeCryptoClientTest</ID>
+    <ID>LargeClass:NativeCryptoOpenPgp.kt:NativeCryptoOpenPgp</ID>
+    <ID>LargeClass:NativeCryptoPrimitives.kt:NativeCryptoPrimitives</ID>
+    <ID>LongMethod:NativeCryptoLayerBenchmarkTest.kt:NativeCryptoLayerBenchmarkTest$private fun MutableList&lt;NativeCryptoLayerBenchmarkRun&gt;.addBitwardenCompositionBenchmarks</ID>
+    <ID>LongMethod:NativeCryptoPrimitivesInputTest.kt:NativeCryptoPrimitivesInputTest$@Test fun rejectsInvalidKdbxCipherParametersBeforeCallingNativeCode</ID>
+    <ID>LongMethod:NativeCryptoSmokeTest.kt:NativeCryptoSmokeTest$@Test fun fusedBitwardenFastAndProtobufPathsMatchGoldenAndAuthenticateBeforeDecrypt</ID>
+    <ID>LongMethod:NativeCryptoSmokeTest.kt:NativeCryptoSmokeTest$@Test fun fusedBitwardenStreamsMatchOneShotAcross64KiBChunksAndRejectTampering</ID>
+    <ID>LongMethod:NativeCryptoSmokeTest.kt:NativeCryptoSmokeTest$@Test fun generatesParsesFormatsAndSignsSshKeysThroughTheRealNativeLibrary</ID>
+    <ID>LongMethod:NativeCryptoSsh.kt:NativeCryptoSsh$public fun importPrivateKey: NativeSshPrivateKeyImportResult</ID>
+    <ID>MatchingDeclarationName:NativeCryptoPlatform.apple.kt:NativeCryptoPlatform : NativeCryptoBridge</ID>
+    <ID>ReturnCount:NativeCryptoPlatform.apple.kt:NativeCryptoPlatform$private inline fun normalizeFastResult: Long</ID>
+    <ID>ThrowsCount:NativeCrypto.kt:NativeCryptoClient$internal fun decodeResponse: NativeResponseResultProto?</ID>
+    <ID>ThrowsCount:NativeCryptoPrimitives.kt:NativeCryptoPrimitives$private fun processAesEcbChunks: ByteArray</ID>
+    <ID>ThrowsCount:NativeCryptoPrimitives.kt:NativeCryptoPrimitives$private fun sshAgentTcpChaCha20Poly1305: ByteArray</ID>
+    <ID>ThrowsCount:NativeCryptoStreaming.kt:internal fun collectNativeStreamToExpectedSize: ByteArray</ID>
+    <ID>TooGenericExceptionCaught:NativeCrypto.kt:NativeCryptoClient$failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCrypto.kt:NativeCryptoSessionImpl$closeFailure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCrypto.kt:NativeCryptoSessionImpl$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCryptoOpenPgp.kt:BoundedOpenPgpPlaintextAccumulator$failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCryptoOpenPgp.kt:NativeCryptoOpenPgp$closeFailure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCryptoOpenPgp.kt:NativeCryptoOpenPgp$failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCryptoPrimitives.kt:NativeCryptoPrimitives$failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCryptoSsh.kt:NativeCryptoSsh$failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCryptoStreaming.kt:closeFailure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:NativeCryptoStreaming.kt:failure: Throwable</ID>
+    <ID>TooManyFunctions:NativeCrypto.kt:NativeCryptoClient</ID>
+    <ID>TooManyFunctions:NativeCryptoLayerBenchmarkTest.kt:NativeCryptoLayerBenchmarkTest</ID>
+    <ID>TooManyFunctions:NativeCryptoOpenPgp.kt:NativeCryptoOpenPgp</ID>
+    <ID>TooManyFunctions:NativeCryptoOpenPgp.kt:com.artemchep.keyguard.nativecrypto.NativeCryptoOpenPgp.kt</ID>
+    <ID>TooManyFunctions:NativeCryptoOpenPgpGnuPgInteropTest.kt:NativeCryptoOpenPgpGnuPgInteropTest</ID>
+    <ID>TooManyFunctions:NativeCryptoPlatform.apple.kt:NativeCryptoPlatform : NativeCryptoBridge</ID>
+    <ID>TooManyFunctions:NativeCryptoPrimitives.kt:NativeCryptoPrimitives</ID>
+    <ID>TooManyFunctions:NativeCryptoSsh.kt:NativeCryptoSsh</ID>
+  </CurrentIssues>
+</SmellBaseline>

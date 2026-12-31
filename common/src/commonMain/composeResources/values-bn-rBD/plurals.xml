@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি দৃশ্যমান ফাইল</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি দৃশ্যমান ফাইল</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি ফাইল</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি ফাইল</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> অ্যাকাউন্ট</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> অ্যাকাউন্ট গুলো</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> বার পাওয়া গেছে</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> বার পাওয়া গেছে</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেমে ব্যবহৃত হচ্ছে</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি আইটেমে ব্যবহৃত হচ্ছে</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g>টি শব্দ</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g>টি শব্দ</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> অক্ষর</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> অক্ষর</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g>টি ফলাফল</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g>টি ফলাফল</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> সেকেন্ড</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> সেকেন্ড</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> মিনিট</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> মিনিট</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> ঘণ্টা</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ঘণ্টা</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> দিন</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> দিন</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> সপ্তাহ</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> সপ্তাহ</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> মাস</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> মাস</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি পাসকী</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি পাসকী</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ওয়ান টাইম পাসওয়ার্ড</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ওয়ান টাইম পাসওয়ার্ড</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি SSH চাবি</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি SSH চাবি</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি SSH সার্টিফিকেট</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি SSH সার্টিফিকেট</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি GPG চাবি</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি GPG চাবি</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি অসমর্থিত এনভায়রনমেন্ট</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি অসমর্থিত এনভায়রনমেন্ট</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি সংযুক্তি</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি সংযুক্তি</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেম আইকন</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি আইটেম আইকন</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি সংরক্ষিত আগের পাসওয়ার্ড</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি সংরক্ষিত আগের পাসওয়ার্ড</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="one">এনভায়রনমেন্টে <xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেমের রেফারেন্স</item>
+        <item quantity="other">এনভায়রনমেন্টে <xliff:g id="number">%1$d</xliff:g>টি আইটেমের রেফারেন্স</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি এনভায়রনমেন্টে এমন আইটেম রেফারেন্স আছে যা স্থানান্তর করা যায় না</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি এনভায়রনমেন্টে এমন আইটেম রেফারেন্স আছে যা স্থানান্তর করা যায় না</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি আর্কাইভে রাখা আইটেম</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি আর্কাইভে রাখা আইটেম</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেম</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি আইটেম</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি এন্ট্রি, যা আপনার ভল্টের কোনো কী ডিক্রিপ্ট করতে পারে না</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি এন্ট্রি, যা আপনার ভল্টের কোনো কী ডিক্রিপ্ট করতে পারে না</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেম</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি আইটেম</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি অচেনা এক্সপোর্ট ফাইল</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি অচেনা এক্সপোর্ট ফাইল</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ত্রুটিপূর্ণ CSV রেকর্ড। ইমপোর্ট অসম্পূর্ণ হতে পারে।</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ত্রুটিপূর্ণ CSV রেকর্ড। ইমপোর্ট অসম্পূর্ণ হতে পারে।</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি অ্যাকাউন্ট</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি অ্যাকাউন্ট</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="one">প্রাপ্ত ডেটায় <xliff:g id="number" example="1">%1$d</xliff:g>টি অ্যাকাউন্ট রয়েছে; এর সব আইটেম এই অ্যাকাউন্টে ইমপোর্ট করা হয়।</item>
+        <item quantity="other">প্রাপ্ত ডেটায় <xliff:g id="number">%1$d</xliff:g>টি অ্যাকাউন্ট রয়েছে; এগুলোর সব আইটেম এই অ্যাকাউন্টে ইমপোর্ট করা হয়।</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ফোল্ডার</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ফোল্ডার</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি লগইন</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি লগইন</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি পাসকী</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি পাসকী</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ওয়ান-টাইম পাসওয়ার্ড</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ওয়ান-টাইম পাসওয়ার্ড</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি কার্ড</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি কার্ড</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি পরিচয়</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি পরিচয়</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ব্যাংক অ্যাকাউন্ট</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ব্যাংক অ্যাকাউন্ট</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ড্রাইভিং লাইসেন্স</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ড্রাইভিং লাইসেন্স</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি পাসপোর্ট</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি পাসপোর্ট</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি নোট</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি নোট</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি SSH কী</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি SSH কী</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি GPG কী</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি GPG কী</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি এনভায়রনমেন্ট</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি এনভায়রনমেন্ট</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি অসমর্থিত ক্রেডেনশিয়াল</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি অসমর্থিত ক্রেডেনশিয়াল</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি পুনরাবৃত্ত ক্রেডেনশিয়াল</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি পুনরাবৃত্ত ক্রেডেনশিয়াল</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ফোল্ডার</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ফোল্ডার</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="one">এবং আরও <xliff:g id="number" example="1">%1$d</xliff:g>টি</item>
+        <item quantity="other">এবং আরও <xliff:g id="number">%1$d</xliff:g>টি</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="one">এই ভল্টে এর ধরন সমর্থিত নয় বলে <xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেম বাদ দেওয়া হয়েছে।</item>
+        <item quantity="other">এই ভল্টে এগুলোর ধরন সমর্থিত নয় বলে <xliff:g id="number">%1$d</xliff:g>টি আইটেম বাদ দেওয়া হয়েছে।</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="one">অ্যাকাউন্টে <xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেম যোগ করা হয়েছে।</item>
+        <item quantity="other">অ্যাকাউন্টে <xliff:g id="number">%1$d</xliff:g>টি আইটেম যোগ করা হয়েছে।</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> বছর</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> বছর</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g>টি ঠিকানার জন্য যাচাইকরণ ইমেইলের অনুরোধ করা হয়েছে</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g>টি ঠিকানার জন্য যাচাইকরণ ইমেইলের অনুরোধ করা হয়েছে</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেম</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি আইটেম</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি সংযুক্তি</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি সংযুক্তি</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="one">%1$dটি স্ন্যাপশট রাখুন</item>
+        <item quantity="other">%1$dটি স্ন্যাপশট রাখুন</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="one"><xliff:g id="length" example="1">%1$d</xliff:g> অক্ষরের হেক্সাডেসিম্যাল HIBP API টোকেন লিখুন</item>
+        <item quantity="other"><xliff:g id="length" example="32">%1$d</xliff:g> অক্ষরের হেক্সাডেসিম্যাল HIBP API টোকেন লিখুন</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="one">ব্যাংক কার্ডের পিনের মতো সর্বোচ্চ <xliff:g id="length" example="1">%1$d</xliff:g> অঙ্কের পাসওয়ার্ড দুর্বল ও ফাঁস হওয়া পাসওয়ার্ডের যাচাইয়ে অন্তর্ভুক্ত করুন</item>
+        <item quantity="other">ব্যাংক কার্ডের পিনের মতো সর্বোচ্চ <xliff:g id="length" example="12">%1$d</xliff:g> অঙ্কের পাসওয়ার্ড দুর্বল ও ফাঁস হওয়া পাসওয়ার্ডের যাচাইয়ে অন্তর্ভুক্ত করুন</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="one"><xliff:g id="days" example="1">%1$d</xliff:g> দিনের বেশি ট্র্যাশে থাকা আইটেমগুলো স্বয়ংক্রিয়ভাবে মুছে ফেলা হবে।</item>
+        <item quantity="other"><xliff:g id="days" example="30">%1$d</xliff:g> দিনের বেশি ট্র্যাশে থাকা আইটেমগুলো স্বয়ংক্রিয়ভাবে মুছে ফেলা হবে।</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="one">মেয়াদ শেষ হতে বাকি <xliff:g id="seconds" example="1">%1$d</xliff:g> সেকেন্ড</item>
+        <item quantity="other">মেয়াদ শেষ হতে বাকি <xliff:g id="seconds" example="30">%1$d</xliff:g> সেকেন্ড</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="one">মেয়াদ শেষ হতে বাকি <xliff:g id="minutes" example="1">%1$d</xliff:g> মিনিট</item>
+        <item quantity="other">মেয়াদ শেষ হতে বাকি <xliff:g id="minutes" example="5">%1$d</xliff:g> মিনিট</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি সক্রিয় ব্যবহারকারী আইডি</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি সক্রিয় ব্যবহারকারী আইডি</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ফাইল পরিবর্তন করতে হবে</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g>টি ফাইল পরিবর্তন করতে হবে</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেম</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি আইটেম</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি সার্টিফিকেট পড়া যায়নি</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি সার্টিফিকেট পড়া যায়নি</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি অতিরিক্ত ব্লক দেখানো হয়নি</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি অতিরিক্ত ব্লক দেখানো হয়নি</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি প্রপার্টি</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি প্রপার্টি</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি আইটেম</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি আইটেম</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> হোস্ট পিন করা হয়েছে</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> হোস্ট পিন করা হয়েছে</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> বুকমার্ক বাদ পড়েছে: এর URL অবৈধ, অথবা এজেন্ট এর কী দেয় না</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> বুকমার্ক বাদ পড়েছে: সেগুলোর URL অবৈধ, অথবা এজেন্ট সেগুলোর কী দেয় না</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="one"><xliff:g id="total" example="1">%2$d</xliff:g> টির মধ্যে <xliff:g id="count" example="1">%1$d</xliff:g> টি ডিভাইস আপ টু ডেট</item>
+        <item quantity="other"><xliff:g id="total" example="2">%2$d</xliff:g> টির মধ্যে <xliff:g id="count" example="1">%1$d</xliff:g> টি ডিভাইস আপ টু ডেট</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> টি ডিভাইসে রিলে স্টোরেজ বন্ধ আছে</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> টি ডিভাইসে রিলে স্টোরেজ বন্ধ আছে</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি ইটারেশন</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি ইটারেশন</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি লেন</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g>টি লেন</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="one">এই ডিভাইস আর লিঙ্ক করা ডিভাইস যোগ, সরানো বা আনলিঙ্ক করতে পারবে না।</item>
+        <item quantity="other">এই ডিভাইস আর <xliff:g id="count" example="2">%1$d</xliff:g>টি গ্রুপে লিঙ্ক করা ডিভাইস যোগ, সরানো বা আনলিঙ্ক করতে পারবে না।</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি অ্যাকাউন্টে মনোযোগ দেওয়া প্রয়োজন। এটি আপডেট করতে “<xliff:g id="section" example="Key protection">%2$s</xliff:g>” খুলুন।</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি অ্যাকাউন্টে মনোযোগ দেওয়া প্রয়োজন। এগুলো আপডেট করতে “<xliff:g id="section" example="Key protection">%2$s</xliff:g>” খুলুন।</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের জন্য অনুরোধের অনুমতি দিন</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> মিনিটের জন্য অনুরোধের অনুমতি দিন</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি লগইন নির্বাচিত</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি লগইন নির্বাচিত</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি ফিল্ড</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি ফিল্ড</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি সংযুক্তি</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি সংযুক্তি</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="one">প্রথম <xliff:g id="count" example="1">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। বাকিগুলো দেখতে Keyguard খুলুন।</item>
+        <item quantity="other">প্রথম <xliff:g id="count" example="50">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। বাকিগুলো দেখতে Keyguard খুলুন।</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="one">প্রথম <xliff:g id="count" example="1">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। অনুসন্ধান সীমিত করতে আরও টাইপ করুন।</item>
+        <item quantity="other">প্রথম <xliff:g id="count" example="20">%1$d</xliff:g>টি লগইন দেখানো হচ্ছে। অনুসন্ধান সীমিত করতে আরও টাইপ করুন।</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="one">Keyguard ডেস্কটপ অ্যাপে সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের মধ্যে এখানে পেয়ার করুন।</item>
+        <item quantity="other">Keyguard ডেস্কটপ অ্যাপে সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="5">%1$d</xliff:g> মিনিটের মধ্যে এখানে পেয়ার করুন।</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="one">Keyguard আনলক করুন এবং সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের মধ্যে এখানে যাচাই করুন বেছে নিন।</item>
+        <item quantity="other">Keyguard আনলক করুন এবং সেটিংস → অটোফিল → ব্রাউজার এক্সটেনশন-এ WebSocket-এর মাধ্যমে পেয়ার করুন বেছে নিন। তারপর <xliff:g id="count" example="5">%1$d</xliff:g> মিনিটের মধ্যে এখানে যাচাই করুন বেছে নিন।</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি পেয়ার করা ব্রাউজার</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি পেয়ার করা ব্রাউজার</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি সংযুক্ত</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি সংযুক্ত</item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> মিনিটের জন্য WebSocket-এর মাধ্যমে পেয়ারিংয়ের অনুমতি দেয়</item>
+        <item quantity="other"><xliff:g id="count" example="5">%1$d</xliff:g> মিনিটের জন্য WebSocket-এর মাধ্যমে পেয়ারিংয়ের অনুমতি দেয়</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> টি ফাইল পরীক্ষা করা হয়েছে</item>
+        <item quantity="other"><xliff:g id="count" example="1200">%1$d</xliff:g> টি ফাইল পরীক্ষা করা হয়েছে</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> টি ভেরিয়েবল</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> টি ভেরিয়েবল</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> টি ফাইল এড়িয়ে যাওয়া হয়েছে</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> টি ফাইল এড়িয়ে যাওয়া হয়েছে</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="one">স্ক্যানের পর <xliff:g id="count" example="1">%1$d</xliff:g> টি ফাইল বদলেছে, তাই এড়িয়ে যাওয়া হয়েছে</item>
+        <item quantity="other">স্ক্যানের পর <xliff:g id="count" example="2">%1$d</xliff:g> টি ফাইল বদলেছে, তাই এড়িয়ে যাওয়া হয়েছে</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="one">সমাধানের অপেক্ষায় <xliff:g id="number" example="2">%1$d</xliff:g>টি সমস্যা</item>
+        <item quantity="other">সমাধানের অপেক্ষায় <xliff:g id="number" example="2">%1$d</xliff:g>টি সমস্যা</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g>টি অ্যাকাউন্ট হালনাগাদ হচ্ছে</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g>টি অ্যাকাউন্ট হালনাগাদ হচ্ছে</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="one">আপলোডের অপেক্ষায় <xliff:g id="number" example="2">%1$d</xliff:g>টি পরিবর্তন</item>
+        <item quantity="other">আপলোডের অপেক্ষায় <xliff:g id="number" example="2">%1$d</xliff:g>টি পরিবর্তন</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g>টি আইটেম সিঙ্ক করা যায়নি</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g>টি আইটেম সিঙ্ক করা যায়নি</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g>টি ফোল্ডার সিঙ্ক করা যায়নি</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g>টি ফোল্ডার সিঙ্ক করা যায়নি</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি সেন্ড সিঙ্ক করা যায়নি</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g>টি সেন্ড সিঙ্ক করা যায়নি</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="one"><xliff:g id="total" example="1">%2$d</xliff:g>টির মধ্যে <xliff:g id="scanned" example="1">%1$d</xliff:g>টি QR কোড স্ক্যান করা হয়েছে</item>
+        <item quantity="other"><xliff:g id="total">%2$d</xliff:g>টির মধ্যে <xliff:g id="scanned">%1$d</xliff:g>টি QR কোড স্ক্যান করা হয়েছে</item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি অ্যাকাউন্ট বাদ দেওয়া হয়েছে: Keyguard এর কোড তৈরি করতে পারে না।</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি অ্যাকাউন্ট বাদ দেওয়া হয়েছে: Keyguard সেগুলোর কোড তৈরি করতে পারে না।</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি নতুন আইটেম তৈরি করুন।</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি নতুন আইটেম তৈরি করুন।</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="one">বিদ্যমান <xliff:g id="number" example="1">%1$d</xliff:g>টি আইটেমে একটি ওয়ান-টাইম পাসওয়ার্ড যোগ করুন।</item>
+        <item quantity="other">বিদ্যমান <xliff:g id="number">%1$d</xliff:g>টি আইটেমে ওয়ান-টাইম পাসওয়ার্ড যোগ করুন।</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="one">বিদ্যমান <xliff:g id="number" example="1">%1$d</xliff:g>টি ওয়ান-টাইম পাসওয়ার্ড প্রতিস্থাপন করুন।</item>
+        <item quantity="other">বিদ্যমান <xliff:g id="number">%1$d</xliff:g>টি ওয়ান-টাইম পাসওয়ার্ড প্রতিস্থাপন করুন।</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g>টি ওয়ান-টাইম পাসওয়ার্ড ইমপোর্ট করা হয়েছে।</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g>টি ওয়ান-টাইম পাসওয়ার্ড ইমপোর্ট করা হয়েছে।</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি কালেকশন</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি কালেকশন</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> জনের অ্যাক্সেস আছে</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> জনের অ্যাক্সেস আছে</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি আইটেম মুছে ফেলা হবে।</item>
+        <item quantity="other"><xliff:g id="count" example="8">%1$d</xliff:g>টি আইটেম মুছে ফেলা হবে।</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি আইটেম মুছে ফেলা হবে, যার মধ্যে <xliff:g id="trashed" example="1">%2$d</xliff:g>টি ট্র্যাশে আছে।</item>
+        <item quantity="other"><xliff:g id="count" example="10">%1$d</xliff:g>টি আইটেম মুছে ফেলা হবে, যার মধ্যে <xliff:g id="trashed" example="2">%2$d</xliff:g>টি ট্র্যাশে আছে।</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="one">ট্র্যাশে থাকা <xliff:g id="count" example="1">%1$d</xliff:g>টি আইটেম মুছে ফেলা হবে।</item>
+        <item quantity="other">ট্র্যাশে থাকা <xliff:g id="count" example="2">%1$d</xliff:g>টি আইটেম মুছে ফেলা হবে।</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item</item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> জন সদস্য</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> জন সদস্য</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি ডিভাইস</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি ডিভাইস</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="one"><xliff:g id="total" example="1">%2$d</xliff:g>টি ডিভাইসের মধ্যে <xliff:g id="connected" example="1">%1$d</xliff:g>টি সংযুক্ত</item>
+        <item quantity="other"><xliff:g id="total" example="2">%2$d</xliff:g>টি ডিভাইসের মধ্যে <xliff:g id="connected" example="1">%1$d</xliff:g>টি সংযুক্ত</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি এখন সংযুক্ত</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি এখন সংযুক্ত</item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি পরিবর্তনের কিছু মান কখনো এসে পৌঁছায়নি।</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি পরিবর্তনের কিছু মান কখনো এসে পৌঁছায়নি।</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="one"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> এবং আরও <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> এবং আরও <xliff:g id="count" example="2">%2$d</xliff:g></item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="one"><xliff:g id="peer" example="Pixel 9">%2$s</xliff:g>-এর জন্য <xliff:g id="count" example="1">%1$d</xliff:g>টি পরিবর্তন অপেক্ষায় আছে</item>
+        <item quantity="other"><xliff:g id="peer" example="Pixel 9">%2$s</xliff:g>-এর জন্য <xliff:g id="count" example="12">%1$d</xliff:g>টি পরিবর্তন অপেক্ষায় আছে</item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি ডিভাইসের জন্য পরিবর্তন অপেক্ষায় আছে</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি ডিভাইসের জন্য পরিবর্তন অপেক্ষায় আছে</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি পরিবর্তন</item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g>টি পরিবর্তন</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি বার্তা পাওয়া গেছে</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি বার্তা পাওয়া গেছে</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি প্রত্যাখ্যান করা হয়েছে</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি প্রত্যাখ্যান করা হয়েছে</item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি নতুন সংস্করণের জন্য রেখে দেওয়া হয়েছে</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g>টি নতুন সংস্করণের জন্য রেখে দেওয়া হয়েছে</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি ফাইল শুধু অন্য ডিভাইসে আছে</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি ফাইল শুধু অন্য ডিভাইসে আছে</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g>টি শুধু অন্য ডিভাইসে</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g>টি শুধু অন্য ডিভাইসে</item>
+    </plurals>
+</resources>

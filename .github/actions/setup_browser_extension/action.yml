@@ -1,0 +1,20 @@
+name: "Setup browser extension"
+description: "Build the Wasm crypto of util/crypto, then install the browser extension's dependencies and generate its sources"
+inputs:
+  cache:
+    description: "'false' restores no caches, for release builds (zizmor: cache-poisoning)"
+    required: false
+    default: 'true'
+runs:
+  using: "composite"
+  steps:
+    - uses: ./.github/actions/setup_browser_shared
+      with:
+        consumer: browserExtension
+        cache: ${{ inputs.cache }}
+    - name: "Generate localized extension strings"
+      shell: bash
+      working-directory: browserExtension
+      run: |
+        unset ANDROID_HOME ANDROID_SDK_ROOT "${!ANDROID_NDK@}"
+        pnpm generate:strings

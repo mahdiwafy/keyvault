@@ -1,0 +1,11 @@
+packages:
+  SQLCipher:
+    url: https://github.com/sqlcipher/SQLCipher.swift.git
+    # Synchronized from gradle/libs.versions.toml by generateAppleConfiguration.
+    exactVersion: 4.16.0
+
+settingGroups:
+  SQLCipher:
+    GCC_PREPROCESSOR_DEFINITIONS:
+      - "$(inherited)"
+      - "SQLITE_HAS_CODEC=1"

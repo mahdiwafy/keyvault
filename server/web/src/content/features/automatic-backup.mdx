@@ -1,0 +1,19 @@
+---
+title: "Automatic backup"
+summary: "Keep a managed backup repository of your vault so you always have a recent copy."
+icon: "💾"
+group: "Your data"
+order: 10
+featured: false
+doc: backups
+---
+
+import backupRepository from '../../assets/screenshots/backup-repository.png';
+
+Keyguard keeps a backup repository of your vault and takes a new snapshot each
+time your data changes. A password protects the vault data in the repository.
+
+After an accidental deletion or a bad sync, an earlier snapshot still has the
+item.
+
+<Screenshot src={backupRepository} caption="The backup screen, with a snapshot in progress, repository metadata, and snapshot retention." />

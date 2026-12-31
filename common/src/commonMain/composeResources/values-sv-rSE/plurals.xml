@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> synlig fil</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> synliga filer</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> filer</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> konto</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> konton</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> förekomst</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> förekomster</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="one">Används av <xliff:g id="number" example="1">%1$d</xliff:g> objekt</item>
+        <item quantity="other">Används av <xliff:g id="number">%1$d</xliff:g> objekt</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> ord</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ord</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> tecken</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> tecken</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> resultat</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> resultat</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> sekund</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> sekunder</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> minut</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> minuter</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> timme</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> timmar</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> dag</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> dagar</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> vecka</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> veckor</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> månad</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> månader</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> nyckel</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> nycklar</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> engångslösenord</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> engångslösenord</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-nyckel</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-nycklar</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-certifikat</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-certifikat</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG-nyckel</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG-nycklar</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> miljö som inte stöds</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> miljöer som inte stöds</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> bilaga</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bilagor</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> objektikon</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> objektikoner</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> sparat lösenord från historiken</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> sparade lösenord från historiken</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> objektreferens i en miljö</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> objektreferenser i miljöer</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> miljö med objektreferenser som inte kan överföras</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> miljöer med objektreferenser som inte kan överföras</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> arkiverat objekt</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> arkiverade objekt</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> objekt</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> objekt</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> post som ingen nyckel i ditt valv kan dekryptera</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> poster som ingen nyckel i ditt valv kan dekryptera</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> objekt</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> objekt</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> exportfil som inte känns igen</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> exportfiler som inte känns igen</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> felaktigt formaterad CSV-post. Importen kan vara ofullständig.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> felaktigt formaterade CSV-poster. Importen kan vara ofullständig.</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> konto</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> konton</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="one">De mottagna uppgifterna innehåller <xliff:g id="number" example="1">%1$d</xliff:g> konto. Alla objekt från kontot importeras till det här kontot.</item>
+        <item quantity="other">De mottagna uppgifterna innehåller <xliff:g id="number">%1$d</xliff:g> konton. Alla objekt från dessa konton importeras till det här kontot.</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> mapp</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mappar</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> inloggning</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> inloggningar</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> inloggningsnyckel</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> inloggningsnycklar</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> engångslösenord</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> engångslösenord</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> kort</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> kort</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> identitet</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> identiteter</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> bankkonto</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bankkonton</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> körkort</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> körkort</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> pass</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> pass</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> anteckning</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> anteckningar</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> SSH-nyckel</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> SSH-nycklar</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> GPG-nyckel</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> GPG-nycklar</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> miljö</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> miljöer</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> inloggningsuppgift som inte stöds</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> inloggningsuppgifter som inte stöds</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> duplicerad inloggningsuppgift</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> duplicerade inloggningsuppgifter</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> mapp</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mappar</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="one">och <xliff:g id="number" example="1">%1$d</xliff:g> mer</item>
+        <item quantity="other">och <xliff:g id="number">%1$d</xliff:g> mer</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="one">Hoppade över <xliff:g id="number" example="1">%1$d</xliff:g> objekt eftersom det här valvet inte stöder dess typ.</item>
+        <item quantity="other">Hoppade över <xliff:g id="number">%1$d</xliff:g> objekt eftersom det här valvet inte stöder deras typer.</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> objekt har lagts till i kontot.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> objekt har lagts till i kontot.</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$s</xliff:g> år</item>
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> år</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="one">Verifieringsmeddelande begärt för <xliff:g id="number" example="1">%1$s</xliff:g> adress</item>
+        <item quantity="other">Verifieringsmeddelande begärt för <xliff:g id="number">%1$s</xliff:g> adresser</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> objekt</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> objekt</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> bilaga</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bilagor</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="one">Behåll %1$d ögonblicksbild</item>
+        <item quantity="other">Behåll %1$d ögonblicksbilder</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="one">Ange en hexadecimal HIBP-API-token med <xliff:g id="length" example="1">%1$d</xliff:g> tecken</item>
+        <item quantity="other">Ange en hexadecimal HIBP-API-token med <xliff:g id="length" example="32">%1$d</xliff:g> tecken</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="one">Ta med lösenord på upp till <xliff:g id="length" example="1">%1$d</xliff:g> siffra, till exempel PIN-koder för bankkort, i kontrollerna av svaga och avslöjade lösenord</item>
+        <item quantity="other">Ta med lösenord på upp till <xliff:g id="length" example="12">%1$d</xliff:g> siffror, till exempel PIN-koder för bankkort, i kontrollerna av svaga och avslöjade lösenord</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="one">Objekt som har legat i papperskorgen i mer än <xliff:g id="days" example="1">%1$d</xliff:g> dag tas bort automatiskt.</item>
+        <item quantity="other">Objekt som har legat i papperskorgen i mer än <xliff:g id="days" example="30">%1$d</xliff:g> dagar tas bort automatiskt.</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="one">Går ut om <xliff:g id="seconds" example="1">%1$d</xliff:g> sekund</item>
+        <item quantity="other">Går ut om <xliff:g id="seconds" example="30">%1$d</xliff:g> sekunder</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="one">Går ut om <xliff:g id="minutes" example="1">%1$d</xliff:g> minut</item>
+        <item quantity="other">Går ut om <xliff:g id="minutes" example="5">%1$d</xliff:g> minuter</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> aktivt användar-ID</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> aktiva användar-ID:n</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> fil att ändra</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> filer att ändra</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> objekt</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> objekt</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> certifikat kunde inte läsas</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> certifikat kunde inte läsas</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ytterligare block visas inte</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ytterligare block visas inte</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> egenskap</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> egenskaper</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> element</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> element</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> värd fäst</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> värdar fästa</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bokmärke hoppades över: dess URL är ogiltig, eller agenten erbjuder inte dess nyckel</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> bokmärken hoppades över: deras URL:er är ogiltiga, eller agenten erbjuder inte deras nycklar</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> av <xliff:g id="total" example="1">%2$d</xliff:g> enhet uppdaterad</item>
+        <item quantity="other"><xliff:g id="count" example="1">%1$d</xliff:g> av <xliff:g id="total" example="2">%2$d</xliff:g> enheter uppdaterade</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="one">Relälagring är av på <xliff:g id="count" example="1">%1$d</xliff:g> enhet</item>
+        <item quantity="other">Relälagring är av på <xliff:g id="count" example="2">%1$d</xliff:g> enheter</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> iteration</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> iterationer</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bana</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> banor</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="one">Den här enheten kan inte längre lägga till, ta bort eller ta bort länken till länkade enheter.</item>
+        <item quantity="other">Den här enheten kan inte längre lägga till, ta bort eller ta bort länken till länkade enheter i <xliff:g id="count" example="2">%1$d</xliff:g> grupper.</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> konto behöver åtgärdas. Öppna ”<xliff:g id="section" example="Key protection">%2$s</xliff:g>” för att uppdatera det.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> konton behöver åtgärdas. Öppna ”<xliff:g id="section" example="Key protection">%2$s</xliff:g>” för att uppdatera dem.</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="one">Tillåt förfrågningar i <xliff:g id="count" example="1">%1$d</xliff:g> minut</item>
+        <item quantity="other">Tillåt förfrågningar i <xliff:g id="count" example="3">%1$d</xliff:g> minuter</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> inloggning har valts</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> inloggningar har valts</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fält</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> fält</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bilaga</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bilagor</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="one">Visar den första inloggningen (<xliff:g id="count" example="1">%1$d</xliff:g>). Öppna Keyguard för att se resten.</item>
+        <item quantity="other">Visar de första <xliff:g id="count" example="50">%1$d</xliff:g> inloggningarna. Öppna Keyguard för att se resten.</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="one">Visar den första inloggningen (<xliff:g id="count" example="1">%1$d</xliff:g>). Skriv mer för att begränsa sökningen.</item>
+        <item quantity="other">Visar de första <xliff:g id="count" example="20">%1$d</xliff:g> inloggningarna. Skriv mer för att begränsa sökningen.</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="one">Välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg i Keyguards skrivbordsapp. Parkoppla sedan här inom <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg i Keyguards skrivbordsapp. Parkoppla sedan här inom <xliff:g id="count" example="5">%1$d</xliff:g> minuter.</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="one">Lås upp Keyguard och välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg. Välj sedan Verifiera här inom <xliff:g id="count" example="1">%1$d</xliff:g> minut.</item>
+        <item quantity="other">Lås upp Keyguard och välj Parkoppla via WebSocket under Inställningar → Autofyll → Webbläsartillägg. Välj sedan Verifiera här inom <xliff:g id="count" example="5">%1$d</xliff:g> minuter.</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> parkopplad webbläsare</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> parkopplade webbläsare</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ansluten</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> anslutna</item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="one">Tillåter parkoppling via WebSocket i <xliff:g id="count" example="1">%1$d</xliff:g> minut</item>
+        <item quantity="other">Tillåter parkoppling via WebSocket i <xliff:g id="count" example="5">%1$d</xliff:g> minuter</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="one">Kontrollerade <xliff:g id="count" example="1">%1$d</xliff:g> fil</item>
+        <item quantity="other">Kontrollerade <xliff:g id="count" example="1200">%1$d</xliff:g> filer</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> variabel</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> variabler</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil hoppades över</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> filer hoppades över</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil ändrades efter skanningen och hoppades över</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> filer ändrades efter skanningen och hoppades över</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> problem att åtgärda</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> problem att åtgärda</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="one">Uppdaterar <xliff:g id="number" example="2">%1$d</xliff:g> konto</item>
+        <item quantity="other">Uppdaterar <xliff:g id="number" example="2">%1$d</xliff:g> konton</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> ändring väntar på uppladdning</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> ändringar väntar på uppladdning</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> objekt kunde inte synkroniseras</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> objekt kunde inte synkroniseras</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="one"><xliff:g id="number" example="2">%1$d</xliff:g> mapp kunde inte synkroniseras</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> mappar kunde inte synkroniseras</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> Send kunde inte synkroniseras</item>
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> Sends kunde inte synkroniseras</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="one"><xliff:g id="scanned" example="1">%1$d</xliff:g> av <xliff:g id="total" example="1">%2$d</xliff:g> QR-kod skannad</item>
+        <item quantity="other"><xliff:g id="scanned">%1$d</xliff:g> av <xliff:g id="total">%2$d</xliff:g> QR-koder skannade</item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="one">Hoppade över <xliff:g id="number" example="1">%1$d</xliff:g> konto: Keyguard kan inte generera dess koder.</item>
+        <item quantity="other">Hoppade över <xliff:g id="number">%1$d</xliff:g> konton: Keyguard kan inte generera deras koder.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="one">Skapa <xliff:g id="number" example="1">%1$d</xliff:g> nytt objekt.</item>
+        <item quantity="other">Skapa <xliff:g id="number">%1$d</xliff:g> nya objekt.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="one">Lägg till ett engångslösenord i <xliff:g id="number" example="1">%1$d</xliff:g> befintligt objekt.</item>
+        <item quantity="other">Lägg till engångslösenord i <xliff:g id="number">%1$d</xliff:g> befintliga objekt.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="one">Ersätt <xliff:g id="number" example="1">%1$d</xliff:g> befintligt engångslösenord.</item>
+        <item quantity="other">Ersätt <xliff:g id="number">%1$d</xliff:g> befintliga engångslösenord.</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="one"><xliff:g id="number" example="1">%1$d</xliff:g> engångslösenord har importerats.</item>
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> engångslösenord har importerats.</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> samling</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> samlingar</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> person har åtkomst</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> personer har åtkomst</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> objekt raderas.</item>
+        <item quantity="other"><xliff:g id="count" example="8">%1$d</xliff:g> objekt raderas.</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> objekt raderas, inklusive <xliff:g id="trashed" example="1">%2$d</xliff:g> i papperskorgen.</item>
+        <item quantity="other"><xliff:g id="count" example="10">%1$d</xliff:g> objekt raderas, inklusive <xliff:g id="trashed" example="2">%2$d</xliff:g> i papperskorgen.</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> objekt i papperskorgen raderas.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> objekt i papperskorgen raderas.</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item</item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="one">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> item from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> person</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> personer</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> enhet</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> enheter</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="one"><xliff:g id="connected" example="1">%1$d</xliff:g> av <xliff:g id="total" example="1">%2$d</xliff:g> enhet ansluten</item>
+        <item quantity="other"><xliff:g id="connected" example="1">%1$d</xliff:g> av <xliff:g id="total" example="2">%2$d</xliff:g> enheter anslutna</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ansluten nu</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> anslutna nu</item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ändring har värden som aldrig kom fram.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ändringar har värden som aldrig kom fram.</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="one"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> och <xliff:g id="count" example="1">%2$d</xliff:g> till</item>
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> och <xliff:g id="count" example="2">%2$d</xliff:g> till</item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ändring väntar på <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> ändringar väntar på <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="one">Ändringar väntar på <xliff:g id="count" example="1">%1$d</xliff:g> enhet</item>
+        <item quantity="other">Ändringar väntar på <xliff:g id="count" example="2">%1$d</xliff:g> enheter</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ändring</item>
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> ändringar</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> meddelande mottaget</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> meddelanden mottagna</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> avvisat meddelande</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> avvisade meddelanden</item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> kvar för en nyare version</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> kvar för en nyare version</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> fil finns bara på andra enheter</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> filer finns bara på andra enheter</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bara på andra enheter</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bara på andra enheter</item>
+    </plurals>
+</resources>

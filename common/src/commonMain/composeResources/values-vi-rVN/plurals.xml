@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="account_storage_visible_files_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> tệp hiển thị</item>
+    </plurals>
+    <plurals name="storage_files_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> tệp</item>
+    </plurals>
+    <plurals name="emailleak_breach_accounts_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> tài khoản</item>
+    </plurals>
+    <plurals name="passwordleak_occurrences_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> lần xuất hiện</item>
+    </plurals>
+    <plurals name="reused_password_items_count_plural">
+        <item quantity="other">Được sử dụng bởi <xliff:g id="number">%1$d</xliff:g> mục</item>
+    </plurals>
+    <plurals name="word_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> từ</item>
+    </plurals>
+    <plurals name="character_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ký tự</item>
+    </plurals>
+    <plurals name="result_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> kết quả</item>
+    </plurals>
+    <plurals name="seconds_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> giây</item>
+    </plurals>
+    <plurals name="minutes_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> phút</item>
+    </plurals>
+    <plurals name="hours_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> giờ</item>
+    </plurals>
+    <plurals name="days_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> ngày</item>
+    </plurals>
+    <plurals name="weeks_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> tuần</item>
+    </plurals>
+    <plurals name="months_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> tháng</item>
+    </plurals>
+    <plurals name="skipped_passkeys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> khóa truy cập</item>
+    </plurals>
+    <plurals name="skipped_otp_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mật khẩu dùng một lần</item>
+    </plurals>
+    <plurals name="skipped_ssh_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> khóa SSH</item>
+    </plurals>
+    <plurals name="skipped_ssh_certificates_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> chứng chỉ SSH</item>
+    </plurals>
+    <plurals name="skipped_gpg_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> khóa GPG</item>
+    </plurals>
+    <plurals name="skipped_unsupported_environments_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> môi trường không được hỗ trợ</item>
+    </plurals>
+    <plurals name="skipped_attachments_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tệp đính kèm</item>
+    </plurals>
+    <plurals name="skipped_item_icons_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> biểu tượng mục</item>
+    </plurals>
+    <plurals name="skipped_password_history_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mật khẩu cũ đã lưu</item>
+    </plurals>
+    <plurals name="skipped_environment_variable_references_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tham chiếu mục trong môi trường</item>
+    </plurals>
+    <plurals name="skipped_environment_references_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> môi trường không thể chuyển vì có tham chiếu đến mục</item>
+    </plurals>
+    <plurals name="skipped_archived_items_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mục đã lưu trữ</item>
+    </plurals>
+    <plurals name="exportaccount_items_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mục</item>
+    </plurals>
+    <plurals name="skipped_undecryptable_entries_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mục mà không khóa nào trong kho của bạn có thể giải mã</item>
+    </plurals>
+    <plurals name="skipped_items_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mục</item>
+    </plurals>
+    <plurals name="skipped_import_files_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tệp xuất không nhận dạng được</item>
+    </plurals>
+    <plurals name="skipped_malformed_csv_records_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> bản ghi CSV bị lỗi. Quá trình nhập có thể chưa đầy đủ.</item>
+    </plurals>
+    <plurals name="skipped_accounts_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tài khoản</item>
+    </plurals>
+    <plurals name="credential_exchange_import_review_accounts_note">
+        <item quantity="other">Dữ liệu nhận được chứa <xliff:g id="number">%1$d</xliff:g> tài khoản; tất cả các mục của những tài khoản đó sẽ được nhập vào tài khoản này.</item>
+    </plurals>
+    <plurals name="import_review_folders_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> thư mục</item>
+    </plurals>
+    <plurals name="import_review_logins_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> thông tin đăng nhập</item>
+    </plurals>
+    <plurals name="import_review_passkeys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> khóa truy cập</item>
+    </plurals>
+    <plurals name="import_review_otp_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mật khẩu dùng một lần</item>
+    </plurals>
+    <plurals name="import_review_cards_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> thẻ</item>
+    </plurals>
+    <plurals name="import_review_identities_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> danh tính</item>
+    </plurals>
+    <plurals name="import_review_bank_accounts_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tài khoản ngân hàng</item>
+    </plurals>
+    <plurals name="import_review_drivers_licenses_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> giấy phép lái xe</item>
+    </plurals>
+    <plurals name="import_review_passports_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> hộ chiếu</item>
+    </plurals>
+    <plurals name="import_review_notes_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> ghi chú</item>
+    </plurals>
+    <plurals name="import_review_ssh_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> khóa SSH</item>
+    </plurals>
+    <plurals name="import_review_gpg_keys_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> khóa GPG</item>
+    </plurals>
+    <plurals name="import_review_environments_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> môi trường</item>
+    </plurals>
+    <plurals name="skipped_unsupported_credentials_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> thông tin xác thực không được hỗ trợ</item>
+    </plurals>
+    <plurals name="skipped_duplicate_credentials_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> thông tin xác thực trùng lặp</item>
+    </plurals>
+    <plurals name="skipped_folders_note">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> thư mục</item>
+    </plurals>
+    <plurals name="skipped_and_more_note">
+        <item quantity="other">và <xliff:g id="number">%1$d</xliff:g> mục khác</item>
+    </plurals>
+    <plurals name="skipped_unsupported_item_types_note">
+        <item quantity="other">Đã bỏ qua <xliff:g id="number">%1$d</xliff:g> mục vì kho này không hỗ trợ loại của chúng.</item>
+    </plurals>
+    <plurals name="import_success_text">
+        <item quantity="other">Đã thêm <xliff:g id="number">%1$d</xliff:g> mục vào tài khoản.</item>
+    </plurals>
+    <plurals name="years_plural">
+        <item quantity="other"><xliff:g id="number">%1$s</xliff:g> năm</item>
+    </plurals>
+    <plurals name="gpg_keyserver_upload_verify_requested_plural">
+        <item quantity="other">Đã yêu cầu gửi e-mail xác minh cho <xliff:g id="number">%1$s</xliff:g> địa chỉ</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_items">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mục</item>
+    </plurals>
+    <plurals name="import_backup_snapshot_attachments">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> tệp đính kèm</item>
+    </plurals>
+    <!-- Automatic backups -->
+    <plurals name="pref_item_automatic_backups_retention_keep_snapshot_count">
+        <item quantity="other">Giữ lại %1$d ảnh chụp nhanh</item>
+    </plurals>
+    <plurals name="pref_item_hibp_api_token_error_plural">
+        <item quantity="other">Nhập mã thông báo API HIBP gồm <xliff:g id="length" example="32">%1$d</xliff:g> ký tự thập lục phân</item>
+    </plurals>
+    <plurals name="pref_item_check_pin_passwords_text">
+        <item quantity="other">Gồm mật khẩu có tối đa <xliff:g id="length" example="12">%1$d</xliff:g> chữ số, như mã PIN thẻ ngân hàng, trong phần kiểm tra mật khẩu yếu và mật khẩu bị lộ</item>
+    </plurals>
+    <plurals name="ciphers_action_trash_confirmation_text_plural">
+        <item quantity="other">Các mục nằm trong Sọt rác quá <xliff:g id="days" example="30">%1$d</xliff:g> ngày sẽ tự động bị xóa.</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_seconds_plural">
+        <item quantity="other">Hết hạn sau <xliff:g id="seconds" example="30">%1$d</xliff:g> giây</item>
+    </plurals>
+    <plurals name="agent_approval_expires_in_minutes_plural">
+        <item quantity="other">Hết hạn sau <xliff:g id="minutes" example="5">%1$d</xliff:g> phút</item>
+    </plurals>
+    <plurals name="gpg_user_ids_count_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ID người dùng đang hoạt động</item>
+    </plurals>
+    <plurals name="agent_auto_setup_files_to_change_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> tệp cần thay đổi</item>
+    </plurals>
+    <plurals name="tag_items_count_plural">
+        <item quantity="other"><xliff:g id="number">%1$d</xliff:g> mục</item>
+    </plurals>
+    <plurals name="attachment_preview_gpg_skipped_certificates_plural">
+        <item quantity="other">Không đọc được <xliff:g id="count" example="2">%1$d</xliff:g> chứng chỉ</item>
+    </plurals>
+    <plurals name="attachment_preview_pem_skipped_blocks_plural">
+        <item quantity="other">Có thêm <xliff:g id="count" example="2">%1$d</xliff:g> khối không hiển thị</item>
+    </plurals>
+    <plurals name="attachment_preview_json_properties">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> thuộc tính</item>
+    </plurals>
+    <plurals name="attachment_preview_json_items">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> phần tử</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_hosts_plural">
+        <item quantity="other">Đã ghim <xliff:g id="count" example="2">%1$d</xliff:g> máy chủ</item>
+    </plurals>
+    <plurals name="pref_item_ssh_agent_bookmarks_config_skipped_plural">
+        <item quantity="other">Đã bỏ qua <xliff:g id="count" example="2">%1$d</xliff:g> dấu trang: URL không hợp lệ hoặc tác nhân không cung cấp khóa của chúng</item>
+    </plurals>
+    <plurals name="app_link_status_devices_up_to_date_plural">
+        <item quantity="other"><xliff:g id="count" example="1">%1$d</xliff:g>/<xliff:g id="total" example="2">%2$d</xliff:g> thiết bị đã cập nhật</item>
+    </plurals>
+    <plurals name="app_link_status_relay_storage_waiting_plural">
+        <item quantity="other">Bộ nhớ chuyển tiếp đang tắt trên <xliff:g id="count" example="2">%1$d</xliff:g> thiết bị</item>
+    </plurals>
+    <plurals name="masterkdf_summary_iterations_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> lần lặp</item>
+    </plurals>
+    <!-- The parallelism of the Argon2id key derivation: the number of lanes of its memory -->
+    <plurals name="masterkdf_summary_parallelism_plural">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> làn</item>
+    </plurals>
+    <plurals name="changepassword_authority_not_resealed_plural">
+        <item quantity="other">Thiết bị này không còn có thể thêm, xóa hoặc hủy liên kết các thiết bị được liên kết trong <xliff:g id="count" example="2">%1$d</xliff:g> nhóm.</item>
+    </plurals>
+    <plurals name="changepassword_native_accounts_need_attention_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> tài khoản cần chú ý. Hãy mở “<xliff:g id="section" example="Key protection">%2$s</xliff:g>” để cập nhật.</item>
+    </plurals>
+    <plurals name="phone_share_duration_timed_plural">
+        <item quantity="other">Cho phép yêu cầu trong <xliff:g id="count" example="3">%1$d</xliff:g> phút</item>
+    </plurals>
+    <plurals name="phone_share_selected_logins_plural">
+        <item quantity="other">Đã chọn <xliff:g id="count" example="3">%1$d</xliff:g> thông tin đăng nhập</item>
+    </plurals>
+    <plurals name="web_share_fields_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> trường</item>
+    </plurals>
+    <plurals name="web_share_attachments_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> tệp đính kèm</item>
+    </plurals>
+    <plurals name="browser_extension_logins_truncated_plural">
+        <item quantity="other">Hiển thị <xliff:g id="count" example="50">%1$d</xliff:g> thông tin đăng nhập đầu tiên. Mở Keyguard để xem phần còn lại.</item>
+    </plurals>
+    <plurals name="browser_extension_search_truncated_plural">
+        <item quantity="other">Hiển thị <xliff:g id="count" example="20">%1$d</xliff:g> thông tin đăng nhập đầu tiên. Nhập thêm để thu hẹp kết quả tìm kiếm.</item>
+    </plurals>
+    <plurals name="browser_extension_not_paired_websocket_text_plural">
+        <item quantity="other">Trong ứng dụng máy tính Keyguard, chọn Ghép nối qua WebSocket trong Thiết đặt → Tự động điền → Tiện ích mở rộng trình duyệt. Sau đó ghép nối tại đây trong vòng <xliff:g id="count" example="5">%1$d</xliff:g> phút.</item>
+    </plurals>
+    <plurals name="browser_extension_verify_websocket_text_plural">
+        <item quantity="other">Mở khóa Keyguard và chọn Ghép nối qua WebSocket trong Thiết đặt → Tự động điền → Tiện ích mở rộng trình duyệt. Sau đó chọn Xác minh tại đây trong vòng <xliff:g id="count" example="5">%1$d</xliff:g> phút.</item>
+    </plurals>
+    <plurals name="browser_extension_pairings_count_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> trình duyệt đã ghép nối</item>
+    </plurals>
+    <plurals name="browser_extension_connected_count_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> đang kết nối</item>
+    </plurals>
+    <plurals name="browser_extension_websocket_pair_text_plural">
+        <item quantity="other">Cho phép ghép nối qua WebSocket trong <xliff:g id="count" example="5">%1$d</xliff:g> phút</item>
+    </plurals>
+    <plurals name="secret_scan_checked_plural">
+        <item quantity="other">Đã kiểm tra <xliff:g id="count" example="1200">%1$d</xliff:g> tệp</item>
+    </plurals>
+    <plurals name="secret_scan_variables_plural">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> biến</item>
+    </plurals>
+    <plurals name="secret_scan_skipped_plural">
+        <item quantity="other">Đã bỏ qua <xliff:g id="count" example="2">%1$d</xliff:g> tệp</item>
+    </plurals>
+    <plurals name="secret_scan_changed_files_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> tệp đã thay đổi kể từ lần quét và bị bỏ qua</item>
+    </plurals>
+    <plurals name="syncstatus_problems_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> sự cố cần khắc phục</item>
+    </plurals>
+    <plurals name="syncstatus_syncing_accounts_plural">
+        <item quantity="other">Đang cập nhật <xliff:g id="number" example="2">%1$d</xliff:g> tài khoản</item>
+    </plurals>
+    <plurals name="syncstatus_pending_changes_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> thay đổi đang chờ tải lên</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_items_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> mục không đồng bộ được</item>
+    </plurals>
+    <plurals name="syncstatus_issue_failed_folders_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> thư mục không đồng bộ được</item>
+    </plurals>
+    <!-- Send is the name of a Bitwarden sharing feature and a shared item. -->
+    <plurals name="syncstatus_issue_failed_sends_plural">
+        <item quantity="other"><xliff:g id="number" example="2">%1$d</xliff:g> mục “Gửi” không đồng bộ được</item>
+    </plurals>
+    <plurals name="otp_migration_batch_progress">
+        <item quantity="other">Đã quét <xliff:g id="scanned">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g> mã QR</item>
+    </plurals>
+    <plurals name="otp_migration_unsupported">
+        <item quantity="other">Đã bỏ qua <xliff:g id="number">%1$d</xliff:g> tài khoản: Keyguard không thể tạo mã của chúng.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_create">
+        <item quantity="other">Tạo <xliff:g id="number">%1$d</xliff:g> mục mới.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_update">
+        <item quantity="other">Thêm mật khẩu dùng một lần vào <xliff:g id="number">%1$d</xliff:g> mục hiện có.</item>
+    </plurals>
+    <plurals name="otp_migration_summary_replace">
+        <item quantity="other">Thay thế <xliff:g id="number">%1$d</xliff:g> mật khẩu dùng một lần hiện có.</item>
+    </plurals>
+    <plurals name="otp_migration_success_text">
+        <item quantity="other">Đã nhập <xliff:g id="number">%1$d</xliff:g> mật khẩu dùng một lần.</item>
+    </plurals>
+    <!-- Collections and saving -->
+    <plurals name="native_collections_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bộ sưu tập</item>
+    </plurals>
+    <plurals name="native_people_access_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> người có quyền truy cập</item>
+    </plurals>
+    <!-- Collection deletion -->
+    <plurals name="native_collection_delete_items_plural">
+        <item quantity="other"><xliff:g id="count" example="8">%1$d</xliff:g> mục sẽ bị xóa.</item>
+    </plurals>
+    <!-- The total includes the items in Trash. -->
+    <plurals name="native_collection_delete_items_trashed_plural">
+        <item quantity="other"><xliff:g id="count" example="10">%1$d</xliff:g> mục sẽ bị xóa, bao gồm <xliff:g id="trashed" example="2">%2$d</xliff:g> mục trong thùng rác.</item>
+    </plurals>
+    <plurals name="native_collection_delete_trashed_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> mục trong thùng rác sẽ bị xóa.</item>
+    </plurals>
+    <!-- Native account activity -->
+    <plurals name="native_activity_purged">
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items</item>
+    </plurals>
+    <plurals name="native_activity_purged_from">
+        <item quantity="other">Permanently deleted <xliff:g id="count" example="3">%1$d</xliff:g> items from <xliff:g id="collection" example="Family">%2$s</xliff:g></item>
+    </plurals>
+    <!-- People and person details -->
+    <plurals name="native_people_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> người</item>
+    </plurals>
+    <!-- Devices -->
+    <plurals name="native_devices_count_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> thiết bị</item>
+    </plurals>
+    <!-- The total number of devices determines the plural form. -->
+    <plurals name="native_devices_connected_plural">
+        <item quantity="other">Đã kết nối <xliff:g id="connected" example="1">%1$d</xliff:g>/<xliff:g id="total" example="2">%2$d</xliff:g> thiết bị</item>
+    </plurals>
+    <!-- Number of the user’s other devices that are connected now. Shown under the list of device names. -->
+    <plurals name="native_devices_connected_now_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> thiết bị hiện đã kết nối</item>
+    </plurals>
+    <!-- Removal previews -->
+    <plurals name="native_removal_not_received_plural">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> thay đổi có giá trị chưa từng đến nơi.</item>
+    </plurals>
+    <!-- People and device names -->
+    <plurals name="native_names_more_plural">
+        <item quantity="other"><xliff:g id="names" example="Pixel 9, MacBook">%1$s</xliff:g> và <xliff:g id="count" example="2">%2$d</xliff:g> khác</item>
+    </plurals>
+    <!-- Sync status and relay -->
+    <!-- The peer may be a device name or the name of another person. -->
+    <plurals name="native_sync_waiting_for_plural">
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> thay đổi đang chờ gửi đến <xliff:g id="peer" example="Pixel 9">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="native_sync_waiting_for_devices_plural">
+        <item quantity="other">Thay đổi đang chờ gửi đến <xliff:g id="count" example="2">%1$d</xliff:g> thiết bị</item>
+    </plurals>
+    <!-- Activity and waiting changes -->
+    <plurals name="native_sync_changes_plural">
+        <item quantity="other"><xliff:g id="count" example="12">%1$d</xliff:g> thay đổi</item>
+    </plurals>
+    <!-- Mailbox -->
+    <plurals name="native_sync_mailbox_taken_plural">
+        <item quantity="other">Đã nhận <xliff:g id="count" example="3">%1$d</xliff:g> thông điệp</item>
+    </plurals>
+    <!-- Number of objects from the relay mailbox that this device refused during the last check. -->
+    <plurals name="native_sync_mailbox_refused_plural">
+        <item quantity="other">đã từ chối <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <!-- Number of mailbox items left on the relay, for example because this version of Keyguard can’t read them. -->
+    <plurals name="native_sync_mailbox_left_plural">
+        <item quantity="other">để lại <xliff:g id="count" example="2">%1$d</xliff:g> cho phiên bản mới hơn</item>
+    </plurals>
+    <!-- Storage -->
+    <plurals name="native_storage_elsewhere_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> tệp chỉ có trên các thiết bị khác</item>
+    </plurals>
+    <!-- Number of files that are only on other devices. Shown after the file count, for example “3 files · 1 only on other devices”. -->
+    <plurals name="native_storage_elsewhere_short_plural">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> tệp chỉ có trên thiết bị khác</item>
+    </plurals>
+</resources>
