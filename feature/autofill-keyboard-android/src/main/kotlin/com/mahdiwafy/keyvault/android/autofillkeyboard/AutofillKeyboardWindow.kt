@@ -1,6 +1,6 @@
 package com.mahdiwafy.keyvault.android.autofillkeyboard
 
-import android.app.KeyVaultManager
+import android.app.KeyguardManager
 import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.view.KeyEvent
@@ -16,7 +16,7 @@ private const val SYSTEM_UI_PACKAGE_NAME = "com.android.systemui"
 /** Where the field of the [info] is: one of KeyVault's own, the lock screen or else. */
 internal fun InputMethodService.surfaceOf(info: EditorInfo): AutofillKeyboardSurface {
     val packageName = info.packageName
-    val deviceLocked = getSystemService<KeyVaultManager>()?.isKeyVaultLocked == true
+    val deviceLocked = getSystemService<KeyguardManager>()?.isKeyguardLocked == true
     return when {
         packageName == this.packageName -> AutofillKeyboardSurface.OwnApp
         deviceLocked || packageName == SYSTEM_UI_PACKAGE_NAME -> AutofillKeyboardSurface.DeviceLocked
