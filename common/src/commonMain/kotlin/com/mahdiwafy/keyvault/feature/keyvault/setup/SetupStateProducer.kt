@@ -186,9 +186,11 @@ suspend fun RememberStateFlowScope.setupStateProducer(
         crashlyticsSink,
         biometricStateFlow,
         executor.isExecutingFlow,
-        combine(kdfForm.stateFlow, kdfExpandedSink, ::Pair),
-        loginFormFlow,
-    ) { (passwordCell, validatedPassword), crashlytics, biometric, taskIsExecuting, (kdf, kdfExpanded), (emailCell, serverUrlCell, selfHosted) ->
+        combine(kdfForm.stateFlow, kdfExpandedSink, loginFormFlow) { kdf, kdfExpanded, loginForm ->
+            Triple(kdf, kdfExpanded, loginForm)
+        },
+    ) { (passwordCell, validatedPassword), crashlytics, biometric, taskIsExecuting, (kdf, kdfExpanded, loginForm) ->
+        val (emailCell, serverUrlCell, selfHosted) = loginForm
         val validationError = (validatedPassword as? Validated.Failure)?.error
         val emailValid = emailCell.text.isNotBlank() && "@" in emailCell.text
         val serverUrlValid = !selfHosted ||
@@ -201,15 +203,17 @@ suspend fun RememberStateFlowScope.setupStateProducer(
                 !kdf.test.isRunning &&
                 !taskIsExecuting
         val state = SetupState(
-            email = TextFieldModel(
+            email = TextFieldModel.of(
                 cell = emailCell,
                 handle = emailHandle,
+                validated = Validated.Success(emailCell.text),
             ),
             selfHosted = selfHosted,
             onSelfHostedChange = selfHostedSink::value::set,
-            serverUrl = TextFieldModel(
+            serverUrl = TextFieldModel.of(
                 cell = serverUrlCell,
                 handle = serverUrlHandle,
+                validated = Validated.Success(serverUrlCell.text),
             ),
             biometric = biometric,
             kdf = kdf,
