@@ -9,7 +9,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 /**
  * Use the selected Xcode instead of the build machine path in Compose 1.13's Swift interop.
  * Workaround for https://youtrack.jetbrains.com/issue/CMP-10607; remove once the consumed
- * Compose release includes the upstream linker-path fix.
+ * Compose release includes this linker-path fix.
  */
 fun Project.configureComposeIosSwiftRuntime() {
     if (!detectHostPlatform().isMacOs) return

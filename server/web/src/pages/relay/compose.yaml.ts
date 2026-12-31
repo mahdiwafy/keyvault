@@ -7,7 +7,7 @@ import turnTemplate from '../../../../relay/coturn/turnserver.conf.template?raw'
 export const GET: APIRoute = () => {
   const doc = parseDocument(compose);
   doc.deleteIn(['services', 'relay', 'build']);
-  doc.setIn(['services', 'relay', 'image'], 'ghcr.io/achep/keyvault-relay:latest');
+  doc.setIn(['services', 'relay', 'image'], 'ghcr.io/mahdiwafy/keyvault-relay:latest');
 
   // Keep the placeholders literal until coturn's entrypoint renders the template.
   doc.deleteIn(['services', 'coturn', 'volumes']);

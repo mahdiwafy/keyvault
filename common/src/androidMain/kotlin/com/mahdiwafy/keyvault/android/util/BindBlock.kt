@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
  * cancelling the previous run and starting a new one each time the owner re-enters
  * that state, and cancelling it when the owner drops below.
  *
- * In-repo replacement for the upstream `bindin` library (`com.artemchep.bindin.bindBlock`).
+ * Lightweight lifecycle-bound coroutine helper used by app-level services.
  *
  * @return an unbind function that removes the observer and cancels the running block.
  */

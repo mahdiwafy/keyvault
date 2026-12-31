@@ -76,10 +76,6 @@ jobs:
             msix_arch: x64
             native_arch: x86_64
             rust_target: x86_64-pc-windows-msvc
-          - runner: windows-11-arm
-            msix_arch: arm64
-            native_arch: aarch64
-            rust_target: aarch64-pc-windows-msvc
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ORG_GRADLE_PROJECT_googleDriveDesktopClientId: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
@@ -107,12 +103,6 @@ jobs:
           java-version: |
             11
             21
-      - name: "Setup Gradle (ARM64)"
-        if: matrix.msix_arch == 'arm64'
-        uses: ./.github/actions/setup_gradle
-        with:
-          cache: disabled
-          java-version: "21"
       - name: "Setup Rust toolchain"
         uses: ./.github/actions/setup_rust
         with:
@@ -215,6 +205,5 @@ jobs:
           gh release upload "$TAG" --clobber \
             dist/android-apk/*.apk \
             dist/windows-msix-x64/*.msix \
-            dist/windows-msix-arm64/*.msix \
             dist/browser-extension/*.zip
           gh release view "$TAG" --json url,assets --jq '"release: \(.url)", (.assets[] | "  \(.name) \(.size)")'

@@ -106,7 +106,7 @@ class KoinConventionPluginTest {
         assertTrue(valid.output, !valid.output.contains("KOIN-W003"))
 
         // Keep a non-empty module while removing its required binding. A clean compiler
-        // pass is deliberate: upstream incremental metadata can retain removed bindings.
+        // pass is deliberate: incremental metadata can retain removed bindings.
         val feature = file("feature/src/commonMain/kotlin/example/Feature.kt")
         feature.writeText(
             feature.readText().replace(

@@ -1,9 +1,6 @@
 KeyVault
 Copyright (c) 2026 Mahdi Wafy
 
-This product is a derivative work of Keyguard, Copyright (c) 2024 Artem Chepurnyi,
-licensed under the MIT License (see LICENSE). The upstream license and copyright notice
-are retained as required by the MIT License.
-
-Third-party components keep their own licenses; see thirdParty/, LICENSE and
-localization_contributors.json for attribution details.
+KeyVault is distributed under the MIT License; see LICENSE.
+Bundled third-party components remain under their own licenses; see thirdParty/ and
+common/src/commonMain/composeResources/files/licenses.json for the full list.

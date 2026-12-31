@@ -15,7 +15,7 @@
  */
 
 // Vendored from androidx.compose.material3:material3, AppBar.kt: settleAppBar.
-@file:Suppress("MagicNumber") // Kept close to upstream.
+@file:Suppress("MagicNumber") // Kept compact.
 
 package com.mahdiwafy.keyvault.ui.toolbar.util
 

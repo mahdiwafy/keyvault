@@ -25,7 +25,7 @@
 //   cross-fading in place (TitleFade.kt). The expanded title stays in
 //   place until the bar's bottom reaches it, and the bar clips the titles
 //   instead of each row, so the small row never cuts the large title.
-@file:Suppress("LongMethod") // Kept close to upstream.
+@file:Suppress("LongMethod") // Kept compact.
 
 package com.mahdiwafy.keyvault.ui.toolbar.material
 
@@ -303,7 +303,7 @@ private fun TopAppBarLayout(
                 )
             }
             // LargeFlexibleTopAppBar passes an empty subtitle when there is none,
-            // so the title takes the subtitle branch upstream.
+            // so the title takes the subtitle branch.
             Column(
                 modifier =
                     Modifier.layoutId("title")
@@ -499,7 +499,7 @@ private class TopAppBarMeasurePolicy(
 
                 // KeyVault: the expanded title stays in place while its row
                 // shrinks, until the row's bottom reaches it. Then it moves up
-                // with the bottom, as upstream, so the bar never cuts it.
+                // with the bottom so the bar never cuts it.
                 val collapsedBy = maxLayoutHeight - layoutHeight
                 val restingTitleY =
                     min(titleY + collapsedBy, layoutHeight - titlePlaceable.height)

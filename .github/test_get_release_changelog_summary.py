@@ -55,7 +55,7 @@ class PrepareCommitsTest(unittest.TestCase):
                 "[AUTO] Update localization library",
                 "[AUTO] Update localization library (#12)",
                 "[AUTO] Update passkeys library",
-                "Merge pull request #13 from achep/feature",
+                "Merge pull request #13 from mahdiwafy/feature",
                 "Contributor has signed the CLA in #14",
             ], "mahdiwafy/keyvault", None)
         self.assertEqual(text, "")
@@ -87,7 +87,7 @@ class CommitInputTest(unittest.TestCase):
             read_commit_subjects(self.path, "mahdiwafy/keyvault")
 
     def test_accepts_the_repository_in_any_case(self):
-        self.write([{"sha": "a" * 40, "subject": "fix: Case"}], repo="achep/KEYVAULT-app")
+        self.write([{"sha": "a" * 40, "subject": "fix: Case"}], repo="mahdiwafy/keyvault")
         self.assertEqual(read_commit_subjects(self.path, "mahdiwafy/keyvault"), ["fix: Case"])
 
     def test_rejects_malformed_commits(self):

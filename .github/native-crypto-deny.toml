@@ -113,7 +113,7 @@ reason = "Keep the reviewed SSH cipher fork on the import-only cipher matrix"
 crate = "ssh-key"
 allow = ["alloc", "ecdsa", "keyvault-decryption", "std"]
 exact = true
-reason = "Use reviewed decryption and ECDSA certificate-key decoding; upstream crypto and RSA features stay disabled"
+reason = "Use reviewed decryption and ECDSA certificate-key decoding; unneeded crypto and RSA features stay disabled"
 
 [[bans.features]]
 crate = "ssh-encoding"
