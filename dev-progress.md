@@ -72,7 +72,7 @@ vault where the local data will be stored" with an app-password field. Fixed:
 - [ ] Verify on device after install; 2FA/SSO still handled by the existing
   login flow after auto-submit. Translations of changed strings are stale
   (base + en-US/en-GB updated).
-- Build verification: run ID/status recorded below after CI.
+- Build verification: run 52965473497 (publish=false) success — Android APK, Windows MSIX, browser extension green, publish skipped. Commits b0583e74 (first-run sign-in + brand) and 3cf78700 (combine arity fix; first run 52961815247 failed compile on that and was cancelled).
 
 ## Phase 2 — code removal (next, concrete steps)
 
