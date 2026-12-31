@@ -511,7 +511,6 @@ class KeyVaultEnrollmentCoordinator internal constructor(
             )
             val scanner = mode == DisplayMode.SCANNER
             runCatchingUnlessCancelled {
-                appLink.requireCanLink(identity.network.copy(relayUrl = pairingCode.relay))
                 roomConnector.join(spec) { room ->
                     // Only the two devices of the code know the room.
                     val peerId = room.signaling.presence.first { it.isNotEmpty() }.first()

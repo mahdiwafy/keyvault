@@ -15,7 +15,6 @@ import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.normalized
 import com.mahdiwafy.keyvault.feature.nativeaccount.model.AccountType
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.AddAccountUtils
 import com.mahdiwafy.keyvault.provider.nativeaccount.NativeAccountCleanup
 import com.mahdiwafy.keyvault.provider.nativeaccount.NativeAccountFactory
 import com.mahdiwafy.keyvault.provider.nativeaccount.NativeDeviceLabel
