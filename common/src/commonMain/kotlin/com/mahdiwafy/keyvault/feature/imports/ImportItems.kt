@@ -35,7 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import com.mahdiwafy.keyvault.common.model.ShapeState
-import com.mahdiwafy.keyvault.feature.auth.keepass.KeePassKeyFileContent
 import com.mahdiwafy.keyvault.feature.transfer.TransferItemRow
 import com.mahdiwafy.keyvault.feature.transfer.transferSkippedNotes
 import com.mahdiwafy.keyvault.feature.home.vault.component.Section

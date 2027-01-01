@@ -1,7 +1,6 @@
 package com.mahdiwafy.keyvault.feature.imports
 
 import androidx.compose.runtime.Immutable
-import com.mahdiwafy.keyvault.feature.auth.keepass.KeePassLoginState
 import com.mahdiwafy.keyvault.common.service.backup.BackupStoreKind
 import com.mahdiwafy.keyvault.common.usecase.CommitImportPlanResult
 import com.mahdiwafy.keyvault.feature.auth.common.TextFieldModel
@@ -89,11 +88,6 @@ data class ImportState(
         data class Password(
             val text: String,
             val password: TextFieldModel,
-            /**
-             * The key file, for a file that a key file unlocks along with,
-             * or instead of, the password; `null` for any other.
-             */
-            val keyFile: KeePassLoginState.FileItem? = null,
             val onConfirm: (() -> Unit)?,
             val onCancel: (() -> Unit)?,
         ) : Stage

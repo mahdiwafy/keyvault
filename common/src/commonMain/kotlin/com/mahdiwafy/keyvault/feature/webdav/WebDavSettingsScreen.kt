@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import com.mahdiwafy.keyvault.PLACEHOLDER_URL_WEBDAV_COLLECTION
-import com.mahdiwafy.keyvault.PLACEHOLDER_URL_WEBDAV_KEEPASS_DATABASE
 import com.mahdiwafy.keyvault.common.model.ShapeState
 import com.mahdiwafy.keyvault.common.model.UsernameVariation
 import com.mahdiwafy.keyvault.ui.icon
@@ -138,10 +137,7 @@ private fun WebDavSettingsContent(
                 text = state.url.value,
                 textRevision = state.urlRevision.value,
                 error = urlError,
-                hint = when (args.purpose) {
-                    WebDavSettingsRoute.Purpose.Collection -> PLACEHOLDER_URL_WEBDAV_COLLECTION
-                    WebDavSettingsRoute.Purpose.KeePassDatabase -> PLACEHOLDER_URL_WEBDAV_KEEPASS_DATABASE
-                },
+                hint = PLACEHOLDER_URL_WEBDAV_COLLECTION,
                 onChange = state.onUrlChange,
             )
             UrlFlatTextField(

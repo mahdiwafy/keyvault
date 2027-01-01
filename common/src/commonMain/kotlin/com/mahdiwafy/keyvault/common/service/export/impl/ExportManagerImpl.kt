@@ -19,8 +19,6 @@ import com.mahdiwafy.keyvault.common.service.download.awaitCompleteResult
 import com.mahdiwafy.keyvault.common.service.export.ExportManager
 import com.mahdiwafy.keyvault.common.service.export.ExportVaultData
 import com.mahdiwafy.keyvault.common.service.export.ExportVaultDataService
-import com.mahdiwafy.keyvault.common.service.export.KdbxAttachmentLoader
-import com.mahdiwafy.keyvault.common.service.export.KdbxExportService
 import com.mahdiwafy.keyvault.common.service.export.model.ExportFormat
 import com.mahdiwafy.keyvault.common.service.export.model.ExportRequest
 import com.mahdiwafy.keyvault.common.service.session.VaultSessionLocker
@@ -63,7 +61,6 @@ open class ExportManagerBase(
     private val windowCoroutineScope: WindowCoroutineScope,
     private val cryptoGenerator: CryptoGenerator,
     private val exportVaultDataService: ExportVaultDataService,
-    private val kdbxExportService: KdbxExportService,
     private val dirsService: DirsService,
     private val zipService: ZipService,
     private val dateFormatter: DateFormatter,
@@ -211,23 +208,13 @@ open class ExportManagerBase(
 
             val onDownloadUpdated: () -> Unit = { eventFlow.emit(Unit) }
             val uri = dirsService.saveToDownloads(fileName) { os ->
-                when (format) {
-                    ExportFormat.Zip, ExportFormat.ZipAge -> writeZip(
-                        request = request,
-                        sink = os,
-                        data = data,
-                        attachments = attachments,
-                        onDownloadUpdated = onDownloadUpdated,
-                    )
-
-                    ExportFormat.Kdbx -> writeKdbx(
-                        sink = os,
-                        data = data,
-                        password = request.password,
-                        attachments = attachments,
-                        onDownloadUpdated = onDownloadUpdated,
-                    )
-                }
+                writeZip(
+                    request = request,
+                    sink = os,
+                    data = data,
+                    attachments = attachments,
+                    onDownloadUpdated = onDownloadUpdated,
+                )
             }.bind()
             monitorJob.cancelAndJoin()
 
@@ -274,34 +261,6 @@ open class ExportManagerBase(
                 ),
             ),
             entries = entries,
-        )
-    }
-
-    private suspend fun writeKdbx(
-        sink: Sink,
-        data: ExportVaultData,
-        password: String,
-        attachments: AttachmentList?,
-        onDownloadUpdated: () -> Unit,
-    ) {
-        val loadAttachment = attachments
-            ?.let { list ->
-                val entries = list.attachments
-                    .associateBy { it.cipher.id to it.attachment.id }
-                KdbxAttachmentLoader { cipher, attachment, output ->
-                    val entry = entries.getValue(cipher.id to attachment.id)
-                    downloadAttachment(
-                        entry = entry,
-                        sink = output,
-                        onDownloadUpdated = onDownloadUpdated,
-                    )
-                }
-            }
-        kdbxExportService.export(
-            sink = sink,
-            password = password,
-            data = data,
-            loadAttachment = loadAttachment,
         )
     }
 

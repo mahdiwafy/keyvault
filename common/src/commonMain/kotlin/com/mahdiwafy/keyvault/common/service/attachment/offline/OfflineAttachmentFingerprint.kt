@@ -1,7 +1,6 @@
 package com.mahdiwafy.keyvault.common.service.attachment.offline
 
 import com.mahdiwafy.keyvault.common.io.bind
-import com.mahdiwafy.keyvault.common.service.keepass.isKeePassAttachmentUrl
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenCipherRepository
 
@@ -12,15 +11,9 @@ import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenCipherRepos
 fun offlineAttachmentFingerprint(
     attachment: BitwardenCipher.Attachment.Remote,
 ): String {
-    val url = attachment.url
-    return if (url != null && url.isKeePassAttachmentUrl()) {
-        // The hash reference names the content of a KeePass binary.
-        "kp:$url:${attachment.size}"
-    } else {
-        // Bitwarden never changes the content behind an attachment id. The
-        // stored download URL changes, so it is not a part of the fingerprint.
-        "bw:${attachment.id}:${attachment.size}"
-    }
+    // Bitwarden never changes the content behind an attachment id. The
+    // stored download URL changes, so it is not a part of the fingerprint.
+    "bw:${attachment.id}:${attachment.size}"
 }
 
 /**
