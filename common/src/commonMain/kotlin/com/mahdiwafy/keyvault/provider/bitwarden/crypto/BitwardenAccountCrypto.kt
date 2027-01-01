@@ -45,5 +45,11 @@ internal fun BitwardenToken.accountCrypto(
     val masterKey = BitwardenSymmetricKey.of(
         base64Service.decode(key.encryptionKeyBase64) + base64Service.decode(key.macKeyBase64),
     )
-    return BitwardenAccountCrypto(codec, BitwardenKeyring.unwrap(codec, masterKey, profile))
+    val userKey = key.userKeyBase64
+        ?.let(base64Service::decode)
+        ?.let(BitwardenSymmetricKey::of)
+    return BitwardenAccountCrypto(
+        codec,
+        BitwardenKeyring.unwrap(codec, masterKey, profile, userKeyOverride = userKey),
+    )
 }

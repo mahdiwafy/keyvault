@@ -4613,6 +4613,12 @@
     <string name="auth_request_changed_note">This access request has changed on the server and can no longer be approved.</string>
     <string name="auth_request_superseded_note">The device has sent a newer access request, which replaces this one.</string>
     <string name="auth_request_closed_note">This access request is no longer pending.</string>
+    <string name="device_login">Log in with device</string>
+    <string name="device_login_waiting_title">Waiting for approval</string>
+    <string name="device_login_waiting_note">Approve this sign-in on another device where you are already signed in. Check that the fingerprint phrase matches:</string>
+    <string name="device_login_cancel">Cancel request</string>
+    <string name="device_login_denied">The sign-in request was denied on the other device.</string>
+    <string name="device_login_expired">The sign-in request expired before it was approved. Try again.</string>
     <string name="editor_discard_title">Discard changes?</string>
     <string name="editor_discard_message">Your unsaved changes will be lost.</string>
     <string name="editor_discard_action">Discard</string>

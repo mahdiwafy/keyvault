@@ -30,6 +30,11 @@ data class LoginState(
     /** `false` when this login flow cannot offer SSO, e.g. on watches. */
     val isSsoAvailable: Boolean = false,
     val onSsoClick: (() -> Unit)? = null,
+    /** `false` when this flow cannot offer login with device. */
+    val isDeviceLoginAvailable: Boolean = false,
+    val onDeviceLoginClick: (() -> Unit)? = null,
+    /** Set while a login-with-device request waits for approval. */
+    val deviceLogin: DeviceLoginState? = null,
     /** `null` while the email has no domain to look up. */
     val serverDiscovery: LoginServerDiscovery? = null,
 ) {
@@ -46,6 +51,15 @@ data class LoginState(
         companion object
     }
 }
+
+/**
+ * A login-with-device request waiting for approval on another
+ * device. The fingerprint phrase must match the one shown there.
+ */
+data class DeviceLoginState(
+    val fingerprint: String,
+    val onCancel: () -> Unit,
+)
 
 /**
  * Looks up the server published in the DNS records of the email's domain

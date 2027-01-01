@@ -244,6 +244,7 @@ import com.mahdiwafy.keyvault.provider.nativeaccount.usecase.AddNativeAccountImp
 import com.mahdiwafy.keyvault.provider.nativeaccount.usecase.RenameCollectionImpl
 import kotlin.time.Clock
 import com.mahdiwafy.keyvault.common.usecase.AddNativeAccount
+import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.BitwardenDeviceLoginService
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.BitwardenSsoService
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionBitwardenAccount
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionBitwardenAccountImpl
@@ -594,6 +595,7 @@ internal class VaultOperationsModule {
             scoped<VerifyBitwardenLogin>()
             scoped<SaveBitwardenAccountImpl>() bind SaveBitwardenAccount::class
             scoped<BitwardenSsoService>()
+            scoped<BitwardenDeviceLoginService>()
             scoped<AddAccountImpl>() bind AddAccount::class
 
             scoped<AddNativeAccount> {

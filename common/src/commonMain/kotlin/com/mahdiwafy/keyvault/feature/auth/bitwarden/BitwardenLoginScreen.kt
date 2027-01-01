@@ -428,6 +428,63 @@ fun ColumnScope.LoginContent(
             )
         }
     }
+    // Login with device: approve on another signed-in device
+    // instead of entering the master password.
+    loginState.deviceLogin?.let { deviceLogin ->
+        Spacer(Modifier.height(16.dp))
+        Column(
+            modifier = Modifier
+                .padding(horizontal = Dimens.textHorizontalPadding),
+        ) {
+            Text(
+                text = stringResource(Res.string.device_login_waiting_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(Res.string.device_login_waiting_note),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = deviceLogin.fingerprint,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = deviceLogin.onCancel) {
+                Text(
+                    text = stringResource(Res.string.device_login_cancel),
+                )
+            }
+        }
+    } ?: run {
+        val updatedOnDeviceLoginClick by rememberUpdatedState(
+            loginState.onDeviceLoginClick,
+        )
+        if (loginState.isDeviceLoginAvailable) {
+            Spacer(Modifier.height(8.dp))
+            TextButton(
+                modifier = Modifier
+                    .padding(horizontal = Dimens.buttonHorizontalPadding),
+                enabled = loginState.onDeviceLoginClick != null,
+                onClick = {
+                    updatedOnDeviceLoginClick?.invoke()
+                },
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.PhonelinkLock,
+                    contentDescription = null,
+                )
+                Spacer(
+                    modifier = Modifier
+                        .width(Dimens.buttonIconPadding),
+                )
+                Text(
+                    text = stringResource(Res.string.device_login),
+                )
+            }
+        }
+    }
     ExpandedIfNotEmpty(
         valueOrNull = loginState.serverDiscovery,
     ) { discovery ->

@@ -35,6 +35,13 @@ data class AuthRequestEntity(
     @JsonNames("requestApproved")
     @SerialName("RequestApproved")
     val requestApproved: Boolean? = null,
+    /**
+     * The user key encrypted to the public key of the request, only
+     * present on `GET /api/auth-requests/{id}/response` once approved.
+     */
+    @JsonNames("key")
+    @SerialName("Key")
+    val key: String? = null,
 )
 
 @Serializable
@@ -42,4 +49,15 @@ data class AuthRequestListEntity(
     @JsonNames("Data")
     @SerialName("data")
     val data: List<AuthRequestEntity>,
+)
+
+/**
+ * The answer of `POST /api/auth-requests`. Only the id is needed;
+ * the other fields differ between Bitwarden and Vaultwarden.
+ */
+@Serializable
+data class AuthRequestCreateResponse(
+    @JsonNames("id")
+    @SerialName("Id")
+    val id: String,
 )

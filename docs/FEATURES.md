@@ -15,7 +15,7 @@ availability is noted per feature: **A** = Android, **W** = Wear OS, **D** = Des
 
 | Capability | Detail | Platforms | Code |
 | --- | --- | --- | --- |
-| Bitwarden / Vaultwarden | Login, end-to-end crypto, folders, collections, organizations, 2FA, Sends, attachments, password history, live sync over SignalR + REST fallback | A D M B | `provider/bitwarden`, `util/signalr` |
+| Bitwarden / Vaultwarden | Login (master password, SSO, login with device), end-to-end crypto, folders, collections, organizations, 2FA, Sends, attachments, password history, live sync over SignalR + REST fallback | A D M B | `provider/bitwarden`, `util/signalr` |
 | KeePass KDBX (legacy, not offered) | KDBX 3/4 read/write, key files, Argon2/AES-KDF, attachments, custom fields; opened from local storage, Google Drive, WebDAV or S3 | A D M | `util/kdbx`, `provider/bitwarden/keepass`(see module) |
 | KeyVault native account (legacy, not offered) | Device roster + authority keys, encrypted relay transport, direct P2P sync over WebRTC, relay-less mode, QR/app-link device pairing | A D M B | `provider/keyvault`, `feature/p2p-sync`, `feature/p2p-webrtc`, `util/webrtc` |
 | Hosted relay (legacy) | Default `wss://relay.keyvault.mahdiwafy.my.id`; self-hostable `server/relay`; pairing always allowed (hosted or user-supplied self-hosted relay URL) | A D B S | `KeyVaultRelayDefaults.kt`, `provider/keyvault/applink/AppLinkService.kt`, `server/relay` |

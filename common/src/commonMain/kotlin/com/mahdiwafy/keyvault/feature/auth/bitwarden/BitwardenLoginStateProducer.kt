@@ -17,6 +17,7 @@ import com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsService
 import com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsSystemStore
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.DiscoverBitwardenServer
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.AddAccount
+import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.BitwardenDeviceLoginService
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.RequestEmailTfa
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -43,6 +44,10 @@ fun produceBitwardenLoginScreenState(
     produceBitwardenLoginScreenState(
         addAccount = overrides?.addAccount ?: get(),
         requestEmailTfa = overrides?.requestEmailTfa ?: get(),
+        // Login with device needs the vault session to save the
+        // account (and a local vault password on first run, which
+        // it does not enter), so first run does not offer it.
+        deviceLoginService = if (overrides == null) get() else null,
         // SSO needs a navigation router, which only exists inside the vault.
         isSsoAvailable = overrides == null,
         cipherUnsecureUrlCheck = get(),
@@ -64,6 +69,7 @@ fun produceBitwardenLoginScreenState(
     addAccount: AddAccount,
     requestEmailTfa: RequestEmailTfa,
     isSsoAvailable: Boolean,
+    deviceLoginService: BitwardenDeviceLoginService? = null,
     cipherUnsecureUrlCheck: CipherUnsecureUrlCheck,
     dateFormatter: DateFormatter,
     fileService: FileService,
@@ -88,6 +94,7 @@ fun produceBitwardenLoginScreenState(
         addAccount = addAccount,
         requestEmailTfa = requestEmailTfa,
         isSsoAvailable = isSsoAvailable,
+        deviceLoginService = deviceLoginService,
         cipherUnsecureUrlCheck = cipherUnsecureUrlCheck,
         dateFormatter = dateFormatter,
         fileService = fileService,
@@ -104,6 +111,8 @@ suspend fun RememberStateFlowScope.bitwardenLoginStateProducer(
     requestEmailTfa: RequestEmailTfa,
     /** `false` when this flow cannot add an account with SSO. */
     isSsoAvailable: Boolean,
+    /** `null` when login with device is not offered in this flow. */
+    deviceLoginService: BitwardenDeviceLoginService? = null,
     cipherUnsecureUrlCheck: CipherUnsecureUrlCheck,
     dateFormatter: DateFormatter,
     fileService: FileService,
@@ -156,6 +165,8 @@ suspend fun RememberStateFlowScope.bitwardenLoginStateProducer(
     )
     val submission = LoginSubmission(
         args, credentialsForm, server, actionExecutor, addAccount, requestEmailTfa, guard, certificate,
+        deviceLoginService = deviceLoginService,
+        launch = { block -> action(block) },
     )
     val editor = combine(changes, guard.question, certificate.current) { _, _, _ -> guard.state() }
     loginPresentation(
