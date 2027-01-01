@@ -66,9 +66,6 @@ class ApplicationJsonTest {
             """{"accountId":"legacy","lastSyncResult":{"type":"success"}}""",
         )
         assertEquals(BitwardenMeta(accountId = "legacy", lastSyncResult = BitwardenMeta.LastSyncResult.Success), legacy)
-
-        val updated = legacy.copy(providerData = BitwardenMeta.ProviderData.KeePass(databaseSizeBytes = 4_294_967_296L))
-        assertEquals(updated, json.decodeFromString<BitwardenMeta>(json.encodeToString(updated)))
     }
 
     @Test

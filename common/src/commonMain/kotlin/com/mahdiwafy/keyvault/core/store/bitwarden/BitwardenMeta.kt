@@ -25,8 +25,6 @@ data class BitwardenMeta(
      * if no sync has stored it yet.
      */
     val lastSyncKnownTypesVersion: Int? = null,
-    /** Provider-specific data from the last successful sync. */
-    val providerData: ProviderData? = null,
 ) {
     companion object {
         /**
