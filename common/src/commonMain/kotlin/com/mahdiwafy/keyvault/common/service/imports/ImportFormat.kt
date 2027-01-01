@@ -12,7 +12,6 @@ enum class ImportFormatId {
     Bitwarden,
     Dashlane,
     Enpass,
-    KeePass,
     Keeper,
     KeyVaultZip,
     LastPass,

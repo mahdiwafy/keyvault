@@ -118,7 +118,7 @@ private fun RememberStateFlowScope.storageDetails(
     sendRoutes: SendRouteFactory,
 ): Flow<AccountStorageState> {
     val names: Flow<Map<String, String>> = when (route.type) {
-        AccountType.KEEPASS, AccountType.NATIVE -> flowOf(emptyMap())
+        AccountType.NATIVE -> flowOf(emptyMap())
         AccountType.BITWARDEN -> getOrganizations().map { list ->
             list.filter { it.accountId == route.accountId }.associate { it.id to it.name }
         }.distinctUntilChanged()
@@ -168,14 +168,7 @@ internal suspend fun TranslatorScope.accountStorageState(
     }
     return AccountStorageState(
         type = storage.type,
-        database = storage.databaseBytes?.let { bytes ->
-            AccountStorageState.Row(
-                id = "storage.database",
-                title = translate(Res.string.account_storage_kdbx),
-                subtitle = translate(Res.string.account_storage_at_sync),
-                size = storageSize(bytes),
-            )
-        },
+        database = null, // KeePass database storage removed
         total = joined(sizeText(storage.total), fileCount(storage.total.count)),
         parts = parts,
         organizations = shared,

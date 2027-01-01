@@ -58,7 +58,6 @@ import com.mahdiwafy.keyvault.common.usecase.impl.UploadGpgPublicKeyImpl
 import com.mahdiwafy.keyvault.platform.isPortable
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenCipherRepository
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.ServiceTokenRepository
-import com.mahdiwafy.keyvault.provider.bitwarden.sync.v2.keepass.codec.KeePassCipherCodec
 import com.mahdiwafy.keyvault.provider.bitwarden.upload.PendingUploadGarbageCollector
 import com.mahdiwafy.keyvault.provider.bitwarden.upload.impl.PendingUploadGarbageCollectorImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.ExportLogsImpl
@@ -83,26 +82,6 @@ internal class VaultTransfersModule {
             scoped<MarkBackupAsDirtyImpl>() bind MarkBackupAsDirty::class
 
             scoped<NativeAttachmentSourceLoaderImpl>() bind NativeAttachmentSourceLoader::class
-
-            scoped<KeePassAttachmentSourceLoader> {
-                KeePassAttachmentSourceLoaderImpl(
-                    keePassSourceResolver = KeePassAttachmentSourceResolverImpl(
-                        tokenRepository = get<ServiceTokenRepository>(),
-                        cipherRepository = get<BitwardenCipherRepository>(),
-                        base32Service = get<Base32Service>(),
-                    ),
-                    keePassAttachmentReader = KeePassAttachmentReader(
-                        base64Service = get<Base64Service>(),
-                        storageFactory = DefaultKeePassAttachmentStorageFactory(
-                            fileService = get<FileService>(),
-                            webDavClientFactory = get(),
-                            s3ClientFactory = get(),
-                            googleDriveClientFactory = get(),
-                        ),
-                        stagingSpoolFactory = get<StagingSpoolFactory>(),
-                    ),
-                )
-            }
 
             scoped<ExportVaultDataServiceImpl>() bind ExportVaultDataService::class
 

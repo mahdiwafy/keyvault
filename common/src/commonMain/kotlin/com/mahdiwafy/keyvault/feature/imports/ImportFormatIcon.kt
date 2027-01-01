@@ -11,7 +11,6 @@ import com.mahdiwafy.keyvault.res.ic_logo_chromium
 import com.mahdiwafy.keyvault.res.ic_logo_dashlane
 import com.mahdiwafy.keyvault.res.ic_logo_enpass
 import com.mahdiwafy.keyvault.res.ic_logo_firefox
-import com.mahdiwafy.keyvault.res.ic_logo_keepass
 import com.mahdiwafy.keyvault.res.ic_logo_keeper
 import com.mahdiwafy.keyvault.res.ic_logo_keyvault
 import com.mahdiwafy.keyvault.res.ic_logo_lastpass
@@ -70,7 +69,6 @@ internal val ImportFormatId.icon: ImportFormatIcon
         ImportFormatId.Bitwarden -> ImportFormatIcon.Logo(Res.drawable.ic_logo_bitwarden)
         ImportFormatId.Dashlane -> ImportFormatIcon.Logo(Res.drawable.ic_logo_dashlane)
         ImportFormatId.Enpass -> ImportFormatIcon.Logo(Res.drawable.ic_logo_enpass)
-        ImportFormatId.KeePass -> ImportFormatIcon.Logo(Res.drawable.ic_logo_keepass)
         ImportFormatId.Keeper -> ImportFormatIcon.Logo(Res.drawable.ic_logo_keeper)
         ImportFormatId.KeyVaultZip -> ImportFormatIcon.Logo(Res.drawable.ic_logo_keyvault)
         ImportFormatId.LastPass -> ImportFormatIcon.Logo(Res.drawable.ic_logo_lastpass)

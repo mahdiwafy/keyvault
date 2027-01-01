@@ -6,12 +6,6 @@ sealed interface FilePickerIntent<R> {
 
         val mimeTypesAll = arrayOf(MIME_TYPE_ALL)
 
-        val mimeTypesKeePass
-            get() = arrayOf(
-                "application/x-kdbx",
-                "application/x-keepass",
-            )
-
         val mimeTypesIcon get() = arrayOf("image/png", "image/jpeg", "image/webp")
 
         val mimeTypesPkcs12
