@@ -384,7 +384,7 @@ fun DSecret.toVaultItemIcon(
 }
 
 private fun DSecret.fallbackIcon(appIcons: Boolean, websiteIcons: Boolean): VaultItemIcon = kotlin.run {
-    customIcon?.takeUnless { it == KeePassIcon.Key }?.let { icon ->
+    customIcon?.takeUnless { it == EntryIcon.Key }?.let { icon ->
         return VaultItemIcon.VectorIcon(
             imageVector = icon.presentation().vector(),
             predefined = icon,

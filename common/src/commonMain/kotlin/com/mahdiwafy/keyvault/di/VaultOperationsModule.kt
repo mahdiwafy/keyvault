@@ -216,18 +216,10 @@ import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutAccountNameByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutBitwardenAccountColorByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutBitwardenAccountMasterPasswordHintByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutBitwardenAccountNameByIdImpl
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutKeePassAccountColorById
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutKeePassAccountColorByIdImpl
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutKeePassAccountMasterPasswordHintById
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutKeePassAccountMasterPasswordHintByIdImpl
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutKeePassAccountNameById
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutKeePassAccountNameByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.PutProfileHiddenImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RePromptCipherByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RefreshAuthRequestsImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RefreshGpgPublicKeysImpl
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.ReconnectKeePassDatabase
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RepairKeePassAccount
 import com.mahdiwafy.keyvault.common.service.googledrive.GoogleDriveAuthService
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RemoveAccountByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RemoveAccountsImpl
@@ -246,19 +238,15 @@ import com.mahdiwafy.keyvault.provider.bitwarden.usecase.TrashCipherByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.UnarchiveCipherByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.AddAccount
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.AddAccountImpl
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.AddKeePassAccount
 import com.mahdiwafy.keyvault.provider.nativeaccount.people.NativeDevicePresence
 import com.mahdiwafy.keyvault.provider.nativeaccount.sync.NativeSyncFailures
 import com.mahdiwafy.keyvault.provider.nativeaccount.usecase.AddNativeAccountImpl
 import com.mahdiwafy.keyvault.provider.nativeaccount.usecase.RenameCollectionImpl
 import kotlin.time.Clock
 import com.mahdiwafy.keyvault.common.usecase.AddNativeAccount
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.AddKeePassAccountImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.BitwardenSsoService
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionBitwardenAccount
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionBitwardenAccountImpl
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionKeePassAccountImpl
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionKeePassAccountUseCase
 import com.mahdiwafy.keyvault.common.usecase.GetKeyVaultDevices
 import com.mahdiwafy.keyvault.common.usecase.GetKeyVaultNetworkSettings
 import com.mahdiwafy.keyvault.common.usecase.GetKeyVaultSyncStatus
@@ -608,24 +596,6 @@ internal class VaultOperationsModule {
             scoped<BitwardenSsoService>()
             scoped<AddAccountImpl>() bind AddAccount::class
 
-            scoped<AddKeePassAccount> {
-                AddKeePassAccountImpl(
-                    queueSyncById = get(),
-                    supervisor = get(),
-                    syncById = get(),
-                    windowCoroutineScope = get(),
-                    logRepository = get(),
-                    cryptoGenerator = get(),
-                    fileService = get(),
-                    base64Service = get(),
-                    webDavClientFactory = get(),
-                    s3ClientFactory = get(),
-                    googleDriveClientFactory = get(),
-                    stagingSpoolFactory = get(),
-                    db = get(),
-                )
-            }
-
             scoped<AddNativeAccount> {
                 AddNativeAccountImpl(
                     confirmAccessByPassword = get(),
@@ -639,12 +609,6 @@ internal class VaultOperationsModule {
             }
 
             scoped<ImportCompanionBitwardenAccountImpl>() bind ImportCompanionBitwardenAccount::class
-
-            scoped<ImportCompanionKeePassAccountUseCase> {
-                ImportCompanionKeePassAccountImpl(
-                    addKeePassAccount = get(),
-                )
-            }
 
             scoped<GetDefaultDeviceLabelImpl>() bind GetDefaultDeviceLabel::class
 
@@ -713,8 +677,6 @@ internal class VaultOperationsModule {
 
             scoped<RotateDeviceIdUseCase>()
 
-            scoped<ReconnectKeePassDatabase>()
-            scoped<RepairKeePassAccount>()
             scoped<RemoveAccountsImpl>() bind RemoveAccounts::class
 
             scoped<RemoveAccountByIdImpl>() bind RemoveAccountById::class
@@ -807,19 +769,13 @@ internal class VaultOperationsModule {
 
             scoped<PutBitwardenAccountColorByIdImpl>()
 
-            scoped<PutKeePassAccountColorByIdImpl>() bind PutKeePassAccountColorById::class
-
             scoped<PutAccountColorByIdImpl>() bind PutAccountColorById::class
 
             scoped<PutBitwardenAccountMasterPasswordHintByIdImpl>()
 
-            scoped<PutKeePassAccountMasterPasswordHintByIdImpl>() bind PutKeePassAccountMasterPasswordHintById::class
-
             scoped<PutAccountMasterPasswordHintByIdImpl>() bind PutAccountMasterPasswordHintById::class
 
             scoped<PutBitwardenAccountNameByIdImpl>()
-
-            scoped<PutKeePassAccountNameByIdImpl>() bind PutKeePassAccountNameById::class
 
             scoped<PutAccountNameByIdImpl>() bind PutAccountNameById::class
 

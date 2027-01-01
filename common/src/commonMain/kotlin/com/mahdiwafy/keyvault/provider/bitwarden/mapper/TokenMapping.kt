@@ -4,7 +4,6 @@ import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.model.DAccount
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.FileLocation
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
 import com.mahdiwafy.keyvault.feature.home.settings.accounts.model.AccountType
@@ -23,7 +22,6 @@ fun ServiceToken.toDomain(
     nativeHost: (NativeAccountToken.Type) -> String,
 ): DAccount? = when (this) {
     is BitwardenToken -> toDomain()
-    is KeePassToken -> null // KeePass accounts are no longer supported; return null to skip
     is NativeAccountToken -> toDomain(host = nativeHost(type))
 }
 
@@ -64,13 +62,3 @@ val NativeAccountToken.Type.labelRes: StringResource
         NativeAccountToken.Type.Private -> Res.string.account_private_vault
         NativeAccountToken.Type.Shareable -> Res.string.account_shared_vault
     }
-
-fun KeePassToken.getHostName(): String = kotlin.run {
-    // Focus on the dedicated file name
-    // property if it is available.
-    if (database.fileName.isNotEmpty()) {
-        return@run database.fileName
-    }
-
-    database.location.displayName
-}

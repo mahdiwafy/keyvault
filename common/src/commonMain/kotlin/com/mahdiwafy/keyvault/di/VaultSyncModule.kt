@@ -25,8 +25,6 @@ import com.mahdiwafy.keyvault.provider.bitwarden.sync.v2.bitwarden.SyncByBitward
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.SyncAllImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.SyncByIdImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.SyncByBitwardenToken
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.SyncByKeePassToken
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.SyncByKeePassTokenImpl
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.SyncByNativeAccountToken
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.SyncByToken
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.SyncByTokenImpl
@@ -155,7 +153,6 @@ internal class VaultSyncModule {
             scoped<SyncByTokenImpl> {
                 SyncByTokenImpl(
                     syncByBitwardenToken = get(),
-                    syncByKeePassToken = get(),
                     syncByNativeAccountToken = get(),
                     pendingUploadGarbageCollector = get(),
                     offlineAttachmentReconciler = get(),
@@ -178,27 +175,6 @@ internal class VaultSyncModule {
                     watchdog = get(),
                     markBackupAsDirty = get(),
                     gpgCertificateMaterialReconciler = get(),
-                )
-            }
-
-            scoped<SyncByKeePassToken> {
-                SyncByKeePassTokenImpl(
-                    logRepository = get(),
-                    cryptoGenerator = get(),
-                    base32Service = get(),
-                    base64Service = get(),
-                    fileService = get(),
-                    getPasswordStrength = get(),
-                    gpgCertificateMaterialReconciler = get(),
-                    gpgKeyMetadataResolver = getOrNull(),
-                    json = get(),
-                    db = get(),
-                    pendingUploadCoordinator = get(),
-                    stagingSpoolFactory = get(),
-                    webDavClientFactory = get(),
-                    s3ClientFactory = get(),
-                    googleDriveClientFactory = get(),
-                    watchdog = get(),
                 )
             }
 

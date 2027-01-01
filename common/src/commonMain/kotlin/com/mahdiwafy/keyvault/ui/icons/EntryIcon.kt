@@ -70,13 +70,13 @@ import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.outlined.Window
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
 import com.mahdiwafy.keyvault.res.*
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.Feather
 import org.jetbrains.compose.resources.StringResource
 
-/** The default KeePass key means automatic icon selection in KeyVault. */
+/** The default EntryIcon.Key means automatic icon selection in KeyVault. */
 class EntryIcon(
     val label: StringResource,
     val symbol: String,

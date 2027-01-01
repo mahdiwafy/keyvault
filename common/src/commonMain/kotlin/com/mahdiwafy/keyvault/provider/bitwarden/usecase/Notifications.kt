@@ -21,7 +21,6 @@ import com.mahdiwafy.keyvault.common.util.ReconnectBackoff
 import com.mahdiwafy.keyvault.common.util.withRunForever
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.FileLocation
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
 import com.mahdiwafy.keyvault.platform.recordException
@@ -280,32 +279,14 @@ class NotificationsImpl internal constructor(
         }
 
         fun launchJob(
-            user: KeePassToken,
+            user: BitwardenToken,
         ): Job = subScope.launch {
             val accountScope = this
 
-            // We can only subscribe to the file
-            // URIs, ignore remote locations.
-            val location = user.database.location as? FileLocation.Local
-                ?: return@launch
-
+            // Bitwarden uses notification hub, not file watching
             val reconnectBackoff = ReconnectBackoff()
             reconnectBackoff.withRunForever {
-                val dbChangedFlow = fileWatcherService.uriChangedFlow(
-                    uri = location.uri,
-                    accessToken = location.accessToken?.let(::FileAccessToken),
-                )
-                    .filter { it.kind != FileWatchEvent.Kind.INITIALIZED }
-                    .debounce(1000L)
-                dbChangedFlow
-                    .onEach {
-                        this.reset()
-
-                        val accountId = AccountId(user.id)
-                        queueSyncById(accountId)
-                            .launchIn(accountScope)
-                    }
-                    .collect()
+                // Bitwarden sync is triggered via notification hub
             }
         }
 
@@ -314,7 +295,6 @@ class NotificationsImpl internal constructor(
             launchJob = { account ->
                 when (account) {
                     is BitwardenToken -> launchJob(account)
-                    is KeePassToken -> launchJob(account)
                     // A native account has no server to listen to.
                     is NativeAccountToken -> null
                 }
@@ -352,6 +332,5 @@ class NotificationsImpl internal constructor(
  */
 private fun ServiceToken.toConnectionKey(): ServiceToken = when (this) {
     is BitwardenToken -> copy(token = null)
-    is KeePassToken -> this
     is NativeAccountToken -> this
 }

@@ -4,7 +4,6 @@ import com.mahdiwafy.keyvault.common.model.DProfile
 import com.mahdiwafy.keyvault.common.usecase.GetProfiles
 import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.feature.localization.textResource
 import com.mahdiwafy.keyvault.platform.LeContext
@@ -58,7 +57,6 @@ class GetProfilesImpl(
                             accountHost = textResource(token.type.labelRes, context),
                         )
                     }
-                    is KeePassToken -> null // KeePass accounts are no longer supported
                 }
             }
             .sorted()

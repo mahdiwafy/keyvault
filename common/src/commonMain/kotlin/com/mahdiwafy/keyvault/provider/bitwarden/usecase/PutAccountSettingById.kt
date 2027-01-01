@@ -12,7 +12,6 @@ import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenProfile
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenProfileRepository
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.ServiceTokenRepository
@@ -28,7 +27,6 @@ internal class PutAccountSettingById<T>(
     private val tag: String,
     private val changeLogSubject: String,
     private val putBitwarden: (T, BitwardenToken, BitwardenProfile) -> IO<Unit>,
-    private val putKeePass: (T, KeePassToken, BitwardenProfile) -> IO<Unit>,
     private val putNative: (T, NativeAccountToken, BitwardenProfile) -> IO<Unit>,
 ) {
     operator fun invoke(
@@ -65,12 +63,6 @@ internal class PutAccountSettingById<T>(
 
         when (accountToken) {
             is BitwardenToken -> putBitwarden(
-                value,
-                accountToken,
-                accountProfile,
-            )
-
-            is KeePassToken -> putKeePass(
                 value,
                 accountToken,
                 accountProfile,

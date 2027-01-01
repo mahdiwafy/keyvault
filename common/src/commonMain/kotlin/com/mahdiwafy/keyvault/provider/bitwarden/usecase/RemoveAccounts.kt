@@ -7,7 +7,6 @@ import com.mahdiwafy.keyvault.common.service.attachment.offline.OfflineAttachmen
 import com.mahdiwafy.keyvault.common.service.backup.BackupConfigRepository
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
 import com.mahdiwafy.keyvault.core.store.bitwarden.FileLocation
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.common.service.file.FileService
 import com.mahdiwafy.keyvault.common.usecase.MarkBackupAsDirty
 import com.mahdiwafy.keyvault.common.usecase.RemoveAccounts
@@ -43,10 +42,6 @@ class RemoveAccountsImpl(
             val accounts = database.accountQueries
                 .get()
                 .executeAsList()
-            cleanupManagedKeePassFiles(
-                fileService = fileService,
-                tokens = accounts.map { it.data_ },
-            )
             accounts.map { it.accountId }
         }
         .effectMap { accountIds ->
@@ -64,12 +59,8 @@ class RemoveAccountsImpl(
                     // the account holds stops here; its writer is waited for below.
                     accounts to accounts.flatMap { account -> nativeSessions.accountRemoved(account.accountId) }
                 }
-                val uris = accounts.mapNotNull {
-                    val token = it.data_ as? KeePassToken
-                    (token?.database?.location as? FileLocation.Local)?.uri
-                }
                 fileService.documentAccess?.let { access ->
-                    database.releaseUnusedGrants(access, backups, uris)
+                    database.releaseUnusedGrants(access, backups, emptyList())
                 }
                 writers
             }.bind()

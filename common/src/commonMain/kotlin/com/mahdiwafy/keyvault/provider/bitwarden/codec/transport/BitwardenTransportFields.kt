@@ -2,12 +2,12 @@ package com.mahdiwafy.keyvault.provider.bitwarden.codec.transport
 
 import com.mahdiwafy.keyvault.common.service.cipherlink.CipherLinkFields
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
 
 /**
  * KeyVault's own data that a Bitwarden item has no member for, carried in its
  * custom fields: an environment, a GPG key, the bookmarks and certificate of
- * an SSH key, the PRF secrets of passkeys, tags, the KeePass icon and the links
+ * an SSH key, the PRF secrets of passkeys, tags, the entry icon and the links
  * to other items.
  *
  * The sync, the JSON export and the import all read and write that data here.
@@ -19,7 +19,7 @@ internal object BitwardenTransportFields {
 
     /** KeyVault's own data of an item, see [encode]. */
     data class Payload(
-        val customIcon: KeePassIcon? = null,
+        val customIcon: EntryIcon? = null,
         val iconPng: String? = null,
         val tags: List<String> = emptyList(),
         val environment: BitwardenCipher.Environment? = null,
@@ -54,17 +54,17 @@ internal object BitwardenTransportFields {
         val credentials: List<BitwardenCipher.Login.Fido2Credentials>? = null,
         val tags: List<String> = emptyList(),
         /** The icon of the icon field, or `null` if there is none. */
-        val icon: KeePassIcon? = null,
+        val icon: EntryIcon? = null,
         val iconPng: String? = null,
         /** The remote ids of the linked items. */
         val links: List<String> = emptyList(),
     ) {
         /**
-         * The icon the item shows. [KeePassIcon.Key] is the default icon, which
+         * The icon the item shows. [EntryIcon.Key] is the default icon, which
          * no field is written for, so it reads as none.
          */
-        val customIcon: KeePassIcon?
-            get() = icon?.takeUnless { it == KeePassIcon.Key }
+        val customIcon: EntryIcon?
+            get() = icon?.takeUnless { it == EntryIcon.Key }
     }
 
     /**

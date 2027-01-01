@@ -31,7 +31,6 @@ class SyncByTokenImpl(
     private fun syncNow(token: ServiceToken): IO<Unit> = when (token) {
         is BitwardenToken -> syncByBitwardenToken(token)
         is NativeAccountToken -> syncByNativeAccountToken(token)
-        is KeePassToken -> IO.just(Unit) // KeePass sync is no longer supported
     }.flatTap {
         pendingUploadGarbageCollector(token.id)
     }.flatTap {

@@ -1,7 +1,7 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.codec.transport
 
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
 
 /** Shares the icon transport and collision rules between sync and file transfers. */
 internal object BitwardenIconFieldCodec {
@@ -9,11 +9,11 @@ internal object BitwardenIconFieldCodec {
     private const val LEGACY_FIELD_NAME = "Custom Icon Name"
 
     fun encode(
-        customIcon: KeePassIcon?,
+        customIcon: EntryIcon?,
         fields: List<BitwardenCipher.Field>,
     ): List<BitwardenCipher.Field> {
         val icon = customIcon
-            ?.takeUnless { it == KeePassIcon.Key }
+            ?.takeUnless { it == EntryIcon.Key }
             ?: return fields
 
         val reservedNames = fields
@@ -45,14 +45,14 @@ internal object BitwardenIconFieldCodec {
         return listOf(iconField) + renamedFields
     }
 
-    fun decodeField(field: BitwardenCipher.Field): KeePassIcon? =
+    fun decodeField(field: BitwardenCipher.Field): EntryIcon? =
         decodeField(field, FIELD_NAME)
 
-    fun decodeLegacyField(field: BitwardenCipher.Field): KeePassIcon? =
+    fun decodeLegacyField(field: BitwardenCipher.Field): EntryIcon? =
         decodeField(field, LEGACY_FIELD_NAME)
 
-    private fun decodeField(field: BitwardenCipher.Field, name: String): KeePassIcon? {
+    private fun decodeField(field: BitwardenCipher.Field, name: String): EntryIcon? {
         if (field.name != name || !field.isPlain(BitwardenCipher.Field.Type.Text)) return null
-        return KeePassIcon.entries.firstOrNull { it.name == field.value }
+        return EntryIcon.entries.firstOrNull { it.name == field.value }
     }
 }

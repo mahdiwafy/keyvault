@@ -15,7 +15,6 @@ import com.mahdiwafy.keyvault.common.service.text.Base64Service
 import com.mahdiwafy.keyvault.common.usecase.DownloadAttachmentMetadata
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenCipherRepository
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenOrganizationRepository
@@ -107,10 +106,6 @@ class DownloadAttachmentMetadataImpl2(
         require(cipher.service.remote?.id == remoteCipherId)
 
         when (token) {
-            is KeePassToken -> getLatestAttachmentDataKeePass(
-                attachment = attachment,
-            )
-
             is BitwardenToken -> bitwardenDelegate.getLatestAttachmentDataBitwarden(
                 remoteCipherId = remoteCipherId,
                 attachmentId = attachmentId,
@@ -133,19 +128,6 @@ class DownloadAttachmentMetadataImpl2(
         val blobId = nativeBlobIdOf(attachment.url) ?: throw NativeAttachmentUnreadableException()
         val source = DownloadAttachmentRequestData.NativeSource(
             blobId = blobId.toString(),
-            expectedSize = attachment.size,
-        )
-        AttachmentMetadataData(
-            source = source,
-            name = attachment.fileName,
-        )
-    }
-
-    private fun getLatestAttachmentDataKeePass(
-        attachment: BitwardenCipher.Attachment.Remote,
-    ): IO<AttachmentMetadataData> = ioEffect {
-        val source = DownloadAttachmentRequestData.KeePassSource(
-            hashRef = requireNotNull(attachment.url),
             expectedSize = attachment.size,
         )
         AttachmentMetadataData(

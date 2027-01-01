@@ -3,7 +3,7 @@ package com.mahdiwafy.keyvault.feature.home.vault.add
 import com.mahdiwafy.keyvault.common.model.ToastMessage
 import com.mahdiwafy.keyvault.common.model.create.CreateRequest
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
 import com.mahdiwafy.keyvault.feature.entryicon.EntryIconPickerRoute
 import com.mahdiwafy.keyvault.feature.entryicon.EntryIconResult
 import com.mahdiwafy.keyvault.feature.filepicker.FilePickerIntent

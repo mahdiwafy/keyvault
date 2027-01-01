@@ -64,10 +64,9 @@ class GetAttachmentPreviewImpl(
 
             is DownloadAttachmentRequestData.UrlSource -> downloadUrlToByteArray(metadata.localCipherId, source.url)
 
-            is DownloadAttachmentRequestData.KeePassSource -> {
-                source.expectedSize?.let(::ensureWithinLimit)
-                loadToByteArray(metadata)
-            }
+            // KeePass is no longer supported; this branch should never be reached
+            // since KeePass accounts are filtered out at the token level.
+            is DownloadAttachmentRequestData.KeePassSource -> throw UnsupportedOperationException("KeePass attachments are no longer supported.")
 
             // Opened from the device's blob under the key the item's row holds.
             is DownloadAttachmentRequestData.NativeSource -> {

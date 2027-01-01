@@ -19,6 +19,17 @@ data class DownloadAttachmentRequestData(
         val urlIsOneTime: Boolean,
     ) : Source
 
+    /**
+     * KeePass attachment source (no longer supported).
+     * This class exists only for backward compatibility with serialized data.
+     * It should never be instantiated in new code.
+     */
+    @Deprecated("KeePass is no longer supported", ReplaceWith(""))
+    data class KeePassSource(
+        val hashRef: String,
+        val expectedSize: Long?,
+    ) : Source
+
     data class DirectSource(
         val data: ByteArray,
     ) : Source {

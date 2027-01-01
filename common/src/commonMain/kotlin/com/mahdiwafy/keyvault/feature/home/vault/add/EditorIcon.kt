@@ -5,7 +5,7 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -21,7 +21,7 @@ internal data class EditorIcon(
 )
 
 internal fun DSecret?.editorIcon() = EditorIcon(
-    fallback = this?.customIcon ?: KeePassIcon.Key,
+    fallback = this?.customIcon ?: EntryIcon.Key,
     image = this?.iconImage?.takeUnless { it == EntryImage.None },
 )
 

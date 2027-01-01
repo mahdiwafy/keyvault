@@ -4,7 +4,6 @@ import arrow.optics.optics
 import com.mahdiwafy.keyvault.common.model.Password
 import com.mahdiwafy.keyvault.provider.bitwarden.ServerEnv
 import com.mahdiwafy.keyvault.provider.bitwarden.ServerHeader
-import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlin.time.Instant
@@ -148,83 +147,6 @@ data class BitwardenToken(
         val email: String,
     )
 }
-
-/**
- * Represents the authentication details
- * for a Keepass database.
- */
-@OptIn(ExperimentalSerializationApi::class)
-@Serializable
-@SerialName("keepass")
-data class KeePassToken(
-    override val id: String = Uuid.random().toString(),
-    val key: Key,
-    val files: Files? = null, // legacy
-    @EncodeDefault
-    val database: Database = files?.toDatabase()
-        ?: throwMissingKeePassDatabaseException(),
-) : ServiceToken {
-
-    @optics
-    @Serializable
-    data class Key(
-        val passwordBase64: String,
-        val keyBase64: String? = null,
-    ) {
-        companion object
-    }
-
-    @Serializable
-    data class Database(
-        val fileName: String,
-        val location: FileLocation,
-        /** Pinned on add, including the interval before the first successful sync. */
-        val rootGroupId: String? = null,
-    )
-
-    // Legacy
-
-    @Serializable
-    data class Files(
-        val databaseUri: String,
-        val databaseFileName: String = kotlin.run {
-            val regex = ".*/(.+)\\??.*".toRegex()
-            val result = regex.matchEntire(databaseUri)
-            result?.groupValues?.getOrNull(1)
-                ?: databaseUri
-        },
-        val databaseAccessToken: String? = null,
-        val managedByApp: Boolean = false,
-        val webDav: WebDav? = null,
-    ) {
-        @Serializable
-        data class WebDav(
-            val username: String? = null,
-            val password: Password? = null,
-        )
-    }
-}
-
-private fun KeePassToken.Files.toDatabase(): KeePassToken.Database =
-    KeePassToken.Database(
-        fileName = databaseFileName,
-        location = webDav?.let { webDav ->
-            FileLocation.WebDav(
-                url = databaseUri,
-                username = webDav.username,
-                password = webDav.password,
-                displayName = databaseFileName,
-            )
-        } ?: FileLocation.Local(
-            uri = databaseUri,
-            accessToken = databaseAccessToken,
-            managedByApp = managedByApp,
-            displayName = databaseFileName,
-        ),
-    )
-
-private fun throwMissingKeePassDatabaseException(): Nothing =
-    throw IllegalArgumentException("KeePass token is missing database location.")
 
 fun BitwardenToken.Companion.generated(): BitwardenToken {
     val accountIds = listOf(

@@ -3,7 +3,7 @@ package com.mahdiwafy.keyvault.feature.home.vault.model
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.mahdiwafy.keyvault.common.util.nextSymbol
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
 import com.mahdiwafy.keyvault.feature.favicon.AppIconUrl
 import com.mahdiwafy.keyvault.feature.favicon.FaviconUrl
 import com.mahdiwafy.keyvault.feature.favicon.toIconKey
@@ -32,7 +32,7 @@ sealed interface VaultItemIcon {
     @Immutable
     data class VectorIcon(
         val imageVector: ImageVector,
-        val predefined: KeePassIcon? = null,
+        val predefined: EntryIcon? = null,
     ) : VaultItemIcon
 
     @Immutable

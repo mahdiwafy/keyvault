@@ -7,6 +7,8 @@ import com.mahdiwafy.keyvault.common.model.RemoveAttachmentRequest
 import com.mahdiwafy.keyvault.common.service.attachment.offline.offlineAttachmentUrl
 import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
 import com.mahdiwafy.keyvault.common.service.text.Base32Service
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class DownloadServiceImpl(
     private val downloadManager: DownloadManager,
@@ -26,11 +28,11 @@ class DownloadServiceImpl(
             is DownloadAttachmentRequestData.DirectSource -> {
                 // We want to encode the data in the url, so the file loader
                 // that expects the URL to be unique per file doesn't break.
-                val url = KeePassUtil.generateAttachmentUrl(
-                    data = source.data,
-                    cryptoGenerator = cryptoGenerator,
-                    base32Service = base32Service,
-                )
+                val url = withContext(Dispatchers.Default) {
+                    val hashData = cryptoGenerator.hashSha256(source.data)
+                    val hash = base32Service.encodeToString(hashData).replace("=", "")
+                    "keepass-attachment://$hash"
+                }
                 DownloadQueueRequest.Source.Direct(
                     url = url,
                     urlIsOneTime = true,
@@ -42,6 +44,10 @@ class DownloadServiceImpl(
                 url = source.url,
                 urlIsOneTime = source.urlIsOneTime,
             )
+
+            // KeePass is no longer supported; this branch should never be reached
+            // since KeePass accounts are filtered out at the token level.
+            is DownloadAttachmentRequestData.KeePassSource -> throw UnsupportedOperationException("KeePass attachments are no longer supported.")
 
             is DownloadAttachmentRequestData.OfflineCopySource -> DownloadQueueRequest.Source.Offline(
                 url = offlineAttachmentUrl(

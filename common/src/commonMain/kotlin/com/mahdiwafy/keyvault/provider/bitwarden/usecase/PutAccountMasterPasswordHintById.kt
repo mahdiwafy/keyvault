@@ -9,8 +9,6 @@ import com.mahdiwafy.keyvault.common.service.text.Base64Service
 import com.mahdiwafy.keyvault.common.usecase.PutAccountMasterPasswordHintById
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenProfile
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.masterPasswordHint
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.api
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.profile
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.ProfileRequestEntity
@@ -28,7 +26,6 @@ class PutAccountMasterPasswordHintByIdImpl internal constructor(
     tokenRepository: ServiceTokenRepository,
     profileRepository: BitwardenProfileRepository,
     putBitwardenAccountMasterPasswordHintById: PutBitwardenAccountMasterPasswordHintByIdImpl,
-    putKeePassAccountMasterPasswordHintById: PutKeePassAccountMasterPasswordHintById,
 ) : PutAccountMasterPasswordHintById {
     companion object {
         private const val TAG = "PutAccountMasterPasswordHintById"
@@ -47,17 +44,10 @@ class PutAccountMasterPasswordHintByIdImpl internal constructor(
                 profile = profile,
             )
         },
-        putKeePass = { passwordHint, token, profile ->
-            putKeePassAccountMasterPasswordHintById(
-                passwordHint = passwordHint,
-                token = token,
-                profile = profile,
-            )
-        },
         putNative = { _, _, _ ->
             ioEffect {
                 // A native account has no master password of its own,
-                // so it has no hint either, as a KeePass account.
+                // so it has no hint either.
                 val msg = "Setting master password hint is not supported on the " +
                         "native account!"
                 throw UnsupportedOperationException(msg)
@@ -106,26 +96,5 @@ internal class PutBitwardenAccountMasterPasswordHintByIdImpl(
         // TODO: Instead of using cached profile model, use the one returned
         //  from the avatar update call.
         db.updateProfileField(profile) { BitwardenProfile.masterPasswordHint.set(it, passwordHint) }
-    }
-}
-
-internal interface PutKeePassAccountMasterPasswordHintById {
-    operator fun invoke(
-        passwordHint: String?,
-        token: KeePassToken,
-        profile: BitwardenProfile,
-    ): IO<Unit>
-}
-
-internal class PutKeePassAccountMasterPasswordHintByIdImpl :
-    PutKeePassAccountMasterPasswordHintById {
-    override operator fun invoke(
-        passwordHint: String?,
-        token: KeePassToken,
-        profile: BitwardenProfile,
-    ) = ioEffect {
-        val msg = "Setting master password hint is not supported on the " +
-                "KeePass database!"
-        throw UnsupportedOperationException(msg)
     }
 }

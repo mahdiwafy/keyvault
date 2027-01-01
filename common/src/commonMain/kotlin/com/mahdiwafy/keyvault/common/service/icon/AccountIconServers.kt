@@ -2,7 +2,6 @@ package com.mahdiwafy.keyvault.common.service.icon
 
 import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
 import com.mahdiwafy.keyvault.provider.bitwarden.ServerEnv
@@ -80,6 +79,5 @@ class AccountIconServersImpl(
 
 private fun ServiceToken.iconServerEnvOrNull(): ServerEnv? = when (this) {
     is BitwardenToken -> env.back()
-    is KeePassToken -> null
     is NativeAccountToken -> null
 }

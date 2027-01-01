@@ -11,7 +11,6 @@ import com.mahdiwafy.keyvault.common.service.attachment.offline.OfflineAttachmen
 import com.mahdiwafy.keyvault.common.service.backup.BackupConfigRepository
 import com.mahdiwafy.keyvault.common.service.backup.BackupRunner
 import com.mahdiwafy.keyvault.common.service.crypto.GpgKeyMetadataResolver
-import com.mahdiwafy.keyvault.common.service.download.KeePassAttachmentSourceLoader
 import com.mahdiwafy.keyvault.common.service.editor.EditorDraftStore
 import com.mahdiwafy.keyvault.common.service.download.NativeAttachmentSourceLoader
 import com.mahdiwafy.keyvault.common.service.exposedaccount.ExposedAccountSyncer
@@ -96,7 +95,7 @@ fun interface NetworkProxySessionAccess {
 }
 
 internal fun interface AttachmentSessionAccess {
-    operator fun invoke(session: MasterSession.Key): KeePassAttachmentSourceLoader?
+    operator fun invoke(session: MasterSession.Key): BitwardenAttachmentSourceLoader?
 }
 
 fun interface OfflineAttachmentSessionAccess {

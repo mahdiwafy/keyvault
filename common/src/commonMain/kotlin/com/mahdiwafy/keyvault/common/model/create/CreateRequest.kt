@@ -2,7 +2,7 @@ package com.mahdiwafy.keyvault.common.model.create
 
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentPayload
 import arrow.optics.optics
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
 import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
 import com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentKeyMetadata
@@ -22,8 +22,8 @@ data class CreateRequest(
     val note: String? = null,
     val favorite: Boolean? = null,
     val reprompt: Boolean? = null,
-    /** Null preserves the existing icon; [KeePassIcon.Key] restores the default. */
-    val customIcon: KeePassIcon? = null,
+    /** Null preserves the existing icon; [EntryIcon.Key] restores the default. */
+    val customIcon: EntryIcon? = null,
     val iconImage: EntryImage? = null,
     val uris: PersistentList<DSecret.Uri> = persistentListOf(),
     val links: PersistentList<DSecret.Link> = persistentListOf(),

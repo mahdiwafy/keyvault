@@ -305,3 +305,25 @@ Flow audit vs official client:
 Priority: (1) remove KeePass stack, (2) nav/settings simplification
 (GPG tools out, settings regroup), (3) PIN unlock + login-with-device
 verification, (4) native/relay stepwise removal, (5) Emergency Access.
+
+## Phase 2 step 1 done: KeePass/KDBX stack removed (2027-01-01)
+
+- KeePass/KDBX provider, util/kdbx, Google Drive/WebDAV/S3 vault sources,
+  companion entry points and related UI/settings/import paths removed in
+  staged commits cea0f813..bb784715 plus final cleanup. Old persisted
+  KeePass account records are dropped gracefully (unknown token
+  discriminator skipped) instead of crashing.
+- Verified: fast-build run 53125776296 (platform=android) success in
+  24m39s, artifact android-apk 54,836,326 bytes — practically the same
+  size as before removal (54,836,558); R8 was already stripping most of
+  the dead KeePass code from the release APK. The win is source/build
+  surface, not APK size.
+- Honest note: this removal was initially delegated by the previous
+  worker to a remote Claude process on the home server for ~3 hours.
+  The user objected; that process was killed and the remaining cleanup
+  and verification were finished directly. Do not delegate KeyVault work
+  to Claude/Hermes/external agents again.
+- Remaining phase 2: native account + relay stepwise removal, nav/
+  settings simplification (GPG tools + email-alias items pending user
+  clarification — do not touch yet), PIN unlock, login-with-device
+  verification, Emergency Access.
