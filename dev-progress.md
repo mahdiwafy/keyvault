@@ -208,14 +208,18 @@ gh workflow run fast-build.yml --ref main -f platform=android.
 
 ### arm64-v8a only for daily fast-build (2027-01-01)
 
-Owner decision: focus daily Android builds on arm64-v8a (both owner
-phones are arm64). Universal APK was 103 MB, of which native crypto
+Owner decision (2027-01-01, clarified): development as a whole is
+arm64-v8a-first for now (both owner phones are arm64). Universal
+(multi-ABI) support is deferred and will only be developed again
+after the product target is reached; do not spend effort on other
+ABIs until then. Daily Android builds therefore target arm64-v8a. Universal APK was 103 MB, of which native crypto
 for armeabi-v7a/x86/x86_64 was ~29 MB. Implementation is opt-in via
 -Pkeyvault.androidAbis=arm64-v8a: androidApp applies it as
 ndk.abiFilters and RustMultiplatformLibraryPlugin builds only the
 matching Rust targets, so packaging and native compile both shrink.
 fast-build passes the property, installs only the aarch64 Rust target,
 and verifies with --expected-abi arm64-v8a. Expected APK ~74 MB.
-Release workflow is unchanged and still publishes the universal
-4-ABI APK (property unset = all ABIs). Same release signing and
+Release workflow is unchanged for now and still publishes the
+universal 4-ABI APK (property unset = all ABIs), but universal is a
+later stage, not a current development focus. Same release signing and
 artifact name, so install -r over existing installs keeps working.
