@@ -86,9 +86,7 @@ hex = "0.4"
 hidapi = { version = "2.6.7", default-features = false }
 hkdf = "0.12"
 jni = { version = "0.22.4", default-features = false }
-# Cargo.lock holds libc at 0.2.189 on purpose: newer releases break the `net`
-# feature of nix 0.31 on iOS, which util/webrtc pulls in through rtc-shared.
-# After `cargo update`, restore it with `cargo update -p libc --precise 0.2.189`.
+# Cargo.lock holds libc at 0.2.189.
 libc = "0.2.186"
 # Verify-only: the SSH agent checks ML-DSA-44 halves of `ssh-mldsa44-ed25519`
 # session-bind host signatures. No key generation, randomness, or PKCS#8.
