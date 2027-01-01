@@ -18,7 +18,7 @@ import com.mahdiwafy.keyvault.common.model.passwordStrength
 import com.mahdiwafy.keyvault.common.usecase.CopyText
 import com.mahdiwafy.keyvault.common.usecase.GetTotpCode
 import com.mahdiwafy.keyvault.common.util.PROTOCOL_ANDROID_APP
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.favicon.AppIconUrl
 import com.mahdiwafy.keyvault.feature.home.vault.component.VaultViewTotpBadge
 import com.mahdiwafy.keyvault.feature.home.vault.component.obscureCardNumber
@@ -384,7 +384,7 @@ fun DSecret.toVaultItemIcon(
 }
 
 private fun DSecret.fallbackIcon(appIcons: Boolean, websiteIcons: Boolean): VaultItemIcon = kotlin.run {
-    customIcon?.takeUnless { it == EntryIcon.Key }?.let { icon ->
+    customIcon?.takeUnless { it == VaultEntryIcon.Key }?.let { icon ->
         return VaultItemIcon.VectorIcon(
             imageVector = icon.presentation().vector(),
             predefined = icon,

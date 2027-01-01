@@ -89,6 +89,6 @@ internal class PutBitwardenAccountNameByIdImpl(
 
         // TODO: Instead of using cached profile model, use the one returned
         //  from the avatar update call.
-        db.updateProfileField(profile) { BitwardenProfile.name.set(it, accountName) }
+        db.updateProfileField(profile) { it.copy(name = accountName) }
     }
 }

@@ -23,7 +23,7 @@ import com.mahdiwafy.keyvault.common.service.logging.LogRepositoryBridge
 import com.mahdiwafy.keyvault.common.service.text.TextService
 import com.mahdiwafy.keyvault.common.service.tld.impl.TldServiceImpl
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.browserextension.protocol.BrowserVaultState
 import com.mahdiwafy.keyvault.keyvault.test.createProfile
 import com.mahdiwafy.keyvault.keyvault.test.createSecret
@@ -95,7 +95,7 @@ class BrowserVaultOperationsTest {
     fun `icons are opt in and save preview requires one eligible login`() = browserTest { scope ->
         val fixture = BrowserFixture(scope)
         val png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMQDJ35HwADeQH/CRbg0gAAAABJRU5ErkJggg=="
-        val login = fixture.login("a").copy(customIcon = KeePassIcon.World, iconImage = EntryImage(png))
+        val login = fixture.login("a").copy(customIcon = VaultEntryIcon.World, iconImage = EntryImage(png))
         fixture.ciphers.value = listOf(login)
         val client = paired(fixture)
         assertNull(client.call(suggest(10, PAGE)).items().single()["icon"])
@@ -126,7 +126,7 @@ class BrowserVaultOperationsTest {
     fun `a listing cannot return icons from a retired vault`() = browserTest { scope ->
         for (type in listOf("suggest", "search")) {
             val fixture = BrowserFixture(scope)
-            fixture.ciphers.value = listOf(fixture.login("a").copy(customIcon = KeePassIcon.World))
+            fixture.ciphers.value = listOf(fixture.login("a").copy(customIcon = VaultEntryIcon.World))
             val client = paired(fixture)
             fixture.beforeCollectionsRead = fixture::retire
             val request = """{"id":10,"type":"$type","url":"$PAGE","query":"alice","include_icons":true}"""
@@ -138,12 +138,12 @@ class BrowserVaultOperationsTest {
 
     @Test
     fun `only valid portable icons are offered and the predefined choice survives invalid previews`() {
-        val login = createSecret("a").copy(customIcon = KeePassIcon.Key)
+        val login = createSecret("a").copy(customIcon = VaultEntryIcon.Key)
         val reference = EntryImage.fromKeePass("account", Uuid.random())
         for (image in listOf(reference, EntryImage(""), EntryImage("YQ=="), EntryImage("A".repeat(3000)))) {
             val item = login.copy(iconImage = image)
             assertNull(item.browserIcon(true))
-            val custom = item.copy(customIcon = KeePassIcon.World)
+            val custom = item.copy(customIcon = VaultEntryIcon.World)
             assertNull(custom.browserIcon(false))
             val icon = checkNotNull(custom.browserIcon(true))
             assertEquals("World", icon.predefined)
@@ -154,7 +154,7 @@ class BrowserVaultOperationsTest {
     @Test
     fun `save preview requires an editable URI match and a username`() = browserTest { scope ->
         val fixture = BrowserFixture(scope)
-        val login = fixture.login("a").copy(name = "Example", customIcon = KeePassIcon.World)
+        val login = fixture.login("a").copy(name = "Example", customIcon = VaultEntryIcon.World)
         fixture.ciphers.value = listOf(login)
         val client = paired(fixture)
         fun preview(id: Int, url: String = PAGE, username: String = "alice") =
@@ -204,7 +204,7 @@ class BrowserVaultOperationsTest {
             type = DSecret.Type.Card,
             login = null,
             card = activeCard,
-            customIcon = KeePassIcon.Money,
+            customIcon = VaultEntryIcon.Money,
         )
         val expired = activeCard.copy(expYear = "2000")
         fixture.ciphers.value = listOf(

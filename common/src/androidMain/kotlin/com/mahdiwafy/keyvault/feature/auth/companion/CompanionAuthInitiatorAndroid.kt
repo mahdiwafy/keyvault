@@ -357,28 +357,10 @@ internal class CompanionAuthInitiatorAndroid(
         null
     }
 
-    private fun createIncomingFile(
-        requestId: String,
-        kind: CompanionAuthIncomingChannel.Kind,
-    ): File {
-        val normalizedRequestId = canonicalCompanionAuthRequestIdOrNull(requestId)
-            ?: error("Invalid companion auth request id: $requestId")
-        val fileName = when (kind) {
-            CompanionAuthIncomingChannel.Kind.Database -> "database.kdbx"
-            CompanionAuthIncomingChannel.Kind.Key -> "database.key"
-        }
-        val dir = security.requestDir(normalizedRequestId)
-        dir.mkdirs()
-        return dir.resolve(fileName)
-    }
-
     private suspend fun deleteRequestArtifacts(
         requestId: String,
     ) {
         val normalizedRequestId = canonicalCompanionAuthRequestIdOrNull(requestId)
-        pendingKeePassTransfersMutex.withLock {
-            pendingKeePassTransfers.remove(normalizedRequestId ?: requestId)
-        }
         security.deleteRequestArtifacts(requestId)
     }
 

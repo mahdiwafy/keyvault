@@ -12,7 +12,7 @@ import com.mahdiwafy.keyvault.common.service.sshagent.TEST_ED25519_PRIVATE_KEY
 import com.mahdiwafy.keyvault.common.service.sshagent.TEST_ED25519_PUBLIC_KEY
 import com.mahdiwafy.keyvault.common.service.sshagent.TEST_ED25519_USER_CERTIFICATE
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.provider.bitwarden.codec.transport.BitwardenPasskeyFieldCodec
 import com.mahdiwafy.keyvault.provider.bitwarden.codec.transport.BitwardenSshCertificateFieldCodec
 import com.mahdiwafy.keyvault.provider.bitwarden.mapper.toDomain
@@ -43,18 +43,18 @@ class BitwardenMetadataImportTest {
         assertEquals(DSecret.Type.GpgKey, gpg.type)
         assertEquals(CreateRequest.GpgKey("PRIVATE", "PUBLIC", "ABCD"), gpg.gpgKey)
         assertEquals(listOf("work", "keys"), gpg.tags)
-        assertEquals(KeePassIcon.World, gpg.customIcon)
+        assertEquals(VaultEntryIcon.World, gpg.customIcon)
         assertEquals(listOf(note, field("Custom Icon Name", "user icon")), gpg.fields)
 
         val env = requests.getValue("env")
         assertEquals(DSecret.Type.Environment, env.type)
         assertEquals(secrets[1].environment, env.environment)
-        assertEquals(KeePassIcon.Warning, env.customIcon)
+        assertEquals(VaultEntryIcon.Warning, env.customIcon)
         assertEquals(listOf(note), env.fields)
 
         val ssh = requests.getValue("ssh")
         assertEquals(secrets[2].sshKey?.certificate, ssh.sshKey.certificate)
-        assertEquals(KeePassIcon.TerminalEncrypted, ssh.customIcon)
+        assertEquals(VaultEntryIcon.TerminalEncrypted, ssh.customIcon)
         assertEquals(listOf(note), ssh.fields)
 
         val login = requests.getValue("login")
@@ -230,10 +230,10 @@ class BitwardenMetadataImportTest {
     @Test
     fun `image export and import preserve the exact png and predefined fallback`() = runTest {
         val image = EntryImage(png = Base64.encode(requireNotNull(encodeIcon(intArrayOf(-1), 1, 1))))
-        val secret = createSecret("image").copy(customIcon = KeePassIcon.World, iconImage = image)
+        val secret = createSecret("image").copy(customIcon = VaultEntryIcon.World, iconImage = image)
         val text = exportMetadataSecrets(listOf(secret))
         val request = parseImportPlan(ImportFormatId.Bitwarden, text).items.single().request
-        assertEquals(KeePassIcon.World, request.customIcon)
+        assertEquals(VaultEntryIcon.World, request.customIcon)
         assertEquals(image, request.iconImage)
         assertTrue(request.fields.isEmpty())
     }
@@ -273,7 +273,7 @@ internal fun metadataExport(): String = exportMetadataSecrets(
             ),
             tags = listOf("native"),
             fields = listOf(DSecret.Field(name = "Tag", value = "transport", type = DSecret.Field.Type.Text)),
-        ).copy(customIcon = KeePassIcon.TerminalEncrypted),
+        ).copy(customIcon = VaultEntryIcon.TerminalEncrypted),
         createSecret("login", login = DSecret.Login(fido2Credentials = listOf(metadataPasskey("first")))),
     ),
 )

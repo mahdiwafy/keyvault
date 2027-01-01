@@ -655,6 +655,7 @@ class BackupRunner(
                 // Opened from the device's blob, as a download is: the backup holds the
                 // file as it holds the other accounts' files, sealed under its own key.
                 is DownloadAttachmentRequestData.NativeSource -> "native"
+                is DownloadAttachmentRequestData.KeePassSource -> "keepass"
             }
             diagnostics.backupAttachmentDownloadStarted(
                 localCipherId = cipher.id,

@@ -1,55 +1,55 @@
 package com.mahdiwafy.keyvault.ui.icons
 
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.res.*
 import org.jetbrains.compose.resources.StringResource
 
 /** Presentation order only. KeePass IDs stay in their original order, with Key reserved for Automatic. */
 enum class EntryIconCategory(
     val label: StringResource,
-    val icons: List<KeePassIcon>,
+    val icons: List<VaultEntryIcon>,
 ) {
     Accounts(
         Res.string.entry_icon_category_accounts,
         listOf(
-            KeePassIcon.UserKey, KeePassIcon.Identity, KeePassIcon.PaperReady, KeePassIcon.MultiKeys,
-            KeePassIcon.PaperLocked, KeePassIcon.LockOpen, KeePassIcon.Certificate, KeePassIcon.TerminalEncrypted,
+            VaultEntryIcon.UserKey, VaultEntryIcon.Identity, VaultEntryIcon.PaperReady, VaultEntryIcon.MultiKeys,
+            VaultEntryIcon.PaperLocked, VaultEntryIcon.LockOpen, VaultEntryIcon.Certificate, VaultEntryIcon.TerminalEncrypted,
         ),
     ),
     Internet(
         Res.string.entry_icon_category_internet,
         listOf(
-            KeePassIcon.World, KeePassIcon.WorldStar, KeePassIcon.Wiki, KeePassIcon.UserCommunication,
-            KeePassIcon.Email, KeePassIcon.EmailBox, KeePassIcon.EmailSearch, KeePassIcon.IRCommunication,
-            KeePassIcon.WorldSocket, KeePassIcon.NetworkServer,
+            VaultEntryIcon.World, VaultEntryIcon.WorldStar, VaultEntryIcon.Wiki, VaultEntryIcon.UserCommunication,
+            VaultEntryIcon.Email, VaultEntryIcon.EmailBox, VaultEntryIcon.EmailSearch, VaultEntryIcon.IRCommunication,
+            VaultEntryIcon.WorldSocket, VaultEntryIcon.NetworkServer,
         ),
     ),
     Devices(
         Res.string.entry_icon_category_devices,
         listOf(
-            KeePassIcon.WorldComputer, KeePassIcon.Monitor, KeePassIcon.Screen, KeePassIcon.BlackBerry,
-            KeePassIcon.Digicam, KeePassIcon.Scanner, KeePassIcon.Printer, KeePassIcon.Drive,
-            KeePassIcon.Disk, KeePassIcon.CDRom, KeePassIcon.Memory, KeePassIcon.DriveWindows,
-            KeePassIcon.Apple, KeePassIcon.Tux, KeePassIcon.Console, KeePassIcon.ProgramIcons,
-            KeePassIcon.Settings, KeePassIcon.Configuration, KeePassIcon.Tool, KeePassIcon.Parts,
+            VaultEntryIcon.WorldComputer, VaultEntryIcon.Monitor, VaultEntryIcon.Screen, VaultEntryIcon.BlackBerry,
+            VaultEntryIcon.Digicam, VaultEntryIcon.Scanner, VaultEntryIcon.Printer, VaultEntryIcon.Drive,
+            VaultEntryIcon.Disk, VaultEntryIcon.CDRom, VaultEntryIcon.Memory, VaultEntryIcon.DriveWindows,
+            VaultEntryIcon.Apple, VaultEntryIcon.Tux, VaultEntryIcon.Console, VaultEntryIcon.ProgramIcons,
+            VaultEntryIcon.Settings, VaultEntryIcon.Configuration, VaultEntryIcon.Tool, VaultEntryIcon.Parts,
         ),
     ),
     Files(
         Res.string.entry_icon_category_files,
         listOf(
-            KeePassIcon.Folder, KeePassIcon.FolderOpen, KeePassIcon.MarkedDirectory, KeePassIcon.FolderPackage,
-            KeePassIcon.Archive, KeePassIcon.Package, KeePassIcon.TrashBin, KeePassIcon.Notepad,
-            KeePassIcon.Note, KeePassIcon.PaperNew, KeePassIcon.ClipboardReady, KeePassIcon.List,
-            KeePassIcon.Book, KeePassIcon.Pen, KeePassIcon.Feather, KeePassIcon.Thumbnail,
+            VaultEntryIcon.Folder, VaultEntryIcon.FolderOpen, VaultEntryIcon.MarkedDirectory, VaultEntryIcon.FolderPackage,
+            VaultEntryIcon.Archive, VaultEntryIcon.Package, VaultEntryIcon.TrashBin, VaultEntryIcon.Notepad,
+            VaultEntryIcon.Note, VaultEntryIcon.PaperNew, VaultEntryIcon.ClipboardReady, VaultEntryIcon.List,
+            VaultEntryIcon.Book, VaultEntryIcon.Pen, VaultEntryIcon.Feather, VaultEntryIcon.Thumbnail,
         ),
     ),
     Other(
         Res.string.entry_icon_category_other,
         listOf(
-            KeePassIcon.Home, KeePassIcon.HomeBanking, KeePassIcon.Money, KeePassIcon.Star,
-            KeePassIcon.PaperFlag, KeePassIcon.Checked, KeePassIcon.Info, KeePassIcon.PaperQ,
-            KeePassIcon.Warning, KeePassIcon.Energy, KeePassIcon.EnergyCareful, KeePassIcon.Clock,
-            KeePassIcon.Expired, KeePassIcon.Run,
+            VaultEntryIcon.Home, VaultEntryIcon.HomeBanking, VaultEntryIcon.Money, VaultEntryIcon.Star,
+            VaultEntryIcon.PaperFlag, VaultEntryIcon.Checked, VaultEntryIcon.Info, VaultEntryIcon.PaperQ,
+            VaultEntryIcon.Warning, VaultEntryIcon.Energy, VaultEntryIcon.EnergyCareful, VaultEntryIcon.Clock,
+            VaultEntryIcon.Expired, VaultEntryIcon.Run,
         ),
     ),
 }

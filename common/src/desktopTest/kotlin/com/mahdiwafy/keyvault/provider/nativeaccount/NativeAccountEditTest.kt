@@ -10,7 +10,7 @@ import com.mahdiwafy.keyvault.common.service.editor.DraftTarget
 import com.mahdiwafy.keyvault.common.service.editor.EditorDraftStore
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.ElementId
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.core.store.bitwarden.withoutElementIds
 import com.mahdiwafy.keyvault.feature.confirmation.organization.FolderInfo
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.ItemIds
@@ -116,13 +116,13 @@ class NativeAccountEditTest {
         val row = stored()
         val png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMQDJ35HwADeQH/CRbg0gAAAABJRU5ErkJggg=="
         val image = EntryImage(png = png)
-        edit(row) { copy(customIcon = KeePassIcon.HomeBanking, iconImage = image) }
+        edit(row) { copy(customIcon = VaultEntryIcon.HomeBanking, iconImage = image) }
             .assertParts(setOf("/customIcon", "/iconImage"))
         edit(row) { copy(title = "Renamed") }.assertParts(setOf("/name"))
         val saved = harness.stored(row.cipherId)
-        assertEquals(KeePassIcon.HomeBanking, saved.customIcon)
+        assertEquals(VaultEntryIcon.HomeBanking, saved.customIcon)
         assertEquals(image, saved.iconImage)
-        edit(row) { copy(customIcon = KeePassIcon.Key) }.assertParts(
+        edit(row) { copy(customIcon = VaultEntryIcon.Key) }.assertParts(
             setOf("/iconImage"),
             deleted = setOf("/customIcon"),
         )

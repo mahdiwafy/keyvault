@@ -5,7 +5,7 @@ package com.mahdiwafy.keyvault.provider.nativeaccount
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
 import com.mahdiwafy.keyvault.core.store.bitwarden.ElementId
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.ItemIds
 import com.mahdiwafy.keyvault.feature.nativeaccount.chain.collectionOfAuth
 import com.mahdiwafy.keyvault.feature.nativeaccount.codec.Entries
@@ -128,7 +128,7 @@ internal fun fullRow(
             BitwardenCipher.Field("Q", "A", type = BitwardenCipher.Field.Type.Text, elementId = elementId()),
         ),
         links = listOf(BitwardenCipher.Link(remoteCipherId = newCipherId())),
-        customIcon = KeePassIcon.World,
+        customIcon = VaultEntryIcon.World,
         reprompt = BitwardenCipher.RepromptType.None,
         type = BitwardenCipher.Type.Login,
         login = fullLogin(time, elementId),

@@ -16,7 +16,7 @@ internal val SyncRecovery.actionTitle: StringResource
         SyncRecovery.SIGN_IN -> Res.string.account_action_sign_in_title
         SyncRecovery.REPLACE_CERTIFICATE -> Res.string.client_certificate_replace
         SyncRecovery.RECONNECT_DRIVE -> Res.string.syncstatus_action_reconnect_drive
-        SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> Res.string.syncstatus_action_update_database_credentials
+        SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> Res.string.syncstatus_action_review
         SyncRecovery.EDIT_WEBDAV -> Res.string.syncstatus_action_edit_webdav
         SyncRecovery.EDIT_S3 -> Res.string.syncstatus_action_edit_s3
     }

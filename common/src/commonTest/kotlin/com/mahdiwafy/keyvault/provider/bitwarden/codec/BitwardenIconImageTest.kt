@@ -2,7 +2,7 @@ package com.mahdiwafy.keyvault.provider.bitwarden.codec
 
 import com.mahdiwafy.keyvault.common.model.icon.encodeIcon
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.provider.bitwarden.codec.transport.BitwardenTransportFields
 import kotlin.io.encoding.Base64
 import kotlin.test.Test
@@ -24,7 +24,7 @@ class BitwardenIconImageTest {
         assertEquals(listOf("keyvault.icon", "keyvault.icon.png"), encoded.map { it.name })
         assertEquals(image, encoded.last())
         val decoded = decode(encoded)
-        assertEquals(KeePassIcon.World, decoded.customIcon)
+        assertEquals(VaultEntryIcon.World, decoded.customIcon)
         assertEquals(png, decoded.iconPng)
         assertTrue(decoded.fields.isEmpty())
     }
@@ -41,7 +41,7 @@ class BitwardenIconImageTest {
             listOf(image.copy(value = "A".repeat(2736))),
         )) {
             val decoded = decode(encode(fields))
-            assertEquals(KeePassIcon.World, decoded.customIcon)
+            assertEquals(VaultEntryIcon.World, decoded.customIcon)
             assertNull(decoded.iconPng)
             assertEquals(fields, decoded.fields)
         }
@@ -50,7 +50,7 @@ class BitwardenIconImageTest {
     private fun encode(fields: List<BitwardenCipher.Field>) = BitwardenTransportFields.encode(
         BitwardenCipher.Type.Login,
         fields,
-        BitwardenTransportFields.Payload(customIcon = KeePassIcon.World, iconPng = png),
+        BitwardenTransportFields.Payload(customIcon = VaultEntryIcon.World, iconPng = png),
     ).fields
 
     private fun decode(fields: List<BitwardenCipher.Field>) =

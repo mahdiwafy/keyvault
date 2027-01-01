@@ -5,7 +5,7 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
-import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -16,12 +16,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 internal data class EditorIcon(
-    val fallback: KeePassIcon,
+    val fallback: VaultEntryIcon,
     val image: EntryImage? = null,
 )
 
 internal fun DSecret?.editorIcon() = EditorIcon(
-    fallback = this?.customIcon ?: EntryIcon.Key,
+    fallback = this?.customIcon ?: VaultEntryIcon.Key,
     image = this?.iconImage?.takeUnless { it == EntryImage.None },
 )
 

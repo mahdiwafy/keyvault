@@ -5,7 +5,7 @@ import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenFolder
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
 import com.mahdiwafy.keyvault.core.store.bitwarden.ElementId
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.BodyLayout
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.FormatNames
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.PathKind
@@ -260,7 +260,7 @@ private val LOGIN = cipher(BitwardenCipher.Type.Login, BitwardenCipher.RepromptT
     name = "Bank",
     notes = "Branch 12",
     createdDate = CREATED,
-    customIcon = KeePassIcon.HomeBanking,
+    customIcon = VaultEntryIcon.HomeBanking,
     login = BitwardenCipher.Login(
         username = "me",
         password = "pw",

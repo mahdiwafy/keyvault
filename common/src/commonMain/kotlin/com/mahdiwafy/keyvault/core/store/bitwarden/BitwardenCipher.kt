@@ -75,7 +75,7 @@ data class BitwardenCipher(
      * The KeePass predefined icon preserved from a KeePass entry. `null` means the
      * default icon and falls through to the regular icon-resolution behavior.
      */
-    val customIcon: EntryIcon? = null,
+    val customIcon: VaultEntryIcon? = null,
     val iconImage: EntryImage? = null,
     val reprompt: RepromptType,
     // types
@@ -807,7 +807,7 @@ private object DiffApplierByLoginUriList : DiffFinder<List<BitwardenCipher.Login
 }
 
 // Merge the selection and its intent together, including an explicit reset.
-private val cipherIcon: Lens<BitwardenCipher, Pair<EntryIcon?, EntryImage?>> = Lens(
+private val cipherIcon: Lens<BitwardenCipher, Pair<VaultEntryIcon?, EntryImage?>> = Lens(
     get = { it.customIcon to it.iconImage },
     set = { cipher, (icon, image) -> cipher.copy(customIcon = icon, iconImage = image) },
 )

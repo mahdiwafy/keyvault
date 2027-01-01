@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.use
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
 import com.mahdiwafy.keyvault.common.model.icon.encodeIcon
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.home.vault.add.AddState
 import com.mahdiwafy.keyvault.feature.home.vault.add.EntryOptionsButton
 import com.mahdiwafy.keyvault.feature.home.vault.apple.RecordingNavigationController
@@ -93,7 +93,7 @@ class EntryIconPickerSceneTest {
     fun iconChoiceIsOnlyShownInTheToolbarMenu() {
         var opened = false
         val picker = AddState.IconPicker(
-            KeePassIcon.Home, { opened = true }, { error("Unexpected selection") },
+            VaultEntryIcon.Home, { opened = true }, { error("Unexpected selection") },
             null, emptyList(), {}, {},
         )
         val other = FlatItemAction(title = TextHolder.Value("Existing action"))
@@ -116,11 +116,11 @@ class EntryIconPickerSceneTest {
     fun opensOnSelectedImageAndCanClearIt() {
         val png = Base64.encode(requireNotNull(encodeIcon(intArrayOf(-1), 1, 1)))
         val image = EntryImage(png)
-        var result: KeePassIcon? = null
+        var result: VaultEntryIcon? = null
         withScene({
             EntryIconPickerDialog(
                 EntryIconPickerState(
-                    selected = KeePassIcon.Home,
+                    selected = VaultEntryIcon.Home,
                     onSelect = { result = it },
                     onDismiss = {},
                     image = image,
@@ -132,22 +132,22 @@ class EntryIconPickerSceneTest {
             assertEquals("Custom icon 1", focused()[SemanticsProperties.ContentDescription].single())
             press(Key.Tab, shift = true)
             press(Key.Enter)
-            assertEquals(KeePassIcon.Key, result)
+            assertEquals(VaultEntryIcon.Key, result)
         }
     }
 
     @Test
     fun opensOnCurrentIconAndMovesWithArrowKeys() {
-        var result: KeePassIcon? = null
+        var result: VaultEntryIcon? = null
         withScene({
-            EntryIconPickerDialog(EntryIconPickerState(KeePassIcon.Home, { result = it }, {}))
+            EntryIconPickerDialog(EntryIconPickerState(VaultEntryIcon.Home, { result = it }, {}))
         }) {
             assertTrue(focused()[SemanticsProperties.Selected])
             assertEquals("Home", focused()[SemanticsProperties.ContentDescription].single())
             press(Key.DirectionRight)
             assertNull(result)
             press(Key.Enter)
-            assertEquals(KeePassIcon.HomeBanking, result)
+            assertEquals(VaultEntryIcon.HomeBanking, result)
         }
     }
 
@@ -155,7 +155,7 @@ class EntryIconPickerSceneTest {
     fun tabLeavesGridAndCancelPreservesChoice() {
         var cancelled = false
         withScene({
-            val state = EntryIconPickerState(KeePassIcon.Key, { error("Unexpected selection") }, { cancelled = true })
+            val state = EntryIconPickerState(VaultEntryIcon.Key, { error("Unexpected selection") }, { cancelled = true })
             EntryIconPickerDialog(state)
         }) {
             assertTrue(focused()[SemanticsProperties.Selected])
@@ -174,7 +174,7 @@ class EntryIconPickerSceneTest {
         withScene({
             EntryIconPickerDialog(
                 EntryIconPickerState(
-                    selected = KeePassIcon.Home,
+                    selected = VaultEntryIcon.Home,
                     onSelect = { error("Unexpected selection") },
                     onDismiss = { error("Unexpected cancellation") },
                     onChooseImage = { requested = true },
@@ -195,7 +195,7 @@ class EntryIconPickerSceneTest {
         val controller = RecordingNavigationController(CoroutineScope(Dispatchers.Unconfined))
         withScene({
             CompositionLocalProvider(LocalNavigationController provides controller) {
-                val state = EntryIconPickerState(KeePassIcon.MultiKeys, { error("Unexpected selection") }, {})
+                val state = EntryIconPickerState(VaultEntryIcon.MultiKeys, { error("Unexpected selection") }, {})
                 EntryIconPickerDialog(state)
             }
         }) {
@@ -211,8 +211,8 @@ class EntryIconPickerSceneTest {
     fun automaticStaysAvailableAcrossGridSizes() {
         SwingUtilities.invokeAndWait {
             for (compact in listOf(false, true)) {
-                val current = if (compact) KeePassIcon.Run else KeePassIcon.MultiKeys
-                var result: KeePassIcon? = null
+                val current = if (compact) VaultEntryIcon.Run else VaultEntryIcon.MultiKeys
+                var result: VaultEntryIcon? = null
                 keyboardScene(
                     width = if (compact) 360 else 900,
                     height = if (compact) 450 else 700,
@@ -233,7 +233,7 @@ class EntryIconPickerSceneTest {
                     }
                     scene.press(Key.Tab, shift = true)
                     scene.press(Key.Enter)
-                    assertEquals(KeePassIcon.Key, result)
+                    assertEquals(VaultEntryIcon.Key, result)
                 }
             }
         }

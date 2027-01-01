@@ -5,7 +5,7 @@ import com.mahdiwafy.keyvault.common.service.text.impl.Base64ServiceImpl
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenSend
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.crypto.NativeCipherEncryptor
 import com.mahdiwafy.keyvault.crypto.NativeCryptoGenerator
 import com.mahdiwafy.keyvault.provider.bitwarden.codec.transport.BitwardenPasskeyFieldCodec
@@ -122,7 +122,7 @@ class SendItemKeyVaultDataTest {
         val item = cipher(
             type = BitwardenCipher.Type.Login,
             payload = BitwardenTransportFields.Payload(
-                customIcon = KeePassIcon.World,
+                customIcon = VaultEntryIcon.World,
                 tags = listOf("work", "shared"),
                 links = listOf(linkedId),
                 passkeys = listOf(
@@ -141,7 +141,7 @@ class SendItemKeyVaultDataTest {
 
         assertEquals(listOf("work", "shared"), copy.tags.map { it.name })
         assertEquals(listOf(linkedId), copy.links.map { it.remoteCipherId })
-        assertEquals(KeePassIcon.World, copy.customIcon)
+        assertEquals(VaultEntryIcon.World, copy.customIcon)
         assertEquals(listOf(userField), copy.fields)
     }
 }

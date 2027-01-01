@@ -168,7 +168,7 @@ suspend fun RememberStateFlowScope.exportScreenStateProducer(
     ) { false }
     val formatSelectionFlow = formatSink
         .combine(bitwardenCompatibilitySink) { format, compatible ->
-            format to (compatible && format != ExportFormat.Kdbx)
+            format to compatible
         }
 
     // The step is kept, so the wizard stays on
@@ -370,11 +370,8 @@ suspend fun RememberStateFlowScope.exportScreenStateProducer(
                 confirmPasswordLabel = translate(format.confirmPasswordLabelRes()),
                 options = options,
                 bitwardenCompatibility = compatible,
-                onToggleBitwardenCompatibility = if (format != ExportFormat.Kdbx) {
-                    bitwardenCompatibilitySink::value::set.partially1(!compatible)
-                } else {
-                    null
-                },
+                onToggleBitwardenCompatibility =
+                    bitwardenCompatibilitySink::value::set.partially1(!compatible),
             )
         }
         .stateIn(screenScope)

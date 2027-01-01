@@ -18,7 +18,7 @@ import com.mahdiwafy.keyvault.common.service.sshagent.unlockedVaultSession
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
 import com.mahdiwafy.keyvault.core.store.bitwarden.ElementId
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.crypto.NativeSshCertificateParser
 import com.mahdiwafy.keyvault.crypto.NativeSshKeyImportService
 import com.mahdiwafy.keyvault.feature.confirmation.organization.FolderInfo
@@ -158,7 +158,7 @@ class AddCipherStagedAttachmentTest {
             val stored = fixture.rows().map { it.data_ }
             val ssh = stored.single { it.type == BitwardenCipher.Type.SshKey }
             assertEquals(TEST_ED25519_USER_CERTIFICATE, ssh.sshKey?.certificate)
-            assertEquals(KeePassIcon.TerminalEncrypted, ssh.customIcon)
+            assertEquals(VaultEntryIcon.TerminalEncrypted, ssh.customIcon)
             assertEquals(listOf("native", "transport"), ssh.tags.map { it.name })
             val processor = certificateTestProcessor(
                 unlockedVaultSession(ssh.toDomain(UploadTestPasswordStrength)),
@@ -188,16 +188,16 @@ class AddCipherStagedAttachmentTest {
     fun `edits preserve an unspecified icon and can replace or clear it`() = runTest {
         AddCipherFixture().use { fixture ->
             val image = EntryImage("preview")
-            fixture.create(request().copy(customIcon = KeePassIcon.World, iconImage = image))
+            fixture.create(request().copy(customIcon = VaultEntryIcon.World, iconImage = image))
             val id = fixture.rows().single().cipherId
             fixture.save(mapOf(id to request().copy(title = "Edited")))
-            assertEquals(KeePassIcon.World, fixture.rows().single().data_.customIcon)
+            assertEquals(VaultEntryIcon.World, fixture.rows().single().data_.customIcon)
             assertEquals(image, fixture.rows().single().data_.iconImage)
-            fixture.save(mapOf(id to request().copy(customIcon = KeePassIcon.World)))
+            fixture.save(mapOf(id to request().copy(customIcon = VaultEntryIcon.World)))
             assertEquals(EntryImage.None, fixture.rows().single().data_.iconImage)
-            fixture.save(mapOf(id to request().copy(customIcon = KeePassIcon.Warning)))
-            assertEquals(KeePassIcon.Warning, fixture.rows().single().data_.customIcon)
-            fixture.save(mapOf(id to request().copy(customIcon = KeePassIcon.Key)))
+            fixture.save(mapOf(id to request().copy(customIcon = VaultEntryIcon.Warning)))
+            assertEquals(VaultEntryIcon.Warning, fixture.rows().single().data_.customIcon)
+            fixture.save(mapOf(id to request().copy(customIcon = VaultEntryIcon.Key)))
             assertNull(fixture.rows().single().data_.customIcon)
             fixture.save(mapOf(id to request().copy(title = "Edited again")))
             assertEquals(EntryImage.None, fixture.rows().single().data_.iconImage)

@@ -644,24 +644,9 @@ private fun Step.Password.toPasswordStage(
 ) = ImportState.Stage.Password(
     text = text,
     password = password,
-    keyFile = if (unlocksWithKeyFile) {
-        KeePassLoginState.FileItem(
-            onClick = { actions.onKeyFileSelect(this) },
-            onClear = { actions.onKeyFileClear(this) },
-            file = keyFile?.let { file ->
-                KeePassLoginState.FileItem.File(
-                    uri = file.uri.toString(),
-                    name = file.name,
-                    size = file.size,
-                )
-            },
-        )
-    } else {
-        null
-    },
     // A picked key file unlocks a database on its own.
     onConfirm = { actions.onPasswordConfirm(this) }
-        .takeIf { password.text.isNotEmpty() || keyFile != null },
+        .takeIf { password.text.isNotEmpty() },
     onCancel = actions.onPasswordCancel,
 )
 

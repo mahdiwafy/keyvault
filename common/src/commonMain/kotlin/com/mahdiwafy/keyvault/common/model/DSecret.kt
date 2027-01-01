@@ -15,7 +15,7 @@ import com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentKeyMetadata
 import com.mahdiwafy.keyvault.common.usecase.GetTotpCode
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
 import com.mahdiwafy.keyvault.core.store.bitwarden.ElementId
-import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.core.store.bitwarden.exists
 import com.mahdiwafy.keyvault.feature.auth.common.util.REGEX_EMAIL
 import com.mahdiwafy.keyvault.feature.auth.common.util.REGEX_PHONE_NUMBER
@@ -46,7 +46,7 @@ data class DSecret(
     val service: BitwardenService,
     // common
     val keyBase64: String? = null,
-    val customIcon: EntryIcon? = null,
+    val customIcon: VaultEntryIcon? = null,
     val iconImage: EntryImage? = null,
     val name: String,
     val notes: String,

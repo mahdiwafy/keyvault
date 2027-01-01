@@ -70,119 +70,119 @@ import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.outlined.Window
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.res.*
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.Feather
 import org.jetbrains.compose.resources.StringResource
 
-/** The default EntryIcon.Key means automatic icon selection in KeyVault. */
+/** The default VaultEntryIcon.Key means automatic icon selection in KeyVault. */
 class EntryIcon(
     val label: StringResource,
     val symbol: String,
     val vector: () -> ImageVector,
 )
 
-fun KeePassIcon.presentation(): EntryIcon = entryIcons.getValue(this)
+fun VaultEntryIcon.presentation(): EntryIcon = entryIcons.getValue(this)
 
 // Keep the two renderers and their accessible label together. Resolve vectors only on demand.
-private val entryIcons = KeePassIcon.entries.associateWith { icon ->
+private val entryIcons = VaultEntryIcon.entries.associateWith { icon ->
     when (icon) {
-        KeePassIcon.Key -> EntryIcon(Res.string.entry_icon_automatic, "wand.and.stars") { Icons.Outlined.AutoAwesome }
-        KeePassIcon.World -> EntryIcon(Res.string.entry_icon_world, "globe") { Icons.Outlined.Language }
-        KeePassIcon.Warning ->
-            EntryIcon(Res.string.entry_icon_warning, "exclamationmark.triangle") { Icons.Outlined.Warning }
-        KeePassIcon.NetworkServer ->
-            EntryIcon(Res.string.entry_icon_network_server, "server.rack") { Icons.Outlined.Dns }
-        KeePassIcon.MarkedDirectory ->
-            EntryIcon(Res.string.entry_icon_marked_directory, "folder.badge.plus") { Icons.Outlined.FolderSpecial }
-        KeePassIcon.UserCommunication ->
-            EntryIcon(Res.string.entry_icon_user_communication, "bubble.left.and.bubble.right") { Icons.Outlined.Forum }
-        KeePassIcon.Parts -> EntryIcon(Res.string.entry_icon_parts, "puzzlepiece") { Icons.Outlined.Extension }
-        KeePassIcon.Notepad -> EntryIcon(Res.string.entry_icon_notepad, "doc.text") { Icons.Outlined.Description }
-        KeePassIcon.WorldSocket -> EntryIcon(Res.string.entry_icon_world_socket, "network") { Icons.Outlined.Hub }
-        KeePassIcon.Identity ->
-            EntryIcon(Res.string.entry_icon_identity, "person.text.rectangle") { Icons.Outlined.Badge }
-        KeePassIcon.PaperReady ->
-            EntryIcon(Res.string.entry_icon_paper_ready, "book.closed") { Icons.Outlined.Contacts }
-        KeePassIcon.Digicam -> EntryIcon(Res.string.entry_icon_digicam, "camera") { Icons.Outlined.PhotoCamera }
-        KeePassIcon.IRCommunication -> EntryIcon(Res.string.entry_icon_ircommunication, "wifi") { Icons.Outlined.Wifi }
-        KeePassIcon.MultiKeys -> EntryIcon(Res.string.entry_icon_multi_keys, "key") { Icons.Outlined.VpnKey }
-        KeePassIcon.Energy -> EntryIcon(Res.string.entry_icon_energy, "bolt") { Icons.Outlined.Bolt }
-        KeePassIcon.Scanner -> EntryIcon(Res.string.entry_icon_scanner, "scanner") { Icons.Outlined.Scanner }
-        KeePassIcon.WorldStar -> EntryIcon(Res.string.entry_icon_world_star, "bookmark") { Icons.Outlined.Bookmark }
-        KeePassIcon.CDRom -> EntryIcon(Res.string.entry_icon_cdrom, "opticaldisc") { Icons.Outlined.Album }
-        KeePassIcon.Monitor -> EntryIcon(Res.string.entry_icon_monitor, "display") { Icons.Outlined.Monitor }
-        KeePassIcon.Email -> EntryIcon(Res.string.entry_icon_email, "envelope") { Icons.Outlined.Email }
-        KeePassIcon.Configuration ->
-            EntryIcon(Res.string.entry_icon_configuration, "slider.horizontal.3") { Icons.Outlined.Tune }
-        KeePassIcon.ClipboardReady ->
-            EntryIcon(Res.string.entry_icon_clipboard_ready, "checkmark.rectangle") {
+        VaultEntryIcon.Key -> EntryIcon(Res.string.entry_icon_automatic, "wand.and.stars") { Icons.Outlined.AutoAwesome }
+        VaultEntryIcon.World -> EntryIcon(Res.string.entry_icon_world, "globe") { Icons.Outlined.Language }
+        VaultEntryIcon.Warning ->
+            VaultEntryIcon(Res.string.entry_icon_warning, "exclamationmark.triangle") { Icons.Outlined.Warning }
+        VaultEntryIcon.NetworkServer ->
+            VaultEntryIcon(Res.string.entry_icon_network_server, "server.rack") { Icons.Outlined.Dns }
+        VaultEntryIcon.MarkedDirectory ->
+            VaultEntryIcon(Res.string.entry_icon_marked_directory, "folder.badge.plus") { Icons.Outlined.FolderSpecial }
+        VaultEntryIcon.UserCommunication ->
+            VaultEntryIcon(Res.string.entry_icon_user_communication, "bubble.left.and.bubble.right") { Icons.Outlined.Forum }
+        VaultEntryIcon.Parts -> EntryIcon(Res.string.entry_icon_parts, "puzzlepiece") { Icons.Outlined.Extension }
+        VaultEntryIcon.Notepad -> EntryIcon(Res.string.entry_icon_notepad, "doc.text") { Icons.Outlined.Description }
+        VaultEntryIcon.WorldSocket -> EntryIcon(Res.string.entry_icon_world_socket, "network") { Icons.Outlined.Hub }
+        VaultEntryIcon.Identity ->
+            VaultEntryIcon(Res.string.entry_icon_identity, "person.text.rectangle") { Icons.Outlined.Badge }
+        VaultEntryIcon.PaperReady ->
+            VaultEntryIcon(Res.string.entry_icon_paper_ready, "book.closed") { Icons.Outlined.Contacts }
+        VaultEntryIcon.Digicam -> EntryIcon(Res.string.entry_icon_digicam, "camera") { Icons.Outlined.PhotoCamera }
+        VaultEntryIcon.IRCommunication -> EntryIcon(Res.string.entry_icon_ircommunication, "wifi") { Icons.Outlined.Wifi }
+        VaultEntryIcon.MultiKeys -> EntryIcon(Res.string.entry_icon_multi_keys, "key") { Icons.Outlined.VpnKey }
+        VaultEntryIcon.Energy -> EntryIcon(Res.string.entry_icon_energy, "bolt") { Icons.Outlined.Bolt }
+        VaultEntryIcon.Scanner -> EntryIcon(Res.string.entry_icon_scanner, "scanner") { Icons.Outlined.Scanner }
+        VaultEntryIcon.WorldStar -> EntryIcon(Res.string.entry_icon_world_star, "bookmark") { Icons.Outlined.Bookmark }
+        VaultEntryIcon.CDRom -> EntryIcon(Res.string.entry_icon_cdrom, "opticaldisc") { Icons.Outlined.Album }
+        VaultEntryIcon.Monitor -> EntryIcon(Res.string.entry_icon_monitor, "display") { Icons.Outlined.Monitor }
+        VaultEntryIcon.Email -> EntryIcon(Res.string.entry_icon_email, "envelope") { Icons.Outlined.Email }
+        VaultEntryIcon.Configuration ->
+            VaultEntryIcon(Res.string.entry_icon_configuration, "slider.horizontal.3") { Icons.Outlined.Tune }
+        VaultEntryIcon.ClipboardReady ->
+            VaultEntryIcon(Res.string.entry_icon_clipboard_ready, "checkmark.rectangle") {
                 Icons.Outlined.AssignmentTurnedIn
             }
-        KeePassIcon.PaperNew ->
-            EntryIcon(Res.string.entry_icon_paper_new, "doc.badge.plus") { Icons.AutoMirrored.Outlined.NoteAdd }
-        KeePassIcon.Screen -> EntryIcon(Res.string.entry_icon_screen, "desktopcomputer") { Icons.Outlined.DesktopMac }
-        KeePassIcon.EnergyCareful ->
-            EntryIcon(Res.string.entry_icon_energy_careful, "bolt.trianglebadge.exclamationmark") {
+        VaultEntryIcon.PaperNew ->
+            VaultEntryIcon(Res.string.entry_icon_paper_new, "doc.badge.plus") { Icons.AutoMirrored.Outlined.NoteAdd }
+        VaultEntryIcon.Screen -> EntryIcon(Res.string.entry_icon_screen, "desktopcomputer") { Icons.Outlined.DesktopMac }
+        VaultEntryIcon.EnergyCareful ->
+            VaultEntryIcon(Res.string.entry_icon_energy_careful, "bolt.trianglebadge.exclamationmark") {
                 Icons.Outlined.ElectricBolt
             }
-        KeePassIcon.EmailBox ->
-            EntryIcon(Res.string.entry_icon_email_box, "tray.full") { Icons.Outlined.MarkunreadMailbox }
-        KeePassIcon.Disk -> EntryIcon(Res.string.entry_icon_disk, "internaldrive") { Icons.Outlined.Save }
-        KeePassIcon.Drive -> EntryIcon(Res.string.entry_icon_drive, "externaldrive") { Icons.Outlined.Storage }
-        KeePassIcon.PaperQ -> EntryIcon(Res.string.entry_icon_paper_q, "questionmark.folder") { Icons.Outlined.Quiz }
-        KeePassIcon.TerminalEncrypted ->
-            EntryIcon(Res.string.entry_icon_terminal_encrypted, "lock.shield") { Icons.Outlined.EnhancedEncryption }
-        KeePassIcon.Console -> EntryIcon(Res.string.entry_icon_console, "terminal") { Icons.Outlined.Terminal }
-        KeePassIcon.Printer -> EntryIcon(Res.string.entry_icon_printer, "printer") { Icons.Outlined.Print }
-        KeePassIcon.ProgramIcons ->
-            EntryIcon(Res.string.entry_icon_program_icons, "square.grid.3x3") { Icons.Outlined.Apps }
-        KeePassIcon.Run ->
-            EntryIcon(Res.string.entry_icon_run, "figure.run") { Icons.AutoMirrored.Outlined.DirectionsRun }
-        KeePassIcon.Settings -> EntryIcon(Res.string.entry_icon_settings, "gearshape") { Icons.Outlined.Settings }
-        KeePassIcon.WorldComputer ->
-            EntryIcon(Res.string.entry_icon_world_computer, "laptopcomputer") { Icons.Outlined.Devices }
-        KeePassIcon.Archive -> EntryIcon(Res.string.entry_icon_archive, "archivebox") { Icons.Outlined.Archive }
-        KeePassIcon.HomeBanking ->
-            EntryIcon(Res.string.entry_icon_home_banking, "building.columns") { Icons.Outlined.AccountBalance }
-        KeePassIcon.DriveWindows ->
-            EntryIcon(Res.string.entry_icon_drive_windows, "square.split.2x2") { Icons.Outlined.Window }
-        KeePassIcon.Clock -> EntryIcon(Res.string.entry_icon_clock, "clock") { Icons.Outlined.Schedule }
-        KeePassIcon.EmailSearch ->
-            EntryIcon(Res.string.entry_icon_email_search, "envelope.badge") { Icons.AutoMirrored.Outlined.ManageSearch }
-        KeePassIcon.PaperFlag -> EntryIcon(Res.string.entry_icon_paper_flag, "flag") { Icons.Outlined.Flag }
-        KeePassIcon.Memory -> EntryIcon(Res.string.entry_icon_memory, "memorychip") { Icons.Outlined.Memory }
-        KeePassIcon.TrashBin -> EntryIcon(Res.string.entry_icon_trash_bin, "trash") { Icons.Outlined.Delete }
-        KeePassIcon.Note -> EntryIcon(Res.string.entry_icon_note, "note.text") { Icons.AutoMirrored.Outlined.Note }
-        KeePassIcon.Expired -> EntryIcon(Res.string.entry_icon_expired, "hourglass") { Icons.Outlined.HourglassEmpty }
-        KeePassIcon.Info -> EntryIcon(Res.string.entry_icon_info, "info.circle") { Icons.Outlined.Info }
-        KeePassIcon.Package -> EntryIcon(Res.string.entry_icon_package, "shippingbox") { Icons.Outlined.Inventory2 }
-        KeePassIcon.Folder -> EntryIcon(Res.string.entry_icon_folder, "folder") { Icons.Outlined.Folder }
-        KeePassIcon.FolderOpen ->
-            EntryIcon(Res.string.entry_icon_folder_open, "folder.fill") { Icons.Outlined.FolderOpen }
-        KeePassIcon.FolderPackage ->
-            EntryIcon(Res.string.entry_icon_folder_package, "archivebox.fill") { Icons.Outlined.FolderZip }
-        KeePassIcon.LockOpen -> EntryIcon(Res.string.entry_icon_lock_open, "lock.open") { Icons.Outlined.LockOpen }
-        KeePassIcon.PaperLocked -> EntryIcon(Res.string.entry_icon_paper_locked, "lock") { Icons.Outlined.Lock }
-        KeePassIcon.Checked ->
-            EntryIcon(Res.string.entry_icon_checked, "checkmark.circle") { Icons.Outlined.CheckCircle }
-        KeePassIcon.Pen -> EntryIcon(Res.string.entry_icon_pen, "pencil") { Icons.Outlined.Edit }
-        KeePassIcon.Thumbnail -> EntryIcon(Res.string.entry_icon_thumbnail, "photo") { Icons.Outlined.Image }
-        KeePassIcon.Book -> EntryIcon(Res.string.entry_icon_book, "books.vertical") { Icons.Outlined.Book }
-        KeePassIcon.List -> EntryIcon(Res.string.entry_icon_list, "list.bullet") { Icons.AutoMirrored.Outlined.List }
-        KeePassIcon.UserKey ->
-            EntryIcon(Res.string.entry_icon_user_key, "person.badge.key") { Icons.Outlined.ManageAccounts }
-        KeePassIcon.Tool -> EntryIcon(Res.string.entry_icon_tool, "wrench") { Icons.Outlined.Build }
-        KeePassIcon.Home -> EntryIcon(Res.string.entry_icon_home, "house") { Icons.Outlined.Home }
-        KeePassIcon.Star -> EntryIcon(Res.string.entry_icon_star, "star") { Icons.Outlined.Star }
-        KeePassIcon.Tux -> EntryIcon(Res.string.entry_icon_tux, "pawprint") { Icons.Outlined.Computer }
-        KeePassIcon.Feather -> EntryIcon(Res.string.entry_icon_feather, "pencil.tip") { FeatherIcons.Feather }
-        KeePassIcon.Apple -> EntryIcon(Res.string.entry_icon_apple, "apple.logo") { Icons.Outlined.LaptopMac }
-        KeePassIcon.Wiki -> EntryIcon(Res.string.entry_icon_wiki, "globe.americas") { Icons.Outlined.Public }
-        KeePassIcon.Money -> EntryIcon(Res.string.entry_icon_money, "dollarsign.circle") { Icons.Outlined.Paid }
-        KeePassIcon.Certificate ->
-            EntryIcon(Res.string.entry_icon_certificate, "seal") { Icons.Outlined.WorkspacePremium }
-        KeePassIcon.BlackBerry -> EntryIcon(Res.string.entry_icon_black_berry, "iphone") { Icons.Outlined.Smartphone }
+        VaultEntryIcon.EmailBox ->
+            VaultEntryIcon(Res.string.entry_icon_email_box, "tray.full") { Icons.Outlined.MarkunreadMailbox }
+        VaultEntryIcon.Disk -> EntryIcon(Res.string.entry_icon_disk, "internaldrive") { Icons.Outlined.Save }
+        VaultEntryIcon.Drive -> EntryIcon(Res.string.entry_icon_drive, "externaldrive") { Icons.Outlined.Storage }
+        VaultEntryIcon.PaperQ -> EntryIcon(Res.string.entry_icon_paper_q, "questionmark.folder") { Icons.Outlined.Quiz }
+        VaultEntryIcon.TerminalEncrypted ->
+            VaultEntryIcon(Res.string.entry_icon_terminal_encrypted, "lock.shield") { Icons.Outlined.EnhancedEncryption }
+        VaultEntryIcon.Console -> EntryIcon(Res.string.entry_icon_console, "terminal") { Icons.Outlined.Terminal }
+        VaultEntryIcon.Printer -> EntryIcon(Res.string.entry_icon_printer, "printer") { Icons.Outlined.Print }
+        VaultEntryIcon.ProgramIcons ->
+            VaultEntryIcon(Res.string.entry_icon_program_icons, "square.grid.3x3") { Icons.Outlined.Apps }
+        VaultEntryIcon.Run ->
+            VaultEntryIcon(Res.string.entry_icon_run, "figure.run") { Icons.AutoMirrored.Outlined.DirectionsRun }
+        VaultEntryIcon.Settings -> EntryIcon(Res.string.entry_icon_settings, "gearshape") { Icons.Outlined.Settings }
+        VaultEntryIcon.WorldComputer ->
+            VaultEntryIcon(Res.string.entry_icon_world_computer, "laptopcomputer") { Icons.Outlined.Devices }
+        VaultEntryIcon.Archive -> EntryIcon(Res.string.entry_icon_archive, "archivebox") { Icons.Outlined.Archive }
+        VaultEntryIcon.HomeBanking ->
+            VaultEntryIcon(Res.string.entry_icon_home_banking, "building.columns") { Icons.Outlined.AccountBalance }
+        VaultEntryIcon.DriveWindows ->
+            VaultEntryIcon(Res.string.entry_icon_drive_windows, "square.split.2x2") { Icons.Outlined.Window }
+        VaultEntryIcon.Clock -> EntryIcon(Res.string.entry_icon_clock, "clock") { Icons.Outlined.Schedule }
+        VaultEntryIcon.EmailSearch ->
+            VaultEntryIcon(Res.string.entry_icon_email_search, "envelope.badge") { Icons.AutoMirrored.Outlined.ManageSearch }
+        VaultEntryIcon.PaperFlag -> EntryIcon(Res.string.entry_icon_paper_flag, "flag") { Icons.Outlined.Flag }
+        VaultEntryIcon.Memory -> EntryIcon(Res.string.entry_icon_memory, "memorychip") { Icons.Outlined.Memory }
+        VaultEntryIcon.TrashBin -> EntryIcon(Res.string.entry_icon_trash_bin, "trash") { Icons.Outlined.Delete }
+        VaultEntryIcon.Note -> EntryIcon(Res.string.entry_icon_note, "note.text") { Icons.AutoMirrored.Outlined.Note }
+        VaultEntryIcon.Expired -> EntryIcon(Res.string.entry_icon_expired, "hourglass") { Icons.Outlined.HourglassEmpty }
+        VaultEntryIcon.Info -> EntryIcon(Res.string.entry_icon_info, "info.circle") { Icons.Outlined.Info }
+        VaultEntryIcon.Package -> EntryIcon(Res.string.entry_icon_package, "shippingbox") { Icons.Outlined.Inventory2 }
+        VaultEntryIcon.Folder -> EntryIcon(Res.string.entry_icon_folder, "folder") { Icons.Outlined.Folder }
+        VaultEntryIcon.FolderOpen ->
+            VaultEntryIcon(Res.string.entry_icon_folder_open, "folder.fill") { Icons.Outlined.FolderOpen }
+        VaultEntryIcon.FolderPackage ->
+            VaultEntryIcon(Res.string.entry_icon_folder_package, "archivebox.fill") { Icons.Outlined.FolderZip }
+        VaultEntryIcon.LockOpen -> EntryIcon(Res.string.entry_icon_lock_open, "lock.open") { Icons.Outlined.LockOpen }
+        VaultEntryIcon.PaperLocked -> EntryIcon(Res.string.entry_icon_paper_locked, "lock") { Icons.Outlined.Lock }
+        VaultEntryIcon.Checked ->
+            VaultEntryIcon(Res.string.entry_icon_checked, "checkmark.circle") { Icons.Outlined.CheckCircle }
+        VaultEntryIcon.Pen -> EntryIcon(Res.string.entry_icon_pen, "pencil") { Icons.Outlined.Edit }
+        VaultEntryIcon.Thumbnail -> EntryIcon(Res.string.entry_icon_thumbnail, "photo") { Icons.Outlined.Image }
+        VaultEntryIcon.Book -> EntryIcon(Res.string.entry_icon_book, "books.vertical") { Icons.Outlined.Book }
+        VaultEntryIcon.List -> EntryIcon(Res.string.entry_icon_list, "list.bullet") { Icons.AutoMirrored.Outlined.List }
+        VaultEntryIcon.UserKey ->
+            VaultEntryIcon(Res.string.entry_icon_user_key, "person.badge.key") { Icons.Outlined.ManageAccounts }
+        VaultEntryIcon.Tool -> EntryIcon(Res.string.entry_icon_tool, "wrench") { Icons.Outlined.Build }
+        VaultEntryIcon.Home -> EntryIcon(Res.string.entry_icon_home, "house") { Icons.Outlined.Home }
+        VaultEntryIcon.Star -> EntryIcon(Res.string.entry_icon_star, "star") { Icons.Outlined.Star }
+        VaultEntryIcon.Tux -> EntryIcon(Res.string.entry_icon_tux, "pawprint") { Icons.Outlined.Computer }
+        VaultEntryIcon.Feather -> EntryIcon(Res.string.entry_icon_feather, "pencil.tip") { FeatherIcons.Feather }
+        VaultEntryIcon.Apple -> EntryIcon(Res.string.entry_icon_apple, "apple.logo") { Icons.Outlined.LaptopMac }
+        VaultEntryIcon.Wiki -> EntryIcon(Res.string.entry_icon_wiki, "globe.americas") { Icons.Outlined.Public }
+        VaultEntryIcon.Money -> EntryIcon(Res.string.entry_icon_money, "dollarsign.circle") { Icons.Outlined.Paid }
+        VaultEntryIcon.Certificate ->
+            VaultEntryIcon(Res.string.entry_icon_certificate, "seal") { Icons.Outlined.WorkspacePremium }
+        VaultEntryIcon.BlackBerry -> EntryIcon(Res.string.entry_icon_black_berry, "iphone") { Icons.Outlined.Smartphone }
     }
 }

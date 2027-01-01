@@ -8,7 +8,7 @@ import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.MatchDetection
 import com.mahdiwafy.keyvault.common.service.agent.AGENT_APPROVAL_WINDOW_NEVER_ASK
 import com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentFields
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.keyvault.test.createProfile
 import com.mahdiwafy.keyvault.keyvault.test.createSecret
 import kotlin.test.Test
@@ -34,7 +34,7 @@ class BrowserKeysTest {
             val fixture = BrowserFixture(scope)
             fixture.profiles.value += createProfile("hidden", hidden = true)
             fixture.ciphers.value = listOf(
-                sshKey("b", name = "beta").copy(customIcon = KeePassIcon.Console),
+                sshKey("b", name = "beta").copy(customIcon = VaultEntryIcon.Console),
                 sshKey("a", name = "Alpha", fingerprint = " "),
                 sshKey("z", name = "Zulu", favorite = true, reprompt = true),
                 sshKey("blank", publicKey = " "),
@@ -42,7 +42,7 @@ class BrowserKeysTest {
                 sshKey("deleted").copy(deletedDate = Instant.fromEpochSeconds(1)),
                 sshKey("archived").copy(archivedDate = Instant.fromEpochSeconds(1)),
                 sshKey("hidden", accountId = "hidden"),
-                gpgKey("g").copy(customIcon = KeePassIcon.PaperLocked),
+                gpgKey("g").copy(customIcon = VaultEntryIcon.PaperLocked),
             )
             val client = paired(fixture)
 

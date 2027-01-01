@@ -3,7 +3,7 @@ package com.mahdiwafy.keyvault.feature.home.vault.add
 import com.mahdiwafy.keyvault.common.model.ToastMessage
 import com.mahdiwafy.keyvault.common.model.create.CreateRequest
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
-import com.mahdiwafy.keyvault.core.store.bitwarden.EntryIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.entryicon.EntryIconPickerRoute
 import com.mahdiwafy.keyvault.feature.entryicon.EntryIconResult
 import com.mahdiwafy.keyvault.feature.filepicker.FilePickerIntent
@@ -21,7 +21,7 @@ import org.jetbrains.compose.resources.StringResource
 
 internal suspend fun VaultPage.iconPicker(): Flow<AddState.IconPicker> {
     val catalog = entryImageCatalog(dependencies.iconVault, dependencies.getCiphers(), owner.map { it.accountId })
-    val selectIcon: (KeePassIcon) -> Unit = { icon ->
+    val selectIcon: (VaultEntryIcon) -> Unit = { icon ->
         if (form.isCurrent(fields)) form.icon.value = EditorIcon(icon)
     }
     val selectImage: (EntryImage) -> Unit = { image ->

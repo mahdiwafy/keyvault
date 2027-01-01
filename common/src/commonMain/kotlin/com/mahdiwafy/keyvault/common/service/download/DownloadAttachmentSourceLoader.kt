@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
 
 interface DownloadAttachmentSourceLoader {
@@ -73,6 +74,9 @@ class DownloadAttachmentSourceLoaderImpl internal constructor(
             withSessionLoader(nativeSessionAccess::invoke) { loader ->
                 loader.fileLoader(request, source, writer)
             }
+
+        is DownloadAttachmentRequestData.KeePassSource ->
+            flowOf(DownloadProgress.Complete(UnsupportedOperationException("KeePass attachments are no longer supported.").left()))
     }
 
     /**

@@ -3,7 +3,7 @@ package com.mahdiwafy.keyvault.feature.home.vault.add
 import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.create.CreateRequest
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.auth.common.SwitchFieldModel
 import com.mahdiwafy.keyvault.feature.confirmation.organization.FolderInfo
 import com.mahdiwafy.keyvault.feature.editor.EditorState
@@ -33,9 +33,9 @@ data class AddState(
     val onSave: (() -> Unit)? = null,
 ) {
     data class IconPicker(
-        val selected: KeePassIcon,
+        val selected: VaultEntryIcon,
         val onOpen: () -> Unit,
-        val onSelect: (KeePassIcon) -> Unit,
+        val onSelect: (VaultEntryIcon) -> Unit,
         val image: EntryImage?,
         val images: List<EntryImage>,
         val onSelectImage: (EntryImage) -> Unit,

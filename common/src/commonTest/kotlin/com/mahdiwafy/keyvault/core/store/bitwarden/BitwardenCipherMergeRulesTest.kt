@@ -16,7 +16,7 @@ import kotlin.time.Instant
 class BitwardenCipherMergeRulesTest {
     @Test
     fun `merge preserves an icon reset alongside remote notes`() {
-        val base = loginCipher().copy(customIcon = KeePassIcon.Warning)
+        val base = loginCipher().copy(customIcon = VaultEntryIcon.Warning)
         val local = base.copy(customIcon = null, iconImage = EntryImage.None)
         val remote = base.copy(notes = "Updated")
 
@@ -26,8 +26,8 @@ class BitwardenCipherMergeRulesTest {
     @Test
     fun `a conflicting remote icon wins together with its image`() {
         val base = loginCipher()
-        val local = base.copy(customIcon = KeePassIcon.Warning, iconImage = EntryImage.None)
-        val remote = base.copy(customIcon = KeePassIcon.World, iconImage = EntryImage("remote"))
+        val local = base.copy(customIcon = VaultEntryIcon.Warning, iconImage = EntryImage.None)
+        val remote = base.copy(customIcon = VaultEntryIcon.World, iconImage = EntryImage("remote"))
 
         assertEquals(remote, merge(base, local, remote))
     }

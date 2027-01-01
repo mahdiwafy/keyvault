@@ -27,7 +27,7 @@ import com.mahdiwafy.keyvault.common.usecase.GetPasswordStrength
 import com.mahdiwafy.keyvault.common.usecase.ResolveFolderHierarchyMode
 import com.mahdiwafy.keyvault.common.util.useAndClear
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
 import com.mahdiwafy.keyvault.core.store.bitwarden.CipherSourceDataReconciler
 import com.mahdiwafy.keyvault.core.store.bitwarden.getUrlChecksumBase64
@@ -834,7 +834,7 @@ private suspend fun BitwardenCipher.Companion.of(
     val deletedDate = request.deletedDate ?: old?.deletedDate
     val archivedDate = request.archivedDate ?: old?.archivedDate
     val customIcon = (request.customIcon ?: old?.customIcon)
-        ?.takeUnless { it == KeePassIcon.Key }
+        ?.takeUnless { it == VaultEntryIcon.Key }
     val cipher = BitwardenCipher(
         accountId = accountId,
         cipherId = cipherId,

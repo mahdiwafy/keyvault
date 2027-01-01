@@ -55,7 +55,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.dialog.Dialog
 import com.mahdiwafy.keyvault.feature.dialog.dialogTabTargets
 import com.mahdiwafy.keyvault.feature.home.vault.component.Section
@@ -103,8 +103,8 @@ internal fun EntryIconPickerDialog(state: EntryIconPickerState) {
 }
 
 // Each heading occupies one grid item. Start at the heading so the selection has context.
-private fun categoryIndex(icon: KeePassIcon): Int {
-    if (icon == KeePassIcon.Key) return 0
+private fun categoryIndex(icon: VaultEntryIcon): Int {
+    if (icon == VaultEntryIcon.Key) return 0
     return EntryIconCategory.entries.takeWhile { icon !in it.icons }.sumOf { 1 + it.icons.size }
 }
 
@@ -117,10 +117,10 @@ private fun rememberIconGrid(
     val icon = state.selected
     val imageIndex = state.images.indexOf(state.image)
     val imageRows = if (state.images.isEmpty()) 0 else state.images.size + 1
-    val heading = if (imageIndex >= 0 || icon == KeePassIcon.Key) 0 else categoryIndex(icon) + imageRows
+    val heading = if (imageIndex >= 0 || icon == VaultEntryIcon.Key) 0 else categoryIndex(icon) + imageRows
     val grid = rememberLazyGridState(initialFirstVisibleItemIndex = heading)
     LaunchedEffect(icon, imageIndex) {
-        if (imageIndex < 0 && icon == KeePassIcon.Key) {
+        if (imageIndex < 0 && icon == VaultEntryIcon.Key) {
             automatic.requestFocus()
             return@LaunchedEffect
         }
@@ -152,7 +152,7 @@ private fun IconChoices(state: EntryIconPickerState, cancel: FocusRequester) {
             .arrowKeyFocusNavigation(),
     ) {
         IconChoice(
-            icon = KeePassIcon.Key,
+            icon = VaultEntryIcon.Key,
             label = stringResource(Res.string.entry_icon_automatic),
             state = state,
             modifier = Modifier
@@ -215,7 +215,7 @@ private fun LazyGridScope.imageChoices(state: EntryIconPickerState, selected: Fo
         }
         itemsIndexed(state.images) { index, image ->
             IconChoice(
-                icon = KeePassIcon.Key,
+                icon = VaultEntryIcon.Key,
                 label = stringResource(Res.string.entry_icon_image, index + 1),
                 state = state,
                 modifier = if (image == state.image) Modifier.focusRequester(selected) else Modifier,
@@ -227,13 +227,13 @@ private fun LazyGridScope.imageChoices(state: EntryIconPickerState, selected: Fo
 
 @Composable
 private fun IconChoice(
-    icon: KeePassIcon,
+    icon: VaultEntryIcon,
     label: String,
     state: EntryIconPickerState,
     modifier: Modifier,
     image: EntryImage? = null,
 ) {
-    val automatic = image == null && icon == KeePassIcon.Key
+    val automatic = image == null && icon == VaultEntryIcon.Key
     val selected = if (image == null) state.image?.png == null && icon == state.selected else image == state.image
     val interactions = remember { MutableInteractionSource() }
     val focused by interactions.collectIsFocusedAsState()

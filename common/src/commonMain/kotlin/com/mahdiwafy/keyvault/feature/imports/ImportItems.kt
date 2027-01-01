@@ -159,20 +159,14 @@ internal fun ColumnScope.ImportPasswordContent(
         modifier = Modifier
             .height(8.dp),
     )
-    val keyFile = stage.keyFile
     PasswordFlatTextField(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = Dimens.fieldHorizontalPadding),
         label = stringResource(Res.string.password),
         value = stage.password,
-        shapeState = if (keyFile?.file != null) ShapeState.START else ShapeState.ALL,
+        shapeState = ShapeState.ALL,
     )
-    if (keyFile != null) {
-        KeePassKeyFileContent(
-            state = keyFile,
-        )
-    }
     Spacer(
         modifier = Modifier
             .height(8.dp),

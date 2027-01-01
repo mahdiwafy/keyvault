@@ -6,7 +6,7 @@ import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.PasswordStrength
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.attachments.SelectableItemState
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentDefinition
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentFieldReference
@@ -245,7 +245,7 @@ class VaultRowCacheTest {
             "collectionIds" to base.copy(collectionIds = setOf("collection")),
             "tags" to base.copy(tags = listOf("tag")),
             "uris" to base.copy(uris = listOf(DSecret.Uri(uri = "https://example.com"))),
-            "customIcon" to base.copy(customIcon = KeePassIcon.World),
+            "customIcon" to base.copy(customIcon = VaultEntryIcon.World),
             "iconImage" to base.copy(iconImage = EntryImage(png = "png")),
             "type" to base.copy(type = DSecret.Type.SecureNote),
             "attachments" to base.copy(
@@ -324,7 +324,7 @@ class VaultRowCacheTest {
         createdDate = Instant.fromEpochMilliseconds(500_000L),
         archivedDate = Instant.fromEpochMilliseconds(3_000_000L),
         deletedDate = Instant.fromEpochMilliseconds(3_000_000L),
-        customIcon = KeePassIcon.World,
+        customIcon = VaultEntryIcon.World,
         iconImage = EntryImage(png = "png"),
         tags = listOf("tag"),
         uris = listOf(DSecret.Uri(uri = "https://example.com")),

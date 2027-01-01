@@ -44,9 +44,9 @@ private fun recovery(
     cause == SyncFailureCause.UNKNOWN -> SyncRecovery.REVIEW
     failure.needsSignIn -> SyncRecovery.SIGN_IN
     cause == SyncFailureCause.FILE_DENIED || cause == SyncFailureCause.FILE_MISSING ->
-        SyncRecovery.RESTORE_DATABASE_ACCESS
+        SyncRecovery.REVIEW
     // Keep the old precedence only for records without an authoritative code.
-    cause == null && failure.requiresFileAccess -> SyncRecovery.RESTORE_DATABASE_ACCESS
+    cause == null && failure.requiresFileAccess -> SyncRecovery.REVIEW
     else -> cause.repairAction() ?: SyncRecovery.RETRY
 }
 

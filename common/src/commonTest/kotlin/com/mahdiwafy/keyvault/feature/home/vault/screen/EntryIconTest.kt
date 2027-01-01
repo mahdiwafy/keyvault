@@ -3,7 +3,7 @@ package com.mahdiwafy.keyvault.feature.home.vault.screen
 import app.keemobile.kotpass.constants.PredefinedIcon
 import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.home.vault.model.VaultItemIcon
 import com.mahdiwafy.keyvault.feature.home.vault.model.iconKey
 import com.mahdiwafy.keyvault.keyvault.test.createSecret
@@ -16,7 +16,7 @@ import kotlin.test.assertIs
 class EntryIconTest {
     @Test
     fun `resolved image wins and missing catalog entry keeps its fallback`() {
-        val secret = createSecret(id = "test").copy(customIcon = KeePassIcon.TerminalEncrypted)
+        val secret = createSecret(id = "test").copy(customIcon = VaultEntryIcon.TerminalEncrypted)
         val image = EntryImage.fromKeePass(secret.accountId, kotlin.uuid.Uuid.random())
         fun icon(value: EntryImage) = secret.copy(iconImage = value)
             .toVaultItemIcon(appIcons = true, websiteIcons = true)
@@ -29,7 +29,7 @@ class EntryIconTest {
 
     @Test
     fun `every predefined ID has distinct artwork and a label`() {
-        val icons = KeePassIcon.entries
+        val icons = VaultEntryIcon.entries
         assertEquals(PredefinedIcon.entries.map { it.name }, icons.map { it.name })
         val options = icons.map { it.presentation() }
         assertEquals(icons.size, options.distinctBy { it.label }.size)
@@ -40,7 +40,7 @@ class EntryIconTest {
     @Test
     fun `categories offer each manual icon exactly once and keep automatic separate`() {
         val manual = EntryIconCategory.entries.flatMap { it.icons }
-        assertEquals(KeePassIcon.entries - KeePassIcon.Key, manual.sortedBy { it.ordinal })
+        assertEquals(VaultEntryIcon.entries - VaultEntryIcon.Key, manual.sortedBy { it.ordinal })
     }
 
     @Test
@@ -50,10 +50,10 @@ class EntryIconTest {
             uris = listOf(DSecret.Uri("https://example.org"), DSecret.Uri("androidapp://org.example")),
             card = DSecret.Card(brand = "Visa"),
         )
-        val selected = secret.copy(customIcon = KeePassIcon.TerminalEncrypted)
+        val selected = secret.copy(customIcon = VaultEntryIcon.TerminalEncrypted)
         for (enabled in listOf(true, false)) {
             val icon = selected.toVaultItemIcon(appIcons = enabled, websiteIcons = enabled)
-            assertEquals(KeePassIcon.TerminalEncrypted, assertIs<VaultItemIcon.VectorIcon>(icon).predefined)
+            assertEquals(VaultEntryIcon.TerminalEncrypted, assertIs<VaultItemIcon.VectorIcon>(icon).predefined)
             assertEquals("symbol:lock.shield", icon.iconKey())
         }
         assertIs<VaultItemIcon.WebsiteIcon>(secret.toVaultItemIcon(appIcons = true, websiteIcons = true))

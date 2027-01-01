@@ -4,7 +4,7 @@ import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.service.export.model.JsonExportTarget
 import com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentFields
 import com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentKeyMetadata
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentDefinition
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentValueSource
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentVariable
@@ -61,7 +61,7 @@ private fun gpgSecret() = createSecret(
         metadata = GpgAgentKeyMetadata(),
     ),
     links = listOf(DSecret.Link(TARGET_REMOTE_ID)),
-).copy(customIcon = KeePassIcon.World)
+).copy(customIcon = VaultEntryIcon.World)
 
 private fun environmentSecret() = createSecret(
     id = "env",
@@ -72,7 +72,7 @@ private fun environmentSecret() = createSecret(
     ),
     links = listOf(DSecret.Link(OTHER_REMOTE_ID), DSecret.Link(TARGET_REMOTE_ID)),
 ).copy(
-    customIcon = KeePassIcon.Warning,
+    customIcon = VaultEntryIcon.Warning,
     environment = environmentPayload(
         EnvironmentDefinition(
             listOf(
@@ -98,7 +98,7 @@ private fun sshSecret() = createSecret(
         fingerprint = "SHA256:abc",
         certificate = "ssh-ed25519-cert-v01@openssh.com AAAA user@example.com",
     ),
-).copy(customIcon = KeePassIcon.TerminalEncrypted)
+).copy(customIcon = VaultEntryIcon.TerminalEncrypted)
 
 private fun loginSecret() = createSecret(
     id = "login",
@@ -120,7 +120,7 @@ private fun loginSecret() = createSecret(
         ),
     ),
     links = listOf(DSecret.Link(TARGET_REMOTE_ID)),
-).copy(customIcon = KeePassIcon.Key)
+).copy(customIcon = VaultEntryIcon.Key)
 
 private fun largeGpgSecret() = createSecret(
     id = "large",

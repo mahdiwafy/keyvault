@@ -77,20 +77,6 @@ class CompanionAuthBridgeAndroid internal constructor(
         )
     }
 
-    suspend fun completeKeePassOnPhone(
-        requestId: String,
-        payload: CompanionKeePassPayload,
-        databaseUri: String,
-        keyUri: String?,
-    ) {
-        receiver.completeKeePassOnPhone(
-            requestId = requestId,
-            payload = payload,
-            databaseUri = databaseUri,
-            keyUri = keyUri,
-        )
-    }
-
     suspend fun onMessageReceived(
         messageEvent: MessageEvent,
     ) {
@@ -119,12 +105,6 @@ class CompanionAuthBridgeAndroid internal constructor(
                 )
             }
         }
-    }
-
-    suspend fun onChannelOpened(
-        channel: ChannelClient.Channel,
-    ) {
-        initiator.onChannelOpened(channel)
     }
 
     private inline fun <reified T> decode(

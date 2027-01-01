@@ -2,7 +2,7 @@ package com.mahdiwafy.keyvault.common.service.browser
 
 import com.mahdiwafy.keyvault.common.model.CliAgentUsageHistoryRequestType
 import com.mahdiwafy.keyvault.common.model.CliAgentUsageHistoryResponseType
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.crypto.NativeCryptoGenerator
 import com.mahdiwafy.keyvault.feature.browserextension.protocol.BrowserProtocol
 import com.mahdiwafy.keyvault.feature.browserextension.protocol.BrowserTransport
@@ -424,7 +424,7 @@ class BrowserSessionTest {
     @Test
     fun `a queued listing cannot send icons after the vault retires`() = browserTest { scope ->
         val fixture = BrowserFixture(scope)
-        fixture.ciphers.value = listOf(fixture.login("a").copy(customIcon = KeePassIcon.World))
+        fixture.ciphers.value = listOf(fixture.login("a").copy(customIcon = VaultEntryIcon.World))
         val client = paired(fixture)
         // Hold the writer after its first reply is readable.
         val sent = CompletableDeferred<Unit>()

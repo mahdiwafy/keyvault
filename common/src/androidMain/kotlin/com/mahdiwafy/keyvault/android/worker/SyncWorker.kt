@@ -30,7 +30,6 @@ import com.mahdiwafy.keyvault.common.usecase.SyncAll
 import com.mahdiwafy.keyvault.common.usecase.SyncById
 import com.mahdiwafy.keyvault.common.usecase.syncRequiresNetwork
 import com.mahdiwafy.keyvault.core.store.bitwarden.FileLocation
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
 import com.mahdiwafy.keyvault.di.KeyVaultKoinOwner
 import com.mahdiwafy.keyvault.di.resolve
@@ -214,8 +213,4 @@ class SyncWorker(
  * Document providers may back a `content://` file with a remote copy, so a
  * failed offline sync is worth one more attempt once connected.
  */
-private fun ServiceToken.mayNeedNetworkFallback(): Boolean {
-    val location = (this as? KeePassToken)?.database?.location as? FileLocation.Local
-        ?: return false
-    return location.uri.toUri().scheme == ContentResolver.SCHEME_CONTENT
-}
+private fun ServiceToken.mayNeedNetworkFallback(): Boolean = false

@@ -6,7 +6,6 @@ import com.mahdiwafy.keyvault.common.service.dirs.DirsService
 import com.mahdiwafy.keyvault.common.service.download.DownloadAttachmentSourceLoader
 import com.mahdiwafy.keyvault.common.service.download.awaitNotificationResult
 import com.mahdiwafy.keyvault.common.service.export.ExportVaultDataService
-import com.mahdiwafy.keyvault.common.service.export.KdbxExportService
 import com.mahdiwafy.keyvault.common.service.export.impl.ExportManagerBase
 import com.mahdiwafy.keyvault.common.service.session.VaultSessionLocker
 import com.mahdiwafy.keyvault.common.usecase.DateFormatter
@@ -28,7 +27,6 @@ class ExportManagerImpl(
     windowCoroutineScope: WindowCoroutineScope,
     cryptoGenerator: CryptoGenerator,
     exportVaultDataService: ExportVaultDataService,
-    kdbxExportService: KdbxExportService,
     dirsService: DirsService,
     zipService: ZipService,
     dateFormatter: DateFormatter,
@@ -41,7 +39,6 @@ class ExportManagerImpl(
     windowCoroutineScope = windowCoroutineScope,
     cryptoGenerator = cryptoGenerator,
     exportVaultDataService = exportVaultDataService,
-    kdbxExportService = kdbxExportService,
     dirsService = dirsService,
     zipService = zipService,
     dateFormatter = dateFormatter,

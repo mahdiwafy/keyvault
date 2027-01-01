@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
  * KeePass icon set for backward compatibility with serialized data.
  */
 @Serializable
-enum class EntryIcon {
+enum class VaultEntryIcon {
     Key,
     World,
     Warning,

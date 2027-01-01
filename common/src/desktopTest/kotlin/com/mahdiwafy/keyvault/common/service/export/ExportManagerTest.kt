@@ -154,7 +154,6 @@ class ExportManagerTest {
             override val coroutineContext = windowJob + Dispatchers.Default
         }
         val output = Buffer()
-        val kdbx = object : KdbxExportService {
             override suspend fun export(
                 sink: Sink,
                 password: String,
@@ -192,7 +191,6 @@ class ExportManagerTest {
             override val coroutineContext = windowJob + Dispatchers.Default
         }
         var loaderProvided: Boolean? = null
-        val kdbx = object : KdbxExportService {
             override suspend fun export(
                 sink: Sink,
                 password: String,
@@ -345,7 +343,6 @@ class ExportManagerTest {
     private fun manager(
         window: WindowCoroutineScope,
         dirs: DirsService,
-        kdbx: KdbxExportService = stub { error("Must not export a KDBX file") },
         expectedTarget: JsonExportTarget = JsonExportTarget.KeyVault,
         onLaunch: (ExportManager.(String) -> Unit)? = null,
         onFilter: (DFilter) -> Unit,
@@ -375,7 +372,6 @@ class ExportManagerTest {
                     return "{\"items\":[]}"
                 }
             },
-            kdbxExportService = kdbx,
             dirsService = dirs,
             zipService = createZipService(),
             dateFormatter = stub<DateFormatter> { "test" },

@@ -2,7 +2,6 @@ package com.mahdiwafy.keyvault.feature.auth.companion
 
 import com.mahdiwafy.keyvault.di.KeyVaultKoinOwner
 import com.mahdiwafy.keyvault.di.keyvaultKoin
-import com.google.android.gms.wearable.ChannelClient
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import kotlinx.coroutines.CoroutineScope
@@ -21,14 +20,6 @@ class CompanionAuthListenerService : WearableListenerService(), KeyVaultKoinOwne
     ) {
         scope.launch {
             companionAuthBridge.onMessageReceived(messageEvent)
-        }
-    }
-
-    override fun onChannelOpened(
-        channel: ChannelClient.Channel,
-    ) {
-        scope.launch {
-            companionAuthBridge.onChannelOpened(channel)
         }
     }
 }

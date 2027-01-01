@@ -5,7 +5,7 @@ import com.mahdiwafy.keyvault.common.model.FolderHierarchyMode
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
 import com.mahdiwafy.keyvault.core.store.bitwarden.ElementId
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.Bodies
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.BodyLayout
 import com.mahdiwafy.keyvault.feature.nativeaccount.body.FormatNames
@@ -298,7 +298,7 @@ class NativeAccountRowsTest {
                     size = 3,
                 ),
             ),
-            customIcon = KeePassIcon.World,
+            customIcon = VaultEntryIcon.World,
             reprompt = BitwardenCipher.RepromptType.None,
             type = BitwardenCipher.Type.Login,
             login = fullLogin(time),

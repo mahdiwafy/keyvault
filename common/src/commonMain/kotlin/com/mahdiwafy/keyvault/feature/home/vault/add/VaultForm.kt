@@ -73,8 +73,8 @@ internal data class VaultInput(
         deleted: DeletedItem? = null,
     ) = sectionValues.copy(
         // A null pair preserves the stored image, including a KeePass reference without a preview.
-        customIcon = icon.fallback.takeUnless { deleted == null && icon == storedIcon },
-        iconImage = icon.image.takeUnless { deleted == null && icon == storedIcon },
+        customIcon = if (deleted == null && icon == storedIcon) null else icon.fallback,
+        iconImage = if (deleted == null && icon == storedIcon) null else icon.image,
         expectedVersion = version as? CipherVersion,
         merge = origins?.let {
             val merge = requireNotNull(version as? MergeVersion)

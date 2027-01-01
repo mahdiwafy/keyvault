@@ -126,12 +126,6 @@ internal fun ExportFormatPreview() {
     ExportWizardPreview()
 }
 
-@Preview(name = "Format — KDBX", group = "Export", widthDp = 390, heightDp = 844)
-@Composable
-internal fun ExportFormatKdbxPreview() {
-    ExportWizardPreview(ExportPreviewData(format = ExportFormat.Kdbx))
-}
-
 @Preview(name = "Items", group = "Export", widthDp = 390, heightDp = 844)
 @Composable
 internal fun ExportItemsPreview() {

@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import com.mahdiwafy.keyvault.android.companion.CompanionAuthHeader
 import com.mahdiwafy.keyvault.android.companion.CompanionBitwardenLoginRoute
-import com.mahdiwafy.keyvault.android.companion.CompanionKeePassLoginRoute
 import com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthBridgeAndroid
 import com.mahdiwafy.keyvault.feature.auth.companion.CompanionAuthProvider
 import com.mahdiwafy.keyvault.feature.home.HomeLayout

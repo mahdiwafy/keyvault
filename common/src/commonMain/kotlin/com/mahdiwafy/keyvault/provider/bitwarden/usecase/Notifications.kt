@@ -278,17 +278,6 @@ class NotificationsImpl internal constructor(
             }
         }
 
-        fun launchJob(
-            user: BitwardenToken,
-        ): Job = subScope.launch {
-            val accountScope = this
-
-            // Bitwarden uses notification hub, not file watching
-            val reconnectBackoff = ReconnectBackoff()
-            reconnectBackoff.withRunForever {
-                // Bitwarden sync is triggered via notification hub
-            }
-        }
 
         val accountsController = ActiveAccountsController(
             scope = subScope,

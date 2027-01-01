@@ -3,7 +3,7 @@ package com.mahdiwafy.keyvault.provider.bitwarden.codec
 import com.mahdiwafy.keyvault.common.service.gpgagent.GpgAgentKeyMetadata
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenService
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentDefinition
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentFormat
 import com.mahdiwafy.keyvault.feature.environments.EnvironmentValueSource
@@ -53,7 +53,7 @@ private fun transportCiphers() = listOf(
             field("Note", "hello"),
             field("keyvault.icon", "user icon"),
         ),
-        customIcon = KeePassIcon.World,
+        customIcon = VaultEntryIcon.World,
         gpgKey = BitwardenCipher.GpgKey(
             privateKeyArmored = "PRIVATE",
             publicKeyArmored = "Q".repeat(4_000),
@@ -64,7 +64,7 @@ private fun transportCiphers() = listOf(
     ),
     cipher("env", BitwardenCipher.Type.Environment).copy(
         fields = listOf(field("Note", "hello")),
-        customIcon = KeePassIcon.Warning,
+        customIcon = VaultEntryIcon.Warning,
         environment = BitwardenCipher.Environment(
             document = EnvironmentFormat.encode(
                 EnvironmentDefinition(
@@ -81,7 +81,7 @@ private fun transportCiphers() = listOf(
     ),
     cipher("ssh", BitwardenCipher.Type.SshKey).copy(
         fields = listOf(field("Note", "hello")),
-        customIcon = KeePassIcon.TerminalEncrypted,
+        customIcon = VaultEntryIcon.TerminalEncrypted,
         sshKey = BitwardenCipher.SshKey(
             privateKey = "PRIVATE",
             publicKey = "ssh-ed25519 AAAA",

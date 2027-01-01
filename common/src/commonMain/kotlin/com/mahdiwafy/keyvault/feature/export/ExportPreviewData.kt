@@ -72,7 +72,7 @@ private fun exportPreviewFormat(
     bitwardenCompatibility: Boolean,
 ) = ExportState.Format(
     bitwardenCompatibility = bitwardenCompatibility,
-    onToggleBitwardenCompatibility = {}.takeIf { format != ExportFormat.Kdbx },
+    onToggleBitwardenCompatibility = {},
     title = stringResource(format.titleRes()),
     note = stringResource(format.noteRes()),
     attachmentsNote = stringResource(format.attachmentsNoteRes()),

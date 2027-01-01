@@ -95,6 +95,6 @@ internal class PutBitwardenAccountMasterPasswordHintByIdImpl(
 
         // TODO: Instead of using cached profile model, use the one returned
         //  from the avatar update call.
-        db.updateProfileField(profile) { BitwardenProfile.masterPasswordHint.set(it, passwordHint) }
+        db.updateProfileField(profile) { it.copy(masterPasswordHint = passwordHint) }
     }
 }

@@ -9,7 +9,6 @@ import com.mahdiwafy.keyvault.feature.localization.textResource
 import com.mahdiwafy.keyvault.platform.LeContext
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.buildHost
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.buildWebVaultUrl
-import com.mahdiwafy.keyvault.provider.bitwarden.mapper.getHostName
 import com.mahdiwafy.keyvault.provider.bitwarden.mapper.labelRes
 import com.mahdiwafy.keyvault.provider.bitwarden.mapper.toDomain
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenProfileRepository

@@ -7,7 +7,7 @@ import com.mahdiwafy.keyvault.common.model.create.EditSource
 import com.mahdiwafy.keyvault.common.model.create.VaultVersion
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
 import com.mahdiwafy.keyvault.common.usecase.GetCiphers
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassIcon
+import com.mahdiwafy.keyvault.core.store.bitwarden.VaultEntryIcon
 import com.mahdiwafy.keyvault.feature.auth.common.textFieldHandle
 import com.mahdiwafy.keyvault.feature.datepicker.DatePickerResult
 import com.mahdiwafy.keyvault.feature.editor.DraftFieldScope
@@ -143,7 +143,7 @@ class VaultFieldEditingTest {
         val original = createSecret("card", type = DSecret.Type.Card, card = DSecret.Card())
         val f = open(original)
         f.form.title.onChange("My title")
-        val incoming = original.copy(customIcon = KeePassIcon.World, iconImage = EntryImage("preview"))
+        val incoming = original.copy(customIcon = VaultEntryIcon.World, iconImage = EntryImage("preview"))
         f.sync(incoming)
         runCurrent()
         assertNull(f.status.review)
@@ -151,10 +151,10 @@ class VaultFieldEditingTest {
         assertNull(f.request().customIcon)
         assertNull(f.request().iconImage)
 
-        f.form.icon.value = EditorIcon(KeePassIcon.Key)
+        f.form.icon.value = EditorIcon(VaultEntryIcon.Key)
         runCurrent()
         assertTrue(EditorChange("entryIconChoice") in f.status.changes)
-        assertEquals(KeePassIcon.Key, f.request().customIcon)
+        assertEquals(VaultEntryIcon.Key, f.request().customIcon)
         assertNull(f.request().iconImage)
 
         val updated = incoming.copy(iconImage = EntryImage("new"))
@@ -178,7 +178,7 @@ class VaultFieldEditingTest {
         f.form.iconBusy.value = true
         runCurrent()
         assertFalse(f.status.canSubmit)
-        val choice = EditorIcon(KeePassIcon.World, EntryImage("image"))
+        val choice = EditorIcon(VaultEntryIcon.World, EntryImage("image"))
         f.form.icon.value = choice
         f.form.iconBusy.value = false
         runCurrent()

@@ -47,7 +47,7 @@ class PutAccountColorByIdImpl internal constructor(
         },
         putNative = { color, _, profile ->
             // Local to the profile row: nothing is sent anywhere.
-            ioEffect { db.updateProfileField(profile) { BitwardenProfile.avatarColor.set(it, color.toHex()) } }
+            ioEffect { db.updateProfileField(profile) { it.copy(avatarColor = color.toHex()) } }
         },
     )
 
@@ -91,6 +91,6 @@ internal class PutBitwardenAccountColorByIdImpl(
 
         // TODO: Instead of using cached profile model, use the one returned
         //  from the avatar update call.
-        db.updateProfileField(profile) { BitwardenProfile.avatarColor.set(it, colorHexString) }
+        db.updateProfileField(profile) { it.copy(avatarColor = colorHexString) }
     }
 }

@@ -208,7 +208,6 @@ fun accountState(
         mutualTlsService = get(),
         db = get(),
         getAuthRequests = get(),
-        repairKeePass = get(),
         accountId = accountId,
         nativeHost = get(),
         nativePeople = get(),
@@ -282,7 +281,6 @@ fun accountState(
     mutualTlsService: MutualTlsService,
     db: VaultDatabaseManager,
     getAuthRequests: GetAuthRequests,
-    repairKeePass: RepairKeePassAccount,
     accountId: AccountId,
     nativeHost: NativeHostStatements? = null,
     nativePeople: NativeAccountPeople? = null,
@@ -330,7 +328,6 @@ fun accountState(
         mutualTlsService = mutualTlsService,
         db = db,
         getAuthRequests = getAuthRequests,
-        repairKeePass = repairKeePass,
         accountId = accountId,
         nativeHost = nativeHost,
         nativePeople = nativePeople,
@@ -374,7 +371,6 @@ suspend fun RememberStateFlowScope.accountStateProducer(
     mutualTlsService: MutualTlsService,
     db: VaultDatabaseManager,
     getAuthRequests: GetAuthRequests,
-    repairKeePass: RepairKeePassAccount,
     accountId: AccountId,
     /** The host's commands and the people of a native account; without them, its sharing is not shown. */
     nativeHost: NativeHostStatements? = null,
@@ -589,9 +585,7 @@ suspend fun RememberStateFlowScope.accountStateProducer(
                     )
                 }
             SyncRecovery.EDIT_WEBDAV, SyncRecovery.EDIT_S3,
-            SyncRecovery.RECONNECT_DRIVE, SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> (token as? NativeAccountToken)?.let {
-                // Native accounts handle these recovery types
-            }
+            SyncRecovery.RECONNECT_DRIVE, SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> null
             SyncRecovery.SIGN_IN -> (token as? BitwardenToken)?.let {
                 AccountViewState.Content.Data.PrimaryAction(
                     text = translate(recovery.actionTitle),

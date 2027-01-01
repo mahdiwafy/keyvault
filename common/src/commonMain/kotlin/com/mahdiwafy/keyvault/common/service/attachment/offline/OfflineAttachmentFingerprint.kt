@@ -13,7 +13,7 @@ fun offlineAttachmentFingerprint(
 ): String {
     // Bitwarden never changes the content behind an attachment id. The
     // stored download URL changes, so it is not a part of the fingerprint.
-    "bw:${attachment.id}:${attachment.size}"
+    return "bw:${attachment.id}:${attachment.size}"
 }
 
 /**
