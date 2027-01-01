@@ -5,6 +5,7 @@ import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -25,9 +26,12 @@ fun createApplicationJson(): Json = Json {
         polymorphic(ServiceToken::class) {
             subclass(BitwardenToken::class)
             subclass(NativeAccountToken::class)
-            // Old KeePass discriminator ("keepass") is not registered; unknown discriminators
-            // are skipped gracefully by the default deserializer below, so persisted KeePass
-            // accounts are dropped rather than crashing or misinterpreting as Bitwarden.
+            subclass(UnknownServiceToken::class)
+            // Accounts of removed providers (e.g. the old "keepass"
+            // discriminator) decode as UnknownServiceToken so they are
+            // skipped gracefully instead of crashing the vault load or
+            // being misread as Bitwarden accounts.
+            defaultDeserializer { UnknownServiceToken.serializer() }
         }
         polymorphic(PrivilegedAppListEntity.App::class) {
             subclass(PrivilegedAppListEntity.App.AndroidApp::class)

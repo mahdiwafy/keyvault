@@ -11,6 +11,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
+import com.mahdiwafy.keyvault.common.io.ioUnit
 
 interface SyncByToken : (ServiceToken) -> IO<Unit>
 
@@ -31,6 +33,7 @@ class SyncByTokenImpl(
     private fun syncNow(token: ServiceToken): IO<Unit> = when (token) {
         is BitwardenToken -> syncByBitwardenToken(token)
         is NativeAccountToken -> syncByNativeAccountToken(token)
+        is UnknownServiceToken -> ioUnit()
     }.flatTap {
         pendingUploadGarbageCollector(token.id)
     }.flatTap {

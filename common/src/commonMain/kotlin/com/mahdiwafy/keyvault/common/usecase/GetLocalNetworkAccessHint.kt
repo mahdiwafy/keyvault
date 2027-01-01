@@ -7,6 +7,7 @@ import com.mahdiwafy.keyvault.core.store.bitwarden.FileLocation
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
 import kotlinx.coroutines.flow.Flow
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 
 /**
  * Reports whether any persisted account or automatic-backup configuration can
@@ -20,6 +21,7 @@ interface GetLocalNetworkAccessHint : () -> Flow<Boolean>
 fun ServiceToken.mayAccessLocalNetwork(): Boolean = when (this) {
     is BitwardenToken -> env.hasExplicitEndpoint()
     is NativeAccountToken -> false
+    is UnknownServiceToken -> false
 }
 
 fun FileLocation.mayAccessLocalNetwork(): Boolean = when (this) {
@@ -44,6 +46,7 @@ fun ServiceToken.syncRequiresNetwork(): Boolean = when (this) {
     is BitwardenToken -> true
     // Not until the devices of a native account sync with each other.
     is NativeAccountToken -> false
+    is UnknownServiceToken -> false
 }
 
 // Document providers may expose local or cached files. Let the provider

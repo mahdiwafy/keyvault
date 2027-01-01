@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 
 /** The icon servers of the accounts of the unlocked vault. */
 interface AccountIconServers {
@@ -80,4 +81,5 @@ class AccountIconServersImpl(
 private fun ServiceToken.iconServerEnvOrNull(): ServerEnv? = when (this) {
     is BitwardenToken -> env.back()
     is NativeAccountToken -> null
+    is UnknownServiceToken -> null
 }

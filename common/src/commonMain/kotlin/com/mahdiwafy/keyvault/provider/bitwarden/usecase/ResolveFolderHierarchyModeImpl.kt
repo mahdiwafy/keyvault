@@ -8,6 +8,7 @@ import com.mahdiwafy.keyvault.common.usecase.ResolveFolderHierarchyMode
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.ServiceTokenRepository
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 
 class ResolveFolderHierarchyModeImpl(
     private val tokenRepository: ServiceTokenRepository,
@@ -19,6 +20,7 @@ class ResolveFolderHierarchyModeImpl(
                 when (token) {
                     is BitwardenToken -> FolderHierarchyMode.Path
                     is NativeAccountToken -> FolderHierarchyMode.ParentId
+                    is UnknownServiceToken -> FolderHierarchyMode.Path
                     null -> error("Account ${accountId.id} does not exist.")
                 }
             }

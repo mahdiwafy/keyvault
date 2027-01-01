@@ -23,6 +23,7 @@ import com.mahdiwafy.keyvault.provider.bitwarden.repository.ServiceTokenReposito
 import com.mahdiwafy.keyvault.provider.bitwarden.transport.BitwardenHttpClientProvider
 import com.mahdiwafy.keyvault.provider.nativeaccount.blob.nativeBlobIdOf
 import kotlinx.serialization.json.Json
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 
 /**
  * @author Wafy
@@ -115,6 +116,7 @@ class DownloadAttachmentMetadataImpl2(
             )
 
             is NativeAccountToken -> error("A native account's attachment is resolved above.")
+            is UnknownServiceToken -> error("An unsupported account has no attachments.")
         }.bind()
     }
 
