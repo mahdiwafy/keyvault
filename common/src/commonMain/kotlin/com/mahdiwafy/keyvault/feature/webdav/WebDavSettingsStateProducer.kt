@@ -294,10 +294,6 @@ private fun buildWebDavPickerArgsFromExistingRoot(
             password = password,
             mode = pickerMode,
             initialPath = relativePath,
-                relativePath.substringAfterLast('/')
-            } else {
-                ""
-            },
         ),
     )
 }
