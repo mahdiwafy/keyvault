@@ -94,10 +94,6 @@ internal fun mimeTypesToExtensions(mimeTypes: Iterable<String>): Set<String>? {
                 "text/plain" -> listOf("txt")
                 "text/wordlist" -> listOf("wordlist")
                 FilePickerMime.PGP_SIGNATURE -> listOf("asc")
-                FilePickerMime.KEEPASS_KDBX,
-                FilePickerMime.KEEPASS_GENERIC,
-                    -> listOf("kdbx")
-
                 "image/png" -> listOf("png")
                 "image/webp" -> listOf("webp")
                 "image/jpeg",

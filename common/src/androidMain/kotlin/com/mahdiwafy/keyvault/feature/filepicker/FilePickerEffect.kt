@@ -189,18 +189,7 @@ actual fun FilePickerEffect(
                 }
 
                 is FilePickerIntent.OpenDocument -> {
-                    val mimeTypes = run {
-                        // On Android that MIME type doesn't do anything, showing no
-                        // available files if asked.
-                        val isKeePass = FilePickerMime.KEEPASS_KDBX in intent.mimeTypes ||
-                                FilePickerMime.KEEPASS_GENERIC in intent.mimeTypes
-                        if (isKeePass) {
-                            return@run FilePickerIntent.mimeTypesAll
-                        }
-
-                        intent.mimeTypes
-                    }
-                    openDocumentLauncher.launch(mimeTypes)
+                    openDocumentLauncher.launch(intent.mimeTypes)
                 }
 
                 is FilePickerIntent.OpenDirectory -> {

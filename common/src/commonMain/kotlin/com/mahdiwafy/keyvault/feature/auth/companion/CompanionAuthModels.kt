@@ -9,7 +9,6 @@ import kotlin.uuid.Uuid
 @Serializable
 enum class CompanionAuthProvider {
     BITWARDEN,
-    KEEPASS,
 }
 
 @Serializable
@@ -178,14 +177,6 @@ data class CompanionBitwardenEnvironment(
     }
 }
 
-@Serializable
-@SerialName("keepass")
-data class CompanionKeePassPayload(
-    val databaseFileName: String,
-    val keyFileName: String? = null,
-    val password: String,
-) : CompanionAuthPayload, CompanionAuthSecurePayload
-
 object CompanionAuthProtocol {
     const val VERSION = 2
     private const val PHONE_CAPABILITY_SUFFIX = "phone_companion_auth"
@@ -193,8 +184,6 @@ object CompanionAuthProtocol {
     const val SESSION_TIMEOUT_MS = 5L * 60_000L
     const val MAX_RESPONSE_MESSAGE_BYTES = 128 * 1024
     const val MAX_RESPONSE_CIPHERTEXT_BYTES = 96 * 1024
-    const val MAX_KEEPASS_KEY_FILE_BYTES = 8L * 1024L * 1024L
-    const val MAX_KEEPASS_DATABASE_BYTES = 128L * 1024L * 1024L
 
     const val REQUEST_PATH = "/companion-auth/request"
     const val RESPONSE_PATH = "/companion-auth/response"
@@ -203,12 +192,6 @@ object CompanionAuthProtocol {
 
     fun phoneCapability(packageName: String): String =
         "$packageName.$PHONE_CAPABILITY_SUFFIX"
-
-    fun keepassDatabaseChannelPath(requestId: String): String =
-        "$CHANNEL_ROOT/$requestId/database"
-
-    fun keepassKeyFileChannelPath(requestId: String): String =
-        "$CHANNEL_ROOT/$requestId/key"
 }
 
 fun canonicalCompanionAuthRequestIdOrNull(

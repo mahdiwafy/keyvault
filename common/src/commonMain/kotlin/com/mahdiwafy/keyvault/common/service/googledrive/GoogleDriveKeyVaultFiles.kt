@@ -9,16 +9,13 @@ import kotlin.time.Instant
 
 /**
  * How KeyVault marks the files that it creates in Google Drive. With the
- * `drive.file` scope KeyVault sees only its own files anyway; the marks
- * tell a KeePass database from the other files.
+ * `drive.file` scope KeyVault sees only its own files anyway.
  */
 object GoogleDriveKeyVaultFiles {
-    /** The app property of a KeePass database, with [APP_PROPERTY_KEEPASS] as its value. */
+    /** The app property of a KeyVault database file, with [APP_PROPERTY_BACKUP] as its value. */
     const val APP_PROPERTY = "keyvault"
 
-    const val APP_PROPERTY_KEEPASS = "kdbx"
-
-    const val MIME_TYPE_KEEPASS = "application/x-keepass2"
+    const val APP_PROPERTY_BACKUP = "backup"
 }
 
 /**

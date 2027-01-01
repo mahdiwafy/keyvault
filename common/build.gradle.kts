@@ -210,7 +210,6 @@ kotlin {
                 api(project(":util:zxcvbn"))
                 api(project(":util:zip"))
                 api(project(":util:age"))
-                api(project(":util:kdbx"))
                 api(project(":util:crypto"))
                 api(project(":feature:p2p-sync"))
                 api(project(":feature:native-account"))

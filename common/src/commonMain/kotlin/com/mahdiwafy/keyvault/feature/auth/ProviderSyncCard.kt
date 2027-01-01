@@ -159,7 +159,6 @@ private fun ProviderSyncPath(
             )
         }
         val endpoint = when {
-            type == AccountType.KEEPASS -> Icons.Outlined.FilePresent
             failed -> Icons.Outlined.CloudOff
             status == Status.Synced -> Icons.Outlined.CloudDone
             else -> Icons.Outlined.Cloud
@@ -209,8 +208,6 @@ private fun SyncDetails(
             syncedAt?.let {
                 Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = style)
             }
-        } else if (type == AccountType.KEEPASS) {
-            state.subtitle?.let { Text(it, style = style) }
         }
     }
 }

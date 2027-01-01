@@ -58,7 +58,7 @@ class ListGoogleDriveItemsImpl(
         val databasesQuery = GoogleDriveFileQuery(
             appProperty = GoogleDriveAppProperty(
                 key = GoogleDriveKeyVaultFiles.APP_PROPERTY,
-                value = GoogleDriveKeyVaultFiles.APP_PROPERTY_KEEPASS,
+                value = GoogleDriveKeyVaultFiles.APP_PROPERTY_BACKUP,
             ),
         )
         val databases = client.listAllFiles(databasesQuery)

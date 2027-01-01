@@ -1,6 +1,6 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.upload
 
-import com.mahdiwafy.keyvault.common.model.KEEPASS_FILE_UPLOAD_MAX_BYTES
+import com.mahdiwafy.keyvault.common.model.FILE_UPLOAD_MAX_BYTES
 import com.mahdiwafy.keyvault.common.service.crypto.FileEncryptionCodec
 import com.mahdiwafy.keyvault.common.service.file.FileService
 import com.mahdiwafy.keyvault.keyvault.test.withTempDirectory
@@ -328,7 +328,7 @@ class EncryptedFilePendingUploadReadAndSweepTest {
 
         listOf(
             -1L,
-            KEEPASS_FILE_UPLOAD_MAX_BYTES + 1L,
+            FILE_UPLOAD_MAX_BYTES + 1L,
         ).forEach { invalidSize ->
             assertFailsWith<IllegalArgumentException> {
                 service.readPlaintext(

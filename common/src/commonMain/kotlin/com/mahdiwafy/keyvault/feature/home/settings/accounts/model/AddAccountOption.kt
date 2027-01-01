@@ -6,7 +6,6 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.feature.auth.bitwarden.BitwardenLoginRouteFactory
-import com.mahdiwafy.keyvault.feature.auth.keepass.KeePassLoginRoute
 import com.mahdiwafy.keyvault.feature.auth.nativeaccount.NativeAccountAddRoute
 import com.mahdiwafy.keyvault.feature.localization.TextHolder
 import com.mahdiwafy.keyvault.feature.localization.wrap
@@ -17,7 +16,6 @@ import com.mahdiwafy.keyvault.platform.Platform
 import com.mahdiwafy.keyvault.provider.bitwarden.mapper.labelRes
 import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.res.addaccount_description_short_bitwarden_text
-import com.mahdiwafy.keyvault.res.addaccount_description_short_keepass_text
 import com.mahdiwafy.keyvault.res.addaccount_description_short_private_vault_text
 import com.mahdiwafy.keyvault.res.addaccount_description_short_shared_vault_text
 import org.jetbrains.compose.resources.StringResource
@@ -53,10 +51,6 @@ enum class AddAccountOption(
         accountType = AccountType.BITWARDEN,
         descriptionRes = Res.string.addaccount_description_short_bitwarden_text,
     ),
-    KEEPASS(
-        accountType = AccountType.KEEPASS,
-        descriptionRes = Res.string.addaccount_description_short_keepass_text,
-    ),
 }
 
 /**
@@ -85,5 +79,4 @@ fun AddAccountOption.route(
     AddAccountOption.PRIVATE_VAULT -> NativeAccountAddRoute(NativeAccountToken.Type.Private)
     AddAccountOption.SHARED_VAULT -> NativeAccountAddRoute(NativeAccountToken.Type.Shareable)
     AddAccountOption.BITWARDEN -> registerRouteResultReceiver(bitwardenLoginRouteFactory.create(), onProviderLogin)
-    AddAccountOption.KEEPASS -> registerRouteResultReceiver(KeePassLoginRoute, onProviderLogin)
 }

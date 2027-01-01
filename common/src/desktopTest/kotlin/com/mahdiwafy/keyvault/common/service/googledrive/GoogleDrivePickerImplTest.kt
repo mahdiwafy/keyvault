@@ -86,7 +86,7 @@ class GoogleDrivePickerImplTest {
             assertNull(location.parentId)
             val marked = drive.files.single { it.id == file.id }
             assertEquals(
-                GoogleDriveKeyVaultFiles.APP_PROPERTY_KEEPASS,
+                GoogleDriveKeyVaultFiles.APP_PROPERTY_BACKUP,
                 marked.appProperties[GoogleDriveKeyVaultFiles.APP_PROPERTY],
             )
         }

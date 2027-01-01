@@ -11,8 +11,6 @@ import com.mahdiwafy.keyvault.di.resolveOrCancel
 import com.mahdiwafy.keyvault.platform.recordException
 import com.mahdiwafy.keyvault.platform.recordLog
 import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionBitwardenAccount
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionKeePassAccount
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.internal.ImportCompanionKeePassAccountUseCase
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.wearable.ChannelClient
 import java.io.File
@@ -45,8 +43,6 @@ internal class CompanionAuthInitiatorAndroid(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val requestStore = CompanionAuthRequestStore()
-    private val pendingKeePassTransfers = mutableMapOf<String, PendingKeePassTransfer>()
-    private val pendingKeePassTransfersMutex = Mutex()
 
     fun phoneDiscoveryFlow(): Flow<CompanionAuthPhoneDiscovery> =
         transport.phoneDiscoveryFlow()
@@ -293,16 +289,6 @@ internal class CompanionAuthInitiatorAndroid(
                         importBitwarden(normalizedRequestId, payload)
                     }
 
-                    is CompanionKeePassPayload -> {
-                        pendingKeePassTransfersMutex.withLock {
-                            val transfer = pendingKeePassTransfers[normalizedRequestId]
-                                ?: PendingKeePassTransfer()
-                            pendingKeePassTransfers[normalizedRequestId] = transfer
-                                .withPayload(payload)
-                        }
-                        maybeImportKeePass(normalizedRequestId)
-                    }
-
                     else -> {
                         handleIntegrityFailure(normalizedRequestId)
                     }
@@ -311,98 +297,7 @@ internal class CompanionAuthInitiatorAndroid(
         }
     }
 
-    suspend fun onChannelOpened(
-        channel: ChannelClient.Channel,
-    ) {
-        val incomingChannel = parseCompanionAuthIncomingChannelPath(channel.path)
-            ?: return
-        val session = security.getPendingSession(incomingChannel.requestId)
-        if (session == null || !canAcceptIncomingChannel(session, channel.nodeId)) {
-            deleteRequestArtifacts(incomingChannel.requestId)
-            requestStore.dispatch(
-                requestId = incomingChannel.requestId,
-                event = CompanionAuthRequestEvent.PhoneErrored(
-                    error = CompanionAuthError.SECURITY_VALIDATION_FAILED,
-                    message = "Companion auth channel validation failed.",
-                ),
-            )
-            return
-        }
-
-        val targetFile = createIncomingFile(
-            requestId = incomingChannel.requestId,
-            kind = incomingChannel.kind,
-        )
-        runCatchingNonFatal {
-            when (incomingChannel.kind) {
-                CompanionAuthIncomingChannel.Kind.Database -> {
-                    transport.receiveIncomingChannel(
-                        channel = channel,
-                        targetFile = targetFile,
-                        maxBytes = CompanionAuthProtocol.MAX_KEEPASS_DATABASE_BYTES,
-                    )
-                }
-
-                CompanionAuthIncomingChannel.Kind.Key -> {
-                    transport.receiveIncomingChannel(
-                        channel = channel,
-                        maxBytes = CompanionAuthProtocol.MAX_KEEPASS_KEY_FILE_BYTES,
-                    ) { bytes ->
-                        val blob = runCatchingNonFatal {
-                            json.decodeFromString<CompanionAuthEncryptedBlob>(bytes.decodeToString())
-                        }.getOrElse { error ->
-                            recordException(error)
-                            throw error
-                        }
-                        val plainText = security.decryptBlob(
-                            session = session,
-                            blob = blob,
-                        )
-                        withContext(Dispatchers.IO) {
-                            targetFile.outputStream().use { sink ->
-                                sink.write(plainText)
-                            }
-                        }
-                    }
-                }
-            }
-        }.onFailure { error ->
-            recordException(error)
-            withContext(Dispatchers.IO) {
-                targetFile.delete()
-            }
-            deleteRequestArtifacts(incomingChannel.requestId)
-            val companionError = if (error is CompanionAuthPayloadTooLargeException) {
-                CompanionAuthError.PAYLOAD_TOO_LARGE
-            } else {
-                CompanionAuthError.SECURITY_VALIDATION_FAILED
-            }
-            val message = if (error is CompanionAuthPayloadTooLargeException) {
-                "Companion auth transfer exceeded transport limits."
-            } else {
-                "Companion auth channel validation failed."
-            }
-            requestStore.dispatch(
-                requestId = incomingChannel.requestId,
-                event = CompanionAuthRequestEvent.PhoneErrored(
-                    error = companionError,
-                    message = message,
-                ),
-            )
-            return
-        }
-
-        pendingKeePassTransfersMutex.withLock {
-            val transfer = pendingKeePassTransfers[incomingChannel.requestId]
-                ?: PendingKeePassTransfer()
-            pendingKeePassTransfers[incomingChannel.requestId] = when (incomingChannel.kind) {
-                CompanionAuthIncomingChannel.Kind.Database -> transfer.withDatabaseFile(targetFile)
-                CompanionAuthIncomingChannel.Kind.Key -> transfer.withKeyFile(targetFile)
-            }
-        }
-        maybeImportKeePass(incomingChannel.requestId)
-    }
-
+    
     private suspend fun importBitwarden(
         requestId: String,
         payload: CompanionBitwardenPayload,
@@ -433,72 +328,7 @@ internal class CompanionAuthInitiatorAndroid(
         }
     }
 
-    private suspend fun maybeImportKeePass(
-        requestId: String,
-    ) {
-        val payload: CompanionKeePassPayload
-        val databaseFile: File
-        val keyFile: File?
-        pendingKeePassTransfersMutex.withLock {
-            val transfer = pendingKeePassTransfers[requestId]
-                ?: return
-            if (!transfer.canStartImport()) {
-                return
-            }
-
-            val updatedTransfer = transfer.markImportStarted()
-            pendingKeePassTransfers[requestId] = updatedTransfer
-            payload = updatedTransfer.payload
-                ?: return
-            databaseFile = updatedTransfer.databaseFile
-                ?: return
-            keyFile = updatedTransfer.keyFile
-        }
-
-        requestStore.dispatch(
-            requestId = requestId,
-            event = CompanionAuthRequestEvent.ImportStarted,
-        )
-
-        runCatchingNonFatal {
-            val managedDatabaseFile = withContext(Dispatchers.IO) {
-                stageManagedCompanionKeePassDatabase(
-                    filesDir = application.filesDir,
-                    requestId = requestId,
-                    sourceFile = databaseFile,
-                )
-            }
-            val importCompanionKeePassAccount =
-                resolveSessionImportUseCase<ImportCompanionKeePassAccountUseCase>()
-            importCompanionKeePassAccount(
-                ImportCompanionKeePassAccount.Params(
-                    payload = payload,
-                    databaseUri = managedDatabaseFile.toUri().toString(),
-                    keyUri = keyFile?.toUri()?.toString(),
-                ),
-            ).bind()
-        }.onSuccess {
-            deleteRequestArtifacts(requestId)
-            requestStore.dispatch(
-                requestId = requestId,
-                event = CompanionAuthRequestEvent.ImportSucceeded,
-            )
-        }.onFailure { error ->
-            recordException(error)
-            deleteManagedCompanionKeePassArtifacts(
-                filesDir = application.filesDir,
-                requestId = requestId,
-            )
-            deleteRequestArtifacts(requestId)
-            requestStore.dispatch(
-                requestId = requestId,
-                event = CompanionAuthRequestEvent.ImportFailed(
-                    message = error.message,
-                ),
-            )
-        }
-    }
-
+    
     private suspend fun handleIntegrityFailure(
         requestId: String,
     ) {
@@ -597,73 +427,6 @@ internal class CompanionAuthRequestStore {
     }
 }
 
-internal data class CompanionAuthIncomingChannel(
-    val requestId: String,
-    val kind: Kind,
-) {
-    enum class Kind {
-        Database,
-        Key,
-    }
-}
-
-internal fun parseCompanionAuthIncomingChannelPath(
-    path: String?,
-): CompanionAuthIncomingChannel? {
-    val parts = path
-        ?.trim('/')
-        ?.split('/')
-        ?: return null
-    if (parts.size != 4 || parts[0] != "companion-auth" || parts[1] != "channel") {
-        return null
-    }
-
-    val kind = when (parts[3]) {
-        "database" -> CompanionAuthIncomingChannel.Kind.Database
-        "key" -> CompanionAuthIncomingChannel.Kind.Key
-        else -> return null
-    }
-    val requestId = canonicalCompanionAuthRequestIdOrNull(parts[2])
-        ?: return null
-
-    return CompanionAuthIncomingChannel(
-        requestId = requestId,
-        kind = kind,
-    )
-}
-
-private data class PendingKeePassTransfer(
-    val payload: CompanionKeePassPayload? = null,
-    val databaseFile: File? = null,
-    val keyFile: File? = null,
-    val importStarted: Boolean = false,
-) {
-    fun withPayload(
-        payload: CompanionKeePassPayload,
-    ): PendingKeePassTransfer = copy(payload = payload)
-
-    fun withDatabaseFile(
-        databaseFile: File,
-    ): PendingKeePassTransfer = copy(databaseFile = databaseFile)
-
-    fun withKeyFile(
-        keyFile: File,
-    ): PendingKeePassTransfer = copy(keyFile = keyFile)
-
-    fun markImportStarted(): PendingKeePassTransfer = copy(importStarted = true)
-
-    fun canStartImport(): Boolean {
-        val payload = payload
-            ?: return false
-        if (databaseFile == null || importStarted) {
-            return false
-        }
-        if (payload.keyFileName != null && keyFile == null) {
-            return false
-        }
-        return true
-    }
-}
 
 private sealed interface CompanionAuthPhoneSelection {
     data object NoneAvailable : CompanionAuthPhoneSelection
@@ -751,12 +514,3 @@ internal fun isValidWatchResponseSession(
 private fun CompanionAuthResponse.isUnsupportedProtocolError(): Boolean =
     status == CompanionAuthStatus.ERROR &&
         error == CompanionAuthError.UNSUPPORTED_PROTOCOL
-
-internal fun canAcceptIncomingChannel(
-    session: CompanionAuthPendingSession,
-    nodeId: String,
-): Boolean = session.role == CompanionAuthPendingSession.Role.Initiator &&
-    !session.isExpired() &&
-    session.provider == CompanionAuthProvider.KEEPASS &&
-    session.expectedNodeId == nodeId &&
-    !session.remotePublicKeyBase64.isNullOrEmpty()

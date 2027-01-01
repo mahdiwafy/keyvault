@@ -91,7 +91,3 @@ internal fun requireVersityGw1(output: String) {
     }
 }
 
-fun pythonSetupMessage(python: String, requirementsFile: File): String =
-    "KDBX E2E tests require the pinned Python dependencies. Create a virtualenv and run:\n" +
-        "  $python -m pip install -r ${requirementsFile.absolutePath}\n" +
-        "Then select it with -PkdbxE2ePython=/path/to/venv/bin/python."

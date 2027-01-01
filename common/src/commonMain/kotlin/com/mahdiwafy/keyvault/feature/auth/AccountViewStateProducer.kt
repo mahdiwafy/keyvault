@@ -606,11 +606,6 @@ suspend fun RememberStateFlowScope.accountStateProducer(
                     onClick = { doReLogin(accountId, it.user.email, it.env.back(), it.sso) },
                 )
             }
-            SyncRecovery.RESTORE_DATABASE_ACCESS -> AccountViewState.Content.Data.PrimaryAction(
-                text = translate(recovery.actionTitle),
-                icon = Icons.Outlined.Folder,
-                onClick = ::restoreAccess,
-            )
         }
     }
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -803,14 +798,6 @@ suspend fun RememberStateFlowScope.accountStateProducer(
             getGravatarUrl = getGravatarUrl,
         ).toList()
         val subtitle = when (account?.type) {
-            AccountType.KEEPASS -> {
-                val version = profile?.serverVersion?.takeIf { it.isNotBlank() }
-                    ?.let { translate(Res.string.account_kdbx_version, it) }
-                val size = extra.storage.databaseSize
-                if (version != null && size != null) {
-                    translate(Res.string.account_storage_detail, version, size)
-                } else version ?: size
-            }
             AccountType.BITWARDEN -> profile?.email?.takeIf { it.isNotBlank() } ?: account.username
             else -> null
         }
@@ -838,17 +825,6 @@ suspend fun RememberStateFlowScope.accountStateProducer(
             section {
                 if (accountOrNull == null) {
                     return@section
-                }
-
-                val localKeePass = accountOrNull.type == AccountType.KEEPASS &&
-                        accountOrNull.localVaultUrl?.startsWith("content://") == true
-                if (localKeePass && SyncRecovery.RESTORE_DATABASE_ACCESS.isAvailable()) {
-                    this += FlatItemAction(
-                        id = "account.databaseAccess",
-                        icon = Icons.Outlined.Folder,
-                        title = Res.string.keepass_database_access.wrap(),
-                        onClick = ::restoreAccess,
-                    )
                 }
                 this += FlatItemAction(
                     id = "account.sync",
@@ -1417,7 +1393,6 @@ private fun buildItemsFlow(
 
     val serverVersion = profile?.serverVersion
     val versionRes = when (account?.type) {
-        AccountType.KEEPASS -> Res.string.database_version
         AccountType.BITWARDEN, null -> Res.string.server_version
         // A native account has no server and no database file.
         AccountType.NATIVE -> null

@@ -68,7 +68,7 @@ class CryptoDependencyPolicyPluginTest {
         root.resolve("settings.gradle").writeText(
             """
             rootProject.name = 'crypto-policy-test'
-            include ':util:foundation', ':util:kdbx', ':util:webauthn', ':common', ':androidApp', ':wearApp', ':desktopApp'
+            include ':util:foundation', ':util:webauthn', ':common', ':androidApp', ':wearApp', ':desktopApp'
             dependencyResolutionManagement {
                 repositories { maven { url = uri('repo') } }
             }
@@ -145,7 +145,6 @@ class CryptoDependencyPolicyPluginTest {
         const val bridge = "fixture:crypto-bridge:1.0"
         val owners = listOf(
             ":util:foundation",
-            ":util:kdbx",
             ":util:webauthn",
             ":common",
             ":androidApp",

@@ -25,9 +25,7 @@ const val URL_BROWSER_EXTENSION_EDGE =
 const val URL_BROWSER_EXTENSION_FIREFOX = "https://addons.mozilla.org/firefox/addon/keyvault@mahdiwafy.my.id/"
 
 const val PLACEHOLDER_URL_WEBDAV_COLLECTION = "https://example.com/keyvault-backups/"
-const val PLACEHOLDER_URL_WEBDAV_KEEPASS_DATABASE = "https://example.com/keyvault.kdbx"
 const val PLACEHOLDER_URL_S3_ENDPOINT = "https://s3.us-east-1.amazonaws.com"
 const val PLACEHOLDER_S3_REGION = "us-east-1"
 const val PLACEHOLDER_S3_BUCKET = "my-bucket"
 const val PLACEHOLDER_S3_PREFIX = "keyvault-backups/"
-const val PLACEHOLDER_S3_KEEPASS_KEY = "keyvault.kdbx"

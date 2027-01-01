@@ -14,10 +14,9 @@ internal val SyncRecovery.actionTitle: StringResource
         SyncRecovery.REVIEW -> Res.string.syncstatus_action_review
         SyncRecovery.RETRY -> Res.string.retry
         SyncRecovery.SIGN_IN -> Res.string.account_action_sign_in_title
-        SyncRecovery.RESTORE_DATABASE_ACCESS -> Res.string.keepass_restore_access
         SyncRecovery.REPLACE_CERTIFICATE -> Res.string.client_certificate_replace
         SyncRecovery.RECONNECT_DRIVE -> Res.string.syncstatus_action_reconnect_drive
-        SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> Res.string.keepass_credentials_update
+        SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> Res.string.syncstatus_action_update_database_credentials
         SyncRecovery.EDIT_WEBDAV -> Res.string.syncstatus_action_edit_webdav
         SyncRecovery.EDIT_S3 -> Res.string.syncstatus_action_edit_s3
     }
@@ -39,8 +38,6 @@ internal fun SyncRecovery.isAvailable(platform: Platform = CurrentPlatform): Boo
     -> !platform.hasWatch()
 
     SyncRecovery.RETRY, SyncRecovery.SIGN_IN -> true
-
-    SyncRecovery.RESTORE_DATABASE_ACCESS -> platform is Platform.Mobile.Android && !platform.hasWatch()
 }
 
 fun SyncRecovery.messageResource(cause: SyncFailureCause?): StringResource? = when (this) {

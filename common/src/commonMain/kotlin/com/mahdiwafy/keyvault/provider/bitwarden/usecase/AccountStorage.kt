@@ -73,14 +73,7 @@ internal suspend fun accountStorageUsage(
     val usage = combine(getCiphers(), sends, offline) { ciphers, sent, copies ->
         accountStorage(accountId, ciphers, sent, copies, includeLargest, type)
     }.distinctUntilChanged().flowOn(Dispatchers.Default)
-    if (type != AccountType.KEEPASS) return usage
-
-    val size = vault.metaQueries.getByAccountId(accountId)
-        .asFlow()
-        .mapToOneOrNull(Dispatchers.IO)
-        .map { (it?.data_?.providerData as? BitwardenMeta.ProviderData.KeePass)?.databaseSizeBytes }
-        .distinctUntilChanged()
-    return usage.combine(size) { storage, bytes -> storage.copy(databaseBytes = bytes) }
+    return usage
 }
 
 internal fun accountStorage(
@@ -95,12 +88,6 @@ internal fun accountStorage(
     val entries = ciphers.asSequence().filter { it.accountId == accountId && !it.service.deleted }
     when (type) {
         AccountType.NATIVE -> error("Native accounts use NativeStorageUsage")
-        AccountType.KEEPASS -> {
-            // References share a binary. Only attribute it to Trash when no live entry uses it.
-            val seen = mutableSetOf<String>()
-            entries.filter { it.deletedDate == null }.forEach { totals.add(it, seen) }
-            entries.filter { it.deletedDate != null }.forEach { totals.add(it, seen) }
-        }
         AccountType.BITWARDEN -> {
             entries.forEach { totals.add(it) }
             for (send in sends) {

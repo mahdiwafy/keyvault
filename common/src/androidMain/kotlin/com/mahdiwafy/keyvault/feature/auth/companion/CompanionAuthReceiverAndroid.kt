@@ -116,40 +116,6 @@ internal class CompanionAuthReceiverAndroid(
         security.deleteRequestArtifacts(requestId)
     }
 
-    suspend fun completeKeePassOnPhone(
-        requestId: String,
-        payload: CompanionKeePassPayload,
-        databaseUri: String,
-        keyUri: String?,
-    ) {
-        val session = requireReceiverSession(
-            requestId = requestId,
-            provider = CompanionAuthProvider.KEEPASS,
-        )
-        transport.openOutgoingChannelAndCopy(
-            nodeId = session.expectedNodeId,
-            path = CompanionAuthProtocol.keepassDatabaseChannelPath(requestId),
-            sourceUri = databaseUri,
-        )
-        keyUri?.let { uri ->
-            val keyBlob = security.encryptBlob(
-                session = session,
-                data = transport.readFromFile(uri),
-            )
-            transport.openOutgoingChannelAndWrite(
-                nodeId = session.expectedNodeId,
-                path = CompanionAuthProtocol.keepassKeyFileChannelPath(requestId),
-                payload = json.encodeToString(keyBlob).encodeToByteArray(),
-            )
-        }
-        sendEncryptedResponse(
-            session = session,
-            status = CompanionAuthStatus.SUCCESS,
-            payload = payload,
-        )
-        security.deleteRequestArtifacts(requestId)
-    }
-
     suspend fun onPeerRequestReceived(
         nodeId: String,
         request: CompanionAuthRequest,

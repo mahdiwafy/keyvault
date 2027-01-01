@@ -2,7 +2,7 @@ package com.mahdiwafy.keyvault.common.service.imports.impl.bitwarden
 
 import com.mahdiwafy.keyvault.common.io.runCatchingNonFatal
 import com.mahdiwafy.keyvault.common.model.DSecret
-import com.mahdiwafy.keyvault.common.model.KEEPASS_FILE_UPLOAD_MAX_BYTES
+import com.mahdiwafy.keyvault.common.model.FILE_UPLOAD_MAX_BYTES
 import com.mahdiwafy.keyvault.common.model.Password
 import com.mahdiwafy.keyvault.common.model.create.CreateRequest
 import com.mahdiwafy.keyvault.common.model.icon.EntryImage
@@ -367,7 +367,7 @@ internal class BitwardenJsonImporter(
             val size = attachment.size?.contentOrNull?.toLongOrNull()
             val planned = attachment.id
                 // The vault does not stage a file over the upload limit.
-                ?.takeIf { size == null || size <= KEEPASS_FILE_UPLOAD_MAX_BYTES }
+                ?.takeIf { size == null || size <= FILE_UPLOAD_MAX_BYTES }
                 ?.let { attachments.find(itemId = itemId, attachmentId = it) }
                 ?.let { ref ->
                     ImportPlan.Attachment(

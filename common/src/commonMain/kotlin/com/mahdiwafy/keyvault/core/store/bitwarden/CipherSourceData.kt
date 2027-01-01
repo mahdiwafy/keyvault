@@ -65,9 +65,6 @@ data class SourceProjection(
     val parameters: Map<String, String> = emptyMap(),
 )
 
-object CipherSourceProviderIds {
-    val KEEPASS = SourceProviderId("keepass")
-}
 
 object CipherSourceCanonicalPaths {
     const val LOGIN_TOTP = "login.totp"

@@ -103,7 +103,7 @@ class GoogleDrivePickerImpl(
             val file = client.updateFileProperties(
                 fileId = fileId,
                 appProperties = mapOf(
-                    GoogleDriveKeyVaultFiles.APP_PROPERTY to GoogleDriveKeyVaultFiles.APP_PROPERTY_KEEPASS,
+                    GoogleDriveKeyVaultFiles.APP_PROPERTY to GoogleDriveKeyVaultFiles.APP_PROPERTY_BACKUP,
                 ),
             )
             // KeyVault can not see the folder of a picked file.

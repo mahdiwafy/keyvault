@@ -1,6 +1,5 @@
 package com.mahdiwafy.keyvault.feature.home.vault.add.attachment
 
-import com.mahdiwafy.keyvault.common.model.KEEPASS_FILE_UPLOAD_MAX_BYTES
 import com.mahdiwafy.keyvault.common.model.ToastMessage
 import com.mahdiwafy.keyvault.feature.filepicker.FilePickerResult
 import com.mahdiwafy.keyvault.feature.filepicker.humanReadableByteCountSI
@@ -40,14 +39,7 @@ class VaultAttachmentSelectionTest {
         )
     }
 
-    @Test
-    fun `oversized keepass attachment shows error and is not added`() = runTest {
-        assertOversizedAttachmentRejected(
-            accountType = AccountType.KEEPASS,
-            size = KEEPASS_FILE_UPLOAD_MAX_BYTES + 1L,
-        )
-    }
-
+    
     @Test
     fun `a file accepted before choosing the account is checked against its final owner`() {
         val file = filePickerResult(NATIVE_FILE_MAX_BYTES + 1L).toVaultAttachmentSelectionResult(null)
@@ -115,7 +107,6 @@ class VaultAttachmentSelectionTest {
     ) {
         val expectedMaximumBytes = when (accountType) {
             AccountType.BITWARDEN -> BITWARDEN_FILE_UPLOAD_MAX_BYTES
-            AccountType.KEEPASS -> KEEPASS_FILE_UPLOAD_MAX_BYTES
             AccountType.NATIVE -> NATIVE_FILE_MAX_BYTES
         }
         val result = filePickerResult(size)

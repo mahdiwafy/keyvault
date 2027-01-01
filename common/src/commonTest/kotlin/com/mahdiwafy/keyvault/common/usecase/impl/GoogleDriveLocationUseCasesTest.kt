@@ -41,8 +41,8 @@ class GoogleDriveLocationUseCasesTest {
     private fun putDatabase(name: String, parentId: String) = drive.putFile(
         name = name,
         parentId = parentId,
-        mimeType = GoogleDriveKeyVaultFiles.MIME_TYPE_KEEPASS,
-        appProperties = mapOf(GoogleDriveKeyVaultFiles.APP_PROPERTY to GoogleDriveKeyVaultFiles.APP_PROPERTY_KEEPASS),
+        mimeType = GoogleDriveKeyVaultFiles.GoogleDrive.MIME_TYPE_FILE,
+        appProperties = mapOf(GoogleDriveKeyVaultFiles.APP_PROPERTY to GoogleDriveKeyVaultFiles.APP_PROPERTY_BACKUP),
     )
 
     @Test

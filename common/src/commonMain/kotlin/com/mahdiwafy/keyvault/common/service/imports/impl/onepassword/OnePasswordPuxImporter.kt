@@ -2,7 +2,7 @@ package com.mahdiwafy.keyvault.common.service.imports.impl.onepassword
 
 import com.mahdiwafy.keyvault.common.io.runCatchingNonFatal
 import com.mahdiwafy.keyvault.common.model.DSecret
-import com.mahdiwafy.keyvault.common.model.KEEPASS_FILE_UPLOAD_MAX_BYTES
+import com.mahdiwafy.keyvault.common.model.FILE_UPLOAD_MAX_BYTES
 import com.mahdiwafy.keyvault.common.model.Password
 import com.mahdiwafy.keyvault.common.model.create.CreateRequest
 import com.mahdiwafy.keyvault.common.service.crypto.SshKeyImportService
@@ -251,7 +251,7 @@ internal class OnePasswordPuxImporter(
         val documentId = file.documentId.orNullIfBlank()
         val ref = documentId
             ?.let(fileEntries::get)
-            ?.takeIf { (file.decryptedSize ?: 0) <= KEEPASS_FILE_UPLOAD_MAX_BYTES }
+            ?.takeIf { (file.decryptedSize ?: 0) <= FILE_UPLOAD_MAX_BYTES }
         if (documentId == null || ref == null) {
             return null
         }

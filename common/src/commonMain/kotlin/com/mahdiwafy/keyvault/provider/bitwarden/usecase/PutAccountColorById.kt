@@ -1,29 +1,17 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.usecase
 
-import com.mahdiwafy.keyvault.common.exception.KeePassDatabaseModifiedExternallyException
-import app.keemobile.kotpass.database.modifiers.modifyMeta
 import com.mahdiwafy.keyvault.common.io.IO
 import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.AccountId
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
-import com.mahdiwafy.keyvault.common.service.file.FileService
-import com.mahdiwafy.keyvault.common.service.googledrive.GoogleDriveClientFactory
-import com.mahdiwafy.keyvault.common.service.keepass.getKeePassDatabaseMetadata
-import com.mahdiwafy.keyvault.common.service.keepass.openKeePassDatabase
-import com.mahdiwafy.keyvault.common.service.keepass.saveKeePassDatabase
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
 import com.mahdiwafy.keyvault.common.service.text.Base64Service
-import com.mahdiwafy.keyvault.common.service.s3.S3ClientFactory
-import com.mahdiwafy.keyvault.common.service.staging.StagingSpoolFactory
-import com.mahdiwafy.keyvault.common.service.webdav.WebDavClientFactory
 import com.mahdiwafy.keyvault.common.usecase.PutAccountColorById
 import com.mahdiwafy.keyvault.common.model.ArgbColor
 import com.mahdiwafy.keyvault.common.util.toHex
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenProfile
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.avatarColor
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.api
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.avatar
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.AvatarRequestEntity
@@ -33,16 +21,12 @@ import com.mahdiwafy.keyvault.provider.bitwarden.usecase.util.withRefreshableAcc
 import com.mahdiwafy.keyvault.provider.bitwarden.transport.BitwardenHttpClientProvider
 import kotlinx.serialization.json.Json
 
-/**
- * @author Wafy
- */
 class PutAccountColorByIdImpl internal constructor(
     db: VaultDatabaseManager,
     logRepository: LogRepository,
     tokenRepository: ServiceTokenRepository,
     profileRepository: BitwardenProfileRepository,
     putBitwardenAccountColorById: PutBitwardenAccountColorByIdImpl,
-    putKeePassAccountColorById: PutKeePassAccountColorById,
 ) : PutAccountColorById {
     companion object {
         private const val TAG = "PutAccountColor"
@@ -56,13 +40,6 @@ class PutAccountColorByIdImpl internal constructor(
         changeLogSubject = "account color",
         putBitwarden = { color, token, profile ->
             putBitwardenAccountColorById(
-                color = color,
-                token = token,
-                profile = profile,
-            )
-        },
-        putKeePass = { color, token, profile ->
-            putKeePassAccountColorById(
                 color = color,
                 token = token,
                 profile = profile,
@@ -114,89 +91,6 @@ internal class PutBitwardenAccountColorByIdImpl(
 
         // TODO: Instead of using cached profile model, use the one returned
         //  from the avatar update call.
-        db.updateProfileField(profile) { BitwardenProfile.avatarColor.set(it, colorHexString) }
-    }
-}
-
-internal interface PutKeePassAccountColorById {
-    operator fun invoke(
-        color: ArgbColor,
-        token: KeePassToken,
-        profile: BitwardenProfile,
-    ): IO<Unit>
-}
-
-internal class PutKeePassAccountColorByIdImpl(
-    private val db: VaultDatabaseManager,
-    private val base64Service: Base64Service,
-    private val fileService: FileService,
-    private val webDavClientFactory: WebDavClientFactory,
-    private val s3ClientFactory: S3ClientFactory,
-    private val googleDriveClientFactory: GoogleDriveClientFactory,
-    private val stagingSpoolFactory: StagingSpoolFactory,
-) : PutKeePassAccountColorById {
-    override operator fun invoke(
-        color: ArgbColor,
-        token: KeePassToken,
-        profile: BitwardenProfile,
-    ): IO<Unit> = ioEffect {
-        val colorHexString = color.toHex()
-
-        val metadataBefore = getKeePassDatabaseMetadata(
-            fileService = fileService,
-            token = token,
-            webDavClientFactory = webDavClientFactory,
-            s3ClientFactory = s3ClientFactory,
-            googleDriveClientFactory = googleDriveClientFactory,
-        )
-        val curDatabase = openKeePassDatabase(
-            token = token,
-            fileService = fileService,
-            base64Service = base64Service,
-            webDavClientFactory = webDavClientFactory,
-            s3ClientFactory = s3ClientFactory,
-            googleDriveClientFactory = googleDriveClientFactory,
-        )
-        check(db.get().bind().recognizesDatabase(token, curDatabase)) {
-            "Cannot verify KeePass database identity."
-        }
-        val newDatabase = curDatabase.modifyMeta {
-            copy(
-                color = colorHexString,
-            )
-        }
-        val metadataAfter = getKeePassDatabaseMetadata(
-            fileService = fileService,
-            token = token,
-            webDavClientFactory = webDavClientFactory,
-            s3ClientFactory = s3ClientFactory,
-            googleDriveClientFactory = googleDriveClientFactory,
-        ).takeIf { candidate ->
-            metadataBefore != null &&
-                    candidate != null &&
-                    metadataBefore.isComparableWith(candidate)
-        }
-        if (
-            metadataBefore != null &&
-            metadataAfter != null &&
-            metadataBefore.differsFrom(metadataAfter)
-        ) {
-            throw KeePassDatabaseModifiedExternallyException(
-                "KeePass database was modified externally while changing account color.",
-            )
-        }
-        saveKeePassDatabase(
-            fileService = fileService,
-            token = token,
-            database = newDatabase,
-            base64Service = base64Service,
-            webDavClientFactory = webDavClientFactory,
-            s3ClientFactory = s3ClientFactory,
-            googleDriveClientFactory = googleDriveClientFactory,
-            expectedMetadata = metadataAfter,
-            stagingSpoolFactory = stagingSpoolFactory,
-        )
-
         db.updateProfileField(profile) { BitwardenProfile.avatarColor.set(it, colorHexString) }
     }
 }

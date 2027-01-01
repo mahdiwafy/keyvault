@@ -223,7 +223,7 @@ class GoogleDriveSettingsStateProducerTest {
             name = "work.kdbx",
             parentId = folder.id,
             appProperties = mapOf(
-                GoogleDriveKeyVaultFiles.APP_PROPERTY to GoogleDriveKeyVaultFiles.APP_PROPERTY_KEEPASS,
+                GoogleDriveKeyVaultFiles.APP_PROPERTY to GoogleDriveKeyVaultFiles.APP_PROPERTY_BACKUP,
             ),
         )
         val fixture = fixture(

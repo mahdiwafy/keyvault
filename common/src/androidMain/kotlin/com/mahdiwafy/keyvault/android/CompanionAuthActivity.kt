@@ -119,14 +119,6 @@ class CompanionAuthActivity : BaseActivity() {
                         onRequestCompleted(request)
                     }
                 }
-
-                CompanionAuthProvider.KEEPASS -> {
-                    registerRouteResultReceiver(
-                        CompanionKeePassLoginRoute(request),
-                    ) {
-                        onRequestCompleted(request)
-                    }
-                }
             }
         }
         ExtensionScaffold(

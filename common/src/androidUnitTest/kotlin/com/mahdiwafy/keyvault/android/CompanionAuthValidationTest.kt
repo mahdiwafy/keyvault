@@ -13,7 +13,6 @@ import com.mahdiwafy.keyvault.feature.auth.companion.canAcceptIncomingChannel
 import com.mahdiwafy.keyvault.feature.auth.companion.canReuseReceiverSession
 import com.mahdiwafy.keyvault.feature.auth.companion.isCompanionAuthResponsePayloadWithinLimits
 import com.mahdiwafy.keyvault.feature.auth.companion.isValidWatchResponseSession
-import com.mahdiwafy.keyvault.feature.auth.companion.parseCompanionAuthIncomingChannelPath
 import com.mahdiwafy.keyvault.feature.auth.companion.resolveCompanionPhoneNodeId
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -100,62 +99,7 @@ class CompanionAuthValidationTest {
         )
     }
 
-    @Test
-    fun `incoming keepass channels require keepass initiator session remote key and expected node`() {
-        assertTrue(
-            canAcceptIncomingChannel(
-                session = initiatorSession(
-                    provider = CompanionAuthProvider.KEEPASS,
-                    remotePublicKeyBase64 = "phone-public-key",
-                ),
-                nodeId = "phone-node",
-            ),
-        )
-        assertFalse(
-            canAcceptIncomingChannel(
-                session = initiatorSession(
-                    provider = CompanionAuthProvider.BITWARDEN,
-                    remotePublicKeyBase64 = "phone-public-key",
-                ),
-                nodeId = "phone-node",
-            ),
-        )
-        assertFalse(
-            canAcceptIncomingChannel(
-                session = initiatorSession(
-                    provider = CompanionAuthProvider.KEEPASS,
-                    remotePublicKeyBase64 = null,
-                ),
-                nodeId = "phone-node",
-            ),
-        )
-        assertFalse(
-            canAcceptIncomingChannel(
-                session = initiatorSession(
-                    provider = CompanionAuthProvider.KEEPASS,
-                    remotePublicKeyBase64 = "phone-public-key",
-                ),
-                nodeId = "rogue-node",
-            ),
-        )
-        val session = initiatorSession(
-            provider = CompanionAuthProvider.KEEPASS,
-            remotePublicKeyBase64 = "phone-public-key",
-        )
-        assertFalse(
-            canAcceptIncomingChannel(
-                session = session.copy(role = CompanionAuthPendingSession.Role.Receiver),
-                nodeId = "phone-node",
-            ),
-        )
-        assertFalse(
-            canAcceptIncomingChannel(
-                session = session.copy(createdAtEpochMillis = 0L),
-                nodeId = "phone-node",
-            ),
-        )
-    }
-
+    
     @Test
     fun `reachable phone selection respects explicit selection and auto-selects a single device`() {
         assertEquals(
@@ -240,13 +184,6 @@ class CompanionAuthValidationTest {
                 session = session,
                 nodeId = "watch-node",
                 request = request.copy(watchPublicKey = "rogue-public-key"),
-            ),
-        )
-        assertFalse(
-            canReuseReceiverSession(
-                session = session,
-                nodeId = "watch-node",
-                request = request.copy(provider = CompanionAuthProvider.KEEPASS),
             ),
         )
         assertFalse(

@@ -17,7 +17,6 @@ import javax.inject.Inject
 enum class E2eToolchain {
     GPG,
     SSH,
-    PYKEEPASS,
     WEBDAV,
     VERSITYGW,
     DOCKER,
@@ -114,12 +113,6 @@ abstract class VerifyE2eEnvironmentTask : DefaultTask() {
                     requirement = "SSH E2E test requires 'cargo' on PATH",
                 )
             }
-            E2eToolchain.PYKEEPASS -> runner.requireRuns(
-                command = listOf(pythonExecutable.get(), pythonDriver.get().asFile.absolutePath, "doctor"),
-                timeout = Duration.ofSeconds(30),
-                requirement = "KDBX E2E tests require a working pykeepass runtime",
-                setupHint = pythonSetupHint.get(),
-            )
             E2eToolchain.WEBDAV -> {
                 val output = runner.requireRuns(
                     command = listOf("webdav", "version"),

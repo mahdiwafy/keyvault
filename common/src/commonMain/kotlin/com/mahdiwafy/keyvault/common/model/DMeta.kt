@@ -16,8 +16,8 @@ data class DMeta(
             SyncRecovery.SIGN_IN, SyncRecovery.REPLACE_CERTIFICATE ->
                 type == AccountType.BITWARDEN
             SyncRecovery.RECONNECT_DRIVE, SyncRecovery.UPDATE_DATABASE_CREDENTIALS,
-            SyncRecovery.EDIT_WEBDAV, SyncRecovery.EDIT_S3,
-            SyncRecovery.RESTORE_DATABASE_ACCESS -> type == AccountType.KEEPASS
+            SyncRecovery.EDIT_WEBDAV, SyncRecovery.EDIT_S3 ->
+                type == AccountType.NATIVE
             else -> true
         }
         return if (compatible) this else copy(

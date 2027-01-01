@@ -18,7 +18,6 @@ private val forbiddenSshGroups = setOf(
 
 private val policyProjectPaths = listOf(
     ":util:foundation",
-    ":util:kdbx",
     ":util:webauthn",
     ":common",
     ":androidApp",
