@@ -3,7 +3,6 @@ package com.mahdiwafy.keyvault
 import com.mahdiwafy.keyvault.nativebundle.NativeBundleProbe
 import com.mahdiwafy.keyvault.nativebundle.nativeProbe
 import com.mahdiwafy.keyvault.util.io.LocalPath
-import com.mahdiwafy.keyvault.util.webrtc.WebRtcRuntime
 import com.mahdiwafy.keyvault.util.zip.ZipConfig
 import com.mahdiwafy.keyvault.util.zip.ZipEntry
 import com.mahdiwafy.keyvault.util.zip.ZipReader
@@ -29,8 +28,6 @@ class NativeBundleSmokeTest {
         SystemFileSystem.createDirectories(directory)
         try {
             NativeBundleProbe.run(LocalPath(directory.toString()))
-            // Also keeps keyvault_webrtc_abi_version in the linked binary.
-            nativeProbe("webrtc") { WebRtcRuntime.ensureAvailable() }
             nativeProbe("zip") {
                 val payload = "native zip probe".encodeToByteArray()
                 val archive = Buffer()

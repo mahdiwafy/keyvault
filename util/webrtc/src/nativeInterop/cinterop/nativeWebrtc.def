@@ -1,3 +1,0 @@
-headers = keyvault_webrtc.h
-headerFilter = keyvault_webrtc.h
-staticLibraries = libkeyvault_webrtc_c.a

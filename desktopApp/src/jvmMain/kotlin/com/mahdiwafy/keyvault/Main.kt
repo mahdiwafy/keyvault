@@ -34,7 +34,6 @@ import androidx.compose.ui.window.application
 import coil3.SingletonImageLoader
 import com.mahdiwafy.keyvault.jna.disableLinuxProcessDumps
 import com.mahdiwafy.keyvault.jna.excludeWindowsHeapFromErrorReports
-import com.mahdiwafy.keyvault.feature.p2pwebrtc.WebRtcTransportFactory
 import com.mahdiwafy.keyvault.platform.isPortable
 import com.mahdiwafy.keyvault.provider.keyvault.transport.KeyVaultTransportFactory
 import com.mahdiwafy.keyvault.common.AppWorker
@@ -305,7 +304,7 @@ private class DesktopApplicationModule {
         } bind GlobalShortcutController::class
         single<PutGlobalShortcutImpl>() bind PutGlobalShortcut::class
         // Linked devices sync over WebRTC, falling back to the relay.
-        single<KeyVaultTransportFactory> { KeyVaultTransportFactory.preferring(WebRtcTransportFactory()) }
+        single<KeyVaultTransportFactory> { KeyVaultTransportFactory.RelayOnly }
         single<KeychainRepository> { KeychainRepositoryNative() }
         single<AutotypeService> { AutotypeServiceNative(get()) }
         single<NotificationRepository> { NotificationRepositoryNative(get()) }

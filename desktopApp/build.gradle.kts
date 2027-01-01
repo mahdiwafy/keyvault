@@ -50,8 +50,6 @@ kotlin {
                 implementation(libs.squareup.okhttp)
                 implementation(project(":util:crypto"))
                 implementation(project(":util:instance"))
-                implementation(project(":util:webrtc"))
-                implementation(project(":feature:p2p-webrtc"))
                 implementation(project(":util:launch-at-login"))
                 implementation(project(":standard:presentation"))
                 implementation(project(":util:windows-passkeys"))
@@ -107,8 +105,6 @@ val bundledAppResources = bundledAppResourcesFrom(
         ":util:io",
         ":util:zxcvbn",
         ":util:age",
-        // Device-to-device sync.
-        ":util:webrtc",
     ).toTypedArray(),
 )
 

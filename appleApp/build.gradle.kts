@@ -40,9 +40,6 @@ kotlin {
                 implementation(libs.koin.core)
                 implementation(project(":common"))
                 implementation(project(":standard:presentation"))
-                // Device-to-device sync over WebRTC; `common` stays without it for Wear OS.
-                implementation(project(":util:webrtc"))
-                implementation(project(":feature:p2p-webrtc"))
                 implementation(libs.jetbrains.compose.runtime)
                 implementation(libs.jetbrains.compose.components.resources)
                 implementation(libs.kotlinx.coroutines.core)
