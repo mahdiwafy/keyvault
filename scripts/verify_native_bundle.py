@@ -55,7 +55,6 @@ class NativeModule:
 
 # These are reviewed ABI contracts, not symbols inferred from the artifact being
 # checked. ZIP is native on Apple only; instance and agent IPC are desktop/macOS only;
-# WebRTC is everywhere except Wear OS.
 MODULES = {
     "windows_passkeys": NativeModule("windows_passkeys", "com_mahdiwafy_keyvault_util_windowspasskeys_NativeWindowsPasskeys",
                                       ("abiVersion", "create", "execute", "cancel", "close"), ()),
@@ -101,27 +100,17 @@ MODULES = {
         "abi_version", "last_error", "clear_error", "listen", "endpoint", "accept", "close_listener",
         "peer_pid", "read", "write", "await_input", "close",
     )),
-    "webrtc": NativeModule("webrtc", "com_mahdiwafy_keyvault_util_webrtc_NativeWebrtcJni", (
-        "abiVersion", "runtimeNew", "runtimeShutdown", "peerNew", "peerCreateOffer", "peerCreateAnswer",
-        "peerSetRemote", "peerAddIceCandidate", "peerCreateChannel", "channelSend", "channelBufferedAmount",
-        "peerNextEvent", "peerClose",
-    ), (
-        "abi_version", "runtime_new", "runtime_shutdown", "peer_new", "peer_create_offer", "peer_create_answer",
-        "peer_set_remote", "peer_add_ice_candidate", "peer_create_channel", "channel_send", "channel_buffered_amount",
-        "peer_next_event", "peer_close",
-    )),
 }
-DESKTOP_MODULES = ("crypto", "io", "age", "zxcvbn", "webrtc", "instance", "launch_at_login", "network_cost", "yubikey", "fido2", "agent_ipc")
+DESKTOP_MODULES = ("crypto", "io", "age", "zxcvbn", "instance", "launch_at_login", "network_cost", "yubikey", "fido2", "agent_ipc")
 # The passkey provider exists only on Windows; other desktop packages do not bundle it.
 WINDOWS_DESKTOP_MODULES = DESKTOP_MODULES + ("windows_passkeys",)
 # The executables that desktop packages bundle next to the libraries, without
 # the `.exe` of Windows.
 DESKTOP_HELPERS = ("keyvault-ssh-agent", "keyvault-gpg-agent", "keyvault-cli-agent", "keyvault", "keyvault-browser-host")
-ANDROID_MODULES = ("crypto", "io", "age", "zxcvbn", "webrtc")
-# Wear does not ship WebRTC, so Wear packages must not bundle WebRTC.
+ANDROID_MODULES = ("crypto", "io", "age", "zxcvbn")
 WEAR_MODULES = ("crypto", "io", "age", "zxcvbn")
-WEAR_FORBIDDEN_MODULES = ("webrtc",)
-APPLE_APP_MODULES = ("crypto", "io", "age", "zxcvbn", "zip", "webrtc")
+WEAR_FORBIDDEN_MODULES = ()
+APPLE_APP_MODULES = ("crypto", "io", "age", "zxcvbn", "zip")
 BRIDGE_EXPORTS = frozenset((
     "autoTypeCaptureTarget", "autoTypePermission", "autoTypeLogin",
     "getSystemAccentColor", "biometricsIsSupported", "biometricsVerify",
