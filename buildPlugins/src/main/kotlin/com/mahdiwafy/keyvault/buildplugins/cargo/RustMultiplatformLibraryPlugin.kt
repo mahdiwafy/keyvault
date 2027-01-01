@@ -233,10 +233,26 @@ open class RustMultiplatformLibraryPlugin : Plugin<Project> {
         val androidAbi: String,
     )
 
-    private fun androidNativeTargets(): List<AndroidNativeTarget> = listOf(
-        AndroidNativeTarget("aarch64-linux-android", "arm64-v8a"),
-        AndroidNativeTarget("armv7-linux-androideabi", "armeabi-v7a"),
-        AndroidNativeTarget("i686-linux-android", "x86"),
-        AndroidNativeTarget("x86_64-linux-android", "x86_64"),
-    )
+    private fun Project.androidNativeTargets(): List<AndroidNativeTarget> {
+        val all = listOf(
+            AndroidNativeTarget("aarch64-linux-android", "arm64-v8a"),
+            AndroidNativeTarget("armv7-linux-androideabi", "armeabi-v7a"),
+            AndroidNativeTarget("i686-linux-android", "x86"),
+            AndroidNativeTarget("x86_64-linux-android", "x86_64"),
+        )
+        // -Pkeyvault.androidAbis=arm64-v8a restricts the Rust builds to the
+        // requested ABIs (daily fast-build); unset builds every ABI, as
+        // Release publishes. Must stay in sync with the abiFilters that
+        // androidApp applies from the same property.
+        val requested = providers.gradleProperty("keyvault.androidAbis").orNull
+            ?.split(",")?.map(String::trim)?.filter(String::isNotEmpty)
+            ?.toSet()
+            ?: return all
+        val selected = all.filter { it.androidAbi in requested }
+        require(selected.isNotEmpty()) {
+            "keyvault.androidAbis=" + requested + " matches no supported Android ABI " +
+                all.map(AndroidNativeTarget::androidAbi)
+        }
+        return selected
+    }
 }

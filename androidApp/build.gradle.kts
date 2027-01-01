@@ -41,6 +41,13 @@ android {
     // ~/.gradle/gradle.properties, or as ORG_GRADLE_PROJECT_ variables in CI.
     defaultConfig {
         buildConfigField("String", "GOOGLE_DRIVE_CLIENT_ID", googleDriveProperty("googleDriveAndroidClientId"))
+        // Daily iteration builds may restrict ABIs, e.g.
+        // -Pkeyvault.androidAbis=arm64-v8a (fast-build). Unset = universal
+        // APK, which is what Release publishes.
+        providers.gradleProperty("keyvault.androidAbis").orNull
+            ?.split(",")?.map(String::trim)?.filter(String::isNotEmpty)
+            ?.takeIf(List<String>::isNotEmpty)
+            ?.let { abis -> ndk { abiFilters.addAll(abis) } }
     }
 
     buildTypes {

@@ -1,6 +1,8 @@
 name: Fast build
 
-# Iteration builds: same Android release APK and Windows MSIX as Release,
+# Iteration builds: same Android release signing and Windows MSIX as Release,
+# but the Android APK is arm64-v8a only (owner devices; ~29 MB smaller and
+# three fewer Rust target builds). Release still publishes the universal APK.
 # with Gradle caching, minus browser extension and publishing. Use this
 # for UI/Android/Windows iteration; Release stays for publish and
 # cross-platform verification. Artifacts are never published from here.
@@ -26,7 +28,7 @@ concurrency:
 
 jobs:
   android:
-    name: Android APK (none flavor, release)
+    name: Android APK (none flavor, release, arm64-v8a)
     if: inputs.platform == 'both' || inputs.platform == 'android'
     runs-on: ubuntu-latest
     steps:
@@ -41,7 +43,7 @@ jobs:
       - name: "Setup Rust toolchain"
         uses: ./.github/actions/setup_rust
         with:
-          targets: "aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android"
+          targets: "aarch64-linux-android"
       - uses: ./.github/actions/prefetch_native
         with:
           profile: android
@@ -63,9 +65,11 @@ jobs:
           ./gradlew
           :androidApp:assembleNoneRelease
           "-Pkeyvault.nativeCargo.cargoOffline=true"
+          "-Pkeyvault.androidAbis=arm64-v8a"
       - name: "Verify native bundle"
         run: >-
           python scripts/verify_native_bundle.py android
+          --expected-abi arm64-v8a
           androidApp/build/outputs/apk/none/release/androidApp-none-release.apk
       - name: "Upload APK artifact"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
