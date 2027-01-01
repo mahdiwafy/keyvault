@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.shareIn
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 
 /**
  * @author Wafy
@@ -56,6 +57,7 @@ class GetProfilesImpl(
                             accountHost = textResource(token.type.labelRes, context),
                         )
                     }
+                    is UnknownServiceToken -> null
                 }
             }
             .sorted()

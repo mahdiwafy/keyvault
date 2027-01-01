@@ -6,6 +6,7 @@ import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.FileLocation
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 import com.mahdiwafy.keyvault.feature.home.settings.accounts.model.AccountType
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.buildHost
 import com.mahdiwafy.keyvault.provider.bitwarden.api.builder.buildWebVaultUrl
@@ -23,6 +24,7 @@ fun ServiceToken.toDomain(
 ): DAccount? = when (this) {
     is BitwardenToken -> toDomain()
     is NativeAccountToken -> toDomain(host = nativeHost(type))
+    is UnknownServiceToken -> null
 }
 
 fun BitwardenToken.toDomain(): DAccount {

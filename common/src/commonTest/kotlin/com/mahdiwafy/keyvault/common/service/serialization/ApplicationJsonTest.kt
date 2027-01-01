@@ -4,8 +4,7 @@ import com.mahdiwafy.keyvault.common.service.gpmprivapps.PrivilegedAppListEntity
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenCipher
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenMeta
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenToken
-import com.mahdiwafy.keyvault.core.store.bitwarden.FileLocation
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.core.store.bitwarden.ServiceToken
 import kotlinx.serialization.encodeToString
@@ -61,37 +60,11 @@ class ApplicationJsonTest {
     }
 
     @Test
-    fun `sync metadata accepts legacy records and round trips KeePass data`() {
+    fun `sync metadata accepts legacy records`() {
         val legacy = json.decodeFromString<BitwardenMeta>(
             """{"accountId":"legacy","lastSyncResult":{"type":"success"}}""",
         )
         assertEquals(BitwardenMeta(accountId = "legacy", lastSyncResult = BitwardenMeta.LastSyncResult.Success), legacy)
-    }
-
-    @Test
-    fun `KeePass accounts retain their type and legacy location migration`() {
-        val account: ServiceToken = KeePassToken(
-            id = "keepass",
-            key = KeePassToken.Key(passwordBase64 = "password"),
-            files = KeePassToken.Files(databaseUri = "file:///vault.kdbx"),
-        )
-        assertEquals(account, json.decodeFromString<ServiceToken>(json.encodeToString(account)))
-
-        // Stored before the `database` field existed.
-        val legacy = json.decodeFromString<ServiceToken>(
-            """{
-                "__type":"keepass",
-                "id":"legacy",
-                "key":{"passwordBase64":"password"},
-                "files":{"databaseUri":"file:///dir/vault.kdbx"}
-            }""",
-        )
-        assertIs<KeePassToken>(legacy)
-        val database = KeePassToken.Database(
-            fileName = "vault.kdbx",
-            location = FileLocation.Local(uri = "file:///dir/vault.kdbx", displayName = "vault.kdbx"),
-        )
-        assertEquals(database, legacy.database)
     }
 
     @Test
@@ -108,17 +81,18 @@ class ApplicationJsonTest {
         assertIs<BitwardenToken>(bitwarden)
         assertEquals("bitwarden", bitwarden.id)
 
-        val keePass = json.decodeFromString<ServiceToken>(
+        // An account of a removed provider decodes as unknown, so it
+        // can be skipped instead of crashing the vault load.
+        val legacy = json.decodeFromString<ServiceToken>(
             """{
                 "__type":"keepass",
-                "id":"keepass",
+                "id":"legacy",
                 "key":{"passwordBase64":"password"},
-                "database":{"fileName":"vault.kdbx","location":{"__type":"local","uri":"file:///vault.kdbx","displayName":"vault.kdbx"}}
+                "files":{"databaseUri":"file:///vault.kdbx"}
             }""",
         )
-        assertIs<KeePassToken>(keePass)
-        assertEquals("keepass", keePass.id)
-        assertIs<FileLocation.Local>(keePass.database.location)
+        assertIs<UnknownServiceToken>(legacy)
+        assertEquals("legacy", legacy.id)
     }
 
     @Test

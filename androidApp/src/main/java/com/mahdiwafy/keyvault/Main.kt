@@ -31,7 +31,6 @@ import com.mahdiwafy.keyvault.android.util.ShortcutInfo
 import com.mahdiwafy.keyvault.android.worker.BackupWorker
 import com.mahdiwafy.keyvault.common.di.ImageLoadingModule
 import com.mahdiwafy.keyvault.common.service.googledrive.GoogleTokenSource
-import com.mahdiwafy.keyvault.feature.p2pwebrtc.WebRtcTransportFactory
 import com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsSystemIdentities
 import com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsSystemStore
 import com.mahdiwafy.keyvault.provider.bitwarden.transport.MutualTlsSystemStoreAndroid
@@ -136,7 +135,7 @@ private class PhoneApplicationModule(
         factory<PasskeyHybridRouteFactory> { AndroidPasskeyHybridRouteFactory }
         single { WorkerRegistry(get<AndroidCapabilityWorkers>().values + get<WatchtowerSyncer>()) }
         // Linked devices sync over WebRTC, falling back to the relay.
-        single<KeyVaultTransportFactory> { KeyVaultTransportFactory.preferring(WebRtcTransportFactory()) }
+        single<KeyVaultTransportFactory> { KeyVaultTransportFactory.RelayOnly }
         // A watch has no certificate chooser, so only the phone binds the store.
         single { MutualTlsSystemStoreAndroid(context = application()) } binds
             arrayOf(MutualTlsSystemStore::class, MutualTlsSystemIdentities::class)

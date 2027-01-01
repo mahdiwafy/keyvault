@@ -19,6 +19,20 @@ sealed interface ServiceToken {
 }
 
 /**
+ * A persisted account of a provider this build no longer supports
+ * (for example a KeePass account written by an older version). It is
+ * decoded only so the row can be skipped gracefully instead of
+ * crashing the vault load; it is never offered, synced or shown.
+ * Only the id is retained; the rest of the stored record is ignored
+ * on read and left untouched in the database.
+ */
+@Serializable
+@SerialName("unknown")
+data class UnknownServiceToken(
+    override val id: String = "",
+) : ServiceToken
+
+/**
  * Represents the authentication and configuration details
  * for a Bitwarden account.
  */

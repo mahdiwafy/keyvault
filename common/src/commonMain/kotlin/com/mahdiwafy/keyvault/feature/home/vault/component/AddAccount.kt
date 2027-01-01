@@ -26,7 +26,6 @@ import com.mahdiwafy.keyvault.feature.onboarding.OnboardingScreenContent
 import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.res.addaccount_promo_features
 import com.mahdiwafy.keyvault.res.addaccount_promo_title
-import com.mahdiwafy.keyvault.res.addaccount_vaults_sync_text
 import com.mahdiwafy.keyvault.ui.BetaBadge
 import com.mahdiwafy.keyvault.ui.MediumEmphasisAlpha
 import com.mahdiwafy.keyvault.ui.icons.ChevronIcon
@@ -54,7 +53,6 @@ fun AddAccountView(
         )
 
         val updatedOnClick by rememberUpdatedState(onClick)
-        // A gap between KeyVault's own vaults and the other providers.
         addableAccountOptions().groups().forEachIndexed { groupIndex, entries ->
             if (groupIndex > 0) {
                 Section(
@@ -70,9 +68,6 @@ fun AddAccountView(
                         )
                     }
                 }
-            }
-            if (entries.any { it.nativeType != null }) {
-                AddAccountVaultsNote()
             }
         }
         Spacer(
@@ -123,20 +118,6 @@ private fun AddAccountItem(
             onClick?.invoke(option)
         },
         enabled = onClick != null,
-    )
-}
-
-/** Under KeyVault's own vaults: how they sync. */
-@Composable
-private fun AddAccountVaultsNote() {
-    Text(
-        modifier = Modifier
-            .padding(horizontal = Dimens.textHorizontalPadding)
-            .padding(top = 8.dp),
-        text = stringResource(Res.string.addaccount_vaults_sync_text),
-        style = MaterialTheme.typography.bodySmall,
-        color = LocalContentColor.current
-            .combineAlpha(alpha = MediumEmphasisAlpha),
     )
 }
 

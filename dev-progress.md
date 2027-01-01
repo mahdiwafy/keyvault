@@ -334,3 +334,160 @@ verification, (4) native/relay stepwise removal, (5) Emergency Access.
   WebDAV/S3/remote-picker KeePass-mode helpers retained for backup
   locations). Final verification: fast-build run 53143409893
   (platform=android) success in 19m15s.
+
+## Phase 2 step 2 (partial): native account + relay removal, safe point (2027-01-01)
+
+Branch `kv2-native`, staged commits on top of `5f1c1d36`:
+
+- `de0fc194` Remove native relay and bw servers: `server/relay/` and
+  `server/bw/` deleted (84 files), relay dropped from the Cargo
+  workspace `exclude` list.
+- `20946355` Remove WebRTC P2P transport stack: `util/webrtc/`,
+  `feature/p2p-webrtc/`, `integration/p2pE2eTest/` deleted; settings,
+  Cargo workspace member + `webrtc` workspace dependency, Android/
+  Apple/Desktop Gradle deps and native-bundle smoke probes removed.
+  App roots now bind `KeyVaultTransportFactory.RelayOnly` (the same
+  binding Wear OS already used), so the remaining relay transport
+  still compiles against the same factory interface.
+- `d7097b56` Remove native vaults from add-account options:
+  `AddAccountOption` now has only `BITWARDEN` (private/shared vault
+  entries, `nativeType`, and the vaults-sync note under the list are
+  gone; `groups()` returns the single group). This also fixes
+  `AddAccountOptionsTest`, which still referenced the removed
+  KeePass option and did not compile.
+- `a239517f` Drop accounts of removed providers gracefully on load:
+  new `UnknownServiceToken` sentinel + `defaultDeserializer` in
+  `ApplicationJson`, so a persisted account whose discriminator is
+  not registered (e.g. `"keepass"` from before the KeePass removal,
+  and `"native"` once the native token is deleted) decodes as
+  unknown and is skipped (`TokenMapping` returns null, `GetAccounts`
+  already `mapNotNull`s, sync/notifications/settings are no-ops)
+  instead of throwing during the SQLDelight column decode and
+  crashing the vault load. Note: the previous KeePass removal
+  claimed this behaviour in a comment, but no default deserializer
+  was registered, so an old KeePass row would still have thrown;
+  that is fixed now and covered in `ApplicationJsonTest` (its
+  KeePass-token tests, which referenced the deleted `KeePassToken`
+  class, were replaced with the unknown-drop test).
+- `e8365739` Remove relay compose download endpoint:
+  `server/web/src/pages/relay/compose.yaml.ts` imported the deleted
+  `server/relay/docker-compose.yml`, so the web build would break.
+- `6978368b` Keep Vaultwarden E2E env with the Bitwarden E2E tests:
+  `server/bw/vaultwarden/vaultwarden.env` was the single source for
+  the Bitwarden E2E Testcontainers settings; it now lives at
+  `integration/bitwardenE2eTest/vaultwarden.env` and
+  `VaultwardenContainer` reads it from there. Bitwarden/Vaultwarden
+  E2E is core and must not lose its server settings.
+
+Diff vs `5f1c1d36` at this point: 168 files changed, 76 insertions,
+35,989 deletions.
+
+### Why stop here (safe point)
+
+The remaining native/relay code is not separable chunk-by-chunk
+without a compiler in the loop, and this VM cannot compile:
+Gradle 9.9.3 + JBR 21 were fetched with curl, but Java TCP from
+this VM is blocked by the sandbox egress policy (direct socket
+test returns the sandbox "other TCP connections" message; the
+proxy CONNECT response cannot be consumed by Java), so Gradle
+cannot resolve plugins/dependencies from Maven. No Android SDK,
+no cargo/rustc either. Local verification is therefore grep-based
+only (see below); CI must be the compile check, and a blind
+187-file cascade with no typechecker would very likely land a
+broken build. Everything above is self-contained or
+interface-preserving, so this is the last point that is safe
+without CI feedback between chunks.
+
+### Exact remainder (not yet deleted)
+
+Owned native/relay code still in tree:
+
+- `feature/native-account/` (421 files, incl. reference model/traces)
+  and `feature/p2p-sync/` (108 files); both are `api` deps of
+  `:common` in `common/build.gradle.kts`, and entries in
+  `settings.gradle`.
+- In `common`: `provider/nativeaccount/`, `provider/keyvault/`
+  (incl. `applink/`, `enroll/`, `session/`, `sync/`, `transport/`),
+  `feature/auth/nativeaccount/`, `feature/auth/keyvault/`,
+  `feature/applink/`, `feature/keyvaultsync/`, SQLDelight
+  `data/nativeaccount/` (21 `.sq`) and `data/keyvault/` (4 `.sq`),
+  `NativeAccountToken.kt`, `P2pMembership.kt`,
+  `di/ApplicationKeyVaultSyncModule.kt` — 717 files under
+  `common/src` match those paths.
+- 187 files outside those directories reference the owned packages
+  (`provider.nativeaccount|keyvault`, `feature.nativeaccount|p2psync`,
+  `feature.auth.nativeaccount|keyvault`, `feature.applink`,
+  `feature.keyvaultsync`, `NativeAccountToken`, `AccountType.NATIVE`),
+  biggest clusters: `provider/bitwarden/usecase` (26, native branches
+  in add/copy/remove cipher, import writer, sync, profiles),
+  `common/service/browser` (10, browser companion over relay
+  transport + Noise), `feature/auth` (7), `common/usecase/impl` (6),
+  `feature/sync` (5, `SyncStatusNativeAccounts`), vault screen (5,
+  phone/web share), `di` (4: `GlobalModuleCommon`,
+  `VaultOperationsModule`, `VaultSyncModule`, `VaultTransfersModule`),
+  plus Apple (`apple/applink`, `apple/auth`, keyvaultsync bridge +
+  Swift in `appleUi`), Wear (`WearApp` transport binding, auth),
+  desktop/Android app roots (transport factory binding),
+  `integration/bitwardenE2eTest` `KeyVaultSyncEngine*`, baseline
+  profiles (generated; regenerate), and tests mirroring all of the
+  above.
+- Product surfaces that ride on the relay and need an explicit
+  keep/drop call before deletion: AppLink linked-device settings
+  sync (`feature/applink`, `common/usecase/*AppLink*`,
+  `DAppLink`), browser-extension companion pairing over relay
+  (`common/service/browser`, `feature/browser-extension`,
+  `desktopBrowserHost`, `browserExtension/`, `browserShared/`),
+  phone/web item sharing (`feature/vault-sharing`,
+  `PhoneShare*`/`WebShare*`, `server/web/src/pages/receive/`),
+  Watchtower read-status sync (`WatchtowerSyncToken`). Email-alias
+  relays (`common/service/relays`, `feature/generator/emailrelay`)
+  are a different feature and were not touched, per instruction;
+  GPG navbar also untouched.
+- Landing/docs still describe native accounts and relay:
+  `server/web/src/pages/native-accounts.astro`, AccountComparison
+  "peers" card on the index, `content/docs/peer-to-peer/*`,
+  `self-host-relay.md`, `linked-devices.md`, protocol docs;
+  `docs/INDEX.md`/`FEATURES.md`/`ROADMAP.md`/`ARCHITECTURE.md`
+  relay rows; `Urls.kt` relay defaults; `.github/native-p2p-deny.toml`
+  + `scripts/classify_native_changes.py` path rules;
+  `buildPlugins` `VerifyE2eEnvironmentTask` P2P checks and
+  `WearDependencyCheckPlugin` `:util:webrtc` entry; `Cargo.lock`
+  still contains the webrtc crates (no cargo here to regenerate).
+- `AccountType.NATIVE` and the native branches in account
+  overview/settings/sync-status remain until the provider goes;
+  existing native accounts still load and sync over relay
+  forwarding only (WebRTC transport is gone, so peer connections
+  that required WebRTC now use relay forwarding).
+
+### Suggested next chunks (CI green between each)
+
+1. Detach UI/DI: remove AppLink/keyvaultsync/native-auth routes,
+   settings entries and `ApplicationKeyVaultSyncModule`
+   registration; decide browser-companion/share fate (keep local
+   transport by moving Noise/relay primitives, or delete with
+   relay).
+2. Delete `feature/auth/nativeaccount`, `feature/auth/keyvault`,
+   `feature/applink`, `feature/keyvaultsync` + their tests.
+3. Delete `provider/nativeaccount`, `provider/keyvault`,
+   `feature/native-account`, `feature/p2p-sync`, SQLDelight
+   native/keyvault tables (migration: drop tables; old native
+   account rows already decode as `UnknownServiceToken` once
+   `NativeAccountToken` and its serializer registration are
+   removed), `AccountType.NATIVE`, and simplify the 187 outside
+   references to Bitwarden-only.
+4. Docs/landing cleanup, baseline-profile regeneration,
+   `Cargo.lock` regeneration, deny-policy/classifier cleanup.
+
+### Local verification done
+
+- Grep: no remaining references to `:util:webrtc`,
+  `:feature:p2p-webrtc`, `:integration:p2pE2eTest`,
+  `WebRtcTransportFactory` or `util.webrtc` in Kotlin/Gradle
+  sources (only comments in `NativePeerConnector` and its test,
+  plus the deny-policy/classifier entries listed above).
+- Grep: `server/web` no longer imports anything under the deleted
+  `server/relay`/`server/bw` (only a docs link to the old README).
+- Compile: NOT verified locally — Gradle cannot download
+  plugins/dependencies from this VM (Java TCP blocked by sandbox
+  egress; see above), and there is no Android SDK or cargo.
+  Do not treat this as CI-green; run fast-build (android) next.

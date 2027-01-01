@@ -16,6 +16,8 @@ import com.mahdiwafy.keyvault.core.store.bitwarden.NativeAccountToken
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.BitwardenProfileRepository
 import com.mahdiwafy.keyvault.provider.bitwarden.repository.ServiceTokenRepository
 import kotlinx.coroutines.Dispatchers
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
+import com.mahdiwafy.keyvault.common.io.ioUnit
 
 /**
  * @author Wafy
@@ -73,6 +75,9 @@ internal class PutAccountSettingById<T>(
                 accountToken,
                 accountProfile,
             )
+
+            is UnknownServiceToken ->
+                ioUnit()
         }
             .measure { duration, _ ->
                 val msg = "Submitted the $changeLogSubject change to remote in $duration."

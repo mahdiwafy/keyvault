@@ -25,7 +25,6 @@ import com.mahdiwafy.keyvault.util.fido2.NativeFido2Client
 import com.mahdiwafy.keyvault.util.launchatlogin.LaunchAtLogin
 import com.mahdiwafy.keyvault.util.launchatlogin.LaunchAtLoginTarget
 import com.mahdiwafy.keyvault.util.io.LocalPath
-import com.mahdiwafy.keyvault.util.webrtc.WebRtcRuntime
 import com.mahdiwafy.keyvault.util.windowspasskeys.WindowsPasskeys
 import com.mahdiwafy.keyvault.windowsWerNoHeapRequested
 import okhttp3.OkHttpClient
@@ -63,8 +62,6 @@ internal fun runNativePackagedSmoke() {
         } finally {
             directory.toFile().deleteRecursively()
         }
-        // WebRTC is not a dependency of common, which Wear OS shares.
-        nativeProbe("webrtc") { WebRtcRuntime.ensureAvailable() }
         // Read-only bridge probe: never change the test machine's startup registration.
         nativeProbe("launchAtLogin") {
             val launcher = Path.of(checkNotNull(System.getProperty("jpackage.app-path")))
@@ -91,7 +88,7 @@ internal fun runNativePackagedSmoke() {
         nativeProbe("koin") { verifyPackagedKoinGraph() }
         nativeProbe("sshHelperIpc") { verifyPackagedSshHelperIpc() }
         val tls = nativeProbe("tls") { verifyPackagedDesktopTls() }
-        val success = "native packaged smoke passed: crypto=PASS io=PASS age=PASS zxcvbn=PASS webrtc=PASS " +
+        val success = "native packaged smoke passed: crypto=PASS io=PASS age=PASS zxcvbn=PASS " +
             "instance=PASS launchAtLogin=PASS windowsPasskeys=PASS fido2=PASS desktopBridge=PASS agentIpc=PASS " +
             "sshHelper=PASS " +
             "gpgHelper=PASS koin=PASS sshHelperIpc=PASS tls=PASS tlsRuntime=$tls"
@@ -105,7 +102,7 @@ internal fun runNativePackagedSmoke() {
 
 private fun rejectDevelopmentLibraries() {
     listOf(
-        "Crypto", "Io", "Age", "Zxcvbn", "Webrtc", "Instance", "LaunchAtLogin", "WindowsPasskeys", "Fido2", "AgentIpc",
+        "Crypto", "Io", "Age", "Zxcvbn", "Instance", "LaunchAtLogin", "WindowsPasskeys", "Fido2", "AgentIpc",
     ).forEach { module ->
         val property = "keyvault.native$module.libraryPath"
         check(System.getProperty(property).isNullOrBlank()) {

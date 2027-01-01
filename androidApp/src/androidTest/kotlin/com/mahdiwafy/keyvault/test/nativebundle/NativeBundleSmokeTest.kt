@@ -10,7 +10,6 @@ import com.mahdiwafy.keyvault.nativecrypto.NativeOpenPgpKeyKind
 import com.mahdiwafy.keyvault.nativecrypto.NativeOpenPgpKeyVersion
 import com.mahdiwafy.keyvault.nativecrypto.NativeOpenPgpVerificationStatus
 import com.mahdiwafy.keyvault.util.io.LocalPath
-import com.mahdiwafy.keyvault.util.webrtc.WebRtcRuntime
 import org.junit.Test
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -68,7 +67,5 @@ class NativeBundleSmokeTest {
         } finally {
             directory.toFile().deleteRecursively()
         }
-        // The phone app links WebRTC; common, which Wear OS shares, does not.
-        nativeProbe("webrtc") { WebRtcRuntime.ensureAvailable() }
     }
 }

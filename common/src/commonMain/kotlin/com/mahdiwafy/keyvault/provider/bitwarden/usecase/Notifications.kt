@@ -55,6 +55,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import kotlin.time.TimeSource
+import com.mahdiwafy.keyvault.core.store.bitwarden.UnknownServiceToken
 
 /**
  * @author Wafy
@@ -286,6 +287,7 @@ class NotificationsImpl internal constructor(
                     is BitwardenToken -> launchJob(account)
                     // A native account has no server to listen to.
                     is NativeAccountToken -> null
+                    is UnknownServiceToken -> null
                 }
             },
         )
@@ -322,4 +324,5 @@ class NotificationsImpl internal constructor(
 private fun ServiceToken.toConnectionKey(): ServiceToken = when (this) {
     is BitwardenToken -> copy(token = null)
     is NativeAccountToken -> this
+    is UnknownServiceToken -> this
 }
