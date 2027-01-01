@@ -12,20 +12,12 @@ data class WebDavSettingsRoute(
         val url: String = "",
         val username: String = "",
         val password: String = "",
-        val purpose: Purpose = Purpose.Collection,
-        val keePassMode: KeePassMode = KeePassMode.Open,
         /** Defer write probes until the repository has been confirmed. */
         val forBackupEnrollment: Boolean = false,
     )
 
     enum class Purpose {
         Collection,
-        KeePassDatabase,
-    }
-
-    enum class KeePassMode {
-        Open,
-        Create,
     }
 
     @Composable

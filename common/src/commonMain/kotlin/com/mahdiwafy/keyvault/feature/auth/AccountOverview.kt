@@ -71,7 +71,6 @@ internal fun accountOverview(
     val cardRows = overviewCards(type, actions)
     if (cardRows.isEmpty()) return AccountOverview(emptyList(), emptyList(), items)
 
-    val storage = actions[AccountItemIds.STORAGE]?.takeIf { type == AccountType.KEEPASS }
     val email = items.firstOrNull { it.id == AccountItemIds.EMAIL } as? VaultViewItem.Value
     val details = if (type == AccountType.NATIVE) {
         emptyList()
@@ -79,11 +78,10 @@ internal fun accountOverview(
         items.filter { it.id == AccountItemIds.ERROR || it.id == AccountItemIds.SYNC_TIMESTAMP }
     }
     val notices = overviewNotices(type, items)
-    val moved = (cardRows.flatten() + details + notices + listOfNotNull(email, storage))
+    val moved = (cardRows.flatten() + details + notices + listOfNotNull(email))
         .mapTo(mutableSetOf()) { it.id }
     if (AccountItemIds.STORAGE in moved) moved += AccountItemIds.SECTION_STORAGE
     if (AccountItemIds.NATIVE_STORAGE in moved) moved += AccountItemIds.SECTION_NATIVE_STORAGE
-    if (type == AccountType.KEEPASS) moved += AccountItemIds.VERSION_SERVER
     // Watchtower belongs to the same group as the remaining profile actions.
     moved += AccountItemIds.WATCHTOWER_SECTION
     moved += AccountItemIds.SECTION_NATIVE_DEVICES
@@ -96,7 +94,6 @@ internal fun accountOverview(
             item !is VaultViewItem.Section || (index < rows.lastIndex && rows[index + 1] !is VaultViewItem.Section)
         }.transformShapes(),
         email = email?.withShape(ShapeState.ALL),
-        storage = storage,
         details = details.transformShapes(),
     )
 }
@@ -120,8 +117,6 @@ private fun overviewCards(
                 add(listOfNotNull(actions[AccountItemIds.SENDS], actions[AccountItemIds.STORAGE]))
                 add(listOfNotNull(actions[AccountItemIds.ORGANIZATIONS], actions[AccountItemIds.COLLECTIONS]))
             }
-
-            AccountType.KEEPASS -> Unit
         }
     }.filter { it.isNotEmpty() }
 }

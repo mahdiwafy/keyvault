@@ -33,7 +33,7 @@ class GetAccountsImpl(
             val nativeHosts = NativeAccountToken.Type.entries
                 .associateWith { type -> textResource(type.labelRes, context) }
             list
-                .map { token -> token.toDomain(nativeHost = nativeHosts::getValue) }
+                .mapNotNull { token -> token.toDomain(nativeHost = nativeHosts::getValue) }
                 .sorted()
         }
         .flowOn(dispatcher)

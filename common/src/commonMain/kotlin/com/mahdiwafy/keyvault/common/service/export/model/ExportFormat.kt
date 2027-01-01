@@ -15,11 +15,4 @@ enum class ExportFormat(
     ZipAge(
         extension = "zip.age",
     ),
-
-    /**
-     * A KeePass database.
-     */
-    Kdbx(
-        extension = "kdbx",
-    ),
 }

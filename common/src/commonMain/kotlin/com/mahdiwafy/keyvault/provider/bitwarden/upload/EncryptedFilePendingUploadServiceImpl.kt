@@ -1,7 +1,7 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.upload
 
-import com.mahdiwafy.keyvault.common.model.KEEPASS_FILE_UPLOAD_MAX_BYTES
-import com.mahdiwafy.keyvault.common.model.KEEPASS_FILE_UPLOAD_TOO_LARGE_MESSAGE
+import com.mahdiwafy.keyvault.common.model.FILE_UPLOAD_MAX_BYTES
+import com.mahdiwafy.keyvault.common.model.FILE_UPLOAD_TOO_LARGE_MESSAGE
 import com.mahdiwafy.keyvault.common.service.crypto.FileEncryptionCodec
 import com.mahdiwafy.keyvault.common.service.crypto.encryptToPath
 import com.mahdiwafy.keyvault.common.service.file.FileService
@@ -141,8 +141,8 @@ internal class EncryptedFilePendingUploadServiceImpl(
         fileKey: ByteArray,
     ): ByteArray = withContext(Dispatchers.IO) {
         val expectedPlainSize = pendingUpload.plainSize
-        require(expectedPlainSize in 0L..KEEPASS_FILE_UPLOAD_MAX_BYTES) {
-            KEEPASS_FILE_UPLOAD_TOO_LARGE_MESSAGE
+        require(expectedPlainSize in 0L..FILE_UPLOAD_MAX_BYTES) {
+            FILE_UPLOAD_TOO_LARGE_MESSAGE
         }
         locations.resolve(pendingUpload.ref)
             .source()

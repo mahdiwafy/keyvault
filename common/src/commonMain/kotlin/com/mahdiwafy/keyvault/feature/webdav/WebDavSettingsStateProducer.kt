@@ -230,7 +230,7 @@ internal fun buildWebDavPickerArgs(
         )
     }
 
-    val pickerMode = webDavPickerMode(purpose, keePassMode)
+    val pickerMode = webDavPickerMode(purpose)
     val existingRoot = browseRootUrl?.let(::normalizeWebDavBrowseRootOrNull)
     return if (existingRoot != null) {
         buildWebDavPickerArgsFromExistingRoot(
@@ -265,18 +265,9 @@ private fun validateWebDavFormInput(
 
 private fun webDavPickerMode(
     purpose: WebDavSettingsRoute.Purpose,
-    keePassMode: WebDavSettingsRoute.KeePassMode,
 ): RemotePickerMode = when (purpose) {
     WebDavSettingsRoute.Purpose.Collection ->
         RemotePickerMode.SelectFolder
-
-    WebDavSettingsRoute.Purpose.KeePassDatabase -> when (keePassMode) {
-        WebDavSettingsRoute.KeePassMode.Open ->
-            RemotePickerMode.OpenKeePassDatabase
-
-        WebDavSettingsRoute.KeePassMode.Create ->
-            RemotePickerMode.CreateKeePassDatabase
-    }
 }
 
 private fun buildWebDavPickerArgsFromExistingRoot(
@@ -293,7 +284,6 @@ private fun buildWebDavPickerArgsFromExistingRoot(
     ) ?: return WebDavPickerArgsBuildResult.Failure(
         WebDavSettingsState.Error.InvalidUrl,
     )
-    val isKeePass = purpose == WebDavSettingsRoute.Purpose.KeePassDatabase
     return WebDavPickerArgsBuildResult.Success(
         rootUrl = rootUrl,
         args = WebDavPickerRoute.Args(
@@ -301,12 +291,7 @@ private fun buildWebDavPickerArgsFromExistingRoot(
             username = username.trim(),
             password = password,
             mode = pickerMode,
-            initialPath = if (isKeePass) {
-                relativePath.substringBeforeLast('/', missingDelimiterValue = "")
-            } else {
-                relativePath
-            },
-            initialFileName = if (isKeePass) {
+            initialPath = relativePath,
                 relativePath.substringAfterLast('/')
             } else {
                 ""

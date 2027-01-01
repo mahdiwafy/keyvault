@@ -13,9 +13,6 @@ import com.mahdiwafy.keyvault.provider.bitwarden.transport.describeFlow
 import com.mahdiwafy.keyvault.provider.bitwarden.ServerEnv
 import com.mahdiwafy.keyvault.provider.bitwarden.isCustom
 import com.mahdiwafy.keyvault.feature.auth.certificate.AccountClientCertificateRoute
-import com.mahdiwafy.keyvault.core.store.bitwarden.KeePassToken
-import com.mahdiwafy.keyvault.feature.auth.keepass.repairKeePassAction
-import com.mahdiwafy.keyvault.provider.bitwarden.usecase.RepairKeePassAccount
 import com.mahdiwafy.keyvault.feature.auth.certificate.ClientCertificateStatus
 import com.mahdiwafy.keyvault.feature.auth.certificate.status
 import com.mahdiwafy.keyvault.res.addaccount_mutual_tls_status_failed
@@ -572,9 +569,6 @@ suspend fun RememberStateFlowScope.accountStateProducer(
         .map { it?.data_ }
         .distinctUntilChanged()
         .shareInScreenScope()
-    fun restoreAccess() {
-        navigate(NavigationIntent.NavigateToRoute(KeePassAccessRoute(accountId)))
-    }
 
     val primaryActionFlow = combine(metaFlow.prepare(), tokenFlow) { meta, token ->
         val failure = meta?.lastSyncResult as? DMeta.LastSyncResult.Failure
@@ -596,8 +590,8 @@ suspend fun RememberStateFlowScope.accountStateProducer(
                     )
                 }
             SyncRecovery.EDIT_WEBDAV, SyncRecovery.EDIT_S3,
-            SyncRecovery.RECONNECT_DRIVE, SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> (token as? KeePassToken)?.let {
-                repairKeePassAction(recovery, it, repairKeePass, confirmationRouteFactory)
+            SyncRecovery.RECONNECT_DRIVE, SyncRecovery.UPDATE_DATABASE_CREDENTIALS -> (token as? NativeAccountToken)?.let {
+                // Native accounts handle these recovery types
             }
             SyncRecovery.SIGN_IN -> (token as? BitwardenToken)?.let {
                 AccountViewState.Content.Data.PrimaryAction(

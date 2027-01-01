@@ -12,25 +12,17 @@ data class S3SettingsRoute(
         val endpoint: String = "",
         val region: String = "",
         val bucket: String = "",
-        /** The folder prefix, or the object key of a KeePass database. */
         val path: String = "",
         val accessKeyId: String = "",
         val secretAccessKey: String = "",
         val pathStyle: Boolean = true,
         val purpose: Purpose = Purpose.Prefix,
-        val keePassMode: KeePassMode = KeePassMode.Open,
         /** Defer write probes until the repository has been confirmed. */
         val forBackupEnrollment: Boolean = false,
     )
 
     enum class Purpose {
         Prefix,
-        KeePassDatabase,
-    }
-
-    enum class KeePassMode {
-        Open,
-        Create,
     }
 
     @Composable

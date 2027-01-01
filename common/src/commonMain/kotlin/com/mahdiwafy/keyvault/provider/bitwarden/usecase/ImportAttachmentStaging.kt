@@ -1,7 +1,7 @@
 package com.mahdiwafy.keyvault.provider.bitwarden.usecase
 
 import com.mahdiwafy.keyvault.common.model.AccountId
-import com.mahdiwafy.keyvault.common.model.KEEPASS_FILE_UPLOAD_MAX_BYTES
+import com.mahdiwafy.keyvault.common.model.FILE_UPLOAD_MAX_BYTES
 import com.mahdiwafy.keyvault.common.model.create.CreateRequest
 import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
 import com.mahdiwafy.keyvault.common.service.imports.ImportAttachmentSource
@@ -38,7 +38,7 @@ internal class ImportAttachmentStaging(
     private val cryptoGenerator: CryptoGenerator,
     private val base64Service: Base64Service,
     /** The vault does not keep a larger file; a hostile archive could inflate one without end. */
-    private val maxAttachmentBytes: Long = KEEPASS_FILE_UPLOAD_MAX_BYTES,
+    private val maxAttachmentBytes: Long = FILE_UPLOAD_MAX_BYTES,
 ) {
     // Written from the several reads of a backup at once.
     private val stagedSink = MutableStateFlow(persistentListOf<PendingUploadFile>())

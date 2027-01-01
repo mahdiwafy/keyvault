@@ -21,9 +21,9 @@ import org.jetbrains.compose.resources.StringResource
  */
 fun ServiceToken.toDomain(
     nativeHost: (NativeAccountToken.Type) -> String,
-): DAccount = when (this) {
+): DAccount? = when (this) {
     is BitwardenToken -> toDomain()
-    is KeePassToken -> toDomain()
+    is KeePassToken -> null // KeePass accounts are no longer supported; return null to skip
     is NativeAccountToken -> toDomain(host = nativeHost(type))
 }
 
@@ -39,17 +39,6 @@ fun BitwardenToken.toDomain(): DAccount {
     )
 }
 
-fun KeePassToken.toDomain(): DAccount {
-    val host = getHostName()
-    return DAccount(
-        id = AccountId(id),
-        username = null,
-        host = host,
-        webVaultUrl = null,
-        localVaultUrl = (database.location as? FileLocation.Local)?.uri,
-        type = AccountType.KEEPASS,
-    )
-}
 
 /**
  * @param host what the account shows in place of a server: the

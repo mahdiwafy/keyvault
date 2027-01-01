@@ -53,17 +53,12 @@ class GetProfilesImpl(
                             accountHost = env.buildHost(),
                         )
                     }
-                    is KeePassToken -> {
-                        val host = token.getHostName()
-                        profile.toDomain(
-                            accountHost = host,
-                        )
-                    }
                     is NativeAccountToken -> {
                         profile.toDomain(
                             accountHost = textResource(token.type.labelRes, context),
                         )
                     }
+                    is KeePassToken -> null // KeePass accounts are no longer supported
                 }
             }
             .sorted()

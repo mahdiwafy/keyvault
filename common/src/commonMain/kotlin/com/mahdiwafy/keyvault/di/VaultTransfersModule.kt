@@ -18,18 +18,11 @@ import com.mahdiwafy.keyvault.common.service.backup.BackupConfigRepositoryImpl
 import com.mahdiwafy.keyvault.common.service.backup.BackupDiagnostics
 import com.mahdiwafy.keyvault.common.service.backup.BackupRunService
 import com.mahdiwafy.keyvault.common.service.backup.BackupRunner
-import com.mahdiwafy.keyvault.common.service.download.KeePassAttachmentSourceLoader
-import com.mahdiwafy.keyvault.common.service.download.KeePassAttachmentSourceLoaderImpl
 import com.mahdiwafy.keyvault.common.service.download.NativeAttachmentSourceLoader
 import com.mahdiwafy.keyvault.common.service.download.NativeAttachmentSourceLoaderImpl
-import com.mahdiwafy.keyvault.common.service.download.KeePassAttachmentSourceResolverImpl
 import com.mahdiwafy.keyvault.common.service.export.ExportVaultDataService
 import com.mahdiwafy.keyvault.common.service.export.ExportVaultDataServiceImpl
-import com.mahdiwafy.keyvault.common.service.export.KdbxExportService
-import com.mahdiwafy.keyvault.common.service.export.impl.KdbxExportServiceImpl
 import com.mahdiwafy.keyvault.common.service.file.FileService
-import com.mahdiwafy.keyvault.common.service.keepass.DefaultKeePassAttachmentStorageFactory
-import com.mahdiwafy.keyvault.common.service.keepass.KeePassAttachmentReader
 import com.mahdiwafy.keyvault.common.service.keyvalue.VaultSettingsKeyValueStore
 import com.mahdiwafy.keyvault.common.service.logging.LogRepository
 import com.mahdiwafy.keyvault.common.service.staging.StagingSpoolFactory
@@ -112,25 +105,6 @@ internal class VaultTransfersModule {
             }
 
             scoped<ExportVaultDataServiceImpl>() bind ExportVaultDataService::class
-
-            scoped<KdbxExportService> {
-                KdbxExportServiceImpl(
-                    vault = get(),
-                    cipherRepository = get(),
-                    getFolderTreeById = get(),
-                    cipherCodec = KeePassCipherCodec(
-                        cryptoGenerator = get(),
-                        base32Service = get(),
-                        base64Service = get(),
-                        fileService = get(),
-                        pendingUploadCoordinator = get(),
-                        getPasswordStrength = get(),
-                        json = get(),
-                        gpgKeyMetadataResolver = getOrNull(),
-                    ),
-                    stagingSpoolFactory = get(),
-                )
-            }
 
             scoped<BackupRunner> {
                 BackupRunner(
