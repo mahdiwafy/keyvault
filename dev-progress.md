@@ -625,3 +625,52 @@ Push dari VM (gh login mahdiwafy) berhasil: a69ab5a4.
   53.981.271 sebelum fase ini). Native/relay removal titik aman
   + PIN unlock + login with device terverifikasi compile CI.
   Siap test ke HP oleh parent.
+
+## Inline interaction flow (2027-01-01, keluhan user)
+
+Penyebab redirect penuh: activity eksternal (passkey get/create,
+password get, credential unlock, autofill fill/save/verify) memakai
+tema opaque full-screen dan ExtensionScaffold fillMaxSize, jadi
+unlock/save terasa membuka app KeyVault penuh. Save autofill membuka
+AppRoute (daftar vault); form save terisi baru muncul setelah user
+tap manual.
+
+Perbaikan:
+- Activity eksternal kini tema Theme.KeyVault.Dialog (translucent);
+  ExtensionScaffold menjadi bottom sheet (scrim + sheet 92% di bawah)
+  di atas app peminta. Unlock dirender gaya DIALOG (LocalAuthScreen),
+  bukan full-screen. Setelah unlock, request asal dilanjutkan
+  otomatis oleh activity yang sama (passkey assertion/creation,
+  autofill) tanpa tap ulang di app peminta — alur lanjutan otomatis
+  itu sudah ada di kode, yang berubah presentasinya.
+- Save autofill: VaultListScreen dalam AppMode.Save langsung
+  menavigasi ke form Add terisi (username/password/URL dari save
+  request), satu tap Save; edit hanya bila user mengubah field.
+- Autentikasi sekali per sesi: tidak diubah keamanannya; sesi unlock
+  yang sama dipakai interaksi berikutnya selama jendela lock timeout
+  setting yang ada. User verification passkey (UV) tetap diminta
+  bila RP memintanya — itu batas platform/WebAuthn, bukan pilihan app:
+  assertion dengan userVerification=required wajib verifikasi lokal.
+  Batas platform lain: Credential Manager/autofill selalu menampilkan
+  UI provider di activity provider (tidak bisa benar-benar tanpa
+  activity), dan app peminta bisa meminta tap ulang bila request-nya
+  kedaluwarsa selama unlock.
+
+## Konfigurasi terbawa akun (usulan user, desain)
+
+Layak dan aman dengan batas tegas:
+- Settings non-rahasia (tema, lock timeout, kebijakan PIN on/off,
+  autofill/passkey toggles, dsb) disinkronkan sebagai item khusus
+  terenkripsi di vault Bitwarden/Vaultwarden user (cipher tersembunyi
+  bertanda KeyVault settings, last-write-wins per kunci + timestamp).
+  Server hanya melihat ciphertext seperti item lain.
+- PIN TIDAK pernah disinkronkan, plaintext maupun hash lemah: PIN
+  protector membungkus master key per perangkat (Argon2id) dan tetap
+  lokal. Yang sinkron hanya kebijakannya (PIN diaktifkan, panjang
+  minimum); perangkat baru tetap set PIN sendiri sekali. Menyinkronkan
+  PIN antar perangkat akan membuat satu PIN bocor membuka semua
+  perangkat dan melemahkan model per-perangkat.
+- Implementasi ditunda ke chunk tersendiri: butuh skema item settings,
+  migrasi, konflik antar perangkat, dan UI opt-in. Fondasi yang sudah
+  ada: settings repository lokal + sync cipher Bitwarden. Jangan
+  simpan rahasia ke server dalam bentuk lemah.

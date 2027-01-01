@@ -155,7 +155,8 @@
             android:exported="false"
             android:noHistory="true"
             android:taskAffinity=":autofill"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
             android:name="com.mahdiwafy.keyvault.android.PasskeyCreateActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
@@ -164,7 +165,8 @@
             android:noHistory="true"
             android:taskAffinity=":passkey"
             android:windowSoftInputMode="adjustResize"
-            tools:ignore="NewApi" />
+            tools:ignore="NewApi"
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
             android:name="com.mahdiwafy.keyvault.android.PasswordGetActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
@@ -173,7 +175,8 @@
             android:noHistory="true"
             android:taskAffinity=":password"
             android:windowSoftInputMode="adjustResize"
-            tools:ignore="NewApi" />
+            tools:ignore="NewApi"
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
             android:name="com.mahdiwafy.keyvault.android.PasskeyGetActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
@@ -182,7 +185,8 @@
             android:noHistory="true"
             android:taskAffinity=":passkey"
             android:windowSoftInputMode="adjustResize"
-            tools:ignore="NewApi" />
+            tools:ignore="NewApi"
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
             android:name="com.mahdiwafy.keyvault.android.CredentialGetUnlockActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
@@ -191,7 +195,8 @@
             android:noHistory="true"
             android:taskAffinity=":passkey"
             android:windowSoftInputMode="adjustResize"
-            tools:ignore="NewApi" />
+            tools:ignore="NewApi"
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
             android:name="com.mahdiwafy.keyvault.android.credentialexchange.CredentialExportActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize"
@@ -216,7 +221,8 @@
             android:exported="false"
             android:noHistory="true"
             android:taskAffinity=":autofill"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
             android:name="com.mahdiwafy.keyvault.android.AutofillFakeAuthActivity"
             android:excludeFromRecents="true"
@@ -231,7 +237,8 @@
             android:exported="false"
             android:noHistory="true"
             android:taskAffinity=":autofill"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.KeyVault.Dialog" />
         <activity
             android:name="com.mahdiwafy.keyvault.android.agentbridge.AgentRequestActivity"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"

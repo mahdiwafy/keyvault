@@ -49,7 +49,11 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.unit.dp
 import com.mahdiwafy.keyvault.AppMode
 import com.mahdiwafy.keyvault.LocalAppMode
+import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.feature.home.vault.VaultRoute
+import com.mahdiwafy.keyvault.feature.home.vault.add.AddRoute
+import com.mahdiwafy.keyvault.feature.home.vault.add.LeAddRoute
+import com.mahdiwafy.keyvault.leof
 import com.mahdiwafy.keyvault.feature.home.vault.component.AddAccountView
 import com.mahdiwafy.keyvault.feature.home.vault.component.VaultListItem
 import com.mahdiwafy.keyvault.feature.home.vault.component.rememberSearchQueryHighlightVisualTransformation
@@ -177,6 +181,21 @@ fun VaultListScreen(
         )
         controller.queue(intent)
 //        bs.push(route)
+    }
+
+    // Autofill save: open the prefilled save form immediately instead
+    // of landing on the vault list and making the user tap through.
+    val saveController = LocalNavigationController.current
+    LaunchedEffect(mode) {
+        val saveMode = mode as? AppMode.Save ?: return@LaunchedEffect
+        val route = LeAddRoute(
+            args = AddRoute.Args(
+                type = DSecret.Type.Login,
+                autofill = AddRoute.Args.Autofill.leof(saveMode.args),
+                name = null,
+            ),
+        )
+        saveController.queue(NavigationIntent.NavigateToRoute(route))
     }
 
     VaultListScreenContent(

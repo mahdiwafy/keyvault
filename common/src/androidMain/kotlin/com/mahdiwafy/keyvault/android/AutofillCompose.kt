@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -37,7 +39,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
@@ -54,6 +58,8 @@ import com.mahdiwafy.keyvault.common.service.extract.LinkInfoExtractor
 import com.mahdiwafy.keyvault.copy.AndroidLinkInfoExtractorRegistry
 import com.mahdiwafy.keyvault.feature.favicon.FaviconUrl
 import com.mahdiwafy.keyvault.feature.keyvault.AppRoute
+import com.mahdiwafy.keyvault.feature.keyvault.AuthScreen
+import com.mahdiwafy.keyvault.feature.keyvault.LocalAuthScreen
 import com.mahdiwafy.keyvault.feature.navigation.NavigationNode
 import com.mahdiwafy.keyvault.pick
 import com.mahdiwafy.keyvault.res.Res
@@ -152,12 +158,26 @@ fun ExtensionScaffold(
     header: @Composable BoxScope.() -> Unit,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val topInsets = WindowInsets.systemBars
-        .only(WindowInsetsSides.Top)
+    // Inline sheet over the requesting app: translucent activity,
+    // dimmed scrim, content anchored to the bottom. Unlock renders
+    // in dialog style; the original request continues in place.
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.45f)),
+    ) {
     Column(
         modifier = Modifier
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .windowInsetsPadding(topInsets),
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth()
+            .fillMaxHeight(0.92f)
+            .clip(
+                MaterialTheme.shapes.extraLarge.copy(
+                    bottomStart = CornerSize(0.dp),
+                    bottomEnd = CornerSize(0.dp),
+                ),
+            )
+            .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {
         val horizontalInsets = WindowInsets.statusBars
             .union(WindowInsets.navigationBars)
@@ -181,8 +201,16 @@ fun ExtensionScaffold(
                 .background(MaterialTheme.colorScheme.background)
                 .fillMaxSize(),
         ) {
-            content()
+            CompositionLocalProvider(
+                LocalAuthScreen provides AuthScreen(
+                    reason = null,
+                    style = AuthScreen.Style.DIALOG,
+                ),
+            ) {
+                content()
+            }
         }
+    }
     }
 }
 
