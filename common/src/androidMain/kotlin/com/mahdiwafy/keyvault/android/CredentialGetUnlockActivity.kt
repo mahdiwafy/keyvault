@@ -194,6 +194,7 @@ class CredentialGetUnlockActivity : BaseActivity(), KeyVaultKoinOwner {
     override fun Content() {
         val uiState = uiStateSink.value
         ExtensionScaffold(
+            compact = true,
             header = {
                 Header(
                     uiState = uiState,

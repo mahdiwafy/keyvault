@@ -300,6 +300,7 @@ class PasskeyCreateActivity : BaseActivity(), KeyVaultKoinOwner {
         val preparedCreateCredentialData = preparedCreateCredentialDataSink.value
         val context by rememberUpdatedState(newValue = LocalContext.current)
         CredentialScaffold(
+            compact = uiStateSink.value !is UiState.PickCipher,
             onCancel = {
                 context.closestActivityOrNull?.finish()
             },

@@ -1,7 +1,10 @@
 package com.mahdiwafy.keyvault.android
 
 import androidx.compose.foundation.Image
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -156,21 +159,47 @@ fun PasskeyScaffold(
 @Composable
 fun ExtensionScaffold(
     header: @Composable BoxScope.() -> Unit,
+    compact: Boolean = false,
+    onScrimClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     // Inline sheet over the requesting app: translucent activity,
     // dimmed scrim, content anchored to the bottom. Unlock renders
     // in dialog style; the original request continues in place.
+    // Compact surfaces (unlock, user verification, loading, error)
+    // only take the lower part of the screen so the requesting app
+    // stays visible above the sheet; picker/save surfaces are tall.
+    val heightFraction by animateFloatAsState(
+        targetValue = if (compact) 0.58f else 0.92f,
+        label = "extensionSheetHeight",
+    )
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.45f)),
+            .background(Color.Black.copy(alpha = 0.45f))
+            .then(
+                if (onScrimClick != null) {
+                    Modifier.clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onScrimClick,
+                    )
+                } else {
+                    Modifier
+                },
+            ),
     ) {
     Column(
         modifier = Modifier
             .align(Alignment.BottomCenter)
             .fillMaxWidth()
-            .fillMaxHeight(0.92f)
+            .fillMaxHeight(heightFraction)
+            // The sheet itself must not fall through to the scrim click.
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = {},
+            )
             .clip(
                 MaterialTheme.shapes.extraLarge.copy(
                     bottomStart = CornerSize(0.dp),

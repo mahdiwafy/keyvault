@@ -228,6 +228,7 @@ class AutofillVerifyActivity : BaseActivity(), KeyVaultKoinOwner {
     override fun Content() {
         val context by rememberUpdatedState(newValue = LocalContext.current)
         CredentialScaffold(
+            compact = true,
             onCancel = {
                 context.closestActivityOrNull?.finish()
             },

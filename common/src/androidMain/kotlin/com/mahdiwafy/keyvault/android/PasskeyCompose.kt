@@ -74,9 +74,12 @@ fun CredentialScaffold(
     onCancel: () -> Unit,
     titleText: String,
     subtitle: @Composable ColumnScope.() -> Unit,
+    compact: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
 ) {
     ExtensionScaffold(
+        compact = compact,
+        onScrimClick = onCancel,
         header = {
             Row(
                 modifier = Modifier

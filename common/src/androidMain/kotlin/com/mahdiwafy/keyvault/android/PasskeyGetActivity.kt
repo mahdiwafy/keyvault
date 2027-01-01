@@ -223,6 +223,7 @@ class PasskeyGetActivity : BaseActivity(), KeyVaultKoinOwner {
         val title = stringResource(Res.string.passkey_auth_via_header)
         val context by rememberUpdatedState(newValue = LocalContext.current)
         CredentialScaffold(
+            compact = true,
             onCancel = {
                 context.closestActivityOrNull?.finish()
             },

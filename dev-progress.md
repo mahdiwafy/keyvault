@@ -674,3 +674,8 @@ Layak dan aman dengan batas tegas:
   migrasi, konflik antar perangkat, dan UI opt-in. Fondasi yang sudah
   ada: settings repository lokal + sync cipher Bitwarden. Jangan
   simpan rahasia ke server dalam bentuk lemah.
+
+## Compact sheet untuk unlock/verifikasi eksternal (2027-01-02)
+
+- Bukti user: sheet fingerprint di atas layar verifikasi yang memenuhi hampir seluruh layar — terasa membuka full app. Penyebab: `ExtensionScaffold` selalu `fillMaxHeight(0.92f)` untuk semua permukaan eksternal; MainActivity sebenarnya tidak diluncurkan di jalur credential mana pun.
+- Perbaikan: `ExtensionScaffold`/`CredentialScaffold` dapat mode `compact` (58% tinggi, animasi, tap scrim = cancel). Compact untuk passkey get, password get, autofill verify, credential unlock, dan passkey create selama belum memilih cipher (picker save tetap tinggi). Autofill picker/save tetap tinggi karena daftar/form. CompanionAuthActivity sekalian dapat tema Dialog translucent yang tertinggal.

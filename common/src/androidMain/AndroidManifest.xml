@@ -128,7 +128,8 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=":wear_companion_auth"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.KeyVault.Dialog">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
