@@ -229,3 +229,79 @@ artifact name, so install -r over existing installs keeps working.
   only lib/arm64-v8a native libraries in the APK. Artifact
   android-apk zip is 54,836,558 bytes (~52 MiB, APK + mapping,
   compressed); universal APK alone was 103 MB.
+
+### Feature audit: remove vs missing vs flow (2027-01-01)
+
+Audit only, no code changed. Evidence: docs/FEATURES.md + module/grep
+inventory. Official-Bitwarden comparison is external reference knowledge.
+
+Remove candidates (not Bitwarden-client core), biggest first:
+- KeePass/KDBX provider + util/kdbx (194 kt) + Google Drive/WebDAV/S3
+  vault sources (util/googledrive, webdav, s3): already hidden from
+  add-account; removal is phase 2 step 1. Medium risk: shared vault
+  model/attachments code paths.
+- Native account (provider/nativeaccount 98 kt) + KeyVault relay/P2P
+  (provider/keyvault 78 kt, util/webrtc, server/relay, server/bw):
+  hidden already; high dependency surface (~499 files referenced
+  nativeaccount at phase-1 audit), remove stepwise after KeePass.
+- SSH/GPG agents + CLI (feature/sshagent, gpgagent, cliagent,
+  androidSshAgent/GpgAgent, desktopCli/Agents, GPG tools nav item):
+  not in official mobile client; low-medium risk, keep SSH *key items*
+  (official Bitwarden has them), drop agent plumbing.
+- Wear OS (wearApp 171 kt), Apple (appleApp 300 kt + appleUi/autofill):
+  not compiled into Android APK, only repo/CI weight; hide/defer, low
+  risk to Android. Browser extension (422 files) likewise separate
+  surface; keep or defer by product call, it does not slow APK builds.
+- Email alias relays (218 files mention relays), age (util/age),
+  planeta, justdeleteme/justgetdata, secretscan/emailleak/websiteleak:
+  extras beyond official client; hide first, remove later. YubiKey
+  challenge-response: keep (2FA-adjacent), it is small (13 kt).
+- Keep, core: util/crypto, fido2/webauthn/fido-hybrid (passkey),
+  signalr (live sync), zxcvbn, watchtower (= official vault health
+  reports), HIBP, TOTP, autofill, attachments, Send, generator+history.
+
+Missing/partial vs official Bitwarden client:
+- Emergency Access: absent (0 files) — biggest official gap; needs
+  server API + key wrapping, medium-large work.
+- Login with device / device approval (auth requests): partial —
+  authrequest feature exists (87 files) but no clear login-with-device
+  entry in the Bitwarden login flow; verify against Vaultwarden.
+- PIN unlock: absent as its own unlock method (only device-credential
+  fallback wording); official client has PIN unlock. Small-medium.
+- Account switching: multiple accounts exist, switch UX is account-list
+  based (1 SwitchAccount hit) vs official quick switcher; polish item.
+- Present already (grep-verified): Send text/file, generator + history,
+  watchtower health reports, HIBP breach check, organizations/
+  collections/folders/favorites, attachments, custom fields, password
+  history, biometric unlock, autofill, passkey provider, TOTP,
+  import/export (many formats), 2FA incl. Duo + FIDO2/WebAuthn, SSO,
+  equivalent domains + URI match rules, clipboard clearing,
+  FLAG_SECURE screen protection, SSH key items.
+
+Flow audit vs official client:
+- First run: now direct Bitwarden login (verified on device). Official
+  also offers create-account + login-with-device on first screen;
+  KeyVault login form still carries region/server-discovery/certificate/
+  custom-header options (self-hosted power options) — collapse under
+  one "self-hosted / advanced" expander.
+- Unlock: master password + biometric present; PIN unlock missing;
+  lock timeout/screen-off present (VaultSessionLocker). Official parity
+  needs PIN + clearer lock-vs-logout distinction.
+- Main nav: vault/sends/generator/watchtower/settings + GPG tools —
+  GPG tools in primary nav is Keyguard heritage; official is
+  vault/generator/send/settings. Drop GPG from nav (or with agents).
+- Add/edit item, autofill, passkey create/get, TOTP: present and core;
+  autofill/passkey flows are Credential Manager based like official.
+- Sync: SignalR live + REST fallback, sync status model with pending
+  count (DSyncStatus), offline queue via sync engine; surface pending/
+  conflict state more visibly like official sync indicator.
+- Settings: 20+ categories incl. cli/ssh/gpg/browser/developer/debug/
+  experimental/subscriptions — Keyguard multi-provider heritage;
+  regroup to official-like account/security/autofill/appearance/about,
+  advanced collapsed. Subscriptions category is dead weight post-paywall.
+- Import/export present (more formats than official); emergency access
+  flow absent entirely (see above).
+
+Priority: (1) remove KeePass stack, (2) nav/settings simplification
+(GPG tools out, settings regroup), (3) PIN unlock + login-with-device
+verification, (4) native/relay stepwise removal, (5) Emergency Access.
