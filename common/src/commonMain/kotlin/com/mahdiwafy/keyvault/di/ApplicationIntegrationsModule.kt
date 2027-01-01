@@ -111,6 +111,7 @@ internal class ApplicationIntegrationsModule {
                 fido2UnlockAvailability = get(),
                 fido2UnlockService = get(),
                 base64Service = get(),
+                pinUnlockService = get(),
             )
         } bind UnlockUseCase::class
 

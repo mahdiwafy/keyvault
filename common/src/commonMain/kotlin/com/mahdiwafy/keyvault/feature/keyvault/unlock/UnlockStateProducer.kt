@@ -21,6 +21,7 @@ import com.mahdiwafy.keyvault.common.io.runCatchingNonFatal
 import com.mahdiwafy.keyvault.common.model.AutoUnlockMethod
 import com.mahdiwafy.keyvault.common.model.BiometricAuthException
 import com.mahdiwafy.keyvault.common.model.BiometricAuthPrompt
+import com.mahdiwafy.keyvault.common.model.FingerprintPin
 import com.mahdiwafy.keyvault.common.model.Loadable
 import com.mahdiwafy.keyvault.common.model.VaultState
 import com.mahdiwafy.keyvault.common.model.YubiKeyAuthPrompt
@@ -49,6 +50,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
@@ -70,6 +72,7 @@ fun unlockScreenState(
     unlockVaultByFido2: VaultState.Unlock.WithFido2? = null,
     autoPrompt: VaultState.Unlock.AutoPrompt = VaultState.Unlock.AutoPrompt.Biometric,
     lockInfo: VaultState.Unlock.LockInfo? = null,
+    unlockVaultByPin: VaultState.Unlock.WithPin? = null,
 ): Loadable<UnlockState> = produceScreenState<Loadable<UnlockState>>(
     key = "unlock",
     initial = Loadable.Loading,
@@ -79,6 +82,7 @@ fun unlockScreenState(
         unlockVaultByYubiKey,
         unlockVaultByFido2,
         autoPrompt,
+        unlockVaultByPin,
     ),
 ) {
     unlockStateProducer(
@@ -89,6 +93,7 @@ fun unlockScreenState(
         unlockVaultByFido2 = unlockVaultByFido2,
         autoPrompt = autoPrompt,
         lockInfo = lockInfo,
+        unlockVaultByPin = unlockVaultByPin,
     ).form(this).map { Loadable.Ok(it) }
 }
 
@@ -100,6 +105,7 @@ fun RememberStateFlowScope.unlockStateProducer(
     unlockVaultByFido2: VaultState.Unlock.WithFido2? = null,
     autoPrompt: VaultState.Unlock.AutoPrompt = VaultState.Unlock.AutoPrompt.Biometric,
     lockInfo: VaultState.Unlock.LockInfo? = null,
+    unlockVaultByPin: VaultState.Unlock.WithPin? = null,
     canAutoPrompt: () -> Boolean = { true },
 ): UnlockSession {
     val executor = screenExecutor()
@@ -131,6 +137,8 @@ fun RememberStateFlowScope.unlockStateProducer(
         options = executor.isExecutingFlow.map { if (it) busy else enabled },
         automatic = automatic,
         unlock = UnlockVaultWithPassword(executor, unlockVaultByMasterPassword),
+        unlockByPin = unlockVaultByPin?.let { UnlockVaultWithPin(executor, it) },
+        pinRemainingAttempts = unlockVaultByPin?.remainingAttempts,
     )
 }
 
@@ -159,6 +167,8 @@ class UnlockSession internal constructor(
     val options: Flow<UnlockState.Options>,
     private val automatic: AutomaticUnlock,
     private val unlock: (String) -> Unit,
+    private val unlockByPin: ((String) -> Unit)? = null,
+    private val pinRemainingAttempts: Int? = null,
 ) {
     fun form(scope: RememberStateFlowScope): Flow<UnlockState> = with(scope) {
         val password = textFieldHandle("password", initial = DEFAULT_PASSWORD)
@@ -184,15 +194,68 @@ class UnlockSession internal constructor(
                 if (validated is Validated.Success) unlock(validated.model)
             }
         }
+        // PIN entry: initial mode when a PIN is set, master password
+        // always one tap away. The PIN text is local to this form and
+        // cleared with it, like the password.
+        val pin = textFieldHandle("pin", initial = DEFAULT_PASSWORD)
+        val pinMode = MutableStateFlow(unlockByPin != null)
+        launchUi {
+            try {
+                awaitCancellation()
+            } finally {
+                pin.setText(DEFAULT_PASSWORD)
+            }
+        }
+        val editPin: (String) -> Unit = { text ->
+            if (text.isNotEmpty()) automatic.dismiss()
+            // Digits only, capped at the maximum PIN length.
+            pin.onChange(
+                text.filter { it.isDigit() }
+                    .take(FingerprintPin.MAX_PIN_LENGTH),
+            )
+        }
+        val submitPin: () -> Unit = {
+            automatic.dismiss()
+            val text = pin.sink.value.text
+            if (FingerprintPin.isValidPin(text)) {
+                pin.setText(DEFAULT_PASSWORD)
+                unlockByPin?.invoke(text)
+            }
+        }
         combine(
             password.sink.map { cell -> cell to validatedTitle(cell.text) },
+            pin.sink,
+            pinMode,
             options,
-        ) { (cell, validated), options ->
+        ) { (cell, validated), pinCell, isPinMode, options ->
             UnlockState(
                 sideEffects = sideEffects,
                 options = options,
                 password = TextFieldModel.of(cell, password, validated, onChange = edit),
                 unlockVaultByMasterPassword = submit.takeIf { validated is Validated.Success && !options.isLoading },
+                pin = if (unlockByPin != null && pinRemainingAttempts != null) {
+                    UnlockState.PinForm(
+                        field = TextFieldModel.of(
+                            pinCell,
+                            pin,
+                            if (FingerprintPin.isValidPin(pinCell.text)) {
+                                Validated.Success(pinCell.text)
+                            } else {
+                                Validated.Failure(pinCell.text)
+                            },
+                            onChange = editPin,
+                        ),
+                        isPinMode = isPinMode,
+                        remainingAttempts = pinRemainingAttempts,
+                        unlockVaultByPin = submitPin.takeIf {
+                            FingerprintPin.isValidPin(pinCell.text) && !options.isLoading
+                        },
+                        onUsePin = { pinMode.value = true },
+                        onUseMasterPassword = { pinMode.value = false },
+                    )
+                } else {
+                    null
+                },
             )
         }
     }
@@ -448,5 +511,15 @@ private class UnlockVaultWithYubiKey(
     override fun invoke(response: ByteArray) {
         val io = getCreateIo(response)
         executor.execute(io, onCompletion = { response.fill(0) })
+    }
+}
+
+private class UnlockVaultWithPin(
+    private val executor: LoadingTask,
+    private val options: VaultState.Unlock.WithPin,
+) : (String) -> Unit {
+    override fun invoke(pin: String) {
+        val io = options.getCreateIo(pin)
+        executor.execute(io, tag = "pin")
     }
 }

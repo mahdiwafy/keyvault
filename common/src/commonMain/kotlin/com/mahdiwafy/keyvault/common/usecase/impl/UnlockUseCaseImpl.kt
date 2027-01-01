@@ -30,6 +30,7 @@ import com.mahdiwafy.keyvault.common.model.DKey
 import com.mahdiwafy.keyvault.common.model.Fingerprint
 import com.mahdiwafy.keyvault.common.model.FingerprintBiometric
 import com.mahdiwafy.keyvault.common.model.FingerprintPassword
+import com.mahdiwafy.keyvault.common.model.FingerprintPin
 import com.mahdiwafy.keyvault.common.model.MasterKdf
 import com.mahdiwafy.keyvault.common.model.MasterKey
 import com.mahdiwafy.keyvault.common.model.MasterPassword
@@ -127,6 +128,13 @@ class UnlockUseCaseImpl(
     private val fido2UnlockAvailability: com.mahdiwafy.keyvault.common.usecase.Fido2UnlockAvailability,
     private val fido2UnlockService: Fido2UnlockService,
     private val base64Service: com.mahdiwafy.keyvault.common.service.text.Base64Service,
+    private val pinUnlockService: PinUnlockService = PinUnlockService(
+        fingerprints = keyReadWriteRepository,
+        getVaultSession = getVaultSession,
+        crypto = cryptoGenerator,
+        cipher = cipherEncryptor,
+        base64 = base64Service,
+    ),
     private val desktopAutoUnlock: DesktopAutoUnlock? = null,
     /** Re-seals the authority keys of linked devices as the master password changes. */
     private val authorityResealer: KeyVaultAuthorityResealer = KeyVaultAuthorityResealer(
@@ -393,6 +401,9 @@ class UnlockUseCaseImpl(
             fido2 = fido2UnlockAvailability,
         )
         val yubiKey = tokens.yubiKey?.takeIf { methods.yubiKey.available }
+        val pin = tokens.pin?.takeIf {
+            runCatching { it.validate(base64Service) }.isSuccess
+        }
         val fido2 = tokens.fido2?.takeIf { methods.fido2.available }
         return VaultState.Unlock(
             autoPrompt = desktopAutoUnlock?.prompt(methods, yubiKey?.slot)
@@ -499,6 +510,17 @@ class UnlockUseCaseImpl(
                     },
                     getCreateIo = { secret ->
                         ioEffect { fido2UnlockService.decrypt(tokens, secret) }
+                            .flatMap(::unlock)
+                            .dispatchOn(Dispatchers.Default)
+                    },
+                )
+            },
+            unlockWithPin = pin?.let { protector ->
+                VaultState.Unlock.WithPin(
+                    remainingAttempts =
+                        FingerprintPin.MAX_FAILED_ATTEMPTS - protector.failedAttempts,
+                    getCreateIo = { enteredPin ->
+                        pinUnlockService.unlock(enteredPin)
                             .flatMap(::unlock)
                             .dispatchOn(Dispatchers.Default)
                     },
@@ -650,6 +672,15 @@ class UnlockUseCaseImpl(
             }
             val (notResealed, notRewrapped) = withContext(NonCancellable) {
                 val count = nativeChange.replace(databaseManager, tokens.master, newMaster, nativePrepared)
+                if (passwordChanged) {
+                    // The PIN wraps the same master key under a much
+                    // weaker secret; a password change (often a response
+                    // to compromise) must retire it. It can be set again
+                    // from settings. A key-derivation-only change keeps it.
+                    keyReadWriteRepository
+                        .update { latest -> latest?.copy(pin = null) }
+                        .bind()
+                }
                 commitReseals(databaseManager, prepared) to count
             }
             writeLastPasswordUseTimestamp().bind()

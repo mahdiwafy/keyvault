@@ -37,7 +37,8 @@ availability is noted per feature: **A** = Android, **W** = Wear OS, **D** = Des
 - **Wear OS** (`wearApp`, `integration:wearCredentialProviderApp`): standalone vault access,
   credential provider for watch apps, TOTP display; pairs with phone vault.
 - **System integration**: quick-settings tile, app shortcuts, notification actions, biometric
-  unlock (fingerprint/face), screen-off auto-lock, clipboard clearing, attachment previews,
+  unlock (fingerprint/face), PIN unlock (4–8 digits, Argon2id-wrapped master key,
+  5-attempt lockout, master-password fallback), screen-off auto-lock, clipboard clearing, attachment previews,
   Android Credential Exchange import/export, QR scanner, Android IPC bridge (`feature:android-ipc-*`).
 - **SSH agent** (`androidSshAgent`, `feature:sshagent`) and **GPG agent** (`androidGpgAgent`,
   `feature:gpgagent`): expose vault SSH/GPG keys to terminal apps via IPC with approval prompts.

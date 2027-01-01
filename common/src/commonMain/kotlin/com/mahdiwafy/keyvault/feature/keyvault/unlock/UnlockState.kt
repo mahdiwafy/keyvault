@@ -19,7 +19,24 @@ data class UnlockState(
     val options: Options,
     val password: TextFieldModel,
     val unlockVaultByMasterPassword: (() -> Unit)? = null,
+    /** PIN entry, present only when PIN unlock is set up. */
+    val pin: PinForm? = null,
 ) {
+    /**
+     * The PIN form. The master password form stays available at all
+     * times: [onUseMasterPassword] switches back to it, and PIN mode
+     * is only the initial mode when a PIN is set.
+     */
+    @Immutable
+    data class PinForm(
+        val field: TextFieldModel,
+        val isPinMode: Boolean,
+        val remainingAttempts: Int,
+        val unlockVaultByPin: (() -> Unit)? = null,
+        val onUsePin: (() -> Unit)? = null,
+        val onUseMasterPassword: (() -> Unit)? = null,
+    )
+
     companion object
 
     /** Shared across unlock windows. Password text and submission stay local to each form. */

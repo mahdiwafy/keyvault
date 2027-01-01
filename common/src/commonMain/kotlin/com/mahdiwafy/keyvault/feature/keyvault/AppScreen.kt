@@ -122,6 +122,7 @@ fun ManualAppScreenOnUnlock(
             unlockVaultByFido2 = state.unlockWithFido2,
             autoPrompt = state.autoPrompt,
             lockInfo = state.lockInfo,
+            unlockVaultByPin = state.unlockWithPin,
         )
     }
     NavigationNode(

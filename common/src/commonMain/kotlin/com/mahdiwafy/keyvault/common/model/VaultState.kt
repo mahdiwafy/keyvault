@@ -36,6 +36,7 @@ sealed interface VaultState {
         val unlockWithYubiKey: WithYubiKey?,
         val lockInfo: LockInfo?,
         val unlockWithFido2: WithFido2? = null,
+        val unlockWithPin: WithPin? = null,
         val autoPrompt: AutoPrompt = AutoPrompt.Biometric,
     ) : VaultState {
         class WithPassword(
@@ -75,6 +76,15 @@ sealed interface VaultState {
                 val isConnected: suspend () -> Boolean,
             ) : AutoPrompt
         }
+
+        class WithPin(
+            /**
+             * Wrong PINs still accepted before PIN unlock is removed.
+             * The master password fallback is always available.
+             */
+            val remainingAttempts: Int,
+            val getCreateIo: (String) -> IO<Unit>,
+        )
 
         class WithFido2(
             val getRequest: () -> com.mahdiwafy.keyvault.util.fido2.Fido2Operation.Derive,
