@@ -607,3 +607,21 @@ Verification: no Android SDK and the Gradle distribution could
 not be downloaded in this VM (SSL failure fetching
 gradle-9.9.3-bin.zip), so no local compile/test run. Verified by
 grep/diff review only; CI build still required.
+
+## CI verification final (2027-01-01)
+
+Push dari VM (gh login mahdiwafy) berhasil: a69ab5a4.
+- Run 53147793104 gagal 1m49s di prefetch_native: Cargo.lock basi
+  setelah penghapusan WebRTC (`--locked` menolak update).
+  Fix c59d8bc1: regenerasi Cargo.lock (-1.233 baris, crate
+  webrtc/rtc hilang), hapus .github/native-p2p-deny.toml tak
+  terpakai, komentar libc usang dibersihkan.
+- Run 53148404419: Build sukses, Verify native bundle gagal —
+  scripts/verify_native_bundle.py masih mewajibkan modul webrtc
+  di Android/desktop/Apple. Fix 67f26e6f: webrtc dikeluarkan
+  dari MODULES dan daftar modul platform.
+- Run 53151416669 (platform=android): **success 23m07s**,
+  artifact android-apk 51.462.602 bytes (~49,1 MiB, turun dari
+  53.981.271 sebelum fase ini). Native/relay removal titik aman
+  + PIN unlock + login with device terverifikasi compile CI.
+  Siap test ke HP oleh parent.
