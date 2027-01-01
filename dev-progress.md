@@ -223,3 +223,9 @@ Release workflow is unchanged for now and still publishes the
 universal 4-ABI APK (property unset = all ABIs), but universal is a
 later stage, not a current development focus. Same release signing and
 artifact name, so install -r over existing installs keeps working.
+- Verified: fast-build run 53111278630 (platform=android, commit
+  971c3d9c) success in 20m58s wall (Build step 17m16s), vs 41m06s
+  for the previous universal Android-only run. Verify step confirms
+  only lib/arm64-v8a native libraries in the APK. Artifact
+  android-apk zip is 54,836,558 bytes (~52 MiB, APK + mapping,
+  compressed); universal APK alone was 103 MB.
