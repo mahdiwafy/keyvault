@@ -12,6 +12,8 @@ import com.mahdiwafy.keyvault.platform.util.CHROME_MAJOR_VERSION
 import com.mahdiwafy.keyvault.provider.bitwarden.ServerEnv
 import com.mahdiwafy.keyvault.provider.bitwarden.api.BitwardenPersona
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.SyncEntity
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.AuthRequestCreateResponse
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.AuthRequestEntity
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.AuthRequestListEntity
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.AttachmentEntity
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.AvatarRequestEntity
@@ -29,6 +31,7 @@ import com.mahdiwafy.keyvault.provider.bitwarden.entity.SendFileUploadTarget
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.SendFileUploadType
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.SubscriptionResponseModel
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.TwoFactorEmailRequestEntity
+import com.mahdiwafy.keyvault.provider.bitwarden.entity.request.AuthRequestCreateRequest
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.request.AuthRequestUpdateRequest
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.request.CipherArchiveRequest
 import com.mahdiwafy.keyvault.provider.bitwarden.entity.request.CipherAttachmentCreateRequest
@@ -259,6 +262,8 @@ value class ServerEnvApi @Deprecated("Use the [ServerEnv.api] property instead."
         val pending get() = "$url/pending"
 
         fun focus(id: String) = "$url/$id"
+
+        fun response(id: String) = "$url/$id/response"
     }
 }
 
@@ -388,6 +393,41 @@ suspend fun ServerEnvApi.AuthRequests.respond(
         attributes.put(routeAttribute, "put-auth-request")
     }
     .bodyOrApiException<Unit>()
+
+/**
+ * Creates a login-with-device request. Unauthenticated; the server
+ * checks that the device identifier is known for the account.
+ */
+suspend fun ServerEnvApi.AuthRequests.create(
+    httpClient: HttpClient,
+    env: ServerEnv,
+    model: AuthRequestCreateRequest,
+) = httpClient
+    .post(url) {
+        headers(env)
+        contentType(ContentType.Application.Json)
+        setBody(model)
+        attributes.put(routeAttribute, "post-auth-request")
+    }
+    .bodyOrApiException<AuthRequestCreateResponse>()
+
+/**
+ * Polls a login-with-device request for its answer. The access code
+ * of the request proves this device created it.
+ */
+suspend fun ServerEnvApi.AuthRequests.response(
+    httpClient: HttpClient,
+    env: ServerEnv,
+    id: String,
+    accessCode: String,
+) = httpClient
+    .get(response(id)) {
+        headers(env)
+        headersNoCache()
+        parameter("accessCode", accessCode)
+        attributes.put(routeAttribute, "get-auth-request-response")
+    }
+    .bodyOrApiException<AuthRequestEntity>()
 
 suspend fun ServerEnvApi.Organizations.subscription(
     httpClient: HttpClient,

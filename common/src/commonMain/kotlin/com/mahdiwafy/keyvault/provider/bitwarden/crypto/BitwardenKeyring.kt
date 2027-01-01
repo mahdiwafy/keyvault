@@ -65,8 +65,14 @@ fun BitwardenKeyring.Companion.unwrap(
     codec: EncStringCodec,
     masterKey: BitwardenSymmetricKey,
     profile: ProfileEntity,
+    /**
+     * The user key as received from login-with-device. When set, it
+     * is used directly instead of unwrapping [ProfileEntity.key]
+     * with the (unknown) master key.
+     */
+    userKeyOverride: BitwardenSymmetricKey? = null,
 ): BitwardenKeyring {
-    val userKey = codec
+    val userKey = userKeyOverride ?: codec
         .open(profile.key, masterKey, NativeBitwardenContentFormat.SYMMETRIC_KEY)
         .let(BitwardenSymmetricKey::of)
     val privateKey = codec

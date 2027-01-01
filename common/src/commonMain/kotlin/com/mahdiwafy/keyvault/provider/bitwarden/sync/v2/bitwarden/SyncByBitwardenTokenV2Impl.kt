@@ -924,6 +924,11 @@ class SyncByBitwardenTokenV2Impl(
                 codec = codec,
                 masterKey = masterKey,
                 profile = profile,
+                // Login-with-device accounts hold the user key
+                // directly; there is no master key to unwrap with.
+                userKeyOverride = user.key.userKeyBase64
+                    ?.let(base64Service::decode)
+                    ?.let(BitwardenSymmetricKey::of),
             )
         return BitwardenAccountCrypto(
             codec = codec,

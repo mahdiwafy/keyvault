@@ -115,6 +115,11 @@ internal fun Base64Service.bitwardenToken(
     email: String,
     env: ServerEnv,
     sso: BitwardenToken.Sso? = null,
+    /**
+     * The user key from login-with-device. When set, [secrets] are
+     * empty placeholders: no master password was entered.
+     */
+    userKey: ByteArray? = null,
 ) = BitwardenToken(
     id = id,
     key = BitwardenToken.Key(
@@ -122,6 +127,7 @@ internal fun Base64Service.bitwardenToken(
         passwordKeyBase64 = encodeToString(secrets.passwordKey),
         encryptionKeyBase64 = encodeToString(secrets.encryptionKey),
         macKeyBase64 = encodeToString(secrets.macKey),
+        userKeyBase64 = userKey?.let(::encodeToString),
     ),
     token = BitwardenToken.Token(
         refreshToken = login.refreshToken,

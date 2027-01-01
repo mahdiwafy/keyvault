@@ -78,6 +78,14 @@ data class BitwardenToken(
         val passwordKeyBase64: String,
         val encryptionKeyBase64: String,
         val macKeyBase64: String,
+        /**
+         * The user key itself, only for an account signed in with
+         * login-with-device: no master password was entered, so the
+         * master-key fields above are empty and the user key cannot
+         * be unwrapped from the profile. `null` for password/SSO
+         * accounts, whose user key unwraps with the master key.
+         */
+        val userKeyBase64: String? = null,
     ) {
         companion object
     }

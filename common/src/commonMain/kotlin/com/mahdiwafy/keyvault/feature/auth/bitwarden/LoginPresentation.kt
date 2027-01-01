@@ -28,9 +28,11 @@ internal fun RememberStateFlowScope.loginPresentation(
             server.items,
             server.regions,
             server.discovery,
-        ) { a, b, c -> Triple(a, b, c) },
+            submission.deviceLogin,
+        ) { a, b, c, d -> ServerPresentation(a, b, c, d) },
         actionExecutor.isExecutingFlow,
-    ) { (credentials, region, environmentValue), (items, regionItems, serverDiscovery), taskIsExecuting ->
+    ) { (credentials, region, environmentValue), serverState, taskIsExecuting ->
+        val (items, regionItems, serverDiscovery, deviceLogin) = serverState
         val fields = credentialsForm.fields(credentials, args, taskIsExecuting)
         val showCustomEnv = region is BitwardenLoginRegion.Custom
         fun allowed(sso: Boolean) = getBitwardenLoginBlockedBy(
@@ -53,11 +55,28 @@ internal fun RememberStateFlowScope.loginPresentation(
             serverDiscovery = serverDiscovery,
             isSsoAvailable = ssoAvailable,
             onSsoClick = { submission.sso(region) }.takeIf { ssoAvailable && allowed(sso = true) },
+            // Login with device needs only the email and the server,
+            // like SSO; the password field is not used.
+            isDeviceLoginAvailable = submission.isDeviceLoginAvailable,
+            onDeviceLoginClick = { submission.deviceLogin(region) }
+                .takeIf {
+                    submission.isDeviceLoginAvailable &&
+                        deviceLogin == null &&
+                        allowed(sso = true)
+                },
+            deviceLogin = deviceLogin,
             onRegisterClick = registerAction(region),
             onLoginClick = { submission.login(region) }.takeIf { allowed(sso = false) },
         )
     }
 }
+
+private data class ServerPresentation(
+    val items: List<LoginStateItem>,
+    val regionItems: kotlinx.collections.immutable.ImmutableList<BitwardenLoginRegionItem>,
+    val serverDiscovery: LoginServerDiscovery?,
+    val deviceLogin: DeviceLoginState?,
+)
 
 private fun RememberStateFlowScope.registerAction(region: BitwardenLoginRegion): (() -> Unit)? {
     if (CurrentPlatform.hasWatch() || region !is BitwardenLoginRegion.Predefined) return null

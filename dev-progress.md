@@ -547,3 +547,63 @@ Owned native/relay code still in tree:
   the store can reset it (but then they already have the ciphertext
   for offline attack). PIN unlock latency is similar to master
   password unlock by design.
+
+## Login with device (2027-01-01, item 5)
+
+Audit: the approving side already existed end to end
+(`feature/authrequest` screens, `RespondToAuthRequestImpl`,
+`GET /api/auth-requests[/pending]`, `PUT /api/auth-requests/{id}`
+with the user key RSA-OAEP-SHA1-encrypted to the request public
+key, fingerprint phrase with the email as info). Missing was the
+requesting side: no entry in the login flow, no create/poll calls.
+
+Implemented (requesting side, `BitwardenDeviceLoginService`):
+- "Log in with device" button on the Bitwarden login screen
+  (add-account / re-login; not first run — see bounds). Needs only
+  email + server, like SSO. Shows the fingerprint phrase and a
+  cancel button while waiting; polls every 2 s for up to 15 min.
+- Endpoints (official protocol; note they live under `/api`, not
+  `/identity/accounts`): `POST /api/auth-requests`
+  {email, publicKey (ephemeral RSA-2048 SPKI), deviceIdentifier,
+  accessCode}, poll `GET /api/auth-requests/{id}/response?accessCode=`,
+  then `POST /identity/connect/token` with `grant_type=password`,
+  `username=email`, `password=<accessCode>`, `authRequest=<id>`.
+  Two-step login still applies: a TwoFaRequired answer routes to
+  the existing 2FA screen with a device-login continuation
+  (email resend sends no master-password hash — none is known).
+- Approved key: EncString type 4 (RSA-OAEP-SHA1; type 3 accepted)
+  decrypted with the ephemeral private key, validated as a user
+  key. No master password is entered, so the account is saved
+  with the user key itself: new nullable
+  `BitwardenToken.Key.userKeyBase64` (old records decode as null);
+  `BitwardenKeyring.unwrap` takes a user-key override used by both
+  unwrap sites (sync `buildCrypto`, `accountCrypto` for login
+  verification). Master-key fields stay empty for such accounts.
+- Tests: `BitwardenDeviceLoginServiceTest` (key decrypt roundtrip
+  with a real generated RSA pair, unsupported type refused,
+  create/response entity parsing both casings).
+
+Vaultwarden bounds (honest):
+- Supported server-side: create/response/approve + token exchange
+  exist in Vaultwarden. Since 1.32.5 the create call only accepts
+  a `deviceIdentifier` the server already knows for the account,
+  so this device must have signed in once before (password/SSO);
+  a brand-new device cannot use login-with-device first. Same
+  requirement as official Bitwarden ("log in normally at least
+  once so the device is recognized").
+- Vaultwarden honours approvals for ~5 minutes (official: 15);
+  the poll loop runs 15 and surfaces expiry when the server drops
+  the request.
+- Not offered on first run: creating the local vault needs a
+  password and this flow enters none. Add-account/re-login only.
+- A device-login account has no master key locally: flows that
+  need the master password hash (e.g. companion export of the
+  account, email-2FA resend with hash) cannot work for it until
+  the user re-logs in with the master password.
+- Apple native login UI does not show the button yet (producer
+  parameter defaults to null there); Compose login does.
+
+Verification: no Android SDK and the Gradle distribution could
+not be downloaded in this VM (SSL failure fetching
+gradle-9.9.3-bin.zip), so no local compile/test run. Verified by
+grep/diff review only; CI build still required.
