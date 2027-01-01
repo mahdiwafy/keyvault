@@ -327,3 +327,10 @@ verification, (4) native/relay stepwise removal, (5) Emergency Access.
   settings simplification (GPG tools + email-alias items pending user
   clarification — do not touch yet), PIN unlock, login-with-device
   verification, Emergency Access.
+- Correction: run 53125776296 above was actually the pre-removal commit
+  4b2d57ab, not proof of removal. The removal initially did not compile;
+  compile errors were fixed directly (icon rename KeePassIcon ->
+  VaultEntryIcon, companion/export/import/account cleanup, small
+  WebDAV/S3/remote-picker KeePass-mode helpers retained for backup
+  locations). Final verification: fast-build run 53143409893
+  (platform=android) success in 19m15s.
