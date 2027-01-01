@@ -7,7 +7,6 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.model.DSecret
 import com.mahdiwafy.keyvault.common.model.DSend
 import com.mahdiwafy.keyvault.common.service.database.vault.VaultDatabaseManager
-import com.mahdiwafy.keyvault.common.service.keepass.isKeePassAttachmentUrl
 import com.mahdiwafy.keyvault.common.usecase.GetCiphers
 import com.mahdiwafy.keyvault.common.usecase.GetSends
 import com.mahdiwafy.keyvault.core.store.bitwarden.BitwardenMeta
@@ -126,7 +125,7 @@ private class StorageTotals(private val includeLargest: Boolean) {
 
     private fun DSecret.Attachment.Remote.alreadyCounted(seen: MutableSet<String>): Boolean {
         val reference = url ?: return false
-        return reference.isKeePassAttachmentUrl() && !seen.add(reference)
+        return false // KeePass attachment URLs no longer exist
     }
 
     fun add(send: DSend) {

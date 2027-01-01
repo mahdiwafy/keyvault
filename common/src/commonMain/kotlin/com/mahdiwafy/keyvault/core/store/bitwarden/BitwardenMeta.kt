@@ -45,16 +45,7 @@ data class BitwardenMeta(
         ).hashCode()
     }
 
-    @Serializable
-    sealed interface ProviderData {
-        @Serializable
-        @SerialName("keepass")
-        data class KeePass(
-            /** Encrypted KDBX file size, if reported by the storage backend. */
-            val databaseSizeBytes: Long? = null,
-        ) : ProviderData
-    }
-
+    
     @Serializable
     sealed interface LastSyncResult {
         @Serializable

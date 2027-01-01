@@ -14,7 +14,6 @@ import com.mahdiwafy.keyvault.common.usecase.QueueSyncAll
 import com.mahdiwafy.keyvault.common.usecase.QueueSyncById
 import com.mahdiwafy.keyvault.feature.auth.AccountViewRouteFactory
 import com.mahdiwafy.keyvault.feature.auth.certificate.AccountClientCertificateRoute
-import com.mahdiwafy.keyvault.feature.auth.keepass.access.KeePassAccessRoute
 import com.mahdiwafy.keyvault.feature.home.vault.VaultRoute
 import com.mahdiwafy.keyvault.feature.home.vault.VaultRouteFactory
 import com.mahdiwafy.keyvault.feature.home.vault.folders.FoldersRoute
@@ -112,7 +111,6 @@ fun produceSyncStatusState(
                                 SyncRecovery.RECONNECT_DRIVE, SyncRecovery.EDIT_S3, SyncRecovery.EDIT_WEBDAV,
                                 SyncRecovery.UPDATE_DATABASE_CREDENTIALS,
                                 SyncRecovery.SIGN_IN, SyncRecovery.REVIEW -> onOpenAccount(id)
-                                SyncRecovery.RESTORE_DATABASE_ACCESS -> navigateInstead(KeePassAccessRoute(id))
                             }
                         },
                         onReviewItems = { accountId ->

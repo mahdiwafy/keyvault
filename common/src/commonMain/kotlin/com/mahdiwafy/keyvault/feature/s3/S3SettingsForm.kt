@@ -7,7 +7,6 @@ import com.mahdiwafy.keyvault.common.model.S3Location
 import com.mahdiwafy.keyvault.common.service.s3.isValidS3Prefix
 import com.mahdiwafy.keyvault.common.service.s3.normalizeS3Endpoint
 import com.mahdiwafy.keyvault.common.service.s3.normalizeS3Prefix
-import com.mahdiwafy.keyvault.feature.remotepicker.KEEPASS_DATABASE_EXTENSION
 import com.mahdiwafy.keyvault.util.s3.isValidS3AccessKeyId
 import com.mahdiwafy.keyvault.util.s3.isValidS3BucketName
 import com.mahdiwafy.keyvault.util.s3.isValidS3EndpointUrl
@@ -21,7 +20,6 @@ enum class S3FormError(val field: String) {
     PrefixInvalid("key"),
     KeyRequired("key"),
     KeyInvalid("key"),
-    KeyExtensionRequired("key"),
     AccessKeyIdRequired("accessKeyId"),
     AccessKeyIdInvalid("accessKeyId"),
     SecretAccessKeyRequired("secretAccessKey"),
@@ -31,7 +29,6 @@ data class S3FormInput(
     val endpoint: String,
     val region: String,
     val bucket: String,
-    /** The folder prefix, or the object key of a KeePass database. */
     val path: String,
     val accessKeyId: String,
     val secretAccessKey: String,
@@ -84,18 +81,11 @@ internal fun s3FormErrors(
     val pathError = when (purpose) {
         S3SettingsRoute.Purpose.Prefix -> S3FormError.PrefixInvalid
             .takeUnless { isValidS3Prefix(path) }
-
-        S3SettingsRoute.Purpose.KeePassDatabase -> when {
-            path.isEmpty() -> S3FormError.KeyRequired
-            !isValidS3ObjectKey(path) -> S3FormError.KeyInvalid
-            !path.endsWith(KEEPASS_DATABASE_EXTENSION, ignoreCase = true) -> S3FormError.KeyExtensionRequired
-            else -> null
-        }
     }
     return s3ConnectionErrors(input, hasSavedSecret) + listOfNotNull(pathError)
 }
 
-/** Normalizes the path field: a `/`-terminated prefix, or an object key without a leading slash. */
+/** Normalizes the path field: a `/`-terminated prefix. */
 fun normalizeS3FormPath(
     path: String,
     purpose: S3SettingsRoute.Purpose,

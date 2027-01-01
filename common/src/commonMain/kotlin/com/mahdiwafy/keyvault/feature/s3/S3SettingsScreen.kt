@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import com.mahdiwafy.keyvault.PLACEHOLDER_S3_BUCKET
-import com.mahdiwafy.keyvault.PLACEHOLDER_S3_KEEPASS_KEY
 import com.mahdiwafy.keyvault.PLACEHOLDER_S3_PREFIX
 import com.mahdiwafy.keyvault.PLACEHOLDER_S3_REGION
 import com.mahdiwafy.keyvault.PLACEHOLDER_URL_S3_ENDPOINT
@@ -80,8 +79,7 @@ private fun S3SettingsContent(
 ) {
     // Only an existing database is checked with a read; anything else
     // is checked by writing and removing a probe.
-    val readOnlyTest = args.purpose == S3SettingsRoute.Purpose.KeePassDatabase &&
-        args.keePassMode == S3SettingsRoute.KeePassMode.Open
+    val readOnlyTest = false
 
     val localNetworkPermission = rememberLocalNetworkPermission()
     val scrollBehavior = ToolbarBehavior.behavior()
@@ -198,21 +196,12 @@ private fun LazyListScope.s3PathItem(
         FlatTextField(
             modifier = Modifier
                 .padding(horizontal = Dimens.fieldHorizontalPadding),
-            label = when (purpose) {
-                S3SettingsRoute.Purpose.Prefix -> stringResource(Res.string.s3_settings_prefix_title)
-                S3SettingsRoute.Purpose.KeePassDatabase -> stringResource(Res.string.s3_settings_key_title)
-            },
+            label = stringResource(Res.string.s3_settings_prefix_title),
             value = state.path.toTextFieldModel(
                 textRevision = state.pathRevision.value,
-                hint = when (purpose) {
-                    S3SettingsRoute.Purpose.Prefix -> PLACEHOLDER_S3_PREFIX
-                    S3SettingsRoute.Purpose.KeePassDatabase -> PLACEHOLDER_S3_KEEPASS_KEY
-                },
+                hint = PLACEHOLDER_S3_PREFIX,
                 error = state.error.textIfOwnedBy(
                     S3FormError.PrefixInvalid,
-                    S3FormError.KeyRequired,
-                    S3FormError.KeyInvalid,
-                    S3FormError.KeyExtensionRequired,
                 ),
             ),
             shapeState = ShapeState.END,

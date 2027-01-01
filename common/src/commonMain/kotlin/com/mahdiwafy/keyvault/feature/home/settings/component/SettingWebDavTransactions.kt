@@ -42,7 +42,6 @@ fun settingWebDavTransactionsProvider(
                 "transactions",
                 "atomic",
                 "move",
-                "keepass",
             ),
         ),
     ) {

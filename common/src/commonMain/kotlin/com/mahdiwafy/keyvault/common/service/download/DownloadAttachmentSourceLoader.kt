@@ -7,8 +7,6 @@ import com.mahdiwafy.keyvault.common.io.throwIfFatalOrCancellation
 import com.mahdiwafy.keyvault.common.model.DownloadAttachmentRequestData
 import com.mahdiwafy.keyvault.common.model.MasterSession
 import com.mahdiwafy.keyvault.common.service.file.FileService
-import com.mahdiwafy.keyvault.common.service.keepass.DefaultKeePassAttachmentStorageFactory
-import com.mahdiwafy.keyvault.common.service.keepass.KeePassAttachmentReader
 import com.mahdiwafy.keyvault.common.service.session.AttachmentSessionAccess
 import com.mahdiwafy.keyvault.common.service.session.NativeAttachmentSessionAccess
 import com.mahdiwafy.keyvault.common.service.session.OfflineAttachmentSessionAccess
@@ -63,11 +61,7 @@ class DownloadAttachmentSourceLoaderImpl internal constructor(
                 loader.fileLoader(request, source, writer)
             }
 
-        is DownloadAttachmentRequestData.KeePassSource ->
-            withSessionLoader(sessionAccess::invoke) { loader ->
-                loader.fileLoader(request, source, writer)
-            }
-
+        
         // The key of the copy lives in the vault, so
         // only an unlocked vault can read it.
         is DownloadAttachmentRequestData.OfflineCopySource ->
@@ -100,65 +94,3 @@ class DownloadAttachmentSourceLoaderImpl internal constructor(
     }
 }
 
-internal interface KeePassAttachmentSourceLoader {
-    fun fileLoader(
-        request: DownloadAttachmentRequestData,
-        source: DownloadAttachmentRequestData.KeePassSource,
-        writer: DownloadWriter,
-    ): Flow<DownloadProgress>
-}
-
-internal class KeePassAttachmentSourceLoaderImpl internal constructor(
-    private val keePassSourceResolver: KeePassAttachmentSourceResolver,
-    private val keePassAttachmentReader: KeePassAttachmentReader,
-) : KeePassAttachmentSourceLoader {
-    // The generic catch converts any load failure into a Complete(left)
-    // event; fatal errors and cancellation are rethrown first.
-    @Suppress("TooGenericExceptionCaught")
-    override fun fileLoader(
-        request: DownloadAttachmentRequestData,
-        source: DownloadAttachmentRequestData.KeePassSource,
-        writer: DownloadWriter,
-    ): Flow<DownloadProgress> = channelFlow {
-        send(DownloadProgress.Loading())
-        val downloadContext = currentCoroutineContext()
-        val result = try {
-            withContext(Dispatchers.IO) {
-                keePassSourceResolver.resolve(request, source).use { resolved ->
-                    keePassAttachmentReader.read(
-                        token = resolved.token,
-                        contentHash = resolved.contentHash,
-                        expectedSize = resolved.expectedSize,
-                    ).use { staged ->
-                        trySend(
-                            DownloadProgress.Loading(
-                                downloaded = 0L,
-                                total = staged.size,
-                            ),
-                        )
-                        staged.source().use { verifiedSource ->
-                            writer.writeVerifiedSource(
-                                source = verifiedSource,
-                                checkCancellation = downloadContext::ensureActive,
-                                onProgress = { downloaded ->
-                                    trySend(
-                                        DownloadProgress.Loading(
-                                            downloaded = downloaded,
-                                            total = staged.size,
-                                        ),
-                                    )
-                                },
-                            )
-                        }
-                    }
-                }
-            }
-            writer.locationUri().right()
-        } catch (e: Throwable) {
-            currentCoroutineContext().ensureActive()
-            e.throwIfFatalOrCancellation()
-            e.left()
-        }
-        send(DownloadProgress.Complete(result))
-    }
-}

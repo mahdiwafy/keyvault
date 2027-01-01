@@ -38,16 +38,7 @@ data class DownloadAttachmentRequestData(
         }
     }
 
-    /**
-     * A binary embedded in the current KeePass database. The hash reference is
-     * stable; the session-bound loader resolves the database and validates
-     * the current attachment before reading it.
-     */
-    data class KeePassSource(
-        val hashRef: String,
-        val expectedSize: Long?,
-    ) : Source
-
+    
     /**
      * The copy of the attachment that this device keeps available offline.
      * Requests reach the download journal, which opens while the vault is

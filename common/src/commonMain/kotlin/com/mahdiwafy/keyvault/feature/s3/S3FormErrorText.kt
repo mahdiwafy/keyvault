@@ -1,14 +1,12 @@
 package com.mahdiwafy.keyvault.feature.s3
 
 import androidx.compose.runtime.Composable
-import com.mahdiwafy.keyvault.feature.remotepicker.KEEPASS_DATABASE_EXTENSION
 import com.mahdiwafy.keyvault.res.Res
 import com.mahdiwafy.keyvault.res.error_s3_access_key_id_invalid
 import com.mahdiwafy.keyvault.res.error_s3_access_key_id_required
 import com.mahdiwafy.keyvault.res.error_s3_bucket_invalid
 import com.mahdiwafy.keyvault.res.error_s3_bucket_required
 import com.mahdiwafy.keyvault.res.error_s3_endpoint_invalid
-import com.mahdiwafy.keyvault.res.error_s3_key_extension
 import com.mahdiwafy.keyvault.res.error_s3_key_invalid
 import com.mahdiwafy.keyvault.res.error_s3_key_required
 import com.mahdiwafy.keyvault.res.error_s3_prefix_invalid
@@ -25,10 +23,6 @@ fun s3FormErrorText(
     S3FormError.PrefixInvalid -> stringResource(Res.string.error_s3_prefix_invalid)
     S3FormError.KeyRequired -> stringResource(Res.string.error_s3_key_required)
     S3FormError.KeyInvalid -> stringResource(Res.string.error_s3_key_invalid)
-    S3FormError.KeyExtensionRequired -> stringResource(
-        Res.string.error_s3_key_extension,
-        KEEPASS_DATABASE_EXTENSION,
-    )
     S3FormError.AccessKeyIdRequired -> stringResource(Res.string.error_s3_access_key_id_required)
     S3FormError.AccessKeyIdInvalid -> stringResource(Res.string.error_s3_access_key_id_invalid)
     S3FormError.SecretAccessKeyRequired -> stringResource(Res.string.error_s3_secret_access_key_required)
