@@ -108,3 +108,10 @@ class RemoveAccountByIdImpl(
                 .bind()
         }
 }
+
+/** KeePass document grants are gone; nothing to release. */
+internal suspend fun com.mahdiwafy.keyvault.data.Database.releaseUnusedGrants(
+    access: com.mahdiwafy.keyvault.common.service.file.DocumentAccess,
+    backups: BackupConfigRepository,
+    removed: List<String>,
+) = Unit

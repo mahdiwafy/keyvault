@@ -81,6 +81,7 @@ internal fun s3FormErrors(
     val pathError = when (purpose) {
         S3SettingsRoute.Purpose.Prefix -> S3FormError.PrefixInvalid
             .takeUnless { isValidS3Prefix(path) }
+        S3SettingsRoute.Purpose.KeePassDatabase -> null
     }
     return s3ConnectionErrors(input, hasSavedSecret) + listOfNotNull(pathError)
 }

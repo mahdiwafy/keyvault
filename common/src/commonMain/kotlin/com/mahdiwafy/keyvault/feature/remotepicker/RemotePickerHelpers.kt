@@ -49,6 +49,9 @@ internal fun validateRemotePickerFileName(
                 '\\' in normalized ->
             RemotePickerState.FileNameError.Invalid
 
+        !normalized.endsWith(KEEPASS_DATABASE_EXTENSION, ignoreCase = true) ->
+            RemotePickerState.FileNameError.ExtensionRequired
+
         existingNames.any { name -> name.equals(normalized, ignoreCase = ignoreCase) } ->
             RemotePickerState.FileNameError.AlreadyExists
 
@@ -65,10 +68,18 @@ internal fun RemotePickerState.FileNameError.messageRes(): Pair<StringResource, 
         Res.string.webdav_picker_filename_invalid to emptyArray()
 
     RemotePickerState.FileNameError.ExtensionRequired ->
-        Res.string.webdav_picker_filename_extension to arrayOf("")
+        Res.string.webdav_picker_filename_extension to arrayOf(KEEPASS_DATABASE_EXTENSION)
 
     RemotePickerState.FileNameError.AlreadyExists ->
         Res.string.webdav_picker_filename_exists to emptyArray()
 }
 
-internal const val DEFAULT_REMOTE_PICKER_DATABASE_NAME = "database"
+internal fun isRemotePickerFileSelectable(
+    mode: RemotePickerMode,
+    fileName: String,
+): Boolean =
+    mode == RemotePickerMode.OpenKeePassDatabase &&
+            fileName.endsWith(KEEPASS_DATABASE_EXTENSION, ignoreCase = true)
+
+internal const val DEFAULT_REMOTE_PICKER_DATABASE_NAME = "database.kdbx"
+const val KEEPASS_DATABASE_EXTENSION = ".kdbx"

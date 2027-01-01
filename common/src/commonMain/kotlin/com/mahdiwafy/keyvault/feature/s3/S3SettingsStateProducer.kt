@@ -207,6 +207,7 @@ internal fun buildS3PickerArgs(
         accessKey = input.toS3AccessKey(),
         mode = when (purpose) {
             S3SettingsRoute.Purpose.Prefix -> RemotePickerMode.SelectFolder
+            S3SettingsRoute.Purpose.KeePassDatabase -> RemotePickerMode.OpenKeePassDatabase
         },
         initialPath = initialPath,
         initialFileName = initialFileName,

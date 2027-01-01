@@ -268,6 +268,8 @@ private fun webDavPickerMode(
 ): RemotePickerMode = when (purpose) {
     WebDavSettingsRoute.Purpose.Collection ->
         RemotePickerMode.SelectFolder
+    WebDavSettingsRoute.Purpose.KeePassDatabase ->
+        RemotePickerMode.OpenKeePassDatabase
 }
 
 private fun buildWebDavPickerArgsFromExistingRoot(
