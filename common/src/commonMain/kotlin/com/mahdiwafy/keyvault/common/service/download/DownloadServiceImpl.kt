@@ -6,8 +6,6 @@ import com.mahdiwafy.keyvault.common.model.DownloadAttachmentRequestData
 import com.mahdiwafy.keyvault.common.model.RemoveAttachmentRequest
 import com.mahdiwafy.keyvault.common.service.attachment.offline.offlineAttachmentUrl
 import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
-import com.mahdiwafy.keyvault.common.service.keepass.KeePassUtil
-import com.mahdiwafy.keyvault.common.service.keepass.generateAttachmentUrl
 import com.mahdiwafy.keyvault.common.service.text.Base32Service
 
 class DownloadServiceImpl(
@@ -43,11 +41,6 @@ class DownloadServiceImpl(
             is DownloadAttachmentRequestData.UrlSource -> DownloadQueueRequest.Source.Url(
                 url = source.url,
                 urlIsOneTime = source.urlIsOneTime,
-            )
-
-            is DownloadAttachmentRequestData.KeePassSource -> DownloadQueueRequest.Source.KeePass(
-                url = source.hashRef,
-                expectedSize = source.expectedSize,
             )
 
             is DownloadAttachmentRequestData.OfflineCopySource -> DownloadQueueRequest.Source.Offline(

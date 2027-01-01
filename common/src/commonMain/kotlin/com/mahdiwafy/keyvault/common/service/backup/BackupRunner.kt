@@ -651,7 +651,6 @@ class BackupRunner(
             sourceType = when (meta.source) {
                 is DownloadAttachmentRequestData.DirectSource -> "direct"
                 is DownloadAttachmentRequestData.UrlSource -> "url"
-                is DownloadAttachmentRequestData.KeePassSource -> "keepass"
                 is DownloadAttachmentRequestData.OfflineCopySource -> "offline"
                 // Opened from the device's blob, as a download is: the backup holds the
                 // file as it holds the other accounts' files, sealed under its own key.

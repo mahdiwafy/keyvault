@@ -11,7 +11,6 @@ import com.mahdiwafy.keyvault.common.service.attachment.offline.isOfflineAttachm
 import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
 import com.mahdiwafy.keyvault.common.service.download.scheduler.DownloadBackgroundScheduler
 import com.mahdiwafy.keyvault.common.service.download.store.DownloadFileStore
-import com.mahdiwafy.keyvault.common.service.keepass.isKeePassAttachmentUrl
 import com.mahdiwafy.keyvault.common.service.text.Base64Service
 import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
 import com.mahdiwafy.keyvault.common.util.catch
@@ -110,11 +109,6 @@ class DownloadManagerImpl(
         DownloadQueueRequest(
             tag = downloadInfo.downloadTag(),
             source = when {
-                downloadInfo.url.isKeePassAttachmentUrl() -> DownloadQueueRequest.Source.KeePass(
-                    url = downloadInfo.url,
-                    expectedSize = null,
-                )
-
                 downloadInfo.url.isOfflineAttachmentUrl() -> DownloadQueueRequest.Source.Offline(
                     url = downloadInfo.url,
                 )
@@ -353,12 +347,6 @@ private fun DownloadQueueRequest.toAttachmentRequestData() = DownloadAttachmentR
             DownloadAttachmentRequestData.UrlSource(
                 url = source.url,
                 urlIsOneTime = source.urlIsOneTime,
-            )
-
-        is DownloadQueueRequest.Source.KeePass ->
-            DownloadAttachmentRequestData.KeePassSource(
-                hashRef = source.url,
-                expectedSize = source.expectedSize,
             )
 
         // The URL only names the attachment, the tag already does that.

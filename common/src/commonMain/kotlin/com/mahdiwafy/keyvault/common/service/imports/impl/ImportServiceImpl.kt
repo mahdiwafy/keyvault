@@ -21,7 +21,6 @@ import com.mahdiwafy.keyvault.common.service.imports.impl.chromium.ChromiumCsvIm
 import com.mahdiwafy.keyvault.common.service.imports.impl.dashlane.DashlaneImporter
 import com.mahdiwafy.keyvault.common.service.imports.impl.enpass.EnpassJsonImporter
 import com.mahdiwafy.keyvault.common.service.imports.impl.firefox.FirefoxCsvImporter
-import com.mahdiwafy.keyvault.common.service.imports.impl.keepass.KeePassImporter
 import com.mahdiwafy.keyvault.common.service.imports.impl.keeper.KeeperCsvImporter
 import com.mahdiwafy.keyvault.common.service.imports.impl.keyvault.KeyVaultZipImporter
 import com.mahdiwafy.keyvault.common.service.imports.impl.lastpass.LastPassCsvImporter
@@ -197,13 +196,6 @@ private fun defaultImporters(
     BitwardenImporter(
         cryptoGenerator = cryptoGenerator,
         cipherEncryptor = cipherEncryptor,
-        sshKeyImportService = sshKeyImportService,
-    ),
-    KeePassImporter(
-        cryptoGenerator = cryptoGenerator,
-        base32Service = base32Service,
-        base64Service = base64Service,
-        json = json,
         sshKeyImportService = sshKeyImportService,
     ),
     OnePasswordImporter(

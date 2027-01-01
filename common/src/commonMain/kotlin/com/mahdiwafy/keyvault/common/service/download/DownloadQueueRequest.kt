@@ -41,13 +41,6 @@ data class DownloadQueueRequest(
             override val urlIsOneTime: Boolean,
         ) : Source
 
-        data class KeePass(
-            override val url: String,
-            val expectedSize: Long?,
-        ) : Source {
-            override val urlIsOneTime: Boolean = false
-        }
-
         /**
          * The offline copy of the attachment, see
          * [com.mahdiwafy.keyvault.common.service.attachment.offline.offlineAttachmentUrl].
