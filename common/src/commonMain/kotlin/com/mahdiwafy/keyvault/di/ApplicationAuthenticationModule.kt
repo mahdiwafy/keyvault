@@ -127,6 +127,8 @@ internal class ApplicationAuthenticationModule {
 
         single<com.mahdiwafy.keyvault.common.usecase.impl.Fido2UnlockService>()
 
+        single<com.mahdiwafy.keyvault.common.usecase.impl.PinUnlockService>()
+
         single<GenerateMasterHashUseCaseImpl>() bind GenerateMasterHashUseCase::class
 
         single<GenerateMasterKeyUseCaseImpl>() bind GenerateMasterKeyUseCase::class

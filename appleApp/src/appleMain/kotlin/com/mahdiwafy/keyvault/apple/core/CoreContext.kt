@@ -208,6 +208,7 @@ private fun appleKernelModule(
                 fido2UnlockAvailability = get(),
                 fido2UnlockService = get(),
                 base64Service = get(),
+                pinUnlockService = get(),
                 scope = kernelScope,
             )
         }

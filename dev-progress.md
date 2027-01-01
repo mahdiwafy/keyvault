@@ -491,3 +491,59 @@ Owned native/relay code still in tree:
   plugins/dependencies from this VM (Java TCP blocked by sandbox
   egress; see above), and there is no Android SDK or cargo.
   Do not treat this as CI-green; run fast-build (android) next.
+
+## PIN unlock (2027-01-01, kv2-pin)
+
+- [x] PIN unlock as its own unlock method, following the existing
+  protector pattern (biometric/YubiKey/FIDO2): `Fingerprint.pin`
+  (`FingerprintPin`, persisted as a JSON element in the fingerprint
+  store like `fido2`; invalid protectors are ignored on read, master
+  password recovery preserved). The PIN is never stored: the master
+  key is wrapped with AES-CBC-256+HMAC-SHA256 (`CipherEncryptor`
+  type `2.`) under a key derived from the PIN with Argon2id
+  (t=3, m=64 MiB, p=4 — same cost class as the master password,
+  32-byte random salt) expanded via HKDF-SHA256 (info
+  `keyvault-pin-unlock-v1`, 32-byte salt, 64-byte key). Parameters
+  are stored per protector and bounds-validated on read so a tampered
+  store cannot force an oversized derivation.
+- [x] Settings → Security → PIN unlock: set/change/remove, each gated
+  by a fresh master-password/biometric confirmation (elevated-access
+  dialog) plus a live unlocked session in `PinUnlockService`; PIN is
+  4–8 digits, entered twice.
+- [x] Unlock screen: PIN field is the initial mode when a PIN is set,
+  "Use master password instead" / "Use PIN instead" toggle keeps the
+  master password fallback always available; biometric/YubiKey/FIDO2
+  buttons unchanged. PIN text is form-local and cleared on submit and
+  on form teardown. Wear OS and Apple autofill unlock do not pass the
+  PIN option yet (password/biometric there, unchanged).
+- [x] Attempt limit: wrong PINs increment a persisted counter; at 5
+  failures the protector is deleted (PIN unlock off until re-set
+  after a master-password/biometric unlock). A correct PIN resets
+  the counter. Remaining attempts are shown in the error.
+- [x] Lifecycle: changing the master password deletes the PIN (it
+  wraps the same master key under a weaker secret); a
+  key-derivation-only change keeps it. Clear-data/logout wipes the
+  fingerprint store, PIN included. An older build rewriting the
+  fingerprint drops the unknown `pin` JSON key (same as `fido2`) —
+  PIN silently off, password unaffected.
+- [x] Strings: base `values/strings.xml` only (`pin_unlock_*`);
+  translations stale, need a localization pass.
+- [x] Tests: `PinUnlockServiceTest` (desktopTest) — round-trip, PIN
+  not in stored protector, countdown + lockout deletes protector,
+  counter reset, disable/invalid PINs, live-session requirement.
+- Verification: local compile NOT possible in this VM — no Android
+  SDK and the Gradle wrapper cannot download its distribution
+  (SSL failure through the egress proxy), so `./gradlew
+  :common:compileKotlinDesktop` never started. Static checks only:
+  strings.xml parses, all new string references exist, wiring greps
+  (DI, hub, security pane, unlock route/screen/producer) consistent.
+  Needs CI (fast-build) + on-device test before release.
+- Known limits/risks: a 4-digit PIN has ~13 bits of entropy; offline
+  guessing against an extracted fingerprint store is bounded only by
+  the Argon2id cost (~10k guesses for 4 digits), so PIN unlock is a
+  convenience lock, not a substitute for a strong master password —
+  longer PINs (up to 8) are supported. The persisted attempt counter
+  only stops online guessing through the app; anyone who can write
+  the store can reset it (but then they already have the ciphertext
+  for offline attack). PIN unlock latency is similar to master
+  password unlock by design.

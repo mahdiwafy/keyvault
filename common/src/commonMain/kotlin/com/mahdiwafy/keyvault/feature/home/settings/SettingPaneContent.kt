@@ -188,6 +188,7 @@ import com.mahdiwafy.keyvault.feature.home.settings.component.settingWebDavTrans
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingWebsiteIconsProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingWriteAccessProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingFido2UnlockProvider
+import com.mahdiwafy.keyvault.feature.home.settings.component.settingPinUnlockProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingAutoUnlockMethodProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingAutoUnlockFallbackProvider
 import com.mahdiwafy.keyvault.feature.home.settings.component.settingYubiKeyUnlockProvider
@@ -246,6 +247,7 @@ object Setting {
     const val BIOMETRIC = "biometric"
     const val BIOMETRIC_REQUIRE_CONFIRMATION = "biometric_require_confirmation"
     const val FIDO2_UNLOCK = "fido2_unlock"
+    const val PIN_UNLOCK = "pin_unlock"
     const val AUTO_UNLOCK_METHOD = "auto_unlock_method"
     const val AUTO_UNLOCK_FALLBACK = "auto_unlock_fallback"
     const val YUBIKEY_UNLOCK = "yubikey_unlock"
@@ -423,6 +425,7 @@ val hub = mapOf<String, (Scope) -> SettingComponent>(
     Setting.BIOMETRIC to ::settingBiometricsProvider,
     Setting.BIOMETRIC_REQUIRE_CONFIRMATION to ::settingBiometricsRequireConfirmationProvider,
     Setting.FIDO2_UNLOCK to ::settingFido2UnlockProvider,
+    Setting.PIN_UNLOCK to ::settingPinUnlockProvider,
     Setting.AUTO_UNLOCK_METHOD to ::settingAutoUnlockMethodProvider,
     Setting.AUTO_UNLOCK_FALLBACK to ::settingAutoUnlockFallbackProvider,
     Setting.YUBIKEY_UNLOCK to ::settingYubiKeyUnlockProvider,

@@ -15,6 +15,7 @@ class UnlockRoute(
     val lockInfo: VaultState.Unlock.LockInfo?,
     val unlockVaultByFido2: VaultState.Unlock.WithFido2? = null,
     val autoPrompt: VaultState.Unlock.AutoPrompt = VaultState.Unlock.AutoPrompt.Biometric,
+    val unlockVaultByPin: VaultState.Unlock.WithPin? = null,
 ) : Route {
     @Composable
     override fun Content() {
@@ -25,6 +26,7 @@ class UnlockRoute(
             lockInfo = lockInfo,
             unlockVaultByFido2 = unlockVaultByFido2,
             autoPrompt = autoPrompt,
+            unlockVaultByPin = unlockVaultByPin,
         )
     }
 }

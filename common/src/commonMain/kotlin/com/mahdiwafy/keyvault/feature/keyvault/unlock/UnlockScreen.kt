@@ -42,6 +42,7 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.autofill.contentType
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mahdiwafy.keyvault.common.model.VaultState
@@ -93,6 +94,7 @@ fun UnlockScreen(
     lockInfo: VaultState.Unlock.LockInfo?,
     unlockVaultByFido2: VaultState.Unlock.WithFido2? = null,
     autoPrompt: VaultState.Unlock.AutoPrompt = VaultState.Unlock.AutoPrompt.Biometric,
+    unlockVaultByPin: VaultState.Unlock.WithPin? = null,
 ) {
     val loadableState = unlockScreenState(
         clearData = currentKoinScope().get(),
@@ -102,6 +104,7 @@ fun UnlockScreen(
         lockInfo = lockInfo,
         unlockVaultByFido2 = unlockVaultByFido2,
         autoPrompt = autoPrompt,
+        unlockVaultByPin = unlockVaultByPin,
     )
     when (LocalAuthScreen.current.style) {
         AuthScreen.Style.FULL_SCREEN -> {
@@ -217,7 +220,7 @@ fun UnlockDialog(
                         .height(16.dp),
                 )
 
-                UnlockPasswordField(
+                UnlockCredentialField(
                     modifier = Modifier
                         .padding(horizontal = Dimens.fieldHorizontalPadding)
                         .fillMaxWidth(),
@@ -323,7 +326,7 @@ private fun UnlockScreen(
                 }
             },
             center = {
-                UnlockPasswordField(
+                UnlockCredentialField(
                     modifier = Modifier,
                     unlockState = unlockState,
                     focusRequester = focusRequester,
@@ -373,6 +376,72 @@ private fun rememberFocusRequesterAndAutoRequest(
     return focusRequester
 }
 
+/**
+ * The PIN field when PIN unlock is set and PIN mode is active, the
+ * master password field otherwise. The toggle keeps the master
+ * password fallback always reachable.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun UnlockCredentialField(
+    modifier: Modifier = Modifier,
+    unlockState: UnlockState,
+    focusRequester: FocusRequester2,
+) {
+    val pinForm = unlockState.pin
+    Column(modifier = modifier) {
+        if (pinForm != null && pinForm.isPinMode) {
+            val keyboardOnGo: (KeyboardActionScope.() -> Unit)? =
+                pinForm.unlockVaultByPin?.let { unlock -> { unlock.invoke() } }
+            PasswordFlatTextField(
+                modifier = Modifier.fillMaxWidth(),
+                fieldModifier = Modifier
+                    .focusRequester2(focusRequester),
+                testTag = "field:pin",
+                label = stringResource(Res.string.pin_unlock_label),
+                value = pinForm.field,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.NumberPassword,
+                    imeAction = ImeAction.Go,
+                ),
+                keyboardActions = KeyboardActions(
+                    onGo = keyboardOnGo,
+                ),
+            )
+        } else {
+            UnlockPasswordField(
+                modifier = Modifier.fillMaxWidth(),
+                unlockState = unlockState,
+                focusRequester = focusRequester,
+            )
+        }
+        if (pinForm != null) {
+            TextButton(
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .testTag("btn:togglePinMode"),
+                onClick = {
+                    if (pinForm.isPinMode) {
+                        pinForm.onUseMasterPassword?.invoke()
+                    } else {
+                        pinForm.onUsePin?.invoke()
+                    }
+                },
+            ) {
+                Text(
+                    text = stringResource(
+                        if (pinForm.isPinMode) {
+                            Res.string.pin_unlock_use_master_password
+                        } else {
+                            Res.string.pin_unlock_use_pin
+                        },
+                    ),
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun UnlockPasswordField(
@@ -412,12 +481,15 @@ private fun UnlockCtaButton(
     unlockState: UnlockState,
     showIcon: Boolean = true,
 ) {
-    val onUnlockButtonClick by rememberUpdatedState(unlockState.unlockVaultByMasterPassword)
+    val pinForm = unlockState.pin?.takeIf { it.isPinMode }
+    val onUnlockButtonClick by rememberUpdatedState(
+        pinForm?.unlockVaultByPin ?: unlockState.unlockVaultByMasterPassword,
+    )
     Button(
         modifier = modifier
             .testTag("btn:go"),
         shapes = ButtonDefaults.shapes(),
-        enabled = unlockState.unlockVaultByMasterPassword != null,
+        enabled = onUnlockButtonClick != null,
         contentPadding = ButtonDefaults.contentPaddingFor(
             buttonHeight = ButtonDefaults.MinHeight,
         ),
