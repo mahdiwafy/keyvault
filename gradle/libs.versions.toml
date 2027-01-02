@@ -99,7 +99,7 @@ directoryWatcher = "0.19.1"
 diglolCrypto = "0.2.0"
 firebase = "35.1.0"
 # https://github.com/ionspin/kotlin-multiplatform-bignum
-ionspinBignum = "0.3.10"
+ionspinBignum = "0.4.0"
 # https://github.com/tfcporciuncula/flow-preferences
 flowPreferences = "1.9.1"
 googleServicesPlugin = "4.5.0"
