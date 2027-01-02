@@ -30,11 +30,11 @@ in one `.msixupload` file for Partner Center.
 | Property | Used by | Default |
 | --- | --- | --- |
 | `msix_version` | both | `<appVersionName>.0`; CI passes `MAJOR.MINOR.(PATCH*100+n).0`, see `.github/get_msix_version.py` |
-| `msix_publisher_display_name` | both | `Wafy` |
+| `msix_publisher_display_name` | both | `KeyVault` |
 | `msix_store_identity_name` | store | none, the store flavor is skipped when unset |
 | `msix_store_publisher` | store | none, the store flavor is skipped when unset |
 | `msix_sideload_identity_name` | sideload | `MahdiWafy.KeyVault` |
-| `msix_sideload_publisher` | sideload | `CN=Wafy`; must equal the signing certificate subject |
+| `msix_sideload_publisher` | sideload | `CN=KeyVault`; must equal the signing certificate subject |
 | `msix_sideload_pfx_path` | signing | none, the package is left unsigned when unset |
 | `msix_sideload_pfx_password` | signing | none |
 | `msix_sdk_bin_dir` | tools | highest matching `Windows Kits\10\bin\10.*\<arch>`, with an x64 fallback |
@@ -143,3 +143,20 @@ rsvg-convert -w 224 -h 224 $SVG | magick png:- -background none -gravity center 
 rsvg-convert -w 50 -h 50 $SVG -o StoreLogo.png
 rsvg-convert -w 100 -h 100 $SVG -o StoreLogo.scale-200.png
 ```
+
+## Installing the sideload package
+
+Do not double-click the `.msix` and do not install the `-store.msix` flavor
+(unsigned, for Partner Center ingestion only). From an elevated PowerShell,
+trust the signing certificate once, then install the sideload package:
+
+```powershell
+Import-Certificate -FilePath .\keyvault-msix.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+Add-AppxPackage -Path .\KeyVault-<version>-x64.msix
+Get-AppxPackage MahdiWafy.KeyVault
+```
+
+`scripts/install_windows.ps1` in the CI artifact does exactly this. Extracting
+the MSIX and running `KeyVault.exe` portable gives no package identity: the
+passkey provider and the browser-connector execution alias only exist for the
+installed package.

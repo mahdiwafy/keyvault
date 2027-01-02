@@ -20,6 +20,13 @@ const SAFARI_MIN_VERSION = "18.4";
 // Chromium extension always gets the ID ngjnjkolmoemeghbpilkeiimhacfmkdp. Store
 // builds must not carry a key. The same builds call the DEV native host, see
 // NATIVE_HOST_NAME in src/lib/native/connection.ts.
+// Fixed public key for sideload (unpacked) production builds, enabled with
+// KEYVAULT_EXTENSION_SIDELOAD=1, so the extension ID is always
+// cbegilmcjphnfhimadheojoihlhdcjha and the desktop allowlist can name it.
+// Store builds must not carry a key.
+const SIDELOAD_KEY =
+  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2w0FAiWCbwXI3N6VfniakLlHanahgTbcENMsHwWvQEVXlo5aMHYZRaWrfOMoFcOEwb1UkpgH2hDmO0MfcOgde44O3xriWPbdhMwZabTmbtO9x1rEcaPFtHLb5gturKm0AsHTHdzdwsUwyj29u0tQAoLLIf+c9FT5K3xHQuvyeWtYxy7gSzF+tmJTBUsnHfuKUbLw7c8EQEauIMhbf6bZFgYKA1OyCmXlp/QwNP6Cj1NokMk7SZpOcmmLwkXLyrKoolxwY3umYAEXCY5B6nbZGIl2EAShCFEbx2PX9sXUYEl5NqH6Xg1UrvuJYsf3uDUvxao/dKYTqgWMMuDEFImUuwIDAQAB";
+
 const DEV_KEY =
   "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxUn9JWfFYECIEfD/UkyAemE4LJpYM7IiywYc5tnFnKW+K6HZiLxGDV5GJkZw7ue7" +
   "DS7bPAkNemVhpF9eircSKidlr+r6qgRAJ96SiH2CNqMhWJCP52F4ATbVKSDgBLfWnMkMo4nllgPGnpQXfDAJklqUzIbEXFfQLawfE0aKxSEz" +
@@ -227,6 +234,9 @@ export default defineConfig({
           }
         : {}),
       ...(chromium && mode === "development" ? { key: DEV_KEY } : {}),
+      ...(chromium && mode !== "development" && process.env.KEYVAULT_EXTENSION_SIDELOAD === "1"
+        ? { key: SIDELOAD_KEY }
+        : {}),
     };
   },
   hooks: {

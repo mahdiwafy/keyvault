@@ -150,7 +150,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: windows-msix-${{ matrix.msix_arch }}
-          path: desktopApp/build/compose/binaries/main-release/msix/*.msix
+          path: |
+            desktopApp/build/compose/binaries/main-release/msix/KeyVault-*-x64.msix
+            signing/windows/keyvault-msix.cer
+            scripts/install_windows.ps1
           retention-days: 14
 
   extension:
@@ -204,6 +207,6 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "KeyVault $VERSION" --generate-notes
           gh release upload "$TAG" --clobber \
             dist/android-apk/apk/none/release/*.apk \
-            dist/windows-msix-x64/*.msix \
+            dist/windows-msix-x64/KeyVault-*-x64.msix \
             dist/browser-extension/*.zip
           gh release view "$TAG" --json url,assets --jq '"release: \(.url)", (.assets[] | "  \(.name) \(.size)")'

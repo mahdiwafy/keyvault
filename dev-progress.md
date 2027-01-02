@@ -859,3 +859,20 @@ Layak dan aman dengan batas tegas:
   2027-01-16): `KeyVault-1.0.0-x64.msix` (sideload, untuk test
   laptop) + `KeyVault-1.0.0-x64-store.msix` (Store, bukan untuk
   install langsung). Test runtime di laptop WAFY-PC menyusul.
+
+## Perbaikan pairing/passkey/use-phone laptop (2027-01-02)
+
+- Akar: extension unpacked ID acak tidak di allowlist native host;
+  desktop portable/extracted MSIX tanpa package identity (passkey
+  mustahil); relay use-phone tidak ada (NXDOMAIN, server terhapus).
+- Pairing: build sideload extension ber-ID tetap
+  `cbegilmcjphnfhimadheojoihlhdcjha` via
+  `KEYVAULT_EXTENSION_SIDELOAD=1` (SIDELOAD_KEY di wxt.config.ts),
+  origin ditambahkan ke allowlist `commonCli/src/browser.rs`.
+  ID terverifikasi dari manifest zip sideload.
+- Windows: artifact CI hanya sideload MSIX + `keyvault-msix.cer` +
+  `scripts/install_windows.ps1`; release tidak lagi publish
+  `-store.msix`. Install beneran (elevated) wajib untuk passkey.
+- Use phone: relay minimal baru `server/relay/` (Node+ws,
+  room-forward, /healthz), test round-trip lulus. Deploy VPS +
+  DNS `relay.keyvault.mahdiwafy.my.id` menyusul di sesi ini.

@@ -30,6 +30,10 @@ pub const CHROMIUM_ORIGINS: &[&str] = &[
     "chrome-extension://pbgoonibllaljhcpadklliddccmhdehh/",
     // Microsoft Edge Add-ons.
     "chrome-extension://jmiinenokkmkljkgaahelgacgkjemebb/",
+    // Sideload (unpacked) production build, fixed by SIDELOAD_KEY in
+    // browserExtension/wxt.config.ts. Pairing approval in the app remains
+    // the gate; this only lets the connector start.
+    "chrome-extension://cbegilmcjphnfhimadheojoihlhdcjha/",
 ];
 
 /// The unpacked development build of `browserExtension/`, whose ID the dev
