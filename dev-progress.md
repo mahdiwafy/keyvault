@@ -679,3 +679,8 @@ Layak dan aman dengan batas tegas:
 
 - Bukti user: sheet fingerprint di atas layar verifikasi yang memenuhi hampir seluruh layar — terasa membuka full app. Penyebab: `ExtensionScaffold` selalu `fillMaxHeight(0.92f)` untuk semua permukaan eksternal; MainActivity sebenarnya tidak diluncurkan di jalur credential mana pun.
 - Perbaikan: `ExtensionScaffold`/`CredentialScaffold` dapat mode `compact` (58% tinggi, animasi, tap scrim = cancel). Compact untuk passkey get, password get, autofill verify, credential unlock, dan passkey create selama belum memilih cipher (picker save tetap tinggi). Autofill picker/save tetap tinggi karena daftar/form. CompanionAuthActivity sekalian dapat tema Dialog translucent yang tertinggal.
+
+## Navbar pill floating full-screen + animasi (2027-01-02)
+
+- Keluhan user: background navbar lama masih tampil di belakang pill, konten tidak full-screen, animasi aneh. Penyebab: layout Column — konten berhenti di atas strip navbar tersendiri, pill duduk di strip opaque itu.
+- Perbaikan: konten Box full-screen, pill overlay melayang di atas konten (transparan di sekitar pill, hanya pill yang punya surface/shadow), inset bawah tetap dikonsumsi agar item terakhir tidak tertutup. Pill masuk/keluar slide+fade spring expressive; ikon destinasi aktif scale spring 1.12. Destinasi/badge/label tidak berubah.

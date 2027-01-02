@@ -2,6 +2,13 @@ package com.mahdiwafy.keyvault.feature.home
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
@@ -19,6 +26,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -71,6 +79,7 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -438,7 +447,9 @@ fun HomeScreenContent(
             var bottomNavBarSize by remember {
                 mutableStateOf(64.dp)
             }
-            Column(
+            // Full-screen content with the pill floating over it:
+            // no opaque strip behind the pill, content flows behind.
+            Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
@@ -462,8 +473,7 @@ fun HomeScreenContent(
                     // so the focus group of the content wraps the node.
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
+                            .fillMaxSize()
                             .focusRequester(contentFocusRequester)
                             .tabFocusRestorer()
                             .focusGroup(),
@@ -515,6 +525,11 @@ fun HomeScreenContent(
 //                            } else Modifier
 //                        ),
 //                )
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth(),
+                ) {
                 AnimatedVisibility(
                     visible = allowScreenshotsState.value,
                 ) {
@@ -549,6 +564,20 @@ fun HomeScreenContent(
                 }
                 AnimatedVisibility(
                     visible = bottomNavBarVisible,
+                    enter = slideInVertically(
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessMediumLow,
+                        ),
+                        initialOffsetY = { it },
+                    ) + fadeIn(),
+                    exit = slideOutVertically(
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioNoBouncy,
+                            stiffness = Spring.StiffnessMedium,
+                        ),
+                        targetOffsetY = { it },
+                    ) + fadeOut(),
                 ) {
                     val updatedDensity by rememberUpdatedState(LocalDensity.current)
                     Column(
@@ -659,6 +688,7 @@ fun HomeScreenContent(
                         }
                         }
                     }
+                }
                 }
             }
         }
@@ -990,6 +1020,14 @@ private fun NavigationIcon(
     count: Int?,
     shortcutHint: String? = null,
 ) {
+    val iconScale by animateFloatAsState(
+        targetValue = if (selected) 1.12f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium,
+        ),
+        label = "navIconScale",
+    )
     BadgedBox(
         badge = {
             AnimatedNewCounterBadge(
@@ -997,7 +1035,12 @@ private fun NavigationIcon(
             )
         },
     ) {
-        Box {
+        Box(
+            modifier = Modifier.graphicsLayer {
+                scaleX = iconScale
+                scaleY = iconScale
+            },
+        ) {
             Crossfade(targetState = selected) {
                 val vector = if (it) {
                     iconSelected
