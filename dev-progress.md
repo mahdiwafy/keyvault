@@ -845,3 +845,17 @@ Layak dan aman dengan batas tegas:
 - Hasil: 4452 test extension lulus (1 skipped), typecheck bersih.
   Belum terverifikasi di browser user: load unpacked, pairing
   desktop/HP, autofill, save, passkey.
+
+## Verifikasi compile Windows (2027-01-02)
+
+- fast-build platform=windows run 53256200770: compile + packaging
+  MSIX sukses, gagal di verify — smoke script masih mewajibkan
+  marker `webrtc=PASS` padahal stack WebRTC sudah dihapus
+  (20946355) dan probe/marker Kotlin sudah dibuang; script Python
+  tertinggal. Diperbaiki 014c2f30 (marker + test), tanpa perubahan
+  perilaku Android/desktop.
+- Run ulang 53259273676 hijau 40m56s, smoke lulus kedua flavor
+  MSIX. Artifact `windows-msix-x64` (383 MB, kedaluwarsa
+  2027-01-16): `KeyVault-1.0.0-x64.msix` (sideload, untuk test
+  laptop) + `KeyVault-1.0.0-x64-store.msix` (Store, bukan untuk
+  install langsung). Test runtime di laptop WAFY-PC menyusul.
