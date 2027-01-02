@@ -799,3 +799,6 @@ Layak dan aman dengan batas tegas:
 - Draft lain dijalankan sekalian: inset bawah floating navbar,
   root activity sheet transparan, opsi verifikasi
   face+PIN+fingerprint+master password.
+- Build hijau: run 53245344731 success 22m57s (run pertama
+  53244426726 gagal: import calculateBottomPadding tak terpakai
+  di HomeScreen, diperbaiki 5e1a88a0).
