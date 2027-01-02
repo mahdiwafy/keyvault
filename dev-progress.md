@@ -944,3 +944,21 @@ utama sekarang standalone; pairing desktop + use-phone tetap pelengkap.
   sync, unlock PIN/master password, autofill/save/TOTP/passkey
   tanpa desktop. 4465 test lulus. Belum teruji Vaultwarden asli.
 - fast-build windows run 53282530573 hijau.
+- Fix lokalisasi standalone (2027-01-02 17:42 WIB, screenshot user):
+  string standalone tampil kunci mentah karena 22 kunci
+  `browser_extension_standalone_*` belum masuk
+  `browserExtension/strings.allowlist`, jadi generator tidak
+  menyebarkannya; hanya `_locales/en` yang terisi manual.
+  Kunci didaftarkan ke allowlist dan disebar ke semua locale
+  (basis Inggris, pola withBaseFallback). Zip sideload standalone
+  dibangun ulang, semua locale memuat string-nya.
+- Relay use-phone DIHAPUS total atas keputusan user 2027-01-02
+  17:43 WIB "hapus aja relay use phone": container
+  `keyvault-relay` + vhost jetgate relay.keyvault.mahdiwafy.my.id
+  dihapus dari VPS (pegboard tetap 200, port 7400 bebas),
+  `server/relay/` dihapus dari repo, UI use-phone di popup
+  dimatikan (port phone tidak lagi dibuka), entrypoint phone +
+  test-phone dihapus, relay dicabut dari CSP extension.
+  Sisa kode protokol phone di background tidak lagi terjangkau
+  dari UI. Extension standalone jalur utama, pairing desktop
+  pelengkap.

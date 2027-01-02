@@ -29,29 +29,11 @@
   let navigation = $state(0);
   let showStandaloneLogin = $state(false);
   const origin = $derived(tabUrl?.startsWith("https://") ? new URL(tabUrl).origin : undefined);
-  const active = $derived(!privateTab && phone && phone.stage !== "setup" ? phone : null);
-  const start = $derived(!privateTab && phone?.stage === "setup" ? () => phonePort?.postMessage("start") : undefined);
+  const active = null;
+  const start = undefined;
   const unpaired = $derived(
     status.kind === "not_paired" && status.pairing.phase === "idle" && !status.upgrading && !status.webSocket,
   );
-  onMount(() => {
-    const port = browser.runtime.connect({ name: "phone" });
-    phonePort = port;
-    port.onMessage.addListener(
-      (event: MenuPhoneStatus | { kind: "phone_result"; tabId: number; origin: string; filled: boolean }) => {
-        if ("kind" in event) {
-          if (event.tabId === tabId && event.origin === origin)
-            snackbar?.show(
-              t(event.filled ? "browser_extension_phone_filled_title" : "browser_extension_phone_fill_error"),
-            );
-        } else phone = event;
-      },
-    );
-    port.onDisconnect.addListener(() => {
-      phone = null;
-    });
-    return () => port.disconnect();
-  });
 
   const client = new PopupClient((next) => {
     if (status.kind !== next.kind) statusRevision++;
