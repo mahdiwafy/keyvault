@@ -394,6 +394,30 @@ describe("standalone flow", () => {
     await second.init();
     expect(second.snapshot).toEqual({ kind: "unlocked" });
   });
+
+  it("fills with a handle minted before a service-worker restart", async () => {
+    const server = await fakeServer();
+    const first = makeVault(server.fetchFn);
+    await first.vault.login({ server: "https://vault.example.test", email: EMAIL, password: PASSWORD });
+    const suggest = await first.vault.request("suggest", { url: "https://login.example.com/" });
+    const handle = suggest.items[0]!.handle;
+    // The handle is persisted to session storage asynchronously.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const second = new StandaloneVault({
+      storage: first.storage,
+      sessionStorage: first.sessionStorage,
+      onStatus: () => undefined,
+      openPopup: async () => undefined,
+      fetchFn: server.fetchFn,
+    });
+    await second.init();
+    expect(second.snapshot).toEqual({ kind: "unlocked" });
+    // The inline menu still shows the item with this handle; clicking it fills.
+    expect(await second.request("fill", { handle, url: "https://example.com/", totp: true })).toMatchObject({
+      username: "alice",
+      password: "s3cret",
+    });
+  });
 });
 
 // endregion

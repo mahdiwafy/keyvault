@@ -744,7 +744,11 @@ export async function fillLogin(item: VaultItem, withTotp: boolean): Promise<Fil
     ...(item.login?.username !== undefined ? { username: item.login.username } : {}),
     ...(item.login?.password !== undefined ? { password: item.login.password } : {}),
   };
-  if (withTotp && item.login?.totp !== undefined) result.totp = await totpCode(item.login.totp);
+  if (withTotp && item.login?.totp !== undefined) {
+    // A broken/unsupported TOTP secret must not block the login fill itself.
+    result.totp = await totpCode(item.login.totp).catch(() => undefined);
+    if (result.totp === undefined) delete result.totp;
+  }
   return result;
 }
 

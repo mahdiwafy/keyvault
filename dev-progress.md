@@ -1005,3 +1005,17 @@ utama sekarang standalone; pairing desktop + use-phone tetap pelengkap.
   `EncStringCodecTest` yang mengasumsikan salt=email untuk vektor
   itu patut dicek ulang. Belum teruji ulang melawan
   vault.mahdiwafy.my.id asli — langkah user: load zip baru, login.
+- Fix autofill standalone tidak berfungsi (2027-01-02, laporan user:
+  login berhasil, inline menu tampil di form Proton, klik item tidak
+  mengisi): akar masalah handle item standalone hanya hidup di memori
+  service worker — SW MV3 mati saat idle (menu dibiarkan terbuka
+  selagi user menghapus password Chrome), session restore membuka
+  vault lagi tapi handle yang ditampilkan menu sudah mati
+  (`invalid_request`), dan klik pada menu yang port-nya terputus
+  hilang diam-diam. Handle kini dipersist ke storage.session
+  bersama user key dan di-rebind ke item/passkey yang sama setelah
+  restart; klik pada menu terputus menampilkan instruksi toolbar,
+  bukan diam; TOTP rusak/tidak didukung tidak lagi memblokir fill
+  username/password. Test baru: fill dengan handle dari sebelum
+  restart service worker. Zip sideload standalone dibangun ulang ke
+  `~/workspace/your_files/keyvault-extension-standalone/`.

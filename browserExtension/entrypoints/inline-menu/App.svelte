@@ -406,7 +406,10 @@
   /** Acts on trusted clicks only, once the menu was visible for a while. Enter clicks too, and Space but on a login's row. */
   function act(event: MouseEvent, request: MenuRequest) {
     if (busy || !gate.allows(event)) return;
-    if (disconnected && view.kind === "status") return showToolbarInstructions();
+    // The background (service worker) can die while this menu sits open; a
+    // click then must not vanish silently into the dead port.
+    if (disconnected && request.kind !== "close" && request.kind !== "resize")
+      return showToolbarInstructions();
     openingPopup = request.kind === "open_popup";
     error = null;
     port.send(request);
@@ -442,7 +445,7 @@
   function select(handle: string | null) {
     if (handle !== null) {
       if (busy) return;
-      if (disconnected && view.kind === "status") return showToolbarInstructions();
+      if (disconnected) return showToolbarInstructions();
     }
     selected = handle;
   }

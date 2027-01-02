@@ -117,6 +117,8 @@ export class StandaloneVault {
   private lockTimer: ReturnType<typeof setTimeout> | null = null;
   private readonly handles = new Map<string, { item: VaultItem; passkey?: VaultPasskey }>();
   private readonly handleByKey = new Map<string, string>();
+  /** Handles minted before a service-worker restart, restored from session storage. */
+  private restoredHandles: [string, string][] = [];
   private unlockWaiters: { resolve(): void; reject(error: Error): void }[] = [];
   private sessionArea: StandaloneStorage | null | undefined;
 
@@ -173,7 +175,17 @@ export class StandaloneVault {
     const session = await this.session();
     const sessionValue = session === null ? undefined : (await session.get(SESSION_KEY))[SESSION_KEY];
     if (typeof sessionValue === "object" && sessionValue !== null) {
-      const { userKey, lastActiveAt } = sessionValue as { userKey?: string; lastActiveAt?: number };
+      const { userKey, lastActiveAt, handles } = sessionValue as {
+        userKey?: string;
+        lastActiveAt?: number;
+        handles?: [string, string][];
+      };
+      if (Array.isArray(handles)) {
+        this.restoredHandles = handles.filter(
+          (entry): entry is [string, string] =>
+            Array.isArray(entry) && typeof entry[0] === "string" && typeof entry[1] === "string",
+        );
+      }
       const bytes = typeof userKey === "string" ? fromBase64(userKey) : null;
       const idleMs = Date.now() - (lastActiveAt ?? 0);
       const timeoutMs = stored.lockTimeoutMinutes * 60_000;
@@ -603,7 +615,15 @@ export class StandaloneVault {
     const session = await this.session();
     if (session === null || this.userKey === null) return;
     await session
-      .set({ [SESSION_KEY]: { userKey: toBase64(encodedKeyBytes(this.userKey)), lastActiveAt: this.lastActiveAt } })
+      .set({
+        [SESSION_KEY]: {
+          userKey: toBase64(encodedKeyBytes(this.userKey)),
+          lastActiveAt: this.lastActiveAt,
+          // Handles the inline menu/popup already show must survive a
+          // service-worker restart, or clicking a shown item fills nothing.
+          handles: [...this.handleByKey.entries()].map(([key, handle]) => [handle, key]),
+        },
+      })
       .catch(() => undefined);
   }
 
@@ -646,6 +666,7 @@ export class StandaloneVault {
     if (handle === undefined) {
       handle = toBase64(randomBytes(18));
       this.handleByKey.set(key, handle);
+      void this.storeSession();
     }
     this.handles.set(handle, { item, ...(passkey !== undefined ? { passkey } : {}) });
     return handle;
@@ -654,6 +675,24 @@ export class StandaloneVault {
   /** After a re-sync, handles keep naming the same cipher ids with fresh items. */
   private rebindHandles(): void {
     if (this.vault === null) return;
+    // Rebind handles restored from session storage (service-worker restart):
+    // the menu still shows those items, so their handles must fill again.
+    for (const [handle, key] of this.restoredHandles) {
+      if (this.handles.has(handle)) continue;
+      const separator = key.indexOf(":");
+      const itemId = separator < 0 ? key : key.slice(0, separator);
+      const credentialId = separator < 0 ? undefined : key.slice(separator + 1);
+      const item = this.vault.items.find((it) => it.id === itemId);
+      if (item === undefined) continue;
+      const passkey =
+        credentialId === undefined
+          ? undefined
+          : item.login?.passkeys.find((p) => p.credentialId === credentialId);
+      if (credentialId !== undefined && passkey === undefined) continue;
+      this.handleByKey.set(key, handle);
+      this.handles.set(handle, { item, ...(passkey !== undefined ? { passkey } : {}) });
+    }
+    this.restoredHandles = [];
     for (const [handle, entry] of this.handles) {
       const item = this.vault.items.find((it) => it.id === entry.item.id);
       if (item === undefined) {
