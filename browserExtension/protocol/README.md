@@ -761,7 +761,7 @@ that wait for the vault share this prompt.
 `include_icons` (optional boolean, default false). When true, each item may
 carry an `icon` object with either or both of these fields.
 
-- `predefined` is the case-sensitive KeePass icon name, such as `World`.
+- `predefined` is the case-sensitive `VaultEntryIcon` name, such as `World`.
   The automatic choice (`Key`) is omitted.
 - `png` is a static PNG, at most 64 × 64 pixels and 2,048 bytes, in standard
   padded Base64. Only the portable preview travels, never a database UUID.

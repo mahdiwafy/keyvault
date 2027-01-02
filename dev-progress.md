@@ -824,3 +824,24 @@ Layak dan aman dengan batas tegas:
   tunggal lintas provider, melewati selector kedua setelah
   unlock), dan dedupe credentialId yang sama dari item/akun
   berbeda agar tidak jadi entri duplikat.
+
+## Verifikasi extension pasca-refokus (2027-01-02)
+
+- Extension (WXT MV3) build hijau di VM: `pnpm zip` menghasilkan
+  `browserExtension/.output/keyvault-1.0.0-chrome.zip` (1,07 MB,
+  unpacked di `.output/chrome-mv3/`). Artifact tidak di-commit.
+  Install test: ekstrak zip, Chrome/Edge `chrome://extensions`
+  (Edge: `edge://extensions`) → Developer mode → Load unpacked →
+  folder hasil ekstrak. Extension tidak login Vaultwarden langsung:
+  pairing ke desktop app, atau "Use phone" (QR dari app Android).
+- Referensi KeePass tersisa di extension dibersihkan (test
+  entryIcons menunjuk `KeePassIcon.kt` yang sudah diganti
+  `VaultEntryIcon.kt`; wording protokol). Tidak ada UI KeePass.
+- Vektor protokol basi sejak rebrand keyguard→keyvault
+  diregenerasi (`write_browser_vectors` + identity transcript/
+  signature); sisi app dan extension sudah sama-sama memakai
+  domain `keyvault-browser-*`, jadi pairing produksi tidak berubah.
+  Test amo diperbaiki ke gecko ID `keyvault@mahdiwafy.my.id`.
+- Hasil: 4452 test extension lulus (1 skipped), typecheck bersih.
+  Belum terverifikasi di browser user: load unpacked, pairing
+  desktop/HP, autofill, save, passkey.

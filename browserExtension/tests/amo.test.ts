@@ -61,7 +61,7 @@ describe("amoHasVersion", () => {
     expect(requests).toHaveLength(1);
     const { url, headers } = requests[0]!;
     expect(url.origin).toBe("https://addons.mozilla.org");
-    expect(url.pathname).toBe("/api/v5/addons/addon/browser%40keyvault.mahdiwafy.my.id/versions/");
+    expect(url.pathname).toBe("/api/v5/addons/addon/keyvault%40mahdiwafy.my.id/versions/");
     expect(url.searchParams.get("filter")).toBe("all_with_unlisted");
     expect(url.searchParams.get("page")).toBe("1");
     const token = /^JWT (.+)$/.exec(headers.get("Authorization") ?? "")?.[1];

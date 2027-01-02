@@ -9,7 +9,7 @@ import { responseFields } from "./support/fixtures";
 describe("item icons", () => {
   it("has a local path for every explicit choice in the app", () => {
     const source = new URL(
-      "../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/core/store/bitwarden/KeePassIcon.kt",
+      "../../common/src/commonMain/kotlin/com/mahdiwafy/keyvault/core/store/bitwarden/VaultEntryIcon.kt",
       import.meta.url,
     );
     const names = [...readFileSync(source, "utf8").matchAll(/^ {4}(\w+),$/gm)].map((match) => match[1]!);
