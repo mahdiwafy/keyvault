@@ -9,7 +9,8 @@ import com.mahdiwafy.keyvault.common.io.bind
 import com.mahdiwafy.keyvault.common.io.effectMap
 import com.mahdiwafy.keyvault.common.io.launchIn
 import com.mahdiwafy.keyvault.common.model.BiometricAuthException
-import com.mahdiwafy.keyvault.common.model.BiometricAuthPrompt
+import com.mahdiwafy.keyvault.common.model.BiometricAuthPromptSimple
+import com.mahdiwafy.keyvault.common.model.PureBiometricAuthPrompt
 import com.mahdiwafy.keyvault.common.model.BiometricStatus
 import com.mahdiwafy.keyvault.common.model.ToastMessage
 import com.mahdiwafy.keyvault.common.service.vault.FingerprintReadRepository
@@ -50,7 +51,7 @@ fun settingWeakBiometricsProvider(koinScope: Scope): SettingComponent {
     val windowCoroutineScope = koinScope.get<WindowCoroutineScope>()
     return combine(
         koinScope.get<BiometricStatusUseCase>()()
-            .map { (it as? BiometricStatus.Available)?.weakCreateCipher != null },
+            .map { (it as? BiometricStatus.Available)?.weakAvailable == true },
         koinScope.get<FingerprintReadRepository>().get()
             .map { it?.weakBiometric != null },
         koinScope.get<GetBiometricRequireConfirmation>()(),
@@ -89,7 +90,7 @@ private fun WeakBiometricsSetting(
     windowCoroutineScope: WindowCoroutineScope,
 ) {
     val navigation = LocalNavigationController.current
-    val promptSink = remember { EventFlow<BiometricAuthPrompt>() }
+    val promptSink = remember { EventFlow<PureBiometricAuthPrompt>() }
     rememberCoroutineScope()
 
     fun runGuarded(block: () -> Unit) {
@@ -117,13 +118,11 @@ private fun WeakBiometricsSetting(
                 runGuarded {
                     enableWeakBiometric()
                         .effectMap { biometric ->
-                            val cipher = biometric.getCipher()
                             promptSink.emit(
-                                BiometricAuthPrompt(
+                                BiometricAuthPromptSimple(
                                     title = TextHolder.Res(
                                         Res.string.weak_biometric_unlock_title,
                                     ),
-                                    cipher = cipher,
                                     requireConfirmation = requireConfirmation,
                                     weak = true,
                                     onComplete = { result ->

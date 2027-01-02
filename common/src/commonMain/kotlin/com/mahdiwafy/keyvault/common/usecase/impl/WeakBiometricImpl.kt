@@ -1,39 +1,35 @@
 package com.mahdiwafy.keyvault.common.usecase.impl
 
-import arrow.core.partially1
 import com.mahdiwafy.keyvault.common.io.attempt
 import com.mahdiwafy.keyvault.common.io.bind
-import com.mahdiwafy.keyvault.common.io.effectMap
-import com.mahdiwafy.keyvault.common.io.flatten
 import com.mahdiwafy.keyvault.common.io.flatMap
 import com.mahdiwafy.keyvault.common.io.flatTap
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.io.ioUnit
 import com.mahdiwafy.keyvault.common.io.toIO
-import com.mahdiwafy.keyvault.common.model.BiometricBindingException
-import com.mahdiwafy.keyvault.common.model.BiometricPurpose
 import com.mahdiwafy.keyvault.common.model.BiometricStatus
 import com.mahdiwafy.keyvault.common.model.FingerprintWeakBiometric
 import com.mahdiwafy.keyvault.common.model.MasterSession
 import com.mahdiwafy.keyvault.common.model.WithBiometric
 import com.mahdiwafy.keyvault.common.service.biometrics.BiometricKeyRepository
+import com.mahdiwafy.keyvault.common.service.crypto.CipherEncryptor
+import com.mahdiwafy.keyvault.common.service.crypto.CryptoGenerator
+import com.mahdiwafy.keyvault.common.service.crypto.SymmetricCryptoKey2
 import com.mahdiwafy.keyvault.common.service.text.Base64Service
 import com.mahdiwafy.keyvault.common.service.vault.FingerprintReadWriteRepository
 import com.mahdiwafy.keyvault.common.service.vault.updateIfMaster
-import com.mahdiwafy.keyvault.common.usecase.BiometricKeyEncryptUseCase
 import com.mahdiwafy.keyvault.common.usecase.BiometricStatusUseCase
 import com.mahdiwafy.keyvault.common.usecase.DisableWeakBiometric
 import com.mahdiwafy.keyvault.common.usecase.EnableWeakBiometric
 import com.mahdiwafy.keyvault.common.usecase.GetVaultSession
-import com.mahdiwafy.keyvault.common.util.memoize
 import com.mahdiwafy.keyvault.feature.crashlytics.crashlyticsTap
 
 class EnableWeakBiometricImpl(
     private val keyReadWriteRepository: FingerprintReadWriteRepository,
     private val getVaultSession: GetVaultSession,
     private val biometricStatusUseCase: BiometricStatusUseCase,
-    private val biometricKeyRepository: BiometricKeyRepository,
-    private val biometricKeyEncryptUseCase: BiometricKeyEncryptUseCase,
+    private val cryptoGenerator: CryptoGenerator,
+    private val cipherEncryptor: CipherEncryptor,
     private val base64Service: Base64Service,
 ) : EnableWeakBiometric {
     override fun invoke() = ioEffect {
@@ -43,40 +39,42 @@ class EnableWeakBiometricImpl(
             "Can not enable weak biometrics without a live session."
         }
         val biometric = biometricStatusUseCase().toIO().bind()
-        val weakCreateCipher = (biometric as? BiometricStatus.Available)?.weakCreateCipher
-        require(weakCreateCipher != null) {
+        require((biometric as? BiometricStatus.Available)?.weakAvailable == true) {
             "This device has no weak (Class 2) biometric enrolled."
         }
-        val getOrRecreateCipher = weakCreateCipher
-            .partially1(BiometricPurpose.Encrypt)
-            .let { createCipher ->
-                suspend {
-                    try {
-                        createCipher()
-                    } catch (_: BiometricBindingException) {
-                        biometricKeyRepository.deleteWeak().bind()
-                        createCipher()
-                    }
-                }
-            }
-            .memoize()
         WithBiometric(
-            getCipher = getOrRecreateCipher,
-            getCreateIo = {
-                val cipherIo = ioEffect { getOrRecreateCipher() }
-                biometricKeyEncryptUseCase(cipherIo, session.masterKey)
-                    .effectMap { encryptedMasterKey ->
-                        val cipher = getOrRecreateCipher()
-                        val protector = FingerprintWeakBiometric(
-                            ivBase64 = base64Service.encodeToString(cipher.iv),
-                            encryptedMasterKeyBase64 =
-                                base64Service.encodeToString(encryptedMasterKey),
-                        ).also { it.validate(base64Service) }
-                        keyReadWriteRepository.updateIfMaster(tokens.master) { latest ->
-                            latest.copy(weakBiometric = protector)
-                        }
-                    }
-                    .flatten()
+            // Weak unlock has no CryptoObject cipher; the settings UI
+            // verifies with a simple BIOMETRIC_WEAK prompt instead.
+            getCipher = { error("Weak biometric unlock has no cipher.") },
+            getCreateIo = ioEffect {
+                val wrappingKey = cryptoGenerator.seed(
+                    FingerprintWeakBiometric.WRAPPING_KEY_LENGTH,
+                )
+                val hkdfSalt = cryptoGenerator.seed(FingerprintWeakBiometric.SALT_LENGTH)
+                val derived = cryptoGenerator.hkdf(
+                    seed = wrappingKey,
+                    salt = hkdfSalt,
+                    info = FingerprintWeakBiometric.HKDF_INFO.encodeToByteArray(),
+                    length = 64,
+                )
+                val wrapped = try {
+                    cipherEncryptor.encode2(
+                        CipherEncryptor.Type.AesCbc256_HmacSha256_B64,
+                        session.masterKey.byteArray,
+                        SymmetricCryptoKey2(derived),
+                    )
+                } finally {
+                    derived.fill(0)
+                }
+                val protector = FingerprintWeakBiometric(
+                    wrappingKeyBase64 = base64Service.encodeToString(wrappingKey),
+                    hkdfSaltBase64 = base64Service.encodeToString(hkdfSalt),
+                    wrappedMasterKey = wrapped,
+                ).also { it.validate(base64Service) }
+                wrappingKey.fill(0)
+                keyReadWriteRepository.updateIfMaster(tokens.master) { latest ->
+                    latest.copy(weakBiometric = protector)
+                }.bind()
             },
             weak = true,
         )

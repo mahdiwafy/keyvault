@@ -412,8 +412,8 @@ class UnlockUseCaseImpl(
                 val current = latest?.weakBiometric
                 when {
                     latest == null || current == null ||
-                        current.encryptedMasterKeyBase64 !=
-                        protector.encryptedMasterKeyBase64 -> latest
+                        current.wrappedMasterKey !=
+                        protector.wrappedMasterKey -> latest
 
                     current.failedAttempts + 1 >=
                         FingerprintWeakBiometric.MAX_FAILED_ATTEMPTS -> {
@@ -453,8 +453,8 @@ class UnlockUseCaseImpl(
         val weakProtector = tokens.weakBiometric?.takeIf {
             runCatching { it.validate(base64Service) }.isSuccess
         }
-        val weakCreateCipher = (biometric as? BiometricStatus.Available)?.weakCreateCipher
-        val useWeakBiometric = weakProtector != null && weakCreateCipher != null
+        val weakAvailable = (biometric as? BiometricStatus.Available)?.weakAvailable == true
+        val useWeakBiometric = weakProtector != null && weakAvailable
         // Use this lock's fingerprint and verified biometrics, even if settings aren't being observed.
         val methods = unlockMethods(
             tokens = tokens,
@@ -485,47 +485,70 @@ class UnlockUseCaseImpl(
                 },
             ),
             unlockWithBiometric = if (availableBiometric != null || useWeakBiometric) {
-                val createCipher = if (useWeakBiometric) {
-                    requireNotNull(weakCreateCipher)
+                // Weak unlock has no CryptoObject cipher; the prompt is
+                // a simple BIOMETRIC_WEAK verification and decryption
+                // uses the stored wrapping key (PIN protector pattern).
+                val getCipherForDecryption = if (useWeakBiometric) {
+                    suspend {
+                        Either.Left<Throwable>(
+                            IllegalStateException("Weak biometric unlock has no cipher."),
+                        )
+                    }
                 } else {
                     requireNotNull(availableBiometric).createCipher
+                        .partially1(
+                            BiometricPurpose.Decrypt(
+                                DKey(requireNotNull(tokens.biometric).iv),
+                            ),
+                        )
+                        // Handle key invalidation
+                        .createCipherOrDisableBiometrics()
+                        .let { block ->
+                            suspend { Either.catch(block) }
+                        }
+                        .memoize()
                 }
-                val decryptIv = if (useWeakBiometric) {
-                    base64Service.decode(requireNotNull(weakProtector).ivBase64)
-                } else {
-                    requireNotNull(tokens.biometric).iv
-                }
-                val getCipherForDecryption = createCipher
-                    .partially1(BiometricPurpose.Decrypt(DKey(decryptIv)))
-                    // Handle key invalidation
-                    .createCipherOrDisableBiometrics(weak = useWeakBiometric)
-                    .let { block ->
-                        // lambda
-                        suspend { Either.catch(block) }
-                    }
-                    // Save the cipher for further use by
-                    // the code in the block. This allows us to not
-                    // return the cipher from the action.
-                    .memoize()
                 val requireConfirmation = getBiometricRequireConfirmation()
                     .first()
                 VaultState.Unlock.WithBiometric(
                     getCipher = getCipherForDecryption,
                     getCreateIo = {
-                        val encryptedMasterKey = if (useWeakBiometric) {
-                            base64Service.decode(
-                                requireNotNull(weakProtector).encryptedMasterKeyBase64,
-                            )
-                        } else {
-                            requireNotNull(tokens.biometric).encryptedMasterKey
-                        }
-                        val cipherIo = ioEffect {
-                            getCipherForDecryption()
-                                .getOrElse { e ->
-                                    throw e
+                        val decryptIo = if (useWeakBiometric) {
+                            ioEffect {
+                                val protector = requireNotNull(weakProtector)
+                                val wrappingKey = base64Service.decode(
+                                    protector.wrappingKeyBase64,
+                                )
+                                val derived = cryptoGenerator.hkdf(
+                                    seed = wrappingKey,
+                                    salt = base64Service.decode(protector.hkdfSaltBase64),
+                                    info = FingerprintWeakBiometric.HKDF_INFO
+                                        .encodeToByteArray(),
+                                    length = 64,
+                                )
+                                wrappingKey.fill(0)
+                                try {
+                                    cipherEncryptor.decode2(
+                                        protector.wrappedMasterKey,
+                                        SymmetricCryptoKey2(derived),
+                                    ).data
+                                } finally {
+                                    derived.fill(0)
                                 }
+                            }
+                        } else {
+                            val cipherIo = ioEffect {
+                                getCipherForDecryption()
+                                    .getOrElse { e ->
+                                        throw e
+                                    }
+                            }
+                            decryptBiometricKeyUseCase(
+                                cipherIo,
+                                requireNotNull(tokens.biometric).encryptedMasterKey,
+                            )
                         }
-                        decryptBiometricKeyUseCase(cipherIo, encryptedMasterKey)
+                        decryptIo
                             .map { masterKeyBytes ->
                                 MasterKey(
                                     version = tokens.version,
@@ -539,8 +562,8 @@ class UnlockUseCaseImpl(
                                     keyReadWriteRepository.update { latest ->
                                         val current = latest?.weakBiometric
                                         if (latest == null || current == null ||
-                                            current.encryptedMasterKeyBase64 !=
-                                            weakProtector.encryptedMasterKeyBase64
+                                            current.wrappedMasterKey !=
+                                            weakProtector.wrappedMasterKey
                                         ) {
                                             latest
                                         } else {

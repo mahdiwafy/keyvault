@@ -21,6 +21,8 @@ import com.mahdiwafy.keyvault.common.io.runCatchingNonFatal
 import com.mahdiwafy.keyvault.common.model.AutoUnlockMethod
 import com.mahdiwafy.keyvault.common.model.BiometricAuthException
 import com.mahdiwafy.keyvault.common.model.BiometricAuthPrompt
+import com.mahdiwafy.keyvault.common.model.BiometricAuthPromptSimple
+import com.mahdiwafy.keyvault.common.model.PureBiometricAuthPrompt
 import com.mahdiwafy.keyvault.common.model.FingerprintPin
 import com.mahdiwafy.keyvault.common.model.Loadable
 import com.mahdiwafy.keyvault.common.model.VaultState
@@ -268,7 +270,7 @@ private class UnlockPrompts(
     private val yubiKey: UnlockVaultWithYubiKey?,
     private val fido2: VaultState.Unlock.WithFido2?,
 ) {
-    private val biometricEvents = EventFlow<BiometricAuthPrompt>()
+    private val biometricEvents = EventFlow<PureBiometricAuthPrompt>()
     private val yubiKeyEvents = EventFlow<YubiKeyAuthPrompt>()
     private val fido2Host = Fido2PromptHost()
 
@@ -324,7 +326,7 @@ private class UnlockPrompts(
 
     fun biometricButton(scope: RememberStateFlowScope): UnlockState.Biometric? {
         val fn = biometric ?: return null
-        var cached: Option<BiometricAuthPrompt?> = None
+        var cached: Option<PureBiometricAuthPrompt?> = None
         val mutex = Mutex()
         return UnlockState.Biometric {
             automatic.dismiss()
@@ -401,7 +403,30 @@ private fun createYubiKeyPrompt(
 private suspend fun createPromptOrNull(
     executor: LoadingTask,
     fn: UnlockVaultWithBiometric,
-): BiometricAuthPrompt? = run {
+): PureBiometricAuthPrompt? = run {
+    if (fn.weak) {
+        // Class 2 (face) unlock: simple verification prompt, no
+        // CryptoObject cipher exists for weak biometrics.
+        return@run BiometricAuthPromptSimple(
+            title = TextHolder.Res(Res.string.unlock_biometric_auth_confirm_title),
+            requireConfirmation = fn.requireConfirmation,
+            weak = true,
+            onComplete = { result ->
+                result.fold(
+                    ifLeft = { exception ->
+                        when (exception.code) {
+                            BiometricAuthException.ERROR_CANCELED,
+                            BiometricAuthException.ERROR_USER_CANCELED,
+                            BiometricAuthException.ERROR_NEGATIVE_BUTTON,
+                                -> return@fold
+                        }
+                        executor.execute(fn.getFailureIo(exception))
+                    },
+                    ifRight = { fn.invokeWeak() },
+                )
+            },
+        )
+    }
     val cipher = fn.getCipher()
         .fold(
             ifLeft = { e ->
@@ -484,6 +509,10 @@ internal class UnlockVaultWithBiometric(
         requireConfirmation = options.requireConfirmation,
         weak = options.weak,
     )
+
+    fun invokeWeak() {
+        executor.execute(getCreateIo())
+    }
 
     override fun invoke(cipher: LeBiometricCipher) {
         runCatching {

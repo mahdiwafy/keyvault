@@ -696,15 +696,17 @@ Layak dan aman dengan batas tegas:
   pada BoxWithConstraints sehingga kapsul setinggi bar, lebar satu slot
   tab, di dalam pill.
 - Face unlock Class 2 (keputusan user "Izinkan face Class 2 sebagai
-  opsi unlock"): protector `FingerprintWeakBiometric` terpisah, master
-  key dibungkus kunci Android Keystore alias `biometrics-weak` yang
-  terikat `AUTH_BIOMETRIC_WEAK` (API 30+) + invalidasi saat enrollment
-  biometrik berubah; hanya IV+ciphertext disimpan. Prompt
-  `BIOMETRIC_WEAK` (face+fingerprint dalam satu prompt); bila terdaftar
-  menjadi opsi biometric di unlock/sheet inline, master password/PIN
-  tetap fallback. Settings → Security toggle "Face unlock (weak
-  biometric)" opt-in default OFF dengan peringatan, gerbang elevated
-  access, tersembunyi bila perangkat tidak punya weak biometric
-  terdaftar. 5x prompt gagal / kunci invalid / ganti master password
-  menghapus protector. Batas: Class 2 lebih mudah ditipu dari
-  fingerprint — vault sekuat face unlock perangkat.
+  opsi unlock"): Keystore/CryptoObject ternyata hanya mendukung
+  Class 3 (`AUTH_BIOMETRIC_WEAK` tidak ada; run 53232179150 gagal
+  compile membuktikannya), jadi pola PIN: protector
+  `FingerprintWeakBiometric`, master key dibungkus HKDF+AES-CBC/HMAC
+  di bawah wrapping key acak di secure store, dibuka setelah prompt
+  simple `BIOMETRIC_WEAK` sukses (face+fingerprint satu prompt); bila
+  terdaftar menjadi opsi biometric di unlock/sheet inline, master
+  password/PIN tetap fallback. Settings → Security toggle "Face
+  unlock (weak biometric)" opt-in default OFF dengan peringatan,
+  gerbang elevated access, tersembunyi bila perangkat tidak punya
+  weak biometric terdaftar. 5x prompt gagal / ganti master password
+  menghapus protector. Batas jujur: Class 2 lebih mudah ditipu dari
+  fingerprint dan ekstraksi secure store bisa unwrap offline — vault
+  sekuat face unlock perangkat.

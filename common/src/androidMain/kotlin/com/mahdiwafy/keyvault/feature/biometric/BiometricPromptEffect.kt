@@ -110,6 +110,13 @@ private suspend fun FragmentActivity.launchPrompt(
         }
         .setNegativeButtonText(getString(android.R.string.cancel))
         .setConfirmationRequired(event.requireConfirmation)
+        .setAllowedAuthenticators(
+            if (event.weak) {
+                BiometricManager.Authenticators.BIOMETRIC_WEAK
+            } else {
+                BiometricManager.Authenticators.BIOMETRIC_STRONG
+            },
+        )
         .build()
     val prompt = BiometricPrompt(
         this,

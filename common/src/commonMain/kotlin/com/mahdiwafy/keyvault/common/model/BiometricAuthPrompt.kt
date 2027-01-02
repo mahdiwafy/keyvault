@@ -26,6 +26,8 @@ class BiometricAuthPromptSimple(
     val title: TextHolder,
     val text: TextHolder? = null,
     val requireConfirmation: Boolean,
+    /** Accept Class 2 (weak) biometrics such as face unlock. */
+    val weak: Boolean = false,
     /**
      * Called when the user either failed the authentication or
      * successfully passed it.

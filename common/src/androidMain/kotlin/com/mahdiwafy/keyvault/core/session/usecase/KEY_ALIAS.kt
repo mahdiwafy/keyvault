@@ -71,7 +71,7 @@ class BiometricStatusUseCaseImpl(
                 BiometricStatus.Available(
                     createCipher = ::createCipher,
                     strongAvailable = strong,
-                    weakCreateCipher = ::createWeakCipher.takeIf { canAuthenticateWeak() },
+                    weakAvailable = canAuthenticateWeak(),
                 )
             } else {
                 BiometricStatus.Unavailable
@@ -125,8 +125,8 @@ private fun getSecretKeyStore(): KeyStore {
     return keyStore
 }
 
-private fun getSecretKey(weak: Boolean = false): SecretKey {
-    val alias = if (weak) WEAK_KEY_ALIAS else KEY_ALIAS
+private fun getSecretKey(): SecretKey {
+    val alias = KEY_ALIAS
     val keyStore = getSecretKeyStore()
     // ...if the key already exists, then there's no need
     // to regenerate that.
@@ -140,14 +140,6 @@ private fun getSecretKey(weak: Boolean = false): SecretKey {
         .setBlockModes(KeyProperties.BLOCK_MODE_CBC)
         .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
         .setUserAuthenticationRequired(true)
-        .apply {
-            if (weak && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                // Bind the key to Class 2 (weak) biometric auth only,
-                // and invalidate it when enrolled biometrics change.
-                setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_WEAK)
-                setInvalidatedByBiometricEnrollment(true)
-            }
-        }
         .build()
 
     val keyGenerator = KeyGenerator
@@ -161,16 +153,11 @@ private fun deleteCipher(alias: String = KEY_ALIAS) {
     keyStore.deleteEntry(alias)
 }
 
-private fun createWeakCipher(
-    biometricPurpose: BiometricPurpose,
-): LeBiometricCipher = createCipher(biometricPurpose, weak = true)
-
 private fun createCipher(
     biometricPurpose: BiometricPurpose,
-    weak: Boolean = false,
 ): LeBiometricCipher = withBiometricBindingFailureMapping {
     createEmptyCipher().apply {
-        val key = getSecretKey(weak = weak)
+        val key = getSecretKey()
         when (biometricPurpose) {
             // Init cipher in encrypt mode with random iv
             // seed. The user should persist iv for future use.
