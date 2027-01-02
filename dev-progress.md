@@ -721,3 +721,19 @@ Layak dan aman dengan batas tegas:
   51.495.791 bytes (ID 18441516203). Run gagal sebelumnya:
   53232179150 (AUTH_BIOMETRIC_WEAK tidak ada), 53233385291 +
   53234641433 (tipe lambda WeakBiometricImpl).
+
+## Fix crash setelah unlock — kapsul navbar (2027-01-02)
+
+- User: selalu force close setelah autentikasi vault (fingerprint
+  maupun PIN), build run 53235512275. Log A51: IllegalStateException
+  intrinsic measurements of SubcomposeLayout.
+- Penyebab: fix kapsul raksasa sebelumnya memakai
+  `Modifier.height(IntrinsicSize.Min)` pada `BoxWithConstraints`
+  (SubcomposeLayout) — intrinsic measurement di sana dilarang,
+  crash saat HomeScreen pertama dirender setelah unlock.
+- Fix: kapsul kini diukur dari ukuran bar terukur (`onSizeChanged`
+  pada ShortNavigationBar), Box pembungkus wrap bar + clip bentuk
+  pill. Tanpa intrinsic measurement, tanpa BoxWithConstraints;
+  kapsul tidak bisa melebihi pill. Audit: IntrinsicSize lain di
+  HomeScreen (rail SyncStatusRailBadge, upstream) tidak membungkus
+  SubcomposeLayout, aman.

@@ -15,7 +15,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -76,6 +75,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -86,6 +86,8 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -644,20 +646,34 @@ fun HomeScreenContent(
                             ),
                             label = "navCapsulePosition",
                         )
-                        // IntrinsicSize.Min pins this box to the bar's own
-                        // height; without it the capsule's fillMaxHeight
-                        // expands to the full-screen parent and the pill
-                        // surface balloons over the whole screen.
-                        BoxWithConstraints(
-                            modifier = Modifier.height(IntrinsicSize.Min),
+                        // The capsule is sized from the bar's measured
+                        // size, never from intrinsic measurements:
+                        // BoxWithConstraints is a SubcomposeLayout and
+                        // asking it for intrinsic height crashes at
+                        // runtime. The box wraps the bar, so the capsule
+                        // can never grow past the pill, and clipping to
+                        // the pill shape keeps the sliding capsule inside
+                        // while it springs between slots.
+                        var barSize by remember {
+                            mutableStateOf(IntSize.Zero)
+                        }
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(percent = 50)),
                         ) {
-                            if (itemCount > 0) {
-                                val capsuleWidth = maxWidth / itemCount
+                            if (itemCount > 0 && barSize.width > 0) {
+                                val capsuleWidthPx = barSize.width / itemCount
                                 Box(
                                     modifier = Modifier
-                                        .offset(x = capsuleWidth * capsulePosition)
-                                        .width(capsuleWidth)
-                                        .fillMaxHeight()
+                                        .offset {
+                                            IntOffset(
+                                                x = (capsuleWidthPx * capsulePosition)
+                                                    .toInt(),
+                                                y = 0,
+                                            )
+                                        }
+                                        .width(with(density) { capsuleWidthPx.toDp() })
+                                        .height(with(density) { barSize.height.toDp() })
                                         .padding(horizontal = 6.dp, vertical = 6.dp)
                                         .background(
                                             color = MaterialTheme.colorScheme.primaryContainer,
@@ -667,6 +683,7 @@ fun HomeScreenContent(
                             }
                         ShortNavigationBar(
                             modifier = Modifier
+                                .onSizeChanged { barSize = it }
                                 .navigationBarFocusGroup(
                                     orientation = Orientation.Horizontal,
                                     focusedState = barFocusedState,
