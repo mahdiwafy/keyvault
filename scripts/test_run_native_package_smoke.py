@@ -66,7 +66,7 @@ class DesktopPackageSmokeTest(unittest.TestCase):
 
     def test_desktop_smoke_prints_every_required_marker(self) -> None:
         self.assertNotIn("noise=PASS", smoke.REQUIRED_MARKERS)
-        self.assertIn("webrtc=PASS", smoke.REQUIRED_MARKERS)
+        self.assertNotIn("webrtc=PASS", smoke.REQUIRED_MARKERS)
         source = Path(__file__).resolve().parent.parent.joinpath(
             "desktopApp/src/jvmMain/kotlin/com/mahdiwafy/keyvault/desktop/nativebundle/NativeBundleSmoke.kt",
         ).read_text(encoding="utf-8")
