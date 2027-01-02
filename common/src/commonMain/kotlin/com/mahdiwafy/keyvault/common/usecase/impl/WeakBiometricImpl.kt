@@ -45,7 +45,7 @@ class EnableWeakBiometricImpl(
         WithBiometric(
             // Weak unlock has no CryptoObject cipher; the settings UI
             // verifies with a simple BIOMETRIC_WEAK prompt instead.
-            getCipher = { error("Weak biometric unlock has no cipher.") },
+            getCipher = { throw IllegalStateException("Weak biometric unlock has no cipher.") },
             getCreateIo = ioEffect {
                 val wrappingKey = cryptoGenerator.seed(
                     FingerprintWeakBiometric.WRAPPING_KEY_LENGTH,
