@@ -684,3 +684,4 @@ Layak dan aman dengan batas tegas:
 
 - Keluhan user: background navbar lama masih tampil di belakang pill, konten tidak full-screen, animasi aneh. Penyebab: layout Column — konten berhenti di atas strip navbar tersendiri, pill duduk di strip opaque itu.
 - Perbaikan: konten Box full-screen, pill overlay melayang di atas konten (transparan di sekitar pill, hanya pill yang punya surface/shadow), inset bawah tetap dikonsumsi agar item terakhir tidak tertutup. Pill masuk/keluar slide+fade spring expressive; ikon destinasi aktif scale spring 1.12. Destinasi/badge/label tidak berubah.
+- Highlight navbar pilihan user: kapsul geser mengikuti tab aktif — kapsul primaryContainer meluncur antar destinasi dengan spring M3 Expressive (medium bouncy), indikator bawaan item dimatikan agar tidak dobel.

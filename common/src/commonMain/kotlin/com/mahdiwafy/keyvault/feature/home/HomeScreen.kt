@@ -15,6 +15,7 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -625,6 +626,39 @@ fun HomeScreenContent(
                             tonalElevation = 3.dp,
                             shadowElevation = 6.dp,
                         ) {
+                        val itemCount = routesSplit.visible.size +
+                            if (routesSplit.overflow.isNotEmpty()) 1 else 0
+                        val selectedIndex = routesSplit.visible
+                            .indexOfFirst { it.isSelected(backStack) }
+                            .takeIf { it >= 0 }
+                            ?: if (routesSplit.overflow.any { it.isSelected(backStack) }) {
+                                routesSplit.visible.size
+                            } else {
+                                0
+                            }
+                        val capsulePosition by animateFloatAsState(
+                            targetValue = selectedIndex.toFloat(),
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMediumLow,
+                            ),
+                            label = "navCapsulePosition",
+                        )
+                        BoxWithConstraints {
+                            if (itemCount > 0) {
+                                val capsuleWidth = maxWidth / itemCount
+                                Box(
+                                    modifier = Modifier
+                                        .offset(x = capsuleWidth * capsulePosition)
+                                        .width(capsuleWidth)
+                                        .fillMaxHeight()
+                                        .padding(horizontal = 6.dp, vertical = 6.dp)
+                                        .background(
+                                            color = MaterialTheme.colorScheme.primaryContainer,
+                                            shape = RoundedCornerShape(percent = 50),
+                                        ),
+                                )
+                            }
                         ShortNavigationBar(
                             modifier = Modifier
                                 .navigationBarFocusGroup(
@@ -685,6 +719,7 @@ fun HomeScreenContent(
                                     },
                                 )
                             }
+                        }
                         }
                         }
                     }
@@ -1006,7 +1041,7 @@ private fun navigationBarItemColors(): NavigationItemColors {
         MaterialTheme.colorScheme.onPrimaryContainer,
         MaterialTheme.colorScheme.onSurface,
         MaterialTheme.colorScheme.onSurface,
-        MaterialTheme.colorScheme.primaryContainer,
+        Color.Transparent,
         MaterialTheme.colorScheme.onSurfaceVariant,
         MaterialTheme.colorScheme.onSurfaceVariant,
     )
