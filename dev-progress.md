@@ -685,3 +685,26 @@ Layak dan aman dengan batas tegas:
 - Keluhan user: background navbar lama masih tampil di belakang pill, konten tidak full-screen, animasi aneh. Penyebab: layout Column — konten berhenti di atas strip navbar tersendiri, pill duduk di strip opaque itu.
 - Perbaikan: konten Box full-screen, pill overlay melayang di atas konten (transparan di sekitar pill, hanya pill yang punya surface/shadow), inset bawah tetap dikonsumsi agar item terakhir tidak tertutup. Pill masuk/keluar slide+fade spring expressive; ikon destinasi aktif scale spring 1.12. Destinasi/badge/label tidak berubah.
 - Highlight navbar pilihan user: kapsul geser mengikuti tab aktif — kapsul primaryContainer meluncur antar destinasi dengan spring M3 Expressive (medium bouncy), indikator bawaan item dimatikan agar tidak dobel.
+
+## Fix kapsul navbar raksasa + face unlock Class 2 (2027-01-02)
+
+- Bug kapsul navbar (screenshot user): oval raksasa memenuhi layar.
+  Penyebab persis: `BoxWithConstraints` kapsul di dalam Surface pill
+  tidak dibatasi tinggi; kapsul `fillMaxHeight()` mengambil tinggi
+  parent full-screen, BoxWithConstraints ikut membesar, Surface pill
+  mengembang jadi oval selayar. Fix: `Modifier.height(IntrinsicSize.Min)`
+  pada BoxWithConstraints sehingga kapsul setinggi bar, lebar satu slot
+  tab, di dalam pill.
+- Face unlock Class 2 (keputusan user "Izinkan face Class 2 sebagai
+  opsi unlock"): protector `FingerprintWeakBiometric` terpisah, master
+  key dibungkus kunci Android Keystore alias `biometrics-weak` yang
+  terikat `AUTH_BIOMETRIC_WEAK` (API 30+) + invalidasi saat enrollment
+  biometrik berubah; hanya IV+ciphertext disimpan. Prompt
+  `BIOMETRIC_WEAK` (face+fingerprint dalam satu prompt); bila terdaftar
+  menjadi opsi biometric di unlock/sheet inline, master password/PIN
+  tetap fallback. Settings → Security toggle "Face unlock (weak
+  biometric)" opt-in default OFF dengan peringatan, gerbang elevated
+  access, tersembunyi bila perangkat tidak punya weak biometric
+  terdaftar. 5x prompt gagal / kunci invalid / ganti master password
+  menghapus protector. Batas: Class 2 lebih mudah ditipu dari
+  fingerprint — vault sekuat face unlock perangkat.

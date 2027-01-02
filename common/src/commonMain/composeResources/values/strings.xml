@@ -3658,6 +3658,9 @@
     <string name="pin_unlock_label">PIN</string>
     <string name="pin_unlock_confirm_label">Confirm PIN</string>
     <string name="pin_unlock_use_pin">Use PIN instead</string>
+    <string name="weak_biometric_unlock_title">Face unlock (weak biometric)</string>
+    <string name="weak_biometric_unlock_description">Unlock with face recognition (Class 2 biometric). Warning: face unlock is weaker than fingerprint and can be fooled more easily, so your vault becomes only as strong as your face unlock. Fingerprint, PIN and master password remain available. After 5 failed attempts, face unlock is removed.</string>
+    <string name="weak_biometric_unlock_unavailable">Face unlock is not available on this device right now. Enroll face recognition in system settings first.</string>
     <string name="pin_unlock_use_master_password">Use master password instead</string>
     <string name="pin_unlock_error_incorrect">Incorrect PIN</string>
     <string name="pin_unlock_error_remaining">%1$s attempts remaining before PIN unlock is removed.</string>

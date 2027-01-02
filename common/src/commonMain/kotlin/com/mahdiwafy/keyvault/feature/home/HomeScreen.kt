@@ -644,7 +644,13 @@ fun HomeScreenContent(
                             ),
                             label = "navCapsulePosition",
                         )
-                        BoxWithConstraints {
+                        // IntrinsicSize.Min pins this box to the bar's own
+                        // height; without it the capsule's fillMaxHeight
+                        // expands to the full-screen parent and the pill
+                        // surface balloons over the whole screen.
+                        BoxWithConstraints(
+                            modifier = Modifier.height(IntrinsicSize.Min),
+                        ) {
                             if (itemCount > 0) {
                                 val capsuleWidth = maxWidth / itemCount
                                 Box(

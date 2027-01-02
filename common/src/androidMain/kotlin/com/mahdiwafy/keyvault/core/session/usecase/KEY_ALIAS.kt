@@ -1,11 +1,13 @@
 package com.mahdiwafy.keyvault.core.session.usecase
 
 import android.app.Application
+import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
+import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
 import com.mahdiwafy.keyvault.android.util.appResumeEvents
 import com.mahdiwafy.keyvault.common.io.ioEffect
 import com.mahdiwafy.keyvault.common.model.BiometricBindingException
@@ -32,12 +34,17 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.withIndex
 
 private const val KEY_ALIAS = "biometrics"
+private const val WEAK_KEY_ALIAS = "biometrics-weak"
 
 private const val TAG = "BiometricStatus"
 
 class BiometricKeyRepositoryAndroid : BiometricKeyRepository {
     override fun delete() = ioEffect {
         deleteCipher()
+    }
+
+    override fun deleteWeak() = ioEffect {
+        deleteCipher(WEAK_KEY_ALIAS)
     }
 }
 
@@ -46,7 +53,7 @@ class BiometricStatusUseCaseImpl(
     private val logRepository: LogRepository,
 ) : BiometricStatusUseCase {
     override fun invoke(): Flow<BiometricStatus> = biometricAuthenticateCodeFlow(
-        canAuthenticate = ::canAuthenticate,
+        canAuthenticate = ::canAuthenticateAny,
         resumeEvents = appResumeEvents(),
     )
         .withIndex()
@@ -60,8 +67,11 @@ class BiometricStatusUseCaseImpl(
         }
         .map { (_, code) ->
             if (code == BiometricManager.BIOMETRIC_SUCCESS) {
+                val strong = canAuthenticate() == BiometricManager.BIOMETRIC_SUCCESS
                 BiometricStatus.Available(
                     createCipher = ::createCipher,
+                    strongAvailable = strong,
+                    weakCreateCipher = ::createWeakCipher.takeIf { canAuthenticateWeak() },
                 )
             } else {
                 BiometricStatus.Unavailable
@@ -75,6 +85,25 @@ class BiometricStatusUseCaseImpl(
         val biometricManager = BiometricManager.from(application)
         return biometricManager.canAuthenticate(BIOMETRIC_STRONG)
     }
+
+    private fun canAuthenticateAny(): Int {
+        val strong = canAuthenticate()
+        if (strong == BiometricManager.BIOMETRIC_SUCCESS) return strong
+        return if (canAuthenticateWeak()) {
+            BiometricManager.BIOMETRIC_SUCCESS
+        } else {
+            strong
+        }
+    }
+
+    /**
+     * Class 2 (weak) biometric, e.g. Samsung face unlock. Keystore keys
+     * bound to AUTH_BIOMETRIC_WEAK need API 30+.
+     */
+    private fun canAuthenticateWeak(): Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            BiometricManager.from(application)
+                .canAuthenticate(BIOMETRIC_WEAK) == BiometricManager.BIOMETRIC_SUCCESS
 
     private fun getCodeName(code: Int) = when (code) {
         BiometricManager.BIOMETRIC_SUCCESS -> "SUCCESS"
@@ -96,20 +125,29 @@ private fun getSecretKeyStore(): KeyStore {
     return keyStore
 }
 
-private fun getSecretKey(): SecretKey {
+private fun getSecretKey(weak: Boolean = false): SecretKey {
+    val alias = if (weak) WEAK_KEY_ALIAS else KEY_ALIAS
     val keyStore = getSecretKeyStore()
     // ...if the key already exists, then there's no need
     // to regenerate that.
-    val existingKey = keyStore.getKey(KEY_ALIAS, null)
+    val existingKey = keyStore.getKey(alias, null)
     if (existingKey != null) {
         return existingKey as SecretKey
     }
 
     val keyPurpose = KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-    val keySpec = KeyGenParameterSpec.Builder(KEY_ALIAS, keyPurpose)
+    val keySpec = KeyGenParameterSpec.Builder(alias, keyPurpose)
         .setBlockModes(KeyProperties.BLOCK_MODE_CBC)
         .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
         .setUserAuthenticationRequired(true)
+        .apply {
+            if (weak && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                // Bind the key to Class 2 (weak) biometric auth only,
+                // and invalidate it when enrolled biometrics change.
+                setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_WEAK)
+                setInvalidatedByBiometricEnrollment(true)
+            }
+        }
         .build()
 
     val keyGenerator = KeyGenerator
@@ -118,16 +156,21 @@ private fun getSecretKey(): SecretKey {
     return keyGenerator.generateKey() as SecretKey
 }
 
-private fun deleteCipher() {
+private fun deleteCipher(alias: String = KEY_ALIAS) {
     val keyStore = getSecretKeyStore()
-    keyStore.deleteEntry(KEY_ALIAS)
+    keyStore.deleteEntry(alias)
 }
+
+private fun createWeakCipher(
+    biometricPurpose: BiometricPurpose,
+): LeBiometricCipher = createCipher(biometricPurpose, weak = true)
 
 private fun createCipher(
     biometricPurpose: BiometricPurpose,
+    weak: Boolean = false,
 ): LeBiometricCipher = withBiometricBindingFailureMapping {
     createEmptyCipher().apply {
-        val key = getSecretKey()
+        val key = getSecretKey(weak = weak)
         when (biometricPurpose) {
             // Init cipher in encrypt mode with random iv
             // seed. The user should persist iv for future use.

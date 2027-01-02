@@ -68,7 +68,7 @@ fun settingBiometricsProvider(
     showMessage: ShowMessage,
     windowCoroutineScope: WindowCoroutineScope,
 ): SettingComponent = biometricStatusUseCase()
-    .map { it is BiometricStatus.Available }
+    .map { (it as? BiometricStatus.Available)?.strongAvailable == true }
     .distinctUntilChanged()
     .flatMapLatest { hasBiometrics ->
         if (hasBiometrics) {

@@ -31,6 +31,7 @@ import com.mahdiwafy.keyvault.common.model.Fingerprint
 import com.mahdiwafy.keyvault.common.model.FingerprintBiometric
 import com.mahdiwafy.keyvault.common.model.FingerprintPassword
 import com.mahdiwafy.keyvault.common.model.FingerprintPin
+import com.mahdiwafy.keyvault.common.model.FingerprintWeakBiometric
 import com.mahdiwafy.keyvault.common.model.MasterKdf
 import com.mahdiwafy.keyvault.common.model.MasterKey
 import com.mahdiwafy.keyvault.common.model.MasterPassword
@@ -387,16 +388,77 @@ class UnlockUseCaseImpl(
         )
     }
 
+    private suspend fun disableWeakBiometricProtector() {
+        keyReadWriteRepository
+            .update { latest -> latest?.copy(weakBiometric = null) }
+            .crashlyticsTap()
+            .attempt()
+            .bind()
+        biometricKeyRepository.deleteWeak()
+            .crashlyticsTap()
+            .attempt()
+            .bind()
+    }
+
+    /**
+     * One more failed weak-biometric prompt. At the limit the protector
+     * is deleted, so face unlock stays off until re-enrolled after a
+     * master password unlock. Cancelled prompts never reach here.
+     */
+    private suspend fun recordWeakBiometricFailure(protector: FingerprintWeakBiometric) {
+        var exhausted = false
+        keyReadWriteRepository
+            .update { latest ->
+                val current = latest?.weakBiometric
+                when {
+                    latest == null || current == null ||
+                        current.encryptedMasterKeyBase64 !=
+                        protector.encryptedMasterKeyBase64 -> latest
+
+                    current.failedAttempts + 1 >=
+                        FingerprintWeakBiometric.MAX_FAILED_ATTEMPTS -> {
+                        exhausted = true
+                        latest.copy(weakBiometric = null)
+                    }
+
+                    else -> latest.copy(
+                        weakBiometric = current.copy(
+                            failedAttempts = current.failedAttempts + 1,
+                        ),
+                    )
+                }
+            }
+            .crashlyticsTap()
+            .attempt()
+            .bind()
+        if (exhausted) {
+            biometricKeyRepository.deleteWeak()
+                .crashlyticsTap()
+                .attempt()
+                .bind()
+        }
+    }
+
     private suspend fun createUnlockVaultState(
         tokens: Fingerprint,
         biometric: BiometricStatus,
         lockInfo: MasterSession.Empty.LockInfo?,
     ): VaultState {
-        val availableBiometric = (biometric as? BiometricStatus.Available)?.takeIf { hasBiometricKey(tokens) }
+        val availableBiometric = (biometric as? BiometricStatus.Available)
+            ?.takeIf { it.strongAvailable && hasBiometricKey(tokens) }
+        // Weak (Class 2) biometric, e.g. face unlock: opt-in protector.
+        // Its prompt also accepts the fingerprint, so when enrolled it
+        // becomes the biometric option; master password/PIN stay as
+        // fallback either way.
+        val weakProtector = tokens.weakBiometric?.takeIf {
+            runCatching { it.validate(base64Service) }.isSuccess
+        }
+        val weakCreateCipher = (biometric as? BiometricStatus.Available)?.weakCreateCipher
+        val useWeakBiometric = weakProtector != null && weakCreateCipher != null
         // Use this lock's fingerprint and verified biometrics, even if settings aren't being observed.
         val methods = unlockMethods(
             tokens = tokens,
-            biometricSupported = availableBiometric != null,
+            biometricSupported = availableBiometric != null || useWeakBiometric,
             yubiKey = yubiKeyUnlockAvailability,
             fido2 = fido2UnlockAvailability,
         )
@@ -422,13 +484,21 @@ class UnlockUseCaseImpl(
                         .dispatchOn(Dispatchers.Default)
                 },
             ),
-            unlockWithBiometric = if (availableBiometric != null) {
-                val biometricTokens = requireNotNull(tokens.biometric)
-                val getCipherForDecryption = availableBiometric
-                    .createCipher
-                    .partially1(BiometricPurpose.Decrypt(DKey(biometricTokens.iv)))
+            unlockWithBiometric = if (availableBiometric != null || useWeakBiometric) {
+                val createCipher = if (useWeakBiometric) {
+                    requireNotNull(weakCreateCipher)
+                } else {
+                    requireNotNull(availableBiometric).createCipher
+                }
+                val decryptIv = if (useWeakBiometric) {
+                    base64Service.decode(requireNotNull(weakProtector).ivBase64)
+                } else {
+                    requireNotNull(tokens.biometric).iv
+                }
+                val getCipherForDecryption = createCipher
+                    .partially1(BiometricPurpose.Decrypt(DKey(decryptIv)))
                     // Handle key invalidation
-                    .createCipherOrDisableBiometrics()
+                    .createCipherOrDisableBiometrics(weak = useWeakBiometric)
                     .let { block ->
                         // lambda
                         suspend { Either.catch(block) }
@@ -442,7 +512,13 @@ class UnlockUseCaseImpl(
                 VaultState.Unlock.WithBiometric(
                     getCipher = getCipherForDecryption,
                     getCreateIo = {
-                        val encryptedMasterKey = biometricTokens.encryptedMasterKey
+                        val encryptedMasterKey = if (useWeakBiometric) {
+                            base64Service.decode(
+                                requireNotNull(weakProtector).encryptedMasterKeyBase64,
+                            )
+                        } else {
+                            requireNotNull(tokens.biometric).encryptedMasterKey
+                        }
                         val cipherIo = ioEffect {
                             getCipherForDecryption()
                                 .getOrElse { e ->
@@ -455,6 +531,27 @@ class UnlockUseCaseImpl(
                                     version = tokens.version,
                                     byteArray = masterKeyBytes,
                                 )
+                            }
+                            .flatTap {
+                                if (useWeakBiometric &&
+                                    requireNotNull(weakProtector).failedAttempts > 0
+                                ) {
+                                    keyReadWriteRepository.update { latest ->
+                                        val current = latest?.weakBiometric
+                                        if (latest == null || current == null ||
+                                            current.encryptedMasterKeyBase64 !=
+                                            weakProtector.encryptedMasterKeyBase64
+                                        ) {
+                                            latest
+                                        } else {
+                                            latest.copy(
+                                                weakBiometric = current.copy(failedAttempts = 0),
+                                            )
+                                        }
+                                    }.attempt()
+                                } else {
+                                    ioEffect { }
+                                }
                             }
                             .handleErrorWith { e ->
                                 val newException = BiometricKeyDecryptException(e)
@@ -472,15 +569,28 @@ class UnlockUseCaseImpl(
                                     exception.code == BiometricAuthException.ERROR_KEY_INVALIDATED
                                 },
                             ) {
-                                // The saved binding can never succeed again, so remove
-                                // the biometric unlock without failing the caller.
-                                disableBiometric()
-                                    .crashlyticsTap()
-                                    .attempt()
-                                    .bind()
+                                if (useWeakBiometric) {
+                                    disableWeakBiometricProtector()
+                                } else {
+                                    // The saved binding can never succeed again, so remove
+                                    // the biometric unlock without failing the caller.
+                                    disableBiometric()
+                                        .crashlyticsTap()
+                                        .attempt()
+                                        .bind()
+                                }
+                            }
+                            .handleErrorTap(
+                                predicate = {
+                                    useWeakBiometric &&
+                                        exception.code != BiometricAuthException.ERROR_KEY_INVALIDATED
+                                },
+                            ) {
+                                recordWeakBiometricFailure(requireNotNull(weakProtector))
                             }
                     },
                     requireConfirmation = requireConfirmation,
+                    weak = useWeakBiometric,
                 )
             } else {
                 null
@@ -678,7 +788,7 @@ class UnlockUseCaseImpl(
                     // to compromise) must retire it. It can be set again
                     // from settings. A key-derivation-only change keeps it.
                     keyReadWriteRepository
-                        .update { latest -> latest?.copy(pin = null) }
+                        .update { latest -> latest?.copy(pin = null, weakBiometric = null) }
                         .bind()
                 }
                 commitReseals(databaseManager, prepared) to count
@@ -803,19 +913,26 @@ class UnlockUseCaseImpl(
         .attempt()
         .map { }
 
-    private fun (suspend () -> LeBiometricCipher).createCipherOrDisableBiometrics() = this
+    private fun (suspend () -> LeBiometricCipher).createCipherOrDisableBiometrics(
+        weak: Boolean = false,
+    ) = this
         .let { createCipher ->
             // Lambda.
             suspend {
                 try {
                     createCipher()
                 } catch (e: BiometricBindingException) {
-                    // The binding is already unusable, so remove the biometric
-                    // unlock without failing the caller.
-                    disableBiometric()
-                        .crashlyticsTap()
-                        .attempt()
-                        .bind()
+                    // The binding is already unusable, so remove that
+                    // biometric unlock without failing the caller. A weak
+                    // key invalidation must not remove the strong one.
+                    if (weak) {
+                        disableWeakBiometricProtector()
+                    } else {
+                        disableBiometric()
+                            .crashlyticsTap()
+                            .attempt()
+                            .bind()
+                    }
                     throw e
                 }
             }

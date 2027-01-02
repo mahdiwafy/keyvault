@@ -415,6 +415,7 @@ private suspend fun createPromptOrNull(
         title = TextHolder.Res(Res.string.unlock_biometric_auth_confirm_title),
         cipher = cipher,
         requireConfirmation = fn.requireConfirmation,
+        weak = fn.weak,
         onComplete = { result ->
             result.fold(
                 ifLeft = { exception ->
@@ -469,6 +470,7 @@ internal class UnlockVaultWithBiometric(
      */
     val getFailureIo: (BiometricAuthException) -> IO<Unit>,
     val requireConfirmation: Boolean,
+    val weak: Boolean = false,
 ) : (LeBiometricCipher) -> Unit {
     // Create from vault state options
     constructor(
@@ -480,6 +482,7 @@ internal class UnlockVaultWithBiometric(
         getCreateIo = options.getCreateIo,
         getFailureIo = options.getFailureIo,
         requireConfirmation = options.requireConfirmation,
+        weak = options.weak,
     )
 
     override fun invoke(cipher: LeBiometricCipher) {

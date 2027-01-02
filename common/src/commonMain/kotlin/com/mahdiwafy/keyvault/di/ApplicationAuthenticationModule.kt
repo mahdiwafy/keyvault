@@ -30,6 +30,8 @@ import com.mahdiwafy.keyvault.common.usecase.ConfirmAccessByYubiKeyUseCase
 import com.mahdiwafy.keyvault.common.usecase.DisableBiometric
 import com.mahdiwafy.keyvault.common.usecase.DisableYubiKeyUnlock
 import com.mahdiwafy.keyvault.common.usecase.EnableBiometric
+import com.mahdiwafy.keyvault.common.usecase.DisableWeakBiometric
+import com.mahdiwafy.keyvault.common.usecase.EnableWeakBiometric
 import com.mahdiwafy.keyvault.common.usecase.EnableYubiKeyUnlock
 import com.mahdiwafy.keyvault.common.usecase.GenerateMasterHashUseCase
 import com.mahdiwafy.keyvault.common.usecase.GenerateMasterKeyUseCase
@@ -65,6 +67,8 @@ import com.mahdiwafy.keyvault.common.usecase.impl.ConfirmAccessByYubiKeyUseCaseI
 import com.mahdiwafy.keyvault.common.usecase.impl.DisableBiometricImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.DisableYubiKeyUnlockImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.EnableBiometricImpl
+import com.mahdiwafy.keyvault.common.usecase.impl.DisableWeakBiometricImpl
+import com.mahdiwafy.keyvault.common.usecase.impl.EnableWeakBiometricImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.EnableYubiKeyUnlockImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GenerateMasterHashUseCaseImpl
 import com.mahdiwafy.keyvault.common.usecase.impl.GenerateMasterKeyUseCaseImpl
@@ -120,6 +124,10 @@ internal class ApplicationAuthenticationModule {
         single<DisableBiometricImpl>() bind DisableBiometric::class
 
         single<EnableBiometricImpl>() bind EnableBiometric::class
+
+        single<EnableWeakBiometricImpl>() bind EnableWeakBiometric::class
+
+        single<DisableWeakBiometricImpl>() bind DisableWeakBiometric::class
 
         single<DisableYubiKeyUnlockImpl>() bind DisableYubiKeyUnlock::class
 

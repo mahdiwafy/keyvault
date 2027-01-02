@@ -58,6 +58,7 @@ sealed interface VaultState {
              */
             val getFailureIo: (BiometricAuthException) -> IO<Unit>,
             val requireConfirmation: Boolean,
+            val weak: Boolean = false,
         )
 
         class WithYubiKey(

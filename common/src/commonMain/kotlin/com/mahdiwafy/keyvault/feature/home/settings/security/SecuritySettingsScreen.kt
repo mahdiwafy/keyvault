@@ -53,6 +53,7 @@ fun rememberSettingsSecurityItems(
                 list = persistentListOf(
                     SettingPaneItem.Item(Setting.BIOMETRIC),
                     SettingPaneItem.Item(Setting.PIN_UNLOCK),
+                    SettingPaneItem.Item(Setting.WEAK_BIOMETRIC),
                     SettingPaneItem.Item(Setting.BIOMETRIC_REQUIRE_CONFIRMATION),
                     SettingPaneItem.Item(Setting.REQUIRE_MASTER_PASSWORD),
                 ),

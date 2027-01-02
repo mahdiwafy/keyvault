@@ -25,6 +25,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import com.mahdiwafy.keyvault.common.model.FingerprintFido2
 import com.mahdiwafy.keyvault.common.model.FingerprintPin
+import com.mahdiwafy.keyvault.common.model.FingerprintWeakBiometric
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.decodeFromJsonElement
@@ -77,6 +78,7 @@ class FingerprintRepositoryImpl(
                     yubiKey = yubiKey,
                     fido2 = tokens.fido2?.let { json.encodeToJsonElement(it) },
                     pin = tokens.pin?.let { json.encodeToJsonElement(it) },
+                    weakBiometric = tokens.weakBiometric?.let { json.encodeToJsonElement(it) },
                 )
             }
             json.encodeToString(entity)
@@ -194,6 +196,12 @@ private fun parseFingerprintJsonStringOrNull(
             // Ignore invalid optional protectors while preserving password recovery.
             runCatching {
                 json.decodeFromJsonElement<FingerprintPin>(value)
+                    .also { it.validate(base64Service) }
+            }.getOrNull()
+        },
+        weakBiometric = entity.weakBiometric?.let { value ->
+            runCatching {
+                json.decodeFromJsonElement<FingerprintWeakBiometric>(value)
                     .also { it.validate(base64Service) }
             }.getOrNull()
         },
@@ -366,6 +374,7 @@ data class FingerprintEntity(
     val yubiKey: YubiKey? = null,
     val fido2: JsonElement? = null,
     val pin: JsonElement? = null,
+    val weakBiometric: JsonElement? = null,
 ) {
     @Serializable
     data class Master(

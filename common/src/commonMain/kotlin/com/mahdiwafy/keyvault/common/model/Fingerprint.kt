@@ -6,6 +6,7 @@ data class Fingerprint(
     val yubiKey: FingerprintYubiKey? = null,
     val fido2: FingerprintFido2? = null,
     val pin: FingerprintPin? = null,
+    val weakBiometric: FingerprintWeakBiometric? = null,
 ) {
     /**
      * The version of the format, also the label of the master key,
