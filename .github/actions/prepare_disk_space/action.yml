@@ -5,7 +5,7 @@ runs:
   steps:
     - name: "Delete unnecessary tools"
       if: ${{ env.ACTION_PREPARE_DISK_SPACE_COMPLETE != '1' }}
-      uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+      uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
       with:
         tool-cache: false
         android: false
