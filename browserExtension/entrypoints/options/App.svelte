@@ -206,8 +206,12 @@
     try {
       await standaloneCall(method, args);
       standalonePin = "";
-    } catch {
-      standaloneMessage = t("browser_extension_standalone_error_generic");
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      standaloneMessage =
+        code === "" || code === "unknown"
+          ? t("browser_extension_standalone_error_generic")
+          : `${t("browser_extension_standalone_error_generic")} (${code})`;
     }
     await refreshStandalone();
   }

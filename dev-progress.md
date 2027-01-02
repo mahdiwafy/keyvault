@@ -962,3 +962,46 @@ utama sekarang standalone; pairing desktop + use-phone tetap pelengkap.
   Sisa kode protokol phone di background tidak lagi terjangkau
   dari UI. Extension standalone jalur utama, pairing desktop
   pelengkap.
+- Fix login standalone akun encryption v2 (2027-01-02, laporan user:
+  prelogin/token/sync 200 lalu "Something went wrong. Try again."):
+  akar masalah user key akun v2 adalah COSE key XAES-256-GCM
+  ter-padding 69 byte, sedangkan standalone mewajibkan tepat 64 byte
+  di `symmetricKey()` sehingga unwrap gagal diam-diam jadi error
+  generik. Standalone sekarang mendukung v2 end-to-end meniru Rust
+  core (`bitwarden/{key,aead,cose,enc_string,data_envelope}`):
+  parse COSE_Key ter-padding, EncString type 7 (XAES-256-GCM,
+  XChaCha20-Poly1305, profil AES-256-CBC-HMAC-SHA256 untuk kunci
+  legacy; seal hanya XAES seperti native), content type
+  utf8-padded/legacy-key/spki/pkcs8/cose-key/octet-stream/cbor,
+  private key type 7 PKCS#8 raw, org key RSA + type 2/7 wrapped
+  user key, cipher key type 7, folder/field type 7, sealed cipher
+  document (baca semua tipe; tulis save/passkey/counter dengan
+  re-seal dokumen + carry-over member tak dikenal; item baru di
+  akun COSE dibuat sealed), unlock password/PIN/session restore
+  untuk kunci COSE. Error login/unlock sekarang per tahap terbaca
+  di UI (`standalone_unwrap_failed`, `standalone_sync_decrypt_failed`,
+  `standalone_store_failed`, `standalone_no_user_key`,
+  `standalone_write_failed`, server error) dengan detail aman
+  (tipe EncString/panjang kunci) + console.error di background;
+  6 string baru masuk strings.xml + allowlist + semua locale.
+  Verifikasi: 10 test baru `tests/standalone.test.ts` (vektor asli
+  BitwardenV2TestVectors: folder type 7, private key type 7, sealed
+  login/note; XAES vektor C2SP, XChaCha draft, profil CBC-HMAC;
+  alur login Argon2id fake server v2 + org + save sealed + item
+  baru sealed + PIN/session; payload legacy PascalCase/null/org
+  type 2; org RSA) — total 4475 test extension lulus (1 skipped),
+  typecheck + svelte-check + eslint bersih, zip sideload
+  `KEYVAULT_EXTENSION_SIDELOAD=1` dibangun ulang (1,11 MB, string
+  baru di 32 locale, ID tetap) ke
+  `~/workspace/your_files/keyvault-extension-standalone/`.
+  Batas jujur: verifikasi signed accountKeys (ML-DSA) BELUM
+  diimplementasikan di standalone — kunci dari server diterima
+  tanpa verifikasi tanda tangan (native menolak bila tidak cocok);
+  seal di bawah kunci COSE non-XAES gagal eksplisit (seperti
+  native); salt prelogin fixture v2 tidak tertangkap di vektor
+  (salt akun v2 bukan email), jadi ACCOUNT_PROTECTED_USER_KEY
+  tidak bisa di-unwrap dari password+email — test membungkus user
+  key fixture yang sama dengan salt sendiri; test Kotlin
+  `EncStringCodecTest` yang mengasumsikan salt=email untuk vektor
+  itu patut dicek ulang. Belum teruji ulang melawan
+  vault.mahdiwafy.my.id asli — langkah user: load zip baru, login.

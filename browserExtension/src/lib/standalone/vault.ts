@@ -2,22 +2,26 @@
 // via RSA, per-cipher keys), URI matching, and the answers to the extension's
 // protocol requests (../protocol/messages.ts) from local data. Handles are
 // minted by the service; this module maps items to response shapes.
-import { concatBytes, randomBytes, utf8 } from "@keyvault/browser-shared/bytes";
+import { concatBytes, fromBase64, randomBytes, toBase64, utf8 } from "@keyvault/browser-shared/bytes";
 import { field } from "./api";
+import { cborDecode, cborEncode, cborMap, type CborValue } from "./cbor";
 import {
-  decryptEncString,
   decryptRsaEncString,
   decryptText,
+  encryptBytes,
   encryptText,
   fromBase64Url,
   generatePassword,
   isEncString,
+  openDataEnvelope,
+  openEncString,
   parseEncString,
+  parseVaultKey,
+  sealDataEnvelope,
   sha256,
-  symmetricKey,
   toBase64Url,
   totpCode,
-  type SymmetricKey,
+  type VaultKey,
 } from "./crypto";
 import { isObject } from "../util/json";
 import type { IdentityRole } from "../protocol/identityFields";
@@ -81,13 +85,15 @@ export interface VaultItem {
   sshKey?: { privateKey?: string; publicKey?: string; fingerprint?: string };
   /** The raw cipher as synced, for write-back that preserves unknown fields. */
   raw: Record<string, unknown>;
+  /** The sealed document this item was read from, when it has one (encryption v2). */
+  sealedDocument?: Map<number | string, CborValue>;
 }
 
 export interface DecryptedVault {
   items: VaultItem[];
   folders: Map<string, string>;
-  userKey: SymmetricKey;
-  orgKeys: Map<string, SymmetricKey>;
+  userKey: VaultKey;
+  orgKeys: Map<string, VaultKey>;
   email: string;
   /** The account name of every item, as the popup shows it. */
   account: string;
@@ -99,7 +105,7 @@ function str(value: unknown): string | undefined {
   return typeof value === "string" && value !== "" ? value : undefined;
 }
 
-async function dec(value: unknown, key: SymmetricKey): Promise<string | undefined> {
+async function dec(value: unknown, key: VaultKey): Promise<string | undefined> {
   if (typeof value !== "string" || value === "") return undefined;
   if (!isEncString(value)) return value;
   try {
@@ -110,34 +116,38 @@ async function dec(value: unknown, key: SymmetricKey): Promise<string | undefine
 }
 
 /**
- * Decrypts a `/api/sync` payload with the user key. Org keys are unwrapped
- * with the account RSA private key (itself wrapped by the user key); a cipher
- * with its own key is decrypted with that. Items that fail to decrypt are
- * skipped rather than failing the whole vault.
+ * Decrypts a `/api/sync` payload with the user key. The account private key
+ * (legacy Base64 DER text, or type 7 PKCS#8 bytes) unwraps RSA org keys;
+ * org keys may also arrive wrapped by the user key itself (type 2/7). A
+ * cipher with its own key is decrypted with that, and a sealed cipher
+ * (encryption v2) from its document. Items that fail to decrypt are skipped
+ * rather than failing the whole vault; the count is logged, secret-free.
  */
-export async function decryptSync(sync: unknown, userKey: SymmetricKey): Promise<DecryptedVault> {
+export async function decryptSync(sync: unknown, userKey: VaultKey): Promise<DecryptedVault> {
   const profile = field(sync, "profile");
   const email = str(field(profile, "email")) ?? "";
-  const orgKeys = new Map<string, SymmetricKey>();
+  const orgKeys = new Map<string, VaultKey>();
   const wrappedPrivate =
     str(field(field(field(profile, "accountKeys"), "publicKeyEncryptionKeyPair"), "wrappedPrivateKey")) ??
     str(field(profile, "privateKey"));
   let privateKeyPkcs8: Uint8Array | null = null;
   if (wrappedPrivate !== undefined && isEncString(wrappedPrivate)) {
     try {
-      const der = await decryptText(wrappedPrivate, userKey);
-      privateKeyPkcs8 = fromBase64Url(der) ?? null;
-      // The wrapped private key is Base64 (not url) DER in some servers.
-      if (privateKeyPkcs8 === null || privateKeyPkcs8.length < 100) {
-        const { fromBase64 } = await import("@keyvault/browser-shared/bytes");
-        privateKeyPkcs8 = fromBase64(der);
+      const opened = await openEncString(wrappedPrivate, userKey);
+      if (opened.contentFormat === "pkcs8" || opened.contentFormat === "octet-stream") {
+        privateKeyPkcs8 = opened.data;
+      } else {
+        // Legacy: the plaintext is the Base64 (sometimes Base64url) DER text.
+        const der = new TextDecoder().decode(opened.data);
+        privateKeyPkcs8 = fromBase64(der) ?? fromBase64Url(der);
       }
-    } catch {
+    } catch (error) {
+      console.error("KeyVault standalone: could not unwrap the account private key", safeDetail(error));
       privateKeyPkcs8 = null;
     }
   }
   const organizations = field(profile, "organizations");
-  if (Array.isArray(organizations) && privateKeyPkcs8 !== null) {
+  if (Array.isArray(organizations)) {
     for (const org of organizations) {
       const id = str(field(org, "id"));
       const key = str(field(org, "key"));
@@ -145,9 +155,19 @@ export async function decryptSync(sync: unknown, userKey: SymmetricKey): Promise
       const enc = parseEncString(key);
       if (enc === null) continue;
       try {
-        orgKeys.set(id, symmetricKey(await decryptRsaEncString(enc, privateKeyPkcs8)));
-      } catch {
+        const opened =
+          enc.type >= 3 && enc.type <= 6
+            ? privateKeyPkcs8 === null
+              ? null
+              : { data: await decryptRsaEncString(enc, privateKeyPkcs8), contentFormat: null }
+            : await openEncString(key, userKey);
+        if (opened !== null) orgKeys.set(id, parseVaultKey(opened.data));
+      } catch (error) {
         // An org we cannot unwrap: its ciphers are skipped below.
+        console.error(
+          `KeyVault standalone: could not unwrap an organization key (EncString type ${enc.type})`,
+          safeDetail(error),
+        );
       }
     }
   }
@@ -163,37 +183,47 @@ export async function decryptSync(sync: unknown, userKey: SymmetricKey): Promise
   }
 
   const items: VaultItem[] = [];
+  let skipped = 0;
   const ciphers = field(sync, "ciphers");
   if (Array.isArray(ciphers)) {
     for (const cipher of ciphers) {
       if (!isObject(cipher)) continue;
       if (field(cipher, "deletedDate") != null) continue;
-      const item = await decryptCipher(cipher, userKey, orgKeys).catch(() => null);
+      const item = await decryptCipher(cipher, userKey, orgKeys).catch((error: unknown) => {
+        skipped++;
+        console.error("KeyVault standalone: skipped a cipher that did not decrypt", safeDetail(error));
+        return null;
+      });
       if (item !== null) items.push(item);
     }
   }
+  if (skipped > 0) console.error(`KeyVault standalone: ${skipped} cipher(s) skipped during sync decrypt`);
   return { items, folders, userKey, orgKeys, email, account: email };
 }
 
-async function cipherKey(
-  cipher: Raw,
-  userKey: SymmetricKey,
-  orgKeys: Map<string, SymmetricKey>,
-): Promise<SymmetricKey> {
+/** An error's message only: our crypto errors carry types/lengths, never secrets. */
+export function safeDetail(error: unknown): string {
+  return error instanceof Error ? error.message : "unknown error";
+}
+
+/** The key of a cipher: its own wrapped key when it has one, else its owner's. */
+async function cipherKey(cipher: Raw, userKey: VaultKey, orgKeys: Map<string, VaultKey>): Promise<VaultKey> {
   const organizationId = str(field(cipher, "organizationId"));
   const base = organizationId !== undefined ? orgKeys.get(organizationId) : userKey;
-  if (base === undefined) throw new Error("No key for cipher");
+  if (base === undefined) throw new Error("No key for cipher (organization key missing)");
   const wrapped = str(field(cipher, "key"));
   if (wrapped === undefined) return base;
-  const enc = parseEncString(wrapped);
-  if (enc === null) return base;
-  return symmetricKey(await decryptEncString(enc, base));
+  const opened = await openEncString(wrapped, base);
+  if (opened.contentFormat !== null && opened.contentFormat !== "symmetric-key") {
+    throw new Error(`Cipher key holds ${opened.contentFormat}, not a symmetric key`);
+  }
+  return parseVaultKey(opened.data);
 }
 
 async function decryptCipher(
   cipher: Raw,
-  userKey: SymmetricKey,
-  orgKeys: Map<string, SymmetricKey>,
+  userKey: VaultKey,
+  orgKeys: Map<string, VaultKey>,
 ): Promise<VaultItem | null> {
   const id = str(field(cipher, "id"));
   if (id === undefined) return null;
@@ -212,6 +242,11 @@ async function decryptCipher(
     viewPassword: field(cipher, "viewPassword") !== false,
     raw: cipher,
   };
+  const sealed = sealedData(cipher);
+  if (sealed !== null) {
+    await readSealedDocument(item, sealed, key);
+    return item;
+  }
   const login = field(cipher, "login");
   if (isObject(login)) {
     const uris: VaultUri[] = [];
@@ -299,6 +334,235 @@ async function decryptCipher(
   }
   return item;
 }
+
+// region Sealed cipher documents (encryption v2)
+
+interface SealedData {
+  wrappedCek: string;
+  envelope: string;
+}
+
+/** The sealed-document payload of a cipher's `data`, as a JSON string or object. */
+function sealedData(cipher: Raw): SealedData | null {
+  let data: unknown = field(cipher, "data");
+  if (typeof data === "string") {
+    if (!data.trimStart().startsWith("{")) return null;
+    try {
+      data = JSON.parse(data) as unknown;
+    } catch {
+      return null;
+    }
+  }
+  if (!isObject(data)) return null;
+  const version = field(data, "format_version") ?? field(data, "formatVersion");
+  if (version === undefined) return null;
+  if (version !== 1) throw new Error(`Sealed cipher format_version ${String(version)} is not supported`);
+  const wrappedCek = str(field(data, "wrapped_cek") ?? field(data, "wrappedCek"));
+  const envelope = str(field(data, "envelope"));
+  if (wrappedCek === undefined || envelope === undefined)
+    throw new Error("Sealed cipher without a wrapped key or envelope");
+  return { wrappedCek, envelope };
+}
+
+type CborMap = Map<number | string, CborValue>;
+
+function cborText(map: CborMap, name: string): string | undefined {
+  const value = map.get(name);
+  return typeof value === "string" && value !== "" ? value : undefined;
+}
+
+function cborMaps(map: CborMap, name: string): CborMap[] {
+  const value = map.get(name);
+  if (!Array.isArray(value)) return [];
+  return value.filter((entry): entry is CborMap => entry instanceof Map);
+}
+
+const SEALED_TYPES: Record<string, number> = {
+  login: 1,
+  secureNote: 2,
+  card: 3,
+  identity: 4,
+  sshKey: 5,
+  bankAccount: 6,
+  driversLicense: 7,
+  passport: 8,
+};
+
+/** Fills [item] from its sealed document: plain CBOR, named as legacy JSON. */
+async function readSealedDocument(item: VaultItem, sealed: SealedData, itemKey: VaultKey): Promise<void> {
+  const opened = await openEncString(sealed.wrappedCek, itemKey);
+  if (opened.contentFormat !== null && opened.contentFormat !== "symmetric-key") {
+    throw new Error(`Sealed cipher key holds ${opened.contentFormat}, not a symmetric key`);
+  }
+  const envelope = fromBase64(sealed.envelope);
+  if (envelope === null) throw new Error("Sealed cipher envelope is not Base64");
+  const document = cborDecode(await openDataEnvelope(opened.data, envelope));
+  if (!(document instanceof Map)) throw new Error("Sealed cipher document is not a map");
+  if (document.get("version") !== "1") {
+    throw new Error(`Sealed cipher document version ${String(document.get("version"))} is not supported`);
+  }
+  const content = document.get("content");
+  if (!(content instanceof Map)) throw new Error("Sealed cipher document without content");
+  const typeData = content.get("typeData");
+  if (!(typeData instanceof Map)) throw new Error("Sealed cipher document without typeData");
+  item.sealedDocument = document;
+  item.name = cborText(content, "name") ?? "";
+  item.notes = cborText(content, "notes");
+  const typeName = cborText(typeData, "type") ?? "";
+  item.type = SEALED_TYPES[typeName] ?? item.type;
+  if (typeName === "login") {
+    item.login = {
+      username: cborText(typeData, "username"),
+      password: cborText(typeData, "password"),
+      totp: cborText(typeData, "totp"),
+      uris: cborMaps(typeData, "uris").flatMap((uri) => {
+        const value = cborText(uri, "uri");
+        if (value === undefined) return [];
+        const match = uri.get("match");
+        return [{ uri: value, match: typeof match === "number" ? match : null }];
+      }),
+      passkeys: cborMaps(typeData, "fido2Credentials").flatMap((credential) => {
+        const credentialId = cborText(credential, "credentialId");
+        const keyValue = cborText(credential, "keyValue");
+        const rpId = cborText(credential, "rpId");
+        if (credentialId === undefined || keyValue === undefined || rpId === undefined) return [];
+        const counter = credential.get("counter");
+        return [
+          {
+            credentialId,
+            keyValue,
+            rpId,
+            rpName: cborText(credential, "rpName"),
+            counter: typeof counter === "number" ? counter : Number(counter) || 0,
+            userHandle: cborText(credential, "userHandle"),
+            userName: cborText(credential, "userName"),
+            userDisplayName: cborText(credential, "userDisplayName"),
+            discoverable: credential.get("discoverable") === true,
+          },
+        ];
+      }),
+    };
+  } else if (typeName === "card") {
+    item.card = {
+      cardholderName: cborText(typeData, "cardholderName"),
+      brand: cborText(typeData, "brand"),
+      number: cborText(typeData, "number"),
+      expMonth: cborText(typeData, "expMonth"),
+      expYear: cborText(typeData, "expYear"),
+      code: cborText(typeData, "code"),
+    };
+  } else if (typeName === "identity") {
+    const values: Record<string, string | undefined> = {};
+    for (const name of [
+      "title",
+      "firstName",
+      "middleName",
+      "lastName",
+      "address1",
+      "address2",
+      "address3",
+      "city",
+      "state",
+      "postalCode",
+      "country",
+      "company",
+      "email",
+      "phone",
+      "username",
+    ]) {
+      values[name] = cborText(typeData, name);
+    }
+    item.identity = values;
+  } else if (typeName === "sshKey") {
+    item.sshKey = {
+      privateKey: cborText(typeData, "privateKey"),
+      publicKey: cborText(typeData, "publicKey"),
+      fingerprint: cborText(typeData, "fingerprint"),
+    };
+  }
+}
+
+/** A fresh sealed login document, shaped as CipherBlob.build writes it. */
+function sealedLoginDocument(args: {
+  name: string;
+  username?: string;
+  password?: string;
+  uris: { uri: string; match: number | null }[];
+  passkeys?: CborMap[];
+}): CborMap {
+  const typeData: [string, CborValue][] = [
+    ["type", "login"],
+    ["username", args.username ?? null],
+    ["password", args.password ?? null],
+    ["passwordRevisionDate", null],
+    ...(args.uris.length > 0
+      ? [
+          [
+            "uris",
+            args.uris.map((uri) =>
+              cborMap([
+                ["uri", uri.uri],
+                ["match", uri.match],
+              ]),
+            ),
+          ] as [string, CborValue],
+        ]
+      : []),
+    ["totp", null],
+    ...(args.passkeys !== undefined && args.passkeys.length > 0
+      ? [["fido2Credentials", args.passkeys] as [string, CborValue]]
+      : []),
+  ];
+  return cborMap([
+    ["version", "1"],
+    [
+      "content",
+      cborMap([
+        ["name", args.name],
+        ["notes", null],
+        ["typeData", cborMap(typeData)],
+      ]),
+    ],
+  ]);
+}
+
+/** The typeData map of a sealed document, for in-place edits that keep unknown members. */
+function sealedTypeData(item: VaultItem): CborMap {
+  const content = item.sealedDocument?.get("content");
+  const typeData = content instanceof Map ? content.get("typeData") : undefined;
+  if (!(typeData instanceof Map)) throw new Error("Sealed item document is malformed");
+  return typeData;
+}
+
+/**
+ * The `data` payload sealing [document] under a fresh content key wrapped by
+ * [itemKey]. The document is the item's own (unknown members carried over).
+ */
+async function sealDocumentData(document: CborMap, itemKey: VaultKey): Promise<string> {
+  const { envelope, cekEncoded } = await sealDataEnvelope(cborEncode(document));
+  const wrappedCek = await encryptBytes(cekEncoded, itemKey, "symmetric-key");
+  const data = JSON.stringify({ format_version: 1, wrapped_cek: wrappedCek, envelope: toBase64(envelope) });
+  if (data.length > 500_000) throw new Error("The item is too large for the server");
+  return data;
+}
+
+/** The shell of a sealed cipher: content lives in `data`, outside it only ids and the key. */
+function sealedShell(raw: Raw, data: string): Record<string, unknown> {
+  const payload = normalizeCipherPayload(structuredClone(raw));
+  payload.data = data;
+  payload.name = null;
+  payload.notes = null;
+  payload.login = null;
+  payload.card = null;
+  payload.identity = null;
+  payload.sshKey = null;
+  payload.secureNote = null;
+  payload.fields = [];
+  payload.passwordHistory = [];
+  return payload;
+}
+
+// endregion
 
 // region URI matching
 
@@ -614,14 +878,6 @@ export { generatePassword };
 
 // region Cipher writes
 
-function keyForItem(vault: DecryptedVault, item: VaultItem): SymmetricKey {
-  if (item.organizationId !== undefined) {
-    const org = vault.orgKeys.get(item.organizationId);
-    if (org !== undefined) return org;
-  }
-  return vault.userKey;
-}
-
 /**
  * The cipher payload for saving a login: an update of [existing] (raw cipher
  * cloned, password replaced) or a new personal login for the page.
@@ -639,13 +895,34 @@ export async function saveLoginPayload(
     }
   })();
   if (existing !== undefined) {
-    const key = keyForItem(vault, existing);
+    const key = await cipherKey(existing.raw, vault.userKey, vault.orgKeys);
+    if (existing.sealedDocument !== undefined) {
+      const document = structuredClone(existing.sealedDocument);
+      const typeData = sealedTypeData({ ...existing, sealedDocument: document });
+      if (args.username !== undefined) typeData.set("username", args.username);
+      if (args.password !== undefined) typeData.set("password", args.password);
+      return { payload: sealedShell(existing.raw, await sealDocumentData(document, key)), id: existing.id };
+    }
     const payload = structuredClone(existing.raw);
     const login = isObject(field(payload, "login")) ? (field(payload, "login") as Raw) : {};
     if (args.username !== undefined) login.username = await encryptText(args.username, key);
     if (args.password !== undefined) login.password = await encryptText(args.password, key);
     payload.login = login;
     return { payload: normalizeCipherPayload(payload), id: existing.id };
+  }
+  if (vault.userKey.kind === "cose") {
+    // An account of encryption v2 seals its own items; a new one is sealed too.
+    return {
+      payload: await newSealedLoginPayload(
+        vault,
+        sealedLoginDocument({
+          name: host,
+          username: args.username,
+          password: args.password,
+          uris: [{ uri: args.url, match: null }],
+        }),
+      ),
+    };
   }
   const key = vault.userKey;
   const payload: Record<string, unknown> = {
@@ -668,6 +945,46 @@ export async function saveLoginPayload(
     passwordHistory: [],
   };
   return { payload };
+}
+
+/** A new sealed login cipher: fresh legacy cipher key wrapped by the user key. */
+async function newSealedLoginPayload(vault: DecryptedVault, document: CborMap): Promise<Record<string, unknown>> {
+  const cipherKeyBytes = randomBytes(64);
+  const itemKey = parseVaultKey(cipherKeyBytes);
+  return {
+    type: 1,
+    name: null,
+    notes: null,
+    favorite: false,
+    reprompt: 0,
+    folderId: null,
+    organizationId: null,
+    collectionIds: [],
+    key: await encryptBytes(cipherKeyBytes, vault.userKey, "symmetric-key"),
+    data: await sealDocumentData(document, itemKey),
+    login: null,
+    fields: [],
+    passwordHistory: [],
+  };
+}
+
+/** The plain fido2Credentials entry of a sealed document. */
+function sealedPasskeyEntry(stored: CreatedPasskey["stored"]): CborMap {
+  return cborMap([
+    ["credentialId", stored.credentialId],
+    ["keyType", "public-key"],
+    ["keyAlgorithm", "ECDSA"],
+    ["keyCurve", "P-256"],
+    ["keyValue", stored.keyValue],
+    ["rpId", stored.rpId],
+    ["userHandle", stored.userHandle ?? null],
+    ["userName", stored.userName ?? null],
+    ["counter", stored.counter],
+    ["rpName", stored.rpName ?? null],
+    ["userDisplayName", stored.userDisplayName ?? null],
+    ["discoverable", stored.discoverable],
+    ["creationDate", stored.creationDate],
+  ]);
 }
 
 /** Drops read-only sync fields a write must not echo back. */
@@ -697,52 +1014,6 @@ function normalizeCipherPayload(payload: Raw): Record<string, unknown> {
 const AAGUID = new Uint8Array([
   0xd5, 0x48, 0x82, 0x6e, 0x79, 0xb4, 0xdb, 0x40, 0xa3, 0xd8, 0x11, 0x11, 0x6f, 0x7e, 0x83, 0x49,
 ]);
-
-interface CborMap {
-  [key: string]: CborValue;
-}
-type CborValue = number | string | Uint8Array | CborValue[] | Map<number | string, CborValue> | CborMap;
-
-/** Minimal CBOR encoder for attestation objects and COSE keys. */
-export function cborEncode(value: CborValue): Uint8Array {
-  const chunks: Uint8Array[] = [];
-  const head = (major: number, argument: number) => {
-    if (argument < 24) chunks.push(new Uint8Array([(major << 5) | argument]));
-    else if (argument < 256) chunks.push(new Uint8Array([(major << 5) | 24, argument]));
-    else if (argument < 65536) chunks.push(new Uint8Array([(major << 5) | 25, argument >> 8, argument & 0xff]));
-    else {
-      const bytes = new Uint8Array(5);
-      bytes[0] = (major << 5) | 26;
-      new DataView(bytes.buffer).setUint32(1, argument);
-      chunks.push(bytes);
-    }
-  };
-  const encode = (v: CborValue): void => {
-    if (typeof v === "number") {
-      if (v >= 0) head(0, v);
-      else head(1, -1 - v);
-    } else if (typeof v === "string") {
-      const bytes = utf8(v);
-      head(3, bytes.length);
-      chunks.push(bytes);
-    } else if (v instanceof Uint8Array) {
-      head(2, v.length);
-      chunks.push(v);
-    } else if (Array.isArray(v)) {
-      head(4, v.length);
-      v.forEach(encode);
-    } else {
-      const entries = v instanceof Map ? [...v.entries()] : Object.entries(v);
-      head(5, entries.length);
-      for (const [k, val] of entries) {
-        encode(k as CborValue);
-        encode(val);
-      }
-    }
-  };
-  encode(value);
-  return concatBytes(...chunks);
-}
 
 function derSignature(raw: Uint8Array): Uint8Array {
   const integer = (bytes: Uint8Array) => {
@@ -835,7 +1106,7 @@ export async function passkeyCreate(options: Record<string, unknown>, origin: st
   const y = fromBase64Url(jwk.y ?? "") ?? new Uint8Array(32);
   const credentialId = randomBytes(32);
   const coseKey = cborEncode(
-    new Map<number, CborValue>([
+    cborMap([
       [1, 2],
       [3, -7],
       [-1, 1],
@@ -848,7 +1119,13 @@ export async function passkeyCreate(options: Record<string, unknown>, origin: st
   const attested = concatBytes(AAGUID, credIdLength, credentialId, coseKey);
   // UP | UV | BE | BS | AT
   const authData = await authenticatorData(rpId, 0x5d, 0, attested);
-  const attestationObject = cborEncode({ fmt: "none", attStmt: {}, authData });
+  const attestationObject = cborEncode(
+    cborMap([
+      ["fmt", "none"],
+      ["attStmt", cborMap([])],
+      ["authData", authData],
+    ]),
+  );
   const data = clientData("webauthn.create", challenge, origin);
   const stored: CreatedPasskey["stored"] = {
     credentialId: toBase64Url(credentialId),
@@ -885,7 +1162,7 @@ export async function passkeyCreate(options: Record<string, unknown>, origin: st
 /** The encrypted fido2Credentials entry for a created passkey. */
 export async function encryptPasskey(
   stored: CreatedPasskey["stored"],
-  key: SymmetricKey,
+  key: VaultKey,
 ): Promise<Record<string, unknown>> {
   const enc = async (value: string | undefined) => (value === undefined ? null : encryptText(value, key));
   return {
@@ -913,7 +1190,16 @@ export async function attachPasskeyPayload(
   existing: VaultItem | undefined,
 ): Promise<{ payload: Record<string, unknown>; id?: string }> {
   if (existing !== undefined) {
-    const key = keyForItem(vault, existing);
+    const key = await cipherKey(existing.raw, vault.userKey, vault.orgKeys);
+    if (existing.sealedDocument !== undefined) {
+      const document = structuredClone(existing.sealedDocument);
+      const typeData = sealedTypeData({ ...existing, sealedDocument: document });
+      const current = typeData.get("fido2Credentials");
+      const entries = Array.isArray(current) ? [...current] : [];
+      entries.push(sealedPasskeyEntry(stored));
+      typeData.set("fido2Credentials", entries);
+      return { payload: sealedShell(existing.raw, await sealDocumentData(document, key)), id: existing.id };
+    }
     const payload = structuredClone(existing.raw);
     const login = isObject(field(payload, "login")) ? (field(payload, "login") as Raw) : {};
     const current = Array.isArray(field(login, "fido2Credentials"))
@@ -922,6 +1208,19 @@ export async function attachPasskeyPayload(
     login.fido2Credentials = [...current, await encryptPasskey(stored, key)];
     payload.login = login;
     return { payload: normalizeCipherPayload(payload), id: existing.id };
+  }
+  if (vault.userKey.kind === "cose") {
+    return {
+      payload: await newSealedLoginPayload(
+        vault,
+        sealedLoginDocument({
+          name: stored.rpName ?? stored.rpId,
+          username: stored.userName,
+          uris: [{ uri: origin, match: null }],
+          passkeys: [sealedPasskeyEntry(stored)],
+        }),
+      ),
+    };
   }
   const key = vault.userKey;
   const payload: Record<string, unknown> = {
@@ -948,13 +1247,24 @@ export async function attachPasskeyPayload(
 
 // endregion
 
-/** Payload with [passkey]'s counter updated in [item]'s raw cipher, or null when not found. */
+/** Payload with [passkey]'s counter updated in [item], or null when not found. */
 export async function updatePasskeyCounterPayload(
   vault: DecryptedVault,
   item: VaultItem,
   passkey: VaultPasskey,
 ): Promise<{ payload: Record<string, unknown>; id: string } | null> {
-  const key = keyForItem(vault, item);
+  const key = await cipherKey(item.raw, vault.userKey, vault.orgKeys);
+  if (item.sealedDocument !== undefined) {
+    const document = structuredClone(item.sealedDocument);
+    const typeData = sealedTypeData({ ...item, sealedDocument: document });
+    for (const entry of cborMaps(typeData, "fido2Credentials")) {
+      if (cborText(entry, "credentialId") === passkey.credentialId) {
+        entry.set("counter", passkey.counter);
+        return { payload: sealedShell(item.raw, await sealDocumentData(document, key)), id: item.id };
+      }
+    }
+    return null;
+  }
   const payload = structuredClone(item.raw);
   const login = isObject(field(payload, "login")) ? (field(payload, "login") as Raw) : null;
   const entries =

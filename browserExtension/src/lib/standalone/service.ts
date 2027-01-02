@@ -14,16 +14,16 @@ import {
   decryptEncString,
   deriveMasterKey,
   encryptBytes,
+  encodedKeyBytes,
   generatePassword,
-  keyBytes,
   masterPasswordHash,
   parseEncString,
+  parseVaultKey,
   pbkdf2Sha256,
   stretchMasterKey,
-  symmetricKey,
   totpCode,
   type KdfConfig,
-  type SymmetricKey,
+  type VaultKey,
 } from "./crypto";
 import {
   attachPasskeyPayload,
@@ -42,6 +42,7 @@ import {
   suggestKeys,
   suggestLogins,
   updatePasskeyCounterPayload,
+  safeDetail,
   type DecryptedVault,
   type VaultItem,
   type VaultPasskey,
@@ -109,7 +110,7 @@ const SUPPORTED: ReadonlySet<Capability> = new Set([
 export class StandaloneVault {
   private account: StoredAccount | null = null;
   private vault: DecryptedVault | null = null;
-  private userKey: SymmetricKey | null = null;
+  private userKey: VaultKey | null = null;
   private generation = 0;
   private vaultRevision = 0;
   private lastActiveAt = 0;
@@ -176,11 +177,12 @@ export class StandaloneVault {
       const bytes = typeof userKey === "string" ? fromBase64(userKey) : null;
       const idleMs = Date.now() - (lastActiveAt ?? 0);
       const timeoutMs = stored.lockTimeoutMinutes * 60_000;
-      if (bytes !== null && bytes.length === 64 && (timeoutMs === 0 || idleMs < timeoutMs)) {
+      if (bytes !== null && (timeoutMs === 0 || idleMs < timeoutMs)) {
         try {
-          await this.setUnlocked(symmetricKey(bytes), stored.sync, false);
+          await this.setUnlocked(parseVaultKey(bytes), stored.sync, false);
           return;
-        } catch {
+        } catch (error) {
+          console.error("KeyVault standalone: session restore failed", safeDetail(error));
           await session?.remove(SESSION_KEY).catch(() => undefined);
         }
       }
@@ -234,8 +236,16 @@ export class StandaloneVault {
       throw loginFailure(error);
     });
     const wrappedUserKey = token.key ?? (field(field(sync, "profile"), "key") as string | undefined);
-    if (typeof wrappedUserKey !== "string") throw new CallFailure("standalone_no_user_key");
+    if (typeof wrappedUserKey !== "string") {
+      console.error("KeyVault standalone: login sync carried no wrapped user key");
+      throw new CallFailure("standalone_no_user_key");
+    }
     const userKey = await this.unwrapUserKey(masterKey, wrappedUserKey);
+    // Decrypt before persisting: a vault that cannot be read must not leave a
+    // stored account behind that fails the same way at every unlock.
+    const vault = await decryptSync(sync, userKey).catch((error: unknown) => {
+      throw stageFailure("standalone_sync_decrypt_failed", error);
+    });
     this.account = {
       version: 1,
       server: endpoints.base,
@@ -252,21 +262,31 @@ export class StandaloneVault {
       lockTimeoutMinutes: this.account?.lockTimeoutMinutes ?? DEFAULT_LOCK_MINUTES,
       neverSaveHosts: this.account?.neverSaveHosts ?? [],
     };
-    await this.persist();
-    await this.setUnlocked(userKey, sync, true);
+    await this.persist().catch((error: unknown) => {
+      this.account = null;
+      throw stageFailure("standalone_store_failed", error);
+    });
+    await this.setUnlocked(userKey, sync, true, vault);
     return {};
   }
 
   async unlockWithPassword(password: string): Promise<void> {
     const account = this.requireAccount();
     const masterKey = await deriveMasterKey(password, account.salt, account.kdf);
-    let userKey: SymmetricKey;
+    let userKey: VaultKey;
     try {
       userKey = await this.unwrapUserKey(masterKey, account.wrappedUserKey);
-    } catch {
-      throw new CallFailure("standalone_wrong_password");
+    } catch (error) {
+      // An authentication failure means the password is wrong; anything else
+      // (an unsupported key shape) keeps its specific code.
+      if (error instanceof CallFailure && error.code.includes(":auth")) {
+        throw new CallFailure("standalone_wrong_password");
+      }
+      throw error;
     }
-    await this.setUnlocked(userKey, account.sync, true);
+    await this.setUnlocked(userKey, account.sync, true).catch((error: unknown) => {
+      throw stageFailure("standalone_sync_decrypt_failed", error);
+    });
     void this.syncNow().catch(() => undefined);
   }
 
@@ -283,17 +303,26 @@ export class StandaloneVault {
     const pinKey = await stretchMasterKey(await pbkdf2Sha256(utf8(pin), salt, 600_000));
     const enc = parseEncString(account.pin.wrapped);
     if (enc === null) throw new CallFailure("standalone_no_pin");
+    let bytes: Uint8Array;
     try {
-      const bytes = await decryptEncString(enc, pinKey);
-      account.pin.attempts = 0;
-      await this.persist();
-      await this.setUnlocked(symmetricKey(bytes), account.sync, true);
-      void this.syncNow().catch(() => undefined);
+      bytes = await decryptEncString(enc, pinKey);
     } catch {
       account.pin.attempts += 1;
       await this.persist();
       throw new CallFailure("standalone_wrong_pin");
     }
+    account.pin.attempts = 0;
+    await this.persist();
+    let userKey: VaultKey;
+    try {
+      userKey = parseVaultKey(bytes);
+    } catch (error) {
+      throw stageFailure("standalone_unwrap_failed", error, `pin-wrapped key is ${bytes.length} bytes`);
+    }
+    await this.setUnlocked(userKey, account.sync, true).catch((error: unknown) => {
+      throw stageFailure("standalone_sync_decrypt_failed", error);
+    });
+    void this.syncNow().catch(() => undefined);
   }
 
   /** Sets or clears the PIN that wraps the user key for quick unlock. */
@@ -308,7 +337,7 @@ export class StandaloneVault {
       const pinKey = await stretchMasterKey(await pbkdf2Sha256(utf8(pin), salt, 600_000));
       account.pin = {
         salt: toBase64(salt),
-        wrapped: await encryptBytes(keyBytes(this.userKey), pinKey),
+        wrapped: await encryptBytes(encodedKeyBytes(this.userKey), pinKey),
         attempts: 0,
       };
     }
@@ -361,7 +390,9 @@ export class StandaloneVault {
     if (typeof wrapped === "string") account.wrappedUserKey = wrapped;
     await this.persist();
     if (this.userKey !== null) {
-      this.vault = await decryptSync(sync, this.userKey);
+      this.vault = await decryptSync(sync, this.userKey).catch((error: unknown) => {
+        throw stageFailure("standalone_sync_decrypt_failed", error);
+      });
       this.rebindHandles();
       this.emit();
     }
@@ -483,7 +514,9 @@ export class StandaloneVault {
       }
       case "save": {
         const req = fields as RequestOf<"save">;
-        await this.saveLogin(req);
+        await this.saveLogin(req).catch((error: unknown) => {
+          throw writeFailure(error);
+        });
         return {} as ResponseOf<T>;
       }
       case "passkey_get": {
@@ -492,7 +525,11 @@ export class StandaloneVault {
       }
       case "passkey_create": {
         const req = fields as RequestOf<"passkey_create">;
-        return { credential: await this.passkeyCreate(req) } as ResponseOf<T>;
+        return {
+          credential: await this.passkeyCreate(req).catch((error: unknown) => {
+            throw writeFailure(error);
+          }),
+        } as ResponseOf<T>;
       }
       default:
         throw new ProtocolError("not_supported");
@@ -511,16 +548,46 @@ export class StandaloneVault {
     return new BitwardenApi(serverEndpoints(account.server), account.deviceId, this.deps.fetchFn);
   }
 
-  private async unwrapUserKey(masterKey: Uint8Array, wrapped: string): Promise<SymmetricKey> {
+  /**
+   * Unwraps the user key with the stretched master key. Failures carry a
+   * specific code with secret-free detail (EncString type, unwrapped length);
+   * an authentication failure is tagged `auth` so unlock can call it a wrong
+   * password.
+   */
+  private async unwrapUserKey(masterKey: Uint8Array, wrapped: string): Promise<VaultKey> {
     const enc = parseEncString(wrapped);
     if (enc === null) throw new CallFailure("standalone_no_user_key");
     const stretched = await stretchMasterKey(masterKey);
-    return symmetricKey(await decryptEncString(enc, stretched));
+    let bytes: Uint8Array;
+    try {
+      bytes = await decryptEncString(enc, stretched);
+    } catch (error) {
+      const auth =
+        error instanceof Error &&
+        (error.message.includes("MAC mismatch") ||
+          error.message.includes("authentication failed") ||
+          error.name === "OperationError");
+      throw stageFailure("standalone_unwrap_failed", error, `${auth ? "auth, " : ""}EncString type ${enc.type}`);
+    }
+    try {
+      return parseVaultKey(bytes);
+    } catch (error) {
+      throw stageFailure(
+        "standalone_unwrap_failed",
+        error,
+        `EncString type ${enc.type}, unwrapped ${bytes.length} bytes`,
+      );
+    }
   }
 
-  private async setUnlocked(userKey: SymmetricKey, sync: unknown, storeSession: boolean): Promise<void> {
+  private async setUnlocked(
+    userKey: VaultKey,
+    sync: unknown,
+    storeSession: boolean,
+    preDecrypted?: DecryptedVault,
+  ): Promise<void> {
     this.userKey = userKey;
-    this.vault = await decryptSync(sync, userKey);
+    this.vault = preDecrypted ?? (await decryptSync(sync, userKey));
     this.generation++;
     this.rebindHandles();
     this.lastActiveAt = Date.now();
@@ -536,7 +603,7 @@ export class StandaloneVault {
     const session = await this.session();
     if (session === null || this.userKey === null) return;
     await session
-      .set({ [SESSION_KEY]: { userKey: toBase64(keyBytes(this.userKey)), lastActiveAt: this.lastActiveAt } })
+      .set({ [SESSION_KEY]: { userKey: toBase64(encodedKeyBytes(this.userKey)), lastActiveAt: this.lastActiveAt } })
       .catch(() => undefined);
   }
 
@@ -704,6 +771,25 @@ function hostOf(url: string): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * A stage-specific login/unlock failure: `code:detail`, where the detail is
+ * secret-free (EncString type, key length, algorithm) and shown in the popup.
+ * The full error goes to the background console.
+ */
+function stageFailure(code: string, error: unknown, context?: string): CallFailure {
+  if (error instanceof CallFailure) return error;
+  const detail = [context, safeDetail(error)].filter(Boolean).join(", ");
+  console.error(`KeyVault standalone: ${code}: ${detail}`, error);
+  const clean = detail.replace(/[^a-zA-Z0-9 .,()_-]/g, "").slice(0, 140);
+  return new CallFailure(clean === "" ? code : `${code}:${clean}`);
+}
+
+/** A cipher write that failed (e.g. a sealed item that cannot be re-sealed). */
+function writeFailure(error: unknown): Error {
+  if (error instanceof CallFailure || error instanceof ProtocolError) return error;
+  return stageFailure("standalone_write_failed", error);
 }
 
 function loginFailure(error: unknown): Error {

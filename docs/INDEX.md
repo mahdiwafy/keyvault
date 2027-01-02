@@ -83,6 +83,12 @@ _(empty — add entries as feature deep-dives are written)_
 
 ## 5. Progress log (append-only, newest first)
 
+- **2027-01-02** — Standalone extension encryption v2 fix: COSE user keys
+  (XAES-256-GCM), type 7 EncStrings (XAES/XChaCha/CBC-HMAC profile), sealed
+  cipher documents read/write, org keys RSA + wrapped, stage-specific login
+  errors in the popup. Signed accountKeys (ML-DSA) verification not yet in the
+  standalone path. 4475 extension tests pass. Detail in `dev-progress.md`.
+
 - **2027-01-02** — Browser extension standalone vault: direct Bitwarden/Vaultwarden
   sign-in (prelogin, PBKDF2/Argon2id, token grant + TOTP 2FA, refresh), encrypted sync
   stored in extension IndexedDB, user key in memory/session storage only, local

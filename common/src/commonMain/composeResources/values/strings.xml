@@ -4328,6 +4328,12 @@
     <string name="browser_extension_standalone_error_wrong_pin">Wrong PIN.</string>
     <string name="browser_extension_standalone_error_pin_disabled">PIN unlock was turned off after too many attempts. Use your master password.</string>
     <string name="browser_extension_standalone_error_generic">Something went wrong. Try again.</string>
+    <string name="browser_extension_standalone_error_no_user_key">The server did not send your vault key.</string>
+    <string name="browser_extension_standalone_error_server">The server answered with an error.</string>
+    <string name="browser_extension_standalone_error_store">Signed in, but the account could not be saved on this device.</string>
+    <string name="browser_extension_standalone_error_sync_decrypt">Signed in, but your vault could not be decrypted.</string>
+    <string name="browser_extension_standalone_error_unwrap">Signed in, but your vault key could not be opened.</string>
+    <string name="browser_extension_standalone_error_write">That item could not be saved.</string>
     <string name="browser_extension_pair_button">Pair</string>
     <string name="browser_extension_pairing_code_title">Compare the code</string>
     <string name="browser_extension_pairing_code_text">KeyVault shows a pairing request. Confirm it only if it shows the same code.</string>

@@ -26,22 +26,51 @@
   let busy = $state(false);
   let error = $state<string | null>(null);
 
-  function errorText(code: string): string {
+  function errorText(rawCode: string): string {
+    // Stage failures arrive as `code:detail`; the detail is secret-free
+    // (EncString type, key length) and shown so a failure is diagnosable.
+    const colon = rawCode.indexOf(":");
+    const code = colon === -1 ? rawCode : rawCode.slice(0, colon);
+    const detail = colon === -1 ? "" : rawCode.slice(colon + 1);
+    let text: string;
     switch (code) {
       case "standalone_bad_credentials":
-        return t("browser_extension_standalone_error_credentials");
+        text = t("browser_extension_standalone_error_credentials");
+        break;
       case "standalone_network_error":
       case "standalone_server_not_found":
-        return t("browser_extension_standalone_error_network");
+        text = t("browser_extension_standalone_error_network");
+        break;
       case "standalone_wrong_password":
-        return t("browser_extension_standalone_error_wrong_password");
+        text = t("browser_extension_standalone_error_wrong_password");
+        break;
       case "standalone_wrong_pin":
-        return t("browser_extension_standalone_error_wrong_pin");
+        text = t("browser_extension_standalone_error_wrong_pin");
+        break;
       case "standalone_pin_disabled":
-        return t("browser_extension_standalone_error_pin_disabled");
+        text = t("browser_extension_standalone_error_pin_disabled");
+        break;
+      case "standalone_no_user_key":
+        text = t("browser_extension_standalone_error_no_user_key");
+        break;
+      case "standalone_unwrap_failed":
+        text = t("browser_extension_standalone_error_unwrap");
+        break;
+      case "standalone_sync_decrypt_failed":
+        text = t("browser_extension_standalone_error_sync_decrypt");
+        break;
+      case "standalone_store_failed":
+        text = t("browser_extension_standalone_error_store");
+        break;
+      case "standalone_write_failed":
+        text = t("browser_extension_standalone_error_write");
+        break;
       default:
-        return t("browser_extension_standalone_error_generic");
+        text = code.startsWith("standalone_server_error_")
+          ? t("browser_extension_standalone_error_server")
+          : t("browser_extension_standalone_error_generic");
     }
+    return detail === "" ? text : `${text} (${detail})`;
   }
 
   async function login(event: SubmitEvent) {
