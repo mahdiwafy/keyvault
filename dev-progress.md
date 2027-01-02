@@ -935,3 +935,12 @@ utama sekarang standalone; pairing desktop + use-phone tetap pelengkap.
   (zip 1,10 MB, ID tetap, CSP benar) + zip Firefox hijau. Belum teruji
   melawan Vaultwarden asli di laptop — itu langkah user berikutnya:
   load unpacked, sign in ke vault.mahdiwafy.my.id.
+- Relay terdeploy VPS: container `keyvault-relay` 127.0.0.1:7400,
+  vhost jetgate `relay.keyvault.mahdiwafy.my.id` -> 7400 (watch),
+  healthz + WebSocket welcome terverifikasi lewat jetgate lokal.
+  DNS + tunnel ingress Cloudflare belum: connector Cloudflare
+  belum terhubung, tidak ada cert.pem/API token di VPS.
+- Extension standalone (f11fd25d): login Vaultwarden langsung,
+  sync, unlock PIN/master password, autofill/save/TOTP/passkey
+  tanpa desktop. 4465 test lulus. Belum teruji Vaultwarden asli.
+- fast-build windows run 53282530573 hijau.
