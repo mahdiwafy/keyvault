@@ -8,6 +8,7 @@
   import { PopupClient } from "../../src/lib/ui/popupClient";
   import PhoneAccess from "./PhoneAccess.svelte";
   import SiteAccessBanner from "./SiteAccessBanner.svelte";
+  import StandaloneView from "./StandaloneView.svelte";
   import StatusView from "./StatusView.svelte";
   import Vault from "./Vault.svelte";
 
@@ -26,6 +27,7 @@
   let phone = $state.raw<MenuPhoneStatus | null>(null);
   let snackbar = $state<Snackbar>();
   let navigation = $state(0);
+  let showStandaloneLogin = $state(false);
   const origin = $derived(tabUrl?.startsWith("https://") ? new URL(tabUrl).origin : undefined);
   const active = $derived(!privateTab && phone && phone.stage !== "setup" ? phone : null);
   const start = $derived(!privateTab && phone?.stage === "setup" ? () => phonePort?.postMessage("start") : undefined);
@@ -89,8 +91,19 @@
     {@render connected(active)}
   {:else if status.kind === "unlocked"}
     <Vault {client} {tabId} {start} />
+  {:else if status.kind === "locked" && status.standalone}
+    <StandaloneView {client} account={status.standalone} />
+  {:else if showStandaloneLogin}
+    <StandaloneView {client} account={null} back={() => (showStandaloneLogin = false)} />
   {:else}
-    <StatusView {client} {status} {statusRevision} {start} choice={unpaired && !!start} />
+    <StatusView
+      {client}
+      {status}
+      {statusRevision}
+      {start}
+      choice={unpaired && !!start}
+      standalone={() => (showStandaloneLogin = true)}
+    />
   {/if}
   <div class="footer" bind:clientHeight={footerHeight}>
     {#if active && !unpaired}{@render connected(active)}{/if}

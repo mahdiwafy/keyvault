@@ -71,7 +71,13 @@ export type ExtensionStatus =
   | { kind: "unconfirmed"; confirmation: ConfirmationProgress }
   /** A `provisional` key came from discovery. Retry can discard it without changing any stored pin. */
   | { kind: "pinned_key_mismatch"; provisional?: true }
-  | { kind: "locked"; unlocking: boolean; error?: CallError }
+  | {
+      kind: "locked";
+      unlocking: boolean;
+      error?: CallError;
+      /** Set when the standalone vault is locked: the popup asks for the master password or PIN. */
+      standalone?: { server: string; email: string; pinAvailable: boolean };
+    }
   | { kind: "unlocked" };
 
 /**
@@ -170,6 +176,27 @@ export interface Calls {
   alias_options: [{ tabId: number; origin: string }, AliasOptions];
   create_alias: [{ tabId: number; origin: string; handle: string }, RecentAlias & { copied: boolean }];
   generate: [{ tabId?: number }, { password: string }];
+  /** Signs in directly to a Bitwarden/Vaultwarden server; answers the 2FA providers when a code is needed. */
+  standalone_login: [
+    { server: string; email: string; password: string; twoFactorToken?: string; twoFactorProvider?: number },
+    { twoFactor?: number[] },
+  ];
+  standalone_unlock: [{ password?: string; pin?: string }, null];
+  standalone_lock: [Record<string, never>, null];
+  standalone_logout: [Record<string, never>, null];
+  standalone_sync: [Record<string, never>, null];
+  standalone_set_pin: [{ pin: string | null }, null];
+  standalone_set_lock_timeout: [{ minutes: number }, null];
+  standalone_status: [
+    Record<string, never>,
+    {
+      account: { server: string; email: string } | null;
+      locked: boolean;
+      pinAvailable: boolean;
+      lockTimeoutMinutes: number;
+      syncAt: number | null;
+    },
+  ];
 }
 
 export type CallMethod = keyof Calls;
@@ -178,6 +205,17 @@ export type CallResult<M extends CallMethod> = Calls[M][1];
 /** What answers each call. */
 export type CallHandlers = { readonly [M in CallMethod]: (args: CallArgs<M>) => Promise<CallResult<M>> };
 /** The calls about a tab's page, which PageController answers; BackgroundController answers the rest. */
+/** The standalone-vault calls, which the background answers directly. */
+export type StandaloneCallMethod =
+  | "standalone_login"
+  | "standalone_unlock"
+  | "standalone_lock"
+  | "standalone_logout"
+  | "standalone_sync"
+  | "standalone_set_pin"
+  | "standalone_set_lock_timeout"
+  | "standalone_status";
+
 export type PageCallMethod =
   | "suggest_identities"
   | "fill_identity"

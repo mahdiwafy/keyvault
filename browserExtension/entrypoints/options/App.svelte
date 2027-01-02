@@ -178,6 +178,42 @@
     store.setOptions({ webSocket: select.value === "websocket" }).catch(() => (select.value = transportOf(options)));
   }
 
+  // The standalone (direct server) account, managed through the background.
+  interface StandaloneInfo {
+    account: { server: string; email: string } | null;
+    locked: boolean;
+    pinAvailable: boolean;
+    lockTimeoutMinutes: number;
+    syncAt: number | null;
+  }
+  let standalone = $state<StandaloneInfo | null>(null);
+  let standalonePin = $state("");
+  let standaloneMessage = $state<string | null>(null);
+
+  async function standaloneCall<T>(method: string, args: Record<string, unknown> = {}): Promise<T> {
+    const reply = (await browser.runtime.sendMessage({ kind: "standalone_options", method, args })) as
+      { ok: true; value: T } | { ok: false; error: string } | undefined;
+    if (reply === undefined || !reply.ok) throw new Error(reply?.error ?? "unknown");
+    return reply.value;
+  }
+
+  async function refreshStandalone() {
+    standalone = await standaloneCall<StandaloneInfo>("standalone_status").catch(() => null);
+  }
+
+  async function standaloneAction(method: string, args: Record<string, unknown> = {}) {
+    standaloneMessage = null;
+    try {
+      await standaloneCall(method, args);
+      standalonePin = "";
+    } catch {
+      standaloneMessage = t("browser_extension_standalone_error_generic");
+    }
+    await refreshStandalone();
+  }
+
+  onMount(() => void refreshStandalone());
+
   async function onBrowserSavingChange(input: HTMLInputElement) {
     // Starts the permission request before anything is awaited.
     const task = input.checked ? turnOffBrowserSaving(privacy) : restoreBrowserSaving(privacy);
@@ -345,6 +381,92 @@
         </div>
       </div>
     {/if}
+
+    {#if standalone?.account}
+      <div class="group">
+        <div class="row setting">
+          <span class="leading"><Icon name="lock_open" /></span>
+          <span class="row-content">
+            <span class="body-large">{t("browser_extension_standalone_title")}</span>
+            <span class="body-medium medium">{standalone.account.email} · {standalone.account.server}</span>
+            <span class="row-actions standalone-actions">
+              <button
+                class="btn btn-tonal btn-xs"
+                type="button"
+                onclick={() => void standaloneAction("standalone_sync")}
+              >
+                Sync now
+              </button>
+              {#if !standalone.locked}
+                <button
+                  class="btn btn-tonal btn-xs"
+                  type="button"
+                  onclick={() => void standaloneAction("standalone_lock")}
+                >
+                  Lock
+                </button>
+              {/if}
+              <button
+                class="btn btn-tonal btn-xs"
+                type="button"
+                onclick={() => void standaloneAction("standalone_logout")}
+              >
+                {t("browser_extension_standalone_logout")}
+              </button>
+            </span>
+            {#if !standalone.locked}
+              <span class="row-actions standalone-actions">
+                <input
+                  class="standalone-pin"
+                  type="password"
+                  inputmode="numeric"
+                  placeholder={t("browser_extension_standalone_pin")}
+                  bind:value={standalonePin}
+                />
+                <button
+                  class="btn btn-tonal btn-xs"
+                  type="button"
+                  disabled={standalonePin.length < 4}
+                  onclick={() => void standaloneAction("standalone_set_pin", { pin: standalonePin })}
+                >
+                  Set PIN
+                </button>
+                {#if standalone.pinAvailable}
+                  <button
+                    class="btn btn-text btn-xs"
+                    type="button"
+                    onclick={() => void standaloneAction("standalone_set_pin", { pin: null })}
+                  >
+                    Remove PIN
+                  </button>
+                {/if}
+              </span>
+            {/if}
+            <span class="row-actions standalone-actions">
+              <label class="body-medium medium">
+                Lock after
+                <select
+                  value={standalone.lockTimeoutMinutes}
+                  onchange={(event) =>
+                    void standaloneAction("standalone_set_lock_timeout", {
+                      minutes: Number(event.currentTarget.value),
+                    })}
+                >
+                  <option value={0}>Never</option>
+                  <option value={1}>1 minute</option>
+                  <option value={5}>5 minutes</option>
+                  <option value={15}>15 minutes</option>
+                  <option value={30}>30 minutes</option>
+                  <option value={60}>1 hour</option>
+                  <option value={240}>4 hours</option>
+                </select>
+              </label>
+            </span>
+            {#if standaloneMessage}<span class="note body-small" role="alert">{standaloneMessage}</span>{/if}
+          </span>
+        </div>
+      </div>
+    {/if}
   </div>
 
   <!-- The licenses of the bundled third-party code, see scripts/third-party-notices.ts. -->
@@ -442,6 +564,20 @@
   }
 
   /* A text button, its label 16px in like the note's. */
+  .standalone-actions {
+    gap: var(--space-8);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .standalone-pin {
+    width: 96px;
+    padding: 6px 10px;
+    border: 1px solid var(--outline, #888);
+    border-radius: var(--shape-md, 12px);
+    background: transparent;
+    color: var(--on-surface);
+    font: inherit;
+  }
   .licenses {
     margin-top: var(--space-8);
   }

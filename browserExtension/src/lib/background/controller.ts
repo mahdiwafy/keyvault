@@ -25,7 +25,7 @@ import { RunTokenStore, type SessionArea } from "../pairing/runToken";
 import { DamagedIdentity, PairingStore, UnsupportedStoreVersion, type StorageArea } from "../pairing/store";
 import { TransportSwitch, type TransportSwitchOptions } from "../transport/switch";
 import type { Disconnect, HostStatus, TransportKind, TransportListener } from "../transport/transport";
-import type { CallArgs, CallHandlers, ExtensionStatus, PageCallMethod } from "./api";
+import type { CallArgs, CallHandlers, ExtensionStatus, PageCallMethod, StandaloneCallMethod } from "./api";
 import { identityRecovery, vaultStatus, type ActiveSession } from "./appSession";
 import { CallFailure, callErrorOf, releaseCopy } from "./calls";
 import { webUrl, type TabInfo } from "./frames";
@@ -72,7 +72,7 @@ export class BackgroundController implements TransportListener {
   private readonly pairingFlow: PairingFlow;
 
   /** The popup's calls about the app session, see ./api.ts; PageController answers those about a tab's page. */
-  readonly calls: Omit<CallHandlers, PageCallMethod> = {
+  readonly calls: Omit<CallHandlers, PageCallMethod | StandaloneCallMethod> = {
     retry: () => {
       if (this.current.kind === "pinned_key_mismatch" && this.current.provisional) {
         this.upgrades.clear(this.transport);
@@ -156,6 +156,17 @@ export class BackgroundController implements TransportListener {
 
   start(initial: TransportKind): void {
     this.transports.start(initial);
+  }
+
+  /** Stops the desktop session while the standalone vault is the active account. */
+  suspend(): void {
+    this.endSession();
+    this.transports.current.stop();
+  }
+
+  /** Resumes the desktop session after the standalone account signs out. */
+  resume(): void {
+    void this.retry();
   }
 
   /**

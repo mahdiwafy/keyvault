@@ -66,6 +66,12 @@ WXT Manifest V3 build for Chromium (Chrome, Edge), Firefox and Safari — entry 
 `background`, `popup`, `options`, `content`, `inline-menu`, `save-bar`, `menu-details`,
 `webauthn`, `webauthn-bridge`, `offscreen`, `phone`.
 
+- Standalone vault: direct sign-in to Bitwarden (bitwarden.com/.eu) or a self-hosted
+  Vaultwarden server from the popup — prelogin/KDF (PBKDF2, Argon2id via hash-wasm),
+  token grant with TOTP 2FA, `/api/sync` decryption (EncString type 0/2, RSA org keys,
+  per-cipher keys), local popup list/autofill/save-bar/TOTP/cards/identities/SSH keys
+  and passkey get/create, master-password or PIN unlock, lock timeout. No desktop app
+  needed; pairing and Use phone remain as alternatives.
 - Inline autofill menu on username/password/TOTP/card fields; mutation-observed field detection.
 - Save/update bar after form submission; identity capture.
 - Passkey ceremony host: WebAuthn requests bridged from page (`webauthn-bridge.content.ts`) to

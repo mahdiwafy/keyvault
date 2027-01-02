@@ -876,3 +876,62 @@ Layak dan aman dengan batas tegas:
 - Use phone: relay minimal baru `server/relay/` (Node+ws,
   room-forward, /healthz), test round-trip lulus. Deploy VPS +
   DNS `relay.keyvault.mahdiwafy.my.id` menyusul di sesi ini.
+
+## Extension standalone — login server langsung (2027-01-02)
+
+Keputusan user: "kalo ga work, yaudah kyk bitwarden gitu loh bisa standalone
+extension" + "itu lebih memudahkan, jadi gaperlu desktop app lagi". Jalur
+utama sekarang standalone; pairing desktop + use-phone tetap pelengkap.
+
+- Baru `browserExtension/src/lib/standalone/`:
+  - `crypto.ts` — EncString type 0/2 (AES-256-CBC+HMAC, MAC dicek dulu),
+    RSA-OAEP SHA1/SHA256 (type 4/3) untuk org key, PBKDF2-SHA256 +
+    Argon2id (hash-wasm, salt SHA-256), stretch HKDF-expand enc/mac,
+    master password hash, TOTP RFC 6238, generator password. Semua primitif
+    WebCrypto/hash-wasm, tidak ada crypto tulisan sendiri.
+  - `api.ts` — server URL bebas (default vault.bitwarden.com, .eu,
+    self-hosted mis. https://vault.mahdiwafy.my.id, path prefix didukung):
+    POST identity/accounts/prelogin/password (fallback /prelogin),
+    POST identity/connect/token grant password (client_id browser,
+    device, Auth-Email) + 2FA TOTP/email (provider dari
+    TwoFactorProviders/2), refresh_token, GET api/sync, POST/PUT ciphers.
+    KDF downgrade ditolak (PBKDF2 <600k, Argon2 di luar batas).
+  - `vault.ts` — dekripsi sync: user key dari profile, org key via RSA
+    private key akun, per-cipher key; login/card/identity/SSH key/passkey;
+    URI match Bitwarden 0–5; suggest/search/links/cards/identities/keys;
+    save login (create + update, raw cipher di-clone agar field lain utuh);
+    passkey assertion (ECDSA P-256, counter naik + persist best-effort) dan
+    create (attestation none, COSE, attach ke login lama / cipher baru,
+    excludeCredentials → invalid_state).
+  - `service.ts` — sesi standalone menjawab protocol request yang sama
+    (`suggest/fill/totp/save/passkey_*` dll) sehingga popup, inline menu,
+    save-bar, shortcut, conditional passkey yang ada langsung bekerja.
+    Handle acak per sesi. Vault terenkripsi + token + wrapped user key di
+    IndexedDB origin extension (bukan storage.local: content script bisa
+    membaca storage.local, IndexedDB tidak — penyimpangan sadar dari brief
+    demi keamanan, setara pairing store). User key hanya memory +
+    storage.session; master password tidak pernah disimpan. Lock timeout
+    (default 30 mnt, bisa Never–4 jam di options), unlock master password
+    atau PIN (PIN wrap user key PBKDF2 600k, 5x salah PIN dihapus).
+    Unlock dari inline menu/passkey membuka popup dan menunggu.
+- Integrasi: `CombinedApp` facade memilih standalone bila akun ada, selain
+  itu sesi desktop persis seperti sebelumnya. Login standalone
+  mensuspend transport desktop; logout me-resume pairing. Popup:
+  tombol "Sign in to a server directly" di StatusView, form login + 2FA,
+  layar unlock password/PIN (`StandaloneView.svelte`). Options: sync now,
+  lock, logout, set/remove PIN, lock timeout. CSP connect-src += https:
+  + loopback http untuk server pilihan user.
+- Belum: email-alias (not_supported), PRF extension passkey, picker bila
+  banyak passkey cocok untuk modal get (ambil yang pertama; conditional
+  menu tetap bisa memilih), SSO/device-login, captcha Bitwarden cloud,
+  2FA WebAuthn/YubiKey (TOTP + email code saja), sync periodik background
+  (sync saat login/unlock/save + manual), ikon situs per item dari server.
+- Verifikasi: 13 test baru `tests/standalone.test.ts` (vektor PBKDF2,
+  EncString fused AES/HMAC dari smoke util/crypto, TOTP RFC 6238, alur
+  login→sync→fill→save→lock→unlock PIN/password, 2FA, passkey
+  create/get/exclude, restore sesi) melawan fake Vaultwarden; total
+  4465 test extension lulus (1 skipped), typecheck + svelte-check bersih,
+  eslint bersih, build sideload `KEYVAULT_EXTENSION_SIDELOAD=1` hijau
+  (zip 1,10 MB, ID tetap, CSP benar) + zip Firefox hijau. Belum teruji
+  melawan Vaultwarden asli di laptop — itu langkah user berikutnya:
+  load unpacked, sign in ke vault.mahdiwafy.my.id.

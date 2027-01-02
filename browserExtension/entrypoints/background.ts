@@ -18,8 +18,10 @@ import {
   type ClipboardDeps,
   type OffscreenApi,
 } from "../src/lib/background/clipboard";
-import { callErrorOf } from "../src/lib/background/calls";
+import { callErrorOf, CallFailure, releaseCopy } from "../src/lib/background/calls";
 import { BackgroundController } from "../src/lib/background/controller";
+import { CombinedApp } from "../src/lib/background/combinedApp";
+import { StandaloneVault } from "../src/lib/standalone/service";
 import { isOwnPage, safariFrameTarget, TabWatch } from "../src/lib/background/frames";
 import { HostAccessRequests } from "../src/lib/background/hostAccess";
 import { PageController, type PagePort } from "../src/lib/background/pages";
@@ -209,14 +211,29 @@ export default defineBackground(() => {
     copyText: (text, current) => clipboard.write(text, current),
     mayCopyPassword: (tabId, handle) => pages.mayCopyPassword(tabId, handle),
     onStatus: (status) => {
-      showStatus(status, controller.keyExchange);
-      for (const port of popups) post(port, { kind: "status", status });
-      passkeys.statusChanged();
-      pages.statusChanged();
-      hostAccess?.statusChanged();
-      updater.statusChanged(status);
+      if (!standalone.active) broadcastStatus(status);
     },
   });
+
+  // The standalone vault: a direct Bitwarden/Vaultwarden account. When one
+  // exists it is the account; the desktop session stays suspended.
+  const broadcastStatus = (status: ExtensionStatus) => {
+    showStatus(status, controller.keyExchange);
+    for (const port of popups) post(port, { kind: "status", status });
+    passkeys.statusChanged();
+    pages.statusChanged();
+    hostAccess?.statusChanged();
+    updater.statusChanged(status);
+  };
+  const standalone: StandaloneVault = new StandaloneVault({
+    storage: new IndexedDbArea(indexedDB),
+    sessionStorage: runTokenArea(),
+    onStatus: (status) => {
+      if (status !== null) broadcastStatus(status);
+    },
+    openPopup: () => openActionPopup(browser, SAFARI),
+  });
+  const app = new CombinedApp(controller, standalone);
 
   // Chromium 133+: the toolbar asks for access to a site with logins, see
   // src/lib/background/hostAccess.ts. Firefox has no such request.
@@ -232,7 +249,7 @@ export default defineBackground(() => {
           },
           hasAccess: (url) => hasSiteAccess(browser, url),
           allSites: () => hasSiteAccess(browser),
-          app: controller,
+          app,
           tabs: () => browser.tabs.query({ url: [...WEB_PAGES], discarded: false }),
           tab: getTab,
           watch: (active) => {
@@ -245,7 +262,7 @@ export default defineBackground(() => {
 
   const passkeys = new PasskeyController({
     extensionId,
-    app: controller,
+    app,
     options,
     conditionalChanged: (frame) => pages.conditionalChanged(frame),
   });
@@ -256,7 +273,7 @@ export default defineBackground(() => {
     },
     extensionId,
     locale: browser.i18n.getUILanguage(),
-    app: controller,
+    app,
     options,
     passkeys,
     sendToFrame: (tabId, message: ContentCommand, target) =>
@@ -306,7 +323,70 @@ export default defineBackground(() => {
         browser.scripting.executeScript({ target: { tabId, allFrames }, files: files as never[] }),
     });
 
-  const calls: CallHandlers = { ...controller.calls, ...pages.calls };
+  const copyStandalone = async (
+    action: "copy_password" | "copy_totp",
+    args: { tabId: number; handle: string; origin: string },
+  ) => {
+    if (action === "copy_password" && !pages.mayCopyPassword(args.tabId, args.handle))
+      throw new CallFailure("not_allowed");
+    const tab = await getTab(args.tabId);
+    const url = tab.url;
+    if (url === undefined || new URL(url).origin !== args.origin) throw new CallFailure("origin");
+    const current = standalone.vaultGuard();
+    const text = await releaseCopy(standalone, action, { handle: args.handle, url });
+    if (!current()) throw new CallFailure("cancelled");
+    await clipboard.write(text, current);
+    return null;
+  };
+  const calls: CallHandlers = {
+    ...controller.calls,
+    ...pages.calls,
+    unlock: async () => {
+      if (standalone.active) return null; // The popup's standalone form unlocks.
+      return controller.calls.unlock({});
+    },
+    generate: async (args) =>
+      standalone.active ? standalone.request("generate", {}) : controller.calls.generate(args),
+    list_links: async (args) =>
+      standalone.active ? standalone.request("list_links", args) : controller.calls.list_links(args),
+    copy_password: async (args) =>
+      standalone.active ? copyStandalone("copy_password", args) : controller.calls.copy_password(args),
+    copy_totp: async (args) =>
+      standalone.active ? copyStandalone("copy_totp", args) : controller.calls.copy_totp(args),
+    standalone_login: async (args) => {
+      const result = await standalone.login(args);
+      if (result.twoFactor === undefined) controller.suspend();
+      return result;
+    },
+    standalone_unlock: async ({ password, pin }) => {
+      if (pin !== undefined) await standalone.unlockWithPin(pin);
+      else if (password !== undefined) await standalone.unlockWithPassword(password);
+      else throw new CallFailure("invalid_request");
+      return null;
+    },
+    standalone_lock: async () => {
+      await standalone.lock();
+      return null;
+    },
+    standalone_logout: async () => {
+      await standalone.logout();
+      controller.resume();
+      return null;
+    },
+    standalone_sync: async () => {
+      await standalone.syncNow();
+      return null;
+    },
+    standalone_set_pin: async ({ pin }) => {
+      await standalone.setPin(pin);
+      return null;
+    },
+    standalone_set_lock_timeout: async ({ minutes }) => {
+      await standalone.setLockTimeout(minutes);
+      return null;
+    },
+    standalone_status: async () => standalone.info,
+  };
 
   browser.runtime.onConnect.addListener((port) => {
     if (phone.connect(port)) return;
@@ -335,11 +415,22 @@ export default defineBackground(() => {
         (error: unknown) => post(port, { kind: "result", id: message.id, ok: false, error: callErrorOf(error) }),
       );
     });
-    post(port, { kind: "status", status: controller.snapshot });
+    post(port, { kind: "status", status: app.snapshot });
   });
 
   // Content scripts. Extension pages get no answer here.
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    // The options page manages the standalone account (PIN, lock, logout).
+    if (sender.tab === undefined && isObject(message) && message.kind === "standalone_options") {
+      const own = sender.url?.startsWith(browser.runtime.getURL("/")) === true;
+      if (!own) return false;
+      const method = message.method as keyof typeof calls;
+      updater.track(answer(calls, method, (message.args ?? {}) as never)).then(
+        (value) => sendResponse({ ok: true, value }),
+        (error: unknown) => sendResponse({ ok: false, error: callErrorOf(error) }),
+      );
+      return true;
+    }
     if (sender.tab === undefined) return false;
     updater.track(pages.onContentMessage(message, sender)).then(sendResponse, (error: unknown) => {
       console.warn("KeyVault: a content script request failed", error);
@@ -376,12 +467,12 @@ export default defineBackground(() => {
     const changed = parseOptions(changes[OPTIONS_KEY]?.newValue);
     if (!changed.fillTotpStep) pages.cancelTotpSteps();
     passkeys.optionsChanged(changed);
-    controller.setTransport(transportOf(changed));
+    if (!standalone.active) controller.setTransport(transportOf(changed));
   });
 
   // Coming back to the browser reconnects a dropped port at once.
   browser.windows.onFocusChanged.addListener((windowId) => {
-    if (windowId !== browser.windows.WINDOW_ID_NONE) controller.focused();
+    if (windowId !== browser.windows.WINDOW_ID_NONE && !standalone.active) controller.focused();
   });
 
   // A downloaded update installs once the extension is idle, see src/lib/background/update.ts.
@@ -432,12 +523,20 @@ export default defineBackground(() => {
   // button shows the status before the popup opens.
   browser.runtime.onStartup.addListener(() => undefined);
 
-  showStatus(controller.snapshot, controller.keyExchange);
-  // Over the transport of the options; native messaging if they can't be read.
-  void options
-    .options()
-    .then(transportOf, () => "native" as const)
-    .then((transport) => controller.start(transport));
+  showStatus(app.snapshot, controller.keyExchange);
+  // A standalone account is the account: the desktop session stays suspended.
+  // Otherwise the paired session starts over the transport of the options.
+  void standalone
+    .init()
+    .catch((error: unknown) => console.error("KeyVault: standalone vault failed to load", error))
+    .then(async () => {
+      if (standalone.active) {
+        broadcastStatus(app.snapshot);
+        return;
+      }
+      const transport = await options.options().then(transportOf, () => "native" as const);
+      controller.start(transport);
+    });
 });
 
 /**

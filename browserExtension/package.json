@@ -34,7 +34,8 @@
   },
   "dependencies": {
     "@keyvault/browser-shared": "workspace:*",
-    "@material/material-color-utilities": "0.3.0"
+    "@material/material-color-utilities": "0.3.0",
+    "hash-wasm": "^4.13.0"
   },
   "devDependencies": {
     "@angular/common": "22.3.3",

@@ -83,6 +83,13 @@ _(empty — add entries as feature deep-dives are written)_
 
 ## 5. Progress log (append-only, newest first)
 
+- **2027-01-02** — Browser extension standalone vault: direct Bitwarden/Vaultwarden
+  sign-in (prelogin, PBKDF2/Argon2id, token grant + TOTP 2FA, refresh), encrypted sync
+  stored in extension IndexedDB, user key in memory/session storage only, local
+  autofill/save/TOTP/cards/identities/passkeys through the existing protocol UI,
+  PIN unlock + lock timeout in options. Pairing/use-phone unchanged as fallback.
+  4465 extension tests pass, sideload + Firefox zips build. Detail in `dev-progress.md`.
+
 - **2027-01-01** — PIN unlock: `FingerprintPin` protector (Argon2id+HKDF-wrapped master key, PIN never stored), settings set/change/remove behind elevated-access confirmation, unlock-screen PIN mode with master-password fallback, persisted 5-attempt lockout deleting the protector, PIN removed on master-password change. Local compile unverified (no SDK/Gradle distribution in VM); needs CI + device test. Detail in `dev-progress.md`.
 
 - **2027-01-01** — Login with device (auth request) requesting side implemented: entry on the Bitwarden login screen, `POST /api/auth-requests` + poll `GET /api/auth-requests/{id}/response` + token exchange with the access code, account saved with the user key (`BitwardenToken.Key.userKeyBase64`). Approving side already existed. Detail and Vaultwarden bounds in `dev-progress.md`.

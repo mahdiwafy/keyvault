@@ -105,7 +105,9 @@ function extensionPagesCsp(browser: string, mode: string, devServer: boolean): s
   return [
     "default-src 'none'",
     "script-src 'self' 'wasm-unsafe-eval'",
-    `connect-src 'self' ${webSocketCspSource(mode)} ${PHONE_RELAY_ORIGIN}${dev("http://localhost:*", "ws://localhost:*")}`,
+    // `https:` (and loopback http) is the standalone vault's Bitwarden/Vaultwarden
+    // server, whose address the user chooses; host permissions already cover it.
+    `connect-src 'self' https: http://localhost:* http://127.0.0.1:* ${webSocketCspSource(mode)} ${PHONE_RELAY_ORIGIN}${dev("http://localhost:*", "ws://localhost:*")}`,
     `style-src 'self'${dev("'unsafe-inline'")}`,
     `img-src 'self'${browser === "firefox" ? " https: data:" : ""}`,
     "object-src 'none'",

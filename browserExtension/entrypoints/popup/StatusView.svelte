@@ -20,9 +20,11 @@
     status: ExtensionStatus;
     statusRevision: number;
     choice: boolean;
+    /** Opens the direct server sign-in (standalone vault). */
+    standalone?: () => void;
   }
 
-  let { client, status, statusRevision, start, choice }: Props = $props();
+  let { client, status, statusRevision, start, choice, standalone }: Props = $props();
 
   /**
    * The calls in flight, which disable their buttons: the action's, and the
@@ -249,7 +251,7 @@
           </button>
         </div>
       {/if}
-      {#if view.action || view.docs || (start && code === null)}
+      {#if view.action || view.docs || standalone || (start && code === null)}
         <div class="actions">
           {#if view.action}
             <button class="btn btn-filled" disabled={busy.action} onclick={() => run(view.action!.method)}>
@@ -269,6 +271,12 @@
               {t("learn_more")}
               <Icon name="open_in_new" />
             </a>
+          {/if}
+          {#if standalone}
+            <button class="btn btn-tonal" onclick={standalone}>
+              <Icon name="lock_open" />
+              {t("browser_extension_standalone_button")}
+            </button>
           {/if}
         </div>
       {/if}
