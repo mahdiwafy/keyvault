@@ -207,6 +207,10 @@ class PasskeyBeginGetRequest(
         )
         return ciphers
             .availablePasskeys()
+            // The same credential can exist in more than one item or
+            // account; publishing it twice shows duplicate entries in
+            // the system selector and blocks auto-selection.
+            .distinctBy { (_, credential) -> credential.credentialId }
             .mapNotNull { (cipher, credential) ->
                 // Lists exactly the passkeys the authenticator can then sign with.
                 val valid = passkeyTargetCheck(
@@ -256,7 +260,12 @@ class PasskeyBeginGetRequest(
                     beginGetPublicKeyCredentialOption = option,
                 )
                     .setLastUsedTime(lastUsedTime?.toJavaInstant())
-                    .setAutoSelectAllowed(lastUsedTime != null)
+                    // Always auto-selectable: the system only auto-selects
+                    // when this is the single entry across all providers,
+                    // which skips a redundant selector — notably the
+                    // second native prompt after unlocking the vault via
+                    // the authentication action.
+                    .setAutoSelectAllowed(true)
                     .setDisplayName(cipher.name)
                     .build()
             }

@@ -802,3 +802,25 @@ Layak dan aman dengan batas tegas:
 - Build hijau: run 53245344731 success 22m57s (run pertama
   53244426726 gagal: import calculateBottomPadding tak terpakai
   di HomeScreen, diperbaiki 5e1a88a0).
+
+## Prompt native ganda dalam satu login (2027-01-02)
+
+- Gejala: prompt native Credential Manager muncul dua kali dalam
+  satu login Authelia; trace server hanya satu ceremony.
+- Penyebab: vault terkunci membuat KeyVault menerbitkan
+  AuthenticationAction ("Open KeyVault"). Sistem menampilkan
+  selector native, user unlock di card KeyVault, entri passkey
+  dikembalikan ke sistem, lalu selector native tampil lagi untuk
+  memilih entri itu. Dua prompt dari satu ceremony.
+- Audit: KeyVault tidak menerbitkan entri ganda per passkey
+  (satu PublicKeyCredentialEntry per credential yang cocok) dan
+  activity passkey tidak memicu prompt ulang. Samsung Pass sebagai
+  provider kedua di S22+ tidak membuat prompt berurutan — sistem
+  menggabungkan entri semua provider dalam satu selector — tapi
+  entri Samsung Pass membuat total entri >1 sehingga auto-select
+  tidak berlaku; mematikannya opsi pengaturan perangkat user.
+- Perbaikan sisi KeyVault: entri passkey selalu
+  setAutoSelectAllowed(true) (sistem hanya auto-select bila entri
+  tunggal lintas provider, melewati selector kedua setelah
+  unlock), dan dedupe credentialId yang sama dari item/akun
+  berbeda agar tidak jadi entri duplikat.
