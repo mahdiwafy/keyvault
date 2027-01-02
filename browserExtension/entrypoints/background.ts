@@ -49,6 +49,9 @@ import { WEBAUTHN_PORT } from "../src/lib/webauthn/bridge";
 
 /** The command of the fill shortcut, see wxt.config.ts. */
 const FILL_COMMAND = "fill-login";
+/** Periodic standalone sync, so items added on the phone appear by themselves. */
+const STANDALONE_SYNC_ALARM = "keyvault-standalone-sync";
+const STANDALONE_SYNC_PERIOD_MINUTES = 5;
 /** The content script, as WXT outputs it. */
 const CONTENT_SCRIPT = "/content-scripts/content.js";
 
@@ -182,13 +185,14 @@ export default defineBackground(() => {
     }
   });
 
+  const loadCrypto = () =>
+    loadNoise(() => extensionWasmOptions((path) => browser.runtime.getURL(path as PublicPath), SAFARI));
   const sessionRuntime = {
     // Firefox suspends the event page after 30 seconds with only WebSocket
     // traffic; an extension API call on each ping keeps it running.
     keepAlive: () => void browser.runtime.getPlatformInfo().catch(() => undefined),
     // The Wasm loads from the extension's files: wxt.config.ts copies the file there, outside the typed public paths.
-    loadNoise: () =>
-      loadNoise(() => extensionWasmOptions((path) => browser.runtime.getURL(path as PublicPath), SAFARI)),
+    loadNoise: loadCrypto,
   };
 
   const controller: BackgroundController = new BackgroundController({
@@ -232,6 +236,7 @@ export default defineBackground(() => {
       if (status !== null) broadcastStatus(status);
     },
     openPopup: () => openActionPopup(browser, SAFARI),
+    verifyAccountKeys: async (args) => (await loadCrypto()).verifyAccountState(args),
   });
   const app = new CombinedApp(controller, standalone);
 
@@ -519,6 +524,23 @@ export default defineBackground(() => {
     held = held.then((before) => new Set([...before].filter((it) => !origins.includes(it))));
     void hostAccess?.accessChanged({ recheck: true });
   });
+  // Periodic standalone sync. The alarm wakes the worker; sync only while
+  // unlocked (a locked vault cannot verify/decrypt the new payload, and
+  // unlocking syncs anyway).
+  browser.alarms?.onAlarm.addListener((alarm) => {
+    if (alarm.name !== STANDALONE_SYNC_ALARM) return;
+    void standaloneReady
+      .then(async () => {
+        if (standalone.active && !standalone.info.locked) await standalone.syncNow();
+      })
+      .catch((error: unknown) => console.error("KeyVault: periodic standalone sync failed", error));
+  });
+  void browser.alarms
+    ?.create(STANDALONE_SYNC_ALARM, {
+      delayInMinutes: 1,
+      periodInMinutes: STANDALONE_SYNC_PERIOD_MINUTES,
+    })
+    .catch(() => undefined);
   // A startup listener starts the worker with the browser, so the toolbar
   // button shows the status before the popup opens.
   browser.runtime.onStartup.addListener(() => undefined);
@@ -526,7 +548,7 @@ export default defineBackground(() => {
   showStatus(app.snapshot, controller.keyExchange);
   // A standalone account is the account: the desktop session stays suspended.
   // Otherwise the paired session starts over the transport of the options.
-  void standalone
+  const standaloneReady = standalone
     .init()
     .catch((error: unknown) => console.error("KeyVault: standalone vault failed to load", error))
     .then(async () => {

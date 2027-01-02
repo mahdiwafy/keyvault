@@ -148,6 +148,8 @@ export default defineConfig({
         // Safari: the app extension's handler, which `sendNativeMessage` reaches.
         "nativeMessaging",
         "storage",
+        // Periodic standalone-vault sync in the background service worker.
+        "alarms",
         // On a site the user withheld access to, the popup's fill and the
         // shortcut still read the tab's URL and inject the content script.
         "activeTab",

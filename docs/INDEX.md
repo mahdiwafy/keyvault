@@ -83,6 +83,17 @@ _(empty — add entries as feature deep-dives are written)_
 
 ## 5. Progress log (append-only, newest first)
 
+- **2027-01-02** — Standalone extension signed accountKeys verification +
+  periodic sync: encryption-v2 accounts verify the ML-DSA/Ed25519 signed
+  public key and security state in the Rust core (new
+  `bitwarden-account-state` Cargo feature in the noise Wasm) before any
+  account key is used; missing/invalid signatures fail closed with a
+  readable MITM warning. Background alarm syncs every 5 minutes while
+  unlocked, plus a manual sync button in the popup; new sync payloads are
+  verified/decrypted before replacing the stored vault. 4479 extension
+  tests pass. Store submission deliberately skipped (personal use).
+  Detail in `dev-progress.md`.
+
 - **2027-01-02** — Standalone extension encryption v2 fix: COSE user keys
   (XAES-256-GCM), type 7 EncStrings (XAES/XChaCha/CBC-HMAC profile), sealed
   cipher documents read/write, org keys RSA + wrapped, stage-specific login

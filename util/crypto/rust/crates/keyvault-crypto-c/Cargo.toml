@@ -16,6 +16,9 @@ default = ["full"]
 # See the `full` feature of keyvault-crypto-core. The browser extension's Wasm
 # builds without it.
 full = ["keyvault-crypto-core/full"]
+# Signed Bitwarden account-state verification only, for the browser
+# extension's standalone vault; see keyvault-crypto-core.
+bitwarden-account-state = ["keyvault-crypto-core/bitwarden-account-state"]
 
 [dependencies]
 keyvault-crypto-core = { path = "../keyvault-crypto-core", default-features = false }

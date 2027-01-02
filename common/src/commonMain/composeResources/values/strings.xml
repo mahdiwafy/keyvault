@@ -4334,6 +4334,10 @@
     <string name="browser_extension_standalone_error_sync_decrypt">Signed in, but your vault could not be decrypted.</string>
     <string name="browser_extension_standalone_error_unwrap">Signed in, but your vault key could not be opened.</string>
     <string name="browser_extension_standalone_error_write">That item could not be saved.</string>
+    <string name="browser_extension_standalone_error_untrusted">The server sent account keys that don't match what your account signed. This could be a man-in-the-middle attack, so KeyVault refused them.</string>
+    <string name="browser_extension_standalone_sync_button">Sync now</string>
+    <string name="browser_extension_standalone_sync_done">Vault synced</string>
+    <string name="browser_extension_standalone_sync_failed">Sync failed. Try again.</string>
     <string name="browser_extension_pair_button">Pair</string>
     <string name="browser_extension_pairing_code_title">Compare the code</string>
     <string name="browser_extension_pairing_code_text">KeyVault shows a pairing request. Confirm it only if it shows the same code.</string>

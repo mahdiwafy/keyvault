@@ -3,6 +3,8 @@
 // its keys; the caller owns framing, timeouts and retries.
 import { create } from "@bufbuild/protobuf";
 import {
+  BitwardenAccountStateVerifyRequestSchema,
+  BitwardenAccountStateVerifyResultSchema,
   MlDsaPublicKeyFromSeedRequestSchema,
   MlDsaPublicKeyFromSeedResultSchema,
   MlDsaSignRequestSchema,
@@ -57,6 +59,30 @@ export interface NoiseKeyPair {
 
 export class NativeCryptoNoise {
   constructor(private readonly client: NativeCryptoClient) {}
+
+  /**
+   * Verifies a Bitwarden encryption-v2 account's signed public key and
+   * security state. The native core derives the ML-DSA/Ed25519 verifying key
+   * from the signing key wrapped by the user key, never from the server.
+   */
+  verifyAccountState(args: {
+    userKey: Uint8Array;
+    wrappedSigningKey: Uint8Array;
+    signedPublicKey: Uint8Array;
+    signedSecurityState: Uint8Array;
+  }): { publicKeySpki: Uint8Array; securityVersion: bigint } {
+    const op = "bitwarden_account_state_verify";
+    const payload = this.client.callBytes(op, {
+      case: "bitwardenAccountStateVerify",
+      value: create(BitwardenAccountStateVerifyRequestSchema, args),
+    });
+    const decoded = decodePayload(op, BitwardenAccountStateVerifyResultSchema, payload, (it) => it);
+    const result = { publicKeySpki: decoded.publicKeySpki.slice(), securityVersion: decoded.securityVersion };
+    if (result.publicKeySpki.length === 0 || result.securityVersion < 0n) {
+      throw new NativeCryptoError(op, "MALFORMED_RESPONSE");
+    }
+    return result;
+  }
 
   identityKey(seed: Uint8Array): Uint8Array {
     const op = "ml_dsa_public_key_from_seed";

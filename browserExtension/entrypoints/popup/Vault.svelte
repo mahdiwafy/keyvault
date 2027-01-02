@@ -80,6 +80,9 @@
   const aliasOrigin = $derived(page?.kind === "items" && page.aliases ? page.origin : null);
   /** Whether "New login" runs, and the error of its last run. */
   let creating = $state(false);
+  /** Standalone account present: show the manual sync button. */
+  let standalone = $state(false);
+  let syncing = $state(false);
   let createError = $state<string | null>(null);
   /** Narrow: the details cover the list. */
   let detailOpen = $state(false);
@@ -119,6 +122,28 @@
         if (load === loads) pageError = errorText(callErrorCode(failure));
       },
     );
+  }
+
+  $effect(() => {
+    client
+      .call("standalone_status", {})
+      .then((info) => (standalone = info.account !== null))
+      .catch(() => (standalone = false));
+  });
+
+  async function syncNow() {
+    if (syncing) return;
+    syncing = true;
+    try {
+      await client.call("standalone_sync", {});
+      snackbar?.show(t("browser_extension_standalone_sync_done"));
+      if (typeof tabId === "number") loadPage(tabId);
+      searcher.refresh();
+    } catch {
+      snackbar?.show(t("browser_extension_standalone_sync_failed"));
+    } finally {
+      syncing = false;
+    }
   }
 
   $effect(() => {
@@ -593,6 +618,17 @@
         onclick={() => toggleGenerator("password")}
       >
         <Icon name="password" />
+      </button>
+    {/if}
+    {#if standalone}
+      <button
+        class="icon-btn"
+        aria-label={t("browser_extension_standalone_sync_button")}
+        title={t("browser_extension_standalone_sync_button")}
+        disabled={syncing}
+        onclick={() => void syncNow()}
+      >
+        <Icon name="refresh" />
       </button>
     {/if}
     <button

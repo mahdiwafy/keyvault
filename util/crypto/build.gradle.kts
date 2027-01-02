@@ -43,10 +43,11 @@ extensions.configure<RustWasmLibraryExtension> {
         "keyvault_crypto_stream_finish", "keyvault_crypto_stream_close", "keyvault_crypto_buffer_free",
         "keyvault_crypto_aes_cbc_pkcs7_hmac_sha256_encrypt", "keyvault_crypto_aes_cbc_pkcs7_hmac_sha256_decrypt",
     ))
-    // The extension uses Noise and browser identity proofs. Keep the exports that
-    // wasm/index.mjs calls. Excluded operations return UNSUPPORTED_OPERATION.
+    // The extension uses Noise, browser identity proofs and signed Bitwarden
+    // account-state verification. Keep the exports that wasm/index.mjs calls.
+    // Excluded operations return UNSUPPORTED_OPERATION.
     variants.register("noise") {
-        cargoArguments.add("--no-default-features")
+        cargoArguments.addAll("--no-default-features", "--features", "bitwarden-account-state")
     }
 }
 val buildNativeCryptoWasm = tasks.named("buildNativeCryptoWasm")

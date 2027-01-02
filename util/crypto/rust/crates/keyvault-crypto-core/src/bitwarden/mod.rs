@@ -23,8 +23,11 @@ mod key;
 mod xaes256gcm;
 
 pub(crate) use account_state::verify as account_state_verify;
+#[cfg(feature = "full")]
 pub(crate) use data_envelope::{open as data_envelope_open, seal as data_envelope_seal};
+#[cfg(feature = "full")]
 pub(crate) use enc_string::{open as enc_string_open, seal as enc_string_seal};
+#[cfg(feature = "full")]
 pub(crate) use key::inspect as key_inspect;
 
 use crate::primitives::PrimitiveError;

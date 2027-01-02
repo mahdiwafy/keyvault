@@ -9,11 +9,15 @@
 // including the device KKhfs pattern.
 #[cfg(feature = "full")]
 mod argon2_compat;
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
+// The account-state-only build keeps the enc-string/envelope helpers of this
+// module compiled but uncalled; only account_state_verify is dispatched.
+#[cfg_attr(not(feature = "full"), allow(dead_code))]
 mod bitwarden;
 #[cfg(feature = "full")]
 mod ctap_prf;
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
+#[cfg_attr(not(feature = "full"), allow(dead_code))]
 mod ed25519;
 #[cfg_attr(not(feature = "full"), path = "fast_unsupported.rs")]
 pub mod fast;
@@ -30,7 +34,7 @@ mod ml_kem;
 mod noise;
 #[cfg(feature = "full")]
 mod openpgp;
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
 mod padding;
 #[cfg(feature = "full")]
 mod passkeys;
@@ -59,7 +63,7 @@ mod ssh_import;
 mod ssh_keys;
 #[cfg(feature = "full")]
 mod ssh_mldsa44_ed25519;
-#[cfg(all(test, feature = "full"))]
+#[cfg(all(test, any(feature = "full", feature = "bitwarden-account-state")))]
 mod test_support;
 #[cfg(feature = "full")]
 mod x25519;
@@ -889,7 +893,7 @@ fn execute_one_shot(
         }
         #[cfg(feature = "full")]
         native_request::Operation::BitwardenKeyInspect(request) => bitwarden::key_inspect(request)?,
-        #[cfg(feature = "full")]
+        #[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
         native_request::Operation::BitwardenAccountStateVerify(request) => {
             bitwarden::account_state_verify(request)?
         }

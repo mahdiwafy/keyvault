@@ -56,6 +56,9 @@
       case "standalone_unwrap_failed":
         text = t("browser_extension_standalone_error_unwrap");
         break;
+      case "standalone_untrusted_account_keys":
+        text = t("browser_extension_standalone_error_untrusted");
+        break;
       case "standalone_sync_decrypt_failed":
         text = t("browser_extension_standalone_error_sync_decrypt");
         break;

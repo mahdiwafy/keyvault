@@ -1,7 +1,9 @@
 //! One-shot primitive implementations.
 
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
+use aes::Aes256;
 #[cfg(feature = "full")]
-use aes::{Aes128, Aes192, Aes256};
+use aes::{Aes128, Aes192};
 #[cfg(feature = "full")]
 use argon2::{Algorithm, Version};
 #[cfg(feature = "full")]
@@ -25,33 +27,34 @@ use aws_lc_rs::{
 };
 #[cfg(feature = "full")]
 use aws_lc_rs::{pbkdf2 as aws_pbkdf2, rand};
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
+use cbc::Decryptor;
 #[cfg(feature = "full")]
-use cbc::{Decryptor, Encryptor};
+use cbc::Encryptor;
 #[cfg(feature = "full")]
 use cipher::{
-    Block, BlockDecryptMut, BlockEncrypt, BlockEncryptMut, KeyInit, KeyIvInit, StreamCipher,
-    StreamCipherSeek,
-    block_padding::{NoPadding, Pkcs7},
-    consts::U16,
+    Block, BlockEncrypt, BlockEncryptMut, StreamCipher, StreamCipherSeek, block_padding::Pkcs7,
 };
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
+use cipher::{BlockDecryptMut, KeyInit, KeyIvInit, block_padding::NoPadding, consts::U16};
 #[cfg(feature = "full")]
 use keyvault_crypto_sensitive::DigestContext;
 use keyvault_crypto_sensitive::{DigestAlgorithm, HmacContext, SensitiveBackendError};
 #[cfg(feature = "full")]
 use pkcs8::{ObjectIdentifier, PrivateKeyInfo, SubjectPublicKeyInfoRef, der::Decode};
 use thiserror::Error;
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
 use zeroize::Zeroize;
 use zeroize::Zeroizing;
 
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
 use crate::padding::pkcs7_unpadded_block_length;
 #[cfg(feature = "full")]
 use crate::protocol::{
     Argon2Mode, CipherDirection, HashAlgorithm, RsaOaepHash, StreamCipherAlgorithm,
 };
 
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
 pub(crate) const AES_BLOCK_BYTES: usize = 16;
 pub(crate) const HMAC_SHA256_BYTES: usize = 32;
 #[cfg(feature = "full")]
@@ -772,7 +775,7 @@ pub(crate) fn aes_cbc_pkcs7_hmac_sha256_decrypt_into(
 /// Decrypts AES-256-CBC with PKCS#7 padding in place and removes the
 /// padding. Authenticate the ciphertext first: a padding error is reported
 /// as an authentication failure.
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
 pub(crate) fn aes256_cbc_pkcs7_decrypt_in_place(
     key: &[u8],
     iv: &[u8],
@@ -788,7 +791,7 @@ pub(crate) fn aes256_cbc_pkcs7_decrypt_in_place(
 }
 
 /// Writes the HMAC-SHA256 over the concatenation of `parts` to `output`.
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
 pub(crate) fn hmac_sha256_into(
     mac_key: &[u8],
     parts: &[&[u8]],
@@ -934,7 +937,7 @@ where
         .map_err(|_| PrimitiveError::CryptoFailure)
 }
 
-#[cfg(feature = "full")]
+#[cfg(any(feature = "full", feature = "bitwarden-account-state"))]
 fn cbc_decrypt_into<C>(key: &[u8], iv: &[u8], output: &mut [u8]) -> Result<usize, PrimitiveError>
 where
     C: cipher::BlockDecrypt

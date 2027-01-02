@@ -1,12 +1,8 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { t } from "../../src/lib/i18n";
-  import type { MenuPhoneStatus } from "../../src/lib/page/messages";
   import Snackbar from "../../src/lib/ui/components/Snackbar.svelte";
   import { browser, type Browser } from "wxt/browser";
   import type { ExtensionStatus } from "../../src/lib/background/api";
   import { PopupClient } from "../../src/lib/ui/popupClient";
-  import PhoneAccess from "./PhoneAccess.svelte";
   import SiteAccessBanner from "./SiteAccessBanner.svelte";
   import StandaloneView from "./StandaloneView.svelte";
   import StatusView from "./StatusView.svelte";
@@ -22,14 +18,9 @@
   let tabUrl = $state<string | undefined>();
   let footerHeight = $state(0);
 
-  let privateTab = $state(true);
-  let phonePort: Browser.runtime.Port | undefined;
-  let phone = $state.raw<MenuPhoneStatus | null>(null);
   let snackbar = $state<Snackbar>();
   let navigation = $state(0);
   let showStandaloneLogin = $state(false);
-  const origin = $derived(tabUrl?.startsWith("https://") ? new URL(tabUrl).origin : undefined);
-  const active = null;
   const start = undefined;
   const unpaired = $derived(
     status.kind === "not_paired" && status.pairing.phase === "idle" && !status.upgrading && !status.webSocket,
@@ -41,7 +32,6 @@
   });
 
   void browser.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
-    privateTab = !!tab?.incognito;
     tabId = tab?.id ?? null;
     tabUrl = tab?.url;
   });
@@ -57,21 +47,9 @@
   });
 </script>
 
-{#snippet connected(state: MenuPhoneStatus)}
-  <PhoneAccess
-    status={state}
-    {origin}
-    centered={unpaired}
-    fill={() => phonePort?.postMessage({ fill: tabId, origin })}
-    end={() => phonePort?.postMessage("end")}
-  />
-{/snippet}
-
 <!-- The snackbar, fixed to the window, stays above the footer. -->
 <div class="shell" style:--popup-footer="{footerHeight}px">
-  {#if active && unpaired}
-    {@render connected(active)}
-  {:else if status.kind === "unlocked"}
+  {#if status.kind === "unlocked"}
     <Vault {client} {tabId} {start} />
   {:else if status.kind === "locked" && status.standalone}
     <StandaloneView {client} account={status.standalone} />
@@ -88,7 +66,6 @@
     />
   {/if}
   <div class="footer" bind:clientHeight={footerHeight}>
-    {#if active && !unpaired}{@render connected(active)}{/if}
     <SiteAccessBanner url={tabUrl} />
   </div>
   {#key navigation}<Snackbar bind:this={snackbar} />{/key}

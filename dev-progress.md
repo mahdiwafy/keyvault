@@ -1019,3 +1019,51 @@ utama sekarang standalone; pairing desktop + use-phone tetap pelengkap.
   username/password. Test baru: fill dengan handle dari sebelum
   restart service worker. Zip sideload standalone dibangun ulang ke
   `~/workspace/your_files/keyvault-extension-standalone/`.
+- Verifikasi signed accountKeys + sync periodik standalone
+  (2027-01-02, keputusan user: dua sisa dikerjakan, masuk store
+  dikesampingkan untuk pemakaian pribadi):
+  - Akun encryption v2 (user key COSE): standalone sekarang
+    memverifikasi signed accountKeys SEBELUM kunci akun apa pun
+    dipakai, meniru app (`BitwardenKeyring.verifyAccountKeys`):
+    wrapped signing key dibuka user key, tanda tangan ML-DSA-44/
+    Ed25519 atas signed public key + signed security state
+    diverifikasi native Rust `bitwarden_account_state_verify`.
+    Signed keys hilang/tidak verify → login/unlock/sync ditolak
+    fail-closed dengan error terbaca di popup
+    (`standalone_untrusted_account_keys`, string baru 32 locale,
+    peringatan kemungkinan MITM). Akun legacy tidak punya signed
+    state, tidak ada yang diverifikasi. Kopi unsigned `publicKey`
+    tidak dipakai/dipercaya (sama seperti app; vektor fixture
+    menunjukkan kopi unsigned tidak selalu sama byte dengan yang
+    ditandatangani, jadi tidak dibandingkan).
+  - Wasm noise extension kini dibangun dengan feature Rust baru
+    `bitwarden-account-state` (forwarding di `keyvault-crypto-c`,
+    varian `noise` di `util/crypto/build.gradle.kts`); sebelumnya
+    operasi account-state menjawab UNSUPPORTED_OPERATION di wasm.
+    `cargo check` hijau untuk feature itu dan build full.
+  - Sync periodik: alarm service worker tiap 5 menit
+    (`keyvault-standalone-sync`, permission `alarms`), hanya saat
+    vault standalone unlocked (terkunci tidak bisa
+    verifikasi/dekripsi; unlock sendiri sudah sync). Item baru
+    dari HP muncul tanpa lock-unlock. Tombol sync manual (ikon
+    refresh) di header popup vault standalone dengan snackbar
+    sukses/gagal. `syncNow()` dedupe/queue; payload sync baru
+    diverifikasi+ didekripsi sebelum mengganti yang tersimpan,
+    jadi payload rusak/MITM tidak menimpa vault bagus.
+  - Sisa UI phone mati di popup (`App.svelte`) dibersihkan
+    (lint error warisan penghapusan relay).
+  - Verifikasi: 4479 test extension lulus (1 skipped; 3 baru:
+    tolak signed public key yang tanda tangannya tidak verify,
+    tolak v2 tanpa signed keys, sync mengambil item dari device
+    lain tanpa re-unlock — login v2 asli lulus verifikasi
+    ML-DSA melawan vektor BitwardenV2TestVectors), 72 test
+    browserShared lulus (2 skipped), typecheck + svelte-check +
+    eslint bersih di kedua paket. Wasm noise dibangun ulang
+    manual (cargo emscripten + emcc, sama seperti task Gradle)
+    karena Gradle di VM tidak bisa resolve plugin (jaringan);
+    CI akan membangunnya lewat task yang sama.
+  - Batas jujur: belum teruji melawan vault.mahdiwafy.my.id
+    asli — langkah user: reload extension dari zip baru, login,
+    tambah item di HP, tunggu ≤5 menit (vault unlocked) atau
+    tekan tombol sync. Sync periodik tidak jalan saat vault
+    terkunci (by design). Store tetap dikesampingkan.

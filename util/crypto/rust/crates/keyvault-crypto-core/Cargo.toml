@@ -15,6 +15,7 @@ default = ["full"]
 # the data-plane calls of `fast` and KKhfs answer UNSUPPORTED_OPERATION.
 # Browser XXhfs and XXhfs+psk3 are always available.
 full = [
+    "bitwarden-account-state",
     "dep:aes",
     "dep:argon2",
     "dep:base64ct",
@@ -45,6 +46,18 @@ full = [
     "dep:ssh-key",
     "dep:tempfile",
     "dep:twofish",
+]
+# Signed Bitwarden account-state verification for the browser extension:
+# the bitwarden module (COSE/EncString opening) plus Ed25519, nothing else.
+bitwarden-account-state = [
+    "dep:aes",
+    "dep:cbc",
+    "dep:chacha20",
+    "dep:ciborium-io",
+    "dep:ciborium-ll",
+    "dep:cipher",
+    "dep:coset",
+    "dep:ed25519-dalek",
 ]
 # Authenticated input builders for the fuzz targets; unused by application builds.
 fuzzing = ["full"]

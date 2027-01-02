@@ -1,5 +1,6 @@
 // Standalone vault: Bitwarden crypto vectors and the full login → sync →
 // unlock → fill/save/passkey flow against a fake Vaultwarden.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fromBase64, fromHex, toBase64, toHex, utf8 } from "@keyvault/browser-shared/bytes";
 import { serverEndpoints, twoFactorProviders } from "../src/lib/standalone/api";
@@ -25,6 +26,7 @@ import { StandaloneVault, type StandaloneStorage } from "../src/lib/standalone/s
 import { decryptSync, registrableDomain, uriMatches } from "../src/lib/standalone/vault";
 import { cborEncode, cborMap } from "../src/lib/standalone/cbor";
 import { xchacha20Poly1305, xaes256Gcm } from "../src/lib/standalone/cose";
+import { loadNoise } from "@keyvault/browser-shared/wasm";
 
 describe("crypto vectors", () => {
   it("PBKDF2-HMAC-SHA256 matches the known vector", async () => {
@@ -252,6 +254,7 @@ function makeVault(fetchFn: (url: string, init: RequestInit) => Promise<Response
     sessionStorage,
     onStatus: (status) => statuses.push(status),
     openPopup: async () => undefined,
+    verifyAccountKeys: async (args) => (await loadNoise()).verifyAccountState(args),
     fetchFn,
   });
   return { vault, storage, sessionStorage, statuses };
@@ -389,6 +392,7 @@ describe("standalone flow", () => {
       sessionStorage: first.sessionStorage,
       onStatus: () => undefined,
       openPopup: async () => undefined,
+      verifyAccountKeys: async (args) => (await loadNoise()).verifyAccountState(args),
       fetchFn: server.fetchFn,
     });
     await second.init();
@@ -408,6 +412,7 @@ describe("standalone flow", () => {
       sessionStorage: first.sessionStorage,
       onStatus: () => undefined,
       openPopup: async () => undefined,
+      verifyAccountKeys: async (args) => (await loadNoise()).verifyAccountState(args),
       fetchFn: server.fetchFn,
     });
     await second.init();
@@ -509,7 +514,27 @@ describe("encryption v2 crypto", () => {
   });
 });
 
-async function fakeV2Server() {
+/** Reads a captured vector constant from the Kotlin test vectors (single source). */
+function kotlinVector(name: string): string {
+  const source = readFileSync(
+    new URL(
+      "../../common/src/commonTest/kotlin/com/mahdiwafy/keyvault/provider/bitwarden/crypto/BitwardenV2TestVectors.kt",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  const start = source.indexOf(`const val ${name} =`);
+  if (start < 0) throw new Error(`vector ${name} not found`);
+  const lines = source.slice(start).split("\n");
+  const parts: string[] = [];
+  for (const line of lines.slice(1)) {
+    parts.push(...[...line.matchAll(/"([^"]*)"/g)].map((match) => match[1]!));
+    if (!line.trimEnd().endsWith("+")) break;
+  }
+  return parts.join("");
+}
+
+async function fakeV2Server(options: { tamperSignedPublicKey?: boolean; omitSignedKeys?: boolean } = {}) {
   const userKey = parseVaultKey(fromBase64(V2_USER_KEY)!);
   const masterKey = await deriveMasterKey(V2_PASSWORD, "fixture-salt", {
     type: 1,
@@ -621,15 +646,33 @@ async function fakeV2Server() {
           email: V2_EMAIL,
           key: protectedUserKey,
           privateKey: null,
-          accountKeys: {
-            signatureKeyPair: null,
-            publicKeyEncryptionKeyPair: {
-              wrappedPrivateKey: V2_PRIVATE_KEY_ENC,
-              publicKey: null,
-              signedPublicKey: null,
-            },
-            securityState: null,
-          },
+          accountKeys: options.omitSignedKeys
+            ? {
+                signatureKeyPair: null,
+                publicKeyEncryptionKeyPair: {
+                  wrappedPrivateKey: V2_PRIVATE_KEY_ENC,
+                  publicKey: null,
+                  signedPublicKey: null,
+                },
+                securityState: null,
+              }
+            : {
+                signatureKeyPair: {
+                  wrappedSigningKey: kotlinVector("ACCOUNT_SIGNING_KEY_ENC_STRING"),
+                  verifyingKey: kotlinVector("ACCOUNT_VERIFYING_KEY"),
+                },
+                publicKeyEncryptionKeyPair: {
+                  wrappedPrivateKey: V2_PRIVATE_KEY_ENC,
+                  publicKey: kotlinVector("ACCOUNT_PUBLIC_KEY"),
+                  signedPublicKey: options.tamperSignedPublicKey
+                    ? kotlinVector("ACCOUNT_SIGNED_PUBLIC_KEY").replace(/.$/, "A")
+                    : kotlinVector("ACCOUNT_SIGNED_PUBLIC_KEY"),
+                },
+                securityState: {
+                  securityState: kotlinVector("ACCOUNT_SECURITY_STATE"),
+                  securityVersion: 2,
+                },
+              },
           organizations: [
             { id: "org-1", name: "Org", key: await encryptBytes(orgKeyBytes, userKey, "symmetric-key"), status: 2 },
           ],
@@ -715,6 +758,7 @@ describe("standalone v2 flow", () => {
       sessionStorage,
       onStatus: () => undefined,
       openPopup: async () => undefined,
+      verifyAccountKeys: async (args) => (await loadNoise()).verifyAccountState(args),
       fetchFn: server.fetchFn,
     });
     await restored.init();
@@ -723,6 +767,50 @@ describe("standalone v2 flow", () => {
     await expect(restored.unlockWithPassword("wrong")).rejects.toMatchObject({ code: "standalone_wrong_password" });
     await restored.unlockWithPassword(V2_PASSWORD);
     expect(restored.snapshot).toEqual({ kind: "unlocked" });
+  });
+
+  it("rejects v2 account keys whose signature does not verify", async () => {
+    const server = await fakeV2Server({ tamperSignedPublicKey: true });
+    const { vault } = makeVault(server.fetchFn);
+    await expect(
+      vault.login({ server: "https://vault.example.test", email: V2_EMAIL, password: V2_PASSWORD }),
+    ).rejects.toMatchObject({ code: expect.stringContaining("standalone_untrusted_account_keys") });
+    expect(vault.active).toBe(false);
+  });
+
+  it("rejects a v2 account without signed account keys", async () => {
+    const server = await fakeV2Server({ omitSignedKeys: true });
+    const { vault } = makeVault(server.fetchFn);
+    await expect(
+      vault.login({ server: "https://vault.example.test", email: V2_EMAIL, password: V2_PASSWORD }),
+    ).rejects.toMatchObject({ code: expect.stringContaining("standalone_untrusted_account_keys") });
+    expect(vault.active).toBe(false);
+  });
+
+  it("periodic/manual sync picks up items added elsewhere without re-unlock", async () => {
+    const server = await fakeServer();
+    const { vault } = makeVault(server.fetchFn);
+    await vault.login({ server: "https://vault.example.test", email: EMAIL, password: PASSWORD });
+    // Another device adds an item directly on the server.
+    server.ciphers.push({
+      id: "cipher-phone",
+      type: 1,
+      name: await encryptText("From Phone", server.userKey),
+      revisionDate: "2027-01-02T00:00:00Z",
+      login: {
+        username: await encryptText("phone-user", server.userKey),
+        password: await encryptText("phone-pw", server.userKey),
+        uris: [{ uri: await encryptText("https://phone.example.com/", server.userKey), match: null }],
+        fido2Credentials: [],
+      },
+    });
+    expect((await vault.request("search", { query: "phone", url: "https://phone.example.com/" })).items).toHaveLength(
+      0,
+    );
+    await vault.syncNow();
+    const found = await vault.request("search", { query: "phone", url: "https://phone.example.com/" });
+    expect(found.items).toHaveLength(1);
+    expect(found.items[0]?.name).toBe("From Phone");
   });
 
   it("reports the failing stage with secret-free detail", async () => {

@@ -89,6 +89,21 @@ export interface VaultItem {
   sealedDocument?: Map<number | string, CborValue>;
 }
 
+export type AccountKeysVerifier = (args: {
+  userKey: Uint8Array;
+  wrappedSigningKey: Uint8Array;
+  signedPublicKey: Uint8Array;
+  signedSecurityState: Uint8Array;
+}) => Promise<{ publicKeySpki: Uint8Array; securityVersion: bigint }>;
+
+/** The signed account keys are missing or do not verify: possible MITM. */
+export class UntrustedAccountKeysError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "UntrustedAccountKeysError";
+  }
+}
+
 export interface DecryptedVault {
   items: VaultItem[];
   folders: Map<string, string>;
@@ -97,6 +112,8 @@ export interface DecryptedVault {
   email: string;
   /** The account name of every item, as the popup shows it. */
   account: string;
+  /** Version from the verified signed security state; null for legacy accounts. */
+  securityVersion: bigint | null;
 }
 
 type Raw = Record<string, unknown>;
@@ -123,8 +140,13 @@ async function dec(value: unknown, key: VaultKey): Promise<string | undefined> {
  * (encryption v2) from its document. Items that fail to decrypt are skipped
  * rather than failing the whole vault; the count is logged, secret-free.
  */
-export async function decryptSync(sync: unknown, userKey: VaultKey): Promise<DecryptedVault> {
+export async function decryptSync(
+  sync: unknown,
+  userKey: VaultKey,
+  verifyAccountKeys?: AccountKeysVerifier,
+): Promise<DecryptedVault> {
   const profile = field(sync, "profile");
+  const securityVersion = await verifySignedAccountKeys(profile, userKey, verifyAccountKeys);
   const email = str(field(profile, "email")) ?? "";
   const orgKeys = new Map<string, VaultKey>();
   const wrappedPrivate =
@@ -198,7 +220,56 @@ export async function decryptSync(sync: unknown, userKey: VaultKey): Promise<Dec
     }
   }
   if (skipped > 0) console.error(`KeyVault standalone: ${skipped} cipher(s) skipped during sync decrypt`);
-  return { items, folders, userKey, orgKeys, email, account: email };
+  return { items, folders, userKey, orgKeys, email, account: email, securityVersion };
+}
+
+/**
+ * Encryption-v2 accounts sign their public encryption key and security
+ * state. Verify both before any account key from this sync is used, exactly
+ * as the native client does: the verifying key is derived inside the native
+ * core from the signing key wrapped by the user key. Legacy accounts have
+ * no signed state and return null.
+ */
+async function verifySignedAccountKeys(
+  profile: unknown,
+  userKey: VaultKey,
+  verifyAccountKeys?: AccountKeysVerifier,
+): Promise<bigint | null> {
+  if (userKey.kind !== "cose") return null;
+  if (userKey.algorithm !== "XAES-256-GCM") {
+    throw new UntrustedAccountKeysError(`unsupported v2 user key algorithm ${userKey.algorithm}`);
+  }
+  const accountKeys = field(profile, "accountKeys");
+  const wrappedSigningKeyText = str(field(field(accountKeys, "signatureKeyPair"), "wrappedSigningKey"));
+  const signedPublicKeyText = str(field(field(accountKeys, "publicKeyEncryptionKeyPair"), "signedPublicKey"));
+  const signedSecurityStateText = str(field(field(accountKeys, "securityState"), "securityState"));
+  const wrappedSigningKey = wrappedSigningKeyText === undefined ? null : parseEncString(wrappedSigningKeyText);
+  const signedPublicKey = signedPublicKeyText === undefined ? null : fromBase64(signedPublicKeyText);
+  const signedSecurityState = signedSecurityStateText === undefined ? null : fromBase64(signedSecurityStateText);
+  if (
+    verifyAccountKeys === undefined ||
+    wrappedSigningKey === null ||
+    wrappedSigningKey.type !== 7 ||
+    signedPublicKey === null ||
+    signedSecurityState === null
+  ) {
+    throw new UntrustedAccountKeysError("server did not send the signed account keys");
+  }
+  let verified: { publicKeySpki: Uint8Array; securityVersion: bigint };
+  try {
+    verified = await verifyAccountKeys({
+      userKey: userKey.encoded,
+      wrappedSigningKey: wrappedSigningKey.data,
+      signedPublicKey,
+      signedSecurityState,
+    });
+  } catch (error) {
+    throw new UntrustedAccountKeysError(`signed account keys did not verify (${safeDetail(error)})`);
+  }
+  // Like the app (BitwardenKeyring.verifyAccountKeys), the unsigned
+  // publicKey copy is never used or trusted here: only the signed state
+  // above decides whether the account keys may be used.
+  return verified.securityVersion;
 }
 
 /** An error's message only: our crypto errors carry types/lengths, never secrets. */

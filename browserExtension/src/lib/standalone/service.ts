@@ -43,6 +43,8 @@ import {
   suggestLogins,
   updatePasskeyCounterPayload,
   safeDetail,
+  UntrustedAccountKeysError,
+  type AccountKeysVerifier,
   type DecryptedVault,
   type VaultItem,
   type VaultPasskey,
@@ -85,6 +87,8 @@ export interface StandaloneDeps {
   onStatus(status: ExtensionStatus | null): void;
   /** Opens the toolbar popup so the user can type the master password. */
   openPopup(): Promise<void>;
+  /** Verifies signed v2 account keys in the native crypto core. */
+  verifyAccountKeys?: AccountKeysVerifier;
   fetchFn?: FetchFn;
 }
 
@@ -120,6 +124,8 @@ export class StandaloneVault {
   /** Handles minted before a service-worker restart, restored from session storage. */
   private restoredHandles: [string, string][] = [];
   private unlockWaiters: { resolve(): void; reject(error: Error): void }[] = [];
+  private syncInFlight: Promise<void> | null = null;
+  private syncAgain = false;
   private sessionArea: StandaloneStorage | null | undefined;
 
   constructor(private readonly deps: StandaloneDeps) {}
@@ -255,8 +261,8 @@ export class StandaloneVault {
     const userKey = await this.unwrapUserKey(masterKey, wrappedUserKey);
     // Decrypt before persisting: a vault that cannot be read must not leave a
     // stored account behind that fails the same way at every unlock.
-    const vault = await decryptSync(sync, userKey).catch((error: unknown) => {
-      throw stageFailure("standalone_sync_decrypt_failed", error);
+    const vault = await decryptSync(sync, userKey, this.deps.verifyAccountKeys).catch((error: unknown) => {
+      throw decryptFailure(error);
     });
     this.account = {
       version: 1,
@@ -297,7 +303,7 @@ export class StandaloneVault {
       throw error;
     }
     await this.setUnlocked(userKey, account.sync, true).catch((error: unknown) => {
-      throw stageFailure("standalone_sync_decrypt_failed", error);
+      throw decryptFailure(error);
     });
     void this.syncNow().catch(() => undefined);
   }
@@ -332,7 +338,7 @@ export class StandaloneVault {
       throw stageFailure("standalone_unwrap_failed", error, `pin-wrapped key is ${bytes.length} bytes`);
     }
     await this.setUnlocked(userKey, account.sync, true).catch((error: unknown) => {
-      throw stageFailure("standalone_sync_decrypt_failed", error);
+      throw decryptFailure(error);
     });
     void this.syncNow().catch(() => undefined);
   }
@@ -385,8 +391,32 @@ export class StandaloneVault {
     this.emit();
   }
 
-  /** Refreshes the token when needed and re-syncs; re-decrypts when unlocked. */
+  /**
+   * Refreshes the token when needed and re-syncs; re-decrypts when unlocked.
+   * Concurrent callers share one run; a call during a run queues one more,
+   * so a write that lands mid-sync is not missed. The new payload is
+   * verified/decrypted before it replaces the stored one.
+   */
   async syncNow(): Promise<void> {
+    if (this.syncInFlight !== null) {
+      this.syncAgain = true;
+      return this.syncInFlight;
+    }
+    const run = (async () => {
+      do {
+        this.syncAgain = false;
+        await this.syncOnce();
+      } while (this.syncAgain);
+    })();
+    this.syncInFlight = run;
+    try {
+      await run;
+    } finally {
+      if (this.syncInFlight === run) this.syncInFlight = null;
+    }
+  }
+
+  private async syncOnce(): Promise<void> {
     const account = this.requireAccount();
     const api = this.api();
     if (account.expiresAt - 60_000 < Date.now()) {
@@ -396,15 +426,20 @@ export class StandaloneVault {
       account.expiresAt = token.expiresAt;
     }
     const sync = await api.sync(account.accessToken);
+    let vault: DecryptedVault | null = null;
+    if (this.userKey !== null) {
+      vault = await decryptSync(sync, this.userKey, this.deps.verifyAccountKeys).catch((error: unknown) => {
+        throw decryptFailure(error);
+      });
+    }
     account.sync = sync;
     account.syncAt = Date.now();
     const wrapped = field(field(sync, "profile"), "key");
     if (typeof wrapped === "string") account.wrappedUserKey = wrapped;
     await this.persist();
-    if (this.userKey !== null) {
-      this.vault = await decryptSync(sync, this.userKey).catch((error: unknown) => {
-        throw stageFailure("standalone_sync_decrypt_failed", error);
-      });
+    if (vault !== null) {
+      this.vault = vault;
+      this.vaultRevision++;
       this.rebindHandles();
       this.emit();
     }
@@ -599,7 +634,7 @@ export class StandaloneVault {
     preDecrypted?: DecryptedVault,
   ): Promise<void> {
     this.userKey = userKey;
-    this.vault = preDecrypted ?? (await decryptSync(sync, userKey));
+    this.vault = preDecrypted ?? (await decryptSync(sync, userKey, this.deps.verifyAccountKeys));
     this.generation++;
     this.rebindHandles();
     this.lastActiveAt = Date.now();
@@ -685,9 +720,7 @@ export class StandaloneVault {
       const item = this.vault.items.find((it) => it.id === itemId);
       if (item === undefined) continue;
       const passkey =
-        credentialId === undefined
-          ? undefined
-          : item.login?.passkeys.find((p) => p.credentialId === credentialId);
+        credentialId === undefined ? undefined : item.login?.passkeys.find((p) => p.credentialId === credentialId);
       if (credentialId !== undefined && passkey === undefined) continue;
       this.handleByKey.set(key, handle);
       this.handles.set(handle, { item, ...(passkey !== undefined ? { passkey } : {}) });
@@ -817,6 +850,15 @@ function hostOf(url: string): string | null {
  * secret-free (EncString type, key length, algorithm) and shown in the popup.
  * The full error goes to the background console.
  */
+function decryptFailure(error: unknown): Error {
+  if (error instanceof UntrustedAccountKeysError) {
+    console.error(`KeyVault standalone: untrusted account keys: ${error.message}`);
+    const clean = error.message.replace(/[^a-zA-Z0-9 .,()_-]/g, "").slice(0, 140);
+    return new CallFailure(`standalone_untrusted_account_keys:${clean}`);
+  }
+  return stageFailure("standalone_sync_decrypt_failed", error);
+}
+
 function stageFailure(code: string, error: unknown, context?: string): CallFailure {
   if (error instanceof CallFailure) return error;
   const detail = [context, safeDetail(error)].filter(Boolean).join(", ");

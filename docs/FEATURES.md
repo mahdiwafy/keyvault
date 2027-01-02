@@ -70,8 +70,11 @@ WXT Manifest V3 build for Chromium (Chrome, Edge), Firefox and Safari — entry 
   Vaultwarden server from the popup — prelogin/KDF (PBKDF2, Argon2id via hash-wasm),
   token grant with TOTP 2FA, `/api/sync` decryption (EncString type 0/2, RSA org keys,
   per-cipher keys), local popup list/autofill/save-bar/TOTP/cards/identities/SSH keys
-  and passkey get/create, master-password or PIN unlock, lock timeout. No desktop app
-  needed; pairing and Use phone remain as alternatives.
+  and passkey get/create, master-password or PIN unlock, lock timeout. Encryption-v2
+  accounts verify their signed account keys (ML-DSA) before use and refuse keys that
+  do not verify; the vault syncs in the background every 5 minutes while unlocked,
+  with a manual sync button in the popup. No desktop app needed; pairing remains an
+  alternative.
 - Inline autofill menu on username/password/TOTP/card fields; mutation-observed field detection.
 - Save/update bar after form submission; identity capture.
 - Passkey ceremony host: WebAuthn requests bridged from page (`webauthn-bridge.content.ts`) to
