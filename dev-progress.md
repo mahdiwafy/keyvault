@@ -710,3 +710,14 @@ Layak dan aman dengan batas tegas:
   menghapus protector. Batas jujur: Class 2 lebih mudah ditipu dari
   fingerprint dan ekstraksi secure store bisa unwrap offline — vault
   sekuat face unlock perangkat.
+- Keputusan desain sheet eksternal (user, 2027-01-02 09:33 WIB, render
+  disetujui): bottom sheet nempel kanan-kiri-bawah, sudut atas
+  membulat, scrim menggelapkan aplikasi peminta — bukan card melayang
+  bermargin. `ExtensionScaffold`/`CredentialScaffold` sudah persis
+  begitu (fillMaxWidth + BottomCenter, clip extraLarge dengan sudut
+  bawah 0, scrim hitam 45%); tidak ada perubahan kode untuk ini.
+- Build hijau gabungan kapsul navbar + face Class 2: run 53235512275
+  success (02:24:44–02:47:05 UTC, 22m21s), artifact android-apk
+  51.495.791 bytes (ID 18441516203). Run gagal sebelumnya:
+  53232179150 (AUTH_BIOMETRIC_WEAK tidak ada), 53233385291 +
+  53234641433 (tipe lambda WeakBiometricImpl).
