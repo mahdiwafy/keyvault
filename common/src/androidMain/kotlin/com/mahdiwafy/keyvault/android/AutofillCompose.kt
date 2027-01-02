@@ -2,6 +2,9 @@ package com.mahdiwafy.keyvault.android
 
 import androidx.compose.foundation.Image
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -26,7 +29,6 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Icon
@@ -163,15 +165,33 @@ fun ExtensionScaffold(
     onScrimClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    // Inline sheet over the requesting app: translucent activity,
-    // dimmed scrim, content anchored to the bottom. Unlock renders
-    // in dialog style; the original request continues in place.
-    // Compact surfaces (unlock, user verification, loading, error)
-    // only take the lower part of the screen so the requesting app
-    // stays visible above the sheet; picker/save surfaces are tall.
+    // Floating card over the requesting app, in the style of the
+    // Android permission / Credential Manager prompt (user decision
+    // 2027-01-02): translucent activity, dimmed scrim, card with
+    // margins on every side and fully rounded corners, sliding up
+    // with a spring. Compact surfaces (unlock, user verification,
+    // loading, error) only take the lower part of the screen so the
+    // requesting app stays visible; picker/save surfaces are tall
+    // cards with internal scrolling.
     val heightFraction by animateFloatAsState(
-        targetValue = if (compact) 0.58f else 0.92f,
-        label = "extensionSheetHeight",
+        targetValue = if (compact) 0.58f else 0.88f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioLowBouncy,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "extensionCardHeight",
+    )
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        entered = true
+    }
+    val entryProgress by animateFloatAsState(
+        targetValue = if (entered) 1f else 0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioLowBouncy,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "extensionCardEntry",
     )
     Box(
         modifier = Modifier
@@ -192,20 +212,20 @@ fun ExtensionScaffold(
     Column(
         modifier = Modifier
             .align(Alignment.BottomCenter)
+            .padding(horizontal = 14.dp, vertical = 16.dp)
             .fillMaxWidth()
             .fillMaxHeight(heightFraction)
-            // The sheet itself must not fall through to the scrim click.
+            .graphicsLayer {
+                translationY = (1f - entryProgress) * 96.dp.toPx()
+                alpha = entryProgress
+            }
+            // The card itself must not fall through to the scrim click.
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = {},
             )
-            .clip(
-                MaterialTheme.shapes.extraLarge.copy(
-                    bottomStart = CornerSize(0.dp),
-                    bottomEnd = CornerSize(0.dp),
-                ),
-            )
+            .clip(MaterialTheme.shapes.extraLarge)
             .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {
         val horizontalInsets = WindowInsets.statusBars
@@ -219,14 +239,9 @@ fun ExtensionScaffold(
             header()
         }
 
-        val shape = MaterialTheme.shapes.extraLarge
-            .copy(
-                bottomStart = CornerSize(0.dp),
-                bottomEnd = CornerSize(0.dp),
-            )
         Box(
             modifier = Modifier
-                .clip(shape)
+                .clip(MaterialTheme.shapes.extraLarge)
                 .background(MaterialTheme.colorScheme.background)
                 .fillMaxSize(),
         ) {

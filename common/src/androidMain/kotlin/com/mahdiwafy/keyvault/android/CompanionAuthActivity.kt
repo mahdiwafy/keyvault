@@ -25,6 +25,8 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 
 class CompanionAuthActivity : BaseActivity() {
+    override val isSheetSurface: Boolean get() = true
+
     companion object {
         private const val QUERY_REQUEST_ID = "requestId"
         private const val QUERY_PROVIDER = "provider"

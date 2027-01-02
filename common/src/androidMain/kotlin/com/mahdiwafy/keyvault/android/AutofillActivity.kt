@@ -36,6 +36,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
 
 class AutofillActivity : BaseActivity(), KeyVaultKoinOwner {
+    override val isSheetSurface: Boolean get() = true
+
     companion object {
         private const val KEY_ARGUMENTS = "arguments"
 

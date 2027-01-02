@@ -51,6 +51,8 @@ import org.jetbrains.compose.resources.stringResource
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 class PasskeyGetActivity : BaseActivity(), KeyVaultKoinOwner {
+    override val isSheetSurface: Boolean get() = true
+
     companion object {
         const val KEY_ARGUMENTS = "arguments"
     }

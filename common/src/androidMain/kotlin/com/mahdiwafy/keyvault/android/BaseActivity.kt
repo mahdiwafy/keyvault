@@ -102,6 +102,16 @@ abstract class BaseActivity : AppCompatActivity(), KeyVaultKoinOwner {
         get() = false
 
     /**
+     * `true` for a translucent sheet activity (passkey, autofill, credential
+     * unlock, ...): the requesting app must stay visible behind the scrim,
+     * so the root surface paints nothing. Without this the opaque container
+     * color covers the whole screen and the sheet looks like a full-app
+     * redirect even though the sheet itself is compact.
+     */
+    protected open val isSheetSurface: Boolean
+        get() = false
+
+    /**
      * `true` if we should open links in the external browser app,
      * `false` if we should use the chrome tab.
      */
@@ -172,12 +182,20 @@ abstract class BaseActivity : AppCompatActivity(), KeyVaultKoinOwner {
 
     @Composable
     protected open fun activityContainerColor(
-    ): Color = LocalBackgroundManager.current.colorHighest
+    ): Color = if (isSheetSurface) {
+        Color.Transparent
+    } else {
+        LocalBackgroundManager.current.colorHighest
+    }
 
     @Composable
     protected open fun activityContentColor(
         containerColor: Color,
-    ): Color = contentColorFor(containerColor)
+    ): Color = if (isSheetSurface) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        contentColorFor(containerColor)
+    }
 
     @Composable
     private fun Navigation(

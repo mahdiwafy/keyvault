@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
@@ -50,6 +51,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -93,6 +95,16 @@ import kotlin.math.log10
 
 val screenMaxWidth = 768.dp
 val screenMaxWidthCompact = 480.dp
+
+/**
+ * Extra bottom space a floating bottom bar (the home pill navbar)
+ * overlays on top of the content. Screens keep flowing full-screen
+ * behind the pill while scrolling, but their scrollable content,
+ * FAB and bottom bar must clear it at rest. HomeScreen provides
+ * the measured pill height plus breathing room; everywhere else
+ * this is zero.
+ */
+val LocalFloatingBottomBarInset = compositionLocalOf { 0.dp }
 
 /**
  * A screen with a list.
@@ -156,8 +168,16 @@ fun ScaffoldLazyColumn(
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
                 topBar = rememberFocusSlot(contentFocus?.topBar, topBar),
-                bottomBar = rememberFocusSlot(contentFocus?.bottomBar, bottomBar),
-                snackbarHost = snackbarHost,
+                bottomBar = rememberFocusSlot(contentFocus?.bottomBar) {
+                    FloatingBottomBarClearance {
+                        bottomBar()
+                    }
+                },
+                snackbarHost = {
+                FloatingBottomBarClearance {
+                    snackbarHost()
+                }
+            },
                 floatingActionButton = rememberFocusSlot(contentFocus?.fabs) {
                     val expandedState = topAppBarScrollBehavior.rememberFabExpanded()
                     val scope = remember(
@@ -169,7 +189,9 @@ fun ScaffoldLazyColumn(
                             expanded = expandedState,
                         )
                     }
-                    floatingActionButton(scope)
+                    FloatingBottomBarClearance {
+                        floatingActionButton(scope)
+                    }
                 },
                 floatingActionButtonPosition = floatingActionButtonPosition,
                 containerColor = containerColor,
@@ -261,8 +283,16 @@ fun ScaffoldColumn(
         Scaffold(
             modifier = modifier,
             topBar = rememberFocusSlot(contentFocus?.topBar, topBar),
-            bottomBar = rememberFocusSlot(contentFocus?.bottomBar, bottomBar),
-            snackbarHost = snackbarHost,
+            bottomBar = rememberFocusSlot(contentFocus?.bottomBar) {
+                FloatingBottomBarClearance {
+                    bottomBar()
+                }
+            },
+            snackbarHost = {
+                FloatingBottomBarClearance {
+                    snackbarHost()
+                }
+            },
             floatingActionButton = rememberFocusSlot(contentFocus?.fabs) {
                 val expandedState = topAppBarScrollBehavior.rememberFabExpanded()
                 val scope = remember(
@@ -274,7 +304,9 @@ fun ScaffoldColumn(
                         expanded = expandedState,
                     )
                 }
-                floatingActionButton(scope)
+                FloatingBottomBarClearance {
+                    floatingActionButton(scope)
+                }
             },
             floatingActionButtonPosition = floatingActionButtonPosition,
             containerColor = containerColor,
@@ -335,6 +367,28 @@ fun ProvideScaffoldLocalValues(
     )
 }
 
+/**
+ * Lifts a bottom-anchored slot (FAB, bottom bar) above the floating
+ * pill navbar by offsetting it without changing its measured size,
+ * so the scaffold does not reserve phantom space when the slot is
+ * empty and content keeps flowing behind the pill.
+ */
+@Composable
+private fun FloatingBottomBarClearance(
+    content: @Composable () -> Unit,
+) {
+    val inset = LocalFloatingBottomBarInset.current
+    Box(
+        modifier = if (inset > 0.dp) {
+            Modifier.offset(y = -inset)
+        } else {
+            Modifier
+        },
+    ) {
+        content()
+    }
+}
+
 @Composable
 private fun calculateDimens(
     expressive: Boolean = LocalExpressive.current,
@@ -365,17 +419,18 @@ private fun calculatePaddingWithFab(
     val dimens = LocalDimens.current
     val screenPaddingTop = dimens.contentPadding
     val screenPaddingBottom = dimens.contentPadding
+    val floatingInset = LocalFloatingBottomBarInset.current
     val fabHeight = 56.dp
     val fabPadding = fabHeight + 16.dp * 2
     val extraPadding = if (fabState.value != null) {
         PaddingValues(
             top = screenPaddingTop,
-            bottom = fabPadding,
+            bottom = fabPadding + floatingInset,
         )
     } else {
         PaddingValues(
             top = screenPaddingTop,
-            bottom = screenPaddingBottom,
+            bottom = screenPaddingBottom + floatingInset,
         )
     }
     contentPadding.plus(extraPadding)

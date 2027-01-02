@@ -98,9 +98,11 @@ import com.mahdiwafy.keyvault.ui.DefaultEmphasisAlpha
 import com.mahdiwafy.keyvault.ui.DisabledEmphasisAlpha
 import com.mahdiwafy.keyvault.ui.ExpandedIfNotEmpty
 import com.mahdiwafy.keyvault.ui.FlatItem
+import com.mahdiwafy.keyvault.ui.LocalFloatingBottomBarInset
 import com.mahdiwafy.keyvault.ui.OptionsButton
 import com.mahdiwafy.keyvault.ui.ProvideScaffoldLocalValues
 import com.mahdiwafy.keyvault.ui.animatedNumberText
+import com.mahdiwafy.keyvault.ui.plus
 import com.mahdiwafy.keyvault.ui.grid.GridCard
 import com.mahdiwafy.keyvault.ui.grid.ItemGrid
 import com.mahdiwafy.keyvault.ui.icons.ChevronIcon
@@ -282,7 +284,11 @@ fun WatchtowerScreen2(
     ) { contentPadding ->
         ContentLayout(
             contentInsets = contentWindowInsets,
-            contentPadding = contentPadding,
+            // Clear the floating pill navbar at the scroll end,
+            // like the shared scaffold wrappers do.
+            contentPadding = contentPadding + PaddingValues(
+                bottom = LocalFloatingBottomBarInset.current,
+            ),
             dashboardContent = {
                 val e by remember(state.content) {
                     if (state.content is Loadable.Ok) {

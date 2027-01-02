@@ -50,6 +50,8 @@ import org.jetbrains.compose.resources.stringResource
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 class CredentialGetUnlockActivity : BaseActivity(), KeyVaultKoinOwner {
+    override val isSheetSurface: Boolean get() = true
+
     private val getVaultSession by lazy { koin.get<GetVaultSession>() }
 
     private val passkeyBeginGetUnlockFlow by lazy { koin.get<PasskeyBeginGetUnlockFlow>() }

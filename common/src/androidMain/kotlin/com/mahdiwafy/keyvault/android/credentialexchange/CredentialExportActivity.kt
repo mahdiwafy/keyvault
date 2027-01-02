@@ -70,6 +70,8 @@ import org.jetbrains.compose.resources.stringResource
  * caller. The payload contents are never logged.
  */
 class CredentialExportActivity : BaseActivity(), KeyVaultKoinOwner {
+    override val isSheetSurface: Boolean get() = true
+
     companion object {
         private const val TAG = "CredentialExportActivity"
 

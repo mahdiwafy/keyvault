@@ -24,6 +24,7 @@ data class UserVerificationState(
         val password: TextFieldModel,
         val biometric: Biometric? = null,
         val yubiKey: YubiKey? = null,
+        val pin: Pin? = null,
         val isLoading: Boolean = false,
         val onVerify: (() -> Unit)? = null,
     )
@@ -36,6 +37,22 @@ data class UserVerificationState(
     @Immutable
     data class Biometric(
         val onClick: (() -> Unit)? = null,
+        /** True when the prompt also accepts weak (Class 2) face unlock. */
+        val weak: Boolean = false,
+    )
+
+    /**
+     * PIN verification, present only when a PIN protector is set. Mirrors
+     * the unlock screen: PIN mode and master-password mode toggle, the
+     * master password always stays reachable.
+     */
+    @Immutable
+    data class Pin(
+        val field: TextFieldModel,
+        val isPinMode: Boolean,
+        val onUsePin: (() -> Unit)? = null,
+        val onUseMasterPassword: (() -> Unit)? = null,
+        val onVerify: (() -> Unit)? = null,
     )
 
     @Immutable

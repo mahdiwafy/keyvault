@@ -10,6 +10,7 @@ import androidx.compose.foundation.text.KeyboardActionScope
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Face
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -17,6 +18,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mahdiwafy.keyvault.common.model.getOrNull
@@ -125,18 +128,61 @@ private fun UserVerificationPasswordField(
         } else {
             null
         }
-    PasswordFlatTextField(
-        modifier = Modifier
-            .focusRequester2(requester),
-        testTag = "field:password",
-        value = content.password,
-        keyboardOptions = KeyboardOptions(
-            imeAction = ImeAction.Go,
-        ),
-        keyboardActions = KeyboardActions(
-            onGo = keyboardOnGo,
-        ),
-    )
+    val pin = content.pin
+    if (pin != null && pin.isPinMode) {
+        val pinOnGo: (KeyboardActionScope.() -> Unit)? =
+            pin.onVerify?.let { verify -> { verify.invoke() } }
+        PasswordFlatTextField(
+            modifier = Modifier
+                .focusRequester2(requester),
+            testTag = "field:pin",
+            label = stringResource(Res.string.pin_unlock_label),
+            value = pin.field,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.NumberPassword,
+                imeAction = ImeAction.Go,
+            ),
+            keyboardActions = KeyboardActions(
+                onGo = pinOnGo,
+            ),
+        )
+    } else {
+        PasswordFlatTextField(
+            modifier = Modifier
+                .focusRequester2(requester),
+            testTag = "field:password",
+            value = content.password,
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Go,
+            ),
+            keyboardActions = KeyboardActions(
+                onGo = keyboardOnGo,
+            ),
+        )
+    }
+    if (pin != null) {
+        TextButton(
+            modifier = Modifier
+                .testTag("btn:togglePinMode"),
+            onClick = {
+                if (pin.isPinMode) {
+                    pin.onUseMasterPassword?.invoke()
+                } else {
+                    pin.onUsePin?.invoke()
+                }
+            },
+        ) {
+            Text(
+                text = stringResource(
+                    if (pin.isPinMode) {
+                        Res.string.pin_unlock_use_master_password
+                    } else {
+                        Res.string.pin_unlock_use_pin
+                    },
+                ),
+            )
+        }
+    }
     LaunchedEffect(requester) {
         delay(AUTO_FOCUS_DELAY_MS)
         if (content.biometric == null && content.yubiKey == null) {
@@ -149,14 +195,18 @@ private fun UserVerificationPasswordField(
 private fun ColumnScope.UserVerificationActions(
     content: UserVerificationState.Content,
 ) {
+    val activeVerify = content.pin
+        ?.takeIf { it.isPinMode }
+        ?.onVerify
+        ?: content.onVerify
     val onVerifyClick by rememberUpdatedState(
-        content.onVerify,
+        activeVerify,
     )
     Button(
         modifier = Modifier
             .testTag("btn:go")
             .fillMaxWidth(),
-        enabled = content.onVerify != null,
+        enabled = activeVerify != null,
         onClick = {
             onVerifyClick?.invoke()
         },
@@ -189,7 +239,11 @@ private fun ColumnScope.UserVerificationHardwareButtons(
             if (content.biometric != null) {
                 UserVerificationHardwareButton(
                     onClick = content.biometric.onClick,
-                    imageVector = Icons.Outlined.Fingerprint,
+                    imageVector = if (content.biometric.weak) {
+                        Icons.Outlined.Face
+                    } else {
+                        Icons.Outlined.Fingerprint
+                    },
                 )
             }
             if (content.yubiKey != null) {

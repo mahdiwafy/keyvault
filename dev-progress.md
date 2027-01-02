@@ -739,3 +739,63 @@ Layak dan aman dengan batas tegas:
   SubcomposeLayout, aman.
 - Build hijau: run 53239563455 success 26m3s, artifact android-apk
   51.494.792 bytes (ID 18442569394), commit 64da331f.
+
+## DRAFT (belum push/build) — konten bawah tertutup pill (2027-01-02)
+
+- User terverifikasi di HP: menu/item ujung bawah masih tertutup
+  floating pill. Penyebab: HomeScreen `consumeWindowInsets(
+  bottomInsets + pillHeight)` menolkan bottom padding semua layar
+  (warisan layout lama saat konten berhenti di atas bar).
+- Draft fix lokal (3 file, belum commit): HomeScreen menyediakan
+  `LocalFloatingBottomBarInset` = tinggi pill terukur - system
+  bottom + 16dp; wrapper `ScaffoldLazyColumn`/`ScaffoldColumn`
+  menambahkannya ke bottom content padding dan mengangkat FAB,
+  bottomBar, snackbar via offset (tanpa phantom space); Watchtower
+  (Scaffold mentah) menambahkannya ke contentPadding. Konten tetap
+  full-screen mengalir di belakang pill saat scroll.
+- Menunggu fiksasi tambahan user; jalankan sekaligus satu build.
+
+## DRAFT (belum push/build) — passkey sheet full-screen + opsi PIN/face (2027-01-02)
+
+- User login Photos via Authelia passkey: prompt sistem Credential
+  Manager (bukan KeyVault), lalu layar verifikasi KeyVault tampil
+  full-screen hitam, aplikasi peminta tidak terlihat; opsi hanya
+  password + fingerprint, PIN dan face unlock tidak muncul.
+- Penyebab full-screen: sheet-nya sendiri sudah compact
+  (CredentialScaffold compact=true, ExtensionScaffold 58% + scrim),
+  tapi root `Surface` di BaseActivity selalu opaque
+  (`activityContainerColor` = colorHighest) sehingga menutupi
+  aplikasi peminta di belakang scrim. Hanya AgentRequestActivity
+  yang override transparan.
+- Draft fix: `BaseActivity.isSheetSurface` (root transparan +
+  content color onSurface), diaktifkan di 9 activity sheet:
+  Autofill, AutofillSave, AutofillVerify, CompanionAuth,
+  CredentialGetUnlock, PasskeyCreate, PasskeyGet, PasswordGet,
+  CredentialExport. Semua state (unlock, user verification,
+  loading, error) jadi bottom sheet nempel tepi bawah + scrim,
+  aplikasi peminta terlihat, sesuai keputusan 09:33 WIB.
+- Draft opsi verifikasi lengkap di UserVerification (dipakai
+  passkey get, password get, autofill verify, credential export):
+  face unlock ikut prompt biometric bila protector weak biometric
+  aktif dan perangkat punya weak biometric (ikon Face), PIN
+  muncul sebagai toggle "Use PIN instead" bila PIN terpasang
+  (verifikasi = decrypt protector PIN, attempt limit berlaku),
+  fingerprint dan master password tetap. Urutan: biometric,
+  PIN, master password.
+- Draft inset bawah sebelumnya tetap utuh (4 file). Semua draft
+  menunggu fiksasi tambahan user; jalankan sekaligus satu build.
+
+## Eksekusi draft: floating card + inset navbar + verifikasi lengkap (2027-01-02)
+
+- Keputusan desain final user 10:50 WIB menggantikan sheet nempel
+  tiga sisi (09:33): interaksi di luar aplikasi memakai card
+  melayang ala prompt permission Android — margin semua sisi,
+  sudut membulat penuh, scrim menggelapkan aplikasi peminta.
+  ExtensionScaffold: padding 14dp horizontal/16dp vertikal,
+  clip extraLarge penuh, animasi masuk slide-up + fade spring,
+  tinggi compact 58% / tall 88% dengan scroll internal.
+- Prompt biometric (face/fingerprint) otomatis muncul saat card
+  verifikasi tampil (onStart emit yang sudah ada), tanpa tap.
+- Draft lain dijalankan sekalian: inset bawah floating navbar,
+  root activity sheet transparan, opsi verifikasi
+  face+PIN+fingerprint+master password.

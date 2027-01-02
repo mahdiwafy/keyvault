@@ -49,6 +49,8 @@ import org.jetbrains.compose.resources.stringResource
  * Verifies a re-prompted item or unlocks a login selected from the public index.
  */
 class AutofillVerifyActivity : BaseActivity(), KeyVaultKoinOwner {
+    override val isSheetSurface: Boolean get() = true
+
     companion object {
         private const val KEY_ARGS = "args"
         private const val KEY_INDEXED = "indexed"

@@ -1,6 +1,7 @@
 package com.mahdiwafy.keyvault.feature.auth.userverification
 
 import androidx.compose.runtime.Composable
+import com.mahdiwafy.keyvault.common.exception.PinUnlockException
 import com.mahdiwafy.keyvault.common.exception.YubiKeyAuthCanceledException
 import com.mahdiwafy.keyvault.common.io.attempt
 import com.mahdiwafy.keyvault.common.io.bind
@@ -17,9 +18,11 @@ import com.mahdiwafy.keyvault.common.model.YubiKeyAuthPrompt
 import com.mahdiwafy.keyvault.common.usecase.BiometricStatusUseCase
 import com.mahdiwafy.keyvault.common.usecase.ConfirmAccessByPasswordUseCase
 import com.mahdiwafy.keyvault.common.usecase.ConfirmAccessByYubiKeyRequest
+import com.mahdiwafy.keyvault.common.service.vault.FingerprintReadWriteRepository
 import com.mahdiwafy.keyvault.common.usecase.ConfirmAccessByYubiKeyUseCase
 import com.mahdiwafy.keyvault.common.usecase.GetBiometricRequireConfirmation
 import com.mahdiwafy.keyvault.common.usecase.WindowCoroutineScope
+import com.mahdiwafy.keyvault.common.usecase.impl.PinUnlockService
 import com.mahdiwafy.keyvault.common.util.flow.EventFlow
 import com.mahdiwafy.keyvault.feature.auth.common.TextFieldModel
 import com.mahdiwafy.keyvault.feature.auth.common.Validated
@@ -33,6 +36,7 @@ import com.mahdiwafy.keyvault.feature.navigation.state.produceScreenState
 import com.mahdiwafy.keyvault.res.*
 import com.mahdiwafy.keyvault.res.Res
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -59,6 +63,8 @@ fun produceUserVerificationState(
         getBiometricRequireConfirmation = get(),
         confirmAccessByPasswordUseCase = get(),
         confirmAccessByYubiKeyUseCase = get(),
+        fingerprints = get(),
+        pinUnlockService = get(),
         windowCoroutineScope = get(),
     )
 }
@@ -70,6 +76,8 @@ fun produceUserVerificationState(
     getBiometricRequireConfirmation: GetBiometricRequireConfirmation,
     confirmAccessByPasswordUseCase: ConfirmAccessByPasswordUseCase,
     confirmAccessByYubiKeyUseCase: ConfirmAccessByYubiKeyUseCase,
+    fingerprints: FingerprintReadWriteRepository,
+    pinUnlockService: PinUnlockService,
     windowCoroutineScope: WindowCoroutineScope,
 ): UserVerificationState = produceScreenState(
     key = "user_verification",
@@ -84,6 +92,8 @@ fun produceUserVerificationState(
         getBiometricRequireConfirmation = getBiometricRequireConfirmation,
         confirmAccessByPasswordUseCase = confirmAccessByPasswordUseCase,
         confirmAccessByYubiKeyUseCase = confirmAccessByYubiKeyUseCase,
+        fingerprints = fingerprints,
+        pinUnlockService = pinUnlockService,
     )
 }
 
@@ -93,14 +103,22 @@ suspend fun RememberStateFlowScope.userVerificationStateProducer(
     getBiometricRequireConfirmation: GetBiometricRequireConfirmation,
     confirmAccessByPasswordUseCase: ConfirmAccessByPasswordUseCase,
     confirmAccessByYubiKeyUseCase: ConfirmAccessByYubiKeyUseCase,
+    fingerprints: FingerprintReadWriteRepository,
+    pinUnlockService: PinUnlockService,
 ): Flow<UserVerificationState> {
     val executor = screenExecutor()
     val passwordHandle = textFieldHandle("password", initial = DEFAULT_PASSWORD)
+    val pinHandle = textFieldHandle("pin", initial = DEFAULT_PASSWORD)
+    val pinModeSink = MutableStateFlow(false)
+    // Which protectors exist decides the options: weak biometric (face)
+    // only when the user enabled it, PIN only when one is set.
+    val tokens = fingerprints.get().first()
 
     val biometric = buildBiometricArm(
         executor = executor,
         biometricStatusUseCase = biometricStatusUseCase,
         getBiometricRequireConfirmation = getBiometricRequireConfirmation,
+        weakEnabled = tokens?.weakBiometric != null,
         onAuthenticated = onAuthenticated,
     )
     val yubiKey = buildYubiKeyArm(
@@ -116,11 +134,34 @@ suspend fun RememberStateFlowScope.userVerificationStateProducer(
     return combine(
         passwordHandle.sink
             .map { cell -> cell to validatedPassword(cell.text) },
+        pinHandle.sink,
+        pinModeSink,
         executor.isExecutingFlow,
-    ) { (passwordCell, validatedPassword), taskExecuting ->
+    ) { (passwordCell, validatedPassword), pinCell, pinMode, taskExecuting ->
         val content = UserVerificationState.Content(
             biometric = biometric.state(taskExecuting),
             yubiKey = yubiKey.state(taskExecuting),
+            pin = if (tokens?.pin == null) {
+                null
+            } else {
+                UserVerificationState.Pin(
+                    field = TextFieldModel.of(
+                        cell = pinCell,
+                        handle = pinHandle,
+                        validated = validatedPassword(pinCell.text),
+                    ),
+                    isPinMode = pinMode,
+                    onUsePin = { pinModeSink.value = true },
+                    onUseMasterPassword = { pinModeSink.value = false },
+                    onVerify = createPinVerifyOrNull(
+                        pin = pinCell.text,
+                        taskExecuting = taskExecuting,
+                        executor = executor,
+                        pinUnlockService = pinUnlockService,
+                        onAuthenticated = onAuthenticated,
+                    ),
+                )
+            },
             sideEffects = sideEffects,
             password = TextFieldModel.of(
                 cell = passwordCell,
@@ -184,12 +225,14 @@ private suspend fun RememberStateFlowScope.buildBiometricArm(
     executor: LoadingTask,
     biometricStatusUseCase: BiometricStatusUseCase,
     getBiometricRequireConfirmation: GetBiometricRequireConfirmation,
+    weakEnabled: Boolean,
     onAuthenticated: () -> Unit,
 ): BiometricArm {
     val prompt = createBiometricPromptOrNull(
         executor = executor,
         biometricStatusUseCase = biometricStatusUseCase,
         getBiometricRequireConfirmation = getBiometricRequireConfirmation,
+        weakEnabled = weakEnabled,
         onAuthenticated = onAuthenticated,
     )
     val sink = EventFlow<PureBiometricAuthPrompt>()
@@ -209,6 +252,7 @@ private suspend fun RememberStateFlowScope.buildBiometricArm(
                 onClick = {
                     sink.emit(available)
                 },
+                weak = available.weak,
             )
         },
     )
@@ -279,14 +323,21 @@ private suspend fun createBiometricPromptOrNull(
     executor: LoadingTask,
     biometricStatusUseCase: BiometricStatusUseCase,
     getBiometricRequireConfirmation: GetBiometricRequireConfirmation,
+    weakEnabled: Boolean,
     onAuthenticated: () -> Unit,
-): PureBiometricAuthPrompt? {
+): BiometricAuthPromptSimple? {
     val biometricStatus = biometricStatusUseCase()
         .toIO()
         .attempt()
         .bind()
         .getOrNull()
-    if (biometricStatus !is BiometricStatus.Available) {
+    val available = biometricStatus as? BiometricStatus.Available
+        ?: return null
+    // Face unlock joins the same prompt only when the user enabled the
+    // weak-biometric protector; a device with only weak biometrics and
+    // no protector gets no biometric option here.
+    val weak = weakEnabled && available.weakAvailable
+    if (!available.strongAvailable && !weak) {
         return null
     }
     val requireConfirmation = getBiometricRequireConfirmation()
@@ -294,6 +345,7 @@ private suspend fun createBiometricPromptOrNull(
     return createPrompt(
         executor = executor,
         requireConfirmation = requireConfirmation,
+        weak = weak,
         fn = onAuthenticated,
     )
 }
@@ -329,10 +381,12 @@ private fun createYubiKeyPrompt(
 private fun createPrompt(
     executor: LoadingTask,
     requireConfirmation: Boolean,
+    weak: Boolean,
     fn: () -> Unit,
-): PureBiometricAuthPrompt = BiometricAuthPromptSimple(
+): BiometricAuthPromptSimple = BiometricAuthPromptSimple(
     title = TextHolder.Res(Res.string.elevatedaccess_biometric_auth_confirm_title),
     requireConfirmation = requireConfirmation,
+    weak = weak,
     onComplete = { result ->
         result.fold(
             ifLeft = { exception ->
@@ -352,3 +406,45 @@ private fun createPrompt(
         )
     },
 )
+
+/**
+ * The PIN path: decrypting the PIN protector proves presence, exactly
+ * like PIN unlock. A wrong PIN counts against the protector's attempt
+ * limit, so verification can never be brute-forced past it.
+ */
+private fun RememberStateFlowScope.createPinVerifyOrNull(
+    pin: String,
+    taskExecuting: Boolean,
+    executor: LoadingTask,
+    pinUnlockService: PinUnlockService,
+    onAuthenticated: () -> Unit,
+): (() -> Unit)? {
+    if (pin.isEmpty() || taskExecuting) {
+        return null
+    }
+    return {
+        val io = pinUnlockService.unlock(pin)
+            .attempt()
+            .effectTap { result ->
+                result.fold(
+                    ifLeft = { exception ->
+                        val title = if (exception is PinUnlockException) {
+                            Res.string.pin_unlock_error_incorrect
+                        } else {
+                            Res.string.error_incorrect_password
+                        }
+                        message(
+                            ToastMessage(
+                                title = translate(title),
+                                type = ToastMessage.Type.ERROR,
+                            ),
+                        )
+                    },
+                    ifRight = {
+                        onAuthenticated()
+                    },
+                )
+            }
+        executor.execute(io)
+    }
+}

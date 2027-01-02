@@ -21,9 +21,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.calculateBottomPadding
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -141,6 +140,7 @@ import com.mahdiwafy.keyvault.ui.DropdownMenuItemFlat
 import com.mahdiwafy.keyvault.ui.ExpandedIfNotEmpty
 import com.mahdiwafy.keyvault.ui.FlatItemAction
 import com.mahdiwafy.keyvault.ui.KeyVaultDropdownMenu
+import com.mahdiwafy.keyvault.ui.LocalFloatingBottomBarInset
 import com.mahdiwafy.keyvault.ui.focus.navigationBarFocusGroup
 import com.mahdiwafy.keyvault.ui.focus.restoreFocusedChildOrRequestFocus
 import com.mahdiwafy.keyvault.ui.focus.tabFocusRestorer
@@ -451,23 +451,29 @@ fun HomeScreenContent(
                 mutableStateOf(64.dp)
             }
             // Full-screen content with the pill floating over it:
-            // no opaque strip behind the pill, content flows behind.
+            // no opaque strip behind the pill, content flows behind
+            // while scrolling. The measured pill height is provided
+            // as a bottom inset instead of consuming window insets:
+            // consuming them zeroed every screen's bottom padding,
+            // so the last items and menus hid behind the pill.
+            // Scaffolds add this inset to their scrollable content
+            // padding and lift their FAB/bottom bar by it.
+            val floatingBottomBarInset = if (bottomNavBarVisible) {
+                val systemBottom = bottomInsets.asPaddingValues()
+                    .calculateBottomPadding()
+                (bottomNavBarSize - systemBottom + 16.dp)
+                    .coerceAtLeast(0.dp)
+            } else {
+                0.dp
+            }
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxHeight()
-                    .then(
-                        if (bottomNavBarVisible) {
-                            val navBarInsets = bottomInsets
-                                .add(WindowInsets(bottom = bottomNavBarSize))
-                            Modifier.consumeWindowInsets(navBarInsets)
-                        } else {
-                            Modifier
-                        },
-                    ),
+                    .fillMaxHeight(),
             ) {
                 val defaultContainerColor = MaterialTheme.colorScheme.surfaceContainerLow
                 CompositionLocalProvider(
+                    LocalFloatingBottomBarInset provides floatingBottomBarInset,
                     LocalSurfaceColor provides defaultContainerColor,
                     LocalNavigationNodeVisualStack provides persistentListOf(),
                     LocalHomeNavigationFocused provides navigationFocused,

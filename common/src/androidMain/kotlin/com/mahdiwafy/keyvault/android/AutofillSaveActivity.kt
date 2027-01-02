@@ -51,6 +51,8 @@ import kotlinx.parcelize.Parcelize
 import org.jetbrains.compose.resources.stringResource
 
 class AutofillSaveActivity : BaseActivity(), KeyVaultKoinOwner {
+    override val isSheetSurface: Boolean get() = true
+
     companion object {
         private const val KEY_ARGUMENTS = "arguments"
 
